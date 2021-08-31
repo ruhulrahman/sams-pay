@@ -1,0 +1,146 @@
+import $ from 'jquery';
+import Noty from 'noty';
+
+import waitMe from './waitMe.min.js';
+
+waitMe($);
+
+/*
+$.ajaxSetup({
+	headers:{
+		'Api-Token': process.env.VUE_APP_API_TOKEN,
+		'Access-Control-Allow-Origin': '*'
+	}
+});
+
+var base_url=process.env.VUE_APP_API_URL;
+*/
+
+export default {
+	methods:{
+		no_img: function(uri='assets/img/placeholder.png'){
+			return this.url(uri);
+		},
+		url: function(path, base_url=null){
+
+			if(!base_url){
+				base_url=this.base_url;
+			}
+
+			return `${base_url}/${path}`;
+
+		},
+		apiUrl: function(path){
+			return `${this.api_url}/${path}`;
+		},
+		jq:function(){
+			return $;
+		},
+		alert:function(msg='No message specified', type='success', callback=null){
+
+			new Noty({
+				theme:'sunset',
+				text: msg,
+				type: type,
+				timeout:1500,
+				callbacks:{
+					afterClose: callback
+				}
+			}).show();
+
+		},
+		err_msg:function(err){
+
+			var msg="Request failed to process, try again later.";
+
+			if(err.responseJSON && err.responseJSON.msg){
+				msg=err.responseJSON.msg;
+			}else if(err.message){
+				msg=err.message;
+			}
+
+			return msg;
+
+		},
+		catch_alert: async function(err, callback=null){
+
+			this.alert(err.message, 'error', callback);
+
+		},
+		cn:function(obj, input, if_false=''){
+
+			var elements=input.split('.');
+
+			for(var i = 0; i < elements.length; i++){
+
+				if(!obj || !obj[elements[i]]){
+
+					return if_false;
+
+				}
+
+				obj=obj[elements[i]];
+			}
+
+			if(obj) return obj;
+			return if_false;
+
+		},
+		ajax_setup:function(jwt_auth=false){
+
+			var ref=this;
+			var api_token=ref.api_token;
+			
+			if(localStorage.getItem('api_token')){
+				api_token=localStorage.getItem('api_token');
+			}
+
+			var jwt_token=localStorage.getItem('jwt_token');
+			var token=(jwt_auth && jwt_token)?jwt_token:api_token;
+			var headers={
+				'Authorization': 'Bearer '+token,
+				'Access-Control-Allow-Origin': '*'
+			};
+
+			//if(ref.api_key) headers['Api-Key']=ref.api_key;
+
+			ref.jq().ajaxSetup({
+				headers: headers
+			});
+
+		},
+		limit_str: function(str, limit=20, alt_str='...'){
+			return str.length>limit?str.substring(0, limit-3)+alt_str:str;
+		},
+		wait_me: function(selector, config=null){
+
+			var jq=this.jq();
+
+			if(config){
+
+				jq(selector).waitMe(config);
+
+			}else{
+
+				jq(selector).waitMe({
+					effect: 'facebook',
+					//color: '#000',
+					text: 'Please! Wait ...'
+				});
+
+			}
+
+		},
+		clone: function(value){
+
+			return Object.assign({}, value);
+
+		},
+		setup_urls: function(){
+			this.base_url=this.$store.state.base_url;
+			this.api_token=this.$store.state.api_token;
+			//this.api_url=this.$store.state.api_url;
+			//this.api_key=this.$store.state.api_key;
+		}
+	} //End of method
+}
