@@ -1,0 +1,26 @@
+{
+  "data": [
+    {
+      "responsive_id": "",
+      "id": 1,
+      "intake": "Summer 2022",
+      "agency": 10,
+      "students": 140,
+      "tuition_fees": "3,00,000",
+      "commission": "20,000", 
+      "disputes": 4, 
+      "avatar": "bd.jpg" 
+    },
+    {
+      "responsive_id": "",
+      "id": 2,
+      "intake": "Fall 2022",
+      "agency": 8,
+      "students": 230,
+      "tuition_fees": "6,00,000", 
+      "commission": "16,000", 
+      "disputes": 2, 
+      "avatar": "bd.jpg" 
+    } 
+  ]
+}
