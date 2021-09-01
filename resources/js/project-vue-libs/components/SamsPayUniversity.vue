@@ -10,23 +10,24 @@ import VueRouter from 'vue-router';
 import Vuex from 'vuex';
 import Routes from './SamsPayUniversity/routes.js';
 import $ from 'jquery';
-import AppMenuJs from '../src/custom/vuexy/app-menu.js';
-import AppJs from '../src/custom/vuexy/app.js';
+
+//import AppJs from '../src/custom/vuexy/app.js';
+//import AppMenuJs from '../src/custom/vuexy/app-menu.js';
 import feather from 'feather-icons';
 
-  $('body').addClass('pace-done horizontal-layout horizontal-menu navbar-floating footer-static');
-  $('body').attr('data-open', 'hover');
-  $('body').attr('data-menu', 'horizontal-menu');
+$('body').addClass('pace-done horizontal-layout horizontal-menu navbar-floating footer-static');
+$('body').attr('data-open', 'hover');
+$('body').attr('data-menu', 'horizontal-menu');
 
-  AppMenuJs(window, document, $);
-  AppJs(window, document, $);
-  // We listen to the resize event
+//AppJs(window, document, $);
+//AppMenuJs(window, document, $);
+// We listen to the resize event
 
-  window.addEventListener('resize', function () {
-    // We execute the same script as before
-    var vh = window.innerHeight * 0.01;
-    document.documentElement.style.setProperty('--vh', vh + 'px');
-  });
+window.addEventListener('resize', function () {
+  // We execute the same script as before
+  var vh = window.innerHeight * 0.01;
+  document.documentElement.style.setProperty('--vh', vh + 'px');
+});
 
 Vue.use(VueRouter);
 Vue.use(Vuex);

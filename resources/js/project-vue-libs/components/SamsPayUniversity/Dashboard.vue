@@ -23,59 +23,31 @@
 
                     <li class="dropdown nav-item active" data-menu="dropdown">
                         <router-link  class="nav-link d-flex align-items-center" to="/dashboard">
-                            <i data-feather="home"></i>
+                            <i row:data-feather="home"></i>
                             <span data-i18n="Misc">Dashboard</span>
                         </router-link>
                     </li>
 
-                    <li class="dropdown nav-item" data-menu="dropdown"><a class="dropdown-toggle nav-link d-flex align-items-center" href="#" data-toggle="dropdown"><i data-feather="users"></i><span data-i18n="Apps">Agency</span></a>
-                        <ul class="dropdown-menu">
-                            <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="agent-list.html" data-toggle="dropdown" data-i18n="Email"><i data-feather="users"></i><span data-i18n="Email">Agency List</span></a>
+                    <li :class="row.expand?'show':''" class="dropdown nav-item" data-menu="dropdown" v-for="row in list.nav_menu" :key="row.id" v-on:mouseover="active_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)">
+                        <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
+                            <i :data-feather="row.icon"></i>
+                            <span v-html="row.label"></span>
+                        </router-link>
+                        <a v-else :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" href="javascript:void(0)">
+                            <i :data-feather="row.icon"></i>
+                            <span v-html="row.label"></span>
+                        </a>
+                        <ul class="dropdown-menu" v-if="row.children">
+                            <li v-for="inner_row in row.children" :key="inner_row.id">
+                                <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url">
+                                    <i :data-feather="inner_row.icon"></i>
+                                    <span v-html="inner_row.label"></span>
+                                </router-link>
+                                <a class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
+                                    <i :data-feather="inner_row.icon"></i>
+                                    <span v-html="inner_row.label"></span>
+                                </a>
                             </li>
-                            <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="app-chat.html" data-toggle="dropdown" data-i18n="Chat"><i data-feather="mail"></i><span data-i18n="Chat">Bulk Email</span></a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown nav-item" data-menu="dropdown"><a class="dropdown-toggle nav-link d-flex align-items-center" href="#" data-toggle="dropdown"><i data-feather="users"></i><span data-i18n="Apps">Gateway</span></a>
-                        <ul class="dropdown-menu">
-
-                             <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="gateway.html" data-toggle="dropdown" data-i18n="Chat"><i data-feather="file-text"></i><span data-i18n="Chat">All applications</span></a>
-                             </li>                             
-                             <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="agent-list-with-student.html" data-toggle="dropdown" data-i18n="Chat"><i data-feather="file-text"></i><span data-i18n="Chat">Missed deadline</span></a>
-                             </li>                             
-                             <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="agent-list-with-student.html" data-toggle="dropdown" data-i18n="Chat"><i data-feather="file-text"></i><span data-i18n="Chat">International office</span></a>
-                             </li>                             
-                             <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="app-user-list.html" data-toggle="dropdown" data-i18n="Chat"><i data-feather="file-text"></i><span data-i18n="Chat">Finance office</span></a>
-                             </li>                             
-
-                             <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="app-user-list.html" data-toggle="dropdown" data-i18n="Chat"><i data-feather="file-text"></i><span data-i18n="Chat">Dispute list</span></a>
-                             </li>
-                        </ul>
-                    </li>
-
-                    <li class="dropdown nav-item" data-menu="dropdown"><a class="nav-link d-flex align-items-center" href="invoice-list.html"><i data-feather="file-text"></i><span data-i18n="Misc">Invoices</span></a>
-                    </li>
-                    
-                    <li class="dropdown nav-item" data-menu="dropdown"><a class="nav-link d-flex align-items-center" href="#"><i data-feather="mail"></i><span data-i18n="Misc">Communication</span></a>
-                    </li>
-
-                    <li class="dropdown nav-item" data-menu="dropdown"><a class="dropdown-toggle nav-link d-flex align-items-center" href="#" data-toggle="dropdown"><i data-feather="settings"></i><span data-i18n="Apps">Settings</span></a>
-                        <ul class="dropdown-menu">
-                            <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="app-email.html" data-toggle="dropdown" data-i18n="Email"><i data-feather="user"></i><span data-i18n="Email">Profile</span></a>
-                            </li>                            
-
-                            <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="app-email.html" data-toggle="dropdown" data-i18n="Email"><i data-feather="mail"></i><span data-i18n="Email">Email Settings</span></a>
-                            </li>                              
-
-                            <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="intake.html" data-toggle="dropdown" data-i18n="Email"><i data-feather="linkedin"></i><span data-i18n="Email">Intake</span></a>
-                            </li>                             
-
-                            <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="currency.html" data-toggle="dropdown" data-i18n="Email"><i data-feather="dollar-sign"></i><span data-i18n="Email">Currency</span></a>
-                            </li>  
-
-                            <li data-menu=""><a class="dropdown-item d-flex align-items-center" href="commission.html" data-toggle="dropdown" data-i18n="Email"><i data-feather="percent"></i><span data-i18n="Email">Commission</span></a>
-                            </li> 
                         </ul>
                     </li>
                     
@@ -114,6 +86,7 @@
 <script>
 
 import MainHeader from './MainHeader.vue';
+import feather from 'feather-icons';
 
 export default{
     name: 'Dashbaord',
@@ -122,11 +95,131 @@ export default{
     },
     data:()=>{
         return {
+            list:{
+                nav_menu:[
+                    {
+                        id:'agency',
+                        label:'Agency',
+                        icon:'users',
+                        url:null,
+                        expand:false,
+                        children:[
+                            {
+                                id:'agency_list',
+                                label:'Agency List',
+                                url:'',
+                                icon:'users'
+                            },{
+                                id:'bulk_email',
+                                label:'Bulk Email',
+                                url:'',
+                                icon:'mail'
+                            }
+                        ]
+                    },{
+                        id:'gateway',
+                        label:'Gateway',
+                        icon:'users',
+                        url:null,
+                        expand:false,
+                        children:[
+                            {
+                                id:'all_applications',
+                                label:'All Applications',
+                                url:'',
+                                icon:'file-text'
+                            },{
+                                id:'missed_deadline',
+                                label:'Missed Deadline',
+                                url:'',
+                                icon:'file-text'
+                            },{
+                                id:'international_office',
+                                label:'International Office',
+                                url:'',
+                                icon:'file-text'
+                            },{
+                                id:'finance_office',
+                                label:'Finance Office',
+                                url:'',
+                                icon:'file-text'
+                            },{
+                                id:'dispute_list',
+                                label:'Dispute List',
+                                url:'',
+                                icon:'file-text'
+                            }
+                        ]
+                    },{
+                        id:'invoices',
+                        label:'Invoices',
+                        icon:'file-text',
+                        url:null,
+                        expand:false,
+                        children: null
+                    },{
+                        id:'communication',
+                        label:'Communication',
+                        icon:'mail',
+                        url:null,
+                        expand:false,
+                        children: null
+                    },{
+                        id:'settings',
+                        label:'Settings',
+                        icon:'settings',
+                        url:null,
+                        expand:false,
+                        children:[
+                            {
+                                id:'profile',
+                                label:'Profile',
+                                url:'',
+                                icon:'user'
+                            },{
+                                id:'email_settings',
+                                label:'Email Settings',
+                                icon:'mail',
+                                url:''
+                            },{
+                                id:'intake',
+                                label:'Intake',
+                                icon:'linkedin',
+                                url:''
+                            },{
+                                id:'currency',
+                                label:'Currency',
+                                icon:'dollar-sign',
+                                url:''
+                            },{
+                                id:'commission',
+                                label:'Commission',
+                                icon:'percent',
+                                url:''
+                            }
+                        ]
+                    }
 
+                ]
+            }
         };
     },
+    methods:{
+        active_nav_submenu: function(row){
+            var ref=this;
+            ref.list.nav_menu.forEach(each=>{
+                each.expand=false;
+            });
+            row.expand=true;
+        },
+        close_nav_submenu: function(row){
+            row.expand=false;
+        }
+    },
     mounted: function(){
-
+        //var jq=this.jq();
+        //jq('body').removeClass('blank-page');
+        feather.replace();
     }
 }
 </script>
