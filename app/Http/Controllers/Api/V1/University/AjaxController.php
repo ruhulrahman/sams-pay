@@ -15,7 +15,8 @@ class AjaxController extends Controller{
 		if($name=="auth_user_info"){
 
 			return res_msg('Authenticated user information', 200, [
-				'auth_user'=>$auth_user
+				'auth_user'=>$auth_user,
+				'countries'=>model('Country')::select('id', 'name')->get()
 			]);
 
 		}

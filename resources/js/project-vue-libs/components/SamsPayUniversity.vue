@@ -44,7 +44,8 @@ const store=new Vuex.Store({
       },
       auth_user:{
         name: 'Unknown'
-      }
+      },
+      countries:[]
     }
   },
   mutations: {
@@ -101,7 +102,9 @@ export default {
       ref.$store.commit('setApiToken', api_token);
       ref.ajax_setup();
 
-      jq.get(ref.url('api/v1/university/ajax/auth_user_info'), res=>{     
+      try{
+
+        var res=await jq.get(ref.url('api/v1/university/ajax/auth_user_info'));
 
         ref.$store.commit('siteInfo', {
           key: 'auth_user',
@@ -113,7 +116,14 @@ export default {
           val: res.data.auth_user.uni_user
         });
 
-      });
+        ref.$store.commit('siteInfo', {
+          key: 'countries',
+          val: res.data.countries
+        });
+
+      }catch(err){
+        ref.alert(ref.err_msg(err), 'error');
+      }
 
     }
 
