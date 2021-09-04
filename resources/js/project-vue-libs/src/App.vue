@@ -1,5 +1,5 @@
 <template>
-	<sams-pay-university base_url="http://sams-pay.test:8000"></sams-pay-university>
+	<sams-pay-university base_url="http://sams-pay.local"></sams-pay-university>
 </template>
 
 <script>
