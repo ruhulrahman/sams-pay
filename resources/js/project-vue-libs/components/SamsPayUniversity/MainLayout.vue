@@ -432,6 +432,16 @@ export default{
                                 label:'Commission',
                                 icon:'percent',
                                 url:''
+                            },{
+                                id:'add_region',
+                                label:'Add Region',
+                                icon:'percent',
+                                url:'/settings/add-region'
+                            },{
+                                id:'region_list',
+                                label:'Region list',
+                                icon:'percent',
+                                url:'/settings/region-list'
                             }
                         ]
                     }
