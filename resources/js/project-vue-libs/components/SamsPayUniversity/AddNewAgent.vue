@@ -126,8 +126,7 @@ export default {
         insertFormData: async function () {
             var ref=this;
             var jq=ref.jq();
-            console.log('ref.form.agents', ref.form.agents)
-            console.log('ref.row', ref.row)
+            
             try {
                 var formData = {
                     agents: ref.form.agents
@@ -135,6 +134,8 @@ export default {
                 ref.wait_me('.new-agent-form');
                 var res = await jq.post(ref.url('api/v1/university/ajax/add_agency'), formData);
                 ref.alert(res.msg);
+                // ref.form.agents = this.row
+                this.$router.push('/agency-list')
                 this.agent_form_row()
 
             } catch (err) {
@@ -152,21 +153,6 @@ export default {
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agency'), ref.form.agents);
                 ref.alert(res.msg);
                 ref.form.agents = []
-                ref.form.agents.push(this.row)
-                this.form.agents[0].country_id = null
-                this.form.agents = [{
-                    country_id: null,
-                    supervisor_id: null,
-                    name:'',
-                    email:'',
-                    type:'',
-                    agent_mobile_country_id:'',
-                    agent_mobile:'',
-                    contact_person:'',
-                    contact_number_country_id:'',
-                    contact_number:''
-                }]
-
                 this.saveData = true
 
             } catch (err) {

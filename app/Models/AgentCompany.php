@@ -15,6 +15,6 @@ class AgentCompany extends Model
  
     public function supervisor()
     {
-       return $this->belongsTo(RegionalSupervisorSetting::class, 'supervisor_id', 'id')->user();
+       return $this->belongsTo(RegionalSupervisorSetting::class, 'supervisor_id', 'id');
     }
 }

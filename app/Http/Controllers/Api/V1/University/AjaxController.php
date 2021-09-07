@@ -52,12 +52,13 @@ class AjaxController extends Controller{
 			]);
 
 		} else if($name=="get_agency_list"){
-			$agencyList = DB::table('agent_companies')
-							->join('countries', 'agent_companies.country_id', '=', 'countries.id')
-							->join('regional_supervisor_settings', 'agent_companies.supervisor_id', '=', 'regional_supervisor_settings.id')
-							->join('users', 'regional_supervisor_settings.uni_user_id', '=', 'users.id')
-							->select('agent_companies.*', 'countries.name as country_name', 'users.name as user_name', 'users.id as user_id')
-							->get();
+			// $agencyList = DB::table('agent_companies')
+			// 				->join('countries', 'agent_companies.country_id', '=', 'countries.id')
+			// 				->join('regional_supervisor_settings', 'agent_companies.supervisor_id', '=', 'regional_supervisor_settings.id')
+			// 				->join('users', 'regional_supervisor_settings.uni_user_id', '=', 'users.id')
+			// 				->select('agent_companies.*', 'countries.name as country_name', 'users.name as user_name', 'users.id as user_id')
+			// 				->get();
+			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
 
 			return res_msg('University users data list', 200, [
 				'agencyList'=> $agencyList
