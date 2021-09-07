@@ -191,15 +191,22 @@ class AjaxController extends Controller{
 			return res_msg('Regional Supervisor updated successfully!');
 
 		} else if ($name=="add_agency") {
-			$validator= Validator::make($req->agents->all(), [
-				'country_id'=>'required|array',
-				'name'=>'required|array',
-				'email'=>'required|email|array',
-				'agent_mobile_country_id'=>'required|array',
-				'agent_mobile'=>'required|array',
-				'contact_person'=>'required|array',
-				'contact_number_country_id'=>'required|array',
-				'contact_number'=>'required|array',
+
+			$validator= Validator::make($req->all(), [
+				'agents'=>'required|array',
+				'agents.*.country_id'=>'required',
+				'agents.*.name'=>'required',
+				'agents.*.email'=>'required|email',
+				'agents.*.agent_mobile'=>'required',
+				'agents.*.contact_person'=>'required',
+				'agents.*.contact_number'=>'required',
+			],[
+				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
+				'agents.*.name.required' => 'Please fill the name filed.',
+				'agents.*.email.required' => 'Please fill the email filed.',
+				'agents.*.agent_mobile.required' => 'Please fill the agent mobile filed.',
+				'agents.*.contact_person.required' => 'Please fill the contact person filed.',
+				'agents.*.contact_number.required' => 'Please fill the contact number filed.',
 			]);
 	  
 			if($validator->fails()){
