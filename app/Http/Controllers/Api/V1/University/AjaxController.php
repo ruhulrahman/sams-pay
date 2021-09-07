@@ -217,15 +217,17 @@ class AjaxController extends Controller{
 			}
 
 			foreach ($req->agents as $agent) {
+				$country = model('Country')::find($agent['country_id']);
+
 				model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
 					'name' => $agent['name'],
 					'email' => $agent['email'],
 					'status' => 1,
-					'agent_mobile_country_id' => 1,
+					'agent_mobile_country_id' => $country->calling_code,
 					'agent_mobile' => $agent['agent_mobile'],
 					'contact_person' => $agent['contact_person'],
-					'contact_number_country_id' => 1,
+					'contact_number_country_id' => $country->calling_code,
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);

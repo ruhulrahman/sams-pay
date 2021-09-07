@@ -73,7 +73,7 @@ export default {
         return {
             saveData: true,
             form:{
-                agents:[{
+                agents: [{
                     country_id: null,
                     supervisor_id: null,
                     name:'',
@@ -86,7 +86,7 @@ export default {
                     contact_number:''
                 }]
             },
-            row: {
+            row: [{
                 country_id: null,
                 supervisor_id: null,
                 name:'',
@@ -97,7 +97,7 @@ export default {
                 contact_person:'',
                 contact_number_country_id:'',
                 contact_number:''
-            }
+            }]
         }
     },
     created () {
@@ -151,7 +151,22 @@ export default {
             try{
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agency'), ref.form.agents);
                 ref.alert(res.msg);
-                this.ref.form.agents.reset()
+                ref.form.agents = []
+                ref.form.agents.push(this.row)
+                this.form.agents[0].country_id = null
+                this.form.agents = [{
+                    country_id: null,
+                    supervisor_id: null,
+                    name:'',
+                    email:'',
+                    type:'',
+                    agent_mobile_country_id:'',
+                    agent_mobile:'',
+                    contact_person:'',
+                    contact_number_country_id:'',
+                    contact_number:''
+                }]
+
                 this.saveData = true
 
             } catch (err) {
