@@ -8,17 +8,17 @@ class Region extends Model
 {
    protected $guarded = ['id'];
 
-   public function regionCountries()
+   public function region_countries()
    {
       return $this->hasMany(RegionsCountry::class);
    }
 
-   public function regionalSuperVisorSettings()
+   public function supervisor_settings()
    {
       return $this->hasMany(RegionalSupervisorSetting::class);
    }
 
-   public function addedBy()
+   public function added_by()
    {
       return $this->belongsTo(User::class, 'added_by', 'id');
    }

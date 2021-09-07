@@ -16,38 +16,41 @@
                     </div>
                 </div>
             </div>
-            <div class="card-body">
+            <div class="card-body new-agent-form">
 
-                <div class="form-row new-agent-form mt-1" v-for="(row, index) in form.agents" :key="index">
+                <div class="form-row mt-1" v-for="(row, index) in form.agents" :key="index">
                     <div class="col">
-                        <treeselect :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
+                        <treeselect v-model="row.country_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
                     </div>
-                    <div class="col">
+                    <!-- <div class="col">
                         <select name="" id="" class="form-control">
                             <option value="">Select Supervisor</option>
                         </select>
-                    </div>
+                    </div> -->
                     <div class="col-2">
-                        <input type="text" class="form-control" placeholder="Agent Name">
+                        <input v-model="row.name" type="text" class="form-control" placeholder="Agent Name">
                     </div>
                     <div class="col">
-                        <input type="text" class="form-control" placeholder="Agent Email">
+                        <input v-model="row.email" type="email" class="form-control" placeholder="Agent Email">
                     </div>
                     <div class="col">
-                        <input type="text" class="form-control" placeholder="Agent Mobile">
+                        <input v-model="row.agent_mobile" type="text" class="form-control" placeholder="Agent Mobile">
                     </div>
                     <div class="col">
-                        <input type="text" class="form-control" placeholder="Contact Person">
+                        <input v-model="row.contact_person" type="text" class="form-control" placeholder="Contact Person">
                     </div>
                     <div class="col">
-                        <input type="text" class="form-control" placeholder="Contact Mobile">
+                        <input v-model="row.contact_number" type="text" class="form-control" placeholder="Contact Mobile">
                     </div>
                     <div class="col-1 text-right">
                         <button class="btn btn-block btn-outline-primary waves-effect" type="button" data-repeater-create="" v-on:click="add_agent_form_row()">
                             <i data-feather='plus'></i>
                         </button>
                     </div>
+                    
                 </div>
+                <button type="button" class="btn btn-primary mt-1" v-if="saveData" @click.prevent="insertFormData()">Save</button>
+                <button type="button" class="btn btn-primary mt-1" v-if="!saveData" @click.prevent="updateFormData()">Update</button>
 
             </div>
         </div>
@@ -68,36 +71,98 @@ export default {
     },
     data:()=>{
         return {
+            saveData: true,
             form:{
                 agents:[{
                     country_id: null,
                     supervisor_id: null,
-                    agent_name:'',
-                    agent_email:'',
+                    name:'',
+                    email:'',
+                    type:'',
+                    agent_mobile_country_id:'',
                     agent_mobile:'',
                     contact_person:'',
-                    contact_person_mobile:''
+                    contact_number_country_id:'',
+                    contact_number:''
                 }]
+            },
+            row: {
+                country_id: null,
+                supervisor_id: null,
+                name:'',
+                email:'',
+                type:'',
+                agent_mobile_country_id:'',
+                agent_mobile:'',
+                contact_person:'',
+                contact_number_country_id:'',
+                contact_number:''
             }
         }
+    },
+    created () {
+        this.setup_urls();
     },
     methods:{
         agent_form_row: ()=>{
             return {
                 country_id: null,
                 supervisor_id: null,
-                agent_name:'',
-                agent_email:'',
+                name:'',
+                email:'',
+                type:'',
+                agent_mobile_country_id:'',
                 agent_mobile:'',
                 contact_person:'',
-                contact_person_mobile:''
+                contact_number_country_id:'',
+                contact_number:''
             }
         },
         add_agent_form_row: function(){
             var ref=this;
             ref.form.agents.push(ref.agent_form_row());
             feather.replace();
-        }
+        },
+        insertFormData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            console.log('ref.form.agents', ref.form.agents)
+            console.log('ref.row', ref.row)
+            try {
+                var formData = {
+                    agents: ref.form.agents
+                }
+                ref.wait_me('.new-agent-form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_agency'), formData);
+                ref.alert(res.msg);
+                this.agent_form_row()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.new-agent-form', 'hide');
+            }
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agency'), ref.form.agents);
+                ref.alert(res.msg);
+                this.ref.form.agents.reset()
+                this.saveData = true
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        editData: function (item) {
+            this.saveData = false
+
+            this.form.regional_supervisor = item
+        },
     },
     computed:{
         store_countries: function(){

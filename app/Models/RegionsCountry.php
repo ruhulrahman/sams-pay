@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class RegionsCountry extends Model
 {
+   protected $with = 'country';
    protected $guarded = ['id'];
 
    public function region()
@@ -15,10 +16,10 @@ class RegionsCountry extends Model
 
    public function country()
    {
-      return $this->belongsTo(Country::class);
+      return $this->belongsTo(Country::class)->select('id', 'name');
    }
 
-   public function addedBy()
+   public function added_by()
    {
       return $this->belongsTo(User::class, 'added_by', 'id');
    }

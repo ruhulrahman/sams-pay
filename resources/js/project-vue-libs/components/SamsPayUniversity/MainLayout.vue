@@ -433,15 +433,15 @@ export default{
                                 icon:'percent',
                                 url:''
                             },{
-                                id:'add_region',
-                                label:'Add Region',
-                                icon:'percent',
-                                url:'/settings/add-region'
-                            },{
                                 id:'region_list',
-                                label:'Region list',
+                                label:'Region List',
                                 icon:'percent',
                                 url:'/settings/region-list'
+                            },{
+                                id:'regional_supervisor_list',
+                                label:'Regional Supervisor List',
+                                icon:'percent',
+                                url:'/settings/regional-supervisor-list'
                             }
                         ]
                     }

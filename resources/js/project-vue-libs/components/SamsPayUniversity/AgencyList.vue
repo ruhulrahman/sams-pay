@@ -21,8 +21,10 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
+                                <th>Sl. No.</th>
                                 <th>Supervisor</th>
-                                <th>Name &#38; Country</th>
+                                <th>Name</th>
+                                <th>Country</th>
                                 <th>Email / Mobile</th>
                                 <th>Contact Person / Mobile</th>
                                 <th>Member Students</th>
@@ -30,6 +32,30 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
+                        <tbody v-if="agencyList.length > 0">
+                            <tr v-for="(item, index) in agencyList" :key="index">
+                                <td v-html="index + 1"></td>
+                                <td v-html="item.user_name"></td>
+                                <td v-html="item.name"></td>
+                                <td v-html="item.country_name"></td>
+                                <td>
+                                    <span v-html="item.email"></span><br>
+                                    <span class="badge badge-primary" v-html="item.agent_mobile"></span>
+                                </td>
+                                <td>
+                                    <span v-html="item.contact_person"></span><br>
+                                    <span class="badge badge-primary" v-html="item.contact_number"></span>
+                                </td>
+                                <td>Membered</td>
+                                <td>{{  item.status == 1 ? 'Active' : 'Deactive' }}</td>
+                                <td><button class="btn btn-info" @click="editRegionalSupervisorData(item)">Edit</button></td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <td colspan="8" class="text-danger text-center">Data not found!</td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -59,13 +85,49 @@ export default{
         return {
             flag:{
                 show_agent_form:false
-            }
+            },
+            agencyList: []
         };
+    },
+    computed: {
+        store_countries: function(){
+            
+            return this.$store.state.site.countries
+
+        },
+        treeselect_countries: function(){
+            return this.store_countries.map(each=>{
+                    return {
+                        id: each.id,
+                        label: each.name
+                    }
+                });
+        }
+    },
+    created () {
+        this.setup_urls();
+        this.getRegionalSupervisorList();
     },
     methods:{
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
-        }
+        },
+        getRegionalSupervisorList: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.agency-list');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'));
+                this.agencyList = res.data.agencyList
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.agency-list', 'hide');
+            }
+        },
     },
     mounted: function(){
         feather.replace();

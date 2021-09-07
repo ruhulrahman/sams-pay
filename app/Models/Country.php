@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Country extends Model
 {
-    public function regionCountries()
+    public function region_countries()
     {
        return $this->hasMany(RegionsCountry::class);
     }
