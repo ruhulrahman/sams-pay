@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 
 class AjaxController extends Controller{
@@ -52,12 +53,6 @@ class AjaxController extends Controller{
 			]);
 
 		} else if($name=="get_agency_list"){
-			// $agencyList = DB::table('agent_companies')
-			// 				->join('countries', 'agent_companies.country_id', '=', 'countries.id')
-			// 				->join('regional_supervisor_settings', 'agent_companies.supervisor_id', '=', 'regional_supervisor_settings.id')
-			// 				->join('users', 'regional_supervisor_settings.uni_user_id', '=', 'users.id')
-			// 				->select('agent_companies.*', 'countries.name as country_name', 'users.name as user_name', 'users.id as user_id')
-			// 				->get();
 			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
 
 			return res_msg('University users data list', 200, [
@@ -198,16 +193,18 @@ class AjaxController extends Controller{
 				'agents.*.country_id'=>'required',
 				'agents.*.name'=>'required',
 				'agents.*.email'=>'required|email',
-				'agents.*.agent_mobile'=>'required',
+				'agents.*.agent_mobile'=>'required|numeric',
 				'agents.*.contact_person'=>'required',
-				'agents.*.contact_number'=>'required',
+				'agents.*.contact_number'=>'required|numeric',
 			],[
 				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
-				'agents.*.name.required' => 'Please fill the name filed.',
-				'agents.*.email.required' => 'Please fill the email filed.',
-				'agents.*.agent_mobile.required' => 'Please fill the agent mobile filed.',
-				'agents.*.contact_person.required' => 'Please fill the contact person filed.',
-				'agents.*.contact_number.required' => 'Please fill the contact number filed.',
+				'agents.*.name.required' => 'Please fill the name field.',
+				'agents.*.email.required' => 'Please fill the email field.',
+				'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
+				'agents.*.contact_person.required' => 'Please fill the contact person field.',
+				'agents.*.contact_number.required' => 'Please fill the contact number field.',
+				'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
+				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
 			]);
 	  
 			if($validator->fails()){
@@ -232,6 +229,22 @@ class AjaxController extends Controller{
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
+			}
+
+			return res_msg('Regional Supervisor created successfully!');
+
+		} else if ($name=="mulitiple_agent_file_upload") {
+			info($req->all());
+
+			$validator= Validator::make($req->all(), [
+				'file'=>'required|mimes:xlsx',
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
 			}
 
 			return res_msg('Regional Supervisor created successfully!');

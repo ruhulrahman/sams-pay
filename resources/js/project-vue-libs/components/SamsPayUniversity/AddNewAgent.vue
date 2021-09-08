@@ -43,14 +43,18 @@
                         <input v-model="row.contact_number" type="text" class="form-control" placeholder="Contact Mobile">
                     </div>
                     <div class="col-1 text-right">
-                        <button class="btn btn-block btn-outline-primary waves-effect" type="button" data-repeater-create="" v-on:click="add_agent_form_row()">
-                            <i data-feather='plus'></i>
+                        <button class="btn btn-outline-danger waves-effect" type="button" data-repeater-create="" v-on:click="remove_agent_form_row(index)">
+                            x
                         </button>
                     </div>
                     
                 </div>
-                <button type="button" class="btn btn-primary mt-1" v-if="saveData" @click.prevent="insertFormData()">Save</button>
-                <button type="button" class="btn btn-primary mt-1" v-if="!saveData" @click.prevent="updateFormData()">Update</button>
+                <button class="btn btn-outline-primary waves-effect mt-1" type="button" data-repeater-create="" v-on:click="add_agent_form_row()">
+                    <i data-feather='plus'></i>
+                    <span>Add New</span>
+                </button>
+                <button type="button" class="btn btn-success pull-right mt-1" v-if="saveData" @click.prevent="insertFormData()">Save</button>
+                <button type="button" class="btn btn-success  pull-right mt-1" v-if="!saveData" @click.prevent="updateFormData()">Update</button>
 
             </div>
         </div>
@@ -62,6 +66,7 @@
 import MainLayout from './MainLayout.vue';
 import Treeselect from '@riophae/vue-treeselect';
 import feather from 'feather-icons';
+import swal from 'bootstrap-sweetalert';
 
 export default {
     name: 'AddNewAgent',
@@ -122,6 +127,25 @@ export default {
             var ref=this;
             ref.form.agents.push(ref.agent_form_row());
             feather.replace();
+        },
+        remove_agent_form_row: function (index) {
+
+            swal({
+                title: "Are you sure?",
+                text: "Press Yes to confirm or Cancel",
+                type: "warning",
+                showCancelButton: true,
+                cancelButtonClass: "btn-light",
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+            }, (isConfirm)=>{
+
+                if(!isConfirm) return;
+                this.form.agents.splice(index, 1);
+                
+
+            });
         },
         insertFormData: async function () {
             var ref=this;
