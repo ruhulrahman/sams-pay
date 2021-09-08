@@ -29,11 +29,20 @@
                                     </a>
                                 </div>
                                 <div class="card-body">
-                                    <button id="clear-dropzone" class="btn btn-outline-primary mb-1">
+                                    <button @click="clearDropzone()" id="clear-dropzone" class="btn btn-outline-primary mb-1">
                                         <i data-feather="trash" class="mr-25"></i>
                                         <span class="align-middle">Clear Dropzone</span>
                                     </button>
-                                    <vue-dropzone :uploadMultiple=false :duplicateCheck=false class="dropzone dropzone-area" id="dpz-remove-all-thumb" :useCustomSlot=true :options="dropzoneOptions">
+                                    <vue-dropzone 
+                                        class="dropzone dropzone-area"
+                                        id="dpz-remove-all-thumb"
+                                        @vdropzone-success="vsuccess"
+                                        @vdropzone-error="verror"
+                                        :uploadMultiple=false
+                                        :duplicateCheck=false
+                                        :useCustomSlot=true
+                                        :options="dropzoneOptions"
+                                        >
                                         <div class="dropzone-custom-content">
                                             <h1 class="dropzone-custom-title text-primary">Drop files here or click to upload.</h1>
                                         </div>
@@ -56,6 +65,7 @@ import 'vue2-dropzone/dist/vue2Dropzone.min.css'
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 // import Treeselect from '@riophae/vue-treeselect';
+import swal from 'bootstrap-sweetalert';
 
 export default{
     name: 'RegionList',
@@ -70,21 +80,15 @@ export default{
             flag:{
                 show_add_region_form:false
             },
-            form: {
-                region: {
-                    id: '',
-                    title: '',
-                    country_ids: []
-                }
-            },
+            success: false,
         };
     },
     computed: {
         dropzoneOptions: function () {
             var ref = this;
             const dropzoneOptions = {
-                // url: 'https://httpbin.org/post',
                 url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
+                // url: ref.url('api/v1/university/ajax/agent_file_upload_data'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
                 multipleUpload: false,
@@ -116,6 +120,23 @@ export default{
         this.getRegionList();
     },
     methods:{
+        vsuccess: function (file, response) {
+            // this.alert(response.msg);
+            // swal({
+            //     position: 'top-end',
+            //     icon: 'success',
+            //     title: response.msg,
+            //     showConfirmButton: false,
+            //     timer: 1500
+            // })
+            swal(response.msg, "", "success")
+        },
+        verror: function (file, response) {
+            swal(response.msg, "", "danger")
+        },
+        clearDropzone: function () {
+            this.dropzoneOptions.removeAllFiles()
+        },
         toggle_add_region_form: function(){
             this.flag.show_add_region_form = !this.flag.show_add_region_form ;
         },

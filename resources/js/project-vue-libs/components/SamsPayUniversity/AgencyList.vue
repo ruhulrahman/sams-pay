@@ -41,11 +41,11 @@
                                 <td v-html="item.country.name"></td>
                                 <td>
                                     <span v-html="item.email"></span><br>
-                                    <span class="badge badge-primary" v-html="'+' + item.agent_mobile_country_id + item.agent_mobile"></span>
+                                    <span class="badge badge-primary" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.contact_person"></span><br>
-                                    <span class="badge badge-primary" v-html="'+' + item.contact_number_country_id + item.contact_number"></span>
+                                    <span class="badge badge-primary" v-html="'+' + item.country.calling_code + item.contact_number"></span>
                                 </td>
                                 <td>Membered</td>
                                 <td>{{  item.status == 1 ? 'Active' : 'Deactive' }}</td>
