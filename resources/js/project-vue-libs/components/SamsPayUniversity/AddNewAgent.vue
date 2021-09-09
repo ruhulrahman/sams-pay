@@ -1,0 +1,208 @@
+<template>
+<section class="add-new-agency">
+    <main-layout>
+        <div class="card">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>Add Agency</h3>
+                    </div>
+                    <div class="col-6 text-right">
+                        <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-multiple-agent">
+                            <i data-feather="plus-square"></i>
+                            Add Multiple Agent
+                        </router-link>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body new-agent-form">
+
+                <div class="form-row mt-1" v-for="(row, index) in form.agents" :key="index">
+                    <div class="col">
+                        <treeselect v-model="row.country_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <!-- <div class="col">
+                        <select name="" id="" class="form-control">
+                            <option value="">Select Supervisor</option>
+                        </select>
+                    </div> -->
+                    <div class="col-2">
+                        <input v-model="row.name" type="text" class="form-control" placeholder="Agent Name">
+                    </div>
+                    <div class="col">
+                        <input v-model="row.email" type="email" class="form-control" placeholder="Agent Email">
+                    </div>
+                    <div class="col">
+                        <input v-model="row.agent_mobile" type="text" class="form-control" placeholder="Agent Mobile">
+                    </div>
+                    <div class="col">
+                        <input v-model="row.contact_person" type="text" class="form-control" placeholder="Contact Person">
+                    </div>
+                    <div class="col">
+                        <input v-model="row.contact_number" type="text" class="form-control" placeholder="Contact Mobile">
+                    </div>
+                    <div class="col-1 text-right">
+                        <button class="btn btn-outline-danger waves-effect" type="button" data-repeater-create="" v-on:click="remove_agent_form_row(index)">
+                            x
+                        </button>
+                    </div>
+                    
+                </div>
+                <button class="btn btn-outline-primary waves-effect mt-1" type="button" data-repeater-create="" v-on:click="add_agent_form_row()">
+                    <i data-feather='plus'></i>
+                    <span>Add New</span>
+                </button>
+                <button type="button" class="btn btn-success pull-right mt-1" v-if="saveData" @click.prevent="insertFormData()">Save</button>
+                <button type="button" class="btn btn-success  pull-right mt-1" v-if="!saveData" @click.prevent="updateFormData()">Update</button>
+
+            </div>
+        </div>
+    </main-layout>
+</section>
+</template>
+
+<script>
+import MainLayout from './MainLayout.vue';
+import Treeselect from '@riophae/vue-treeselect';
+import feather from 'feather-icons';
+import swal from 'bootstrap-sweetalert';
+
+export default {
+    name: 'AddNewAgent',
+    components:{
+        MainLayout,
+        Treeselect
+    },
+    data:()=>{
+        return {
+            saveData: true,
+            form:{
+                agents: [{
+                    country_id: null,
+                    supervisor_id: null,
+                    name:'',
+                    email:'',
+                    type:'',
+                    agent_mobile_country_id:'',
+                    agent_mobile:'',
+                    contact_person:'',
+                    contact_number_country_id:'',
+                    contact_number:''
+                }]
+            },
+            row: [{
+                country_id: null,
+                supervisor_id: null,
+                name:'',
+                email:'',
+                type:'',
+                agent_mobile_country_id:'',
+                agent_mobile:'',
+                contact_person:'',
+                contact_number_country_id:'',
+                contact_number:''
+            }]
+        }
+    },
+    created () {
+        this.setup_urls();
+    },
+    methods:{
+        agent_form_row: ()=>{
+            return {
+                country_id: null,
+                supervisor_id: null,
+                name:'',
+                email:'',
+                type:'',
+                agent_mobile_country_id:'',
+                agent_mobile:'',
+                contact_person:'',
+                contact_number_country_id:'',
+                contact_number:''
+            }
+        },
+        add_agent_form_row: function(){
+            var ref=this;
+            ref.form.agents.push(ref.agent_form_row());
+            feather.replace();
+        },
+        remove_agent_form_row: function (index) {
+
+            swal({
+                title: "Are you sure?",
+                text: "Press Yes to confirm or Cancel",
+                type: "warning",
+                showCancelButton: true,
+                cancelButtonClass: "btn-light",
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+            }, (isConfirm)=>{
+
+                if(!isConfirm) return;
+                this.form.agents.splice(index, 1);
+                
+
+            });
+        },
+        insertFormData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            
+            try {
+                var formData = {
+                    agents: ref.form.agents
+                }
+                ref.wait_me('.new-agent-form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_agency'), formData);
+                ref.alert(res.msg);
+                // ref.form.agents = this.row
+                this.$router.push('/agency-list')
+                this.agent_form_row()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.new-agent-form', 'hide');
+            }
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agency'), ref.form.agents);
+                ref.alert(res.msg);
+                ref.form.agents = []
+                this.saveData = true
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        editData: function (item) {
+            this.saveData = false
+
+            this.form.regional_supervisor = item
+        },
+    },
+    computed:{
+        store_countries: function(){
+
+            return this.$store.state.site.countries
+
+        },
+        treeselect_countries: function(){
+            return this.store_countries.map(each=>{
+                return {
+                    id: each.id,
+                    label: each.name
+                }
+            });
+        }
+    }
+}
+</script>

@@ -42,13 +42,14 @@ export default{
 .sidebar-form{
   /* float: right; */
   height: 100%;
-  width: 345px;
+  width: 360px;
   position: fixed;
-  top: 76px;
+  top: 63px;
   right: 0px;
   background-color: #f1f1f1;
   /* padding: 8px; */
   /* border: 0.5px solid #666; */
+  z-index: 9999;
 }
 
 .sidebar-form >.sidebar-form-body{
