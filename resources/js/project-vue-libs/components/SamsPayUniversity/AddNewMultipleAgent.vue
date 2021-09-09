@@ -34,6 +34,7 @@
                                         <span class="align-middle">Clear Dropzone</span>
                                     </button>
                                     <vue-dropzone 
+                                        ref="agent_list_upload_dropzone"
                                         class="dropzone dropzone-area"
                                         id="dpz-remove-all-thumb"
                                         @vdropzone-success="vsuccess"
@@ -41,7 +42,7 @@
                                         :uploadMultiple=false
                                         :duplicateCheck=false
                                         :useCustomSlot=true
-                                        :options="dropzoneOptions"
+                                        :options="dropzone_configs"
                                         >
                                         <div class="dropzone-custom-content">
                                             <h1 class="dropzone-custom-title text-primary">Drop files here or click to upload.</h1>
@@ -127,27 +128,11 @@ export default{
             saveData: true,
             excelFileImported: false,
             success: false,
-            importedList: []
+            importedList: [],
+            dropzone_configs: {}
         };
     },
     computed: {
-        dropzoneOptions: function () {
-            var ref = this;
-            const dropzoneOptions = {
-                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
-                // url: ref.url('api/v1/university/ajax/agent_file_upload_data'),
-                thumbnailWidth: 200,
-                addRemoveLinks: true,
-                multipleUpload: false,
-                maxFiles: 1,
-                acceptedFiles: '.xls,.xlsx',
-                headers: {
-                    'Authorization': 'Bearer '+ localStorage.getItem('api_token'),
-                    'Access-Control-Allow-Origin': '*'
-                }
-            }
-            return dropzoneOptions
-        },
         store_countries: function(){
             
             return this.$store.state.site.countries
@@ -165,8 +150,25 @@ export default{
     created () {
         this.setup_urls();
         this.getRegionList();
+        this.dropzoneOptions()
     },
     methods:{
+        dropzoneOptions: function () {
+            var ref = this;
+            ref.dropzone_configs = {
+                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
+                // url: ref.url('api/v1/university/ajax/agent_file_upload_data'),
+                thumbnailWidth: 200,
+                addRemoveLinks: true,
+                multipleUpload: false,
+                maxFiles: 1,
+                acceptedFiles: '.xls,.xlsx',
+                headers: {
+                    'Authorization': 'Bearer '+ localStorage.getItem('api_token'),
+                    'Access-Control-Allow-Origin': '*'
+                }
+            }
+        },
         deleteItem: function (index) {
             swal({
                 title: "Are you sure?",
@@ -186,23 +188,16 @@ export default{
             });
         },
         vsuccess: function (file, response) {
-            // this.alert(response.msg);
-            // swal({
-            //     position: 'top-end',
-            //     icon: 'success',
-            //     title: response.msg,
-            //     showConfirmButton: false,
-            //     timer: 1500
-            // })
             // swal(response.msg, "", "success")
-            this.importedList = response.data.imported_list
-            this.excelFileImported = true
+            this.importedList = response.data.imported_list;
+            this.excelFileImported = true;
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
         },
         verror: function (file, response) {
             swal(response.msg, "", "danger")
         },
         clearDropzone: function () {
-            this.dropzoneOptions.removeAllFiles()
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
         },
         regionCountry (region) {
             const countryList = region.region_countries.map(item => {
