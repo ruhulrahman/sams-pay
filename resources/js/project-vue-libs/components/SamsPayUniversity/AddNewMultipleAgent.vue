@@ -87,7 +87,7 @@
                                                         <span class="badge badge-primary" v-html="'+' + item.calling_code + item.contact_number"></span>
                                                     </td>
                                                     <td>
-                                                        <button @click="deleteItem(index)" class="btn btn-outline-danger">
+                                                        <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
                                                             <i title="Delete" class="fa fa-trash" aria-hidden="true"></i>
                                                         </button>
                                                     </td>
