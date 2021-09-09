@@ -112,8 +112,8 @@ export default {
         });
 
         ref.$store.commit('siteInfo', {
-          key: 'uni_user',
-          val: res.data.auth_user.uni_user
+          key: 'university',
+          val: res.data.auth_user.university
         });
 
         ref.$store.commit('siteInfo', {
@@ -159,6 +159,7 @@ export default {
 @import "~bootstrap-sweetalert/dist/sweetalert.css";
 @import "~@riophae/vue-treeselect/dist/vue-treeselect.css";
 @import "https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css";
+@import "~bootstrap-vue/dist/bootstrap-vue.css";
 
 .hand{
    cursor: pointer;

@@ -75,7 +75,8 @@ class AjaxController extends Controller{
 		$auth_user = $req->user();
 		$carbon = new Carbon;
 
-		if ($name=="add_region") {
+		if($name=="add_region"){
+
 			$validator=\Validator::make($req->all(), [
 				'title'=>'required|unique:regions',
 				'country_ids'=>'required|array',
@@ -108,7 +109,8 @@ class AjaxController extends Controller{
 
 			return res_msg('Region created successfully!');
 
-		} else if ($name=="update_region") {
+		}elseif($name=="update_region"){
+
 			$validator=\Validator::make($req->all(), [
 				'title'=>'required',
 				// 'title'=>'required|unique:regions',
@@ -145,7 +147,8 @@ class AjaxController extends Controller{
 
 			return res_msg('Region updated successfully!');
 
-		} else if ($name=="add_regional_supervisor") {
+		}elseif($name=="add_regional_supervisor"){
+
 			$validator=\Validator::make($req->all(), [
 				'region_id'=>'required',
 				'uni_user_id'=>'required',
@@ -167,7 +170,8 @@ class AjaxController extends Controller{
 
 			return res_msg('Regional Supervisor created successfully!');
 
-		} else if ($name=="update_regional_supervisor") {
+		}elseif($name=="update_regional_supervisor"){
+
 			$validator=\Validator::make($req->all(), [
 				'region_id'=>'required',
 				'uni_user_id'=>'required',
@@ -191,7 +195,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Regional Supervisor updated successfully!');
 
-		} else if ($name=="add_agency") {
+		}elseif($name=="add_agency"){
 
 			$validator= Validator::make($req->all(), [
 				'agents'=>'required|array',
@@ -235,6 +239,104 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Regional Supervisor created successfully!');
+
+		}elseif($name=="send_invitation_emails"){
+
+			$validator= Validator::make($req->all(), [
+				'checked_all'=>'required',
+				'agent_ids'=>'required|array'
+			],[
+				'agent_ids.required'=>'Please select at least one agency.'
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			//info($req->all());
+			//return res_msg('Working...', 403);
+
+			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+
+			if(empty($batchmail_api_token)){
+			  return res_msg('Batch email api credential is missing.', 403);
+			}else{
+			  $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
+			}
+
+			$uni=$auth_user->university;
+			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Agent signup invitation!";
+			$date_time=now()->toDateTimeString();
+	  
+			$test_email=env(
+			  'BATCH_TEST_EMAIL',
+			  'asraful3161@gmail.com'
+			);
+
+			if($req->checked_all=='true'){
+				$qb=new \App\Models\AgentCompany;
+			}else{
+				$qb=model('AgentCompany')::whereIn('id', $req->agent_ids);
+			}
+
+			$qb->select('id', 'name', 'email');
+
+			$expire_at=now()->addDays(30)->toDateTimeString();
+			$added_by=$auth_user->id;
+
+			$data_array=[];
+			$mail_array=[];
+
+			foreach($qb->cursor() as $key=>$row){
+
+				array_push($data_array, [
+				  'university_id'=>$uni->id,
+				  'agent_company_id'=>$row->id,
+				  'expire_at'=>$expire_at,
+				  'status'=>'sent',
+				  'added_by'=>$added_by,
+				  'created_at'=>$date_time
+				]);
+	  
+				if($test_email===FALSE){
+					$to_name=$row->name;
+				  	$to_email=$row->email;
+				}else{
+	  
+				  if($key > 1) continue;
+				  $to_name=$test_email;
+				  $to_email=$test_email;
+	  
+				}
+	  
+				$html_body=$mail_view->with([
+				  'to_name'=>$to_name
+				])->render();
+	  
+				array_push($mail_array, [
+				  'To'=>$to_email,
+				  'Subject'=>$subject,
+				  'HtmlBody'=>$html_body,
+				  'From'=>$mail_from,
+				  'MessageStream'=>'batch-email'
+				]);
+	  
+			}
+
+			$collect_mail_array=collect($mail_array);
+
+			foreach($collect_mail_array->chunk(400) as $chunk){
+			  $postmark_client->sendEmailBatch($chunk->toArray());
+			}
+
+			model('AgentInvitation')::insert($data_array);
+			return res_msg('Invitation email sent to selected agents.');
 
 		}
 		
