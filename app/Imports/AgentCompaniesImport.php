@@ -16,6 +16,8 @@ use Maatwebsite\Excel\Concerns\WithBatchInserts;
 class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithHeadingRow, WithChunkReading, WithBatchInserts
 {
     use Importable, RemembersRowNumber;
+    private $imported_list = [];
+    private $matchEmailRows = [];
     /**
     * @param array $row
     *
@@ -23,11 +25,15 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
     */
     public function model(array $row)
     {
+        $now = now()->toDateTimeString();
+
+        $matchEmailRows = AgentCompany::where('email', $row['email'])->first();
+
         $country = model('Country')::where('name', $row['country_name'])->first();
         $regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
         $supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
 
-        return new AgentCompany([
+        $insertArray = [
             'country_id' => $country->id,
             'supervisor_id' => $supervisor->id,
             'agent_mobile_country_id' => $country->id,
@@ -37,8 +43,26 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
             'agent_mobile' => $row['agent_mobile'],
             'contact_person' => $row['contact_person'],
             'contact_number' => $row['contact_number'],
-            'created_at' => Carbon::now()
-        ]);
+            'created_at' => $now,
+            'duplicate_item' => $matchEmailRows ? 1 : 0,
+            'country_name' => $country->name,
+            'calling_code' => $country->calling_code,
+        ];
+
+        array_push($this->imported_list, $insertArray);
+
+        // foreach($insertArray as $item) {
+        //     $matchEmailRows = AgentCompany::where('email', $item['email'])->first();
+        // }
+
+        // array_push($this->duplicate_list, $$matchEmailRows);
+
+        // return new AgentCompany($insertArray);
+    }
+
+    public function getImportedRows()
+    {
+        return $this->imported_list;
     }
 
     public function onError(\Throwable $e)
@@ -48,11 +72,11 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
 
     public function batchSize(): int
     {
-        return 1000;
+        return 100;
     }
 
     public function chunkSize(): int
     {
-        return 1000;
+        return 100;
     }
 }

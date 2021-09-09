@@ -218,7 +218,6 @@ class AjaxController extends Controller
 					'supervisor_id' => $supervisor->id,
 					'name' => $agent['name'],
 					'email' => $agent['email'],
-					'status' => 1,
 					// 'agent_mobile_country_id' => $country->calling_code,
 					'agent_mobile_country_id' => $country->id,
 					'agent_mobile' => $agent['agent_mobile'],
@@ -246,10 +245,14 @@ class AjaxController extends Controller
 			$file = $req->file('file');
 
 			// Excel::import(new AgentCompaniesImport, $file);
-			$insertedData = (new AgentCompaniesImport)->import($file);
+			$agentCompanies = new AgentCompaniesImport;
+
+			$agentCompanies->import($file);
+
+			// info($agentCompanies->getImportedRows());
 
 			return res_msg('Excel file imported successfully!', 201, [
-				'insertedData' => $insertedData
+				'imported_list' => $agentCompanies->getImportedRows(),
 			]);
 
 		} else if ($name == "agent_file_upload_data") {
@@ -267,7 +270,78 @@ class AjaxController extends Controller
 			$file = $req->file('file');
 
 			$path = $file->getPathname();
-			$data = Excel::import();
+			$data = Excel::load($file)->get();
+			$email_exists_data = array();
+			$insert_data = array();
+
+			if ($data->count() > 0) {
+				foreach ($data->unique('email')->toArray() as $key => $row) {
+						$email = $row['email'];
+						if (empty($row['email'])) {
+							$email = $row['agent_mobile'] . '@gmail.com';
+						}
+
+						$country = model('Country')::where('name', $row[0])->first();
+						$regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
+						$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+
+						$email_exists = model('AgentCompany')::where(
+							'email',
+							$email
+						)->whereNull(
+							'deleted_at'
+						)->exists();
+
+						if ($email_exists) {
+							$email_exists_data[] = array(
+								'email'  => $email,
+								'agent_mobile'   => $row['agent_mobile']
+							);
+						} else {
+							$insert_data[] = array(
+								'country_id' => $country->id,
+								'supervisor_id' => $supervisor->id,
+								'agent_mobile_country_id' => $country->id,
+								'contact_number_country_id' => $country->id,
+								'name' => $row['name'],
+								'email' => $row['email'],
+								'agent_mobile' => $row['agent_mobile'],
+								'contact_person' => $row['contact_person'],
+								'contact_number' => $row['contact_number'],
+								'created_at' => Carbon::now()
+							);
+						}
+				}
+			}
+
+			if (!empty($insert_data)) {
+				if (count($insert_data) > 102) {
+					return res_msg('Maximum data insert 100 rows');
+				}
+			}
+
+			$insert_data = array();
+
+			return res_msg('Excel importated successfully!', 201, [
+				'insert_data' => $insert_data,
+				'email_exists_data' => $email_exists_data,
+			]);
+		} else if ($name == "add_agency_imported_data") {
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			$path = $file->getPathname();
+			$data = Excel::load($file)->get();
 			$email_exists_data = array();
 			$insert_data = array();
 
