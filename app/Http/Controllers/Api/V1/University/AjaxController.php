@@ -56,6 +56,36 @@ class AjaxController extends Controller
 			return res_msg('University users data list', 200, [
 				'agencyList' => $agencyList
 			]);
+		} else if ($name == "get_university_list") {
+			$list = model('University')::all();
+
+			return res_msg('University data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_course_level_list") {
+			$list = model('CourseLevel')::where('status', 1)->get();
+
+			return res_msg('Course level data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_university_course_level_list") {
+			$list = model('UniversityCourseLevel')::with('university', 'course_level')->get();
+
+			return res_msg('University course level data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_university_intake_list") {
+			$list = model('UniversityIntake')::with('university')->get();
+
+			return res_msg('University intake data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_intake_data") {
+			$list = model('UniversityIntake')::find($req->id)->delete();
+
+			return res_msg('University intake data deleted successfully', 200, [
+				'list' => $list
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -255,6 +285,117 @@ class AjaxController extends Controller
 				'imported_list' => $agentCompanies->getImportedRows(),
 			]);
 
+		} else if ($name == "add_university_course_level") {
+
+			$validator = Validator::make($req->all(), [
+				'university_id' => 'required',
+				'course_level_id' => 'required',
+			], [
+				'university_id.required' => 'Please select university from dropdowns.',
+				'course_level_id.required' => 'Please select course from dropdowns.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('UniversityCourseLevel')::create([
+				'university_id' => $req->university_id,
+				'course_level_id' => $req->course_level_id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University course level created successfully!');
+		} else if ($name == "add_university_course_level") {
+
+			$validator = Validator::make($req->all(), [
+				'university_id' => 'required',
+				'course_level_id' => 'required',
+			], [
+				'university_id.required' => 'Please select university from dropdowns.',
+				'course_level_id.required' => 'Please select course from dropdowns.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
+
+			$UniversityCourseLevel->update([
+				'university_id' => $req->university_id,
+				'course_level_id' => $req->course_level_id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University course level updated successfully!');
+		} else if ($name == "add_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+			], [
+				'uni_id.required' => 'Please select university from dropdown.',
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('UniversityIntake')::create([
+				'uni_id' => $req->uni_id,
+				'name' => $req->name,
+				'intake_month' => $req->start_date,
+				'start_date' => $req->start_date,
+				'end_date' => $req->end_date,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University intake created successfully!');
+		} else if ($name == "update_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+			], [
+				'uni_id.required' => 'Please select university from dropdown.',
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$UniversityIntake = model('UniversityIntake')::find($req->id);
+			$UniversityIntake->update([
+				'uni_id' => $req->uni_id,
+				'name' => $req->name,
+				'intake_month' => $req->start_date,
+				'start_date' => $req->start_date,
+				'end_date' => $req->end_date,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University intake updated successfully!');
 		}elseif($name=="send_invitation_emails"){
 
 			$validator= Validator::make($req->all(), [

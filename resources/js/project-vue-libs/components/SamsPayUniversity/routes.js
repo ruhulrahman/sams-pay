@@ -3,10 +3,12 @@ import Login from './Login.vue';
 import Dashboard from './Dashboard.vue';
 import AgencyList from './AgencyList.vue';
 import AddNewAgent from './AddNewAgent.vue';
+import Intake from './Settings/Intake.vue';
 import AddNewMultipleAgent from './AddNewMultipleAgent.vue';
 // import AddRegion from './Settings/AddRegion.vue';
 import RegionList from './Settings/RegionList.vue';
 import RegionalSupervisor from './Settings/RegionalSupervisor.vue';
+import CourseLevel from './Settings/CourseLevel.vue';
 
 export default [
     {
@@ -36,5 +38,13 @@ export default [
       path: '/settings/regional-supervisor-list',
       component: RegionalSupervisor,
       name: 'RegionalSupervisor'
+    },{
+      path: '/settings/intake',
+      component: Intake,
+      name: 'Intake'
+    },{
+      path: '/settings/course-level',
+      component: CourseLevel,
+      name: 'CourseLevel'
     }
 ]
