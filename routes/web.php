@@ -23,3 +23,7 @@ Route::group([
 
 
 Route::get('/home', 'HomeController@index')->name('home');
+
+Route::get(
+    '/test-emails/{name}', 'HomeController@test_emails'
+)->name('test-emails');
