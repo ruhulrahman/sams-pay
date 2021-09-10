@@ -394,6 +394,13 @@ export default{
                         expand:false,
                         children: null
                     },{
+                        id:'Intake',
+                        label:'Intake',
+                        icon:'layers',
+                        url:'/intake',
+                        expand:false,
+                        children: null
+                    },{
                         id:'communication',
                         label:'Communication',
                         icon:'mail',
@@ -421,7 +428,7 @@ export default{
                                 id:'intake',
                                 label:'Intake',
                                 icon:'linkedin',
-                                url:''
+                                url:'/intake'
                             },{
                                 id:'currency',
                                 label:'Currency',

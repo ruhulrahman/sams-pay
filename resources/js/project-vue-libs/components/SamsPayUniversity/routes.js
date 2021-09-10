@@ -7,6 +7,7 @@ import AddNewMultipleAgent from './AddNewMultipleAgent.vue';
 // import AddRegion from './Settings/AddRegion.vue';
 import RegionList from './Settings/RegionList.vue';
 import RegionalSupervisor from './Settings/RegionalSupervisor.vue';
+import Intake from './Intake.vue';
 
 export default [
     {
@@ -36,5 +37,9 @@ export default [
       path: '/settings/regional-supervisor-list',
       component: RegionalSupervisor,
       name: 'RegionalSupervisor'
+    },{
+      path: '/intake',
+      component: Intake,
+      name: 'Intake'
     }
 ]
