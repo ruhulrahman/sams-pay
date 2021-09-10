@@ -45,7 +45,7 @@
                                 <th>Name / Country</th>
                                 <th>Email / Mobile</th>
                                 <th>Contact Person / Mobile</th>
-                                <th>#Students</th>
+                                <th>Enrolled</th>
                                 <th>Status</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -68,8 +68,25 @@
                                     <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
                                 </td>
                                 <td>
-                                    <span class="text-primary d-block" v-html="item.name"></span>
-                                    <span class="emp_post text-muted" v-html="item.country.name"></span>
+                                    <div class="d-flex justify-content-left align-items-center">
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar  bg-light-warning  mr-1">
+                                                <span class="avatar-content" v-html="limit_str(item.country.name, 4, '')"></span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <a href="app-user-view.html" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                                <span class="font-weight-bold" v-html="item.name"></span>
+                                            </a>
+                                            <small class="emp_post text-muted">
+                                                <span v-html="item.country.name"></span>  
+                                                <!-- ★
+                                                <span class="badge badge-pill badge-light-warning mr-1">A54320</span> -->
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <!-- <span class="text-primary d-block" v-html="item.name"></span>
+                                    <span class="emp_post text-muted" v-html="item.country.name"></span> -->
                                 </td>
                                 <td>
                                     <span class="d-block" v-html="item.email"></span>
@@ -81,14 +98,19 @@
                                 </td>
                                 <td class="text-center">0</td>
                                 <td>
-                                    <div class="btn-group">
+                                    <!-- <div class="btn-group">
                                         <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Approved </button>
                                         <div class="dropdown-menu" style="">
                                             <a class="dropdown-item" href="javascript:void(0);">Inactive</a>
                                             <a class="dropdown-item" href="javascript:void(0);">Pending</a>
                                             <a class="dropdown-item" href="javascript:void(0);">Approved</a>
                                         </div>
-                                    </div>
+                                    </div> -->
+                                    <b-dropdown size="sm" :text="agent_status(item).label" :variant="agent_status(item).btn_color">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in list.agent_statuses" :key="dropdown.id" v-on:click="agent_status_update_confirmation(item.id, dropdown.id)" :disabled="item.status==dropdown.id">
+                                            <span :class="dropdown.text_color" v-html="dropdown.label"></span>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
                                 </td>
                                 <td>
                                     <div class="custom-control custom-checkbox">
@@ -111,7 +133,7 @@
             </div>
         </div>
 
-        <b-modal class="pt-5" ref="invitation_confirmation">
+        <b-modal ref="invitation_confirmation">
             <template #modal-title>
                 <span class="text-danger">Invitation email confirmation</span>
             </template>
@@ -119,6 +141,17 @@
             <template #modal-footer>
                 <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.invitation_confirmation.hide()">No</button>
                 <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="send_invitation_email()">Yes</button>
+            </template>
+        </b-modal>
+
+        <b-modal ref="agent_status_confirmation">
+            <template #modal-title>
+                <span class="text-danger">Change Agent Status</span>
+            </template>
+            To confirm status change please press Yes or No to cancel.
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.agent_status_confirmation.hide()">No</button>
+                <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="update_agent_status()">Yes</button>
             </template>
         </b-modal>
 
@@ -133,12 +166,15 @@ import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
 
 import { BModal } from 'bootstrap-vue';
+import { BDropdown, BDropdownItem } from 'bootstrap-vue';
 
 export default{
     name: 'AgencyList',
     components:{
         MainLayout,
-        BModal
+        BModal,
+        BDropdown,
+        BDropdownItem
         //SidebarForm
     },
     data:()=>{
@@ -151,7 +187,29 @@ export default{
                 send_invitation:{
                     checked_all: false,
                     agent_ids:[]
+                },
+                agent_status_update:{
+                    agent_id:'',
+                    new_status: ''
                 }
+            },
+            list:{
+                agent_statuses:[{
+                    id: 'inactive',
+                    label: 'Inactive',
+                    btn_color: 'outline-danger',
+                    text_color: 'text-danger'
+                }, {
+                    id: 'pending',
+                    label: 'Pending',
+                    btn_color: 'outline-warning',
+                    text_color: 'text-warning'
+                },{
+                    id: 'approved',
+                    label: 'Approved',
+                    btn_color: 'outline-success',
+                    text_color: 'text-success'
+                }]
             }
         };
     },
@@ -215,6 +273,44 @@ export default{
                 ref.form.send_invitation.checked_all=false;
                 ref.form.send_invitation.agent_ids=[];
                 ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
+        agent_status: function(row){
+
+            var ref=this;
+            return ref.list.agent_statuses.find(each=>{
+                return each.id==row.status;
+            });
+
+        },
+        agent_status_update_confirmation: function(agent_id, new_status){
+            this.form.agent_status_update.agent_id=agent_id;
+            this.form.agent_status_update.new_status=new_status;
+            this.$refs.agent_status_confirmation.show();
+        },
+        update_agent_status: async function(){
+
+            this.$refs.agent_status_confirmation.hide();
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/update_agent_status');
+
+            try{
+
+                ref.wait_me('.agency-list-card');
+                var res=await jq.post(url, ref.form.agent_status_update);
+
+                ref.form.agent_status_update.agent_id='';
+                ref.form.agent_status_update.new_status='';
+                ref.alert(res.msg);
+                ref.getRegionalSupervisorList();
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error')
