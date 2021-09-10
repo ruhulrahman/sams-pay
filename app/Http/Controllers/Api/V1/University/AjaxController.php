@@ -6,90 +6,83 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\AgentCompaniesImport;
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 
-class AjaxController extends Controller{
-	public function get(Request $req, $name){
-
-		$auth_user=$req->user();
-        $carbon=new Carbon;
-
-		if($name=="auth_user_info"){
-
-			return res_msg('Authenticated user information', 200, [
-				'auth_user'=>$auth_user,
-				'countries'=>model('Country')::select('id', 'name')->get()
-			]);
-
-		} else if($name=="get_region_countries_list"){
-
-			return res_msg('Region Country data list', 200, [
-				'regionCountryList'=>model('RegionsCountry')::all()
-			]);
-
-		} else if($name=="get_region_list"){
-
-			return res_msg('Region data list', 200, [
-				'regionList'=>model('Region')::with('region_countries')->get()
-			]);
-
-		} else if($name=="get_regional_supervisor_list"){
-
-			return res_msg('Region data list', 200, [
-				'regionSupervisorList'=>model('RegionalSuperVisorSetting')::with(['region', 'user'])->get()
-			]);
-
-		} else if($name=="get_region_dropdown_list"){
-
-			return res_msg('Region data list', 200, [
-				'regionList'=>model('Region')::select('id', 'title')->get()
-			]);
-
-		} else if($name=="get_uni_users_list"){
-
-			return res_msg('University users data list', 200, [
-				'usersList'=>model('User')::where('user_type', 'university')->select('id', 'name')->get()
-			]);
-
-		} else if($name=="get_agency_list"){
-			// $agencyList = DB::table('agent_companies')
-			// 				->join('countries', 'agent_companies.country_id', '=', 'countries.id')
-			// 				->join('regional_supervisor_settings', 'agent_companies.supervisor_id', '=', 'regional_supervisor_settings.id')
-			// 				->join('users', 'regional_supervisor_settings.uni_user_id', '=', 'users.id')
-			// 				->select('agent_companies.*', 'countries.name as country_name', 'users.name as user_name', 'users.id as user_id')
-			// 				->get();
-			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
-
-			return res_msg('University users data list', 200, [
-				'agencyList'=> $agencyList
-			]);
-
-		}
-
-        return response(['msg'=>'Name argument not specified.'], 403);
-
-	}
-
-	public function post(Request $req, $name){
+class AjaxController extends Controller
+{
+	public function get(Request $req, $name)
+	{
 
 		$auth_user = $req->user();
 		$carbon = new Carbon;
 
-		if($name=="add_region"){
+		if ($name == "auth_user_info") {
 
-			$validator=\Validator::make($req->all(), [
-				'title'=>'required|unique:regions',
-				'country_ids'=>'required|array',
-			],
-			[
-				'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+			return res_msg('Authenticated user information', 200, [
+				'auth_user' => $auth_user,
+				'countries' => model('Country')::select('id', 'name')->get()
 			]);
-	  
-			if($validator->fails()){
-				
-				$errors=$validator->errors()->all();
-				return response(['msg'=>$errors[0]], 422);
-	  
+		} else if ($name == "get_region_countries_list") {
+
+			return res_msg('Region Country data list', 200, [
+				'regionCountryList' => model('RegionsCountry')::all()
+			]);
+		} else if ($name == "get_region_list") {
+
+			return res_msg('Region data list', 200, [
+				'regionList' => model('Region')::with('region_countries')->get()
+			]);
+		} else if ($name == "get_regional_supervisor_list") {
+
+			return res_msg('Region data list', 200, [
+				'regionSupervisorList' => model('RegionalSuperVisorSetting')::with(['region', 'user'])->get()
+			]);
+		} else if ($name == "get_region_dropdown_list") {
+
+			return res_msg('Region data list', 200, [
+				'regionList' => model('Region')::select('id', 'title')->get()
+			]);
+		} else if ($name == "get_uni_users_list") {
+
+			return res_msg('University users data list', 200, [
+				'usersList' => model('User')::where('user_type', 'university')->select('id', 'name')->get()
+			]);
+		} else if ($name == "get_agency_list") {
+			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
+
+			return res_msg('University users data list', 200, [
+				'agencyList' => $agencyList
+			]);
+		}
+
+		return response(['msg' => 'Name argument not specified.'], 403);
+	}
+
+	public function post(Request $req, $name)
+	{
+
+		$auth_user = $req->user();
+		$carbon = new Carbon;
+
+		if ($name == "add_region") {
+			$validator = \Validator::make(
+				$req->all(),
+				[
+					'title' => 'required|unique:regions',
+					'country_ids' => 'required|array',
+				],
+				[
+					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
 			}
 
 			$region = model('Region')::create([
@@ -108,23 +101,23 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Region created successfully!');
+		} else if ($name == "update_region") {
+			$validator = \Validator::make(
+				$req->all(),
+				[
+					'title' => 'required',
+					// 'title'=>'required|unique:regions',
+					'country_ids' => 'required|array',
+				],
+				[
+					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
 
-		}elseif($name=="update_region"){
+			if ($validator->fails()) {
 
-			$validator=\Validator::make($req->all(), [
-				'title'=>'required',
-				// 'title'=>'required|unique:regions',
-				'country_ids'=>'required|array',
-			],
-			[
-				'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
-			]);
-	  
-			if($validator->fails()){
-				
-				$errors=$validator->errors()->all();
-				return response(['msg'=>$errors[0]], 422);
-	  
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
 			}
 
 			$region = model('Region')::find($req->id);
@@ -146,19 +139,16 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Region updated successfully!');
-
-		}elseif($name=="add_regional_supervisor"){
-
-			$validator=\Validator::make($req->all(), [
-				'region_id'=>'required',
-				'uni_user_id'=>'required',
+		} else if ($name == "add_regional_supervisor") {
+			$validator = \Validator::make($req->all(), [
+				'region_id' => 'required',
+				'uni_user_id' => 'required',
 			]);
-	  
-			if($validator->fails()){
-				
-				$errors=$validator->errors()->all();
-				return response(['msg'=>$errors[0]], 422);
-	  
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
 			}
 
 			model('RegionalSupervisorSetting')::create([
@@ -169,19 +159,16 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Regional Supervisor created successfully!');
-
-		}elseif($name=="update_regional_supervisor"){
-
-			$validator=\Validator::make($req->all(), [
-				'region_id'=>'required',
-				'uni_user_id'=>'required',
+		} else if ($name == "update_regional_supervisor") {
+			$validator = \Validator::make($req->all(), [
+				'region_id' => 'required',
+				'uni_user_id' => 'required',
 			]);
-	  
-			if($validator->fails()){
-				
-				$errors=$validator->errors()->all();
-				return response(['msg'=>$errors[0]], 422);
-	  
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
 			}
 
 			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->id);
@@ -194,51 +181,79 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Regional Supervisor updated successfully!');
+		} else if ($name == "add_agency") {
 
-		}elseif($name=="add_agency"){
-
-			$validator= Validator::make($req->all(), [
-				'agents'=>'required|array',
-				'agents.*.country_id'=>'required',
-				'agents.*.name'=>'required',
-				'agents.*.email'=>'required|email',
-				'agents.*.agent_mobile'=>'required',
-				'agents.*.contact_person'=>'required',
-				'agents.*.contact_number'=>'required',
-			],[
+			$validator = Validator::make($req->all(), [
+				'agents' => 'required|array',
+				'agents.*.country_id' => 'required',
+				'agents.*.name' => 'required',
+				'agents.*.email' => 'required|email',
+				'agents.*.agent_mobile' => 'required|numeric',
+				'agents.*.contact_person' => 'required',
+				'agents.*.contact_number' => 'required|numeric',
+			], [
 				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
-				'agents.*.name.required' => 'Please fill the name filed.',
-				'agents.*.email.required' => 'Please fill the email filed.',
-				'agents.*.agent_mobile.required' => 'Please fill the agent mobile filed.',
-				'agents.*.contact_person.required' => 'Please fill the contact person filed.',
-				'agents.*.contact_number.required' => 'Please fill the contact number filed.',
+				'agents.*.name.required' => 'Please fill the name field.',
+				'agents.*.email.required' => 'Please fill the email field.',
+				'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
+				'agents.*.contact_person.required' => 'Please fill the contact person field.',
+				'agents.*.contact_number.required' => 'Please fill the contact number field.',
+				'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
+				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
 			]);
-	  
-			if($validator->fails()){
-				
-				$errors=$validator->errors()->all();
-				return response(['msg'=>$errors[0]], 422);
-	  
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
 			}
 
 			foreach ($req->agents as $agent) {
 				$country = model('Country')::find($agent['country_id']);
+				$regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
+				$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
 
 				model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
+					'supervisor_id' => $supervisor->id,
 					'name' => $agent['name'],
 					'email' => $agent['email'],
-					'status' => 1,
-					'agent_mobile_country_id' => $country->calling_code,
+					// 'agent_mobile_country_id' => $country->calling_code,
+					'agent_mobile_country_id' => $country->id,
 					'agent_mobile' => $agent['agent_mobile'],
 					'contact_person' => $agent['contact_person'],
-					'contact_number_country_id' => $country->calling_code,
+					'contact_number_country_id' => $country->id,
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
 			}
 
 			return res_msg('Regional Supervisor created successfully!');
+		} else if ($name == "mulitiple_agent_file_upload") {
+			info($req->all());
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			// Excel::import(new AgentCompaniesImport, $file);
+			$agentCompanies = new AgentCompaniesImport;
+
+			$agentCompanies->import($file);
+
+			// info($agentCompanies->getImportedRows());
+
+			return res_msg('Excel file imported successfully!', 201, [
+				'imported_list' => $agentCompanies->getImportedRows(),
+			]);
 
 		}elseif($name=="send_invitation_emails"){
 
@@ -339,8 +354,7 @@ class AjaxController extends Controller{
 			return res_msg('Invitation email sent to selected agents.');
 
 		}
-		
-		return response(['msg'=>'Name argument not specified.'], 403);
 
+		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 }

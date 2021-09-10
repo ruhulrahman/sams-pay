@@ -208,7 +208,7 @@ export default{
             var url=ref.url('api/v1/university/ajax/send_invitation_emails');
 
             try{
-                
+
                 ref.wait_me('.agency-list-card');
                 var res=await jq.post(url, ref.form.send_invitation);
 
