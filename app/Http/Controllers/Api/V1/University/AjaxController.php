@@ -63,7 +63,7 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_course_level_list") {
-			$list = model('CourseLevel')::all();
+			$list = model('CourseLevel')::where('status', 1)->get();
 
 			return res_msg('Course level data list', 200, [
 				'list' => $list
@@ -78,6 +78,12 @@ class AjaxController extends Controller
 			$list = model('UniversityIntake')::with('university')->get();
 
 			return res_msg('University intake data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_intake_data") {
+			$list = model('UniversityIntake')::find($req->id)->delete();
+
+			return res_msg('University intake data deleted successfully', 200, [
 				'list' => $list
 			]);
 		}
@@ -332,13 +338,12 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'uni_id' => 'required',
 				'name' => 'required',
-				'intake_month' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
 			], [
 				'uni_id.required' => 'Please select university from dropdown.',
 				'name.required' => 'Please fill the name field.',
-				'intake_month.required' => 'Please select a month from month dropdown',
+				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
 			]);
 
@@ -351,7 +356,7 @@ class AjaxController extends Controller
 			model('UniversityIntake')::create([
 				'uni_id' => $req->uni_id,
 				'name' => $req->name,
-				'intake_month' => $req->intake_month,
+				'intake_month' => $req->start_date,
 				'start_date' => $req->start_date,
 				'end_date' => $req->end_date,
 				'created_by' => $auth_user->id,
@@ -364,13 +369,12 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'uni_id' => 'required',
 				'name' => 'required',
-				'intake_month' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
 			], [
 				'uni_id.required' => 'Please select university from dropdown.',
 				'name.required' => 'Please fill the name field.',
-				'intake_month.required' => 'Please select a month from month dropdown',
+				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
 			]);
 
@@ -384,7 +388,7 @@ class AjaxController extends Controller
 			$UniversityIntake->update([
 				'uni_id' => $req->uni_id,
 				'name' => $req->name,
-				'intake_month' => $req->intake_month,
+				'intake_month' => $req->start_date,
 				'start_date' => $req->start_date,
 				'end_date' => $req->end_date,
 				'created_by' => $auth_user->id,

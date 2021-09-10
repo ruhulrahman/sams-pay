@@ -394,13 +394,6 @@ export default{
                         expand:false,
                         children: null
                     },{
-                        id:'Intake',
-                        label:'Intake',
-                        icon:'layers',
-                        url:'/intake',
-                        expand:false,
-                        children: null
-                    },{
                         id:'communication',
                         label:'Communication',
                         icon:'mail',
@@ -428,7 +421,7 @@ export default{
                                 id:'intake',
                                 label:'Intake',
                                 icon:'linkedin',
-                                url:'/intake'
+                                url:'/settings/intake'
                             },{
                                 id:'currency',
                                 label:'Currency',
@@ -449,6 +442,11 @@ export default{
                                 label:'Regional Supervisor List',
                                 icon:'percent',
                                 url:'/settings/regional-supervisor-list'
+                            },{
+                                id:'course_level',
+                                label:'Course Level List',
+                                icon:'percent',
+                                url:'/settings/course-level'
                             }
                         ]
                     }
