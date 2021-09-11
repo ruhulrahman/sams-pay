@@ -23,15 +23,26 @@ class AuthController extends Controller{
   
         }
 
-        $data = new User;
-        $data->name = 'name';
-        $data->email = $req->email;
-        $data->password = Hash::make($req->password);
-        $data->user_type = 'agent';
-        $data->save(); 
+        $agent_company = model('AgentCompany')::where('email', $req->email)->first();
 
-        return res_msg('User created successfully!.', 200);
-        
+        if(empty($agent_company)) return res_msg('Invalid email address!', 422);
+
+        $agent = new User;
+        $agent->name = $agent_company->name;
+        $agent->email = $req->email;
+        $agent->password = Hash::make($req->password);
+        $agent->user_type = 'agent';
+        $agent->save(); 
+
+        $agent->tokens()->delete();
+        $sanctum_token=$agent->createToken('agent_api_login_token');
+
+        return res_msg('Agent signup process completed successfully!.', 200, [
+            'api_token'=>$sanctum_token->plainTextToken,
+            'user'=>$agent,
+            'agent_company'=>$agent_company
+        ]);
+
     }
     
 }

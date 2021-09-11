@@ -2,6 +2,7 @@
 import Login from './Login.vue';
 import Dashboard from './Dashboard.vue';
 import AgentSignup from './AgentSignup.vue';
+import AccountSettings from './AccountSettings.vue';
 
 export default [
     {
@@ -15,5 +16,9 @@ export default [
       path: '/sign-up',
       component: AgentSignup,
       name: 'AgentSignup'
+    },{
+      path: '/account-settings',
+      component: AccountSettings,
+      name: 'AccountSettings'
     }
 ]

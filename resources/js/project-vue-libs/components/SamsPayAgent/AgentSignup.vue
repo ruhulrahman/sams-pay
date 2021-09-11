@@ -105,6 +105,22 @@ export default{
                 var res = await jq.post(ref.url('api/v1/agent/auth/signup'), ref.form.agent);
                 ref.alert(res.msg);
                 ref.reset_agent_form();
+                
+                localStorage.setItem('api_token', res.data.api_token);
+                ref.$store.commit('setApiToken', res.data.api_token);
+                ref.ajax_setup();
+
+                ref.$store.commit('siteInfo', {
+                    key: 'auth_user',
+                    val: res.data.user
+                });
+
+                ref.$store.commit('siteInfo', {
+                    key: 'agent_company',
+                    val: res.data.agent_company
+                });
+
+                ref.$router.push('/account-settings');
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
