@@ -30,7 +30,7 @@ class AuthController extends Controller{
         $err_txt='Given credentials do not match with our records';
 
         if(empty($user)) return res_msg($err_txt, 422); //unauthorised http status code 422;
-        if(empty($user->uni_user)) return res_msg($err_txt, 422);
+        if(empty($user->university)) return res_msg($err_txt, 422);
 
         if(\Hash::check($req->password, $user->password)){
 
@@ -40,7 +40,7 @@ class AuthController extends Controller{
             return res_msg('User authenticated successfully!.', 200, [
                 'api_token'=>$sanctum_token->plainTextToken,
                 'user'=>$user,
-                'uni_user'=>$user->uni_user
+                'university'=>$user->university
             ]);
 
         }else return res_msg($err_txt, 422);

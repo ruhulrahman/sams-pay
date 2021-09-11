@@ -56,6 +56,36 @@ class AjaxController extends Controller
 			return res_msg('University users data list', 200, [
 				'agencyList' => $agencyList
 			]);
+		} else if ($name == "get_university_list") {
+			$list = model('University')::all();
+
+			return res_msg('University data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_course_level_list") {
+			$list = model('CourseLevel')::where('status', 1)->get();
+
+			return res_msg('Course level data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_university_course_level_list") {
+			$list = model('UniversityCourseLevel')::with('university', 'course_level')->get();
+
+			return res_msg('University course level data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_university_intake_list") {
+			$list = model('UniversityIntake')::with('university')->get();
+
+			return res_msg('University intake data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_intake_data") {
+			$list = model('UniversityIntake')::find($req->id)->delete();
+
+			return res_msg('University intake data deleted successfully', 200, [
+				'list' => $list
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -218,7 +248,6 @@ class AjaxController extends Controller
 					'supervisor_id' => $supervisor->id,
 					'name' => $agent['name'],
 					'email' => $agent['email'],
-					'status' => 1,
 					// 'agent_mobile_country_id' => $country->calling_code,
 					'agent_mobile_country_id' => $country->id,
 					'agent_mobile' => $agent['agent_mobile'],
@@ -246,16 +275,24 @@ class AjaxController extends Controller
 			$file = $req->file('file');
 
 			// Excel::import(new AgentCompaniesImport, $file);
-			$insertedData = (new AgentCompaniesImport)->import($file);
+			$agentCompanies = new AgentCompaniesImport;
+
+			$agentCompanies->import($file);
+
+			// info($agentCompanies->getImportedRows());
 
 			return res_msg('Excel file imported successfully!', 201, [
-				'insertedData' => $insertedData
+				'imported_list' => $agentCompanies->getImportedRows(),
 			]);
 
-		} else if ($name == "agent_file_upload_data") {
+		} else if ($name == "add_university_course_level") {
 
 			$validator = Validator::make($req->all(), [
-				'file' => 'required|mimes:xlsx',
+				'university_id' => 'required',
+				'course_level_id' => 'required',
+			], [
+				'university_id.required' => 'Please select university from dropdowns.',
+				'course_level_id.required' => 'Please select course from dropdowns.',
 			]);
 
 			if ($validator->fails()) {
@@ -264,65 +301,221 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$file = $req->file('file');
-
-			$path = $file->getPathname();
-			$data = Excel::import();
-			$email_exists_data = array();
-			$insert_data = array();
-
-			if ($data->count() > 0) {
-				foreach ($data->unique('email')->toArray() as $key => $row) {
-						$email = $row['email'];
-						if (empty($row['email'])) {
-							$email = $row['agent_mobile'] . '@gmail.com';
-						}
-
-						$country = model('Country')::where('name', $row[0])->first();
-						$regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
-						$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
-
-						$email_exists = model('AgentCompany')::where(
-							'email',
-							$email
-						)->whereNull(
-							'deleted_at'
-						)->exists();
-
-						if ($email_exists) {
-							$email_exists_data[] = array(
-								'email'  => $email,
-								'agent_mobile'   => $row['agent_mobile']
-							);
-						} else {
-							$insert_data[] = array(
-								'country_id' => $country->id,
-								'supervisor_id' => $supervisor->id,
-								'agent_mobile_country_id' => $country->id,
-								'contact_number_country_id' => $country->id,
-								'name' => $row['name'],
-								'email' => $row['email'],
-								'agent_mobile' => $row['agent_mobile'],
-								'contact_person' => $row['contact_person'],
-								'contact_number' => $row['contact_number'],
-								'created_at' => Carbon::now()
-							);
-						}
-				}
-			}
-
-			if (!empty($insert_data)) {
-				if (count($insert_data) > 102) {
-					return res_msg('Maximum data insert 100 rows');
-				}
-			}
-
-			$insert_data = array();
-
-			return res_msg('Excel importated successfully!', 201, [
-				'insert_data' => $insert_data,
-				'email_exists_data' => $email_exists_data,
+			model('UniversityCourseLevel')::create([
+				'university_id' => $req->university_id,
+				'course_level_id' => $req->course_level_id,
+				'created_at' => $carbon->now()
 			]);
+
+			return res_msg('University course level created successfully!');
+		} else if ($name == "add_university_course_level") {
+
+			$validator = Validator::make($req->all(), [
+				'university_id' => 'required',
+				'course_level_id' => 'required',
+			], [
+				'university_id.required' => 'Please select university from dropdowns.',
+				'course_level_id.required' => 'Please select course from dropdowns.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
+
+			$UniversityCourseLevel->update([
+				'university_id' => $req->university_id,
+				'course_level_id' => $req->course_level_id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University course level updated successfully!');
+		} else if ($name == "add_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+			], [
+				'uni_id.required' => 'Please select university from dropdown.',
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('UniversityIntake')::create([
+				'uni_id' => $req->uni_id,
+				'name' => $req->name,
+				'intake_month' => $req->start_date,
+				'start_date' => $req->start_date,
+				'end_date' => $req->end_date,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University intake created successfully!');
+		} else if ($name == "update_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+			], [
+				'uni_id.required' => 'Please select university from dropdown.',
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$UniversityIntake = model('UniversityIntake')::find($req->id);
+			$UniversityIntake->update([
+				'uni_id' => $req->uni_id,
+				'name' => $req->name,
+				'intake_month' => $req->start_date,
+				'start_date' => $req->start_date,
+				'end_date' => $req->end_date,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University intake updated successfully!');
+		}elseif($name=="send_invitation_emails"){
+
+			$validator= Validator::make($req->all(), [
+				'checked_all'=>'required',
+				'agent_ids'=>'required|array'
+			],[
+				'agent_ids.required'=>'Please select at least one agency.'
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			//info($req->all());
+			//return res_msg('Working...', 403);
+
+			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+
+			if(empty($batchmail_api_token)){
+			  return res_msg('Batch email api credential is missing.', 403);
+			}else{
+			  $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
+			}
+
+			$uni=$auth_user->university;
+			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Agent signup invitation!";
+			$date_time=now()->toDateTimeString();
+	  
+			$test_email=env(
+			  'BATCH_TEST_EMAIL',
+			  'asraful3161@gmail.com'
+			);
+
+			if($req->checked_all=='true'){
+				$qb=new \App\Models\AgentCompany;
+			}else{
+				$qb=model('AgentCompany')::whereIn('id', $req->agent_ids);
+			}
+
+			$qb->select('id', 'name', 'email');
+
+			$expire_at=now()->addDays(30)->toDateTimeString();
+			$added_by=$auth_user->id;
+
+			$data_array=[];
+			$mail_array=[];
+
+			foreach($qb->cursor() as $key=>$row){
+
+				array_push($data_array, [
+				  'university_id'=>$uni->id,
+				  'agent_company_id'=>$row->id,
+				  'expire_at'=>$expire_at,
+				  'status'=>'sent',
+				  'added_by'=>$added_by,
+				  'created_at'=>$date_time
+				]);
+	  
+				if($test_email===FALSE){
+					$to_name=$row->name;
+				  	$to_email=$row->email;
+				}else{
+	  
+				  if($key > 1) continue;
+				  $to_name=$test_email;
+				  $to_email=$test_email;
+	  
+				}
+	  
+				$html_body=$mail_view->with([
+				  'to_name'=>$to_name
+				])->render();
+	  
+				array_push($mail_array, [
+				  'To'=>$to_email,
+				  'Subject'=>$subject,
+				  'HtmlBody'=>$html_body,
+				  'From'=>$mail_from,
+				  'MessageStream'=>'batch-email'
+				]);
+	  
+			}
+
+			$collect_mail_array=collect($mail_array);
+
+			foreach($collect_mail_array->chunk(400) as $chunk){
+			  $postmark_client->sendEmailBatch($chunk->toArray());
+			}
+
+			model('AgentInvitation')::insert($data_array);
+			return res_msg('Invitation email sent to selected agents.');
+
+		}elseif($name=="update_agent_status"){
+
+			$validator= Validator::make($req->all(), [
+				'agent_id'=>'required|exists:agent_companies,id',
+				'new_status'=>'required|in:inactive,pending,approved'
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			$agent_company=model('AgentCompany')::where([
+				'id'=>$req->agent_id
+			])->update([
+				'status'=>$req->new_status
+			]);
+
+			return res_msg('Agent status updated successfully!.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

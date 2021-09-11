@@ -7,7 +7,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-use App\Models\UniUser;
+use App\Models\University;
+use App\Models\AgentCompany;
 
 class User extends Authenticatable
 {
@@ -40,8 +41,20 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function uni_user(){
-        return $this->hasOne(UniUser::class, 'user_id');
+    public function university(){
+
+        return $this->belongsTo(
+            University::class, 'institute_id'
+        );
+
+    }
+
+    public function agent(){
+
+        return $this->belongsTo(
+            AgentCompany::class, 'institute_id'
+        );
+        
     }
 
 }

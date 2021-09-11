@@ -1,7 +1,23 @@
 <template>
 <section class="agency-list">
     <main-layout>
+
         <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        Search Filter
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card agency-list-card">
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
@@ -9,10 +25,14 @@
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" to="/add-new-agent">
                             <i data-feather="plus-square"></i>
                             Add New Agent
                         </router-link>
+                        <button v-show="form.send_invitation.agent_ids.length" class="btn btn-info waves-effect waves-float waves-light" v-on:click="invitation_confirmation()">
+                            <i data-feather="send"></i>
+                            Send Invitation Email
+                        </button>
                     </div>
                 </div>
             </div>
@@ -21,51 +41,120 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>Sl. No.</th>
-                                <th>Supervisor</th>
-                                <th>Name</th>
-                                <th>Country</th>
+                                <th width="75px">Account Manager</th>
+                                <th>Name / Country</th>
                                 <th>Email / Mobile</th>
                                 <th>Contact Person / Mobile</th>
-                                <th>Member Students</th>
+                                <th>Enrolled</th>
                                 <th>Status</th>
-                                <th>Action</th>
+                                <th>
+                                    <div class="custom-control custom-checkbox">
+                                        <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.send_invitation.checked_all" v-on:change="check_all_invitaion(true)">
+                                        <label class="custom-control-label" for="check-all-invitation"></label>
+                                    </div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody v-if="agencyList.length > 0">
                             <tr v-for="(item, index) in agencyList" :key="index">
-                                <td v-html="index + 1"></td>
-                                <td v-if="item.supervisor != null">{{ item.supervisor.user.name }}</td>
-                                <td v-else></td>
-                                <td v-html="item.name"></td>
-                                <td v-html="item.country.name"></td>
                                 <td>
-                                    <span v-html="item.email"></span><br>
-                                    <span class="badge badge-primary" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
+                                    <div class="d-flex" v-if="cn(item, 'supervisor.user.name', null)">
+                                        <div class="avatar-wrapper">
+                                            <div style="text-align: center;" class="avatar  mr-1">
+                                                <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
                                 </td>
                                 <td>
-                                    <span v-html="item.contact_person"></span><br>
-                                    <span class="badge badge-primary" v-html="'+' + item.country.calling_code + item.contact_number"></span>
+                                    <div class="d-flex justify-content-left align-items-center">
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar  bg-light-warning  mr-1">
+                                                <span class="avatar-content" v-html="limit_str(item.country.name, 4, '')"></span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <a href="app-user-view.html" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                                <span class="font-weight-bold" v-html="item.name"></span>
+                                            </a>
+                                            <small class="emp_post text-muted">
+                                                <span v-html="item.country.name"></span>  
+                                                <!-- ★
+                                                <span class="badge badge-pill badge-light-warning mr-1">A54320</span> -->
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <!-- <span class="text-primary d-block" v-html="item.name"></span>
+                                    <span class="emp_post text-muted" v-html="item.country.name"></span> -->
                                 </td>
-                                <td>Membered</td>
-                                <td>{{  item.status == 1 ? 'Active' : 'Deactive' }}</td>
-                                <!-- <td><button class="btn btn-info" @click="editRegionalSupervisorData(item)">Edit</button></td> -->
+                                <td>
+                                    <span class="d-block" v-html="item.email"></span>
+                                    <span class="emp_post text-muted" v-html="'+' + item.agent_mobile_country_id + item.agent_mobile"></span>
+                                </td>
+                                <td>
+                                    <span class="d-block" v-html="item.contact_person"></span>
+                                    <span class="emp_post text-muted" v-html="'+' + item.contact_number_country_id + item.contact_number"></span>
+                                </td>
+                                <td class="text-center">0</td>
+                                <td>
+                                    <!-- <div class="btn-group">
+                                        <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Approved </button>
+                                        <div class="dropdown-menu" style="">
+                                            <a class="dropdown-item" href="javascript:void(0);">Inactive</a>
+                                            <a class="dropdown-item" href="javascript:void(0);">Pending</a>
+                                            <a class="dropdown-item" href="javascript:void(0);">Approved</a>
+                                        </div>
+                                    </div> -->
+                                    <b-dropdown size="sm" :text="agent_status(item).label" :variant="agent_status(item).btn_color">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in list.agent_statuses" :key="dropdown.id" v-on:click="agent_status_update_confirmation(item.id, dropdown.id)" :disabled="item.status==dropdown.id">
+                                            <span :class="dropdown.text_color" v-html="dropdown.label"></span>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+                                </td>
+                                <td>
+                                    <div class="custom-control custom-checkbox">
+                                        <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
+                                        <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
+                                    </div>
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <td colspan="8" class="text-danger text-center">Data not found!</td>
+                                <th colspan="7" class="text-center">
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </th>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
-        <!-- <sidebar-form
-            :show_sidebar="flag.show_agent_form"
-            v-on:toggle-sidebar="toggle_agent_form()"
-            title="Add New Agent"
-        ></sidebar-form> -->
+
+        <b-modal ref="invitation_confirmation">
+            <template #modal-title>
+                <span class="text-danger">Invitation email confirmation</span>
+            </template>
+            Are you sure do you want to Send Invitation for All?
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.invitation_confirmation.hide()">No</button>
+                <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="send_invitation_email()">Yes</button>
+            </template>
+        </b-modal>
+
+        <b-modal ref="agent_status_confirmation">
+            <template #modal-title>
+                <span class="text-danger">Change Agent Status</span>
+            </template>
+            To confirm status change please press Yes or No to cancel.
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.agent_status_confirmation.hide()">No</button>
+                <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="update_agent_status()">Yes</button>
+            </template>
+        </b-modal>
+
     </main-layout>
 </section>
 </template>
@@ -76,19 +165,160 @@ import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
 
+import { BModal } from 'bootstrap-vue';
+import { BDropdown, BDropdownItem } from 'bootstrap-vue';
+
 export default{
     name: 'AgencyList',
     components:{
         MainLayout,
+        BModal,
+        BDropdown,
+        BDropdownItem
         //SidebarForm
     },
     data:()=>{
         return {
+            agencyList: [],
             flag:{
                 show_agent_form:false
             },
-            agencyList: []
+            form:{
+                send_invitation:{
+                    checked_all: false,
+                    agent_ids:[]
+                },
+                agent_status_update:{
+                    agent_id:'',
+                    new_status: ''
+                }
+            },
+            list:{
+                agent_statuses:[{
+                    id: 'inactive',
+                    label: 'Inactive',
+                    btn_color: 'outline-danger',
+                    text_color: 'text-danger'
+                }, {
+                    id: 'pending',
+                    label: 'Pending',
+                    btn_color: 'outline-warning',
+                    text_color: 'text-warning'
+                },{
+                    id: 'approved',
+                    label: 'Approved',
+                    btn_color: 'outline-success',
+                    text_color: 'text-success'
+                }]
+            }
         };
+    },
+    methods:{
+        check_all_invitaion: function(check_all=false){
+
+            var ref=this;
+            var invitation_from=ref.form.send_invitation;
+
+            if(check_all){
+
+                if(invitation_from.checked_all){
+                   ref.agencyList.forEach(row=>{
+                       invitation_from.agent_ids.push(row.id);
+                   });
+                }else  invitation_from.agent_ids=[];
+
+            }else{
+                
+                if(invitation_from.agent_ids.length==ref.agencyList.length){
+                    invitation_from.checked_all=true;
+                }else invitation_from.checked_all=false;
+            }
+
+        },
+        toggle_agent_form: function(){
+            this.flag.show_agent_form=!this.flag.show_agent_form;
+        },
+        getRegionalSupervisorList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.agency-list-card');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'));
+                this.agencyList=res.data.agencyList;
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+        },
+        invitation_confirmation: function(){
+            this.$refs.invitation_confirmation.show();
+        },
+        send_invitation_email: async function(){
+
+            this.$refs.invitation_confirmation.hide();
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/send_invitation_emails');
+
+            try{
+
+                ref.wait_me('.agency-list-card');
+                var res=await jq.post(url, ref.form.send_invitation);
+
+                ref.form.send_invitation.checked_all=false;
+                ref.form.send_invitation.agent_ids=[];
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
+        agent_status: function(row){
+
+            var ref=this;
+            return ref.list.agent_statuses.find(each=>{
+                return each.id==row.status;
+            });
+
+        },
+        agent_status_update_confirmation: function(agent_id, new_status){
+            this.form.agent_status_update.agent_id=agent_id;
+            this.form.agent_status_update.new_status=new_status;
+            this.$refs.agent_status_confirmation.show();
+        },
+        update_agent_status: async function(){
+
+            this.$refs.agent_status_confirmation.hide();
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/update_agent_status');
+
+            try{
+
+                ref.wait_me('.agency-list-card');
+                var res=await jq.post(url, ref.form.agent_status_update);
+
+                ref.form.agent_status_update.agent_id='';
+                ref.form.agent_status_update.new_status='';
+                ref.alert(res.msg);
+                ref.getRegionalSupervisorList();
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        }
     },
     computed: {
         store_countries: function(){
@@ -98,39 +328,18 @@ export default{
         },
         treeselect_countries: function(){
             return this.store_countries.map(each=>{
-                    return {
-                        id: each.id,
-                        label: each.name
-                    }
-                });
+                return {
+                    id: each.id,
+                    label: each.name
+                }
+            });
         }
     },
-    created () {
+    created: function(){
         this.setup_urls();
-        this.getRegionalSupervisorList();
-    },
-    methods:{
-        toggle_agent_form: function(){
-            this.flag.show_agent_form=!this.flag.show_agent_form;
-        },
-        getRegionalSupervisorList: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.agency-list');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'));
-                this.agencyList = res.data.agencyList
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.agency-list', 'hide');
-            }
-        },
     },
     mounted: function(){
+        this.getRegionalSupervisorList();
         feather.replace();
     }
 }

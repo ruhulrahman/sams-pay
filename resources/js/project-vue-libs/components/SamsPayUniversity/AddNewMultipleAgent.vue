@@ -21,7 +21,7 @@
 
                     <div class="row">
                         <div class="col-12">
-                            <div class="card">
+                            <div class="card" v-show="!excelFileImported">
                                 <div class="card-header">
                                     <h4 class="card-title">EXCEL File Upload For Multiple  Agent Add</h4>
                                     <a :href="url('static/agent_company_upload_file_sample.xlsx')" download>
@@ -34,6 +34,7 @@
                                         <span class="align-middle">Clear Dropzone</span>
                                     </button>
                                     <vue-dropzone 
+                                        ref="agent_list_upload_dropzone"
                                         class="dropzone dropzone-area"
                                         id="dpz-remove-all-thumb"
                                         @vdropzone-success="vsuccess"
@@ -41,12 +42,60 @@
                                         :uploadMultiple=false
                                         :duplicateCheck=false
                                         :useCustomSlot=true
-                                        :options="dropzoneOptions"
+                                        :options="dropzone_configs"
                                         >
                                         <div class="dropzone-custom-content">
                                             <h1 class="dropzone-custom-title text-primary">Drop files here or click to upload.</h1>
                                         </div>
                                     </vue-dropzone>
+                                </div>
+                            </div>
+                            <div class="card wait_me_to_process" v-show="excelFileImported">
+                                <!-- <div class="card-header">
+                                    <h4 class="card-title">Email already exist</h4>
+                                </div> -->
+                                <div class="card-body">
+                                    <!-- <div v-for="(item, index) in importedList" :key="index">
+                                        <p><span class="badge badge-dark" v-if="item.duplicate_item == 1">{{ item.email }}</span></p>
+                                    </div> -->
+                                    <button @click="excelFileImported = false" class="btn btn-primary mb-2 pull-right">Back To New Upload</button>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Sl. No.</th>
+                                                    <th>Country</th>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                    <th>Mobile</th>
+                                                    <th>Contact Person / Mobile</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr v-for="(item, index) in importedList" :key="index">
+                                                    <td v-html="index + 1"></td>
+                                                    <td v-html="item.country_name"></td>
+                                                    <td v-html="item.name"></td>
+                                                    <td>
+                                                        <span v-html="item.email"></span>
+                                                        <i v-if="item.duplicate_item == 1" title="This email already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
+                                                    </td>
+                                                    <td v-html="'+' + item.calling_code  + item.agent_mobile"></td>
+                                                    <td>
+                                                        <span v-html="item.contact_person"></span><br>
+                                                        <span class="badge badge-primary" v-html="'+' + item.calling_code + item.contact_number"></span>
+                                                    </td>
+                                                    <td>
+                                                        <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
+                                                            <i title="Delete" class="fa fa-trash" aria-hidden="true"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <button @click="processToUploadData(importedList)" class="btn btn-success mb-2 pull-right">Process To Upload Data</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -77,30 +126,13 @@ export default{
     data:()=>{
         return {
             saveData: true,
-            flag:{
-                show_add_region_form:false
-            },
+            excelFileImported: false,
             success: false,
+            importedList: [],
+            dropzone_configs: {}
         };
     },
     computed: {
-        dropzoneOptions: function () {
-            var ref = this;
-            const dropzoneOptions = {
-                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
-                // url: ref.url('api/v1/university/ajax/agent_file_upload_data'),
-                thumbnailWidth: 200,
-                addRemoveLinks: true,
-                multipleUpload: false,
-                maxFiles: 1,
-                acceptedFiles: '.xls,.xlsx',
-                headers: {
-                    'Authorization': 'Bearer '+ localStorage.getItem('api_token'),
-                    'Access-Control-Allow-Origin': '*'
-                }
-            }
-            return dropzoneOptions
-        },
         store_countries: function(){
             
             return this.$store.state.site.countries
@@ -118,30 +150,54 @@ export default{
     created () {
         this.setup_urls();
         this.getRegionList();
+        this.dropzoneOptions()
     },
     methods:{
+        dropzoneOptions: function () {
+            var ref = this;
+            ref.dropzone_configs = {
+                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
+                // url: ref.url('api/v1/university/ajax/agent_file_upload_data'),
+                thumbnailWidth: 200,
+                addRemoveLinks: true,
+                multipleUpload: false,
+                maxFiles: 1,
+                acceptedFiles: '.xls,.xlsx',
+                headers: {
+                    'Authorization': 'Bearer '+ localStorage.getItem('api_token'),
+                    'Access-Control-Allow-Origin': '*'
+                }
+            }
+        },
+        deleteItem: function (index) {
+            swal({
+                title: "Are you sure?",
+                text: "Press Yes to confirm or Cancel",
+                type: "warning",
+                showCancelButton: true,
+                cancelButtonClass: "btn-light",
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+            }, (isConfirm)=>{
+
+                if(!isConfirm) return;
+                this.importedList.splice(index, 1);
+                
+
+            });
+        },
         vsuccess: function (file, response) {
-            // this.alert(response.msg);
-            // swal({
-            //     position: 'top-end',
-            //     icon: 'success',
-            //     title: response.msg,
-            //     showConfirmButton: false,
-            //     timer: 1500
-            // })
-            swal(response.msg, "", "success")
+            // swal(response.msg, "", "success")
+            this.importedList = response.data.imported_list;
+            this.excelFileImported = true;
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
         },
         verror: function (file, response) {
             swal(response.msg, "", "danger")
         },
         clearDropzone: function () {
-            this.dropzoneOptions.removeAllFiles()
-        },
-        toggle_add_region_form: function(){
-            this.flag.show_add_region_form = !this.flag.show_add_region_form ;
-        },
-        formClose: function() {
-            this.toggle_add_region_form()
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
         },
         regionCountry (region) {
             const countryList = region.region_countries.map(item => {
@@ -169,55 +225,25 @@ export default{
                 ref.wait_me('.region-list', 'hide');
             }
         },
-        addRegion: async function () {
+        processToUploadData: async function (data) {
 
             var ref=this;
             var jq=ref.jq();
             try{
-                ref.wait_me('.add_region_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_region'), ref.form.region);
+                var formData = {
+                    agents: data
+                }
+                ref.wait_me('.wait_me_to_process');
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_agency'), formData);
                 ref.alert(res.msg);
-                this.getRegionList()
-                this.form.region.title = '';
-                this.form.region.country_ids = [];
+                this.excelFileImported = false
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.add_region_form', 'hide');
+                ref.wait_me('.wait_me_to_process', 'hide');
             }
-        },
-        updateRegion: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.add_region_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_region'), ref.form.region);
-                this.getRegionList()
-                ref.alert(res.msg);
-                this.toggle_add_region_form()
-                this.form.region.title = '';
-                this.form.region.country_ids = [];
-                this.saveData = true
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add_region_form', 'hide');
-            }
-        },
-        editData: function (region) {
-            this.toggle_add_region_form()
-            this.saveData = false
-
-            this.form.region.id = region.id
-            this.form.region.title = region.title
-            this.form.region.country_ids = region.region_countries.map(item => {
-                return item.country.id
-            })
         },
     },
     mounted: function(){

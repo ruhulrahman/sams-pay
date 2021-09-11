@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class UniUser extends Model
+class University extends Model
 {
-    //
+    protected $guarded = ['id'];
 }
