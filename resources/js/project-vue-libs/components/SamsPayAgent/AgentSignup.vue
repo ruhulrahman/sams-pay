@@ -1,0 +1,130 @@
+<template>
+<section class="login">
+    <!-- BEGIN: Content-->
+    <div class="app-content content ">
+        <div class="content-overlay"></div>
+        <div class="header-navbar-shadow"></div>
+        <div class="content-wrapper">
+            <div class="content-header row">
+            </div>
+            <div class="content-body">
+                <div class="auth-wrapper auth-v2">
+                    <div class="auth-inner row m-0">
+                        <!-- Brand logo-->
+                        <a class="brand-logo" href="javascript:void(0);">
+                            <img :src="url('static/vuexy/images/logo.png')" width="100">
+                        </a>
+                        <!-- /Brand logo-->
+                        <!-- Left Text-->
+                        <div class="d-none d-lg-flex col-lg-8 align-items-center p-5">
+                            <div class="w-100 d-lg-flex align-items-center justify-content-center px-5"><img class="img-fluid" :src="url('static/vuexy/app-assets/images/pages/register-v2.svg')" alt="Login V2" /></div>
+                        </div>
+                        <!-- /Left Text-->
+                        <!-- Login-->
+                        <div class="d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5">
+                            <div class="col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto">
+                                <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
+                                <h2 class="card-title font-weight-bold mb-1">Adventure starts here 🚀</h2>
+                                <p class="card-text mb-2">Make your application management easy!</p>
+                                <div class="add_region_form mt-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.agent.email"/>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="d-flex justify-content-between">
+                                            <label>Password</label>
+                                        </div>
+                                        <div class="input-group input-group-merge form-password-toggle">
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password"/>
+                                        </div>
+                                    </div>                                    
+                                    <div class="form-group">
+                                        <div class="d-flex justify-content-between">
+                                            <label>Confirm Password</label>
+                                        </div>
+                                        <div class="input-group input-group-merge form-password-toggle">
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox">
+                                            <input class="custom-control-input" id="register-privacy-policy" type="checkbox" tabindex="4" />
+                                            <label class="custom-control-label" for="register-privacy-policy">I agree to<a href="javascript:void(0);">&nbsp;privacy policy & terms</a></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-6"  style="padding-left: 0px;">
+                                                <button type="button" class="btn btn-outline-secondary btn-block" tabindex="5" v-on:click="reset_agent_form()">Reset</button>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <button style="padding-right: 0px;" type="button" class="btn btn-primary btn-block" tabindex="4" v-on:click="agent_signup()">Sign up</button>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                    </div>
+                                </div>
+                                <p class="text-center mt-2"><span>Already have an account?</span><a href="login.html"><span>&nbsp;Sign in instead</span></a></p>
+
+                            </div>
+                        </div>
+                        <!-- /Login-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</template>
+
+<script>
+
+export default{
+    name: 'AddRegion',
+    data:()=>{
+        return {
+            form: {
+                agent: {
+                    email: '',
+                    password: '',
+                    confirm_password: '',
+                }
+            }
+        };
+    },
+    methods:{
+        agent_signup: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.add_region_form');
+                var res = await jq.post(ref.url('api/v1/agent/auth/signup'), ref.form.agent);
+                ref.alert(res.msg);
+                ref.reset_agent_form();
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.add_region_form', 'hide');
+            }
+        },
+        reset_agent_form: function(){
+            var ref=this;
+            ref.form.agent.email = '';
+            ref.form.agent.password = '';
+            ref.form.agent.confirm_password = '';
+        }
+    },
+    mounted: function(){
+        var jq=this.jq();
+        jq('body').addClass('blank-page');
+    },
+    created () {
+        this.setup_urls();
+    },
+}
+</script>
