@@ -71,6 +71,14 @@ class AjaxController extends Controller
 		} else if ($name == "get_course_level_with_uni_course_list") {
 			$list = model('CourseLevel')::with('uni_course')->where('status', 1)->get();
 
+			foreach ($list as $row) {
+				if ($row->uni_course) {
+					$row->mapped_with_uni = TRUE;
+				} else {
+					$row->mapped_with_uni = FALSE;
+				}
+			}
+
 			return res_msg('Course level data list', 200, [
 				'list' => $list
 			]);
@@ -523,6 +531,25 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent status updated successfully!.');
+
+		} elseif($name=="uni_course_level_insert_or_delete"){
+
+			$uni_course_item = model('UniversityCourseLevel')::where('university_id', $auth_user->institute_id)
+											->where('course_level_id', $req->id)
+											->first();
+			if ($req->mapped_with_uni == 'true') {
+				if (empty($uni_course_item)) {
+					model('UniversityCourseLevel')::create([
+						'university_id' => $auth_user->institute_id,
+						'course_level_id' => $req->id,
+						'created_at' => $carbon->now()
+					]);
+				}
+			} else if($uni_course_item) {
+				$uni_course_item->delete();
+			}
+	
+			return res_msg('university course level status updated successfully!');
 
 		}
 

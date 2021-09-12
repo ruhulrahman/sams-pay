@@ -2,21 +2,6 @@
 <section class="agency-list">
     <main-layout>
 
-        <div class="card">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col">
-                        Search Filter
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-4 mt-1">
-                        <input type="text" class="form-control" id="colFormLabel" placeholder="Course level name">
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="card wait_me_list_data">
             <div class="card-header d-block">
                 <div class="row">
@@ -38,12 +23,7 @@
                             <tr>
                                 <th width="75px">Serial No.</th>
                                 <th>Name</th>
-                                <th>
-                                    <div class="custom-control custom-checkbox">
-                                        <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.uni_course_level.checked_all" v-on:change="check_all_course_level(true)">
-                                        <label class="custom-control-label" for="check-all-invitation"></label>
-                                    </div>
-                                </th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
@@ -53,10 +33,22 @@
                                     <span class="text-primary d-block" v-html="item.name"></span>
                                 </td>
                                 <td>
-                                    <div class="custom-control custom-checkbox">
-                                        <input class="form-check-input" type="checkbox" :id="'checkbox-'+item.id" checked :value="item.id" v-model="form.uni_course_level.agent_ids" v-on:change="check_all_course_level()">
-                                        <label class="form-check-label" :for="'checkbox-'+item.id">Mark</label>
-                                    </div>
+                                    <b-form-checkbox
+                                        v-model="item.mapped_with_uni"
+                                        v-on:change="uni_course_level_insert_or_delete(item)"
+                                        :id="'switch-'+item.id"
+                                        class="custom-control-success"
+                                        name="check-button"
+                                        switch
+                                    />
+                                    <!-- <b-form-checkbox
+                                        :checked="item.uni_course != null ? true : false"
+                                        v-on:change="uni_course_level_insert_or_delete(item)"
+                                        :id="'switch-'+item.id"
+                                        class="custom-control-success"
+                                        name="check-button"
+                                        switch
+                                    /> -->
                                 </td>
                             </tr>
                         </tbody>
@@ -92,6 +84,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
+import { BFormCheckbox } from 'bootstrap-vue'
 //import SidebarForm from '../SidebarForm.vue';
 
 import { BModal } from 'bootstrap-vue';
@@ -100,8 +93,8 @@ export default{
     name: 'CourseLevel',
     components:{
         MainLayout,
-        BModal
-        //SidebarForm
+        BModal,
+        BFormCheckbox
     },
     data:()=>{
         return {
@@ -119,44 +112,17 @@ export default{
         };
     },
     methods:{
-        check_all_course_level: function(check_all=false){
-
-            var ref=this;
-            var course_level=ref.form.uni_course_level;
-
-            if(check_all){
-
-                if(course_level.checked_all){
-                   ref.agencyList.forEach(row=>{
-                       course_level.agent_ids.push(row.id);
-                   });
-                }else  course_level.agent_ids=[];
-
-            }else{
-                
-                if(course_level.agent_ids.length==ref.agencyList.length){
-                    course_level.checked_all=true;
-                }else course_level.checked_all=false;
-            }
-
-        },
-        toggle_agent_form: function(){
-            this.flag.show_agent_form=!this.flag.show_agent_form;
-        },
-        getRegionalSupervisorList: async function(){
+        uni_course_level_insert_or_delete: async function(item){
 
             var ref=this;
             var jq=ref.jq();
             try {
-                ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'));
-                this.agencyList=res.data.agencyList;
+                var res = await jq.post(ref.url('api/v1/university/ajax/uni_course_level_insert_or_delete'), item);
+                ref.alert(res.msg)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
+                item.mapped_with_uni = !item.mapped_with_uni
             }
         },
         getListData: async function(){
@@ -175,9 +141,6 @@ export default{
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
-        },
-        invitation_confirmation: function(){
-            this.$refs.invitation_confirmation.show();
         },
         uni_course_level_email: async function(){
 
