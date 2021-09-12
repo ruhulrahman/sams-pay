@@ -502,6 +502,28 @@ class AjaxController extends Controller
 			model('AgentInvitation')::insert($data_array);
 			return res_msg('Invitation email sent to selected agents.');
 
+		}elseif($name=="update_agent_status"){
+
+			$validator= Validator::make($req->all(), [
+				'agent_id'=>'required|exists:agent_companies,id',
+				'new_status'=>'required|in:inactive,pending,approved'
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			$agent_company=model('AgentCompany')::where([
+				'id'=>$req->agent_id
+			])->update([
+				'status'=>$req->new_status
+			]);
+
+			return res_msg('Agent status updated successfully!.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

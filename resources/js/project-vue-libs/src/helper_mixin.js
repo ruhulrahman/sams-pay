@@ -141,6 +141,16 @@ export default {
 			this.api_token=this.$store.state.api_token;
 			//this.api_url=this.$store.state.api_url;
 			//this.api_key=this.$store.state.api_key;
+		},
+		str_title: function(str){
+
+			return str.replace(
+				/\w\S*/g,
+				function(txt) {
+					return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+				}
+			);
+
 		}
 	} //End of method
 }

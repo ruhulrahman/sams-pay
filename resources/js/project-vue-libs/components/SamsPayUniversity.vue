@@ -123,6 +123,8 @@ export default {
 
       }catch(err){
         ref.alert(ref.err_msg(err), 'error');
+        localStorage.clear();
+        ref.$router.push('/login');
       }
 
     }
