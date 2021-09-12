@@ -440,13 +440,18 @@ export default{
                             },{
                                 id:'regional_supervisor_list',
                                 label:'Regional Supervisor List',
-                                icon:'percent',
+                                icon:'user',
                                 url:'/settings/regional-supervisor-list'
                             },{
                                 id:'course_level',
                                 label:'Course Level List',
                                 icon:'percent',
                                 url:'/settings/course-level'
+                            },{
+                                id:'intake_status',
+                                label:'Intake Status',
+                                icon:'percent',
+                                url:'/settings/intake-status'
                             }
                         ]
                     }

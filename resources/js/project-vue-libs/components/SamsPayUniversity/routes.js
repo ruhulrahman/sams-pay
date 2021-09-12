@@ -9,6 +9,7 @@ import AddNewMultipleAgent from './AddNewMultipleAgent.vue';
 import RegionList from './Settings/RegionList.vue';
 import RegionalSupervisor from './Settings/RegionalSupervisor.vue';
 import CourseLevel from './Settings/CourseLevel.vue';
+import IntakeStatus from './Settings/IntakeStatus.vue';
 
 export default [
     {
@@ -46,5 +47,9 @@ export default [
       path: '/settings/course-level',
       component: CourseLevel,
       name: 'CourseLevel'
+    },{
+      path: '/settings/intake-status',
+      component: IntakeStatus,
+      name: 'IntakeStatus'
     }
 ]

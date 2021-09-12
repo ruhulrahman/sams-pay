@@ -100,6 +100,12 @@ class AjaxController extends Controller
 			return res_msg('University intake data deleted successfully', 200, [
 				'list' => $list
 			]);
+		} else if ($name == "delete_intake_status_data") {
+			$list = model('IntakeStatus')::find($req->id)->delete();
+
+			return res_msg('Intake status data deleted successfully', 200, [
+				'list' => $list
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -551,6 +557,58 @@ class AjaxController extends Controller
 	
 			return res_msg('university course level status updated successfully!');
 
+		} else if ($name == "add_intake_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('IntakeStatus')::create([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'colour_class' => $req->colour_class,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Intake status created successfully!');
+		} else if ($name == "update_intake_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$IntakeStatus = model('IntakeStatus')::find($req->id);
+
+			$IntakeStatus->update([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'colour_class' => $req->colour_class,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Intake status created successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
