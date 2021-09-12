@@ -62,8 +62,14 @@ class AjaxController extends Controller
 			return res_msg('University data list', 200, [
 				'list' => $list
 			]);
-		} else if ($name == "get_course_level_list") {
-			$list = model('CourseLevel')::where('status', 1)->get();
+		} else if ($name == "get_intake_status_list") {
+			$list = model('IntakeStatus')::all();
+
+			return res_msg('Intake status data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_course_level_with_uni_course_list") {
+			$list = model('CourseLevel')::with('uni_course')->where('status', 1)->get();
 
 			return res_msg('Course level data list', 200, [
 				'list' => $list
@@ -356,9 +362,10 @@ class AjaxController extends Controller
 			model('UniversityIntake')::create([
 				'uni_id' => $req->uni_id,
 				'name' => $req->name,
-				'intake_month' => $req->start_date,
-				'start_date' => $req->start_date,
-				'end_date' => $req->end_date,
+				'status' => $req->status ? $req->status : 1,
+				'intake_month' => new Carbon($req->start_date),
+				'start_date' => new Carbon($req->start_date),
+				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -388,9 +395,10 @@ class AjaxController extends Controller
 			$UniversityIntake->update([
 				'uni_id' => $req->uni_id,
 				'name' => $req->name,
-				'intake_month' => $req->start_date,
-				'start_date' => $req->start_date,
-				'end_date' => $req->end_date,
+				'status' => $req->status,
+				'intake_month' => new Carbon($req->start_date),
+				'start_date' => new Carbon($req->start_date),
+				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);

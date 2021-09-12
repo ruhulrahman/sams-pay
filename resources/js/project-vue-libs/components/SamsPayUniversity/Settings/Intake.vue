@@ -15,7 +15,7 @@
                     <!-- Input Sizing start -->
                     <section id="input-sizing">
                         <div class="row match-height">
-                            <div class="col-md-4 col-12 ">
+                            <div class="col-md-4 col-12">
                                 <div class="card">
                                     <div class="card-header">
                                         <h4 class="card-title">
@@ -55,30 +55,37 @@
                                             </div>
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label for="password-icon">University</label>
-                                                    <treeselect v-model="form.intake.uni_id" :options="universityList" placeholder="Select university" autocomplete="off"/>
+                                                    <label for="university">University</label>
+                                                    <treeselect v-model="form.intake.uni_id" :options="universityList" placeholder="Select university" id="university" autocomplete="off"/>
                                                 </div>
                                             </div>
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="start_date">Start Date</label>
-                                                    <b-form-datepicker
+                                                    <flat-pickr
                                                         id="start_date"
                                                         v-model="form.intake.start_date"
-                                                        class="form-control flatpickr-basic"
-                                                        placeholder="YYYY-MM-DD"
-                                                        />
+                                                        :config="configs.flatpickr"
+                                                        class="form-control"
+                                                        placeholder="Select start date"/>
                                                 </div>
                                             </div>
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="end_date">End Date</label>
-                                                    <b-form-datepicker
+                                                    <flat-pickr
                                                         id="end_date"
                                                         v-model="form.intake.end_date"
-                                                        class="form-control flatpickr-basic"
-                                                        placeholder="YYYY-MM-DD"
-                                                        />
+                                                        :config="configs.flatpickr"
+                                                        class="form-control"
+                                                        placeholder="Select end date"/>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label for="status">Status</label>
+                                                    <treeselect v-model="form.intake.status" :options="statusList" placeholder="Select Status" id="status" autocomplete="off"/>
                                                 </div>
                                             </div>
                                             <div class="col-12">
@@ -100,7 +107,7 @@
             v-on:toggle-sidebar="toggle_modal_form()"
             title="Add Regional Supervisor"
             >
-            <div class=" mb-1">
+            <div class="mb-1">
                 <h5 class="">
                     <span class="align-middle">Edit Intake</span>
                 </h5>
@@ -116,29 +123,35 @@
                     <div class="col-12">
                         <div class="form-group">
                             <label for="edit_uni_id">University</label>
-                            <treeselect v-model="editItem.uni_id" :options="universityList" placeholder="Select university" autocomplete="off"/>
+                            <treeselect v-model="editItem.uni_id" :options="universityList" placeholder="Select university" id="edit_uni_id" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-12">
                         <div class="form-group">
                             <label for="edit_start_date">Start Date</label>
-                            <b-form-datepicker
+                            <flat-pickr
                                 id="edit_start_date"
                                 v-model="editItem.start_date"
-                                class="form-control flatpickr-basic"
-                                placeholder="YYYY-MM-DD"
-                                />
+                                :config="configs.flatpickr"
+                                class="form-control"
+                                placeholder="Select start date"/>
                         </div>
                     </div>
                     <div class="col-12">
                         <div class="form-group">
                             <label for="edit_end_date">End Date</label>
-                            <b-form-datepicker
-                                id="edit_end_date"
-                                v-model="editItem.end_date"
-                                class="form-control flatpickr-basic"
-                                placeholder="YYYY-MM-DD"
-                                />
+                                <flat-pickr
+                                    id="edit_end_date"
+                                    v-model="editItem.end_date"
+                                    :config="configs.flatpickr"
+                                    class="form-control"
+                                    placeholder="Select end date"/>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <treeselect v-model="editItem.status" :options="statusList" placeholder="Select Status" id="status" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-12">
@@ -159,17 +172,20 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BFormDatepicker } from 'bootstrap-vue'
+// import { BFormDatepicker } from 'bootstrap-vue'
+import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import swal from 'bootstrap-sweetalert';
 import { EditIcon, Trash2Icon } from 'vue-feather-icons'
+import moment from 'moment'
 
 export default{
     name: 'RegionalSupervisor',
     components:{
         MainLayout,
-        BFormDatepicker,
+        // BFormDatepicker,
+        flatPickr,
         Treeselect,
         SidebarForm,
         EditIcon,
@@ -187,15 +203,22 @@ export default{
                 intake: {
                     id: '',
                     uni_id: null,
+                    status: null,
                     name: '',
                     intake_month: null,
                     start_date: '',
                     end_date: ''
                 }
             },
+            configs: {
+                flatpickr: {
+                    dateFormat: 'd M Y',
+                }        
+            },
             editItem: {},
             listData: [],
             universityList: [],
+            statusList: [],
         };
     },
     computed: {
@@ -215,12 +238,11 @@ export default{
     },
     created () {
         this.setup_urls();
-        this.getIntakeList();
-        this.getUniversityList();
     },
     methods:{
         insert_reset: function () {
             this.form.intake.uni_id = null
+            this.form.intake.status = null
             this.form.intake.name = ''
             this.form.intake.intake_month = ''
             this.form.intake.start_date = ''
@@ -228,12 +250,7 @@ export default{
             this.form.intake.start_date = ''
         },
         update_reset: function () {
-            this.editItem.uni_id = null
-            this.editItem.name = ''
-            this.editItem.intake_month = ''
-            this.editItem.start_date = ''
-            this.editItem.end_date = ''
-            this.editItem.start_date = ''
+            this.editItem = {}
         },
         toggle_modal_form: function(){
             this.flag.show_modal_form = !this.flag.show_modal_form;
@@ -242,7 +259,9 @@ export default{
             this.flag.show_modal_form = !this.flag.show_modal_form;
         },
         editData: function(item) {
-            this.editItem = item
+            this.editItem = this.clone(item);
+            this.editItem.start_date = moment(this.editItem.start_date).format("DD MMM YYYY");
+            this.editItem.end_date = moment(this.editItem.end_date).format("DD MMM YYYY");
             this.flag.show_modal_form = !this.flag.show_modal_form;
         },
         deleteData: async function (item) {
@@ -263,31 +282,61 @@ export default{
         deleteDataConfirm: async function (item) {
             var ref=this;
                 var jq=ref.jq();
-                var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
-                this.getIntakeList()
-                ref.alert(res.msg)
+                try {
+                    var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
+                    this.getIntakeList()
+                    ref.alert(res.msg)
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
         },
         getIntakeList: async function () {
             var ref=this;
             var jq=ref.jq();
-            ref.wait_me('.wait_me_list_data');
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
-            this.listData = res.data.list.map(item => {
-                const data = { icon: 'edit' }
-                return Object.assign({}, item, data)
-            })
-            ref.wait_me('.wait_me_list_data', 'hide');
+            try {
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
+                this.listData = res.data.list.map(item => {
+                    const data = { icon: 'edit' }
+                    return Object.assign({}, item, data)
+                })
+                console.log('this.listData', this.listData)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
         },
         getUniversityList: async function () {
             var ref=this;
             var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_university_list'));
-            this.universityList = res.data.list.map(item => {
-                return {
-                    id: item.id,
-                    label: item.name
-                }
-            })
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_list'));
+                this.universityList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getStatusList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_status_list'));
+                this.statusList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
         },
         insertFormData: async function () {
 
@@ -329,6 +378,9 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.getIntakeList();
+        this.getUniversityList();
+        this.getStatusList();
     }
 }
 </script>
