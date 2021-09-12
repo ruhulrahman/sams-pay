@@ -452,6 +452,11 @@ export default{
                                 label:'Intake Status',
                                 icon:'percent',
                                 url:'/settings/intake-status'
+                            },{
+                                id:'invoice_status',
+                                label:'Invoice Status',
+                                icon:'percent',
+                                url:'/settings/invoice-status'
                             }
                         ]
                     }

@@ -10,6 +10,7 @@ import RegionList from './Settings/RegionList.vue';
 import RegionalSupervisor from './Settings/RegionalSupervisor.vue';
 import CourseLevel from './Settings/CourseLevel.vue';
 import IntakeStatus from './Settings/IntakeStatus.vue';
+import InvoiceStatus from './Settings/InvoiceStatus.vue';
 
 export default [
     {
@@ -51,5 +52,9 @@ export default [
       path: '/settings/intake-status',
       component: IntakeStatus,
       name: 'IntakeStatus'
+    },{
+      path: '/settings/invoice-status',
+      component: InvoiceStatus,
+      name: 'InvoiceStatus'
     }
 ]
