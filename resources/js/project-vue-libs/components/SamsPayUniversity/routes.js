@@ -11,6 +11,8 @@ import RegionalSupervisor from './Settings/RegionalSupervisor.vue';
 import CourseLevel from './Settings/CourseLevel.vue';
 import IntakeStatus from './Settings/IntakeStatus.vue';
 import InvoiceStatus from './Settings/InvoiceStatus.vue';
+import StudentStatus from './Settings/StudentStatus.vue';
+import AgentStatus from './Settings/AgentStatus.vue';
 
 export default [
     {
@@ -56,5 +58,13 @@ export default [
       path: '/settings/invoice-status',
       component: InvoiceStatus,
       name: 'InvoiceStatus'
+    },{
+      path: '/settings/student-status',
+      component: StudentStatus,
+      name: 'StudentStatus'
+    },{
+      path: '/settings/agent-status',
+      component: AgentStatus,
+      name: 'AgentStatus'
     }
 ]

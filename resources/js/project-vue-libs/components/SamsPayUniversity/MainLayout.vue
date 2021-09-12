@@ -457,6 +457,16 @@ export default{
                                 label:'Invoice Status',
                                 icon:'percent',
                                 url:'/settings/invoice-status'
+                            },{
+                                id:'student_status',
+                                label:'Student Status',
+                                icon:'percent',
+                                url:'/settings/student-status'
+                            },{
+                                id:'agent_status',
+                                label:'Agent Status',
+                                icon:'percent',
+                                url:'/settings/agent-status'
                             }
                         ]
                     }
