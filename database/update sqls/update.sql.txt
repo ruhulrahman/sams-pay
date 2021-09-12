@@ -1,2 +1,43 @@
 ALTER TABLE `agent_companies`
 	ADD COLUMN `signup_setup_completed` TINYINT(4) NULL DEFAULT '0' AFTER `primary`;
+
+-- --------------------------------------------------------
+-- Host:                         localhost
+-- Server version:               5.7.33 - MySQL Community Server (GPL)
+-- Server OS:                    Win64
+-- HeidiSQL Version:             11.2.0.6213
+-- --------------------------------------------------------
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+-- Dumping structure for table dev_sams_pay.intake_statuses
+CREATE TABLE IF NOT EXISTS `intake_statuses` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `colour_code` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `colour_class` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `added_by` int(11) DEFAULT NULL,
+  `updated_by` int(11) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
+
+-- Dumping data for table dev_sams_pay.intake_statuses: ~3 rows (approximately)
+/*!40000 ALTER TABLE `intake_statuses` DISABLE KEYS */;
+INSERT INTO `intake_statuses` (`id`, `name`, `colour_code`, `colour_class`, `added_by`, `updated_by`, `created_at`, `updated_at`) VALUES
+	(1, 'Draft', '#EB5F60', NULL, NULL, NULL, '2021-09-12 15:39:44', NULL),
+	(2, 'Closed', '#12D2EA', NULL, NULL, NULL, '2021-09-12 15:39:45', NULL),
+	(3, 'Active', '#35CA77', NULL, NULL, NULL, '2021-09-12 15:39:46', NULL);
+/*!40000 ALTER TABLE `intake_statuses` ENABLE KEYS */;
+
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
+
