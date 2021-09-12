@@ -32,6 +32,7 @@ class AuthController extends Controller{
         $agent->email = $req->email;
         $agent->password = Hash::make($req->password);
         $agent->user_type = 'agent';
+        $agent->institute_id = $agent_company->id;
         $agent->save(); 
 
         $agent->tokens()->delete();

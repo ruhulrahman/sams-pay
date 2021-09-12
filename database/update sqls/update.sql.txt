@@ -1,0 +1,2 @@
+ALTER TABLE `agent_companies`
+	ADD COLUMN `signup_setup_completed` TINYINT(4) NULL DEFAULT '0' AFTER `primary`;
