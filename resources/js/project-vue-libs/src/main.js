@@ -11,7 +11,7 @@ import VTooltip from 'v-tooltip';
 //import SamsCrmNotperspectiveLeads from '../components/SamsCrmNotperspectiveLeads.vue';
 //import SamsCrmSubLeads from '../components/SamsCrmSubLeads.vue';
 //import SamsCrmInitialConfig from '../components/SamsCrmInitialConfig.vue';
-import SamsCrmConfigs from '../components/SamsCrmConfigs.vue';
+import SamsPayUniversity from '../components/SamsPayUniversity.vue';
 
 
 // Configure Vue to ignore the element name when defined outside of Vue.
@@ -37,7 +37,7 @@ Vue.mixin(helperMixin);
 //Vue.customElement('sams-crm-notperspective-leads', SamsCrmNotperspectiveLeads, {});
 //Vue.customElement('sams-crm-sub-leads', SamsCrmSubLeads, {});
 //Vue.customElement('sams-crm-initial-config', SamsCrmInitialConfig, {});
-Vue.customElement('sams-crm-configs', SamsCrmConfigs, {});
+Vue.customElement('sams-pay-university', SamsPayUniversity, {});
 
 /*new Vue({
   el: "#app",
