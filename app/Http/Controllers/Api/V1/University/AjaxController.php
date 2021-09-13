@@ -392,12 +392,10 @@ class AjaxController extends Controller
 		} else if ($name == "add_university_intake") {
 
 			$validator = Validator::make($req->all(), [
-				'uni_id' => 'required',
 				'name' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
 			], [
-				'uni_id.required' => 'Please select university from dropdown.',
 				'name.required' => 'Please fill the name field.',
 				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
@@ -410,7 +408,7 @@ class AjaxController extends Controller
 			}
 
 			model('UniversityIntake')::create([
-				'uni_id' => $req->uni_id,
+				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status ? $req->status : 1,
 				'intake_month' => new Carbon($req->start_date),
@@ -424,12 +422,10 @@ class AjaxController extends Controller
 		} else if ($name == "update_university_intake") {
 
 			$validator = Validator::make($req->all(), [
-				'uni_id' => 'required',
 				'name' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
 			], [
-				'uni_id.required' => 'Please select university from dropdown.',
 				'name.required' => 'Please fill the name field.',
 				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
@@ -443,7 +439,7 @@ class AjaxController extends Controller
 			
 			$UniversityIntake = model('UniversityIntake')::find($req->id);
 			$UniversityIntake->update([
-				'uni_id' => $req->uni_id,
+				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status,
 				'intake_month' => new Carbon($req->start_date),
@@ -769,10 +765,8 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent status created successfully!');
-		} else if ($name == "update_agent_status") {
+		} else if ($name == "update_settings_agent_status") {
 			
-			info($req->all());
-
 			$validator = Validator::make($req->all(), [
 				'name' => 'required',
 				'colour_code' => 'required',
