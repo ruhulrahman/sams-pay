@@ -1,0 +1,545 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1\Agent;
+
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\AgentCompaniesImport;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Validator;
+
+class AjaxController extends Controller
+{
+	public function get(Request $req, $name)
+	{
+
+		$auth_user = $req->user();
+		$carbon = new Carbon;
+
+		if ($name == "auth_user_info") {
+			return res_msg('Authenticated user information', 200, [
+				'auth_user' => $auth_user,
+				'countries' => model('Country')::select('id', 'name')->get()
+			]);
+		} else if ($name == "get_region_countries_list") {
+
+			return res_msg('Region Country data list', 200, [
+				'regionCountryList' => model('RegionsCountry')::all()
+			]);
+		} else if ($name == "get_region_list") {
+
+			return res_msg('Region data list', 200, [
+				'regionList' => model('Region')::with('region_countries')->get()
+			]);
+		} else if ($name == "get_regional_supervisor_list") {
+
+			return res_msg('Region data list', 200, [
+				'regionSupervisorList' => model('RegionalSuperVisorSetting')::with(['region', 'user'])->get()
+			]);
+		} else if ($name == "get_region_dropdown_list") {
+
+			return res_msg('Region data list', 200, [
+				'regionList' => model('Region')::select('id', 'title')->get()
+			]);
+		} else if ($name == "get_uni_users_list") {
+
+			return res_msg('University users data list', 200, [
+				'usersList' => model('User')::where('user_type', 'university')->select('id', 'name')->get()
+			]);
+		} else if ($name == "get_agency_list") {
+			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
+
+			return res_msg('University users data list', 200, [
+				'agencyList' => $agencyList
+			]);
+		} else if ($name == "get_university_list") {
+			$list = model('University')::all();
+
+			return res_msg('University data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_course_level_list") {
+			$list = model('CourseLevel')::where('status', 1)->get();
+
+			return res_msg('Course level data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_university_course_level_list") {
+			$list = model('UniversityCourseLevel')::with('university', 'course_level')->get();
+
+			return res_msg('University course level data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_university_intake_list") {
+			$list = model('UniversityIntake')::with('university')->get();
+
+			return res_msg('University intake data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_intake_data") {
+			$list = model('UniversityIntake')::find($req->id)->delete();
+
+			return res_msg('University intake data deleted successfully', 200, [
+				'list' => $list
+			]);
+		}
+
+		return response(['msg' => 'Name argument not specified.'], 403);
+	}
+
+	public function post(Request $req, $name)
+	{
+
+		$auth_user = $req->user();
+		$carbon = new Carbon;
+
+		if ($name == "add_region") {
+			$validator = \Validator::make(
+				$req->all(),
+				[
+					'title' => 'required|unique:regions',
+					'country_ids' => 'required|array',
+				],
+				[
+					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$region = model('Region')::create([
+				'title' => $req->title,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			foreach ($req->country_ids as $country_id) {
+				model('RegionsCountry')::create([
+					'region_id' => $region->id,
+					'country_id' => $country_id,
+					'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Region created successfully!');
+		} else if ($name == "update_region") {
+			$validator = \Validator::make(
+				$req->all(),
+				[
+					'title' => 'required',
+					// 'title'=>'required|unique:regions',
+					'country_ids' => 'required|array',
+				],
+				[
+					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$region = model('Region')::find($req->id);
+			$region->update([
+				'title' => $req->title,
+				'added_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			model('RegionsCountry')::where('region_id', $req->id)->delete();
+
+			foreach ($req->country_ids as $country_id) {
+				model('RegionsCountry')::create([
+					'region_id' => $region->id,
+					'country_id' => $country_id,
+					'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Region updated successfully!');
+		} else if ($name == "add_regional_supervisor") {
+			$validator = \Validator::make($req->all(), [
+				'region_id' => 'required',
+				'uni_user_id' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('RegionalSupervisorSetting')::create([
+				'region_id' => $req->region_id,
+				'uni_user_id' => $req->uni_user_id,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Regional Supervisor created successfully!');
+		} else if ($name == "update_regional_supervisor") {
+			$validator = \Validator::make($req->all(), [
+				'region_id' => 'required',
+				'uni_user_id' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->id);
+
+			$RegionalSupervisorSetting->update([
+				'region_id' => $req->region_id,
+				'uni_user_id' => $req->uni_user_id,
+				'edited_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Regional Supervisor updated successfully!');
+		} else if ($name == "add_agency") {
+
+			$validator = Validator::make($req->all(), [
+				'agents' => 'required|array',
+				'agents.*.country_id' => 'required',
+				'agents.*.name' => 'required',
+				'agents.*.email' => 'required|email',
+				'agents.*.agent_mobile' => 'required|numeric',
+				'agents.*.contact_person' => 'required',
+				'agents.*.contact_number' => 'required|numeric',
+			], [
+				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
+				'agents.*.name.required' => 'Please fill the name field.',
+				'agents.*.email.required' => 'Please fill the email field.',
+				'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
+				'agents.*.contact_person.required' => 'Please fill the contact person field.',
+				'agents.*.contact_number.required' => 'Please fill the contact number field.',
+				'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
+				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			foreach ($req->agents as $agent) {
+				$country = model('Country')::find($agent['country_id']);
+				$regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
+				$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+
+				model('AgentCompany')::create([
+					'country_id' => $agent['country_id'],
+					'supervisor_id' => $supervisor->id,
+					'name' => $agent['name'],
+					'email' => $agent['email'],
+					// 'agent_mobile_country_id' => $country->calling_code,
+					'agent_mobile_country_id' => $country->id,
+					'agent_mobile' => $agent['agent_mobile'],
+					'contact_person' => $agent['contact_person'],
+					'contact_number_country_id' => $country->id,
+					'contact_number' => $agent['contact_number'],
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Regional Supervisor created successfully!');
+		} else if ($name == "mulitiple_agent_file_upload") {
+			info($req->all());
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			// Excel::import(new AgentCompaniesImport, $file);
+			$agentCompanies = new AgentCompaniesImport;
+
+			$agentCompanies->import($file);
+
+			// info($agentCompanies->getImportedRows());
+
+			return res_msg('Excel file imported successfully!', 201, [
+				'imported_list' => $agentCompanies->getImportedRows(),
+			]);
+
+		} else if ($name == "update_agency_general_data") {
+			$validator = \Validator::make($req->all(), [
+				'company_name' => 'required',
+				'admin_email' => 'required',
+				'primary_phone' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agent_company = model('AgentCompany')::find($req->id);
+
+			$agent_company->update([
+				'name' => $req->company_name,
+				'email' => $req->admin_email,
+				'agent_mobile' => $req->primary_phone,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Updated successfully!');
+		} else if ($name == "add_university_course_level") {
+
+			$validator = Validator::make($req->all(), [
+				'university_id' => 'required',
+				'course_level_id' => 'required',
+			], [
+				'university_id.required' => 'Please select university from dropdowns.',
+				'course_level_id.required' => 'Please select course from dropdowns.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('UniversityCourseLevel')::create([
+				'university_id' => $req->university_id,
+				'course_level_id' => $req->course_level_id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University course level created successfully!');
+		} else if ($name == "add_university_course_level") {
+
+			$validator = Validator::make($req->all(), [
+				'university_id' => 'required',
+				'course_level_id' => 'required',
+			], [
+				'university_id.required' => 'Please select university from dropdowns.',
+				'course_level_id.required' => 'Please select course from dropdowns.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
+
+			$UniversityCourseLevel->update([
+				'university_id' => $req->university_id,
+				'course_level_id' => $req->course_level_id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University course level updated successfully!');
+		} else if ($name == "add_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+			], [
+				'uni_id.required' => 'Please select university from dropdown.',
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('UniversityIntake')::create([
+				'uni_id' => $req->uni_id,
+				'name' => $req->name,
+				'intake_month' => $req->start_date,
+				'start_date' => $req->start_date,
+				'end_date' => $req->end_date,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University intake created successfully!');
+		} else if ($name == "update_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+			], [
+				'uni_id.required' => 'Please select university from dropdown.',
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$UniversityIntake = model('UniversityIntake')::find($req->id);
+			$UniversityIntake->update([
+				'uni_id' => $req->uni_id,
+				'name' => $req->name,
+				'intake_month' => $req->start_date,
+				'start_date' => $req->start_date,
+				'end_date' => $req->end_date,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('University intake updated successfully!');
+		}elseif($name=="send_invitation_emails"){
+
+			$validator= Validator::make($req->all(), [
+				'checked_all'=>'required',
+				'agent_ids'=>'required|array'
+			],[
+				'agent_ids.required'=>'Please select at least one agency.'
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			//info($req->all());
+			//return res_msg('Working...', 403);
+
+			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+
+			if(empty($batchmail_api_token)){
+			  return res_msg('Batch email api credential is missing.', 403);
+			}else{
+			  $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
+			}
+
+			$uni=$auth_user->university;
+			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Agent signup invitation!";
+			$date_time=now()->toDateTimeString();
+	  
+			$test_email=env(
+			  'BATCH_TEST_EMAIL',
+			  'asraful3161@gmail.com'
+			);
+
+			if($req->checked_all=='true'){
+				$qb=new \App\Models\AgentCompany;
+			}else{
+				$qb=model('AgentCompany')::whereIn('id', $req->agent_ids);
+			}
+
+			$qb->select('id', 'name', 'email');
+
+			$expire_at=now()->addDays(30)->toDateTimeString();
+			$added_by=$auth_user->id;
+
+			$data_array=[];
+			$mail_array=[];
+
+			foreach($qb->cursor() as $key=>$row){
+
+				array_push($data_array, [
+				  'university_id'=>$uni->id,
+				  'agent_company_id'=>$row->id,
+				  'expire_at'=>$expire_at,
+				  'status'=>'sent',
+				  'added_by'=>$added_by,
+				  'created_at'=>$date_time
+				]);
+	  
+				if($test_email===FALSE){
+					$to_name=$row->name;
+				  	$to_email=$row->email;
+				}else{
+	  
+				  if($key > 1) continue;
+				  $to_name=$test_email;
+				  $to_email=$test_email;
+	  
+				}
+	  
+				$html_body=$mail_view->with([
+				  'to_name'=>$to_name
+				])->render();
+	  
+				array_push($mail_array, [
+				  'To'=>$to_email,
+				  'Subject'=>$subject,
+				  'HtmlBody'=>$html_body,
+				  'From'=>$mail_from,
+				  'MessageStream'=>'batch-email'
+				]);
+	  
+			}
+
+			$collect_mail_array=collect($mail_array);
+
+			foreach($collect_mail_array->chunk(400) as $chunk){
+			  $postmark_client->sendEmailBatch($chunk->toArray());
+			}
+
+			model('AgentInvitation')::insert($data_array);
+			return res_msg('Invitation email sent to selected agents.');
+
+		}elseif($name=="update_agent_status"){
+
+			$validator= Validator::make($req->all(), [
+				'agent_id'=>'required|exists:agent_companies,id',
+				'new_status'=>'required|in:inactive,pending,approved'
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			$agent_company=model('AgentCompany')::where([
+				'id'=>$req->agent_id
+			])->update([
+				'status'=>$req->new_status
+			]);
+
+			return res_msg('Agent status updated successfully!.');
+
+		}
+
+		return response(['msg' => 'Name argument not specified.'], 403);
+	}
+}
