@@ -145,7 +145,7 @@ class AjaxController extends Controller
 		}else if($name == "gateway_all_applications"){
 
 	        /*Pagination insilization code*/
-	        $per_page=40;
+	        $per_page=2;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
