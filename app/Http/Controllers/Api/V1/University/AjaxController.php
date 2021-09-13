@@ -177,9 +177,9 @@ class AjaxController extends Controller
 	                'commission'=>'Not Specified',
 	                'date'=>'Not Specified',
 	                'deadline'=>'Not Specified',
-	                'status'=>$row->status->name,
-	                'status_colour'=>$row->status->colour_code,
-	                'status_class'=>$row->status->colour_class,
+	                'status'=>$row->intake_status->name,
+	                'status_colour'=>$row->intake_status->colour_code,
+	                'status_class'=>$row->intake_status->colour_class,
 	            ]);
 
 	        }
