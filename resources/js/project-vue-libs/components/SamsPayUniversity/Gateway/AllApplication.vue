@@ -30,15 +30,15 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <span class="badge badge-pill badge-light-primary" v-html="item.name"></span>
+                                    <span class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
-                                <td v-html="item.name"></td>
-                                <td v-html="item.name"></td>
-                                <td v-html="item.name"></td>
-                                <td v-html="item.name"></td>
-                                <td v-html="item.name"></td>
-                                <td v-html="item.name"></td>
-                                <td v-html="item.name"></td>
+                                <td v-html="item.agent"></td>
+                                <td v-html="item.student"></td>
+                                <td v-html="item.tuition_fees"></td>
+                                <td v-html="item.commission"></td>
+                                <td></td>
+                                <td v-html="item.deadline"></td>
+                                <td><span class="badge badge-pill badge-light-success" v-html="item.status"></span></td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -50,7 +50,8 @@
                             </tr>
                         </tbody>
                     </table>
-                    <b-pagination 
+                    <b-pagination
+                        align="right"
                         v-model="pagination.currentPage"
                         pills
                         :per-page="pagination.perPage"
@@ -126,8 +127,8 @@ export default{
             try {
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_course_level_with_uni_course_list'), params);
-                this.listData = res.data.list;
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
+                this.listData = res.data
                 console.log('listData', this.listData)
 
             } catch (err) {
