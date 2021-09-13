@@ -362,7 +362,7 @@ export default{
                             {
                                 id:'all_applications',
                                 label:'All Applications',
-                                url:'',
+                                url:'/gateway/all-application',
                                 icon:'file-text'
                             },{
                                 id:'missed_deadline',
@@ -447,27 +447,28 @@ export default{
                                 label:'Course Level List',
                                 icon:'percent',
                                 url:'/settings/course-level'
-                            },{
-                                id:'intake_status',
-                                label:'Intake Status',
-                                icon:'percent',
-                                url:'/settings/intake-status'
-                            },{
-                                id:'invoice_status',
-                                label:'Invoice Status',
-                                icon:'percent',
-                                url:'/settings/invoice-status'
-                            },{
-                                id:'student_status',
-                                label:'Student Status',
-                                icon:'percent',
-                                url:'/settings/student-status'
-                            },{
-                                id:'agent_status',
-                                label:'Agent Status',
-                                icon:'percent',
-                                url:'/settings/agent-status'
                             }
+                            // },{
+                            //     id:'intake_status',
+                            //     label:'Intake Status',
+                            //     icon:'percent',
+                            //     url:'/settings/intake-status'
+                            // },{
+                            //     id:'invoice_status',
+                            //     label:'Invoice Status',
+                            //     icon:'percent',
+                            //     url:'/settings/invoice-status'
+                            // },{
+                            //     id:'student_status',
+                            //     label:'Student Status',
+                            //     icon:'percent',
+                            //     url:'/settings/student-status'
+                            // },{
+                            //     id:'agent_status',
+                            //     label:'Agent Status',
+                            //     icon:'percent',
+                            //     url:'/settings/agent-status'
+                            // }
                         ]
                     }
 
