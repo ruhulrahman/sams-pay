@@ -176,21 +176,21 @@ class AjaxController extends Controller
 
 	        }
 
-	        // return laravel_paginate_array(
-	        //     $intake_count,
-	        //     $per_page,
-	        //     $current_page,
-	        //     $result
-	        // );
+	        return laravel_paginate_array(
+	            $intake_count,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
 
-			return res_msg('All applications', 200, [
-				'list' => laravel_paginate_array(
-				            $intake_count,
-				            $per_page,
-				            $current_page,
-				            $result
-				        )
-			]);
+			// return res_msg('All applications', 200, [
+			// 	'list' => laravel_paginate_array(
+			// 	            $intake_count,
+			// 	            $per_page,
+			// 	            $current_page,
+			// 	            $result
+			// 	        )
+			// ]);
 
 		}
 
