@@ -142,6 +142,13 @@ class AjaxController extends Controller
 			return res_msg('Agent status data deleted successfully', 200, [
 				'list' => $list
 			]);
+		}else if($name == "gateway_all_applications"){
+			$list = model('AgentStatus')::all();
+
+			return res_msg('Agent status data list', 200, [
+				'list' => $list
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
