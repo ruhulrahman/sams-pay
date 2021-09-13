@@ -62,8 +62,16 @@ class AjaxController extends Controller
 			return res_msg('University data list', 200, [
 				'list' => $list
 			]);
-		} else if ($name == "get_course_level_list") {
-			$list = model('CourseLevel')::where('status', 1)->get();
+		} else if ($name == "get_course_level_with_uni_course_list") {
+			$list = model('CourseLevel')::with('uni_course')->where('status', 1)->get();
+
+			foreach ($list as $row) {
+				if ($row->uni_course) {
+					$row->mapped_with_uni = TRUE;
+				} else {
+					$row->mapped_with_uni = FALSE;
+				}
+			}
 
 			return res_msg('Course level data list', 200, [
 				'list' => $list
@@ -84,6 +92,54 @@ class AjaxController extends Controller
 			$list = model('UniversityIntake')::find($req->id)->delete();
 
 			return res_msg('University intake data deleted successfully', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_intake_status_list") {
+			$list = model('IntakeStatus')::all();
+
+			return res_msg('Intake status data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_intake_status_data") {
+			$list = model('IntakeStatus')::find($req->id)->delete();
+
+			return res_msg('Intake status data deleted successfully', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_invoice_status_list") {
+			$list = model('InvoiceStatus')::all();
+
+			return res_msg('Invoice status data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_invoice_status_data") {
+			$list = model('InvoiceStatus')::find($req->id)->delete();
+
+			return res_msg('Invoice status data deleted successfully', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_student_status_list") {
+			$list = model('StudentStatus')::all();
+
+			return res_msg('Student status data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_student_status_data") {
+			$list = model('StudentStatus')::find($req->id)->delete();
+
+			return res_msg('Student status data deleted successfully', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "get_agent_status_list") {
+			$list = model('AgentStatus')::all();
+
+			return res_msg('Agent status data list', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "delete_agent_status_data") {
+			$list = model('AgentStatus')::find($req->id)->delete();
+
+			return res_msg('Agent status data deleted successfully', 200, [
 				'list' => $list
 			]);
 		}
@@ -356,9 +412,10 @@ class AjaxController extends Controller
 			model('UniversityIntake')::create([
 				'uni_id' => $req->uni_id,
 				'name' => $req->name,
-				'intake_month' => $req->start_date,
-				'start_date' => $req->start_date,
-				'end_date' => $req->end_date,
+				'status' => $req->status ? $req->status : 1,
+				'intake_month' => new Carbon($req->start_date),
+				'start_date' => new Carbon($req->start_date),
+				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -388,9 +445,10 @@ class AjaxController extends Controller
 			$UniversityIntake->update([
 				'uni_id' => $req->uni_id,
 				'name' => $req->name,
-				'intake_month' => $req->start_date,
-				'start_date' => $req->start_date,
-				'end_date' => $req->end_date,
+				'status' => $req->status,
+				'intake_month' => new Carbon($req->start_date),
+				'start_date' => new Carbon($req->start_date),
+				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -516,6 +574,229 @@ class AjaxController extends Controller
 
 			return res_msg('Agent status updated successfully!.');
 
+		} elseif($name=="uni_course_level_insert_or_delete"){
+
+			$uni_course_item = model('UniversityCourseLevel')::where('university_id', $auth_user->institute_id)
+											->where('course_level_id', $req->id)
+											->first();
+			if ($req->mapped_with_uni == 'true') {
+				if (empty($uni_course_item)) {
+					model('UniversityCourseLevel')::create([
+						'university_id' => $auth_user->institute_id,
+						'course_level_id' => $req->id,
+						'created_at' => $carbon->now()
+					]);
+				}
+			} else if($uni_course_item) {
+				$uni_course_item->delete();
+			}
+	
+			return res_msg('university course level status updated successfully!');
+
+		} else if ($name == "add_intake_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('IntakeStatus')::create([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'colour_class' => $req->colour_class,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Intake status created successfully!');
+		} else if ($name == "update_intake_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$IntakeStatus = model('IntakeStatus')::find($req->id);
+
+			$IntakeStatus->update([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'colour_class' => $req->colour_class,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Intake status updated successfully!');
+		} else if ($name == "add_invoice_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('InvoiceStatus')::create([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Invoice status created successfully!');
+		} else if ($name == "update_invoice_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$InvoiceStatus = model('InvoiceStatus')::find($req->id);
+
+			$InvoiceStatus->update([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Invoice status updated successfully!');
+		} else if ($name == "add_student_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('StudentStatus')::create([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Student status created successfully!');
+		} else if ($name == "update_student_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$StudentStatus = model('StudentStatus')::find($req->id);
+
+			$StudentStatus->update([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Student status updated successfully!');
+		} else if ($name == "add_agent_status") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('AgentStatus')::create([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Agent status created successfully!');
+		} else if ($name == "update_agent_status") {
+			
+			info($req->all());
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'colour_code' => 'required',
+			], [
+				'name.required' => 'Please fill the name field',
+				'colour_code.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$AgentStatus = model('AgentStatus')::find($req->id);
+
+			$AgentStatus->update([
+				'name' => $req->name,
+				'colour_code' => $req->colour_code,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Agent status updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
