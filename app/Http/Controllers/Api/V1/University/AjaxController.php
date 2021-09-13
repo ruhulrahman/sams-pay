@@ -142,6 +142,64 @@ class AjaxController extends Controller
 			return res_msg('Agent status data deleted successfully', 200, [
 				'list' => $list
 			]);
+		}else if($name == "gateway_all_applications"){
+
+	        /*Pagination insilization code*/
+	        $per_page=40;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $past_date=now()->subDays(30)->toDateTimeString();
+	        $cur_date=now()->toDateTimeString();
+
+	        $qb = model('UniversityIntake')::where(
+	            'uni_id',$auth_user->institute_id
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+	        $intake_count=(clone $qb)->count();
+	        $intakes=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+	        foreach($intakes as $row){
+
+	            array_push($result, [
+	                'intake_name'=>$row->name,
+	                'agent'=>$row->name,
+	                'student'=>'Not Specified',
+	                'tuition_fees'=>'Not Specified',
+	                'commission'=>'Not Specified',
+	                'date'=>'Not Specified',
+	                'deadline'=>'Not Specified',
+	                'status'=>$row->intake_status->name,
+	                'status_colour'=>$row->intake_status->colour_code,
+	                'status_class'=>$row->intake_status->colour_class,
+	            ]);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $intake_count,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
+			// return res_msg('All applications', 200, [
+			// 	'list' => laravel_paginate_array(
+			// 	            $intake_count,
+			// 	            $per_page,
+			// 	            $current_page,
+			// 	            $result
+			// 	        )
+			// ]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
