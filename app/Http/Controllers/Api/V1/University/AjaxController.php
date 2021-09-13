@@ -170,8 +170,16 @@ class AjaxController extends Controller
 	        foreach($intakes as $row){
 
 	            array_push($result, [
-	                'name'=>$row->name,
-	                'slug'=>$row->name,
+	                'intake_name'=>$row->name,
+	                'agent'=>$row->name,
+	                'student'=>'Not Specified',
+	                'tuition_fees'=>'Not Specified',
+	                'commission'=>'Not Specified',
+	                'date'=>'Not Specified',
+	                'deadline'=>'Not Specified',
+	                'status'=>$row->status->name,
+	                'status_colour'=>$row->status->colour_code,
+	                'status_class'=>$row->status->colour_class,
 	            ]);
 
 	        }
