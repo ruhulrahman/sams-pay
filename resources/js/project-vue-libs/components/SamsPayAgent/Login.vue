@@ -105,7 +105,7 @@ export default {
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/university/auth/login');
+            var url=ref.url('api/v1/agent/auth/login');
             ref.wait_me('.auth-login-form');
 
             var form_data=ref.form.login;
@@ -126,11 +126,16 @@ export default {
                 });
 
                 ref.$store.commit('siteInfo', {
-                    key: 'uni_user',
-                    val: res.data.uni_user
+                    key: 'user_agent',
+                    val: res.data.agent_company
                 });
 
-                ref.$router.push('/dashboard');
+                if (res.data.agent_company.signup_setup_completed) {
+                    ref.$router.push('/dashboard');
+                }else{
+                    ref.$router.push('/account-settings');
+                }
+
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');

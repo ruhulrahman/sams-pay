@@ -3,7 +3,10 @@
             <div class="container">
                 <div class="overlay col-lg-9" v-on:click="toggle_sidebar()"></div>
                 <div class="sidebar-form col-lg-3">
-                    <button type="button" v-on:click="toggle_sidebar()" class="close">Ã—</button>
+                    <!-- <button type="button" v-on:click="toggle_sidebar()" class="close">Ã—</button> -->
+                    <button type="button" v-on:click="toggle_sidebar()" class="close">
+                        <x-icon size="1.5x" class="custom-class"></x-icon>
+                    </button>
                     <slot></slot>
                 </div>
             </div>
@@ -11,6 +14,8 @@
 </template>
 
 <script>
+import { XIcon } from 'vue-feather-icons'
+
 export default{
     name: 'SidebarForm',
     props:{
@@ -19,6 +24,9 @@ export default{
             default: false
         },
         title: String,
+    },
+    components:{
+        XIcon
     },
     data () {
         return {
