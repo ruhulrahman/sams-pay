@@ -41,3 +41,33 @@ INSERT INTO `intake_statuses` (`id`, `name`, `colour_code`, `colour_class`, `add
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
 
+--By Md. Asraful Islam on 13-09-2021
+
+CREATE TABLE `agent_students` (
+	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+	`uni_ref_no` VARCHAR(50) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`first_name` VARCHAR(255) NOT NULL COLLATE 'utf8_general_ci',
+	`last_name` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`email` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`mobile_country_id` INT(10) UNSIGNED NULL DEFAULT NULL,
+	`mobile` VARCHAR(30) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`dob` DATE NULL DEFAULT NULL,
+	`gender` ENUM('Male','Female','Other') NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`country_id` INT(10) UNSIGNED NULL DEFAULT NULL,
+	`passport_no` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`intake_id` INT(10) NULL DEFAULT NULL,
+	`course_level_id` INT(10) NULL DEFAULT NULL,
+	`subject` VARCHAR(255) NULL DEFAULT NULL COLLATE 'utf8_general_ci',
+	`tuition_fee` DECIMAL(10,2) UNSIGNED NOT NULL DEFAULT '0.00',
+	`progression` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0',
+	`commission_type_id` INT(10) UNSIGNED NULL DEFAULT NULL,
+	`added_by` INT(10) UNSIGNED NULL DEFAULT NULL,
+	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+	`updated_at` TIMESTAMP NULL DEFAULT NULL,
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+;
+
+DROP TABLE `students`;
