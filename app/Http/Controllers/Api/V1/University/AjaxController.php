@@ -175,7 +175,7 @@ class AjaxController extends Controller
 	                'student'=>'Not Specified',
 	                'tuition_fees'=>'Not Specified',
 	                'commission'=>'Not Specified',
-	                'date'=>'Not Specified',
+	                'start'=>'Not Specified',
 	                'deadline'=>'Not Specified',
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
@@ -190,15 +190,6 @@ class AjaxController extends Controller
 	            $current_page,
 	            $result
 	        );
-
-			// return res_msg('All applications', 200, [
-			// 	'list' => laravel_paginate_array(
-			// 	            $intake_count,
-			// 	            $per_page,
-			// 	            $current_page,
-			// 	            $result
-			// 	        )
-			// ]);
 
 		}
 
