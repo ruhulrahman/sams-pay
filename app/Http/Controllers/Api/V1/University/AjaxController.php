@@ -157,8 +157,8 @@ class AjaxController extends Controller
 	        $past_date=now()->subDays(30)->toDateTimeString();
 	        $cur_date=now()->toDateTimeString();
 
-	        $qb = model('UniversityIntake')::where()->whereIn(
-	            'uni_id',$auth_user->institute_id,
+	        $qb = model('UniversityIntake')::where(
+	            'uni_id',$auth_user->institute_id
 	        )->orderBy(
 	            'id', 'DESC'
 	        );
