@@ -189,7 +189,7 @@ class AjaxController extends Controller
 				            $per_page,
 				            $current_page,
 				            $result
-				        );
+				        )
 			]);
 
 		}
