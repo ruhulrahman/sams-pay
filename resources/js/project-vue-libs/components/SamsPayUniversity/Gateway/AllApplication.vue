@@ -107,6 +107,11 @@ export default{
         async searchData () {
             this.getListData()
         },
+        paginationData (data) {
+            this.pagination.currentPage = data.current_page
+            this.pagination.totalRows = data.total
+            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
+        },
         uni_course_level_insert_or_delete: async function(item){
 
             var ref=this;
@@ -129,6 +134,7 @@ export default{
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
                 this.listData = res.data
+                this.paginationData(res)
                 console.log('listData', this.listData)
 
             } catch (err) {
