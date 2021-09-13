@@ -143,10 +143,53 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		}else if($name == "gateway_all_applications"){
-			$list = model('AgentStatus')::all();
 
-			return res_msg('Agent status data list', 200, [
-				'list' => $list
+	        /*Pagination insilization code*/
+	        $per_page=40;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $past_date=now()->subDays(30)->toDateTimeString();
+	        $cur_date=now()->toDateTimeString();
+
+	        $qb = model('UniversityIntake')::where()->whereIn(
+	            'uni_id',$auth_user->institute_id,
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+	        $intake_count=(clone $qb)->count();
+	        $intakes=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+	        foreach($intakes as $row){
+
+	            array_push($result, [
+	                'name'=>$row->name,
+	                'slug'=>$row->name,
+	            ]);
+
+	        }
+
+	        laravel_paginate_array(
+	            $intake_count,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
+			return res_msg('All applications', 200, [
+				'list' => laravel_paginate_array(
+				            $intake_count,
+				            $per_page,
+				            $current_page,
+				            $result
+				        );
 			]);
 
 		}
