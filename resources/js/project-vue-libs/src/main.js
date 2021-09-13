@@ -6,12 +6,10 @@ import VTooltip from 'v-tooltip';
 //import App from './App.vue';
 
 
-//import SamsCrmDirectLeads from '../components/SamsCrmDirectLeads.vue';
-//import SamsCrmConvertedLeads from '../components/SamsCrmConvertedLeads.vue';
-//import SamsCrmNotperspectiveLeads from '../components/SamsCrmNotperspectiveLeads.vue';
-//import SamsCrmSubLeads from '../components/SamsCrmSubLeads.vue';
-//import SamsCrmInitialConfig from '../components/SamsCrmInitialConfig.vue';
-import SamsPayUniversity from '../components/SamsPayUniversity.vue';
+import SamsPayAgent from '../components/SamsPayAgent.vue';
+
+// import SamsPayUniversity from '../components/SamsPayUniversity.vue';
+
 
 
 // Configure Vue to ignore the element name when defined outside of Vue.
@@ -32,16 +30,7 @@ Vue.mixin(helperMixin);
 
 // Register your component
 
-//Vue.customElement('sams-crm-direct-leads', SamsCrmDirectLeads, {});
-//Vue.customElement('sams-crm-converted-leads', SamsCrmConvertedLeads, {});
-//Vue.customElement('sams-crm-notperspective-leads', SamsCrmNotperspectiveLeads, {});
-//Vue.customElement('sams-crm-sub-leads', SamsCrmSubLeads, {});
-//Vue.customElement('sams-crm-initial-config', SamsCrmInitialConfig, {});
-Vue.customElement('sams-pay-university', SamsPayUniversity, {});
 
-/*new Vue({
-  el: "#app",
-  render: function(h){
-    return h(App);
-  }
-});*/
+Vue.customElement('sams-pay-agent', SamsPayAgent, {});
+
+// Vue.customElement('sams-pay-university', SamsPayUniversity, {});
