@@ -2,6 +2,7 @@ import $ from 'jquery';
 import Noty from 'noty';
 
 import waitMe from './waitMe.min.js';
+import moment from 'moment';
 
 waitMe($);
 
@@ -151,6 +152,9 @@ export default {
 				}
 			);
 
+		},
+		dDate: function (value) {
+			return moment(value).format('D MMM  YYYY')
 		}
 	} //End of method
 }
