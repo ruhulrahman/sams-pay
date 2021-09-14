@@ -36,8 +36,8 @@
                                 <td v-html="item.student"></td>
                                 <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td>
-                                <td v-html="item.start"></td>
-                                <td v-html="item.deadline"></td>
+                                <td v-html="dDate(item.start)"></td>
+                                <td v-html="dDate(item.deadline)"></td>
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
                             </tr>
                         </tbody>
