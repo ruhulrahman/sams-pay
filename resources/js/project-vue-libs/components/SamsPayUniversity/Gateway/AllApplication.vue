@@ -15,7 +15,7 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="75px">Serial No.</th>
+                                <th width="75px">#</th>
                                 <th>Intake</th>
                                 <th>Agency</th>
                                 <th>Student</th>
@@ -36,9 +36,9 @@
                                 <td v-html="item.student"></td>
                                 <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td>
-                                <td></td>
+                                <td v-html="item.start"></td>
                                 <td v-html="item.deadline"></td>
-                                <td><span class="badge badge-pill badge-light-success" v-html="item.status"></span></td>
+                                <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
                             </tr>
                         </tbody>
                         <tbody v-else>
