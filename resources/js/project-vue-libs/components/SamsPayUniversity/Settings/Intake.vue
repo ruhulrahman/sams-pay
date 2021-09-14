@@ -53,12 +53,12 @@
                                                     <input type="text" v-model="form.intake.name" class="form-control" id="intake_name" placeholder="Enter intake name">
                                                 </div>
                                             </div>
-                                            <div class="col-12">
+                                            <!-- <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="university">University</label>
                                                     <treeselect v-model="form.intake.uni_id" :options="universityList" placeholder="Select university" id="university" autocomplete="off"/>
                                                 </div>
-                                            </div>
+                                            </div> -->
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="start_date">Start Date</label>
@@ -120,12 +120,12 @@
                             <input type="text" v-model="editItem.name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                         </div>
                     </div>
-                    <div class="col-12">
+                    <!-- <div class="col-12">
                         <div class="form-group">
                             <label for="edit_uni_id">University</label>
                             <treeselect v-model="editItem.uni_id" :options="universityList" placeholder="Select university" id="edit_uni_id" autocomplete="off"/>
                         </div>
-                    </div>
+                    </div> -->
                     <div class="col-12">
                         <div class="form-group">
                             <label for="edit_start_date">Start Date</label>

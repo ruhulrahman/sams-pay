@@ -232,10 +232,10 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
-            console.log('ref.editItem', ref.editItem)
             try{
+                console.log('ref.editItem', ref.editItem)
                 ref.wait_me('.wait_me_edit_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_status'), ref.editItem);
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_settings_agent_status'), ref.editItem);
                 this.getStatusList()
                 this.formClose()
                 ref.alert(res.msg);

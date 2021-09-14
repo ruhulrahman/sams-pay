@@ -142,6 +142,55 @@ class AjaxController extends Controller
 			return res_msg('Agent status data deleted successfully', 200, [
 				'list' => $list
 			]);
+		}else if($name == "gateway_all_applications"){
+
+	        /*Pagination insilization code*/
+	        $per_page=2;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $past_date=now()->subDays(30)->toDateTimeString();
+	        $cur_date=now()->toDateTimeString();
+
+	        $qb = model('UniversityIntake')::where(
+	            'uni_id',$auth_user->institute_id
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+	        $intake_count=(clone $qb)->count();
+	        $intakes=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+	        foreach($intakes as $row){
+
+	            array_push($result, [
+	                'intake_name'=>$row->name,
+	                'agent'=>$row->name,
+	                'student'=>'Not Specified',
+	                'tuition_fees'=>'Not Specified',
+	                'commission'=>'Not Specified',
+	                'start'=>'Not Specified',
+	                'deadline'=>'Not Specified',
+	                'status'=>$row->intake_status->name,
+	                'status_colour'=>$row->intake_status->colour_code,
+	                'status_class'=>$row->intake_status->colour_class,
+	            ]);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $intake_count,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -392,12 +441,10 @@ class AjaxController extends Controller
 		} else if ($name == "add_university_intake") {
 
 			$validator = Validator::make($req->all(), [
-				'uni_id' => 'required',
 				'name' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
 			], [
-				'uni_id.required' => 'Please select university from dropdown.',
 				'name.required' => 'Please fill the name field.',
 				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
@@ -410,7 +457,7 @@ class AjaxController extends Controller
 			}
 
 			model('UniversityIntake')::create([
-				'uni_id' => $req->uni_id,
+				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status ? $req->status : 1,
 				'intake_month' => new Carbon($req->start_date),
@@ -424,12 +471,10 @@ class AjaxController extends Controller
 		} else if ($name == "update_university_intake") {
 
 			$validator = Validator::make($req->all(), [
-				'uni_id' => 'required',
 				'name' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
 			], [
-				'uni_id.required' => 'Please select university from dropdown.',
 				'name.required' => 'Please fill the name field.',
 				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
@@ -443,7 +488,7 @@ class AjaxController extends Controller
 			
 			$UniversityIntake = model('UniversityIntake')::find($req->id);
 			$UniversityIntake->update([
-				'uni_id' => $req->uni_id,
+				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status,
 				'intake_month' => new Carbon($req->start_date),
@@ -769,10 +814,8 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent status created successfully!');
-		} else if ($name == "update_agent_status") {
+		} else if ($name == "update_settings_agent_status") {
 			
-			info($req->all());
-
 			$validator = Validator::make($req->all(), [
 				'name' => 'required',
 				'colour_code' => 'required',

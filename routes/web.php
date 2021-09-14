@@ -24,6 +24,9 @@ Route::group([
 
 Route::get('/home', 'HomeController@index')->name('home');
 
+
+Route::get('/agent', 'Agent\AgentController@index')->name('agent');
+
 Route::get(
     '/test-emails/{name}', 'HomeController@test_emails'
 )->name('test-emails');
