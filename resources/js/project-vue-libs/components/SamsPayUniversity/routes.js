@@ -14,6 +14,9 @@ import InvoiceStatus from './Settings/InvoiceStatus.vue';
 import StudentStatus from './Settings/StudentStatus.vue';
 import AgentStatus from './Settings/AgentStatus.vue';
 
+//Gateway
+import AllApplication from './Gateway/AllApplication.vue';
+
 export default [
     {
       path: '/',
@@ -66,5 +69,9 @@ export default [
       path: '/settings/agent-status',
       component: AgentStatus,
       name: 'AgentStatus'
+    },{
+      path: '/gateway/all-application',
+      component: AllApplication,
+      name: 'AllApplication'
     }
 ]

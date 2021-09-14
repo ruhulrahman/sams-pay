@@ -184,11 +184,10 @@ export default{
     },
     created: function(){
         this.setup_urls();
-        this.getListData()
     },
     mounted: function(){
-        this.getRegionalSupervisorList();
         feather.replace();
+        this.getListData()
     }
 }
 </script>

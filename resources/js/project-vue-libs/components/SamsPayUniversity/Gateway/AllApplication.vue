@@ -1,0 +1,195 @@
+<template>
+<section class="agency-list">
+    <main-layout>
+
+        <div class="card wait_me_list_data">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>All Application List</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="75px">Serial No.</th>
+                                <th>Intake</th>
+                                <th>Agency</th>
+                                <th>Student</th>
+                                <th>Tution Fees</th>
+                                <th>Commission</th>
+                                <th>Starts</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="listData.length > 0">
+                            <tr v-for="(item, index) in listData" :key="index">
+                                <td v-html="index + pagination.slOffset"></td>
+                                <td>
+                                    <span class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                </td>
+                                <td v-html="item.agent"></td>
+                                <td v-html="item.student"></td>
+                                <td v-html="item.tuition_fees"></td>
+                                <td v-html="item.commission"></td>
+                                <td></td>
+                                <td v-html="item.deadline"></td>
+                                <td><span class="badge badge-pill badge-light-success" v-html="item.status"></span></td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="7" class="text-center">
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <b-pagination
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
+                </div>
+            </div>
+        </div>
+
+    </main-layout>
+</section>
+</template>
+
+<script>
+
+import MainLayout from '../MainLayout.vue';
+import feather from 'feather-icons';
+// import { BFormCheckbox } from 'bootstrap-vue'
+import { BPagination } from 'bootstrap-vue'
+
+// import { BModal } from 'bootstrap-vue';
+
+export default{
+    name: 'CourseLevel',
+    components:{
+        MainLayout,
+        BPagination
+    },
+    data:()=>{
+        return {
+            pagination: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 2,
+                slOffset: 1
+            },
+            agencyList: [],
+            listData: [],
+            flag:{
+                show_agent_form:false
+            },
+            form:{
+                uni_course_level:{
+                    checked_all: false,
+                    agent_ids:[]
+                }
+            }
+        };
+    },
+    methods:{
+        async searchData () {
+            this.getListData()
+        },
+        paginationData (data) {
+            this.pagination.currentPage = data.current_page
+            this.pagination.totalRows = data.total
+            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
+        },
+        uni_course_level_insert_or_delete: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/uni_course_level_insert_or_delete'));
+                ref.alert(res.msg)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+                item.mapped_with_uni = !item.mapped_with_uni
+            }
+        },
+        getListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
+                this.listData = res.data
+                this.paginationData(res)
+                console.log('listData', this.listData)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        uni_course_level_email: async function(){
+
+            this.$refs.invitation_confirmation.hide();
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/uni_course_level_emails');
+
+            try{
+
+                ref.wait_me('.wait_me_list_data');
+                var res=await jq.post(url, ref.form.uni_course_level);
+
+                ref.form.uni_course_level.checked_all=false;
+                ref.form.uni_course_level.agent_ids=[];
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+
+        }
+    },
+    computed: {
+        store_countries: function(){
+            
+            return this.$store.state.site.countries
+
+        },
+        treeselect_countries: function(){
+            return this.store_countries.map(each=>{
+                return {
+                    id: each.id,
+                    label: each.name
+                }
+            });
+        }
+    },
+    created: function(){
+        this.setup_urls();
+    },
+    mounted: function(){
+        feather.replace();
+        this.getListData()
+    }
+}
+</script>

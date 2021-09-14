@@ -99,96 +99,87 @@
                                         <!-- agent-address tab -->
                                         <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'headquarter' }" id="agent-address" aria-labelledby="agent-pill-address" aria-expanded="true">
                                             <!-- header media -->
-
-                                            <!-- form -->
-                                            <form class="validate-form mt-2">
-                                                <div class="row">
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-name">Address 1</label>
-                                                            <input type="text" class="form-control" id="account-name" name="name" placeholder="Address 1" value="" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-name">Address 2 [Optional]</label>
-                                                            <input type="text" class="form-control" id="account-name2" name="name2" placeholder="Address 2" value="" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-username">State</label>
-                                                            <input type="text" class="form-control" id="account-username" name="username" placeholder="State" value="" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-name">City</label>
-                                                            <input type="text" class="form-control" id="account-name" name="name" placeholder="City" value="" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-company">Zipcode</label>
-                                                            <input type="text" class="form-control" id="account-company" name="zipcode" placeholder="Zipcode" value="" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-6">
-                                                        <label class="form-label" for="country">Country</label>
-                                                        <select class="select2 form-control" name="country">
-                                                            <option hidden> Select Country</option>
-                                                        </select>
-                                                    </div>
-                                                    <div class="col-12 col-sm-12">
-                                                        <div class="form-group">
-                                                            <label for="account-twitter">Website</label>
-                                                            <input type="text" id="account-twitter" class="form-control" placeholder="Website" value="" />
-                                                        </div>
-                                                    </div> 
-                                                    <div class="col-12">
-                                                        <button type="submit" class="btn btn-primary mt-2 mr-1">Next</button>
+                                            <div class="row">
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-name">Address 1</label>
+                                                        <input type="text" class="form-control" id="account-name" name="name" placeholder="Address 1" value="" />
                                                     </div>
                                                 </div>
-                                            </form>
-                                            <!--/ form -->
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-name">Address 2 [Optional]</label>
+                                                        <input type="text" class="form-control" id="account-name2" name="name2" placeholder="Address 2" value="" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-username">State</label>
+                                                        <input type="text" class="form-control" id="account-username" name="username" placeholder="State" value="" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-name">City</label>
+                                                        <input type="text" class="form-control" id="account-name" name="name" placeholder="City" value="" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-company">Zipcode</label>
+                                                        <input type="text" class="form-control" id="account-company" name="zipcode" placeholder="Zipcode" value="" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6">
+                                                    <label class="form-label" for="country">Country</label>
+                                                    <select class="select2 form-control" name="country">
+                                                        <option hidden> Select Country</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-12 col-sm-12">
+                                                    <div class="form-group">
+                                                        <label for="account-twitter">Website</label>
+                                                        <input type="text" id="account-twitter" class="form-control" placeholder="Website" value="" />
+                                                    </div>
+                                                </div> 
+                                                <div class="col-12">
+                                                    <button type="button" v-on:click="agent_headquarter_data()" class="btn btn-primary mt-2 mr-1">Next</button>
+                                                </div>
+                                            </div>
                                         </div>
                                         <!--/ general tab -->
 
                                         <!-- information -->
                                         <div class="tab-pane fade"  :class="{ active: active_tab === 'contact_person' }" id="account-vertical-info" role="tabpanel" aria-labelledby="account-pill-info" aria-expanded="false">
-                                            <!-- form -->
-                                            <form class="validate-form">
-                                                <div class="row">
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-birth-date">Name</label>
-                                                            <input type="text" class="form-control" placeholder="Name" id="account-birth-date" name="Name" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-website">Designation</label>
-                                                            <input type="text" class="form-control" name="website" id="account-website" placeholder="Designation" />
-                                                        </div>
-                                                    </div>                                                    
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-website">Phone</label>
-                                                            <input type="text" class="form-control country-phone" name="website" id="account-website" placeholder="Phone" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-6">
-                                                        <div class="form-group">
-                                                            <label for="account-phone">E-mail</label>
-                                                            <input type="text" class="form-control" id="account-phone" placeholder="E-mail" value="" name="phone" />
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12">
-                                                        <button type="submit" class="btn btn-primary mt-1 mr-1" data-toggle="modal" data-target="#new-folder-modal">Submit</button>
+                                            <div class="row">
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-birth-date">Name</label>
+                                                        <input type="text" class="form-control" placeholder="Name" id="account-birth-date" name="Name" />
                                                     </div>
                                                 </div>
-                                            </form>
-                                            <!--/ form -->
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-website">Designation</label>
+                                                        <input type="text" class="form-control" name="website" id="account-website" placeholder="Designation" />
+                                                    </div>
+                                                </div>                                                    
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-website">Phone</label>
+                                                        <input type="text" class="form-control country-phone" name="website" id="account-website" placeholder="Phone" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="account-phone">E-mail</label>
+                                                        <input type="text" class="form-control" id="account-phone" placeholder="E-mail" value="" name="phone" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <button type="button" v-on:click="agent_contact_person_data()" class="btn btn-primary mt-1 mr-1">Submit</button>
+                                                </div>
+                                            </div>
                                         </div>
                                         <!--/ information -->
                                     </div>
@@ -226,7 +217,6 @@ export default{
     },
     methods:{
         agent_general_data: async function () {
-
             var ref=this;
             var jq=ref.jq();
             try{
@@ -240,6 +230,27 @@ export default{
             finally {
                 ref.wait_me('#account-vertical-general', 'hide');
             }
+        },
+        agent_headquarter_data: async function () {
+            var ref=this;
+            ref.onChangeTab('contact_person');
+            // var ref=this;
+            // var jq=ref.jq();
+            // try{
+            //     ref.wait_me('#account-vertical-general');
+            //     var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_general_data'), ref.form.general);
+            //     ref.alert(res.msg);
+                
+            // } catch (err) {
+            //     ref.alert(ref.err_msg(err), 'error');
+            // }
+            // finally {
+            //     ref.wait_me('#account-vertical-general', 'hide');
+            // }
+        },
+        agent_contact_person_data: async function () {
+            var ref=this;
+            ref.$router.push('/dashboard');
         },
         onChangeTab:function(value){
             var ref=this;

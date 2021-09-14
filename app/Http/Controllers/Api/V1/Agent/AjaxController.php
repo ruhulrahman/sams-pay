@@ -303,6 +303,7 @@ class AjaxController extends Controller
 				'name' => $req->company_name,
 				'email' => $req->admin_email,
 				'agent_mobile' => $req->primary_phone,
+				'signup_setup_completed' => 1,
 				'updated_at' => $carbon->now()
 			]);
 
