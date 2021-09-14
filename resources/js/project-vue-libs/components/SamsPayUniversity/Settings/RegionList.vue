@@ -126,7 +126,7 @@ import { EditIcon, Trash2Icon } from 'vue-feather-icons'
 // import moment from 'moment'
 
 export default{
-    name: 'RegionalSupervisor',
+    name: 'Region',
     components:{
         MainLayout,
         // BFormDatepicker,
@@ -159,7 +159,6 @@ export default{
             editItem: {},
             listData: [],
             regionList: [],
-            statusList: [],
         };
     },
     computed: {
@@ -257,8 +256,6 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_region_list'));
                 // ref.alert(res.msg);
                 this.listData = res.data.regionList
-                this.regionList = res.data.regionList
-                console.log('this.listData', this.listData)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

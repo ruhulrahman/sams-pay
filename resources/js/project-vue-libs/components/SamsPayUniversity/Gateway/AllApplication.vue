@@ -51,6 +51,7 @@
                         </tbody>
                     </table>
                     <b-pagination
+                        class="mt-1 mr-1"
                         align="right"
                         v-model="pagination.currentPage"
                         pills
