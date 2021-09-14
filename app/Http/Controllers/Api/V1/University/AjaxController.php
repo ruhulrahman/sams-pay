@@ -35,10 +35,22 @@ class AjaxController extends Controller
 			return res_msg('Region data list', 200, [
 				'regionList' => model('Region')::with('region_countries')->get()
 			]);
+		} else if ($name == "delete_region_data") {
+			$list = model('Region')::find($req->id)->delete();
+
+			return res_msg('Region data deleted successfully', 200, [
+				'list' => $list
+			]);
 		} else if ($name == "get_regional_supervisor_list") {
 
 			return res_msg('Region data list', 200, [
 				'regionSupervisorList' => model('RegionalSuperVisorSetting')::with(['region', 'user'])->get()
+			]);
+		} else if ($name == "delete_region_supervisor_data") {
+			$list = model('RegionalSuperVisorSetting')::find($req->id)->delete();
+
+			return res_msg('Regional superVisor setting data deleted successfully', 200, [
+				'list' => $list
 			]);
 		} else if ($name == "get_region_dropdown_list") {
 
@@ -179,7 +191,7 @@ class AjaxController extends Controller
 	                'deadline'=>$row->end_date,
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
-	                'status_class'=>$row->intake_status->colour_class,
+	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
 	            ]);
 
 	        }

@@ -14,6 +14,7 @@
   "dependencies": {
     "@riophae/vue-treeselect": "^0.4.0",
     "@vue/cli-service": "^4.5.13",
+    "@vue/cli-service-global": "^4.5.13",
     "bootstrap-sweetalert": "^1.0.1",
     "bootstrap-vue": "^2.21.2",
     "feather-icons": "^4.28.0",

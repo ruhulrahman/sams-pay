@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "resources/js/project-vue-libs/",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [],
+			"label": "npm: build - resources/js/project-vue-libs",
+			"detail": "vue-cli-service build --target lib --inline-vue --name wc src/main.js"
+		}
+	]
+}

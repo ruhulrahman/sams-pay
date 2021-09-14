@@ -120,7 +120,7 @@ import swal from 'bootstrap-sweetalert';
 import { EditIcon, Trash2Icon } from 'vue-feather-icons'
 
 export default{
-    name: 'RegionalSupervisor',
+    name: 'InvoiceStatus',
     components:{
         MainLayout,
         SidebarForm,
