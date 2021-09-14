@@ -179,7 +179,7 @@ class AjaxController extends Controller
 	                'deadline'=>'Not Specified',
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
-	                'status_class'=>$row->intake_status->colour_class,
+	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
 	            ]);
 
 	        }
