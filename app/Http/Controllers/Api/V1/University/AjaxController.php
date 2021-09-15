@@ -63,11 +63,41 @@ class AjaxController extends Controller
 				'usersList' => model('User')::where('user_type', 'university')->select('id', 'name')->get()
 			]);
 		} else if ($name == "get_agency_list") {
-			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
 
-			return res_msg('University users data list', 200, [
-				'agencyList' => $agencyList
-			]);
+	        /*Pagination insilization code*/
+	        $per_page=2;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+			$agent_ids=model('AgentInvitation')::where([
+				'university_id'=>$auth_user->institute_id
+			])->pluck('agent_company_id');
+
+	        $qb=model('AgentCompany')::whereIn(
+				'id', $agent_ids
+			)->with(
+				'country', 'supervisor.user'
+			)->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $qbd->toArray()
+	        );
+
 		} else if ($name == "get_university_list") {
 			$list = model('University')::all();
 
@@ -199,6 +229,56 @@ class AjaxController extends Controller
 
 	        return laravel_paginate_array(
 	            $intake_count,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
+		}elseif($name=="gateway_applications_students"){
+
+			$intake=model('UniIntake')::where([
+				'id'=>$req->intake_id,
+				'uni_id'=>$auth_user->institute_id
+			])->first();
+
+			if(empty($intake)){
+				return res_msg('Found no intake information.', 403);
+			}
+
+	        /*Pagination insilization code*/
+	        $per_page=2;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('AgentStudent')::where(
+	            'intake_id', $intake->id
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+
+	        foreach($qbd as $row){
+
+				$tmp=$row->toArray();
+				$tmp['student_img']=default_avatar();
+				$tmp['accepted_by']=NULL;
+
+	            array_push($result, $tmp);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $total_row,
 	            $per_page,
 	            $current_page,
 	            $result
