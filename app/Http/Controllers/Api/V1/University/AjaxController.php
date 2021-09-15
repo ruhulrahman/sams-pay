@@ -182,6 +182,7 @@ class AjaxController extends Controller
 	        foreach($intakes as $row){
 
 	            array_push($result, [
+					'id'=>$row->id,
 	                'intake_name'=>$row->name,
 	                'agent'=>$row->name,
 	                'student'=>'Not Specified',

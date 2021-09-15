@@ -113,10 +113,11 @@
                                     </b-dropdown>
                                 </td>
                                 <td>
-                                    <div class="custom-control custom-checkbox">
+                                    <!-- <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
                                         <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
-                                    </div>
+                                    </div> -->
+                                    <mail-icon v-on:click="send_single_mail(item.id)"></mail-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -164,9 +165,10 @@
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
-
 import { BModal } from 'bootstrap-vue';
 import { BDropdown, BDropdownItem } from 'bootstrap-vue';
+
+import {MailIcon} from 'vue-feather-icons';
 
 export default{
     name: 'AgencyList',
@@ -174,7 +176,9 @@ export default{
         MainLayout,
         BModal,
         BDropdown,
-        BDropdownItem
+        BDropdownItem,
+        MailIcon
+        
         //SidebarForm
     },
     data:()=>{
@@ -317,6 +321,14 @@ export default{
             }finally{
                 ref.wait_me('.agency-list-card', 'hide');
             }
+
+        },
+        send_single_mail: function(agent_id){
+
+            var ref=this;
+            ref.form.send_invitation.checked_all=false;
+            ref.form.send_invitation.agent_ids.push(agent_id);
+            ref.invitation_confirmation();
 
         }
     },
