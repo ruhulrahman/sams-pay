@@ -6,7 +6,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Agent List With Student</h3>
+                        <h3>All Agent List</h3>
                     </div>
                 </div>
             </div>
@@ -148,6 +148,11 @@ export default{
         };
     },
     methods:{
+        paginationData (data) {
+            this.pagination.currentPage = data.current_page
+            this.pagination.totalRows = data.total
+            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
+        },
         async searchData () {
             this.getListData()
         },
@@ -171,11 +176,6 @@ export default{
                 }else invitation_from.checked_all=false;
             }
 
-        },
-        paginationData (data) {
-            this.pagination.currentPage = data.current_page
-            this.pagination.totalRows = data.total
-            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
         uni_course_level_insert_or_delete: async function(item){
 
