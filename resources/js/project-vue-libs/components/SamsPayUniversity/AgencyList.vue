@@ -10,14 +10,17 @@
                     </div>
                 </div>
                 <div class="row mt-1">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
-                    <div class="col-md-4">
-                        <treeselect v-model="search.country_id" :options="treeselect_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                     </div>
                 </div>
             </div>
@@ -210,6 +213,8 @@ export default{
             },
             agencyList: [],
             regionList: [],
+            regionCountryList: [],
+            countryList: [],
             flag:{
                 show_agent_form:false
             },
@@ -250,7 +255,14 @@ export default{
     },
     watch: {
         'search.region_id': function (value) {
-            this.getCountryList(value)
+            this.countryList = this.getCountryList(value)
+            // this.getListData()
+        },
+        'search.country_id': function () {
+            // this.getListData()
+        },
+        'search.name': function () {
+            // this.getListData()
         }
     },
     methods:{
@@ -292,8 +304,10 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.agency-list-card');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'));
-                this.agencyList=res.data.agencyList;
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
+                console.log('res;', res)
+                this.agencyList=res.data;
                 this.paginationData(res)
 
             } catch (err) {
@@ -314,6 +328,12 @@ export default{
                     label: item.title
                 }
             })
+        },
+        getRegionCountryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
+            this.regionCountryList = res.data.regionCountryList
         },
         invitation_confirmation: function(){
             this.$refs.invitation_confirmation.show();
@@ -390,6 +410,18 @@ export default{
         },
         getCountryList: function (regionId) {
             console.log('regionId', regionId)
+            if (regionId) {
+                const regionCountryList = this.regionCountryList.filter(item => item.region_id == regionId)
+                const countryMappingData = regionCountryList.map(item => {
+                    const countryObj = this.$store.state.site.countries.find(country => country.id == item.country_id)
+                    const countryData = {
+                        id: countryObj.id,
+                        label: countryObj.name,
+                    }
+                    return Object.assign({}, countryData)
+                })
+                return countryMappingData
+            }
         }
     },
     computed: {
@@ -413,6 +445,7 @@ export default{
     mounted: function(){
         this.getListData();
         this.getRegionList()
+        this.getRegionCountryList()
         feather.replace();
     }
 }
