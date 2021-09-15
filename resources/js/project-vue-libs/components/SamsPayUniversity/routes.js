@@ -16,6 +16,7 @@ import AgentStatus from './Settings/AgentStatus.vue';
 
 //Gateway
 import AllApplication from './Gateway/AllApplication.vue';
+import AgentListWithStudent from './Gateway/AgentListWithStudent.vue';
 
 export default [
     {
@@ -73,5 +74,9 @@ export default [
       path: '/gateway/all-application',
       component: AllApplication,
       name: 'AllApplication'
+    },{
+      path: '/gateway/agent-list-with-student/:id',
+      component: AgentListWithStudent,
+      name: 'AgentListWithStudent'
     }
 ]

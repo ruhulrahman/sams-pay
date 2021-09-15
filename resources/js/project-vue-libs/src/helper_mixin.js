@@ -3,6 +3,7 @@ import Noty from 'noty';
 
 import waitMe from './waitMe.min.js';
 import moment from 'moment';
+import Hashids from 'hashids'
 
 waitMe($);
 
@@ -155,6 +156,14 @@ export default {
 		},
 		dDate: function (value) {
 			return moment(value).format('D MMM  YYYY')
+		},
+		hash_id: function (value, encode = true) {
+			var hashids = new Hashids('hashids_for_passing_url_id', 32);
+			if (encode) {
+				return hashids.encode(value);
+			} else {
+				return hashids.decode(value);
+			}
 		}
 	} //End of method
 }
