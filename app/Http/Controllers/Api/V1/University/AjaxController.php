@@ -56,7 +56,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_region_dropdown_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::all()
+				'regionList' => model('Region')::with('region_countries')->get()
 			]);
 		} else if ($name == "get_uni_users_list") {
 

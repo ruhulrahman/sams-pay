@@ -9,23 +9,23 @@
                         <h5>Search Filter</h5>
                     </div>
                 </div>
-                <div class="row mt-1">
+                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <treeselect v-model="search.country_id" :options="!countryList.length ? treeselect_countries : countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                        <treeselect v-model="search.country_id" :options="!countryList ? treeselect_countries : countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
                     </div>
                     <div class="col-md-3">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <button class="btn btn-primary" @click="searchData()">Search</button>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-danger" @click="clearSearchData()">Clear</button>
+                                <button class="btn btn-danger btn-block" @click="clearSearchData()">Clear</button>
                             </div>
                         </div>
                     </div>
@@ -289,9 +289,13 @@ export default{
 
         },
         clearSearchData: function () {
-            this.search.region_id = null
             this.search.country_id = null
+            this.countryList = this.treeselect_countries
+            this.search.region_id = null
+            this.regionList = this.regionList
+            this.countryList = this.treeselect_countries
             this.search.name = ''
+            this.getListData()
         },
         async searchData () {
             this.getListData()
@@ -435,6 +439,14 @@ export default{
                     label: each.name
                 }
             });
+        },
+        region_countries: function () {
+            var regionId = this.search.region_id
+            if (regionId) {
+                return this.treeselect_countries.filter(item => {
+                    console.log('item', item)
+                })
+            }
         }
     },
     created: function(){
