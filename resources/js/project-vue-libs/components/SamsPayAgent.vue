@@ -45,7 +45,8 @@ const store=new Vuex.Store({
       auth_user:{
         name: 'Unknown'
       },
-      countries:[]
+      countries:[],
+      course_levels:[]
     }
   },
   mutations: {
@@ -120,6 +121,10 @@ export default {
         ref.$store.commit('siteInfo', {
           key: 'countries',
           val: res.data.countries
+        });
+        ref.$store.commit('siteInfo', {
+          key: 'course_levels',
+          val: res.data.course_level
         });
 
       }catch(err){
