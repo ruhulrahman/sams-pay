@@ -323,125 +323,71 @@ export default{
                 nav_menu:[
                     {
                         id:'dashboard',
-                        label:'Dashbard',
+                        label:'Dashboard',
                         icon: 'home',
                         url: '/dashboard',
                         expand: false,
                         children: null
                     }, {
-                        id:'agency',
-                        label:'Agency',
+                        id:'manage_student',
+                        label:'Manage Students',
                         icon:'users',
                         url:null,
                         expand:false,
                         children:[
                             {
-                                id:'agency_list',
-                                label:'Agency List',
-                                url:'/agency-list',
+                                id:'add_student',
+                                label:'Add Student',
+                                url:'/add-student',
                                 icon:'users'
                             },{
-                                id:'add_new_agent',
-                                label:'Add Agency',
-                                url:'/add-new-agent',
+                                id:'student_list',
+                                label:'Student Lists',
+                                url:'/student-list',
                                 icon:'plus-square'
-                            },{
-                                id:'bulk_email',
-                                label:'Bulk Email',
-                                url:null,
-                                icon:'mail'
                             }
                         ]
                     },{
-                        id:'gateway',
-                        label:'Gateway',
-                        icon:'users',
-                        url:null,
-                        expand:false,
-                        children:[
-                            {
-                                id:'all_applications',
-                                label:'All Applications',
-                                url:'',
-                                icon:'file-text'
-                            },{
-                                id:'missed_deadline',
-                                label:'Missed Deadline',
-                                url:'',
-                                icon:'file-text'
-                            },{
-                                id:'international_office',
-                                label:'International Office',
-                                url:'',
-                                icon:'file-text'
-                            },{
-                                id:'finance_office',
-                                label:'Finance Office',
-                                url:'',
-                                icon:'file-text'
-                            },{
-                                id:'dispute_list',
-                                label:'Dispute List',
-                                url:'',
-                                icon:'file-text'
-                            }
-                        ]
-                    },{
-                        id:'invoices',
-                        label:'Invoices',
+                        id:'submit_to_university',
+                        label:'Submit To University',
                         icon:'file-text',
                         url:null,
                         expand:false,
                         children: null
                     },{
-                        id:'communication',
-                        label:'Communication',
+                        id:'confirm_list',
+                        label:'Confirm List',
                         icon:'mail',
                         url:null,
                         expand:false,
                         children: null
                     },{
-                        id:'settings',
-                        label:'Settings',
+                        id:'invoices',
+                        label:'Invoices',
                         icon:'settings',
                         url:null,
                         expand:false,
                         children:[
                             {
-                                id:'profile',
-                                label:'Profile',
+                                id:'pending_invoice',
+                                label:'Pending Invoice',
                                 url:'',
-                                icon:'user'
+                                icon:'file-text'
                             },{
-                                id:'email_settings',
-                                label:'Email Settings',
-                                icon:'mail',
+                                id:'confirmed_invoice',
+                                label:'Confirmed Invocie',
+                                icon:'file-text',
                                 url:''
                             },{
-                                id:'intake',
-                                label:'Intake',
-                                icon:'linkedin',
+                                id:'paid_invoice',
+                                label:'Paid Invoice',
+                                icon:'file-text',
                                 url:''
                             },{
-                                id:'currency',
-                                label:'Currency',
-                                icon:'dollar-sign',
+                                id:'invoice_report',
+                                label:'Invoice Report',
+                                icon:'file-text',
                                 url:''
-                            },{
-                                id:'commission',
-                                label:'Commission',
-                                icon:'percent',
-                                url:''
-                            },{
-                                id:'region_list',
-                                label:'Region List',
-                                icon:'percent',
-                                url:'/settings/region-list'
-                            },{
-                                id:'regional_supervisor_list',
-                                label:'Regional Supervisor List',
-                                icon:'percent',
-                                url:'/settings/regional-supervisor-list'
                             }
                         ]
                     }
