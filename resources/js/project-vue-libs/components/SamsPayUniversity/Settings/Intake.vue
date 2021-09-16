@@ -31,7 +31,7 @@
                                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                                     </button>                                                
 
-                                                    <button type="button" @click="deleteData(item)"  class="close">
+                                                    <button type="button" @click="deleteData(item, index)"  class="close">
                                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                                     </button>
                                                 </div>
@@ -181,7 +181,7 @@ import { EditIcon, Trash2Icon } from 'vue-feather-icons'
 import moment from 'moment'
 
 export default{
-    name: 'RegionalSupervisor',
+    name: 'Intake',
     components:{
         MainLayout,
         // BFormDatepicker,
@@ -264,7 +264,7 @@ export default{
             this.editItem.end_date = moment(this.editItem.end_date).format("DD MMM YYYY");
             this.flag.show_modal_form = !this.flag.show_modal_form;
         },
-        deleteData: async function (item) {
+        deleteData: async function (item, index) {
             swal({
                 title: "Are you sure to delete?",
                 text: "Press Yes to confirm or Cancel",
@@ -276,15 +276,15 @@ export default{
                 cancelButtonText: "Cancel",
             }, (isConfirm)=>{
                 if(!isConfirm) return;
-                this.deleteDataConfirm(item)
+                this.deleteDataConfirm(item, index)
             });
         },
-        deleteDataConfirm: async function (item) {
+        deleteDataConfirm: async function (item, index) {
             var ref=this;
                 var jq=ref.jq();
                 try {
                     var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
-                    this.getIntakeList()
+                     this.listData.splice(index, 1)
                     ref.alert(res.msg)
                 } catch (err) {
                     ref.alert(ref.err_msg(err), 'error');

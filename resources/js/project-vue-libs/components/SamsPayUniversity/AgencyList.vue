@@ -6,12 +6,21 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col">
-                        Search Filter
+                        <h5>Search Filter</h5>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col">
-
+                <div class="row mt-1">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                     </div>
                 </div>
             </div>
@@ -113,10 +122,11 @@
                                     </b-dropdown>
                                 </td>
                                 <td>
-                                    <div class="custom-control custom-checkbox">
+                                    <!-- <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
                                         <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
-                                    </div>
+                                    </div> -->
+                                    <mail-icon v-on:click="send_single_mail(item.id)"></mail-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -129,6 +139,17 @@
                             </tr>
                         </tbody>
                     </table>
+                    
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
                 </div>
             </div>
         </div>
@@ -164,9 +185,10 @@
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
+import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
+import Treeselect from '@riophae/vue-treeselect';
 
-import { BModal } from 'bootstrap-vue';
-import { BDropdown, BDropdownItem } from 'bootstrap-vue';
+import {MailIcon} from 'vue-feather-icons';
 
 export default{
     name: 'AgencyList',
@@ -174,12 +196,19 @@ export default{
         MainLayout,
         BModal,
         BDropdown,
-        BDropdownItem
+        BDropdownItem,
+        BPagination,
+        MailIcon,
+        Treeselect
+        
         //SidebarForm
     },
     data:()=>{
         return {
             agencyList: [],
+            regionList: [],
+            regionCountryList: [],
+            countryList: [],
             flag:{
                 show_agent_form:false
             },
@@ -192,6 +221,11 @@ export default{
                     agent_id:'',
                     new_status: ''
                 }
+            },
+            search: {
+                region_id: null,
+                country_id: null,
+                name: '',
             },
             list:{
                 agent_statuses:[{
@@ -212,6 +246,18 @@ export default{
                 }]
             }
         };
+    },
+    watch: {
+        'search.region_id': function (value) {
+            this.countryList = this.getCountryList(value)
+            // this.getListData()
+        },
+        'search.country_id': function () {
+            // this.getListData()
+        },
+        'search.name': function () {
+            // this.getListData()
+        }
     },
     methods:{
         check_all_invitaion: function(check_all=false){
@@ -235,17 +281,23 @@ export default{
             }
 
         },
+        async searchData () {
+            this.getListData()
+        },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
         },
-        getRegionalSupervisorList: async function(){
+        getListData: async function(){
 
             var ref=this;
             var jq=ref.jq();
             try {
                 ref.wait_me('.agency-list-card');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'));
-                this.agencyList=res.data.agencyList;
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
+                console.log('res;', res)
+                this.agencyList=res.data;
+                this.paginationData(res)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -253,6 +305,24 @@ export default{
             finally {
                 ref.wait_me('.agency-list-card', 'hide');
             }
+        },
+        getRegionList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
+            console.log('res.data.regionList', res.data.regionList)
+            this.regionList = res.data.regionList.map(item => {
+                return {
+                    id: item.id,
+                    label: item.title
+                }
+            })
+        },
+        getRegionCountryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
+            this.regionCountryList = res.data.regionCountryList
         },
         invitation_confirmation: function(){
             this.$refs.invitation_confirmation.show();
@@ -310,7 +380,7 @@ export default{
                 ref.form.agent_status_update.agent_id='';
                 ref.form.agent_status_update.new_status='';
                 ref.alert(res.msg);
-                ref.getRegionalSupervisorList();
+                ref.getListData();
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error')
@@ -318,6 +388,29 @@ export default{
                 ref.wait_me('.agency-list-card', 'hide');
             }
 
+        },
+        send_single_mail: function(agent_id){
+
+            var ref=this;
+            ref.form.send_invitation.checked_all=false;
+            ref.form.send_invitation.agent_ids.push(agent_id);
+            ref.invitation_confirmation();
+
+        },
+        getCountryList: function (regionId) {
+            console.log('regionId', regionId)
+            if (regionId) {
+                const regionCountryList = this.regionCountryList.filter(item => item.region_id == regionId)
+                const countryMappingData = regionCountryList.map(item => {
+                    const countryObj = this.$store.state.site.countries.find(country => country.id == item.country_id)
+                    const countryData = {
+                        id: countryObj.id,
+                        label: countryObj.name,
+                    }
+                    return Object.assign({}, countryData)
+                })
+                return countryMappingData
+            }
         }
     },
     computed: {
@@ -339,7 +432,9 @@ export default{
         this.setup_urls();
     },
     mounted: function(){
-        this.getRegionalSupervisorList();
+        this.getListData();
+        this.getRegionList()
+        this.getRegionCountryList()
         feather.replace();
     }
 }

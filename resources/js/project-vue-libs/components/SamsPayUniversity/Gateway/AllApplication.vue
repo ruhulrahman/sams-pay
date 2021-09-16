@@ -15,7 +15,7 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="75px">Serial No.</th>
+                                <th width="75px">#</th>
                                 <th>Intake</th>
                                 <th>Agency</th>
                                 <th>Student</th>
@@ -30,15 +30,15 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <span class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                    <span  @click="gotoAgentListWithStudentPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
                                 <td v-html="item.agent"></td>
                                 <td v-html="item.student"></td>
                                 <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td>
-                                <td></td>
-                                <td v-html="item.deadline"></td>
-                                <td><span class="badge badge-pill badge-light-success" v-html="item.status"></span></td>
+                                <td v-html="dDate(item.start)"></td>
+                                <td v-html="dDate(item.deadline)"></td>
+                                <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -51,6 +51,7 @@
                         </tbody>
                     </table>
                     <b-pagination
+                        class="mt-1 mr-1"
                         align="right"
                         v-model="pagination.currentPage"
                         pills
@@ -73,11 +74,12 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BFormCheckbox } from 'bootstrap-vue'
 import { BPagination } from 'bootstrap-vue'
+// import Hashids from 'hashids'
 
 // import { BModal } from 'bootstrap-vue';
 
 export default{
-    name: 'CourseLevel',
+    name: 'AllApplication',
     components:{
         MainLayout,
         BPagination
@@ -93,7 +95,7 @@ export default{
             agencyList: [],
             listData: [],
             flag:{
-                show_agent_form:false
+                show_agent_form: false
             },
             form:{
                 uni_course_level:{
@@ -111,6 +113,9 @@ export default{
             this.pagination.currentPage = data.current_page
             this.pagination.totalRows = data.total
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
+        },
+        gotoAgentListWithStudentPage: function (item) {
+            this.$router.push({ name: 'AgentListWithStudent', params: { id: this.hash_id(item.id) } })
         },
         uni_course_level_insert_or_delete: async function(item){
 
@@ -135,7 +140,6 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
                 this.listData = res.data
                 this.paginationData(res)
-                console.log('listData', this.listData)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

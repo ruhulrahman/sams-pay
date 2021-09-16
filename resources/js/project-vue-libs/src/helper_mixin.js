@@ -2,6 +2,8 @@ import $ from 'jquery';
 import Noty from 'noty';
 
 import waitMe from './waitMe.min.js';
+import moment from 'moment';
+import Hashids from 'hashids'
 
 waitMe($);
 
@@ -17,6 +19,16 @@ var base_url=process.env.VUE_APP_API_URL;
 */
 
 export default {
+	data () {
+		return {
+			pagination: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 2,
+                slOffset: 1
+            },
+		}
+	},
 	methods:{
 		no_img: function(uri='assets/img/placeholder.png'){
 			return this.url(uri);
@@ -151,6 +163,22 @@ export default {
 				}
 			);
 
+		},
+        paginationData (data) {
+            this.pagination.currentPage = data.current_page
+            this.pagination.totalRows = data.total
+            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
+        },
+		dDate: function (value) {
+			return moment(value).format('D MMM  YYYY')
+		},
+		hash_id: function (value, encode = true) {
+			var hashids = new Hashids('hashids_for_passing_url_id', 32);
+			if (encode) {
+				return hashids.encode(value);
+			} else {
+				return hashids.decode(value);
+			}
 		}
 	} //End of method
 }
