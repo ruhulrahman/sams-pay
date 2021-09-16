@@ -14,7 +14,7 @@
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <treeselect v-model="search.country_id" :options="!countryList ? treeselect_countries : countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                        <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
@@ -216,6 +216,7 @@ export default{
             regionList: [],
             regionCountryList: [],
             countryList: [],
+            regionData: [],
             flag:{
                 show_agent_form:false
             },
@@ -255,16 +256,6 @@ export default{
         };
     },
     watch: {
-        'search.region_id': function (value) {
-            this.countryList = this.getCountryList(value)
-            // this.getListData()
-        },
-        'search.country_id': function () {
-            // this.getListData()
-        },
-        'search.name': function () {
-            // this.getListData()
-        }
     },
     methods:{
         check_all_invitaion: function(check_all=false){
@@ -331,12 +322,7 @@ export default{
                     label: item.title
                 }
             })
-        },
-        getRegionCountryList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
-            this.regionCountryList = res.data.regionCountryList
+            this.regionData = res.data.regionList
         },
         invitation_confirmation: function(){
             this.$refs.invitation_confirmation.show();
@@ -442,10 +428,18 @@ export default{
         },
         region_countries: function () {
             var regionId = this.search.region_id
+            console.log('regionId', regionId)
             if (regionId) {
-                return this.treeselect_countries.filter(item => {
-                    console.log('item', item)
+                var region = this.regionData.find(item => item.id == regionId)
+                console.log('region', region)
+                return region.region_countries.map(item => {
+                    return {
+                        id: item.country.id,
+                        label: item.country.name,
+                    }
                 })
+            } else {
+                return this.treeselect_countries
             }
         }
     },
@@ -455,7 +449,6 @@ export default{
     mounted: function(){
         this.getListData();
         this.getRegionList()
-        this.getRegionCountryList()
         feather.replace();
     }
 }
