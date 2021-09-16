@@ -14,13 +14,20 @@
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                        <treeselect v-model="search.country_id" :options="!countryList.length ? treeselect_countries : countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <button class="btn btn-primary" @click="searchData()">Search</button>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-danger" @click="clearSearchData()">Clear</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -281,6 +288,11 @@ export default{
             }
 
         },
+        clearSearchData: function () {
+            this.search.region_id = null
+            this.search.country_id = null
+            this.search.name = ''
+        },
         async searchData () {
             this.getListData()
         },
@@ -295,7 +307,6 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
-                console.log('res;', res)
                 this.agencyList=res.data;
                 this.paginationData(res)
 
@@ -310,7 +321,6 @@ export default{
             var ref=this;
             var jq=ref.jq();
             var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
-            console.log('res.data.regionList', res.data.regionList)
             this.regionList = res.data.regionList.map(item => {
                 return {
                     id: item.id,
@@ -398,7 +408,6 @@ export default{
 
         },
         getCountryList: function (regionId) {
-            console.log('regionId', regionId)
             if (regionId) {
                 const regionCountryList = this.regionCountryList.filter(item => item.region_id == regionId)
                 const countryMappingData = regionCountryList.map(item => {
