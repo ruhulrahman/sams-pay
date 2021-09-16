@@ -75,12 +75,22 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=$auth_uni->agent_companies()->with(
-				'country', 'supervisor.user'
-			)->orderBy(
-	            'id', 'DESC'
-	        );
+	        if($req->country_id){
+		        $qb=$auth_uni->agent_companies()->with(
+					'country', 'supervisor.user'
+				)->where(
+					'country_id', $req->country_id
+				)->orderBy(
+		            'id', 'DESC'
+		        );
+	        }else{
 
+		        $qb=$auth_uni->agent_companies()->with(
+					'country', 'supervisor.user'
+				)->orderBy(
+		            'id', 'DESC'
+		        );
+			}
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
