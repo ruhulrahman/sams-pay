@@ -75,13 +75,7 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-			$agent_ids=model('AgentInvitation')::where([
-				'university_id'=>$auth_user->institute_id
-			])->pluck('agent_company_id');
-
-	        $qb=model('AgentCompany')::whereIn(
-				'id', $agent_ids
-			)->with(
+	        $qb=$auth_uni->agent_companies()->with(
 				'country', 'supervisor.user'
 			)->orderBy(
 	            'id', 'DESC'
