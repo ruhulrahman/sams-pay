@@ -21,6 +21,6 @@ class AgentCompany extends Model
     }
     public function agent_universities()
     {
-      return $this->belongsToMany(University::class, 'uni_agent_company', 'ageny_company_id', 'uni_id');
+      return $this->belongsToMany(University::class, 'uni_agent_company', 'agent_company_id', 'uni_id');
     }
 }
