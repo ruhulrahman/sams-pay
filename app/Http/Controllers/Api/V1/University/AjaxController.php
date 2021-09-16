@@ -17,6 +17,7 @@ class AjaxController extends Controller
 	{
 
 		$auth_user = $req->user();
+		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
 
 		if ($name == "auth_user_info") {
@@ -74,17 +75,14 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-			$agent_ids=model('AgentInvitation')::where([
-				'university_id'=>$auth_user->institute_id
-			])->pluck('agent_company_id');
-
-	        $qb=model('AgentCompany')::whereIn(
-				'id', $agent_ids
-			)->with(
+	        $qb=$auth_uni->agent_companies()->with(
 				'country', 'supervisor.user'
-			)->orderBy(
-	            'id', 'DESC'
-	        );
+			)
+
+	        if($req->country_id){
+				->where('country_id', $req->country_id)
+	        }
+			->orderBy('id', 'DESC');
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
@@ -293,6 +291,7 @@ class AjaxController extends Controller
 	{
 
 		$auth_user = $req->user();
+		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
 
 		if ($name == "add_region") {
@@ -436,27 +435,38 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			foreach ($req->agents as $agent) {
-				$country = model('Country')::find($agent['country_id']);
-				$regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
-				$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+			$agent_company_ids = [];
 
-				model('AgentCompany')::create([
+			foreach ($req->agents as $agent) {
+				// $country = model('Country')::find($agent['country_id']);
+				$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
+				$supervisor ='';
+				if($regionalCountry){
+					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+				}
+
+
+				$agent_company = model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
-					'supervisor_id' => $supervisor->id ? $supervisor->id : 0,
+					'supervisor_id' => $supervisor ? $supervisor->id : 0,
 					'name' => $agent['name'],
 					'email' => $agent['email'],
 					// 'agent_mobile_country_id' => $country->calling_code,
-					'agent_mobile_country_id' => $country->id,
+					'agent_mobile_country_id' => $agent['country_id'],
 					'agent_mobile' => $agent['agent_mobile'],
 					'contact_person' => $agent['contact_person'],
-					'contact_number_country_id' => $country->id,
+					'contact_number_country_id' => $agent['country_id'],
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
+
+				array_push($agent_company_ids, $agent_company->id);
 			}
+			
+			$auth_uni->agent_companies()->attach($agent_company_ids);
 
 			return res_msg('Regional Supervisor created successfully!');
+
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
 

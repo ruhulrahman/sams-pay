@@ -22,7 +22,8 @@ class AjaxController extends Controller
 		if ($name == "auth_user_info") {
 			return res_msg('Authenticated user information', 200, [
 				'auth_user' => $auth_user,
-				'countries' => model('Country')::select('id', 'name')->get()
+				'countries' => model('Country')::select('id', 'name')->get(),
+				'course_level' => model('CourseLevel')::where('status', 1)->get()
 			]);
 		} else if ($name == "get_region_countries_list") {
 
@@ -76,6 +77,16 @@ class AjaxController extends Controller
 		} else if ($name == "get_university_intake_list") {
 			$list = model('UniversityIntake')::with('university')->get();
 
+			return res_msg('University intake data list', 200, [
+				'list' => $list
+			]);
+		}else if ($name == "get_company_university_intake_list") {
+			if ($req->agent_company_id) {
+				$uni_ids = model('AgentInvitation')::where('agent_company_id',$req->agent_company_id)->pluck('university_id')->toArray();
+			}else{
+				$uni_ids = model('AgentInvitation')::where('agent_company_id',$auth_user->institute_id)->pluck('university_id')->toArray();
+			}
+			$list = model('UniversityIntake')::whereIN('uni_id',$uni_ids)->get();
 			return res_msg('University intake data list', 200, [
 				'list' => $list
 			]);
@@ -210,6 +221,91 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Regional Supervisor updated successfully!');
+		} else if ($name == "add_student") {
+
+			$validator = Validator::make($req->all(), [
+				'students' => 'required|array',
+				'students.*.uni_ref_no' => 'required',
+				'students.*.first_name' => 'required',
+				'students.*.last_name' => 'required',
+				'students.*.email' => 'required|email',
+				'students.*.dob' => 'required',
+				'students.*.mobile' => 'required|numeric',
+				'students.*.gender' => 'required',
+				'students.*.passport_no' => 'required',
+				'students.*.nationality_id' => 'required',
+				'students.*.intake_id' => 'required',
+				'students.*.course_level_id' => 'required',
+				'students.*.subject_name' => 'required',
+				'students.*.tuition_fee' => 'required',
+				'students.*.progression' => 'required',
+				'students.*.commission_type' => 'required',
+			]
+			, [
+				'students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
+				'students.*.first_name.required' => 'Please fill the first name field.',
+				'students.*.last_name.required' => 'Please fill the last name field.',
+				'students.*.email.required' => 'Please fill the email field.',
+				'students.*.email.email' => 'Enter valid email address.',
+				'students.*.dob.required' => 'Please fill the dob field.',
+				'students.*.mobile.required' => 'Please fill the mobile field.',
+				'students.*.mobile.numeric' => 'Please enter valid mobile.',
+				'students.*.gender.required' => 'The gender field is required.',
+				'students.*.passport_no.required' => 'Please fill the passport no field.',
+				'students.*.nationality_id' => 'Please select nationality.',
+				'students.*.intake_id' => 'Please select intake.',
+				'students.*.course_level_id' => 'Please select course level.',
+				'students.*.subject_name' => 'Please fill the subject name field.',
+				'students.*.tuition_fee' => 'Please fill the tuition fee field.',
+				'students.*.progression' => 'The progression field is required.',
+				'students.*.commission_type' => 'Please fill the commission type field.',
+			]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			foreach ($req->students as $student) {
+				$student_data = model('AgentStudent')::create([
+					'uni_ref_no' => $student['uni_ref_no'],
+					'country_id' => $student['nationality_id'],
+					'first_name' => $student['first_name'],
+					'last_name' => $student['last_name'],
+					'email' => $student['email'],
+					'dob' => now()->parse($student['dob']),
+					'mobile_country_id' => $student['nationality_id'],
+					'mobile' => $student['mobile'],
+					'gender' => $student['gender'],
+					'passport_no' => $student['passport_no'],
+					'intake_id' => $student['intake_id'],
+					'course_level_id' => $student['course_level_id'],
+					'subject_name' => $student['subject_name'],
+					'tuition_fee' => $student['tuition_fee'],
+					'progression' => $student['progression'],
+					'commission_type' => $student['commission_type'],
+					'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+				$list_data = model('AgentStudentList')::where('intake_id',$student['intake_id'])->where('agent_company_id',$auth_user->institute_id)->first();
+				if (empty($list_data)) {
+					$agent_list = model('AgentStudentList')::create([
+						'intake_id'=>$student['intake_id'],
+						'agent_company_id'=>$auth_user->institute_id,
+						'added_by'=>$auth_user->id,
+						'created_at' => $carbon->now()
+					]);
+					$agent_list->list_code='L'.now()->format('Y').'A'.$agent_list->id;
+					$agent_list->update();
+					$student_data->list_id = $agent_list->id;
+				}else{
+					$student_data->list_id = $list_data->id;
+				}
+				$student_data->update();
+			}
+
+			return res_msg('Student created successfully!');
 		} else if ($name == "add_agency") {
 
 			$validator = Validator::make($req->all(), [
