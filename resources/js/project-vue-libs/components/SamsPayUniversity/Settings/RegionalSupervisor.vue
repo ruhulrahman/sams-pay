@@ -265,6 +265,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
+            console.log('res.data.regionList', res.data.regionList)
             this.regionList = res.data.regionList.map(item => {
                 return {
                     id: item.id,
@@ -289,7 +290,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_region'), ref.form.region);
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_regional_supervisor'), ref.form.region);
                 this.getDataList()
                 ref.alert(res.msg);
                 this.insert_reset()
@@ -324,6 +325,8 @@ export default{
     mounted: function(){
         feather.replace();
         this.getDataList();
+        this.getRegionList();
+        this.getUsersList();
     }
 }
 </script>
