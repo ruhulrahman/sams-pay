@@ -19,6 +19,16 @@ var base_url=process.env.VUE_APP_API_URL;
 */
 
 export default {
+	data () {
+		return {
+			pagination: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 2,
+                slOffset: 1
+            },
+		}
+	},
 	methods:{
 		no_img: function(uri='assets/img/placeholder.png'){
 			return this.url(uri);
@@ -154,6 +164,11 @@ export default {
 			);
 
 		},
+        paginationData (data) {
+            this.pagination.currentPage = data.current_page
+            this.pagination.totalRows = data.total
+            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
+        },
 		dDate: function (value) {
 			return moment(value).format('D MMM  YYYY')
 		},

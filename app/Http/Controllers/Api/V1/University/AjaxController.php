@@ -44,7 +44,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_regional_supervisor_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionSupervisorList' => model('RegionalSuperVisorSetting')::with(['region', 'user'])->get()
+				'regionSupervisorList' => model('RegionalSupervisorSetting')::with(['region', 'user'])->get()
 			]);
 		} else if ($name == "delete_region_supervisor_data") {
 			$list = model('RegionalSuperVisorSetting')::find($req->id)->delete();

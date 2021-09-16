@@ -205,12 +205,6 @@ export default{
     },
     data:()=>{
         return {
-            pagination: {
-                currentPage: 1,
-                totalRows: 0,
-                perPage: 2,
-                slOffset: 1
-            },
             agencyList: [],
             regionList: [],
             regionCountryList: [],
@@ -289,11 +283,6 @@ export default{
         },
         async searchData () {
             this.getListData()
-        },
-        paginationData (data) {
-            this.pagination.currentPage = data.current_page
-            this.pagination.totalRows = data.total
-            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
