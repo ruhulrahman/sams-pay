@@ -294,6 +294,7 @@ class AjaxController extends Controller
 	{
 
 		$auth_user = $req->user();
+		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
 
 		if ($name == "add_region") {
@@ -468,7 +469,7 @@ class AjaxController extends Controller
 			$auth_uni->agent_companies()->attach($agent_company_ids);
 
 			return res_msg('Regional Supervisor created successfully!');
-			
+
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
 
