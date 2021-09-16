@@ -77,12 +77,27 @@ class AjaxController extends Controller
 
 	        $qb=$auth_uni->agent_companies()->with(
 				'country', 'supervisor.user'
-			)
+			)->orderBy(
+	            'id', 'DESC'
+	        );
 
-	        if($req->country_id){
-				->where('country_id', $req->country_id)
-	        }
-			->orderBy('id', 'DESC');
+			if($req->region_id){
+
+				$region_country_ids=model('RegionsCountry')::where([
+					'region_id'=>$req->region_id
+				])->pluck('country_id');
+
+				$qb->whereIn('country_id', $region_country_ids);
+
+			}
+
+			if($req->country_id){
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if($req->name){
+				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
