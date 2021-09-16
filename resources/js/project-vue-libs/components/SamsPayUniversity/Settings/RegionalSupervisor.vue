@@ -290,7 +290,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_regional_supervisor'), ref.form.region);
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_regional_supervisor'), ref.form.regional_supervisor);
                 this.getDataList()
                 ref.alert(res.msg);
                 this.insert_reset()
