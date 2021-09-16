@@ -81,6 +81,24 @@ class AjaxController extends Controller
 	            'id', 'DESC'
 	        );
 
+			if($req->region_id){
+
+				$region_country_ids=model('RegionsCountry')::where([
+					'region_id'=>$req->region_id
+				])->pluck('country_id');
+
+				$qb->whereIn('country_id', $region_country_ids);
+
+			}
+
+			if($req->country_id){
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if($req->name){
+				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
+
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
