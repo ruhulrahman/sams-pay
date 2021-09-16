@@ -31,11 +31,14 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
 
         $country = model('Country')::where('name', $row['country_name'])->first();
         $regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
-        $supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+        $supervisor = '';
+        if($regionalCountry){
+            $supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+        }
 
         $insertArray = [
             'country_id' => $country->id,
-            'supervisor_id' => $supervisor->id,
+            'supervisor_id' => $supervisor ? $supervisor->id : 0,
             'agent_mobile_country_id' => $country->id,
             'contact_number_country_id' => $country->id,
             'name' => $row['name'],

@@ -437,20 +437,23 @@ class AjaxController extends Controller
 			}
 
 			foreach ($req->agents as $agent) {
-				$country = model('Country')::find($agent['country_id']);
-				$regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
-				$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+				// $country = model('Country')::find($agent['country_id']);
+				$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
+				$supervisor ='';
+				if($regionalCountry){
+					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+				}
 
 				model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
-					'supervisor_id' => $supervisor->id ? $supervisor->id : 0,
+					'supervisor_id' => $supervisor ? $supervisor->id : 0,
 					'name' => $agent['name'],
 					'email' => $agent['email'],
 					// 'agent_mobile_country_id' => $country->calling_code,
-					'agent_mobile_country_id' => $country->id,
+					'agent_mobile_country_id' => $agent['country_id'],
 					'agent_mobile' => $agent['agent_mobile'],
 					'contact_person' => $agent['contact_person'],
-					'contact_number_country_id' => $country->id,
+					'contact_number_country_id' => $agent['country_id'],
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
