@@ -17,6 +17,7 @@ class AjaxController extends Controller
 	{
 
 		$auth_user = $req->user();
+		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
 
 		if ($name == "auth_user_info") {
@@ -436,6 +437,8 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$agent_company_ids = [];
+
 			foreach ($req->agents as $agent) {
 				// $country = model('Country')::find($agent['country_id']);
 				$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
@@ -444,7 +447,8 @@ class AjaxController extends Controller
 					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
 				}
 
-				model('AgentCompany')::create([
+
+				$agent_company = model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
 					'supervisor_id' => $supervisor ? $supervisor->id : 0,
 					'name' => $agent['name'],
@@ -457,9 +461,14 @@ class AjaxController extends Controller
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
+
+				array_push($agent_company_ids, $agent_company->id);
 			}
+			
+			$auth_uni->agent_companies()->attach($agent_company_ids);
 
 			return res_msg('Regional Supervisor created successfully!');
+			
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
 
