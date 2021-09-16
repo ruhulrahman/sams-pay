@@ -443,7 +443,7 @@ class AjaxController extends Controller
 
 				model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
-					'supervisor_id' => $supervisor->id,
+					'supervisor_id' => $supervisor->id ? $supervisor->id : 0,
 					'name' => $agent['name'],
 					'email' => $agent['email'],
 					// 'agent_mobile_country_id' => $country->calling_code,
