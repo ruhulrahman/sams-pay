@@ -285,9 +285,17 @@ class AjaxController extends Controller
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
 				$tmp['accepted_by']=NULL;
-				$tmp['agent_name']=$row->agent_company->name;
-				$tmp['accepted_by']=NULL;
-				$tmp['accepted_by']=NULL;
+				$tmp['agent_name']=@$row->agent_company->name;
+				$tmp['agent_code']='Not Specified';
+				$tmp['list_code']=$row->list_code;
+				$tmp['submitted_date']='Not Specified';
+				$tmp['dispute_icon']=1;
+				$tmp['student_total']=1;
+				$tmp['student_total_confirmed']=1;
+				$tmp['student_total_partially_paid']=1;
+				$tmp['student_total_dispute']=1;
+				$tmp['student_fees']=number_format(1000000);
+				$tmp['student_commission']=number_format(10000);
 
 	            array_push($result, $tmp);
 
