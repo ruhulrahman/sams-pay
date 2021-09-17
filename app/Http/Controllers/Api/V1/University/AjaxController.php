@@ -292,7 +292,7 @@ class AjaxController extends Controller
 				$tmp['agent_name']=@$row->agent_company->name;
 				$tmp['agent_code']='Not Specified';
 				$tmp['list_code']=$row->list_code;
-				$tmp['submitted_date']='Not Specified';
+				$tmp['submission_date']='Not Specified';
 				$tmp['dispute_icon']=1;
 				$tmp['student_total']=count($students);
 				$tmp['student_total_confirmed']=1;
