@@ -314,6 +314,54 @@ class AjaxController extends Controller
 	            $result
 	        );
 
+		}elseif($name=="gateway_agent_wise_student_list"){
+
+			$list_code_info=model('UniversityIntake')::where(
+				'list_code'=>$req->list_code
+			)->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list code.', 403);
+			}
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('AgentStudent')::where(
+	            'agent_company_id', $list_code_info->agent_company_id
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+
+	        foreach($qbd as $row){
+
+				$tmp=[];
+				$tmp['student_name']= $row->first_name.' '.$row->last_name;
+				$tmp['accepted_date']='Not Specified';
+	            array_push($result, $tmp);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
