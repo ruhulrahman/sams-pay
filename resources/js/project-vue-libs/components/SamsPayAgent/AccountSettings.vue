@@ -50,139 +50,137 @@
                         <!-- right content section -->
                         <div class="col-md-9">
                             <div class="card">
-                                <div class="card-body">
-                                    <div class="tab-content">
-                                        <!-- general tab -->
-                                        <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'general' }" id="account-vertical-general" aria-labelledby="account-pill-general" aria-expanded="true">
-                                            <!-- header media -->
-                                            <div class="media">
-                                                <a href="javascript:void(0);" class="mr-25">
-                                                    <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" />
-                                                </a>
-                                                <!-- upload and reset button -->
-                                                <div class="media-body mt-75 ml-1">
-                                                    <label for="account-upload" class="btn btn-sm btn-primary mb-75 mr-75">Upload Logo</label>
-                                                    <input type="file" id="account-upload" hidden accept="image/*" />
-                                                    <button class="btn btn-sm btn-outline-secondary mb-75">Remove Logo</button>
-                                                    <p>Allowed JPG, GIF or PNG. Max size of 800kB</p>
-                                                </div>
-                                                <!--/ upload and reset button -->
+                                <div class="tab-content" style="padding:15px;">
+                                    <!-- general tab -->
+                                    <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'general' }" id="account-vertical-general" aria-labelledby="account-pill-general" aria-expanded="true">
+                                        <!-- header media -->
+                                        <div class="media">
+                                            <a href="javascript:void(0);" class="mr-25">
+                                                <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" />
+                                            </a>
+                                            <!-- upload and reset button -->
+                                            <div class="media-body mt-75 ml-1">
+                                                <label for="account-upload" class="btn btn-sm btn-primary mb-75 mr-75">Upload Logo</label>
+                                                <input type="file" id="account-upload" hidden accept="image/*" />
+                                                <button class="btn btn-sm btn-outline-secondary mb-75">Remove Logo</button>
+                                                <p>Allowed JPG, GIF or PNG. Max size of 800kB</p>
                                             </div>
-                                            <!--/ header media -->
+                                            <!--/ upload and reset button -->
+                                        </div>
+                                        <!--/ header media -->
 
-                                            <div class="row">
-                                                <div class="col-12 col-sm-12">
-                                                    <div class="form-group">
-                                                        <label for="account-username">Company Name</label>
-                                                        <input type="text" class="form-control" id="account-username" v-model="form.general.company_name" placeholder="Agent Name" value="" />
-                                                    </div>
+                                        <div class="row">
+                                            <div class="col-12 col-sm-12">
+                                                <div class="form-group">
+                                                    <label for="account-username">Company Name</label>
+                                                    <input type="text" class="form-control" id="account-username" v-model="form.general.company_name" placeholder="Agent Name" value="" />
                                                 </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-name">Admin E-mail</label>
-                                                        <input type="text" class="form-control" id="account-name" v-model="form.general.admin_email" placeholder="Admin E-mail" value="" />
-                                                    </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-name">Admin E-mail</label>
+                                                    <input type="text" class="form-control" id="account-name" v-model="form.general.admin_email" placeholder="Admin E-mail" value="" />
                                                 </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-company">Primary Phone</label>
-                                                        <input type="text" class="form-control  country-phone" id="account-company" v-model="form.general.primary_phone" placeholder="Primary Phone" value="" />
-                                                    </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-company">Primary Phone</label>
+                                                    <input type="text" class="form-control  country-phone" id="account-company" v-model="form.general.primary_phone" placeholder="Primary Phone" value="" />
                                                 </div>
-                                                <div class="col-12">
-                                                    <button type="button" v-on:click="agent_general_data()" class="btn btn-primary mt-2 mr-1">Next</button>
-                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <button type="button" v-on:click="agent_general_data()" class="btn btn-primary mt-2 mr-1">Next</button>
                                             </div>
                                         </div>
-                                        <!--/ general tab -->                                        
-
-                                        <!-- agent-address tab -->
-                                        <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'headquarter' }" id="agent-address" aria-labelledby="agent-pill-address" aria-expanded="true">
-                                            <!-- header media -->
-                                            <div class="row">
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-name">Address 1</label>
-                                                        <input type="text" class="form-control" id="account-name" name="name" placeholder="Address 1" value="" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-name">Address 2 [Optional]</label>
-                                                        <input type="text" class="form-control" id="account-name2" name="name2" placeholder="Address 2" value="" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-username">State</label>
-                                                        <input type="text" class="form-control" id="account-username" name="username" placeholder="State" value="" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-name">City</label>
-                                                        <input type="text" class="form-control" id="account-name" name="name" placeholder="City" value="" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-company">Zipcode</label>
-                                                        <input type="text" class="form-control" id="account-company" name="zipcode" placeholder="Zipcode" value="" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <label class="form-label" for="country">Country</label>
-                                                    <select class="select2 form-control" name="country">
-                                                        <option hidden> Select Country</option>
-                                                    </select>
-                                                </div>
-                                                <div class="col-12 col-sm-12">
-                                                    <div class="form-group">
-                                                        <label for="account-twitter">Website</label>
-                                                        <input type="text" id="account-twitter" class="form-control" placeholder="Website" value="" />
-                                                    </div>
-                                                </div> 
-                                                <div class="col-12">
-                                                    <button type="button" v-on:click="agent_headquarter_data()" class="btn btn-primary mt-2 mr-1">Next</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!--/ general tab -->
-
-                                        <!-- information -->
-                                        <div class="tab-pane fade"  :class="{ active: active_tab === 'contact_person' }" id="account-vertical-info" role="tabpanel" aria-labelledby="account-pill-info" aria-expanded="false">
-                                            <div class="row">
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-birth-date">Name</label>
-                                                        <input type="text" class="form-control" placeholder="Name" id="account-birth-date" name="Name" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-website">Designation</label>
-                                                        <input type="text" class="form-control" name="website" id="account-website" placeholder="Designation" />
-                                                    </div>
-                                                </div>                                                    
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-website">Phone</label>
-                                                        <input type="text" class="form-control country-phone" name="website" id="account-website" placeholder="Phone" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="account-phone">E-mail</label>
-                                                        <input type="text" class="form-control" id="account-phone" placeholder="E-mail" value="" name="phone" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12">
-                                                    <button type="button" v-on:click="agent_contact_person_data()" class="btn btn-primary mt-1 mr-1">Submit</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!--/ information -->
                                     </div>
+                                    <!--/ general tab -->                                        
+
+                                    <!-- agent-address tab -->
+                                    <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'headquarter' }" id="agent-address" aria-labelledby="agent-pill-address" aria-expanded="true">
+                                        <!-- header media -->
+                                        <div class="row">
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-name">Address 1</label>
+                                                    <input type="text" class="form-control" id="account-name" name="name" placeholder="Address 1" value="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-name">Address 2 [Optional]</label>
+                                                    <input type="text" class="form-control" id="account-name2" name="name2" placeholder="Address 2" value="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-username">State</label>
+                                                    <input type="text" class="form-control" id="account-username" name="username" placeholder="State" value="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-name">City</label>
+                                                    <input type="text" class="form-control" id="account-name" name="name" placeholder="City" value="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-company">Zipcode</label>
+                                                    <input type="text" class="form-control" id="account-company" name="zipcode" placeholder="Zipcode" value="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <label class="form-label" for="country">Country</label>
+                                                <select class="select2 form-control" name="country">
+                                                    <option hidden> Select Country</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12 col-sm-12">
+                                                <div class="form-group">
+                                                    <label for="account-twitter">Website</label>
+                                                    <input type="text" id="account-twitter" class="form-control" placeholder="Website" value="" />
+                                                </div>
+                                            </div> 
+                                            <div class="col-12">
+                                                <button type="button" v-on:click="agent_headquarter_data()" class="btn btn-primary mt-2 mr-1">Next</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--/ general tab -->
+
+                                    <!-- information -->
+                                    <div class="tab-pane fade"  :class="{ active: active_tab === 'contact_person' }" id="account-vertical-info" role="tabpanel" aria-labelledby="account-pill-info" aria-expanded="false">
+                                        <div class="row">
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-birth-date">Name</label>
+                                                    <input type="text" class="form-control" placeholder="Name" id="account-birth-date" name="Name" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-website">Designation</label>
+                                                    <input type="text" class="form-control" name="website" id="account-website" placeholder="Designation" />
+                                                </div>
+                                            </div>                                                    
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-website">Phone</label>
+                                                    <input type="text" class="form-control country-phone" name="website" id="account-website" placeholder="Phone" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-phone">E-mail</label>
+                                                    <input type="text" class="form-control" id="account-phone" placeholder="E-mail" value="" name="phone" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <button type="button" v-on:click="agent_contact_person_data()" class="btn btn-primary mt-1 mr-1">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--/ information -->
                                 </div>
                             </div>
                         </div>
@@ -233,7 +231,8 @@ export default{
         },
         agent_headquarter_data: async function () {
             var ref=this;
-            ref.onChangeTab('contact_person');
+            ref.$router.push('/dashboard');
+            // ref.onChangeTab('contact_person');
             // var ref=this;
             // var jq=ref.jq();
             // try{

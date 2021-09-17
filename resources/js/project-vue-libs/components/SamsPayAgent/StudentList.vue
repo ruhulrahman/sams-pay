@@ -1,148 +1,127 @@
 <template>
 <section class="dashboard">
     <main-layout>
-        <div class="content-header row">
-                <div class="content-header-left col-md-9 col-12 mb-2">
-                    <div class="row breadcrumbs-top">
-                        <div class="col-12">
-                            <!-- <h2 class="content-header-title float-left mb-0">Add Student</h2> -->
-                            <div class="content-header-left col-md-9 col-12 mb-2">
-                                <div class="row breadcrumbs-top">
-                                    <div class="col-12">
-                                        <h2 class="content-header-title float-left mb-0">Manage Student</h2>
-                                        <div class="breadcrumb-wrapper">
-                                            <ol class="breadcrumb">
-                                                <li class="breadcrumb-item"><a href="index.html">Home</a>
-                                                </li>
-                                                <li class="breadcrumb-item"><a href="#">Add Student</a>
-                                                </li>
-                                            </ol>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+        <div class="card">
+            <div class="card-bodys">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
                     </div>
                 </div>
-
-                <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
-                    <div class="form-group breadcrumb-right">
-                        <a href="stadent-add.html" class="dt-button btn btn-primary btn-add-record ml-2" tabindex="0" aria-controls="DataTables_Table_0"><span>Add Multiple Students</span></a>
+                <div class="row mt-1">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                     </div>
                 </div>
             </div>
-        
-        <div class="row">
-            <div class="col-12">
-                <div class="card" style="overflow: hidden;overflow-x: scroll">
-                    <div class="card-header">
-                        <h4 class="card-title">Multiple Column</h4>
-                    </div>
-                    <div class="card-body">
-                        <form class="form">
-                            <div class="row">
-                                <div class="gridtable">
-                                    <table class="table table-striped table-bordered"  id="dynamicTable">
-                                        <thead class="bg-primary">
-                                            <tr>
-                                                <th>Uni Ref No</th>
-                                                <th>First Name</th>
-                                                <th>Last Name</th>
-                                                <th>Email</th>
-                                                <th>Mobile</th>
-                                                <th>DOB</th>
-                                                <th>Gender</th>
-                                                <th>Nationality</th>
-                                                <th>Passport No</th>
-                                                <th>Intake</th>
-                                                <th>Course Level</th>
-                                                <th>Subject Name</th>
-                                                <th>Tuition fee</th>
-                                                <th>Progression</th>
-                                                <th>Commission Type</th>
-                                                <th style="width: 34px;"></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr v-for="(row, index) in form.students" :key="index">
-                                                <td>
-                                                    <input type="text" id="uni_ref_no" class="form-control form-control-sm" v-model="row.uni_ref_no"/>
-                                                </td> 
-                                                <td>
-                                                    <input type="text" id="first_name" class="form-control form-control-sm" v-model="row.first_name"/>
-                                                </td>                                                      
-                                                <td>
-                                                    <input type="text" id="last_name" class="form-control form-control-sm" v-model="row.last_name"/>
-                                                </td> 
-                                                <td>
-                                                    <input type="text" id="email" class="form-control form-control-sm" v-model="row.email"/>
-                                                </td>                            
-                                                <td>
-                                                    <input type="text" id="mobile" class="form-control form-control-sm flatpickr-basic" v-model="row.mobile"/>
-                                                </td>  
-                                                <td>
-                                                    <flat-pickr
-                                                        id="dob"
-                                                        v-model="row.dob"
-                                                        :config="configs.flatpickr"
-                                                        class="form-control form-control-sm"
-                                                        placeholder="DOB"/>
-                                                </td>                                            
-                                                <td>
-                                                    <select class="form-control form-control-sm" id="gender" v-model="row.gender">
-                                                        <option hidden=""></option>
-                                                        <option value="Male">Male</option>
-                                                        <option value="Female">Female</option>
-                                                        <option value="Other">Other</option>
-                                                    </select>
-                                                </td>                                                    
-                                                <td>
-                                                    <treeselect v-model="row.nationality_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
-                                                </td>                                                  
-                                                <td>
-                                                    <input type="text" id="passport_no" class="form-control form-control-sm" v-model="row.passport_no"/>
-                                                </td>                                                
-                                                <td>
-                                                    <treeselect v-model="row.intake_id" :options="intake_lists" placeholder="Select Status" id="intake_id" autocomplete="off"/>
-                                                </td>                                                             
-                                                <td>
-                                                    <treeselect v-model="row.course_level_id" :options="treeselect_course_levels" placeholder="Select Country" autocomplete="off"/>
-                                                </td>                                                    
-                                                <td>
-                                                    <input type="text" id="subject_name" class="form-control form-control-sm" v-model="row.subject_name"/>
-                                                </td>                                                    
-                                                <td>
-                                                    <input type="text" id="tuition_fee" class="form-control form-control-sm" v-model="row.tuition_fee"/>
-                                                </td>                                                             
-                                                <td>
-                                                    <select class="form-control form-control-sm" id="progression" v-model="row.progression">
-                                                        <option hidden=""></option>
-                                                        <option value="1">Yes</option>
-                                                        <option value="0">No</option>
-                                                    </select>
-                                                </td>                                                    
-                                                <td>
-                                                    <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/>
-                                                </td>                              
-                                                <td  style="width: 34px;">
-                                                    <button v-if="index==0" v-on:click="add_student_form_row(index)" type="button" class="btn btn-primary btn-sm" style="height:30px;width: 30px;margin-top: -1px;">+
-                                                    </button>
-                                                    <button v-else v-on:click="remove_student_form_row(index)" type="button" class="btn btn-danger btn-sm" style="height:30px;width: 30px;margin-top: -1px;">x
-                                                    </button>                                 
-                                                </td>
-                                            </tr>                                               
-                                        </tbody>
-                                    </table>
+        </div>
+
+        <div class="card agency-list-card">
+            <div class="row">
+                <div class="col-6 col-md-6">
+                    <h3>Student List</h3>
+                </div>
+                <div class="col-6 text-right">
+                    <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
+                    <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" to="/add-new-agent">
+                        <i data-feather="plus-square"></i>
+                        Add New Agent
+                    </router-link>
+                    <button v-show="form.send_invitation.agent_ids.length" class="btn btn-info waves-effect waves-float waves-light" v-on:click="invitation_confirmation()">
+                        <i data-feather="send"></i>
+                        Send Invitation Email
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name & Office</th>
+                            <th>Course Information</th>
+                            <th>Tuition fee</th>
+                            <th>Scholarship</th>
+                            <th>Due</th>
+                            <th>Commission</th>
+                            <th class="text-center">Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody v-if="studentList.length > 0">
+                        <tr v-for="(item, index) in studentList" :key="index">
+                            <td class="sorting_1">
+                                <div class="d-flex justify-content-left align-items-center">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="form-check-input" value="">
+                                    </div>
+                                    <div class="avatar-wrapper">
+                                        <div class="avatar  mr-1">
+                                            <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32">
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <a href="app-user-view.html" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                            <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
+                                                <span title="Possible conflict with other agents">
+                                                    <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
+                                                </span>
+                                            </span>
+                                        </a>
+                                    <small class="emp_post text-muted">Dhaka</small></div>
                                 </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="col-12 mt-2  mb-2">
-                        <button type="button" class="btn btn-primary float-right" @click.prevent="insertFormData()">Save</button>
-                    </div>
-                </div>
+                            </td>
+                            <td>
+                                <span class="text-truncate align-middle"><span v-html="item.subject"></span><br>
+                                    <small class="emp_post text-muted">
+                                        <span v-html="item.course_level_data.name"></span> ★ <span>July 2021</span></small>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
+                            </td>
+                            <td>
+                                <span class="d-block">£ 00</span>
+                            </td>
+                            <td class="text-center">£ 00</td>
+                            <td>
+                                <span class="text-truncate align-middle float-right">£ 3,200</span><br>
+                                <small class="emp_post text-muted float-right">@ 20%</small>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge badge-pill badge-light-blue">Approved</span>
+                            </td>
+                            <td><div class="btn-group"><a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a><div class="dropdown-menu dropdown-menu-right" style=""><a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a><a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a><a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a></div></div></td>
+                        </tr>
+                    </tbody>
+                    <tbody v-else>
+                        <tr>
+                            <th colspan="7" class="text-center">
+                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                Found no agent data.
+                            </th>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <b-pagination
+                    class="mt-1 mr-1"
+                    align="right"
+                    v-model="pagination.currentPage"
+                    pills
+                    :per-page="pagination.perPage"
+                    :total-rows="pagination.totalRows"
+                    @input="searchData"
+                    >
+                </b-pagination>
             </div>
         </div>
     </main-layout>
@@ -153,154 +132,230 @@
 
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
+import { BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
-import swal from 'bootstrap-sweetalert';
-import flatPickr from 'vue-flatpickr-component';
+// import swal from 'bootstrap-sweetalert';
+// import flatPickr from 'vue-flatpickr-component';
 
 export default{
     name: 'StudentList',
     components:{
         MainLayout,
+        BPagination,
         Treeselect,
-        flatPickr
+        //SidebarForm
     },
     data:()=>{
         return {
-            saveData: true,
-            configs: {
-                flatpickr: {
-                    dateFormat: 'd M Y',
-                }        
+            studentList: [],
+            regionList: [],
+            regionCountryList: [],
+            countryList: [],
+            flag:{
+                show_agent_form:false
             },
             form:{
-                students: [{
-                    uni_ref_no: '',
-                    first_name:'',
-                    last_name:'',
-                    email:'',
-                    dob:'',
-                    mobile:'',
-                    gender:'',
-                    passport_no:'',
-                    nationality_id: null,
-                    intake_id: null,
-                    course_level_id: null,
-                    subject_name:'',
-                    tuition_fee:'',
-                    progression:'',
-                    commission_type:''
-                }]
+                send_invitation:{
+                    checked_all: false,
+                    agent_ids:[]
+                },
+                agent_status_update:{
+                    agent_id:'',
+                    new_status: ''
+                }
             },
-            row: [{
-                uni_ref_no: '',
-                first_name:'',
-                last_name:'',
-                email:'',
-                dob:'',
-                mobile:'',
-                gender:'',
-                passport_no:'',
-                nationality_id: null,
-                intake_id: null,
-                course_level_id: null,
-                subject_name:'',
-                tuition_fee:'',
-                progression:'',
-                commission_type:''
-            }],
-            intake_lists:[]
+            search: {
+                region_id: null,
+                country_id: null,
+                name: '',
+            },
+            list:{
+                agent_statuses:[{
+                    id: 'inactive',
+                    label: 'Inactive',
+                    btn_color: 'outline-danger',
+                    text_color: 'text-danger'
+                }, {
+                    id: 'pending',
+                    label: 'Pending',
+                    btn_color: 'outline-warning',
+                    text_color: 'text-warning'
+                },{
+                    id: 'approved',
+                    label: 'Approved',
+                    btn_color: 'outline-success',
+                    text_color: 'text-success'
+                }]
+            }
         };
     },
-    created () {
-        this.setup_urls();
+    watch: {
+        'search.region_id': function (value) {
+            this.countryList = this.getCountryList(value)
+            // this.getListData()
+        },
+        'search.country_id': function () {
+            // this.getListData()
+        },
+        'search.name': function () {
+            // this.getListData()
+        }
     },
     methods:{
-        student_form_row: ()=>{
-            return {
-                uni_ref_no: '',
-                first_name:'',
-                last_name:'',
-                email:'',
-                dob:'',
-                mobile:'',
-                gender:'',
-                passport_no:'',
-                nationality_id: null,
-                intake_id: null,
-                course_level_id: null,
-                subject_name:'',
-                tuition_fee:'',
-                progression:'',
-                commission_type:''
-            }
-        },
-        add_student_form_row: function(){
+        check_all_invitaion: function(check_all=false){
+
             var ref=this;
-            ref.form.students.push(ref.student_form_row());
-            feather.replace();
-        },
-        remove_student_form_row: function (index) {
+            var invitation_from=ref.form.send_invitation;
 
-            swal({
-                title: "Are you sure?",
-                text: "Press Yes to confirm or Cancel",
-                type: "warning",
-                showCancelButton: true,
-                cancelButtonClass: "btn-light",
-                confirmButtonClass: "btn-danger",
-                confirmButtonText: "Yes",
-                cancelButtonText: "Cancel",
-            }, (isConfirm)=>{
+            if(check_all){
 
-                if(!isConfirm) return;
-                this.form.students.splice(index, 1);
+                if(invitation_from.checked_all){
+                   ref.studentList.forEach(row=>{
+                       invitation_from.agent_ids.push(row.id);
+                   });
+                }else  invitation_from.agent_ids=[];
+
+            }else{
                 
+                if(invitation_from.agent_ids.length==ref.studentList.length){
+                    invitation_from.checked_all=true;
+                }else invitation_from.checked_all=false;
+            }
 
-            });
         },
-        insertFormData: async function () {
+        async searchData () {
+            this.getListData()
+        },
+        toggle_agent_form: function(){
+            this.flag.show_agent_form=!this.flag.show_agent_form;
+        },
+        getListData: async function(){
+
             var ref=this;
-            console.log(ref.url('api/v1/agent/ajax/add_student'));
             var jq=ref.jq();
-            
             try {
-                var formData = {
-                    students: ref.form.students
-                }
-                ref.wait_me('.new-agent-form');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/add_student'), formData);
-                ref.alert(res.msg);
-                // ref.form.agents = this.row
-                this.$router.push('/add-student')
-                this.student_form_row()
+                ref.wait_me('.agency-list-card');
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
+                console.log('res;', res)
+                this.studentList=res.data.studentList;
+                console.log(this.studentList);
+                this.paginationData(res)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.new-agent-form', 'hide');
+                ref.wait_me('.agency-list-card', 'hide');
             }
         },
-
-        getStatusList: async function () {
+        getRegionList: async function () {
             var ref=this;
             var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/agent/ajax/get_company_university_intake_list'));
-                this.intake_lists = res.data.list.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
+            console.log('res.data.regionList', res.data.regionList)
+            this.regionList = res.data.regionList.map(item => {
+                return {
+                    id: item.id,
+                    label: item.title
+                }
+            })
         },
+        getRegionCountryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
+            this.regionCountryList = res.data.regionCountryList
+        },
+        invitation_confirmation: function(){
+            this.$refs.invitation_confirmation.show();
+        },
+        send_invitation_email: async function(){
+
+            this.$refs.invitation_confirmation.hide();
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/send_invitation_emails');
+
+            try{
+
+                ref.wait_me('.agency-list-card');
+                var res=await jq.post(url, ref.form.send_invitation);
+
+                ref.form.send_invitation.checked_all=false;
+                ref.form.send_invitation.agent_ids=[];
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
+        agent_status: function(row){
+
+            var ref=this;
+            return ref.list.agent_statuses.find(each=>{
+                return each.id==row.status;
+            });
+
+        },
+        update_agent_status: async function(){
+
+            this.$refs.agent_status_confirmation.hide();
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/update_agent_status');
+
+            try{
+
+                ref.wait_me('.agency-list-card');
+                var res=await jq.post(url, ref.form.agent_status_update);
+
+                ref.form.agent_status_update.agent_id='';
+                ref.form.agent_status_update.new_status='';
+                ref.alert(res.msg);
+                ref.getListData();
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
+        send_single_mail: function(agent_id){
+
+            var ref=this;
+            ref.form.send_invitation.checked_all=false;
+            ref.form.send_invitation.agent_ids.push(agent_id);
+            ref.invitation_confirmation();
+
+        },
+        getCountryList: function (regionId) {
+            console.log('regionId', regionId)
+            if (regionId) {
+                const regionCountryList = this.regionCountryList.filter(item => item.region_id == regionId)
+                const countryMappingData = regionCountryList.map(item => {
+                    const countryObj = this.$store.state.site.countries.find(country => country.id == item.country_id)
+                    const countryData = {
+                        id: countryObj.id,
+                        label: countryObj.name,
+                    }
+                    return Object.assign({}, countryData)
+                })
+                return countryMappingData
+            }
+        }
     },
-    computed:{
+    computed: {
         store_countries: function(){
+            
             return this.$store.state.site.countries
+
         },
         treeselect_countries: function(){
             return this.store_countries.map(each=>{
@@ -309,118 +364,30 @@ export default{
                     label: each.name
                 }
             });
-        },
-        store_course_levels: function(){
-            return this.$store.state.site.course_levels
-        },
-        treeselect_course_levels: function(){
-            return this.store_course_levels.map(each=>{
-                return {
-                    id: each.id,
-                    label: each.name
-                }
-            });
         }
     },
+    created: function(){
+        this.setup_urls();
+    },
     mounted: function(){
+        this.getListData();
+        this.getRegionList()
+        this.getRegionCountryList()
         feather.replace();
-        this.getStatusList();
     }
 }
 </script>
-
-<style>
-    .card-body{
-      width: 2600px;
-      /*height: 500px;*/
-      overflow-x: hidden;
-      /*overflow-y: scroll;*/
-      padding-bottom: 0rem;
+<style type="text/css">
+    .badge.badge-light-blue {
+        background-color: rgba(51, 51, 255, 0.12);
+        color: #3333ff !important;
+    }        
+    .badge.badge-light-declined {
+        background-color: rgba(255, 51, 0, 0.12);
+        color: #ff3300 !important;
     }
-
-    .gridtable tbody{
-      display: block;
-      height: 300px;
-      overflow-y: scroll;
-    }
-    .gridtable thead, .gridtable tbody tr{
-      display: table;
-      table-layout: fixed;
-      width: 100%;
-    }
-    .gridtable thead{
-      width: calc(100% - 1.1em);
-    }
-    .gridtable thead{
-      position: relative;
-    }
-    .gridtable thead th:last-child:after{
-      content: ' ';
-      position: absolute;
-      background-color: #337ab7;
-      width: 1.3em;
-      height: 38px;
-      right: -1.3em;
-      top: 0;
-      border-bottom: 2px solid #ddd;
-    }
-
-    .gridtable .table td {
-        padding: 0rem 0rem;
+    .table th, .table td {
+         padding: 0.72rem 0rem; 
         vertical-align: middle;
-    }.gridtable .form-control-sm{
-        border-radius: unset;
-    }
-    .gridtable.table-bordered td {
-         border: 0px solid #ebe9f1; 
-    }
-    .icon{
-        padding:5px;
-        margin-top:22px;
-    }
-    .bg-primary{
-        text-align: center;
-    }
-
-    .form-control:disabled, .form-control[readonly] {
-        background-color: unset;
-        opacity: 1;
-    }
-    .select2-container--classic .select2-selection--single, .select2-container--default .select2-selection--single {
-        min-height: 2rem;
-        padding: 0px;
-        border: 1px solid #d8d6de;
-    }
-
-    .select2-container--default .select2-selection--single {
-         background-color: #fff; 
-        border: 1px solid #aaa;
-         border-radius: 0px; 
-    }
-    .select2-container--default .select2-selection--single .select2-selection__rendered {
-        color: #444;
-        line-height: 26px;
-    }
-    .select2-container--classic .select2-selection--single .select2-selection__arrow b, .select2-container--default .select2-selection--single .select2-selection__arrow b {
-        background-image: url(data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8d6de' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-chevron-down'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E);
-        background-size: 18px 14px, 18px 14px;
-        background-repeat: no-repeat;
-        height: 1rem;
-        padding-right: 1.5rem;
-        margin-left: 0;
-        margin-top: -6px;
-        left: -2px;
-        border-style: none;
-    }
-    .select2-container--classic .select2-search--dropdown .select2-search__field, .select2-container--default .select2-search--dropdown .select2-search__field {
-        outline: none !important;
-         border-radius: 0rem; 
-        border-color: #d8d6de;
-        padding: unset;
-    }
-
-    .card {
-        margin-bottom: 0rem; 
-
     }
 </style>
