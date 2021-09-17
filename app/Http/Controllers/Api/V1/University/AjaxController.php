@@ -15,10 +15,10 @@ class AjaxController extends Controller
 {
 	public function get(Request $req, $name)
 	{
-
 		$auth_user = $req->user();
 		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
+		$default_per_page = 2;
 
 		if ($name == "auth_user_info") {
 
@@ -66,7 +66,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_agency_list") {
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -200,7 +200,7 @@ class AjaxController extends Controller
 		}else if($name == "gateway_all_applications"){
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -247,7 +247,7 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		}elseif($name=="gateway_applications_students"){
+		}elseif($name=="gateway_intake_wise_agent_list"){
 
 			$intake=model('UniIntake')::where([
 				'id'=>$req->intake_id,
@@ -255,11 +255,11 @@ class AjaxController extends Controller
 			])->first();
 
 			if(empty($intake)){
-				return res_msg('Found no intake information.', 403);
+				return res_msg('Send intake id.', 403);
 			}
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -268,7 +268,7 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudent')::where(
+	        $qb=model('AgentStudentList')::where(
 	            'intake_id', $intake->id
 	        )->orderBy(
 	            'id', 'DESC'
