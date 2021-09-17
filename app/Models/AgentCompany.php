@@ -23,7 +23,4 @@ class AgentCompany extends Model
     {
       return $this->belongsToMany(University::class, 'uni_agent_company', 'agent_company_id', 'uni_id');
     }
-    public function agent_code(){
-
-    }
 }

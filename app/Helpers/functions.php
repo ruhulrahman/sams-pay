@@ -730,3 +730,8 @@ if(!function_exists('phone_code')){
 	}
 
 }
+function gen_agent_code($uni_id, $agent_company_id){
+
+    return 'A'.$uni_id.str_pad($agent_company_id, 4, '0', STR_PAD_LEFT);
+     
+}

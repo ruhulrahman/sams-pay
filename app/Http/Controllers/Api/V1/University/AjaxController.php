@@ -491,7 +491,9 @@ class AjaxController extends Controller
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
-
+				
+				$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+				$agent_company->save();
 				array_push($agent_company_ids, $agent_company->id);
 			}
 			
