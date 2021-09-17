@@ -249,7 +249,7 @@ class AjaxController extends Controller
 
 		}elseif($name=="gateway_intake_wise_agent_list"){
 
-			$intake=model('UniIntake')::where([
+			$intake=model('UniversityIntake')::where([
 				'id'=>$req->intake_id,
 				'uni_id'=>$auth_user->institute_id
 			])->first();
