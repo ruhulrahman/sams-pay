@@ -546,7 +546,15 @@ class AjaxController extends Controller
 			
 			$auth_uni->agent_companies()->attach($agent_company_ids);
 
-			return res_msg('Regional Supervisor created successfully!');
+			act_log([
+				'code'=>'agent_added',
+				'model'=>$agent_company,
+				'action'=>'Add',
+				'subject'=> count($req->agents).' Agents added successfully!.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent created successfully!');
 
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
