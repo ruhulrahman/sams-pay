@@ -15,9 +15,10 @@ class AjaxController extends Controller
 {
 	public function get(Request $req, $name)
 	{
-
 		$auth_user = $req->user();
+		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
+		$default_per_page = 2;
 
 		if ($name == "auth_user_info") {
 
@@ -55,7 +56,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_region_dropdown_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::all()
+				'regionList' => model('Region')::with('region_countries')->get()
 			]);
 		} else if ($name == "get_uni_users_list") {
 
@@ -65,7 +66,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_agency_list") {
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -74,17 +75,29 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-			$agent_ids=model('AgentInvitation')::where([
-				'university_id'=>$auth_user->institute_id
-			])->pluck('agent_company_id');
-
-	        $qb=model('AgentCompany')::whereIn(
-				'id', $agent_ids
-			)->with(
+	        $qb=$auth_uni->agent_companies()->with(
 				'country', 'supervisor.user'
 			)->orderBy(
 	            'id', 'DESC'
 	        );
+
+			if($req->region_id){
+
+				$region_country_ids=model('RegionsCountry')::where([
+					'region_id'=>$req->region_id
+				])->pluck('country_id');
+
+				$qb->whereIn('country_id', $region_country_ids);
+
+			}
+
+			if($req->country_id){
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if($req->name){
+				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
@@ -187,7 +200,7 @@ class AjaxController extends Controller
 		}else if($name == "gateway_all_applications"){
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -234,19 +247,19 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		}elseif($name=="gateway_applications_students"){
+		}elseif($name=="gateway_intake_wise_agent_list"){
 
-			$intake=model('UniIntake')::where([
+			$intake=model('UniversityIntake')::where([
 				'id'=>$req->intake_id,
 				'uni_id'=>$auth_user->institute_id
 			])->first();
 
 			if(empty($intake)){
-				return res_msg('Found no intake information.', 403);
+				return res_msg('Send intake id.', 403);
 			}
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -255,7 +268,7 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudent')::where(
+	        $qb=model('AgentStudentList')::where(
 	            'intake_id', $intake->id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -269,10 +282,75 @@ class AjaxController extends Controller
 
 	        foreach($qbd as $row){
 
+	        	$students=model('AgentStudent')::where('agent_company_id',$row->agent_company_id)->get();
+	        	if(empty($students)){
+	        		$students=[];
+	        	}
+
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
-				$tmp['accepted_by']=NULL;
+				$tmp['agent_name']=@$row->agent_company->name;
+				$tmp['agent_code']=@$row->agent_company->agent_code;
+				$tmp['list_code']=$row->list_code;
+				$tmp['submission_date']='Not Specified';
+				$tmp['dispute_icon']=1;
+				$tmp['student_total']=count($students);
+				$tmp['student_total_confirmed']=1;
+				$tmp['student_total_partially_paid']=1;
+				$tmp['student_total_dispute']=1;
+				$tmp['student_fees']=number_format(1000000);
+				$tmp['student_commission']=number_format(10000);
+				$tmp['accepted_by_name']='Not Specified';
+				$tmp['accepted_user_image']=default_avatar();
+				$tmp['accepted_date']='Not Specified';
+	            array_push($result, $tmp);
 
+	        }
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
+		}elseif($name=="gateway_agent_wise_student_list"){
+
+			$list_code_info=model('UniversityIntake')::where(
+				'list_code', $req->list_code
+			)->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list code.', 403);
+			}
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('AgentStudent')::where(
+	            'agent_company_id', $list_code_info->agent_company_id
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+
+	        foreach($qbd as $row){
+
+				$tmp=[];
+				$tmp['student_name']= $row->first_name.' '.$row->last_name;
+				$tmp['accepted_date']='Not Specified';
 	            array_push($result, $tmp);
 
 	        }
@@ -293,6 +371,7 @@ class AjaxController extends Controller
 	{
 
 		$auth_user = $req->user();
+		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
 
 		if ($name == "add_region") {
@@ -436,6 +515,8 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$agent_company_ids = [];
+
 			foreach ($req->agents as $agent) {
 				// $country = model('Country')::find($agent['country_id']);
 				$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
@@ -444,7 +525,7 @@ class AjaxController extends Controller
 					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
 				}
 
-				model('AgentCompany')::create([
+				$agent_company = model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
 					'supervisor_id' => $supervisor ? $supervisor->id : 0,
 					'name' => $agent['name'],
@@ -457,9 +538,24 @@ class AjaxController extends Controller
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
+				
+				$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+				$agent_company->save();
+				array_push($agent_company_ids, $agent_company->id);
 			}
+			
+			$auth_uni->agent_companies()->attach($agent_company_ids);
 
-			return res_msg('Regional Supervisor created successfully!');
+			act_log([
+				'code'=>'agent_added',
+				'model'=>$agent_company,
+				'action'=>'Add',
+				'subject'=> count($req->agents).' Agents added successfully!.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent created successfully!');
+
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
 
@@ -707,10 +803,17 @@ class AjaxController extends Controller
 	  
 			}
 
-			$agent_company=model('AgentCompany')::where([
-				'id'=>$req->agent_id
-			])->update([
-				'status'=>$req->new_status
+			$agent = model('AgentCompany')::find($req->agent_id);
+			$old_status = $agent->status;
+			$agent->status = $req->new_status;
+			$agent->save();
+
+			act_log([
+				'code'=>'agent_status',
+				'model'=>$agent,
+				'action'=>'Update',
+				'subject'=> "Agent status updated from {$old_status} to {$req->new_status}.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('Agent status updated successfully!.');
