@@ -803,10 +803,16 @@ class AjaxController extends Controller
 	  
 			}
 
-			$agent_company=model('AgentCompany')::where([
-				'id'=>$req->agent_id
-			])->update([
-				'status'=>$req->new_status
+			$agent = model('AgentCompany')::find($req->agent_id);
+			$agent->status = $req->new_status;
+			$agent->save();
+			
+			act_log([
+				'code'=>'agent_status',
+				'model'=>$agent,
+				'action'=>'Update',
+				'subject'=> 'Agent status updated to '. $req->new_status .'.',
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('Agent status updated successfully!.');
