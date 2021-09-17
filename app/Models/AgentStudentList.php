@@ -13,6 +13,6 @@ class AgentStudentList extends Model{
 
     public function agent_company()
     {
-      return $this->belongsToMany(AgentCompany::class, 'agent_company_id','id');
+      return $this->belongsToMany(AgentCompany::class, 'id', 'agent_company_id');
     }
 }
