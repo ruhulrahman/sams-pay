@@ -29,14 +29,14 @@
                                 <div class="auth-login-form mt-2">
                                     <div class="form-group">
                                         <label class="form-label">Email</label>
-                                        <input class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.login.email"/>
+                                        <input class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.login.email" v-on:keyup.enter="login()"/>
                                     </div>
                                     <div class="form-group">
                                         <div class="d-flex justify-content-between">
                                             <label>Password</label><a href="forgot-password.html"><small>Forgot Password?</small></a>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.login.password"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.login.password"  v-on:keyup.enter="login()"/>
                                             <!-- <div class="input-group-append"><span class="input-group-text cursor-pointer"><i data-feather="eye"></i></span></div> -->
                                         </div>
                                     </div>
