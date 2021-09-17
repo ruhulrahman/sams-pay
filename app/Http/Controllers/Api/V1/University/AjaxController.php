@@ -290,7 +290,7 @@ class AjaxController extends Controller
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
 				$tmp['agent_name']=@$row->agent_company->name;
-				$tmp['agent_code']='Not Specified';
+				$tmp['agent_code']=@$row->agent_company->agent_code;
 				$tmp['list_code']=$row->list_code;
 				$tmp['submission_date']='Not Specified';
 				$tmp['dispute_icon']=1;
@@ -476,7 +476,6 @@ class AjaxController extends Controller
 				if($regionalCountry){
 					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
 				}
-
 
 				$agent_company = model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
