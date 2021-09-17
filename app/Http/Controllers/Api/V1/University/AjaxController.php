@@ -285,6 +285,9 @@ class AjaxController extends Controller
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
 				$tmp['accepted_by']=NULL;
+				$tmp['agent_name']=$row->agent_company->name;
+				$tmp['accepted_by']=NULL;
+				$tmp['accepted_by']=NULL;
 
 	            array_push($result, $tmp);
 
