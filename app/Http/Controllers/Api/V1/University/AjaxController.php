@@ -804,14 +804,15 @@ class AjaxController extends Controller
 			}
 
 			$agent = model('AgentCompany')::find($req->agent_id);
+			$old_status = $agent->status;
 			$agent->status = $req->new_status;
 			$agent->save();
-			
+
 			act_log([
 				'code'=>'agent_status',
 				'model'=>$agent,
 				'action'=>'Update',
-				'subject'=> 'Agent status updated to '. $req->new_status .'.',
+				'subject'=> 'Agent status updated from '. $old_status .'to '. $req->new_status .'.',
 				'user'=>$auth_user,
 			]);
 
