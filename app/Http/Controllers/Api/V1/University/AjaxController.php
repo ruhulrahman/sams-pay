@@ -283,6 +283,9 @@ class AjaxController extends Controller
 	        foreach($qbd as $row){
 
 	        	$students=model('AgentStudent')::where('agent_company_id',$row->agent_company_id)->get();
+	        	if(empty($students)){
+	        		$students=[];
+	        	}
 
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
@@ -291,7 +294,7 @@ class AjaxController extends Controller
 				$tmp['list_code']=$row->list_code;
 				$tmp['submitted_date']='Not Specified';
 				$tmp['dispute_icon']=1;
-				$tmp['student_total']=count(empty($students));
+				$tmp['student_total']=count($students);
 				$tmp['student_total_confirmed']=1;
 				$tmp['student_total_partially_paid']=1;
 				$tmp['student_total_dispute']=1;
