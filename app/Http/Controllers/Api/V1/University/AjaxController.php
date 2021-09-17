@@ -746,9 +746,12 @@ class AjaxController extends Controller
 
 			foreach($qb->cursor() as $key=>$row){
 
+				$signup_token=(string) \Str::uuid();
+
 				array_push($data_array, [
 				  'university_id'=>$uni->id,
 				  'agent_company_id'=>$row->id,
+				  'signup_token'=>$signup_token,
 				  'expire_at'=>$expire_at,
 				  'status'=>'sent',
 				  'added_by'=>$added_by,
@@ -767,7 +770,8 @@ class AjaxController extends Controller
 				}
 	  
 				$html_body=$mail_view->with([
-				  'to_name'=>$to_name
+				  'to_name'=>$to_name,
+				  'signup_token'=>$signup_token
 				])->render();
 	  
 				array_push($mail_array, [
