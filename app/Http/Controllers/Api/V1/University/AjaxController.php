@@ -812,7 +812,7 @@ class AjaxController extends Controller
 				'code'=>'agent_status',
 				'model'=>$agent,
 				'action'=>'Update',
-				'subject'=> 'Agent status updated from '. $old_status .'to '. $req->new_status .'.',
+				'subject'=> "Agent status updated from {$old_status} to {$req->new_status}.",
 				'user'=>$auth_user,
 			]);
 
