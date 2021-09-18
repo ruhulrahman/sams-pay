@@ -513,7 +513,6 @@ class AjaxController extends Controller
 			}
 
 			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->id);
-			$old_uni_user_info = model('User')::find($RegionalSupervisorSetting->uni_user_id);
 
 			$RegionalSupervisorSetting->update([
 				'region_id' => $req->region_id,
@@ -529,7 +528,7 @@ class AjaxController extends Controller
 				'code'=>'regional_supervisor',
 				'model'=>$RegionalSupervisorSetting,
 				'action'=>'Update',
-				'subject'=> $auth_user->name .' assigned from '.$old_uni_user_info->name.' to '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
 				'user'=>$auth_user,
 			]);
 
