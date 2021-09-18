@@ -527,7 +527,7 @@ class AjaxController extends Controller
 
 			act_log([
 				'code'=>'regional_supervisor',
-				'model'=>$regional_supervisor,
+				'model'=>$RegionalSupervisorSetting,
 				'action'=>'Update',
 				'subject'=> $auth_user->name .' assigned from '.$old_uni_user_info->name.' to '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
 				'user'=>$auth_user,
