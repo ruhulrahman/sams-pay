@@ -495,7 +495,7 @@ class AjaxController extends Controller
 				'code'=>'regional_supervisor',
 				'model'=>$regional_supervisor,
 				'action'=>'Add',
-				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as the supervisor for the '.$region_info->title.' region.',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
 				'user'=>$auth_user,
 			]);
 
@@ -513,12 +513,24 @@ class AjaxController extends Controller
 			}
 
 			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->id);
+			$old_uni_user_info = model('User')::find($RegionalSupervisorSetting->uni_user_id);
 
 			$RegionalSupervisorSetting->update([
 				'region_id' => $req->region_id,
 				'uni_user_id' => $req->uni_user_id,
 				'edited_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
+			]);
+
+			$uni_user_info = model('User')::find($req->uni_user_id);
+			$region_info = model('Region')::find($req->region_id);
+
+			act_log([
+				'code'=>'regional_supervisor',
+				'model'=>$regional_supervisor,
+				'action'=>'Update',
+				'subject'=> $auth_user->name .' assigned from '.$old_uni_user_info->name.' to '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('Regional Supervisor updated successfully!');
