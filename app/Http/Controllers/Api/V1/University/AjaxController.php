@@ -693,7 +693,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('UniversityIntake')::create([
+			$university_intake = model('UniversityIntake')::create([
 				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status ? $req->status : 1,
@@ -702,6 +702,14 @@ class AjaxController extends Controller
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$university_intake,
+				'action'=>'Add',
+				'subject'=> "University intake created successfully.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('University intake created successfully!');
@@ -733,6 +741,14 @@ class AjaxController extends Controller
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$UniversityIntake,
+				'action'=>'Update',
+				'subject'=> "University intake update successfully.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('University intake updated successfully!');
