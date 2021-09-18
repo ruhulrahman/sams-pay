@@ -345,13 +345,22 @@ class AjaxController extends Controller
 
 	        $result=[];
 
-
 	        foreach($qbd as $row){
 
-				$tmp=[];
-				$tmp['student_name']= $row->first_name.' '.$row->last_name;
-				$tmp['accepted_date']='Not Specified';
-	            array_push($result, $tmp);
+				$student=[];
+				$student['student_name']= $row->first_name.' '.$row->last_name;
+				$student['student_dob']=$row->dob;
+				$student['student_code']=$row->student_no;
+				$student['student_funding_source']=$row->funding_source;
+				$student['course_name']=$row->funding_source;
+				$student['course_level']=$row->funding_source;
+				$student['fees']=$row->funding_source;
+				$student['commission']=$row->funding_source;
+				$student['commission_percentage']=$row->funding_source;
+				$student['agent_status_id']=$row->funding_source;
+				$student['student_status_id']=$row->funding_source;
+				$student['io_status_id']=$row->funding_source;
+	            array_push($result, $student);
 
 	        }
 
