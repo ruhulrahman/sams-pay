@@ -4,7 +4,7 @@ Route::post(
 	'auth/login', 'AuthController@login'
 )->name('auth.login');
 
-Route::post(
+Route::get(
 	'auth/check', 'AuthController@auth_check'
 )->name('auth.check');
 
