@@ -495,7 +495,7 @@ class AjaxController extends Controller
 				'code'=>'regional_supervisor',
 				'model'=>$regional_supervisor,
 				'action'=>'Add',
-				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as the supervisor for the '.$region_info->name.' region.',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as the supervisor for the '.$region_info->title.' region.',
 				'user'=>$auth_user,
 			]);
 
