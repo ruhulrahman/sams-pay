@@ -101,6 +101,7 @@ export default {
 
       ref.$store.commit('setApiToken', api_token);
       ref.ajax_setup();
+      await ref.check_uni_auth();
 
       try{
 
