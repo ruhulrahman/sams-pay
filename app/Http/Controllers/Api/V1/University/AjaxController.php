@@ -138,7 +138,7 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_university_intake_list") {
-			$list = model('UniversityIntake')::with('university')->get();
+			$list = model('UniversityIntake')::with('university')->orderBy('id', 'DESC')->get();
 
 			return res_msg('University intake data list', 200, [
 				'list' => $list
@@ -150,7 +150,7 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_intake_status_list") {
-			$list = model('IntakeStatus')::all();
+			$list = model('IntakeStatus')::orderBy('id', 'DESC')->get();
 
 			return res_msg('Intake status data list', 200, [
 				'list' => $list
