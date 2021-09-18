@@ -101,7 +101,7 @@
                     </div>
                     <div class="col-12">
                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
-                        <button type="button" @click="update_reset()" class="btn btn-outline-secondary">Reset</button>
+                        <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
                     </div>
                 </div>
             </div>
@@ -122,7 +122,7 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import swal from 'bootstrap-sweetalert';
-import { EditIcon, Trash2Icon } from 'vue-feather-icons'
+import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
 // import moment from 'moment'
 
 export default{
@@ -134,7 +134,8 @@ export default{
         Treeselect,
         SidebarForm,
         EditIcon,
-        Trash2Icon
+        Trash2Icon,
+        XIcon
     },
     data:()=>{
         return {
@@ -206,7 +207,8 @@ export default{
             this.form.region.country_ids = []
         },
         update_reset: function () {
-            this.editItem = {}
+            this.editItem = {};
+            this.flag.show_modal_form = false;
         },
         toggle_modal_form: function(){
             this.flag.show_modal_form = !this.flag.show_modal_form;
