@@ -416,6 +416,13 @@ class AjaxController extends Controller
 				]);
 			}
 
+			act_log([
+				'code'=>'region',
+				'model'=>$region,
+				'action'=>'Add',
+				'subject'=> $req->title .' region .'.count($req->country_ids).' countries added successfully!.',
+				'user'=>$auth_user,
+			]);
 			return res_msg('Region created successfully!');
 		} else if ($name == "update_region") {
 			$validator = \Validator::make(
