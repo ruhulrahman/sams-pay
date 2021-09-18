@@ -420,7 +420,7 @@ class AjaxController extends Controller
 				'code'=>'region',
 				'model'=>$region,
 				'action'=>'Add',
-				'subject'=> $req->title .' region '.count($req->country_ids).' countries added successfully!.',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries added successfully.',
 				'user'=>$auth_user,
 			]);
 			return res_msg('Region created successfully!');
@@ -460,11 +460,12 @@ class AjaxController extends Controller
 					'created_at' => $carbon->now()
 				]);
 			}
+
 			act_log([
 				'code'=>'region',
 				'model'=>$region,
 				'action'=>'Update',
-				'subject'=> $req->title .' region '.count($req->country_ids).' countries update successfully!.',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries update successfully.',
 				'user'=>$auth_user,
 			]);
 			return res_msg('Region updated successfully!');
@@ -480,11 +481,22 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('RegionalSupervisorSetting')::create([
+			$regional_supervisor = model('RegionalSupervisorSetting')::create([
 				'region_id' => $req->region_id,
 				'uni_user_id' => $req->uni_user_id,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			$uni_user_info = model('User')::find($req->uni_user_id);
+			$region_info = model('Region')::find($req->region_id);
+
+			act_log([
+				'code'=>'regional_supervisor',
+				'model'=>$regional_supervisor,
+				'action'=>'Add',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as the supervisor for the '.$region_info->name.' region.',
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('Regional Supervisor created successfully!');
