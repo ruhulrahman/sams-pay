@@ -184,13 +184,20 @@ export default {
 		check_uni_auth: async function(){
 
 			var ref=this;
+			var api_token=localStorage.getItem('api_token');
+
+			if(!api_token){
+				ref.$router.push('/login');
+				return;
+			}
+
 			var jq=ref.jq();
 
 			try{
 				await jq.get(ref.url('api/v1/university/auth/check'));
 			}catch(err){
 				ref.alert(ref.err_msg(err), 'error');
-				ref.$router.push('/login');
+				ref.$router.push({ name: 'Login' });
 			}
 
 		}

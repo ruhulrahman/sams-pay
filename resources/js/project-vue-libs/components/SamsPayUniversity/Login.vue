@@ -117,6 +117,7 @@ export default {
                 ref.alert(res.msg);
                 ref.reset_forms();
                 localStorage.setItem('api_token', res.data.api_token);
+                localStorage.setItem('base_url', ref.base_url);
                 ref.$store.commit('setApiToken', res.data.api_token);
                 ref.ajax_setup();
 

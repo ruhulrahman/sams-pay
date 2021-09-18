@@ -10,6 +10,7 @@ import VueRouter from 'vue-router';
 import Vuex from 'vuex';
 import Routes from './SamsPayUniversity/routes.js';
 import $ from 'jquery';
+import pop_up_msg from 'noty';
 
 //import AppJs from '../src/custom/vuexy/app.js';
 //import AppMenuJs from '../src/custom/vuexy/app-menu.js';
@@ -71,14 +72,49 @@ const router=new VueRouter({
   routes: Routes
 });
 
-router.beforeEach((to, from, next)=>{
+router.beforeEach(async (to, from, next)=>{
 
   //var jwt_token=localStorage.getItem('jwt_token');
   var api_token=localStorage.getItem('api_token');
+  var base_url=localStorage.getItem('base_url');
 
-  if(to.name!=='Login' && !api_token) next({ name: 'Login' });
-  else if(to.name=='Login' && api_token) next('/dashboard');
-  else next();
+  if(api_token){
+
+			try{
+
+				await $.get(`${base_url}/api/v1/university/auth/check`);
+
+        if(to.name=='Login') next({name: 'Dashboard'});
+        else next();
+
+			}catch(err){
+
+        var msg="Request failed to process, try again later.";
+
+        if(err.responseJSON && err.responseJSON.msg){
+          msg=err.responseJSON.msg;
+        }else if(err.message){
+          msg=err.message;
+        }
+
+        new pop_up_msg({
+          theme:'sunset',
+          text: msg,
+          type: 'error',
+          timeout:1500          
+        }).show();
+
+        localStorage.clear();
+
+				next({ name: 'Login' });
+
+			}
+
+  }else if(to.name!=='Login'){
+
+    next({ name: 'Login' });
+
+  }else next();
   
 });
 
@@ -95,16 +131,17 @@ export default {
 		ref.$store.commit('setBaseUrl', ref.base_url);
 		ref.$store.commit('setApiUrl', ref.api_url);
 
-    var api_token=localStorage.getItem('api_token');    
+    var api_token=localStorage.getItem('api_token');
+    localStorage.setItem('base_url', ref.base_url);
 
     if(api_token){
 
       ref.$store.commit('setApiToken', api_token);
       ref.ajax_setup();
-      await ref.check_uni_auth();
 
       try{
 
+        await this.check_uni_auth();
         var res=await jq.get(ref.url('api/v1/university/ajax/auth_user_info'));
 
         ref.$store.commit('siteInfo', {
@@ -122,10 +159,10 @@ export default {
           val: res.data.countries
         });
 
-      }catch(err){
-        ref.alert(ref.err_msg(err), 'error');
+      }catch{
+        //ref.alert(ref.err_msg(err), 'error');
         localStorage.clear();
-        ref.$router.push('/login');
+        //ref.$router.push({ name: 'Login' });
       }
 
     }

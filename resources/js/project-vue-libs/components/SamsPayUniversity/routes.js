@@ -21,8 +21,12 @@ import AllApplication from './Gateway/AllApplication.vue';
 import AgentListWithStudent from './Gateway/AgentListWithStudent.vue';
 
 export default [
-    {
+    { 
       path: '/',
+      redirect: '/login' 
+    },
+    {
+      path: '/login',
       component: Login,
       name: 'Login'
     },{
