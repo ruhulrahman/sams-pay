@@ -420,7 +420,7 @@ class AjaxController extends Controller
 				'code'=>'region',
 				'model'=>$region,
 				'action'=>'Add',
-				'subject'=> $req->title .' region .'.count($req->country_ids).' countries added successfully!.',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries added successfully!.',
 				'user'=>$auth_user,
 			]);
 			return res_msg('Region created successfully!');
@@ -460,7 +460,13 @@ class AjaxController extends Controller
 					'created_at' => $carbon->now()
 				]);
 			}
-
+			act_log([
+				'code'=>'region',
+				'model'=>$region,
+				'action'=>'Update',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries update successfully!.',
+				'user'=>$auth_user,
+			]);
 			return res_msg('Region updated successfully!');
 		} else if ($name == "add_regional_supervisor") {
 			$validator = \Validator::make($req->all(), [
