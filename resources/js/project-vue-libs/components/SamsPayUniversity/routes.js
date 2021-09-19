@@ -14,14 +14,20 @@ import InvoiceStatus from './Settings/InvoiceStatus.vue';
 import StudentStatus from './Settings/StudentStatus.vue';
 import AgentStatus from './Settings/AgentStatus.vue';
 
+import SettingsStatuses from './Settings/Statuses.vue';
+
 //Gateway
 import AllApplication from './Gateway/AllApplication.vue';
 import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 
 export default [
-    {
+    { 
       path: '/',
+      redirect: '/login' 
+    },
+    {
+      path: '/login',
       component: Login,
       name: 'Login'
     },{

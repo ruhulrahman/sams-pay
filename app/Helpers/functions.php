@@ -730,3 +730,28 @@ if(!function_exists('phone_code')){
 	}
 
 }
+function gen_agent_code($uni_id, $agent_company_id){
+
+    return 'A'.$uni_id.str_pad($agent_company_id, 6, '0', STR_PAD_LEFT);
+     
+}
+function gen_student_code($agent_student_id){
+
+    return 'S'.str_pad($agent_student_id, 6, '0', STR_PAD_LEFT);
+     
+}
+
+function act_log(Array $args){
+
+	return \App\Models\ActivityLog::create([
+		'model'=>empty($args['model'])?NULL:get_class($args['model']),
+		'model_id'=>empty($args['model'])?NULL:$args['model']->id,
+		'log_code'=>empty($args['code'])? 'general' : $args['code'],
+		'action'=>empty($args['action'])? 'General' : $args['action'],
+		'data'=>empty($args['data'])? NULL : json_encode($args['data']),
+		'subject'=>empty($args['subject'])?'Not Specified':$args['subject'],
+		'description'=>empty($args['desc'])?NULL:$args['desc'],
+		'creator_id'=>empty($args['user'])?NULL:$args['user']->id
+	]);
+
+}

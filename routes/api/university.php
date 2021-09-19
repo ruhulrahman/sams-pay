@@ -4,6 +4,10 @@ Route::post(
 	'auth/login', 'AuthController@login'
 )->name('auth.login');
 
+Route::get(
+	'auth/check', 'AuthController@auth_check'
+)->name('auth.check');
+
 Route::group([
     'middleware'=>['auth:sanctum'],
 ], function(){

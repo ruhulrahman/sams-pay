@@ -15,10 +15,10 @@ class AjaxController extends Controller
 {
 	public function get(Request $req, $name)
 	{
-
 		$auth_user = $req->user();
 		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
+		$default_per_page = 2;
 
 		if ($name == "auth_user_info") {
 
@@ -66,7 +66,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_agency_list") {
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -138,7 +138,7 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_university_intake_list") {
-			$list = model('UniversityIntake')::with('university')->get();
+			$list = model('UniversityIntake')::with('university')->orderBy('id', 'DESC')->get();
 
 			return res_msg('University intake data list', 200, [
 				'list' => $list
@@ -150,7 +150,7 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_intake_status_list") {
-			$list = model('IntakeStatus')::all();
+			$list = model('IntakeStatus')::orderBy('id', 'DESC')->get();
 
 			return res_msg('Intake status data list', 200, [
 				'list' => $list
@@ -200,7 +200,7 @@ class AjaxController extends Controller
 		}else if($name == "gateway_all_applications"){
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -247,19 +247,19 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		}elseif($name=="gateway_applications_students"){
+		}elseif($name=="gateway_intake_wise_agent_list"){
 
-			$intake=model('UniIntake')::where([
+			$intake=model('UniversityIntake')::where([
 				'id'=>$req->intake_id,
 				'uni_id'=>$auth_user->institute_id
 			])->first();
 
 			if(empty($intake)){
-				return res_msg('Found no intake information.', 403);
+				return res_msg('Send intake id.', 403);
 			}
 
 	        /*Pagination insilization code*/
-	        $per_page=2;
+	        $per_page=$default_per_page;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -268,7 +268,7 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudent')::where(
+	        $qb=model('AgentStudentList')::where(
 	            'intake_id', $intake->id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -282,11 +282,85 @@ class AjaxController extends Controller
 
 	        foreach($qbd as $row){
 
+	        	$students=model('AgentStudent')::where('agent_company_id',$row->agent_company_id)->get();
+	        	if(empty($students)){
+	        		$students=[];
+	        	}
+
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
-				$tmp['accepted_by']=NULL;
-
+				$tmp['agent_name']=@$row->agent_company->name;
+				$tmp['agent_code']=@$row->agent_company->agent_code;
+				$tmp['list_code']=$row->list_code;
+				$tmp['submission_date']='Not Specified';
+				$tmp['dispute_icon']=1;
+				$tmp['student_total']=count($students);
+				$tmp['student_total_confirmed']=1;
+				$tmp['student_total_partially_paid']=1;
+				$tmp['student_total_dispute']=1;
+				$tmp['student_fees']=number_format(1000000);
+				$tmp['student_commission']=number_format(10000);
+				$tmp['accepted_by_name']='Not Specified';
+				$tmp['accepted_user_image']=default_avatar();
+				$tmp['accepted_date']='Not Specified';
 	            array_push($result, $tmp);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
+		}elseif($name=="gateway_agent_wise_student_list"){
+
+			$list_code_info=model('AgentStudentList')::where(
+				'list_code', $req->list_code
+			)->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list code.', 403);
+			}
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('AgentStudent')::where(
+	            'agent_company_id', $list_code_info->agent_company_id
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+	        foreach($qbd as $row){
+
+				$student=[];
+				$student['student_name']= $row->first_name.' '.$row->last_name;
+				$student['student_dob']=now()->parse($row->dob)->format('d M Y');
+				$student['student_code']=$row->student_no;
+				$student['student_funding_source']=$row->funding_source;
+				$student['course_name']=$row->funding_source;
+				$student['course_level']=$row->funding_source;
+				$student['fees']=$row->funding_source;
+				$student['commission']=$row->funding_source;
+				$student['commission_percentage']=$row->funding_source;
+				$student['agent_status_id']=$row->funding_source;
+				$student['student_status_id']=$row->funding_source;
+				$student['io_status_id']=$row->funding_source;
+	            array_push($result, $student);
 
 	        }
 
@@ -342,6 +416,13 @@ class AjaxController extends Controller
 				]);
 			}
 
+			act_log([
+				'code'=>'region',
+				'model'=>$region,
+				'action'=>'Add',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries added successfully.',
+				'user'=>$auth_user,
+			]);
 			return res_msg('Region created successfully!');
 		} else if ($name == "update_region") {
 			$validator = \Validator::make(
@@ -380,6 +461,13 @@ class AjaxController extends Controller
 				]);
 			}
 
+			act_log([
+				'code'=>'region',
+				'model'=>$region,
+				'action'=>'Update',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries update successfully.',
+				'user'=>$auth_user,
+			]);
 			return res_msg('Region updated successfully!');
 		} else if ($name == "add_regional_supervisor") {
 			$validator = \Validator::make($req->all(), [
@@ -393,11 +481,22 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('RegionalSupervisorSetting')::create([
+			$regional_supervisor = model('RegionalSupervisorSetting')::create([
 				'region_id' => $req->region_id,
 				'uni_user_id' => $req->uni_user_id,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			$uni_user_info = model('User')::find($req->uni_user_id);
+			$region_info = model('Region')::find($req->region_id);
+
+			act_log([
+				'code'=>'regional_supervisor',
+				'model'=>$regional_supervisor,
+				'action'=>'Add',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('Regional Supervisor created successfully!');
@@ -420,6 +519,17 @@ class AjaxController extends Controller
 				'uni_user_id' => $req->uni_user_id,
 				'edited_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
+			]);
+
+			$uni_user_info = model('User')::find($req->uni_user_id);
+			$region_info = model('Region')::find($req->region_id);
+
+			act_log([
+				'code'=>'regional_supervisor',
+				'model'=>$RegionalSupervisorSetting,
+				'action'=>'Update',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('Regional Supervisor updated successfully!');
@@ -460,7 +570,6 @@ class AjaxController extends Controller
 					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
 				}
 
-
 				$agent_company = model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
 					'supervisor_id' => $supervisor ? $supervisor->id : 0,
@@ -474,13 +583,23 @@ class AjaxController extends Controller
 					'contact_number' => $agent['contact_number'],
 					'created_at' => $carbon->now()
 				]);
-
+				
+				$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+				$agent_company->save();
 				array_push($agent_company_ids, $agent_company->id);
 			}
 			
 			$auth_uni->agent_companies()->attach($agent_company_ids);
 
-			return res_msg('Regional Supervisor created successfully!');
+			act_log([
+				'code'=>'agent_added',
+				'model'=>$agent_company,
+				'action'=>'Add',
+				'subject'=> count($req->agents).' Agents added successfully!.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent created successfully!');
 
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
@@ -523,39 +642,39 @@ class AjaxController extends Controller
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
+			if($req->id){
+				$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
 
-			model('UniversityCourseLevel')::create([
-				'university_id' => $req->university_id,
-				'course_level_id' => $req->course_level_id,
-				'created_at' => $carbon->now()
-			]);
+				$UniversityCourseLevel->update([
+					'university_id' => $req->university_id,
+					'course_level_id' => $req->course_level_id,
+					'created_at' => $carbon->now()
+				]);
 
-			return res_msg('University course level created successfully!');
-		} else if ($name == "add_university_course_level") {
+				act_log([
+					'code'=>'course_level',
+					'model'=>$UniversityCourseLevel,
+					'action'=>'Update',
+					'subject'=> 'Course level update successfully!.',
+					'user'=>$auth_user,
+				]);
+			}else{
+				$course_level = model('UniversityCourseLevel')::create([
+					'university_id' => $req->university_id,
+					'course_level_id' => $req->course_level_id,
+					'created_at' => $carbon->now()
+				]);
 
-			$validator = Validator::make($req->all(), [
-				'university_id' => 'required',
-				'course_level_id' => 'required',
-			], [
-				'university_id.required' => 'Please select university from dropdowns.',
-				'course_level_id.required' => 'Please select course from dropdowns.',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
+				act_log([
+					'code'=>'course_level',
+					'model'=>$course_level,
+					'action'=>'Add',
+					'subject'=> 'Course level created successfully!.',
+					'user'=>$auth_user,
+				]);
 			}
 
-			$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
-
-			$UniversityCourseLevel->update([
-				'university_id' => $req->university_id,
-				'course_level_id' => $req->course_level_id,
-				'created_at' => $carbon->now()
-			]);
-
-			return res_msg('University course level updated successfully!');
+			return res_msg('University course level created successfully!');
 		} else if ($name == "add_university_intake") {
 
 			$validator = Validator::make($req->all(), [
@@ -574,7 +693,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('UniversityIntake')::create([
+			$university_intake = model('UniversityIntake')::create([
 				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status ? $req->status : 1,
@@ -583,6 +702,14 @@ class AjaxController extends Controller
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$university_intake,
+				'action'=>'Add',
+				'subject'=> "University intake created successfully.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('University intake created successfully!');
@@ -614,6 +741,14 @@ class AjaxController extends Controller
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$UniversityIntake,
+				'action'=>'Update',
+				'subject'=> "University intake update successfully.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('University intake updated successfully!');
@@ -672,9 +807,12 @@ class AjaxController extends Controller
 
 			foreach($qb->cursor() as $key=>$row){
 
+				$signup_token=(string) \Str::uuid();
+
 				array_push($data_array, [
 				  'university_id'=>$uni->id,
 				  'agent_company_id'=>$row->id,
+				  'signup_token'=>$signup_token,
 				  'expire_at'=>$expire_at,
 				  'status'=>'sent',
 				  'added_by'=>$added_by,
@@ -693,7 +831,8 @@ class AjaxController extends Controller
 				}
 	  
 				$html_body=$mail_view->with([
-				  'to_name'=>$to_name
+				  'to_name'=>$to_name,
+				  'signup_token'=>$signup_token
 				])->render();
 	  
 				array_push($mail_array, [
@@ -729,10 +868,17 @@ class AjaxController extends Controller
 	  
 			}
 
-			$agent_company=model('AgentCompany')::where([
-				'id'=>$req->agent_id
-			])->update([
-				'status'=>$req->new_status
+			$agent = model('AgentCompany')::find($req->agent_id);
+			$old_status = $agent->status;
+			$agent->status = $req->new_status;
+			$agent->save();
+
+			act_log([
+				'code'=>'agent_status',
+				'model'=>$agent,
+				'action'=>'Update',
+				'subject'=> "Agent status updated from {$old_status} to {$req->new_status}.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('Agent status updated successfully!.');

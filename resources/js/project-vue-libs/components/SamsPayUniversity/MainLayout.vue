@@ -323,7 +323,7 @@ export default{
                 nav_menu:[
                     {
                         id:'dashboard',
-                        label:'Dashbard',
+                        label:'Dashboard',
                         icon: 'home',
                         url: '/dashboard',
                         expand: false,
@@ -479,9 +479,6 @@ export default{
             }
         };
     },
-    created: function(){
-        this.setup_urls();
-    },
     methods:{
         acc_dropdown: function(){
             this.flag.acc_dropdown=!this.flag.acc_dropdown;
@@ -538,6 +535,10 @@ export default{
         jq('body').removeClass('blank-page');
         feather.replace();
         
+    },
+    created: function(){
+        this.setup_urls();
+        this.check_uni_auth();
     }
 }
 </script>
