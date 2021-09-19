@@ -26,7 +26,10 @@
                                         <div class="row">
                                             <div class="col-12">
                                                 <div v-for="(item, index) in listData" :key="index" class="alert alert-primary alert-dismissible fade show" role="alert" style="width: 100%;">
-                                                    <div class="alert-body" v-html="item.name"></div>
+                                                    <div class="alert-body">
+                                                        <span v-html="item.name"></span>
+                                                        <small class="badge badge-dark ml-1" v-html="getStatusName(item)"></small>
+                                                    </div>
                                                     <button type="button" @click="editData(item)" class="close" style="margin-right: 25px;">
                                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                                     </button>                                                
@@ -241,6 +244,10 @@ export default{
         this.setup_urls();
     },
     methods:{
+        getStatusName: function (item) {
+            const status = this.statusList.find(status => status.id == item.status)
+            return status.label
+        },
         insert_reset: function () {
             this.form.intake.uni_id = null
             this.form.intake.status = null
@@ -380,9 +387,9 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.getStatusList();
         this.getIntakeList();
         this.getUniversityList();
-        this.getStatusList();
     }
 }
 </script>

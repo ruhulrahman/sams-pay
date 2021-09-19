@@ -22,7 +22,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
 
-                            <div class="step" :class="{ active: isActive('one') }" data-target="#international-office">
+                            <div class="step" :class="{ active: isActive('one') }">
                                 <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
@@ -33,7 +33,7 @@
                             <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" :class="{ active: isActive('two') }" data-target="#finance-office">
+                            <div class="step" :class="{ active: isActive('two') }">
                                 <button  @click="setActive('two')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
@@ -44,7 +44,7 @@
                             <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" :class="{ active: isActive('three') }" data-target="#admin-step">
+                            <div class="step" :class="{ active: isActive('three') }">
                                 <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
@@ -69,22 +69,22 @@
                                         <div class="col-md-6" style="margin-top: -24px;">
                                           <span class="ml-1"> 
                                              <select class="select2 form-control task-assigned" id="task-assigned12" name="task-assigned">
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-3.jpg" value="Phill Buffer" selected>
+                                                    <option value="Phill Buffer" selected>
                                                         Phill Buffer
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-1.jpg" value="Chandler Bing">
+                                                    <option value="Chandler Bing">
                                                         Chandler Bing
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-4.jpg" value="Ross Geller">
+                                                    <option value="Ross Geller">
                                                         Ross Geller
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-6.jpg" value="Monica Geller">
+                                                    <option value="Monica Geller">
                                                         Monica Geller
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-2.jpg" value="Joey Tribbiani">
+                                                    <option value="Joey Tribbiani">
                                                         Joey Tribbiani
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-11.jpg" value="Rachel Green">
+                                                    <option value="Rachel Green">
                                                         Rachel Green
                                                     </option>
                                                 </select>
@@ -108,14 +108,14 @@
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
                                         <div class="d-flex align-items-center col-actions float-right" style="margin-top: 35px;">
-                                                 <span class="mr-1 font-medium-2" href="javascript:void(0);" data-toggle="tooltip" data-placement="top" title=" Add a remarks">
-                                                 <span style="height: 18px; width: 18px;" data-feather="message-square" data-toggle="modal" data-target="#write_a_message"></span> 
+                                                 <span class="mr-1 font-medium-2" title=" Add a remarks">
+                                                 <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
                                                  </span>
-                                                 <span class="mr-1 font-medium-2"  data-toggle="tooltip" data-placement="top" title="Send an email" > 
-                                                    <span style="height: 18px; width: 18px;" data-feather="mail" data-toggle="modal" data-target="#compose-mail"></span>
+                                                 <span class="mr-1 font-medium-2"  title="Send an email" > 
+                                                    <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                                                  </span>
-                                                 <span class="mr-1 font-medium-2" href="" data-toggle="tooltip" data-placement="top" title="Assign a task" > 
-                                                    <span style="height: 18px; width: 18px;" data-feather="check-square" data-toggle="modal" data-target="#new-task-modal"></span> 
+                                                 <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
+                                                    <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                                                  </span>  
                                         </div>
                                           
@@ -277,22 +277,22 @@
                                         <div class="col-md-6" style="margin-top: -24px;">
                                           <span class="ml-1"> 
                                              <select class="select2 form-control task-assigned" id="task-assigned2" name="task-assigned">
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-3.jpg" value="Phill Buffer" selected>
+                                                    <option value="Phill Buffer" selected>
                                                         Shah Rakibur Rahman
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-1.jpg" value="Chandler Bing">
+                                                    <option value="Chandler Bing">
                                                         Chandler Bing
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-4.jpg" value="Ross Geller">
+                                                    <option value="Ross Geller">
                                                         Ross Geller
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-6.jpg" value="Monica Geller">
+                                                    <option value="Monica Geller">
                                                         Monica Geller
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-2.jpg" value="Joey Tribbiani">
+                                                    <option value="Joey Tribbiani">
                                                         Joey Tribbiani
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-11.jpg" value="Rachel Green">
+                                                    <option value="Rachel Green">
                                                         Rachel Green
                                                     </option>
                                                 </select>
@@ -313,17 +313,17 @@
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
                                         <div class="d-flex align-items-center col-actions float-right" style="margin-top: 35px;">
-                                                 <button type="button" class="mr-1 btn btn-outline-primary waves-effect"  data-toggle="modal" data-target="#payment_upload"><i data-feather='upload' data-toggle="tooltip" data-placement="top" title=" Upload Payment Data"></i>
+                                                 <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i>
                                                 
                                                  </button>
-                                                 <span class="mr-1 font-medium-2" href="javascript:void(0);" data-toggle="tooltip" data-placement="top" title=" Add a remarks">
-                                                 <span style="height: 18px; width: 18px;" data-feather="message-square" data-toggle="modal" data-target="#write_a_message"></span> 
+                                                 <span class="mr-1 font-medium-2" title=" Add a remarks">
+                                                 <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
                                                  </span>
-                                                 <span class="mr-1 font-medium-2"  data-toggle="tooltip" data-placement="top" title="Send an email" > 
-                                                    <span style="height: 18px; width: 18px;" data-feather="mail" data-toggle="modal" data-target="#compose-mail"></span>
+                                                 <span class="mr-1 font-medium-2"  title="Send an email" > 
+                                                    <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                                                  </span>
-                                                 <span class="mr-1 font-medium-2" href="" data-toggle="tooltip" data-placement="top" title="Assign a task" > 
-                                                    <span style="height: 18px; width: 18px;" data-feather="check-square" data-toggle="modal" data-target="#new-task-modal"></span> 
+                                                 <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
+                                                    <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                                                  </span>  
                                         </div>
                                     
@@ -372,22 +372,22 @@
                                         <div class="col-md-6" style="margin-top: -24px;">
                                           <span class="ml-1"> 
                                              <select class="select2 form-control task-assigned" id="task-assigned3" name="task-assigned">
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-3.jpg" value="Phill Buffer" selected>
+                                                    <option value="Phill Buffer" selected>
                                                         Anisur Rahman
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-1.jpg" value="Chandler Bing">
+                                                    <option value="Chandler Bing">
                                                         Chandler Bing
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-4.jpg" value="Ross Geller">
+                                                    <option value="Ross Geller">
                                                         Ross Geller
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-6.jpg" value="Monica Geller">
+                                                    <option value="Monica Geller">
                                                         Monica Geller
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-2.jpg" value="Joey Tribbiani">
+                                                    <option value="Joey Tribbiani">
                                                         Joey Tribbiani
                                                     </option>
-                                                    <option data-img="app-assets/images/portrait/small/avatar-s-11.jpg" value="Rachel Green">
+                                                    <option value="Rachel Green">
                                                         Rachel Green
                                                     </option>
                                                 </select>
@@ -408,14 +408,14 @@
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
                                         <div class="d-flex align-items-center col-actions float-right" style="margin-top: 35px;">
-                                                 <span class="mr-1 font-medium-2" href="javascript:void(0);" data-toggle="tooltip" data-placement="top" title=" Add a remarks">
-                                                 <span style="height: 18px; width: 18px;" data-feather="message-square" data-toggle="modal" data-target="#write_a_message"></span> 
+                                                 <span class="mr-1 font-medium-2" title=" Add a remarks">
+                                                 <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
                                                  </span>
-                                                 <span class="mr-1 font-medium-2"  data-toggle="tooltip" data-placement="top" title="Send an email" > 
-                                                    <span style="height: 18px; width: 18px;" data-feather="mail" data-toggle="modal" data-target="#compose-mail"></span>
+                                                 <span class="mr-1 font-medium-2"  title="Send an email" > 
+                                                    <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                                                  </span>
-                                                 <span class="mr-1 font-medium-2" href="" data-toggle="tooltip" data-placement="top" title="Assign a task" > 
-                                                    <span style="height: 18px; width: 18px;" data-feather="check-square" data-toggle="modal" data-target="#new-task-modal"></span> 
+                                                 <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
+                                                    <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                                                  </span> 
                                         </div>
                                         <table class="approved-review-list-table table">

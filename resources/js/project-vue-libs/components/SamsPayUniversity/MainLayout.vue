@@ -431,7 +431,7 @@ export default{
                                 id:'commission',
                                 label:'Commission',
                                 icon:'percent',
-                                url:''
+                                url:'/settings/commission'
                             },{
                                 id:'region_list',
                                 label:'Region List',
