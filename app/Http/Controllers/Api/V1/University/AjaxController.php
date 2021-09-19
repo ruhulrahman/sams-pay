@@ -322,7 +322,7 @@ class AjaxController extends Controller
 			)->first();
 
 			if(empty($list_code_info)){
-				return res_msg('Send list code.', 403);
+				return res_msg('Send list id.', 403);
 			}
 
 	        /*Pagination insilization code*/
@@ -372,6 +372,13 @@ class AjaxController extends Controller
 	            $result
 	        );
 
+		}elseif($name == 'get_university_commission_type'){
+
+			$list = model('UniversityCommissionType')::get();
+
+			return res_msg('University commission type', 200, [
+				'list' => $list
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
