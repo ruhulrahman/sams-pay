@@ -152,6 +152,8 @@ export default {
 @import "../static/vuexy/app-assets/css/themes/bordered-layout.css";
 @import "../static/vuexy/app-assets/css/themes/semi-dark-layout.css";
 @import "../static/vuexy/assets/css/style.css";
+@import "../static/vuexy/app-assets/css/plugins/forms/form-wizard.css";
+@import "../static/vuexy/app-assets/vendors/css/forms/wizard/bs-stepper.min.css";
 @import "../static/vuexy/app-assets/css/core/menu/menu-types/horizontal-menu.css";
 
 @import "../static/waitMe/waitMe.min.css";

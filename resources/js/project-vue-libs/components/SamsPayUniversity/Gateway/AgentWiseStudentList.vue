@@ -7,8 +7,23 @@
                 <section class="modern-horizontal-wizard">
                     <div class="bs-stepper wizard-modern modern-wizard-example">
                         <div class="bs-stepper-header">
-                            <div class="step" data-target="#international-office">
-                                <button type="button" class="step-trigger">
+
+                             <div>
+                                <a href="bulk-verification.html" class="step-trigger" style="text-decoration: none;">
+                                    <span class="bs-stepper-box" style="width: 38px;height: 38px; color: #babfc7; background-color: rgba(186, 191, 199, 0.12); padding: 0.5em 0; border-radius: 0.35rem; font-weight: 500;">0</span>
+                                    <span class="bs-stepper-label">
+                                        <span class="bs-stepper-title">Bulk Verification 
+                                        </span> 
+                                    </span>
+                                </a>
+                            </div>
+
+                            <div class="line">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+
+                            <div class="step active" data-target="#international-office">
+                                <button type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">International Office <span class="badge badge-primary badge-pill">8 / 16</span></span>
@@ -16,10 +31,10 @@
                                 </button>
                             </div>
                             <div class="line">
-                                <i data-feather="chevron-right" class="font-medium-2"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
                             <div class="step" data-target="#finance-office">
-                                <button type="button" class="step-trigger">
+                                <button type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Finance Office <span class="badge badge-primary badge-pill">4 / 8</span></span> 
@@ -27,10 +42,10 @@
                                 </button>
                             </div>
                             <div class="line">
-                                <i data-feather="chevron-right" class="font-medium-2"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
                             <div class="step" data-target="#admin-step">
-                                <button type="button" class="step-trigger">
+                                <button type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title"> Confirmed List <span class="badge badge-primary badge-pill">3 / 4</span></span> 
@@ -39,7 +54,7 @@
                             </div>
                         </div>
                         <div class="bs-stepper-content">
-                            <div id="international-office" class="content">
+                            <div id="international-office" class="content active dstepper-block">
                                 <div class="col-md-12 d-flex content-header">
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
@@ -89,6 +104,7 @@
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
                                         <div class="d-flex align-items-center col-actions float-right" style="margin-top: 35px;">
@@ -106,7 +122,7 @@
                                         <table class="user-list-table table"> 
                                             <thead class="thead-light">
                                                 <tr>
-                                                    <th></th> 
+                                                    <th>#</th>
                                                     <th>Student Details</th>
                                                     <th style="width: 5px;">COURSE Details</th>
                                                     
@@ -118,8 +134,20 @@
                                                 </tr>
                                             </thead>
                                         </table>
+
+                                        <b-pagination
+                                            class="mt-1 mr-1"
+                                            align="right"
+                                            v-model="pagination.currentPage"
+                                            pills
+                                            :per-page="pagination.perPage"
+                                            :total-rows="pagination.totalRows"
+                                            @input="searchData"
+                                            >
+                                        </b-pagination>
                                     </div>
                                 </div>
+
                                 <div class="card" style="background: #fbf3f5;">
                                 <h5>Late Submission</h5>
                                 <div class="card-datatable table-responsive pt-0">
@@ -127,7 +155,7 @@
                                         <table class="missed-user-list-table table"> 
                                             <thead class="thead-light">
                                                 <tr>
-                                                    <th></th> 
+                                                    <th>#</th> 
                                                     <th>Student Details</th>
                                                     <th>COURSE Details</th> 
                                                     <th class="text-right">Fees/Commission</th>  
@@ -135,9 +163,21 @@
                                                 </tr>
                                             </thead>
                                         </table>
+
+                                        <b-pagination
+                                            class="mt-1 mr-1"
+                                            align="right"
+                                            v-model="pagination.currentPage"
+                                            pills
+                                            :per-page="pagination.perPage"
+                                            :total-rows="pagination.totalRows"
+                                            @input="searchData"
+                                            >
+                                        </b-pagination>
                                     </div>
                                 </div>
                             </div>
+
                             <div id="finance-office" class="content"> 
                                 <div class="col-md-12 d-flex content-header">  
                                     <div class="col-md-6 d-flex">
@@ -206,7 +246,7 @@
                                         <table class="finance-ofice-list-table table">
                                             <thead class="thead-light">
                                                 <tr>
-                                                <th></th> 
+                                                    <th>#</th> 
                                                     <th>Student Details</th>
                                                     <th>COURSE Details</th>
                                                     <th>Fund</th>
@@ -218,9 +258,21 @@
                                                 </tr>
                                             </thead>
                                         </table>
+
+                                        <b-pagination
+                                            class="mt-1 mr-1"
+                                            align="right"
+                                            v-model="pagination.currentPage"
+                                            pills
+                                            :per-page="pagination.perPage"
+                                            :total-rows="pagination.totalRows"
+                                            @input="searchData"
+                                            >
+                                        </b-pagination>
                                    </div>
                                 </div>
                             </div>
+
                             <div id="admin-step" class="content"> 
                                 <div class="col-md-12 d-flex content-header">   
                                     <div class="col-md-6 d-flex">
@@ -283,21 +335,33 @@
                                                  </span> 
                                         </div>
                                         <table class="approved-review-list-table table">
-                                        <thead class="thead-light">
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Student Details</th>
-                                                <th>COURSE Details</th>
-                                                <th>Status</th>
-                                                <th>Fees/Comm </th> 
-                                                <th>Approved</th>  
-                                                <th></th>
-                                            </tr>
-                                        </thead>
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Student Details</th>
+                                                    <th>COURSE Details</th>
+                                                    <th>Status</th>
+                                                    <th>Fees/Comm </th> 
+                                                    <th>Approved</th>  
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
                                         </table>
+
+                                        <b-pagination
+                                            class="mt-1 mr-1"
+                                            align="right"
+                                            v-model="pagination.currentPage"
+                                            pills
+                                            :per-page="pagination.perPage"
+                                            :total-rows="pagination.totalRows"
+                                            @input="searchData"
+                                            >
+                                        </b-pagination>
                                     </div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </section>
@@ -430,6 +494,12 @@ export default{
     },
     data:()=>{
         return {
+            activeClass: 'active',
+            active: false,
+            menus: {
+                one: ''
+            },
+            isContentActive: false,
             pagination: {
                 currentPage: 1,
                 totalRows: 0,
