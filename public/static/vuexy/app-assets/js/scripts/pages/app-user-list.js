@@ -19,13 +19,8 @@ $(function () {
       3: { title: 'Declined', class: 'badge-light-declined' },
       4: { title: 'Submitted', class: 'badge-light-secondary' },
       5: { title: 'Paid', class: 'badge-light-success' }
-    };    
-  var fistatusObj = {
-      1: { title: 'Pending', class: 'badge-light-warning' },
-      2: { title: 'Unpai', class: 'badge-light-blue' },
-      4: { title: 'Partial Paid', class: 'badge-light-success' },
-      5: { title: 'Paid', class: 'badge-light-success' }
     };
+
   var assetPath = 'app-assets/',
     userView = 'app-user-view.html',
     userEdit = 'app-user-edit.html';
@@ -43,11 +38,13 @@ $(function () {
         // columns according to JSON
         { data: 'responsive_id' },
         { data: 'full_name' },
-        { data: 'full_name' },
         { data: 'role' },
         { data: 'current_plan' },
-        { data: 'commission' }, 
-        { data: 'status' }, 
+        { data: 'commission' },
+        { data: 'username' },
+        { data: 'current_plan' },
+        // { data: '' },
+        { data: 'status' },
         { data: '' }
       ],
       columnDefs: [
@@ -58,7 +55,6 @@ $(function () {
           responsivePriority: 2,
           targets: 0
         },
-
         {
           // User full name and username
           targets: 1,
@@ -66,8 +62,7 @@ $(function () {
           render: function (data, type, full, meta) {
             var $name = full['full_name'],
               $uname = full['username'],
-              $image = full['avatar'],
-              $dispute = full['dispute'];
+              $image = full['avatar'];
             if ($image) {
               // For Avatar image
               var $output =
@@ -86,9 +81,9 @@ $(function () {
             // Creates full output for row
             var $row_output =
               '<div class="d-flex justify-content-left align-items-center">' +
-              // '<div class="custom-control custom-checkbox">' +
-              // '<input type="checkbox" class="form-check-input" value="">' +
-              // '</div>' +
+              '<div class="custom-control custom-checkbox">' +
+              '<input type="checkbox" class="form-check-input" value="">' +
+              '</div>' +
               '<div class="avatar-wrapper">' +
               '<div class="avatar ' +
               colorClass +
@@ -99,108 +94,83 @@ $(function () {
               '<div class="d-flex flex-column">' +
               '<a href="' +
               userView +
-              '" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student"><span class="font-weight-bold">' +
+              '" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student1"><span class="font-weight-bold">' +
               $name +
               '</span></a>' +
               // '<small class="emp_post text-muted">#' +
               // $uname +
               // '</small>' +              
-              '<small class="emp_post text-muted">12546842</small>' + 
-              '</div>' +  
-              '<img src="' + assetPath + 'images/avatars/' + $dispute + '" alt="Avatar" height="22" width="22" data-toggle="modal" data-target="#modals-dispute-list">'+
-              // '<i data-feather="alert-circle" style="color:#e96f6f; margin-top:-5px; margin-left:5px;" data-toggle="modal" data-target="#modals-agency-list"></i>' +
+              '<small class="emp_post text-muted">Dhaka</small>' +
+              '</div>' +
               '</div>';
             return $row_output;
           }
         },
-       
         {
           // User Role
           targets: 2,
           render: function (data, type, full, meta) {
             var $role = full['role'];
-            return "<span class='text-truncate align-middle cursor-pointer'>" + $role + '</span></br><small class="emp_post text-muted">Undergraduate &starf; July 2021</small></span>';
-          }
-        },
-        {
-         // User Role
-          targets: 3,
-          render: function (data, type, full, meta) {
-            return '<div class="custom-control custom-checkbox" style="margin-left:30%;">' +
-                   '<input type="checkbox" class="form-check-input confirm-approved" value="" style="margin-top:0.6rem !important;">' +
-                   '</div>';
+            var roleBadgeObj = {
+              Subscriber: feather.icons['book'].toSvg({ class: 'font-medium-3 text-primary mr-50' }),
+              Author: feather.icons['book-open'].toSvg({ class: 'font-medium-3 text-warning mr-50' }),
+              Maintainer: feather.icons['briefcase'].toSvg({ class: 'font-medium-3 text-success mr-50' }),
+              Editor: feather.icons['box'].toSvg({ class: 'font-medium-3 text-info mr-50' }),
+              Admin: feather.icons['clipboard'].toSvg({ class: 'font-medium-3 text-danger mr-50' })
+            };
+            return "<span class='text-truncate align-middle'>" + $role + '<br><small class="emp_post text-muted">Undergraduate &starf; July 2021</small></span></span>';
           }
         },
         {
           // User Role
+          targets: 3,
+          render: function (data, type, full, meta) {
+            return "<span class='text-truncate align-middle float-right'>£ 16,000</span>";
+          }
+        },        
+        {
+          // User Role
           targets: 4,
           render: function (data, type, full, meta) {
-            return '<div class="custom-control custom-checkbox" style="margin-left:30%;">' +
-                   '<input type="checkbox" class="form-check-input confirm-approved" value="" style="margin-top:0.6rem !important;">' +
-                   '</div>';
+            return "<span class='text-truncate align-middle float-right'>£ 00</span>";
           }
         },        
         {
           // User Role
           targets: 5,
           render: function (data, type, full, meta) {
-           return '<div class="custom-control custom-checkbox" style="margin-left:25%;">' +
-                   '<input type="checkbox" class="form-check-input confirm-approved" value="" style="margin-top:0.6rem !important;">' +
-                   '</div>';
+            return "<span class='text-truncate align-middle float-right'>£ 150</span>";
           }
-        },        
-       
+        },
         {
-          // User Status
+          // User Role
           targets: 6,
           render: function (data, type, full, meta) {
-            var $status = full['status'];  
-            return (  
-                  '<div class="btn-group">'+
-                   ' <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">' +
-                       'Complete' +
-                   ' </button>' +
-                    '<div class="dropdown-menu">' + 
-                        '<a class="dropdown-item" href="javascript:void(0);">Complete</a>' +
-                        '<a class="dropdown-item" href="javascript:void(0);">Pending</a>' +
-                        '<a class="dropdown-item" href="javascript:void(0);">Approved</a>' +
-                    '</div>' +
-                  '</div>'  
-              );
+            return "<span class='text-truncate align-middle float-right'>£ 3,200</span><br><small class='emp_post text-muted float-right'>@ 20%</small>";
           }
-        },        
+        },     
         // {
-        //   // User Status
-        //   targets: 8,
+        //   // User Role
+        //   targets: 7,
         //   render: function (data, type, full, meta) {
-        //     var $status = full['status'];
-
-        //     return (
-        //       '<span class="badge badge-pill ' +
-        //       statusObj[$status].class +
-        //       '" text-capitalized>' +
-        //       statusObj[$status].title +
-        //       '</span>'
-        //     );
+        //     return "<span class='text-truncate align-middle float-right'>£ 150</span>";
         //   }
         // },
+        {
+          // User Status
+          targets: 7,
+          render: function (data, type, full, meta) {
+            var $status = full['status'];
 
-        // {
-        //   targets: 9, 
-        //   render: function (data, type, full, meta) { 
-        //     return (
-        //       '<div class="custom-control custom-checkbox"> <input class="custom-control-input dt-checkboxes" type="checkbox" value="" id="checkbox' +
-        //       data +
-        //       '" /><label class="custom-control-label" for="checkbox' +
-        //       data +
-        //       '"></label></div>'
-        //     );
-        //   },
-        //   checkboxes: {
-        //     selectAllRender:
-        //       '<div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll" /><label class="custom-control-label" for="checkboxSelectAll"></label></div>'
-        //   }
-        // },
+            return (
+              '<span class="badge badge-pill ' +
+              statusObj[$status].class +
+              '" text-capitalized>' +
+              statusObj[$status].title +
+              '</span>'
+            );
+          }
+        },
         {
           // Actions
           targets: -1,
@@ -256,6 +226,7 @@ $(function () {
             $(node).removeClass('btn-secondary');
           }
         }
+
       ],
       // For responsive popup
       responsive: {
@@ -318,7 +289,7 @@ $(function () {
           .every(function () {
             var column = this;
             var select = $(
-              '<select id="UserPlan" class="form-control text-capitalize mb-md-0 mb-2"><option value=""> Country </option></select>'
+              '<select id="UserPlan" class="form-control text-capitalize mb-md-0 mb-2"><option value=""> Select Plan </option></select>'
             )
               .appendTo('.user_plan')
               .on('change', function () {
@@ -340,7 +311,7 @@ $(function () {
           .every(function () {
             var column = this;
             var select = $(
-              '<select id="FilterTransaction" class="form-control text-capitalize mb-md-0 mb-2xx"><option value=""> Level</option></select>'
+              '<select id="FilterTransaction" class="form-control text-capitalize mb-md-0 mb-2xx"><option value=""> Select Status </option></select>'
             )
               .appendTo('.user_status')
               .on('change', function () {
@@ -406,43 +377,4 @@ $(function () {
     selector: '[data-toggle="tooltip"]',
     container: 'body'
   });
-
-   var confirmApproved = $('.confirm-approved'); 
-   // Confirm Approved
-  if (confirmApproved.length) {
-    confirmApproved.on('click', function () { 
-      Swal.fire({
-        title: 'Are you sure?',
-        text: "You won't be able to revert this!",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Approve All !',
-        customClass: {
-          confirmButton: 'btn btn-primary',
-          cancelButton: 'btn btn-outline-danger ml-1'
-        },
-        buttonsStyling: false
-      }).then(function (result) {
-        if (result.value) {
-          Swal.fire({
-            icon: 'success',
-            title: 'Approved!',
-            text: 'You have been approved.',
-            customClass: {
-              confirmButton: 'btn btn-success'
-            }
-          });
-        } else if (result.dismiss === Swal.DismissReason.cancel) {
-          Swal.fire({
-            title: 'Cancelled',
-            text: 'Your imaginary file is safe :)',
-            icon: 'error',
-            customClass: {
-              confirmButton: 'btn btn-success'
-            }
-          });
-        }
-      });
-    });
-  } 
 });

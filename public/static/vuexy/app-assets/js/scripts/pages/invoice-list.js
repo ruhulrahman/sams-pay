@@ -39,10 +39,10 @@ $(function () {
         { data: 'responsive_id' },
         { data: 'id' },
         { data: 'username' },
-        // { data: 'full_name' },
+        { data: 'full_name' },
         // { data: 'email' },
         { data: 'role' },
-        { data: 'creation_date' },
+        // { data: 'creation_date' },
         { data: 'payment_date' },
         { data: 'current_plan' },
         { data: 'commission' },
@@ -70,13 +70,13 @@ $(function () {
               return "<span class='text-truncate align-middle'>" + full['username'] + "</span>";
           }
         },        
-        // {
-        //   // User full name and username
-        //   targets: 3,
-        //   render: function (data, type, full, meta) {
-        //       return "<span class='text-truncate align-middle'>" + full['full_name'] + "</span>";
-        //   }
-        // },
+        {
+          // User full name and username
+          targets: 3,
+          render: function (data, type, full, meta) {
+              return "<span class='text-truncate align-middle'>" + full['full_name'] + "</span>";
+          }
+        },
         // {
         //   // User Role
         //   targets: 4,
@@ -86,18 +86,19 @@ $(function () {
         // },
         {
           // User Role
-          targets: 3,
+          targets: 4,
           render: function (data, type, full, meta) {
             return "<span class='text-truncate align-middle'>" + full['role'] + '</span>';
           }
         },
+        // {
+        //   // User Role
+        //   targets: 5,
+        //   render: function (data, type, full, meta) {
+        //     return "<span class='text-truncate align-middle'>" + full['creation_date'] + '</span>';
+        //   }
+        // },
         {
-          // User Role
-          targets: 4,
-          render: function (data, type, full, meta) {
-            return "<span class='text-truncate align-middle'>" + full['creation_date'] + '</span>';
-          }
-        },{
           // User Role
           targets: 5,
           render: function (data, type, full, meta) {
@@ -108,8 +109,7 @@ $(function () {
           // User Role
           targets: 6,
           render: function (data, type, full, meta) {
-            var $status = full['status'];
-            return "<span class='text-truncate align-middle'>"+$status+" week ago</span>";
+            return "<span class='text-truncate align-middle'>--</span>";
           }
         },        
         {
@@ -123,32 +123,17 @@ $(function () {
           // User Status
           targets: 8,
           render: function (data, type, full, meta) {
-          return (
-              '<select class="btn btn-sm" style="border:1px solid #dddddd; border-radius: 20px;background-color: #daddde; padding:2px;">' +
-                '<option hidden="">Status</option>' +
-                '<option value="a" style="background: #d6d9db;  color:#6D757A;font-weight: 600;">Draft</option>' +
-                '<option value="a" style="background: #ffdeb3;  color:#FFAC40;font-weight: 600;">Pending</option>' +
-                '<option value="a" style="background: #b3b3ff;  color: blue;font-weight: 600;">Ready</option>' +
-                '<option value="a" style="background: #b3ffb3;  color: green;font-weight: 600;">Paid </option>' +
-              '</select>'
+            var $status = full['status'];
+
+            return (
+              '<span class="badge badge-pill ' +
+              statusObj[$status].class +
+              '" text-capitalized>' +
+              statusObj[$status].title +
+              '</span>'
             );
           }
-        }, 
-        // {
-        //   // User Status
-        //   targets: 9,
-        //   render: function (data, type, full, meta) {
-        //     var $status = full['status'];
-
-        //     return (
-        //       '<span class="badge badge-pill ' +
-        //       statusObj[$status].class +
-        //       '" text-capitalized>' +
-        //       statusObj[$status].title +
-        //       '</span>'
-        //     );
-        //   }
-        // },
+        },
         {
           // Actions
           targets: -1,
@@ -197,20 +182,20 @@ $(function () {
       },
       // Buttons with Dropdown
       buttons: [
-        // {
-        //   text: 'Add New Invoice',
-        //   className: 'add-new btn btn-primary mt-50 new-invoice',
-        //   attr: {
-        //     'onClick': 'addinvoice()',
-        //   },          
-        //   // attr: {
-        //   //   'data-toggle': 'modal',
-        //   //   'data-target': '#modals-slide-in',
-        //   // },
-        //   init: function (api, node, config) {
-        //     $(node).removeClass('btn-secondary');
-        //   }
-        // }
+        {
+          text: 'Add New Invoice',
+          className: 'add-new btn btn-primary mt-50 new-invoice',
+          attr: {
+            'onClick': 'addinvoice()',
+          },          
+          // attr: {
+          //   'data-toggle': 'modal',
+          //   'data-target': '#modals-slide-in',
+          // },
+          init: function (api, node, config) {
+            $(node).removeClass('btn-secondary');
+          }
+        }
       ],
       // For responsive popup
       responsive: {

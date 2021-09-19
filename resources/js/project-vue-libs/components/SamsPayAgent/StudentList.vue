@@ -2,7 +2,7 @@
 <section class="dashboard">
     <main-layout>
         <div class="card">
-            <div class="card-bodys">
+            <div class="card-body">
                 <div class="row">
                     <div class="col">
                         <h5>Search Filter</h5>
@@ -26,102 +26,100 @@
         </div>
 
         <div class="card agency-list-card">
-            <div class="row">
-                <div class="col-6 col-md-6">
-                    <h3>Student List</h3>
+            <div class="card-body">
+                <div class="row mb-2">
+                    <div class="col-6 col-md-6">
+                        <h3>Student List</h3>
+                    </div>
+                    <div class="col-6 text-right">
+                        <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" to="/add-student">
+                            <i data-feather="plus-square"></i>
+                            Add New Agent
+                        </router-link>
+                    </div>
                 </div>
-                <div class="col-6 text-right">
-                    <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
-                    <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" to="/add-new-agent">
-                        <i data-feather="plus-square"></i>
-                        Add New Agent
-                    </router-link>
-                    <button v-show="form.send_invitation.agent_ids.length" class="btn btn-info waves-effect waves-float waves-light" v-on:click="invitation_confirmation()">
-                        <i data-feather="send"></i>
-                        Send Invitation Email
-                    </button>
-                </div>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead>
-                        <tr>
-                            <th>Name & Office</th>
-                            <th>Course Information</th>
-                            <th>Tuition fee</th>
-                            <th>Scholarship</th>
-                            <th>Due</th>
-                            <th>Commission</th>
-                            <th class="text-center">Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody v-if="studentList.length > 0">
-                        <tr v-for="(item, index) in studentList" :key="index">
-                            <td class="sorting_1">
-                                <div class="d-flex justify-content-left align-items-center">
-                                    <div class="custom-control custom-checkbox">
-                                        <input type="checkbox" class="form-check-input" value="">
-                                    </div>
-                                    <div class="avatar-wrapper">
-                                        <div class="avatar  mr-1">
-                                            <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name & Office</th>
+                                <th>Course Information</th>
+                                <th>Tuition fee</th>
+                                <th>Scholarship</th>
+                                <th>Due</th>
+                                <th>Commission</th>
+                                <th class="text-center">Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="studentList.length > 0">
+                            <tr v-for="(item, index) in studentList" :key="index">
+                                <td class="sorting_1">
+                                    <div class="d-flex justify-content-left align-items-center">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="form-check-input" value="">
                                         </div>
-                                    </div>
-                                    <div class="d-flex flex-column">
-                                        <a href="app-user-view.html" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
-                                            <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
-                                                <span title="Possible conflict with other agents">
-                                                    <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar  mr-1">
+                                                <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32">
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <a href="app-user-view.html" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                                <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
+                                                    <span title="Possible conflict with other agents">
+                                                        <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
+                                                    </span>
                                                 </span>
-                                            </span>
-                                        </a>
-                                    <small class="emp_post text-muted">Dhaka</small></div>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="text-truncate align-middle"><span v-html="item.subject"></span><br>
-                                    <small class="emp_post text-muted">
-                                        <span v-html="item.course_level_data.name"></span> ★ <span>July 2021</span></small>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
-                            </td>
-                            <td>
-                                <span class="d-block">£ 00</span>
-                            </td>
-                            <td class="text-center">£ 00</td>
-                            <td>
-                                <span class="text-truncate align-middle float-right">£ 3,200</span><br>
-                                <small class="emp_post text-muted float-right">@ 20%</small>
-                            </td>
-                            <td class="text-center">
-                                <span class="badge badge-pill badge-light-blue">Approved</span>
-                            </td>
-                            <td><div class="btn-group"><a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a><div class="dropdown-menu dropdown-menu-right" style=""><a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a><a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a><a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a></div></div></td>
-                        </tr>
-                    </tbody>
-                    <tbody v-else>
-                        <tr>
-                            <th colspan="7" class="text-center">
-                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                Found no agent data.
-                            </th>
-                        </tr>
-                    </tbody>
-                </table>
-                
-                <b-pagination
-                    class="mt-1 mr-1"
-                    align="right"
-                    v-model="pagination.currentPage"
-                    pills
-                    :per-page="pagination.perPage"
-                    :total-rows="pagination.totalRows"
-                    @input="searchData"
-                    >
-                </b-pagination>
+                                            </a>
+                                        <small class="emp_post text-muted">Dhaka</small></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-truncate align-middle"><span v-html="item.subject"></span><br>
+                                        <small class="emp_post text-muted">
+                                            <span v-html="item.course_level_data.name"></span> ★ <span>July 2021</span></small>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
+                                </td>
+                                <td>
+                                    <span class="d-block">£ 00</span>
+                                </td>
+                                <td class="text-center">£ 00</td>
+                                <td>
+                                    <span class="text-truncate align-middle float-right">£ 3,200</span><br>
+                                    <small class="emp_post text-muted float-right">@ 20%</small>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge badge-pill badge-light-blue">Approved</span>
+                                </td>
+                                <td><div class="btn-group"><a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a><div class="dropdown-menu dropdown-menu-right" style=""><a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a><a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a><a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a></div></div></td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="7" class="text-center">
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
+                </div>
             </div>
         </div>
     </main-layout>
@@ -266,33 +264,6 @@ export default{
             var jq=ref.jq();
             var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
             this.regionCountryList = res.data.regionCountryList
-        },
-        invitation_confirmation: function(){
-            this.$refs.invitation_confirmation.show();
-        },
-        send_invitation_email: async function(){
-
-            this.$refs.invitation_confirmation.hide();
-
-            var ref=this;
-            var jq=this.jq();
-            var url=ref.url('api/v1/university/ajax/send_invitation_emails');
-
-            try{
-
-                ref.wait_me('.agency-list-card');
-                var res=await jq.post(url, ref.form.send_invitation);
-
-                ref.form.send_invitation.checked_all=false;
-                ref.form.send_invitation.agent_ids=[];
-                ref.alert(res.msg);
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error')
-            }finally{
-                ref.wait_me('.agency-list-card', 'hide');
-            }
-
         },
         agent_status: function(row){
 

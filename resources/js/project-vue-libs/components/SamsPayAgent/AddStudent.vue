@@ -3,31 +3,17 @@
     <main-layout>
         <div class="content-header row">
                 <div class="content-header-left col-md-9 col-12 mb-2">
-                    <div class="row breadcrumbs-top">
+                    <div class="row">
                         <div class="col-12">
-                            <!-- <h2 class="content-header-title float-left mb-0">Add Student</h2> -->
-                            <div class="content-header-left col-md-9 col-12 mb-2">
-                                <div class="row breadcrumbs-top">
-                                    <div class="col-12">
-                                        <h2 class="content-header-title float-left mb-0">Manage Student</h2>
-                                        <div class="breadcrumb-wrapper">
-                                            <ol class="breadcrumb">
-                                                <li class="breadcrumb-item"><a href="index.html">Home</a>
-                                                </li>
-                                                <li class="breadcrumb-item"><a href="#">Add Student</a>
-                                                </li>
-                                            </ol>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <h2 class="content-header-title">Add Student</h2>
                         </div>
                     </div>
                 </div>
 
                 <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
                     <div class="form-group breadcrumb-right">
-                        <a href="stadent-add.html" class="dt-button btn btn-primary btn-add-record ml-2" tabindex="0" aria-controls="DataTables_Table_0"><span>Add Multiple Students</span></a>
+                        <router-link class="dt-button btn btn-primary btn-add-record ml-2" to="/add-new-multiple-student"><span>Add Multiple Students</span>
+                        </router-link>
                     </div>
                 </div>
             </div>
@@ -38,7 +24,7 @@
                     <div class="card-header">
                         <h4 class="card-title">Multiple Column</h4>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body card-body-add-student">
                         <form class="form">
                             <div class="row">
                                 <div class="gridtable">
@@ -330,7 +316,7 @@ export default{
 </script>
 
 <style>
-    .card-body{
+    .card-body-add-student{
       width: 2600px;
       /*height: 500px;*/
       overflow-x: hidden;

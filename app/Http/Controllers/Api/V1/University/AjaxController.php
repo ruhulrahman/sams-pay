@@ -291,6 +291,7 @@ class AjaxController extends Controller
 				$tmp['student_img']=default_avatar();
 				$tmp['agent_name']=@$row->agent_company->name;
 				$tmp['agent_code']=@$row->agent_company->agent_code;
+				$tmp['list_id']=$row->id;
 				$tmp['list_code']=$row->list_code;
 				$tmp['submission_date']='Not Specified';
 				$tmp['dispute_icon']=1;

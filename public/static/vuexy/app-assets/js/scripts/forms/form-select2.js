@@ -64,9 +64,9 @@
   maxLength.wrap('<div class="position-relative"></div>').select2({
     dropdownAutoWidth: true,
     width: '100%',
-    maximumSelectionLength: 999,
+    maximumSelectionLength: 2,
     dropdownParent: maxLength.parent(),
-    placeholder: 'Select Agent'
+    placeholder: 'Select maximum 2 items'
   });
 
   // Hide Search Box
