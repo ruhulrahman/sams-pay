@@ -318,11 +318,11 @@ class AjaxController extends Controller
 		}elseif($name=="gateway_agent_wise_student_list"){
 
 			$list_code_info=model('AgentStudentList')::where(
-				'list_code', $req->list_code
+				'id', $req->list_id
 			)->first();
 
 			if(empty($list_code_info)){
-				return res_msg('Send list code.', 403);
+				return res_msg('Send list id.', 403);
 			}
 
 	        /*Pagination insilization code*/
@@ -372,6 +372,13 @@ class AjaxController extends Controller
 	            $result
 	        );
 
+		}elseif($name == 'get_university_commission_type'){
+
+			$list = model('UniversityCommissionType')::get();
+
+			return res_msg('University commission type', 200, [
+				'list' => $list
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1105,6 +1112,31 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent status updated successfully!');
+		}else if ($name == "setup_university_commission_type") {
+			
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'commission_type_id' => 'required',
+			], [
+				'uni_id.required' => 'Please fill the name field',
+				'commission_type_id.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$AgentStatus = model('University')::find($req->uni_id);
+
+			$AgentStatus->update([
+				'commission_type_id' => $req->commission_type_id,
+				'updated_by_id' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('University commission setup successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
