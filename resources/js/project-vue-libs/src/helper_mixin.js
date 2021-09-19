@@ -197,6 +197,7 @@ export default {
 				await jq.get(ref.url('api/v1/university/auth/check'));
 			}catch(err){
 				ref.alert(ref.err_msg(err), 'error');
+				localStorage.clear();
 				ref.$router.push({ name: 'Login' });
 			}
 
