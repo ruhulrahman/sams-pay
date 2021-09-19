@@ -50,6 +50,12 @@ class AjaxController extends Controller
 			return res_msg('University users data list', 200, [
 				'usersList' => model('User')::where('user_type', 'university')->select('id', 'name')->get()
 			]);
+		} else if ($name == "get_student_list") {
+			$studentList = model('AgentStudent')::with('country','course_level_data')->get();
+
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
+			]);
 		} else if ($name == "get_agency_list") {
 			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
 
@@ -270,6 +276,7 @@ class AjaxController extends Controller
 			foreach ($req->students as $student) {
 				$student_data = model('AgentStudent')::create([
 					'uni_ref_no' => $student['uni_ref_no'],
+					'agent_company_id' => $auth_user->institute_id,
 					'country_id' => $student['nationality_id'],
 					'first_name' => $student['first_name'],
 					'last_name' => $student['last_name'],
@@ -281,7 +288,7 @@ class AjaxController extends Controller
 					'passport_no' => $student['passport_no'],
 					'intake_id' => $student['intake_id'],
 					'course_level_id' => $student['course_level_id'],
-					'subject_name' => $student['subject_name'],
+					'subject' => $student['subject_name'],
 					'tuition_fee' => $student['tuition_fee'],
 					'progression' => $student['progression'],
 					'commission_type' => $student['commission_type'],
@@ -302,6 +309,7 @@ class AjaxController extends Controller
 				}else{
 					$student_data->list_id = $list_data->id;
 				}
+				$student_data->student_no='S'.str_pad($student_data->id, 4, '0', STR_PAD_LEFT);
 				$student_data->update();
 			}
 
