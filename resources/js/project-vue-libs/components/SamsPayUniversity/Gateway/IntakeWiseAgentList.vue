@@ -119,7 +119,7 @@ import { BPagination } from 'bootstrap-vue'
 import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
 export default{
-    name: 'AgentListWithStudent',
+    name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
         BPagination,
@@ -152,7 +152,8 @@ export default{
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
         gotoAgentWiseStudentListPage: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.id) } })
+            console.log('item', item)
+            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id) } })
         },
         async searchData () {
             this.getListData()
@@ -237,7 +238,6 @@ export default{
             }
 
             try {
-                console.log('intake_id', intake_id)
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);

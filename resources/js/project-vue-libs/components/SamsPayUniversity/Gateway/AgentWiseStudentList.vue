@@ -9,21 +9,21 @@
                         <div class="bs-stepper-header">
 
                              <div>
-                                <a href="bulk-verification.html" class="step-trigger" style="text-decoration: none;">
+                                <router-link to="add-new-multiple-agent" class="step-trigger" style="text-decoration: none;">
                                     <span class="bs-stepper-box" style="width: 38px;height: 38px; color: #babfc7; background-color: rgba(186, 191, 199, 0.12); padding: 0.5em 0; border-radius: 0.35rem; font-weight: 500;">0</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Bulk Verification 
                                         </span> 
                                     </span>
-                                </a>
+                                </router-link>
                             </div>
 
                             <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
 
-                            <div class="step active" data-target="#international-office">
-                                <button type="button" class="step-trigger" aria-selected="true">
+                            <div class="step" :class="{ active: isActive('one') }" data-target="#international-office">
+                                <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">International Office <span class="badge badge-primary badge-pill">8 / 16</span></span>
@@ -33,8 +33,8 @@
                             <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" data-target="#finance-office">
-                                <button type="button" class="step-trigger" aria-selected="false">
+                            <div class="step" :class="{ active: isActive('two') }" data-target="#finance-office">
+                                <button  @click="setActive('two')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Finance Office <span class="badge badge-primary badge-pill">4 / 8</span></span> 
@@ -44,8 +44,8 @@
                             <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" data-target="#admin-step">
-                                <button type="button" class="step-trigger" aria-selected="false">
+                            <div class="step" :class="{ active: isActive('three') }" data-target="#admin-step">
+                                <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title"> Confirmed List <span class="badge badge-primary badge-pill">3 / 4</span></span> 
@@ -54,7 +54,7 @@
                             </div>
                         </div>
                         <div class="bs-stepper-content">
-                            <div id="international-office" class="content active dstepper-block">
+                            <div id="international-office" class="content" :class="{ active: isActive('one') }">
                                 <div class="col-md-12 d-flex content-header">
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
@@ -133,6 +133,66 @@
                                                     <th>Actions</th>
                                                 </tr>
                                             </thead>
+                                            <tbody v-if="intternationalListData.length > 0">
+                                                <tr v-for="(item, index) in intternationalListData" :key="index">
+                                                    <td v-html="index + pagination.slOffset"></td>
+                                                    <td>
+                                                        <div class="d-flex justify-content-left align-items-center">
+                                                            <div class="avatar-wrapper">
+                                                                <div class="avatar  mr-1">
+                                                                    <img :src="item.accepted_user_image" alt="Avatar" height="32" width="32">
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex flex-column">
+                                                                <a href="app-user-list.html" class="user_name text-truncate">
+                                                                    <span class="font-weight-bold" v-html="item.agent_name"></span>
+                                                                </a>
+                                                                <small class="emp_post text-muted">
+                                                                    <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
+                                                                    <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
+                                                                    <span style="font-size: 13px" title="Submitted date" v-html="dDate(item.submission_date)"></span>
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <small class="badge badge-light-secondary" v-html="item.student_total"></small><br>
+                                                        <small class="text-success" v-html="item.student_total_confirmed + ' Confirmed'"></small>, 
+                                                        <small class="text-info" v-html="item.student_total_partially_paid + ' Partially Paid'"></small>, 
+                                                        <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
+                                                    </td>
+                                                    <td>
+                                                        <span class="text-truncate align-middle float-right" v-html="'£ ' + item.student_fees"></span><br>
+                                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + item.student_commission"></small><br>
+                                                    </td>
+                                                    <td>
+                                                        <span class="text-truncate align-middle">
+                                                            <img :src="item.accepted_user_image" alt="Avatar" height="25" width="25" style="border-radius:50%; margin-right: 5px">
+                                                            <span v-html="dDate(item.accepted_date)"></span>
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="custom-control custom-checkbox">
+                                                            <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-' + item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
+                                                            <label class="custom-control-label" :for="'invitation-checkbox-' + item.id"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <span title="Write message"><message-square-icon size="3x" class="custom-class mr-1"></message-square-icon></span>
+                                                        <span title="Send message"><send-icon size="3x" class="custom-class mr-1"></send-icon></span>
+                                                        <span title="Send message"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
+                                                        <span title="Activity log"><check-square-icon size="3x" class="custom-class ml-4"></check-square-icon></span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                            <tbody v-else>
+                                                <tr>
+                                                    <th colspan="7" class="text-center">
+                                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                                        Found no agent data.
+                                                    </th>
+                                                </tr>
+                                            </tbody>
                                         </table>
 
                                         <b-pagination
@@ -178,7 +238,7 @@
                                 </div>
                             </div>
 
-                            <div id="finance-office" class="content"> 
+                            <div id="finance-office" class="content" :class="{ active: isActive('two') }"> 
                                 <div class="col-md-12 d-flex content-header">  
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
@@ -273,7 +333,7 @@
                                 </div>
                             </div>
 
-                            <div id="admin-step" class="content"> 
+                            <div id="admin-step" class="content" :class="{ active: isActive('three') }"> 
                                 <div class="col-md-12 d-flex content-header">   
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
@@ -486,7 +546,7 @@ import { BPagination } from 'bootstrap-vue'
 import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
 export default{
-    name: 'AgentListWithStudent',
+    name: 'AgentWiseStudentList',
     components:{
         MainLayout,
         BPagination,
@@ -494,19 +554,14 @@ export default{
     },
     data:()=>{
         return {
-            activeClass: 'active',
-            active: false,
-            menus: {
-                one: ''
-            },
-            isContentActive: false,
+            activeItem: 'one',
             pagination: {
                 currentPage: 1,
                 totalRows: 0,
                 perPage: 2,
                 slOffset: 1
             },
-            listData: [],
+            intternationalListData: [],
             flag:{
                 show_agent_form:false
             },
@@ -525,7 +580,13 @@ export default{
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
         async searchData () {
-            this.getListData()
+            this.getInternationListData()
+        },
+        setActive: function (menuItem) {
+            this.activeItem = menuItem // no need for Vue.set()
+        },
+        isActive: function (menuItem) {
+            return this.activeItem === menuItem
         },
         check_all_invitaion: function(check_all=false){
             this.$swal.fire({
@@ -590,28 +651,28 @@ export default{
                 item.mapped_with_uni = !item.mapped_with_uni
             }
         },
-        getListData: async function(){
+        getInternationListData: async function(){
 
             var ref=this;
             var jq=ref.jq();
 
-            var intake_id = null;
-
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'AllApplication' })
-            } else {
-                intake_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!intake_id) {
-                    this.$router.push({ name: 'AllApplication' })
-                }
-            }
+            var list_id = ref.$route.params.id;
+            console.log('list_id', ref.$route.params.id)
+            // if (!ref.$route.params.id) {
+            //    this.$router.push({ name: 'IntakeWiseAgentList' })
+            // } else {
+            //     list_id = this.hash_id(this.$route.params.id, false)[0]
+            //     if (!list_id) {
+            //         this.$router.push({ name: 'IntakeWiseAgentList' })
+            //     }
+            // }
 
             try {
-                console.log('intake_id', intake_id)
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
+                console.log('list_id', list_id)
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: list_id })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_agent_wise_student_list'), params);
+                this.intternationalListData = res.data
                 this.paginationData(res)
                 // console.log('listData', this.listData)
 
@@ -667,7 +728,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getListData()
+        this.getInternationListData()
     }
 }
 </script>
