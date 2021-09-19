@@ -164,6 +164,7 @@ export default {
 			);
 
 		},
+		//Ruhul amin vai told you to make a component of this.
         paginationData (data) {
             this.pagination.currentPage = data.current_page
             this.pagination.totalRows = data.total
@@ -179,6 +180,27 @@ export default {
 			} else {
 				return hashids.decode(value);
 			}
+		},
+		check_uni_auth: async function(){
+
+			var ref=this;
+			var api_token=localStorage.getItem('api_token');
+
+			if(!api_token){
+				ref.$router.push('/login');
+				return;
+			}
+
+			var jq=ref.jq();
+
+			try{
+				await jq.get(ref.url('api/v1/university/auth/check'));
+			}catch(err){
+				ref.alert(ref.err_msg(err), 'error');
+				localStorage.clear();
+				ref.$router.push({ name: 'Login' });
+			}
+
 		}
 	} //End of method
 }

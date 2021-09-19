@@ -30,7 +30,7 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <span  @click="gotoAgentListWithStudentPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                    <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
                                 <td v-html="item.agent"></td>
                                 <td v-html="item.student"></td>
@@ -114,8 +114,8 @@ export default{
             this.pagination.totalRows = data.total
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
-        gotoAgentListWithStudentPage: function (item) {
-            this.$router.push({ name: 'AgentListWithStudent', params: { id: this.hash_id(item.id) } })
+        gotoIntakeWiseAgentListPage: function (item) {
+            this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
         },
         uni_course_level_insert_or_delete: async function(item){
 

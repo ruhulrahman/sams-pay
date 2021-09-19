@@ -6,7 +6,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>All Agent List</h3>
+                        <h3>Intake Wise All Agent List</h3>
                     </div>
                 </div>
             </div>
@@ -15,60 +15,56 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="3%">#</th>
-                                <th width="15%">Agency</th>
-                                <th width="5%">List ID</th>
-                                <th width="15%">Students</th>
-                                <th width="15%">Tution Fees/Commission</th>
-                                <th width="10%">Accepted</th>
-                                <th width="5%">
+                                <th width="2%">#</th>
+                                <th width="26%">Agency</th>
+                                <th width="20%">Students</th>
+                                <th width="17%">Tution Fees/Commission</th>
+                                <th width="6%">Accepted</th>
+                                <th width="2%">
                                     <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.send_invitation.checked_all" v-on:change="check_all_invitaion(true)">
                                         <label class="custom-control-label" for="check-all-invitation"></label>
                                     </div>
                                 </th>
-                                <th width="10%">Action</th>
+                                <th width="15%">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <div class="d-flex justify-content-left align-items-center">
+                                    <div class="d-flex justify-content-left align-items-center"  @click="gotoAgentWiseStudentListPage(item)">
                                         <div class="avatar-wrapper">
                                             <div class="avatar  mr-1">
-                                                <img src="app-assets/images/avatars/2.png" alt="Avatar" height="32" width="32">
+                                                <img :src="item.accepted_user_image" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
                                             <a href="app-user-list.html" class="user_name text-truncate">
-                                                <span class="font-weight-bold" v-html="item.intake_name"></span>
+                                                <span class="font-weight-bold" v-html="item.agent_name"></span>
                                             </a>
                                             <small class="emp_post text-muted">
-                                                <span class="badge badge-pill badge-light-warning">A54631</span>
+                                                <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
+                                                <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
+                                                <span style="font-size: 13px" title="Submitted date" v-html="dDate(item.submission_date)"></span>
                                             </small>
                                         </div>
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="text-truncate align-middle font-weight-bold">
-                                        <span class="badge badge-pill badge-light-secondary" v-html="item.intake_name"></span><br>
-                                        <span class="text-truncate align-middle" title="Submitted Date" style="font-size:13px;">08 Aug 2021</span>
-                                    </span>
+                                    <small class="badge badge-light-secondary" v-html="item.student_total"></small><br>
+                                    <small class="text-success" v-html="item.student_total_confirmed + ' Confirmed'"></small>, 
+                                    <small class="text-info" v-html="item.student_total_partially_paid + ' Partially Paid'"></small>, 
+                                    <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
                                 </td>
                                 <td>
-                                    <small class="text-truncate align-middle" v-html="item.student"></small>, 
-                                    <small class="text-success" v-html="item.student"></small>, 
-                                    <small class="text-info" v-html="item.student"></small>, 
-                                    <small class="text-danger" v-html="item.student"></small>, 
+                                    <span class="text-truncate align-middle float-right" v-html="'£ ' + item.student_fees"></span><br>
+                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + item.student_commission"></small><br>
                                 </td>
                                 <td>
-                                    <span class="text-truncate align-middle float-right" v-html="item.tuition_fees"></span><br>
-                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="item.tuition_fees"></small><br>
-                                </td>
-                                <td>
-                                    <span class="text-truncate align-middle" v-html="dDate(item.start)">
-                                        <img src="app-assets/images/avatars/2.png" alt="Avatar" height="25" width="25" style="border-radius:50%">
+                                    <span class="text-truncate align-middle">
+                                        <img :src="item.accepted_user_image" alt="Avatar" height="25" width="25" style="border-radius:50%; margin-right: 5px">
+                                        <span v-html="dDate(item.accepted_date)"></span>
                                     </span>
                                 </td>
                                 <td>
@@ -81,6 +77,7 @@
                                     <span title="Write message"><message-square-icon size="3x" class="custom-class mr-1"></message-square-icon></span>
                                     <span title="Send message"><send-icon size="3x" class="custom-class mr-1"></send-icon></span>
                                     <span title="Send message"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
+                                    <span title="Activity log"><check-square-icon size="3x" class="custom-class ml-4"></check-square-icon></span>
                                 </td>
                             </tr>
                         </tbody>
@@ -107,6 +104,8 @@
             </div>
         </div>
 
+        <!-- Compose Email Modal -->
+
     </main-layout>
 </section>
 </template>
@@ -115,7 +114,6 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-// import { BFormCheckbox } from 'bootstrap-vue'
 import { BPagination } from 'bootstrap-vue'
 
 import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
@@ -125,7 +123,7 @@ export default{
     components:{
         MainLayout,
         BPagination,
-        MessageSquareIcon, SendIcon, CheckSquareIcon
+        MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
     data:()=>{
         return {
@@ -153,30 +151,61 @@ export default{
             this.pagination.totalRows = data.total
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
+        gotoAgentWiseStudentListPage: function (item) {
+            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.id) } })
+        },
         async searchData () {
             this.getListData()
         },
         check_all_invitaion: function(check_all=false){
-            
+            this.$swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to accept this list from International Education Counseling Center?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true,
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger'
+                    },
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.$swal.fire(
+                        'Approved!',
+                        'You have been accepted.',
+                        'success'
+                        )
 
-            var ref=this;
-            var invitation_from=ref.form.send_invitation;
+                        var ref=this;
+                        var invitation_from=ref.form.send_invitation;
 
-            if(check_all){
+                        if(check_all){
 
-                if(invitation_from.checked_all){
-                   ref.listData.forEach(row=>{
-                       invitation_from.agent_ids.push(row.id);
-                   });
-                }else  invitation_from.agent_ids=[];
+                            if(invitation_from.checked_all){
+                            ref.listData.forEach(row=>{
+                                invitation_from.agent_ids.push(row.id);
+                            });
+                            }else  invitation_from.agent_ids=[];
 
-            }else{
-                
-                if(invitation_from.agent_ids.length==ref.listData.length){
-                    invitation_from.checked_all=true;
-                }else invitation_from.checked_all=false;
-            }
-
+                        }else{
+                            
+                            if(invitation_from.agent_ids.length==ref.listData.length){
+                                invitation_from.checked_all=true;
+                            }else invitation_from.checked_all=false;
+                        }
+                    } else if (
+                        /* Read more about handling dismissals below */
+                        result.dismiss === this.$swal.DismissReason.cancel
+                    ) {
+                        this.$swal.fire(
+                        'Cancelled',
+                        'Your imaginary file is safe :)',
+                        'error'
+                        )
+                    }
+                })
         },
         uni_course_level_insert_or_delete: async function(item){
 
@@ -209,9 +238,9 @@ export default{
 
             try {
                 console.log('intake_id', intake_id)
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
                 this.listData = res.data
                 this.paginationData(res)
                 // console.log('listData', this.listData)

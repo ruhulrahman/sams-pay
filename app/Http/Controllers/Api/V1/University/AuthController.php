@@ -46,5 +46,16 @@ class AuthController extends Controller{
         }else return res_msg($err_txt, 422);
 
     }
+
+    public function auth_check(){
+
+        $auth_user=auth('sanctum')->check();
+
+        if($auth_user) return res_msg('API Authenticated user.');
+        else{
+            return res_msg('Sorry! you are logged out from the system.', 401);
+        }
+
+    }
     
 }
