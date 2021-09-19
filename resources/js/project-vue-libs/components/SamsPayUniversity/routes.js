@@ -89,5 +89,9 @@ export default [
       path: '/gateway/agent-wise-student-list/:id',
       component: AgentWiseStudentList,
       name: 'AgentWiseStudentList'
+    },{
+      path: '/settings/statuses',
+      component: SettingsStatuses,
+      name: 'SettingsStatuses'
     }
 ]
