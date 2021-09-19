@@ -5,6 +5,7 @@ import AgentSignup from './AgentSignup.vue';
 import AccountSettings from './AccountSettings.vue';
 import AddStudent from './AddStudent.vue';
 import StudentList from './StudentList.vue';
+import AddNewMultipleStudent from './AddNewMultipleStudent.vue';
 
 export default [
     {
@@ -26,6 +27,10 @@ export default [
       path: '/add-student',
       component: AddStudent,
       name: 'AddStudent'
+    },{
+      path: '/add-new-multiple-student',
+      component: AddNewMultipleStudent,
+      name: 'AddNewMultipleStudent'
     },{
       path: '/student-list',
       component: StudentList,
