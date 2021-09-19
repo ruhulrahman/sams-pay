@@ -1136,9 +1136,7 @@ class AjaxController extends Controller
 				'updated_at' => $carbon->now()
 			]);
 
-			return res_msg('University commission setup successfully!', 200, [
-				'data' => $commission_type
-			]);
+			return res_msg('University commission setup successfully!', 200, $commission_type);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
