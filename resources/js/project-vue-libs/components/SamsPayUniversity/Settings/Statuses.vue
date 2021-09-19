@@ -2,12 +2,10 @@
 <section class="statuses">
 <main-layout>
 
-    <div class="content-header row">
-        <div class="content-header-left col-md-9 col-12 mb-2">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="content-header-title mb-0">All Status Settings</h2>
-                </div>
+    <div class="content-header">
+        <div class="row mb-1">
+            <div class="col">
+                <h2>All Status Settings</h2>
             </div>
         </div>
     </div>
@@ -16,14 +14,15 @@
         <!-- Input Sizing start -->
         <section id="input-sizing">
             <div class="row match-height">
-                <div class="col-md-4 col-12">
+
+                <div class="col-12 col-md-6">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">
-                                List of Student Status
-                            </h4>
+                            <h5>
+                                List of status groups
+                            </h5>
                         </div>
-                        <div class="card-body wait_me_list_data">
+                        <div class="card-body">
                             <div class="row">
                                 <div class="col-12">
 
@@ -33,10 +32,10 @@
                     </div>
                 </div>
 
-                <div class="col-md-8 col-12">
+                <div class="col-12 col-md-6">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Create Student Status</h4>
+                            <h5>Create Student Status</h5>
                         </div>
                         <div class="card-body wait_me_insert_form">
                             <div class="row">
@@ -79,8 +78,35 @@ export default {
     components:{
         MainLayout
     },
+    data:()=>{
+        return {
+            list:{
+                status_groups:[],
+                statuses:[]
+            }
+        }
+    },
+    methods:{
+        init_data: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/get_statuses_with_groups');
+
+            try{
+
+                var res=await jq.get(url);
+                ref.list=res.data;
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        }
+    },
     created: function(){
         this.setup_urls();
+        this.init_data();
     }
 }
 </script>
