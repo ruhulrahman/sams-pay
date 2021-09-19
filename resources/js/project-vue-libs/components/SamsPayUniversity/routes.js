@@ -82,7 +82,7 @@ export default [
       component: AllApplication,
       name: 'AllApplication'
     },{
-      path: '/gateway/intake-wise-student-list/:id',
+      path: '/gateway/intake-wise-agent-list/:id',
       component: IntakeWiseAgentList,
       name: 'IntakeWiseAgentList'
     },{
