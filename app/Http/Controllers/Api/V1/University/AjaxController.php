@@ -642,39 +642,39 @@ class AjaxController extends Controller
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
+			if($req->id){
+				$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
 
-			model('UniversityCourseLevel')::create([
-				'university_id' => $req->university_id,
-				'course_level_id' => $req->course_level_id,
-				'created_at' => $carbon->now()
-			]);
+				$UniversityCourseLevel->update([
+					'university_id' => $req->university_id,
+					'course_level_id' => $req->course_level_id,
+					'created_at' => $carbon->now()
+				]);
 
-			return res_msg('University course level created successfully!');
-		} else if ($name == "add_university_course_level") {
+				act_log([
+					'code'=>'course_level',
+					'model'=>$UniversityCourseLevel,
+					'action'=>'Update',
+					'subject'=> 'Course level update successfully!.',
+					'user'=>$auth_user,
+				]);
+			}else{
+				$course_level = model('UniversityCourseLevel')::create([
+					'university_id' => $req->university_id,
+					'course_level_id' => $req->course_level_id,
+					'created_at' => $carbon->now()
+				]);
 
-			$validator = Validator::make($req->all(), [
-				'university_id' => 'required',
-				'course_level_id' => 'required',
-			], [
-				'university_id.required' => 'Please select university from dropdowns.',
-				'course_level_id.required' => 'Please select course from dropdowns.',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
+				act_log([
+					'code'=>'course_level',
+					'model'=>$course_level,
+					'action'=>'Add',
+					'subject'=> 'Course level created successfully!.',
+					'user'=>$auth_user,
+				]);
 			}
 
-			$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
-
-			$UniversityCourseLevel->update([
-				'university_id' => $req->university_id,
-				'course_level_id' => $req->course_level_id,
-				'created_at' => $carbon->now()
-			]);
-
-			return res_msg('University course level updated successfully!');
+			return res_msg('University course level created successfully!');
 		} else if ($name == "add_university_intake") {
 
 			$validator = Validator::make($req->all(), [
@@ -693,7 +693,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('UniversityIntake')::create([
+			$university_intake = model('UniversityIntake')::create([
 				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status ? $req->status : 1,
@@ -702,6 +702,14 @@ class AjaxController extends Controller
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$university_intake,
+				'action'=>'Add',
+				'subject'=> "University intake created successfully.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('University intake created successfully!');
@@ -733,6 +741,14 @@ class AjaxController extends Controller
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$UniversityIntake,
+				'action'=>'Update',
+				'subject'=> "University intake update successfully.",
+				'user'=>$auth_user,
 			]);
 
 			return res_msg('University intake updated successfully!');
