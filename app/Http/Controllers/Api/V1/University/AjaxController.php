@@ -1112,6 +1112,31 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent status updated successfully!');
+		}else if ($name == "setup_university_commission_type") {
+			
+			$validator = Validator::make($req->all(), [
+				'uni_id' => 'required',
+				'commission_type_id' => 'required',
+			], [
+				'uni_id.required' => 'Please fill the name field',
+				'commission_type_id.required' => 'Please fill the color code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$AgentStatus = model('University')::find($req->uni_id);
+
+			$AgentStatus->update([
+				'commission_type_id' => $req->commission_type_id,
+				'updated_by_id' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('University commission setup successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
