@@ -18,7 +18,8 @@ import SettingsStatuses from './Settings/Statuses.vue';
 
 //Gateway
 import AllApplication from './Gateway/AllApplication.vue';
-import AgentListWithStudent from './Gateway/AgentListWithStudent.vue';
+import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
+import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 
 export default [
     { 
@@ -81,9 +82,13 @@ export default [
       component: AllApplication,
       name: 'AllApplication'
     },{
-      path: '/gateway/agent-list-with-student/:id',
-      component: AgentListWithStudent,
-      name: 'AgentListWithStudent'
+      path: '/gateway/intake-wise-student-list/:id',
+      component: IntakeWiseAgentList,
+      name: 'IntakeWiseAgentList'
+    },{
+      path: '/gateway/agent-wise-student-list/:id',
+      component: AgentWiseStudentList,
+      name: 'AgentWiseStudentList'
     },{
       path: '/settings/statuses',
       component: SettingsStatuses,

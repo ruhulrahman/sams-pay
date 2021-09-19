@@ -37,8 +37,7 @@ $(function () {
     ajax = $('#ajax-request');
 
   var confirmText = $('#confirm-text'),
-    confirmColor = $('#confirm-color'), 
-    confirmApproved = $('.confirm-approved');
+    confirmColor = $('#confirm-color');
 
   var assetPath = '../../../app-assets/';
   if ($('body').attr('data-framework') === 'laravel') {
@@ -491,7 +490,7 @@ $(function () {
         text: "You won't be able to revert this!",
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonText: 'Yes!',
+        confirmButtonText: 'Yes, delete it!',
         customClass: {
           confirmButton: 'btn btn-primary',
           cancelButton: 'btn btn-outline-danger ml-1'
@@ -549,44 +548,4 @@ $(function () {
       });
     });
   }
-
-
-  // Confirm Approved
-  if (confirmApproved.length) {
-    confirmApproved.on('click', function () {
-      Swal.fire({
-        title: 'Are you sure?',
-        text: "You won't be able to revert this!",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes, Approve All !',
-        customClass: {
-          confirmButton: 'btn btn-primary',
-          cancelButton: 'btn btn-outline-danger ml-1'
-        },
-        buttonsStyling: false
-      }).then(function (result) {
-        if (result.value) {
-          Swal.fire({
-            icon: 'success',
-            title: 'Approved!',
-            text: 'You have been approved.',
-            customClass: {
-              confirmButton: 'btn btn-success'
-            }
-          });
-        } else if (result.dismiss === Swal.DismissReason.cancel) {
-          Swal.fire({
-            title: 'Cancelled',
-            text: 'Your imaginary file is safe :)',
-            icon: 'error',
-            customClass: {
-              confirmButton: 'btn btn-success'
-            }
-          });
-        }
-      });
-    });
-  } 
-  
 });

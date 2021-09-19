@@ -341,6 +341,11 @@ export default{
                                 url:'/add-student',
                                 icon:'users'
                             },{
+                                id:'add_new_multiple_student',
+                                label:'Add Multiple Student',
+                                url:'/add-new-multiple-student',
+                                icon:'users'
+                            },{
                                 id:'student_list',
                                 label:'Student Lists',
                                 url:'/student-list',
