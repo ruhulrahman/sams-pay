@@ -318,7 +318,7 @@ class AjaxController extends Controller
 		}elseif($name=="gateway_agent_wise_student_list"){
 
 			$list_code_info=model('AgentStudentList')::where(
-				'list_code', $req->list_code
+				'id', $req->list_id
 			)->first();
 
 			if(empty($list_code_info)){
