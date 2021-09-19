@@ -1137,7 +1137,7 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('University commission setup successfully!', 200, [
-				'list' => $list
+				'data' => $commission_type
 			]);
 		}
 
