@@ -1128,15 +1128,15 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$AgentStatus = model('University')::find($req->uni_id);
+			$commission_type = model('University')::find($req->uni_id);
 
-			$AgentStatus->update([
+			$commission_type->update([
 				'commission_type_id' => $req->commission_type_id,
 				'updated_by_id' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
 
-			return res_msg('University commission setup successfully!');
+			return res_msg('University commission setup successfully!', 200, [$commission_type]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
