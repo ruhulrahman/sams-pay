@@ -383,7 +383,7 @@ class AjaxController extends Controller
 
 			return res_msg('Statuses and status group list', 200, [
 				'status_groups'=>model('StatusGroup')::with('statuses')->get(),
-				'statuses'=>model('Status')::with('groups')->get()
+				'statuses'=>model('Status')::with('group')->get()
 			]);
 
 		}

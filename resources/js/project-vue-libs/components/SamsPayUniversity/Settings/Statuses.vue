@@ -22,41 +22,90 @@
                                 List of status groups
                             </h5>
                         </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-12">
-
-                                </div>
-                            </div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>SL</th>
+                                        <th>Name</th>
+                                        <th>Code</th>
+                                        <th>Active</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(row, index) in list.status_groups" :key="row.id">
+                                        <td v-html="index+1"></td>
+                                        <td v-html="row.name"></td>
+                                        <td>
+                                            <span class="badge badge-pill badge-light-primary" v-html="row.code"></span>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-pill badge-light-success" v-show="row.active">Yes</span>
+                                            <span class="badge badge-pill badge-light-danger" v-show="!row.active">No</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <edit-icon class="text-warning hand"></edit-icon>
+                                        </td>
+                                    </tr>
+                                    <tr v-show="!list.status_groups.length">
+                                        <td colspan="5" class="text-center">
+                                            <alert-triangle-icon size="1.5x" class="text-warning"></alert-triangle-icon>
+                                            Found no status group.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
+                        <div class="card-footer"></div>
                     </div>
                 </div>
 
                 <div class="col-12 col-md-6">
                     <div class="card">
                         <div class="card-header">
-                            <h5>Create Student Status</h5>
+                            <h5>
+                                List of status
+                            </h5>
                         </div>
-                        <div class="card-body wait_me_insert_form">
-                            <div class="row">
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="name">Status Name <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" id="name" placeholder="Enter status name">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="colour_code">Color Code <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" id="colour_code" placeholder="Enter color code">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button type="button" class="btn btn-success mr-1">Save</button>
-                                    <button type="button" class="btn btn-outline-secondary">Reset</button>
-                                </div>
-                            </div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>SL</th>
+                                        <th>Name</th>
+                                        <th>Group</th>
+                                        <th>Code</th>
+                                        <th>Active</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(row, index) in list.statuses" :key="row.id">
+                                        <td v-html="index+1"></td>
+                                        <td v-html="row.name"></td>
+                                        <td></td>
+                                        <td>
+                                            <span class="badge badge-pill badge-light-primary" v-html="row.code"></span>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-pill badge-light-success" v-show="row.active">Yes</span>
+                                            <span class="badge badge-pill badge-light-danger" v-show="!row.active">No</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <edit-icon class="text-warning hand"></edit-icon>
+                                        </td>
+                                    </tr>
+                                    <tr v-show="!list.statuses.length">
+                                        <td colspan="5" class="text-center">
+                                            <alert-triangle-icon size="1.5x" class="text-warning"></alert-triangle-icon>
+                                            Found no status.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
+                        <div class="card-footer"></div>
                     </div>
                 </div>
 
@@ -72,11 +121,13 @@
 <script>
 
 import MainLayout from '../MainLayout.vue';
+import { AlertTriangleIcon, EditIcon  } from 'vue-feather-icons'
 
 export default {
     name: 'SettingsStatuses',
     components:{
-        MainLayout
+        MainLayout,
+        AlertTriangleIcon, EditIcon
     },
     data:()=>{
         return {
