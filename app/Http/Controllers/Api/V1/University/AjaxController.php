@@ -396,15 +396,12 @@ class AjaxController extends Controller
 
 	        foreach($university_commission as $row){
 
-				$student=[];
-				$student['id']= $row->id;
-				$student['intake_id']= $row->intake_id;
-				$student['level_id']= $row->level_id;
-				$student['intake_name']= 'test';
-				$student['level_name']= 'test';
-				$student['percentage']= $row->percentage;
-				$student['progression_percentage']= $row->progression_percentage;
-	            array_push($result, $student);
+				$commission=$row->toArray();;
+				$commission['intake_name']= 'test';
+				$commission['level_name']= 'test';
+				$commission['percentage']= $row->percentage;
+				$commission['progression_percentage']= $row->progression_percentage;
+	            array_push($result, $commission);
 
 	        }
 			return res_msg('University commission type', 200, [
@@ -1181,7 +1178,7 @@ class AjaxController extends Controller
 				'commission_type_id' => $auth_uni->commission_type_id,
 				'uni_id' => $auth_uni->id,
 				'intake_id' => $req->intake_id,
-				'level_id' => $req->level_id,
+				'course_level_id' => $req->course_level_id,
 				'percentage' => $req->percentage,
 				'progression_percentage' => $req->progression_percentage,
 				'added_by' => $auth_user->id,
