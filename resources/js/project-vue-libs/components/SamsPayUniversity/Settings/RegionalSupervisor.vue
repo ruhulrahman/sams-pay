@@ -267,7 +267,6 @@ export default{
             var ref=this;
             var jq=ref.jq();
             var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
-            console.log('res.data.regionList', res.data.regionList)
             this.regionList = res.data.regionList.map(item => {
                 return {
                     id: item.id,
