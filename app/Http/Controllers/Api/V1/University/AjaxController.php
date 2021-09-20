@@ -396,11 +396,12 @@ class AjaxController extends Controller
 
 	        foreach($university_commission as $row){
 
-				$commission=$row->toArray();;
+				$commission=$row->toArray();
 				$commission['intake_name']= @$row->intake->name;
 				$commission['level_name']= 'test';
 				$commission['percentage']= $row->percentage;
 				$commission['progression_percentage']= $row->progression_percentage;
+				$commission['progression_percentage']= $row->flat_percentage == 1 ? 'true' : 'false';
 	            array_push($result, $commission);
 
 	        }
@@ -1217,7 +1218,7 @@ class AjaxController extends Controller
 				'course_level_id' => $req->course_level_id,
 				'percentage' => $req->percentage,
 				'progression_percentage' => $req->progression_percentage,
-				'added_by' => $auth_user->id,
+				'updated_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 			
@@ -1295,7 +1296,7 @@ class AjaxController extends Controller
 				'progression_percentage' => $req->progression_percentage,
 				'student_min' => $req->student_min,
 				'student_max' => $req->student_max,
-				'added_by' => $auth_user->id,
+				'updated_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 			
@@ -1375,7 +1376,7 @@ class AjaxController extends Controller
 				'student_min' => $req->student_min,
 				'student_max' => $req->student_max,
 				'flat_percentage' => $req->flat_percentage == 'true' ? 1 : 0,
-				'added_by' => $auth_user->id,
+				'updated_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 			
