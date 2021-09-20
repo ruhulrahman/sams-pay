@@ -309,7 +309,6 @@ export default{
                     const data = { icon: 'edit' }
                     return Object.assign({}, item, data)
                 })
-                console.log('this.listData', this.listData)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

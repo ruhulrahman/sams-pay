@@ -389,18 +389,19 @@ class AjaxController extends Controller
 		}else if ($name == "get_flat_commission") {
 			
 
-			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->get();
+			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->orderBy('id', 'DESC')->get();
 
 			
 	        $result=[];
 
 	        foreach($university_commission as $row){
 
-				$commission=$row->toArray();;
-				$commission['intake_name']= 'test';
+				$commission=$row->toArray();
+				$commission['intake_name']= @$row->intake->name;
 				$commission['level_name']= 'test';
 				$commission['percentage']= $row->percentage;
 				$commission['progression_percentage']= $row->progression_percentage;
+				$commission['flat_percentage']= $row->flat_percentage == 1 ? 'true' : 'false';
 	            array_push($result, $commission);
 
 	        }
@@ -1194,8 +1195,307 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('University commission created successfully!', 200);
-		}
+		}else if ($name == "update_flat_commission") {
+			
 
+			$validator = Validator::make($req->all(), [
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university_commission_setting = model('UniversityCommissionSetting')::find($req->id);
+			
+			$university_commission_setting->update([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id,
+				'course_level_id' => $req->course_level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'updated_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$university_commission_setting,
+				'action'=>'Update',
+				'subject'=> "University commission update successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission update successfully!', 200);
+		}else if ($name == "store_conditional_commission") {
+			
+
+			$validator = Validator::make($req->all(), [
+				'student_min' => 'numeric',
+				'student_max' => 'numeric',
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university_commission_setting=model('UniversityCommissionSetting')::create([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id,
+				'course_level_id' => $req->course_level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'student_min' => $req->student_min,
+				'student_max' => $req->student_max,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$university_commission_setting,
+				'action'=>'Add',
+				'subject'=> "University commission created successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission created successfully!', 200);
+		}else if ($name == "update_conditional_commission") {
+			
+
+			$validator = Validator::make($req->all(), [
+				'student_min' => 'numeric',
+				'student_max' => 'numeric',
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university_commission_setting = model('UniversityCommissionSetting')::find($req->id);
+			
+			$university_commission_setting->update([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id,
+				'course_level_id' => $req->course_level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'student_min' => $req->student_min,
+				'student_max' => $req->student_max,
+				'updated_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$university_commission_setting,
+				'action'=>'Update',
+				'subject'=> "University commission update successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission update successfully!', 200);
+		}else if ($name == "store_multiple_conditional_commission") {
+			
+
+			$validator = Validator::make($req->all(), [
+				'student_min' => 'numeric',
+				'student_max' => 'numeric',
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university_commission_setting=model('UniversityCommissionSetting')::create([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id,
+				'course_level_id' => $req->course_level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'student_min' => $req->student_min,
+				'student_max' => $req->student_max,
+				'flat_percentage' => $req->flat_percentage == 'true' ? 1 : 0,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$university_commission_setting,
+				'action'=>'Add',
+				'subject'=> "University commission created successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission created successfully!', 200);
+		}else if ($name == "update_multiple_conditional_commission") {
+			
+
+			$validator = Validator::make($req->all(), [
+				'student_min' => 'numeric',
+				'student_max' => 'numeric',
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university_commission_setting = model('UniversityCommissionSetting')::find($req->id);
+			
+			$university_commission_setting->update([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id,
+				'course_level_id' => $req->course_level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'student_min' => $req->student_min,
+				'student_max' => $req->student_max,
+				'flat_percentage' => $req->flat_percentage == 'true' ? 1 : 0,
+				'updated_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$university_commission_setting,
+				'action'=>'Update',
+				'subject'=> "University commission update successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission update successfully!', 200);
+		}elseif($name=="add_edit_status_group"){
+
+			if($req->id){
+	            $validation=validate_ajax([
+	                'name'=>"required",
+	                'active'=>"required",
+	                'code'=>"nullable|unique:status_groups,code,{$req->id}"
+	            ]);
+	        }else{
+				$validation=validate_ajax([
+	                'name'=>"required",
+	                'active'=>"required",
+	                'code'=>'nullable|unique:status_groups'
+	            ]);
+	        }
+
+            if($validation->error) return $validation->msg;
+
+            if($req->id){
+
+                $model=model('StatusGroup')::find($req->id);
+                $msg="Status group updated successfully!.";
+
+            }else{
+
+                $model=new \App\Models\StatusGroup;
+                $msg=["Status group added successfully!."];
+
+                if($req->code){
+                    $model->code=$req->code;
+                }else $model->code=strtoupper(uniqid('SGP_'));
+
+            }
+
+            $model->fill($req->except('code','active'));
+
+            if($req->active == 'true'){
+            	$model->active = 1;
+            }else{
+            	$model->active = 0;
+            }
+
+            if($model->save()){
+                return response(['msg'=>$msg]);
+            }else{
+                return response(['msg'=>'Form submission failed!, try again later.'], 403);
+            }
+
+        }elseif($name=="add_edit_status"){
+
+        	if($req->id){
+	            $validation=validate_ajax([
+	                'status_group_id'=>'required',
+	                'name'=>'required',
+	                'active'=>"required",
+	                'code'=>"nullable|unique:statuses,code,{$req->id}"
+	            ]);
+        	}else{
+	            $validation=validate_ajax([
+	                'status_group_id'=>'required',
+	                'name'=>'required',
+	                'active'=>"required",
+	                'code'=>'nullable|unique:statuses'
+	            ]);
+        	}
+
+
+            if($validation->error) return $validation->msg;
+
+            if($req->id){
+
+                $model=model('Status')::find($req->id);
+
+                if(!$model->editable){
+                    return response(['msg'=>'Sorry!, this status is not editable.'], 403);
+                }
+
+                $msg="Status updated successfully!.";
+
+            }else{
+
+                $model=new \App\Models\Status;
+                $model->editable=1;
+
+                if($req->code){
+                    $model->code=$req->code;
+                }else $model->code=strtoupper(uniqid('SS_'));
+
+                $msg=["Status added successfully!."];
+
+            }
+
+            $model->fill($req->except('code','active'));
+
+            if($req->active == 'true'){
+            	$model->active = 1;
+            }else{
+            	$model->active = 0;
+            }
+
+            if($model->save()){
+                return response(['msg'=>$msg]);
+            }else{
+                return response(['msg'=>'Form submission failed!, try again later.'], 403);
+            }
+
+        }
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 }

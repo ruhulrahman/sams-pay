@@ -133,7 +133,6 @@ export default{
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_course_level_with_uni_course_list'));
                 this.listData = res.data.list;
-                console.log('listData', this.listData)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
