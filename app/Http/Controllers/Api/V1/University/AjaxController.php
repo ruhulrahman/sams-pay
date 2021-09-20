@@ -397,6 +397,7 @@ class AjaxController extends Controller
 	        foreach($university_commission as $row){
 
 				$student=[];
+				$student['id']= $row->id;
 				$student['intake_name']= 'test';
 				$student['level_name']= 'test';
 				$student['percentage']= $row->percentage;
