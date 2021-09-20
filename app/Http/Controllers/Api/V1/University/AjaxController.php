@@ -397,7 +397,7 @@ class AjaxController extends Controller
 	        foreach($university_commission as $row){
 
 				$commission=$row->toArray();;
-				$commission['intake_name']= 'test';
+				$commission['intake_name']= @$row->intake->name;
 				$commission['level_name']= 'test';
 				$commission['percentage']= $row->percentage;
 				$commission['progression_percentage']= $row->progression_percentage;
