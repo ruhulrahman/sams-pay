@@ -1194,8 +1194,43 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('University commission created successfully!', 200);
-		}
+		}else if ($name == "update_flat_commission") {
+			
 
+			$validator = Validator::make($req->all(), [
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university_commission_setting = model('UniversityCommissionSetting')::find($req->id);
+			
+			$university_commission_setting->update([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id,
+				'course_level_id' => $req->course_level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$university_commission_setting,
+				'action'=>'Update',
+				'subject'=> "University commission update successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission update successfully!', 200);
+		}
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 }
