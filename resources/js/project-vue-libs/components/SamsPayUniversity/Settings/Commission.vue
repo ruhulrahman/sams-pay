@@ -56,10 +56,6 @@
                                                     </div>
                                                     <button type="button" @click="editData(item)" class="close" style="margin-right: 25px;">
                                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
-                                                    </button>                                                
-
-                                                    <button type="button" @click="deleteData(item, index)"  class="close">
-                                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                                     </button>
                                                 </div>
                                             </div>
@@ -134,10 +130,6 @@
                                                     </div>
                                                     <button type="button" @click="editData(item)" class="close" style="margin-right: 25px;">
                                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
-                                                    </button>                                                
-
-                                                    <button type="button" @click="deleteData(item, index)"  class="close">
-                                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                                     </button>
                                                 </div>
                                             </div>
@@ -224,10 +216,6 @@
                                                     </div>
                                                     <button type="button" @click="editData(item)" class="close" style="margin-right: 25px;">
                                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
-                                                    </button>                                                
-
-                                                    <button type="button" @click="deleteData(item, index)"  class="close">
-                                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                                     </button>
                                                 </div>
                                             </div>
@@ -390,7 +378,7 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import swal from 'bootstrap-sweetalert';
-import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+import { EditIcon, XIcon } from 'vue-feather-icons'
 import moment from 'moment'
 import { BFormCheckbox } from 'bootstrap-vue'
 
@@ -402,7 +390,6 @@ export default{
         SidebarForm,
         BFormCheckbox,
         EditIcon,
-        Trash2Icon,
         XIcon
     },
     data:()=>{
