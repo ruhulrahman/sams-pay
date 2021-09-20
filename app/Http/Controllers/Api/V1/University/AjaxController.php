@@ -1333,7 +1333,7 @@ class AjaxController extends Controller
 				'progression_percentage' => $req->progression_percentage,
 				'student_min' => $req->student_min,
 				'student_max' => $req->student_max,
-				'flat_percentage' => $req->flat_percentage,
+				'flat_percentage' => $req->flat_percentage == 'true' ? 1 : 0,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -1374,7 +1374,7 @@ class AjaxController extends Controller
 				'progression_percentage' => $req->progression_percentage,
 				'student_min' => $req->student_min,
 				'student_max' => $req->student_max,
-				'flat_percentage' => $req->flat_percentage,
+				'flat_percentage' => $req->flat_percentage == 'true' ? 1 : 0,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
