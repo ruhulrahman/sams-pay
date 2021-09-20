@@ -1122,11 +1122,7 @@ class AjaxController extends Controller
 		}else if ($name == "setup_university_commission_type") {
 			
 			$validator = Validator::make($req->all(), [
-				'uni_id' => 'required',
-				'commission_type_id' => 'required',
-			], [
-				'uni_id.required' => 'Please fill the name field',
-				'commission_type_id.required' => 'Please fill the color code field',
+				'commission_type_id' => 'required'
 			]);
 
 			if ($validator->fails()) {
@@ -1135,15 +1131,15 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$commission_type = model('University')::find($req->uni_id);
+			$university = $auth_uni;
 
-			$commission_type->update([
+			$university->update([
 				'commission_type_id' => $req->commission_type_id,
 				'updated_by_id' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
 
-			return res_msg('University commission setup successfully!', 200, [$commission_type]);
+			return res_msg('University commission setup successfully!', 200, ['university' => $university]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
