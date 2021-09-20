@@ -398,6 +398,8 @@ class AjaxController extends Controller
 
 				$student=[];
 				$student['id']= $row->id;
+				$student['intake_id']= $row->intake_id;
+				$student['level_id']= $row->level_id;
 				$student['intake_name']= 'test';
 				$student['level_name']= 'test';
 				$student['percentage']= $row->percentage;
