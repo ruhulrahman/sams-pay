@@ -386,8 +386,28 @@ class AjaxController extends Controller
 				'statuses'=>model('Status')::with('group')->get()
 			]);
 
-		}
+		}else if ($name == "get_flat_commission") {
+			
 
+			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->get();
+
+			
+	        $result=[];
+
+	        foreach($university_commission as $row){
+
+				$student=[];
+				$student['student_name']= $row->first_name.' '.$row->last_name;
+				$student['student_dob']=now()->parse($row->dob)->format('d M Y');
+				$student['student_code']=$row->student_no;
+				$student['student_funding_source']=$row->funding_source;
+	            array_push($result, $student);
+
+	        }
+			return res_msg('University commission type', 200, [
+				'list' => $result
+			]);
+		}
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 
@@ -1154,8 +1174,9 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$UniversityCommissionSetting=model('UniversityCommissionSetting')::create([
+			$university_commission_setting=model('UniversityCommissionSetting')::create([
 				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
 				'intake_id' => $req->intake_id,
 				'level_id' => $req->level_id,
 				'percentage' => $req->percentage,
@@ -1166,7 +1187,7 @@ class AjaxController extends Controller
 			
 			act_log([
 				'code'=>'uni_commission',
-				'model'=>$UniversityCommissionSetting,
+				'model'=>$university_commission_setting,
 				'action'=>'Add',
 				'subject'=> "University commission created successfully",
 				'user'=>$auth_user,
