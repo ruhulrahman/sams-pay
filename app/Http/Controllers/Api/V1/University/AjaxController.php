@@ -1230,7 +1230,83 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('University commission update successfully!', 200);
-		}
+		}elseif($name=="add_edit_status_group"){
+
+            $validation=validate_ajax([
+                'name'=>"required",
+                'active'=>"required",
+                'code'=>'nullable|unique:status_groups'
+            ]);
+
+            if($validation->error) return $validation->msg;
+
+            if($req->id){
+
+                $model=model('StatusGroup')::find($req->id);
+                $msg="Status group updated successfully!.";
+
+            }else{
+
+                $model=new \App\Models\StatusGroup;
+                $msg=["Status group added successfully!."];
+
+                if($req->code){
+                    $model->code=$req->code;
+                }else $model->code=strtoupper(uniqid('SGP_'));
+
+            }
+
+            $model->fill($req->except('code'));
+
+            if($model->save()){
+                return response(['msg'=>$msg]);
+            }else{
+                return response(['msg'=>'Form submission failed!, try again later.'], 403);
+            }
+
+        }elseif($name=="add_edit_status"){
+
+            $validation=validate_ajax([
+                'status_group_id'=>'required',
+                'name'=>'required',
+                'active'=>"required",
+                'code'=>'nullable|unique:statuses'
+            ]);
+
+            if($validation->error) return $validation->msg;
+
+            if($req->id){
+
+                $model=model('Status')::find($req->id);
+
+                if(!$model->editable){
+                    return response(['msg'=>'Sorry!, this status is not editable.'], 403);
+                }
+
+                $msg="Status updated successfully!.";
+
+            }else{
+
+                $model=new \App\Models\Status;
+                $model->editable=1;
+
+                if($req->code){
+                    $model->code=$req->code;
+                }else $model->code=strtoupper(uniqid('SS_'));
+
+                $msg=["Status added successfully!."];
+
+            }
+
+            $model->fill($req->except('code'));
+
+            if($model->save()){
+                return response(['msg'=>$msg]);
+            }else{
+                return response(['msg'=>'Form submission failed!, try again later.'], 403);
+            }
+
+        }
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 }

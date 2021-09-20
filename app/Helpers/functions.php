@@ -755,3 +755,28 @@ function act_log(Array $args){
 	]);
 
 }
+function validate_ajax(array $rules, array $msg=[]){
+
+        $validator=\Validator::make(request()->all(), $rules, $msg);
+
+        if($validator->fails()){
+
+            $errors=$validator->errors()->all();
+
+            $result=[
+            	'error'=>TRUE,
+            	'msg'=>response(['msg'=>$errors[0]], 422)
+            ];            
+
+        }else{
+
+	        $result=[
+	        	'error'=>FALSE,
+	        	'msg'=>NULL
+	        ];
+
+        }
+
+        return (Object) $result;
+
+	}
