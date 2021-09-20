@@ -267,7 +267,8 @@ export default{
         },
     },
     created () {
-        this.commissionTypeId = this.$store.state.site.auth_user.university.commission_type_id
+        this.commissionTypeId = this.$store.state.site.university.commission_type_id
+        console.log('commissionTypeId', this.commissionTypeId)
         this.setup_urls();
     },
     methods:{
@@ -414,7 +415,12 @@ export default{
                 }
                 console.log('params', params)
                 var res = await jq.post(ref.url('api/v1/university/ajax/setup_university_commission_type'), params);
-                this.commissionTypeId = res.data[0].commission_type_id
+                console.log('res.data.university', res.data.university)
+                this.commissionTypeId = res.data.university.commission_type_id
+                ref.$store.commit('siteInfo', {
+                    key: 'university',
+                    val: res.data.university
+                });
                 ref.alert(res.msg);
 
             } catch (err) {

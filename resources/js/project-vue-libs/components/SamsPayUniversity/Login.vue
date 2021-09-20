@@ -127,8 +127,8 @@ export default {
                 });
 
                 ref.$store.commit('siteInfo', {
-                    key: 'uni_user',
-                    val: res.data.uni_user
+                    key: 'university',
+                    val: res.data.university
                 });
 
                 ref.$router.push('/dashboard');
