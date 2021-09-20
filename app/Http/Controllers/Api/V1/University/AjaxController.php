@@ -1439,12 +1439,22 @@ class AjaxController extends Controller
 
         }elseif($name=="add_edit_status"){
 
-            $validation=validate_ajax([
-                'status_group_id'=>'required',
-                'name'=>'required',
-                'active'=>"required",
-                'code'=>'nullable|unique:statuses'
-            ]);
+        	if($req->id){
+	            $validation=validate_ajax([
+	                'status_group_id'=>'required',
+	                'name'=>'required',
+	                'active'=>"required",
+	                'code'=>"nullable|unique:statuses,code,{$req->id}"
+	            ]);
+        	}else{
+	            $validation=validate_ajax([
+	                'status_group_id'=>'required',
+	                'name'=>'required',
+	                'active'=>"required",
+	                'code'=>'nullable|unique:statuses'
+	            ]);
+        	}
+
 
             if($validation->error) return $validation->msg;
 
@@ -1471,7 +1481,13 @@ class AjaxController extends Controller
 
             }
 
-            $model->fill($req->except('code'));
+            $model->fill($req->except('code','active'));
+
+            if($req->active == 'true'){
+            	$model->active = 1;
+            }else{
+            	$model->active = 0;
+            }
 
             if($model->save()){
                 return response(['msg'=>$msg]);
