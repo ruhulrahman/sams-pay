@@ -1235,7 +1235,9 @@ class AjaxController extends Controller
 
 			$validator = Validator::make($req->all(), [
 				'percentage' => 'numeric',
-				'progression_percentage' => 'numeric'
+				'progression_percentage' => 'numeric',
+				'student_min' => 'numeric',
+				'student_max' => 'numeric'
 			]);
 
 			if ($validator->fails()) {
@@ -1271,7 +1273,9 @@ class AjaxController extends Controller
 
 			$validator = Validator::make($req->all(), [
 				'percentage' => 'numeric',
-				'progression_percentage' => 'numeric'
+				'progression_percentage' => 'numeric',
+				'student_min' => 'numeric',
+				'student_max' => 'numeric'
 			]);
 
 			if ($validator->fails()) {
