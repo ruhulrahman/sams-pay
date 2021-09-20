@@ -1142,6 +1142,18 @@ class AjaxController extends Controller
 			return res_msg('University commission setup successfully!', 200, ['university' => $university]);
 		}else if ($name == "store_flat_commission") {
 			
+
+			$validator = Validator::make($req->all(), [
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
 			$UniversityCommissionSetting=model('UniversityCommissionSetting')::create([
 				'commission_type_id' => $auth_uni->commission_type_id,
 				'intake_id' => $req->intake_id,
