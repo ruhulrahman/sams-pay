@@ -401,7 +401,7 @@ class AjaxController extends Controller
 				$commission['level_name']= 'test';
 				$commission['percentage']= $row->percentage;
 				$commission['progression_percentage']= $row->progression_percentage;
-				$commission['progression_percentage']= $row->flat_percentage == 1 ? 'true' : 'false';
+				$commission['flat_percentage']= $row->flat_percentage == 1 ? 'true' : 'false';
 	            array_push($result, $commission);
 
 	        }
