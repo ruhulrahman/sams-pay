@@ -389,7 +389,7 @@ class AjaxController extends Controller
 		}else if ($name == "get_flat_commission") {
 			
 
-			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->get();
+			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->orderBy('id', 'DESC')->get();
 
 			
 	        $result=[];
@@ -1256,7 +1256,13 @@ class AjaxController extends Controller
 
             }
 
-            $model->fill($req->except('code'));
+            $model->fill($req->except('code','active'));
+
+            if($req->active == 'true'){
+            	$model->active = 1;
+            }else{
+            	$model->active = 0;
+            }
 
             if($model->save()){
                 return response(['msg'=>$msg]);
