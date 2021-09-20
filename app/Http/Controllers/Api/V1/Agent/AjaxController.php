@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
+use App\Imports\AgentStudentImport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 
@@ -51,8 +52,38 @@ class AjaxController extends Controller
 				'usersList' => model('User')::where('user_type', 'university')->select('id', 'name')->get()
 			]);
 		} else if ($name == "get_student_list") {
-			$studentList = model('AgentStudent')::with('country','course_level_data')->get();
 
+			// $per_page=3;
+	  //       $current_page=1;
+
+	  //       if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	  //       if($current_page > 1) $skip=$per_page*($current_page-1);
+	  //       else $skip=0;
+
+	  //       $qb=model('AgentStudent')::with('country','course_level_data');
+
+			// if($req->country_id){
+			// 	$qb->where('country_id', $req->country_id);
+			// }
+
+			// if($req->name){
+			// 	$qb->where('first_name', 'like', '%'.$req->name.'%');
+			// }
+
+	  //       $total_row=(clone $qb)->count();
+	  //       $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	  //       $result=[];
+
+	  //       return laravel_paginate_array(
+	  //           $total_row,
+	  //           $per_page,
+	  //           $current_page,
+	  //           $qbd->toArray()
+	  //       );
+
+			$studentList=model('AgentStudent')::with('country','course_level_data')->get();
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
 			]);
@@ -314,54 +345,6 @@ class AjaxController extends Controller
 			}
 
 			return res_msg('Student created successfully!');
-		} else if ($name == "add_agency") {
-
-			$validator = Validator::make($req->all(), [
-				'agents' => 'required|array',
-				'agents.*.country_id' => 'required',
-				'agents.*.name' => 'required',
-				'agents.*.email' => 'required|email',
-				'agents.*.agent_mobile' => 'required|numeric',
-				'agents.*.contact_person' => 'required',
-				'agents.*.contact_number' => 'required|numeric',
-			], [
-				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
-				'agents.*.name.required' => 'Please fill the name field.',
-				'agents.*.email.required' => 'Please fill the email field.',
-				'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
-				'agents.*.contact_person.required' => 'Please fill the contact person field.',
-				'agents.*.contact_number.required' => 'Please fill the contact number field.',
-				'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
-				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			foreach ($req->agents as $agent) {
-				$country = model('Country')::find($agent['country_id']);
-				$regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
-				$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
-
-				model('AgentCompany')::create([
-					'country_id' => $agent['country_id'],
-					'supervisor_id' => $supervisor->id,
-					'name' => $agent['name'],
-					'email' => $agent['email'],
-					// 'agent_mobile_country_id' => $country->calling_code,
-					'agent_mobile_country_id' => $country->id,
-					'agent_mobile' => $agent['agent_mobile'],
-					'contact_person' => $agent['contact_person'],
-					'contact_number_country_id' => $country->id,
-					'contact_number' => $agent['contact_number'],
-					'created_at' => $carbon->now()
-				]);
-			}
-
-			return res_msg('Regional Supervisor created successfully!');
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
 
@@ -377,15 +360,15 @@ class AjaxController extends Controller
 
 			$file = $req->file('file');
 
-			// Excel::import(new AgentCompaniesImport, $file);
-			$agentCompanies = new AgentCompaniesImport;
+			
+			$agentStudents = new AgentStudentImport;
 
-			$agentCompanies->import($file);
+			$agentStudents->import($file);
 
-			// info($agentCompanies->getImportedRows());
+			// info($agentStudents->getImportedRows());
 
 			return res_msg('Excel file imported successfully!', 201, [
-				'imported_list' => $agentCompanies->getImportedRows(),
+				'imported_list' => $agentStudents->getImportedRows(),
 			]);
 
 		} else if ($name == "update_agency_general_data") {

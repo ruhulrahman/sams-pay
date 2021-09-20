@@ -24,7 +24,7 @@
                             <div class="card" v-show="!excelFileImported">
                                 <div class="card-header">
                                     <h4 class="card-title">EXCEL File Upload For Multiple Student Add</h4>
-                                    <a :href="url('static/agent_company_upload_file_sample.xlsx')" download>
+                                    <a :href="url('static/agent_student_upload_file_sample.xlsx')" download>
                                         Download a sample EXCEL format
                                     </a>
                                 </div>
@@ -63,29 +63,44 @@
                                         <table class="table table-hover">
                                             <thead>
                                                 <tr>
-                                                    <th>Sl. No.</th>
-                                                    <th>Country</th>
-                                                    <th>Name</th>
+                                                    <th>Uni Ref No</th>
+                                                    <th>First Name</th>
+                                                    <th>Last Name</th>
                                                     <th>Email</th>
                                                     <th>Mobile</th>
-                                                    <th>Contact Person / Mobile</th>
-                                                    <th>Action</th>
+                                                    <th>DOB</th>
+                                                    <th>Gender</th>
+                                                    <th>Nationality</th>
+                                                    <th>Passport No</th>
+                                                    <th>Intake</th>
+                                                    <th>Course Level</th>
+                                                    <th>Subject Name</th>
+                                                    <th>Tuition fee</th>
+                                                    <th>Progression</th>
+                                                    <th>Commission Type</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
-                                                    <td v-html="item.country_name"></td>
-                                                    <td v-html="item.name"></td>
+                                                    <td v-html="item.uni_ref_no"></td>
+                                                    <td v-html="item.first_name"></td>
+                                                    <td v-html="item.last_name"></td>
                                                     <td>
                                                         <span v-html="item.email"></span>
                                                         <i v-if="item.duplicate_item == 1" title="This email already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
                                                     </td>
-                                                    <td v-html="'+' + item.calling_code  + item.agent_mobile"></td>
-                                                    <td>
-                                                        <span v-html="item.contact_person"></span><br>
-                                                        <span class="badge badge-primary" v-html="'+' + item.calling_code + item.contact_number"></span>
-                                                    </td>
+                                                    <td v-html="item.mobile"></td>
+                                                    <td v-html="item.dob"></td>
+                                                    <td v-html="item.gender"></td>
+                                                    <td v-html="item.nationality_id"></td>
+                                                    <td v-html="item.passport_no"></td>
+                                                    <td v-html="item.intake_id"></td>
+                                                    <td v-html="item.course_level_id"></td>
+                                                    <td v-html="item.subject_name"></td>
+                                                    <td v-html="item.tuition_fee"></td>
+                                                    <td v-html="item.progression"></td>
+                                                    <td v-html="item.commission_type"></td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
                                                             <i title="Delete" class="fa fa-trash" aria-hidden="true"></i>
@@ -132,32 +147,15 @@ export default{
             dropzone_configs: {}
         };
     },
-    computed: {
-        store_countries: function(){
-            
-            return this.$store.state.site.countries
-
-        },
-        treeselect_countries: function(){
-            return this.store_countries.map(each=>{
-                    return {
-                        id: each.id,
-                        label: each.name
-                    }
-                });
-        }
-    },
     created () {
         this.setup_urls();
-        this.getRegionList();
         this.dropzoneOptions()
     },
     methods:{
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
-                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
-                // url: ref.url('api/v1/university/ajax/agent_file_upload_data'),
+                url: ref.url('api/v1/agent/ajax/mulitiple_agent_file_upload'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
                 multipleUpload: false,
@@ -199,32 +197,6 @@ export default{
         clearDropzone: function () {
             this.$refs.agent_list_upload_dropzone.removeAllFiles();
         },
-        regionCountry (region) {
-            const countryList = region.region_countries.map(item => {
-                return {
-                    id: item.country.id,
-                    name: item.country.name
-                }
-            })
-            return countryList
-        },
-        getRegionList: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.region-list');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_region_list'));
-                // ref.alert(res.msg);
-                this.regionList = res.data.regionList
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.region-list', 'hide');
-            }
-        },
         processToUploadData: async function (data) {
 
             var ref=this;
@@ -234,7 +206,7 @@ export default{
                     agents: data
                 }
                 ref.wait_me('.wait_me_to_process');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_agency'), formData);
+                var res = await jq.post(ref.url('api/v1/agent/ajax/add_student'), formData);
                 ref.alert(res.msg);
                 this.excelFileImported = false
 
