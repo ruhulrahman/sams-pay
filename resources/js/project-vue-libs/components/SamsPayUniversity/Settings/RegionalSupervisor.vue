@@ -89,14 +89,14 @@
                     <div class="col-12">
                         <div class="form-group">
                             <label for="edit_region_name">Region <span class="text-danger">*</span></label>
-                            <treeselect v-model="form.regional_supervisor.region_id" :options="regionList" id="edit_region_name" placeholder="Select Region" autocomplete="off"/>
+                            <treeselect v-model="editItem.region_id" :options="regionList" id="edit_region_name" placeholder="Select Region" autocomplete="off"/>
                         </div>
                     </div>
                     
                     <div class="col-12">
                         <div class="form-group">
                             <label for="edit_uni_user_id">Assign Countries <span class="text-danger">*</span></label>
-                            <treeselect v-model="form.regional_supervisor.uni_user_id" :options="usersList" id="edit_uni_user_id" placeholder="Select user" autocomplete="off"/>
+                            <treeselect v-model="editItem.uni_user_id" :options="usersList" id="edit_uni_user_id" placeholder="Select user" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-12">

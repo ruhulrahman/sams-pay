@@ -46,7 +46,8 @@
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
                                                 <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
-                                                <span style="font-size: 13px" title="Submitted date" v-html="dDate(item.submission_date)"></span>
+                                                <span style="font-size: 13px" title="Submitted date" v-if="isValidDate(item.submission_date)" v-html="dDate(item.submission_date)"></span>
+                                                <span style="font-size: 13px" title="Submitted date" v-else>Invalid Date</span>
                                             </small>
                                         </div>
                                     </div>
@@ -64,7 +65,8 @@
                                 <td>
                                     <span class="text-truncate align-middle">
                                         <img :src="item.accepted_user_image" alt="Avatar" height="25" width="25" style="border-radius:50%; margin-right: 5px">
-                                        <span v-html="dDate(item.accepted_date)"></span>
+                                        <span v-if="isValidDate(item.accepted_date)" v-html="dDate(item.accepted_date)"></span>
+                                        <span v-else>Invalid Date</span>
                                     </span>
                                 </td>
                                 <td>
@@ -115,11 +117,12 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import { BPagination } from 'bootstrap-vue'
+import moment from 'moment'
 
 import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
 export default{
-    name: 'AgentListWithStudent',
+    name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
         BPagination,
@@ -146,13 +149,21 @@ export default{
         };
     },
     methods:{
+        isValidDate: function (value) {
+            if (value) {
+                const dateValue = moment(value).isValid();
+                console.log('dateValue', dateValue)
+            } else {
+                return null
+            }
+        },
         paginationData (data) {
             this.pagination.currentPage = data.current_page
             this.pagination.totalRows = data.total
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
         gotoAgentWiseStudentListPage: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.id) } })
+            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id) } })
         },
         async searchData () {
             this.getListData()
@@ -237,7 +248,6 @@ export default{
             }
 
             try {
-                console.log('intake_id', intake_id)
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);

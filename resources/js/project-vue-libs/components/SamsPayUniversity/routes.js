@@ -15,6 +15,7 @@ import StudentStatus from './Settings/StudentStatus.vue';
 import AgentStatus from './Settings/AgentStatus.vue';
 
 import SettingsStatuses from './Settings/Statuses.vue';
+import Commission from './Settings/Commission.vue';
 
 //Gateway
 import AllApplication from './Gateway/AllApplication.vue';
@@ -82,7 +83,7 @@ export default [
       component: AllApplication,
       name: 'AllApplication'
     },{
-      path: '/gateway/intake-wise-student-list/:id',
+      path: '/gateway/intake-wise-agent-list/:id',
       component: IntakeWiseAgentList,
       name: 'IntakeWiseAgentList'
     },{
@@ -93,5 +94,9 @@ export default [
       path: '/settings/statuses',
       component: SettingsStatuses,
       name: 'SettingsStatuses'
+    },{
+      path: '/settings/commission',
+      component: Commission,
+      name: 'Commission'
     }
 ]

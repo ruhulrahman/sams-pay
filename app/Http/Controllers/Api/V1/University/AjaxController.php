@@ -291,6 +291,7 @@ class AjaxController extends Controller
 				$tmp['student_img']=default_avatar();
 				$tmp['agent_name']=@$row->agent_company->name;
 				$tmp['agent_code']=@$row->agent_company->agent_code;
+				$tmp['list_id']=$row->id;
 				$tmp['list_code']=$row->list_code;
 				$tmp['submission_date']='Not Specified';
 				$tmp['dispute_icon']=1;
@@ -317,11 +318,11 @@ class AjaxController extends Controller
 		}elseif($name=="gateway_agent_wise_student_list"){
 
 			$list_code_info=model('AgentStudentList')::where(
-				'list_code', $req->list_code
+				'id', $req->list_id
 			)->first();
 
 			if(empty($list_code_info)){
-				return res_msg('Send list code.', 403);
+				return res_msg('Send list id.', 403);
 			}
 
 	        /*Pagination insilization code*/
@@ -371,8 +372,42 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		}
+		}elseif($name == 'get_university_commission_type'){
 
+			$list = model('UniversityCommissionType')::get();
+
+			return res_msg('University commission type', 200, [
+				'list' => $list
+			]);
+		}elseif($name=="get_statuses_with_groups"){
+
+			return res_msg('Statuses and status group list', 200, [
+				'status_groups'=>model('StatusGroup')::with('statuses')->get(),
+				'statuses'=>model('Status')::with('group')->get()
+			]);
+
+		}else if ($name == "get_flat_commission") {
+			
+
+			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->get();
+
+			
+	        $result=[];
+
+	        foreach($university_commission as $row){
+
+				$commission=$row->toArray();;
+				$commission['intake_name']= 'test';
+				$commission['level_name']= 'test';
+				$commission['percentage']= $row->percentage;
+				$commission['progression_percentage']= $row->progression_percentage;
+	            array_push($result, $commission);
+
+	        }
+			return res_msg('University commission type', 200, [
+				'list' => $result
+			]);
+		}
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 
@@ -1104,6 +1139,61 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent status updated successfully!');
+		}else if ($name == "setup_university_commission_type") {
+			
+			$validator = Validator::make($req->all(), [
+				'commission_type_id' => 'required'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university = $auth_uni;
+
+			$university->update([
+				'commission_type_id' => $req->commission_type_id,
+				'updated_by_id' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('University commission setup successfully!', 200, ['university' => $university]);
+		}else if ($name == "store_flat_commission") {
+			
+
+			$validator = Validator::make($req->all(), [
+				'percentage' => 'numeric',
+				'progression_percentage' => 'numeric'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$university_commission_setting=model('UniversityCommissionSetting')::create([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id,
+				'course_level_id' => $req->course_level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$university_commission_setting,
+				'action'=>'Add',
+				'subject'=> "University commission created successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission created successfully!', 200);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
