@@ -1140,6 +1140,27 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('University commission setup successfully!', 200, ['university' => $university]);
+		}else if ($name == "store_flat_commission") {
+			
+			$UniversityCommissionSetting=model('UniversityCommissionSetting')::create([
+				'commission_type_id' => $auth_uni->commission_type_id,
+				'intake_id' => $req->intake_id,
+				'level_id' => $req->level_id,
+				'percentage' => $req->percentage,
+				'progression_percentage' => $req->progression_percentage,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+			
+			act_log([
+				'code'=>'uni_commission',
+				'model'=>$UniversityCommissionSetting,
+				'action'=>'Add',
+				'subject'=> "University commission created successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University commission created successfully!', 200);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
