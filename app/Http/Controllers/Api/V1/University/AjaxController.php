@@ -1310,11 +1310,19 @@ class AjaxController extends Controller
 			return res_msg('University commission update successfully!', 200);
 		}elseif($name=="add_edit_status_group"){
 
-            $validation=validate_ajax([
-                'name'=>"required",
-                'active'=>"required",
-                'code'=>'nullable|unique:status_groups'
-            ]);
+			if($req->id){
+	            $validation=validate_ajax([
+	                'name'=>"required",
+	                'active'=>"required",
+	                'code'=>"nullable|unique:status_groups,code,{$req->id}"
+	            ]);
+	        }else{
+				$validation=validate_ajax([
+	                'name'=>"required",
+	                'active'=>"required",
+	                'code'=>'nullable|unique:status_groups'
+	            ]);
+	        }
 
             if($validation->error) return $validation->msg;
 
