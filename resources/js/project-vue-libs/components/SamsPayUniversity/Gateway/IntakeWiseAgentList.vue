@@ -40,7 +40,7 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="app-user-list.html" class="user_name text-truncate">
+                                            <a class="user_name text-truncate">
                                                 <span class="font-weight-bold" v-html="item.agent_name"></span>
                                             </a>
                                             <small class="emp_post text-muted">

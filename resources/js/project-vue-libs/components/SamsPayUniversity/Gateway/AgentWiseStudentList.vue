@@ -9,13 +9,13 @@
                         <div class="bs-stepper-header">
 
                              <div>
-                                <router-link to="/gateway/bulk-verfication-upload" class="step-trigger" style="text-decoration: none;">
+                                <button @click="gotoBulkVerficationUploadPage()" class="step-trigger" style="text-decoration: none;">
                                     <span class="bs-stepper-box" style="width: 38px;height: 38px; color: #babfc7; background-color: rgba(186, 191, 199, 0.12); padding: 0.5em 0; border-radius: 0.35rem; font-weight: 500;">0</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Bulk Verification 
                                         </span> 
                                     </span>
-                                </router-link>
+                                </button>
                             </div>
 
                             <div class="line">
@@ -475,6 +475,7 @@ export default{
     },
     data:()=>{
         return {
+            list_id: null,
             activeItem: 'one',
             pagination: {
                 currentPage: 1,
@@ -695,24 +696,26 @@ export default{
                 item.mapped_with_uni = !item.mapped_with_uni
             }
         },
+        gotoBulkVerficationUploadPage: function () {
+            this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.$route.params.id } })
+        },
         getInternationListData: async function(){
 
             var ref=this;
             var jq=ref.jq();
 
-            var list_id = null;
             if (!ref.$route.params.id) {
                this.$router.push({ name: 'IntakeWiseAgentList' })
             } else {
-                list_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!list_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList' })
+                this.list_id = this.hash_id(this.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
                 }
             }
 
             try {
                 // console.log('list_id', list_id)
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: list_id })
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_agent_wise_student_list'), params);
                 this.intternationalListData = res.data
