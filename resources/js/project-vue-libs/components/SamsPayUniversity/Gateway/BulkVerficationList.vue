@@ -17,12 +17,8 @@
                             <tr>
                                 <th width="75px">#</th>
                                 <th>Intake</th>
-                                <th>Agency</th>
-                                <th>Student</th>
-                                <th>Tution Fees</th>
-                                <th>Commission</th>
-                                <th>Starts</th>
-                                <th>Deadline</th>
+                                <th>Student Name</th>
+                                <th>Start Date</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -30,14 +26,10 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                    <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
                                 </td>
-                                <td v-html="item.agent"></td>
-                                <td v-html="item.student"></td>
-                                <td v-html="item.tuition_fees"></td>
-                                <td v-html="item.commission"></td>
-                                <td v-html="dDate(item.start)"></td>
-                                <td v-html="dDate(item.deadline)"></td>
+                                <td v-html="item.first_name + ' ' + item.last_name"></td>
+                                <td v-html="dDate(item.start_date)"></td>
                                 <td><button class="btn btn-success">Verfication</button></td>
                             </tr>
                         </tbody>
@@ -133,8 +125,8 @@ export default{
             try {
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
-                this.listData = res.data
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
+                this.listData = res.data.list
                 this.paginationData(res)
 
             } catch (err) {
