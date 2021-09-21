@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 use App\Models\University;
+use App\Models\Status;
 
 class AgentCompany extends Model
 {
@@ -22,5 +23,9 @@ class AgentCompany extends Model
     public function agent_universities()
     {
       return $this->belongsToMany(University::class, 'uni_agent_company', 'agent_company_id', 'uni_id');
+    }    
+    public function uni_status()
+    {
+      return $this->belongsTo(Status::class, 'uni_status_id');
     }
 }

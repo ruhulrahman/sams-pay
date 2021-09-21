@@ -12,6 +12,7 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\RemembersRowNumber;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
+use DB;
 
 class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithHeadingRow, WithChunkReading, WithBatchInserts
 {
@@ -25,19 +26,32 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
     {
         $now = now()->toDateTimeString();
 
-        $insertArray = [
-            'agent_ref_no' => $row['agent_ref_no'],
-            'first_name' => $row['first_name'],
-            'last_name' => $row['last_name'],
-            'start_date' => $row['start_date'],
-            'uni_ref_no' => $row['uni_ref_no'],
-            'intake_id' => 1,
-            'uni_id' => 1,
-            'created_at' => $now,
-            'added_by' => 1,
-        ];
+        // DB::table('users')->insert[
+        //     'agent_ref_no' => $row['agent_ref_no'],
+        //     'first_name' => $row['first_name'],
+        //     'last_name' => $row['last_name'],
+        //     'start_date' => $row['start_date'],
+        //     'uni_ref_no' => $row['uni_ref_no'],
+        //     'intake_id' => 1,
+        //     'uni_id' => 1,
+        //     'created_at' => $now,
+        //     'added_by' => 1,
+        // ];
 
-        return new BulkAgentStudent($insertArray);
+        DB::table('bulk_agent_students')->insert(
+             array(
+                'agent_ref_no' => $row['agent_ref_no'],
+                'first_name' => $row['first_name'],
+                'last_name' => $row['last_name'],
+                'start_date' => $row['start_date'],
+                'uni_ref_no' => $row['uni_ref_no'],
+                'intake_id' => 1,
+                'uni_id' => 1,
+                'created_at' => $now,
+                'added_by' => 1,
+             )
+        );
+        // return new BulkAgentStudent($insertArray);
     }
 
     public function onError(\Throwable $e)
