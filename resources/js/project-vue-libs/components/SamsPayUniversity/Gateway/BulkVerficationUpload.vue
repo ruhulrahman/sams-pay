@@ -70,27 +70,11 @@ export default{
     },
     data:()=>{
         return {
-            saveData: true,
-            excelFileImported: false,
-            success: false,
             importedList: [],
             dropzone_configs: {}
         };
     },
     computed: {
-        store_countries: function(){
-            
-            return this.$store.state.site.countries
-
-        },
-        treeselect_countries: function(){
-            return this.store_countries.map(each=>{
-                    return {
-                        id: each.id,
-                        label: each.name
-                    }
-                });
-        }
     },
     created () {
         this.setup_urls();
@@ -100,7 +84,7 @@ export default{
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
-                url: ref.url('api/v1/university/ajax/bulk_verfication_file_upload'),
+                url: ref.url('api/v1/university/ajax/bulk_agent_student_file_upload'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
                 multipleUpload: false,
@@ -131,8 +115,8 @@ export default{
             });
         },
         vsuccess: function (file, response) {
-            this.importedList = response.data.imported_list;
-            this.excelFileImported = true;
+            // this.alert(response.data);
+            swal(response.msg, "", "success")
             this.$refs.agent_list_upload_dropzone.removeAllFiles();
             this.$router.push({ name: 'BulkVerficationList' })
         },

@@ -414,7 +414,7 @@ class AjaxController extends Controller
 
 			$list = model('BulkAgentStudent')::orderBy('id', 'DESC')->get();
 
-			return res_msg('University commission type', 200, [
+			return res_msg('Bulk agent student list', 200, [
 				'list' => $list
 			]);
 		}
@@ -671,7 +671,7 @@ class AjaxController extends Controller
 				'imported_list' => $agentCompanies->getImportedRows(),
 			]);
 
-		} else if ($name == "bulk_verfication_file_upload") {
+		} else if ($name == "bulk_agent_student_file_upload") {
 			info($req->all());
 
 			$validator = Validator::make($req->all(), [
