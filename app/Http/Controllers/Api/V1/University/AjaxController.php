@@ -692,15 +692,19 @@ class AjaxController extends Controller
 
 			$bulk_agent_student_import->import($file);
 
-			if ($bulk_agent_student_import) {
-				return res_msg('Excel file imported successfully!', 201, [
-					'success' => true,
-				]);
-			} else {
-				return res_msg('Excel file import failed!', 403, [
-					'success' => false,
-				]);
-			}
+			return res_msg('Excel file imported successfully!', 201, [
+				'success' => true,
+			]);
+
+			// if ($bulk_agent_student_import) {
+			// 	return res_msg('Excel file imported successfully!', 201, [
+			// 		'success' => true,
+			// 	]);
+			// } else {
+			// 	return res_msg('Excel file import failed!', 403, [
+			// 		'success' => false,
+			// 	]);
+			// }
 
 
 			// return res_msg('Excel file imported successfully!', 201, [
