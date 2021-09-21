@@ -1,0 +1,155 @@
+<template>
+<section class="region-list">
+    <main-layout>
+            <div class="content-header row">
+                <div class="content-header-left col-md-9 col-12 mb-2">
+                    <div class="row">
+                        <div class="col-12">
+                            <h2 class="content-header-title">Bulk Verfication File Upload</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-body">
+                 <!-- Dropzone section start -->
+                <section id="dropzone-examples"> 
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4 class="card-title">EXCEL File Upload For Multiple  Agent Add</h4>
+                                    <a :href="url('static/agent_company_upload_file_sample.xlsx')" download>
+                                        Download a sample EXCEL format
+                                    </a>
+                                </div>
+                                <div class="card-body">
+                                    <button @click="clearDropzone()" id="clear-dropzone" class="btn btn-outline-primary mb-1">
+                                        <i data-feather="trash" class="mr-25"></i>
+                                        <span class="align-middle">Clear Dropzone</span>
+                                    </button>
+                                    <vue-dropzone 
+                                        ref="agent_list_upload_dropzone"
+                                        class="dropzone dropzone-area"
+                                        id="dpz-remove-all-thumb"
+                                        @vdropzone-success="vsuccess"
+                                        @vdropzone-error="verror"
+                                        :uploadMultiple=false
+                                        :duplicateCheck=false
+                                        :useCustomSlot=true
+                                        :options="dropzone_configs"
+                                        >
+                                        <div class="dropzone-custom-content">
+                                            <h1 class="dropzone-custom-title text-primary">Drop files here or click to upload.</h1>
+                                        </div>
+                                    </vue-dropzone>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+
+                </section> 
+            </div>    
+    </main-layout>
+</section>
+</template>
+
+<script>
+
+import vue2Dropzone from 'vue2-dropzone'
+import 'vue2-dropzone/dist/vue2Dropzone.min.css'
+import MainLayout from '../MainLayout.vue';
+import feather from 'feather-icons';
+import swal from 'bootstrap-sweetalert';
+
+export default{
+    name: 'BulkVerficationUpload',
+    components:{
+        MainLayout,
+        vueDropzone: vue2Dropzone
+    },
+    data:()=>{
+        return {
+            saveData: true,
+            excelFileImported: false,
+            success: false,
+            importedList: [],
+            dropzone_configs: {}
+        };
+    },
+    computed: {
+        store_countries: function(){
+            
+            return this.$store.state.site.countries
+
+        },
+        treeselect_countries: function(){
+            return this.store_countries.map(each=>{
+                    return {
+                        id: each.id,
+                        label: each.name
+                    }
+                });
+        }
+    },
+    created () {
+        this.setup_urls();
+        this.dropzoneOptions()
+    },
+    methods:{
+        dropzoneOptions: function () {
+            var ref = this;
+            ref.dropzone_configs = {
+                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
+                thumbnailWidth: 200,
+                addRemoveLinks: true,
+                multipleUpload: false,
+                maxFiles: 1,
+                acceptedFiles: '.xls,.xlsx',
+                headers: {
+                    'Authorization': 'Bearer '+ localStorage.getItem('api_token'),
+                    'Access-Control-Allow-Origin': '*'
+                }
+            }
+        },
+        deleteItem: function (index) {
+            swal({
+                title: "Are you sure?",
+                text: "Press Yes to confirm or Cancel",
+                type: "warning",
+                showCancelButton: true,
+                cancelButtonClass: "btn-light",
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+            }, (isConfirm)=>{
+
+                if(!isConfirm) return;
+                this.importedList.splice(index, 1);
+                
+
+            });
+        },
+        vsuccess: function (file, response) {
+            this.importedList = response.data.imported_list;
+            this.excelFileImported = true;
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
+            this.$router.push({ name: 'BulkVerficationList' })
+        },
+        verror: function (file, response) {
+            swal(response.msg, "", "danger")
+        },
+        clearDropzone: function () {
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
+        }
+    },
+    mounted: function(){
+        feather.replace();
+    }
+}
+</script>
+
+<style>
+    @import '../../../static/vuexy/app-assets/vendors/css/file-uploaders/dropzone.min.css';
+    @import '../../../static/vuexy/app-assets/css/plugins/forms/form-file-uploader.css';
+</style>

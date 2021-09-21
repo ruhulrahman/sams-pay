@@ -9,7 +9,7 @@
                         <div class="bs-stepper-header">
 
                              <div>
-                                <router-link to="add-new-multiple-agent" class="step-trigger" style="text-decoration: none;">
+                                <router-link to="/gateway/bulk-verfication-upload" class="step-trigger" style="text-decoration: none;">
                                     <span class="bs-stepper-box" style="width: 38px;height: 38px; color: #babfc7; background-color: rgba(186, 191, 199, 0.12); padding: 0.5em 0; border-radius: 0.35rem; font-weight: 500;">0</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Bulk Verification 

@@ -117,7 +117,7 @@ import feather from 'feather-icons';
 import swal from 'bootstrap-sweetalert';
 
 export default{
-    name: 'RegionList',
+    name: 'AddNewMultipleAgent',
     components:{
         MainLayout,
         vueDropzone: vue2Dropzone
