@@ -686,26 +686,26 @@ class AjaxController extends Controller
 
 			$file = $req->file('file');
 
-			Excel::import(new BulkAgentStudentImport, $file);
+			// Excel::import(new BulkAgentStudentImport, $file);
 
-			// $bulk_agent_student_import = new BulkAgentStudentImport;
+			$bulk_agent_student_import = new BulkAgentStudentImport;
 
-			// $bulk_agent_student_import->import($file);
+			$bulk_agent_student_import->import($file);
 
-			// if ($bulk_agent_student_import) {
-			// 	return res_msg('Excel file imported successfully!', 201, [
-			// 		'success' => true,
-			// 	]);
-			// } else {
-			// 	return res_msg('Excel file import failed!', 403, [
-			// 		'success' => false,
-			// 	]);
-			// }
+			if ($bulk_agent_student_import) {
+				return res_msg('Excel file imported successfully!', 201, [
+					'success' => true,
+				]);
+			} else {
+				return res_msg('Excel file import failed!', 403, [
+					'success' => false,
+				]);
+			}
 
 
-			return res_msg('Excel file imported successfully!', 201, [
-				'success' => true,
-			]);
+			// return res_msg('Excel file imported successfully!', 201, [
+			// 	'success' => true,
+			// ]);
 
 		} else if ($name == "add_university_course_level") {
 
