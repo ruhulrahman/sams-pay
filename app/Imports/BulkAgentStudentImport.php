@@ -14,7 +14,7 @@ use Maatwebsite\Excel\Concerns\WithBatchInserts;
 
 class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithHeadingRow, WithChunkReading, WithBatchInserts
 {
-    use Importable, RemembersRowNumber;
+    // use Importable, RemembersRowNumber;
 
     public function model(array $row)
     {
