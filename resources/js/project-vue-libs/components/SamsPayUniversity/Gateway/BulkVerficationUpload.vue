@@ -19,7 +19,7 @@
                             <div class="card">
                                 <div class="card-header">
                                     <h4 class="card-title">EXCEL File Upload For Multiple  Agent Add</h4>
-                                    <a :href="url('static/agent_company_upload_file_sample.xlsx')" download>
+                                    <a :href="url('static/bulk_agent_student_upload_file_sample.xlsx')" download>
                                         Download a sample EXCEL format
                                     </a>
                                 </div>
