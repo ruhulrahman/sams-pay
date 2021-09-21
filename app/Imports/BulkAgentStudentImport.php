@@ -43,8 +43,8 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
         ];
 
         $validator = \Validator::make($validate_data, [
-            'data_array'=> 'array'
-            'data_array.*.agent_ref_no' => 'required'
+            'data_array'=> 'array',
+            'data_array.*.agent_ref_no' => 'required',
             'data_array.*.agent_ref_no' => 'required',
             'data_array.*.first_name' => 'required',
             'data_array.*.last_name' => 'required',
