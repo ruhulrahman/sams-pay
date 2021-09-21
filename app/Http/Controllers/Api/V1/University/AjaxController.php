@@ -680,7 +680,7 @@ class AjaxController extends Controller
 
 			$bulk_agent_student_import = new BulkAgentStudentImport;
 
-			$bulk_agent_student_import->import($file, $auth_user);
+			$bulk_agent_student_import->import($file);
 
 
 			return res_msg('Excel file imported successfully!', 201, [

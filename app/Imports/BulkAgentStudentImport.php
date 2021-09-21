@@ -21,15 +21,13 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
         $now = now()->toDateTimeString();
 
         $insertArray = [
-            'agent_ref_no' => 1,
+            'agent_ref_no' => $row['agent_ref_no'],
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
             'start_date' => $row['start_date'],
             'uni_ref_no' => $row['uni_ref_no'],
-            'intake_id' => $row['intake_id'],
-            'uni_id' => $row['uni_id'],
-            'verified_at' => $row['verified_at'],
-            'duplicate_student_id' => $row['duplicate_student_id'],
+            'intake_id' => 1,
+            'uni_id' => 1,
             'created_at' => $now,
             'added_by' => 1,
         ];
