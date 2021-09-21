@@ -414,7 +414,7 @@ class AjaxController extends Controller
 
 			$list = model('BulkAgentStudent')::orderBy('id', 'DESC')->get();
 
-			return res_msg('University commission type', 200, [
+			return res_msg('Bulk agent student list', 200, [
 				'list' => $list
 			]);
 		}
@@ -671,7 +671,7 @@ class AjaxController extends Controller
 				'imported_list' => $agentCompanies->getImportedRows(),
 			]);
 
-		} else if ($name == "bulk_verfication_file_upload") {
+		} else if ($name == "bulk_agent_student_file_upload") {
 			info($req->all());
 
 			$validator = Validator::make($req->all(), [
@@ -686,22 +686,11 @@ class AjaxController extends Controller
 
 			$file = $req->file('file');
 
-			Excel::import(new BulkAgentStudentImport, $file);
+			// Excel::import(new BulkAgentStudentImport, $file);
 
-			// $bulk_agent_student_import = new BulkAgentStudentImport;
+			$bulk_agent_student_import = new BulkAgentStudentImport;
 
-			// $bulk_agent_student_import->import($file);
-
-			// if ($bulk_agent_student_import) {
-			// 	return res_msg('Excel file imported successfully!', 201, [
-			// 		'success' => true,
-			// 	]);
-			// } else {
-			// 	return res_msg('Excel file import failed!', 403, [
-			// 		'success' => false,
-			// 	]);
-			// }
-
+			$bulk_agent_student_import->import($file);
 
 			return res_msg('Excel file imported successfully!', 201, [
 				'success' => true,

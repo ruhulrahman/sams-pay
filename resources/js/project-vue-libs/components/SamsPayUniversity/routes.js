@@ -97,7 +97,7 @@ export default [
       component: BulkVerficationUpload,
       name: 'BulkVerficationUpload'
     },{
-      path: '/gateway/bulk-verfication-lpload',
+      path: '/gateway/bulk-verfication-list',
       component: BulkVerficationList,
       name: 'BulkVerficationList'
     },{
