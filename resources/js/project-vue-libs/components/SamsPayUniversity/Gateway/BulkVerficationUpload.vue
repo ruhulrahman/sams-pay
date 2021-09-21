@@ -100,7 +100,7 @@ export default{
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
-                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
+                url: ref.url('api/v1/university/ajax/bulk_verfication_file_upload'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
                 multipleUpload: false,
