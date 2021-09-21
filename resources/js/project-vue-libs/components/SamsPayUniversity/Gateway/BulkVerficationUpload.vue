@@ -82,7 +82,6 @@ export default{
     },
     methods:{
         dropzoneSendingEvent: function (file, xhr, formData) {
-            console.log('formData', formData)
             var list_id = null;
             if (!this.$route.params.id) {
                this.$router.push({ name: 'AgentWiseStudentList' })
