@@ -689,8 +689,11 @@ class AjaxController extends Controller
 			// Excel::import(new BulkAgentStudentImport, $file);
 
 			$bulk_agent_student_import = new BulkAgentStudentImport;
-
-			$bulk_agent_student_import->import($file);
+			try{
+				$bulk_agent_student_import->import($file);
+			}catch(\Exception $ex){
+				return res_msg($ex->getMessage(), 403);
+			}
 
 			return res_msg('Excel file imported successfully!', 201, [
 				'success' => true,
