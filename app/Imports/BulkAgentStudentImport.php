@@ -12,7 +12,6 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\RemembersRowNumber;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
-use DB;
 
 class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithHeadingRow, WithChunkReading, WithBatchInserts
 {
@@ -26,20 +25,18 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
 
     public function model(array $row)
     {
-        $now = now()->toDateTimeString();
-
+        $now = new Carbon;
+        info ($row);
         $insertArray = [
                 'agent_ref_no' => $row['agent_ref_no'],
                 'first_name' => $row['first_name'],
                 'last_name' => $row['last_name'],
-                // 'start_date' => now()->parse($row['start_date']),
-                // 'start_date' => Carbon::parse($row['start_date']),
-                'start_date' => $row['start_date'],
+                'start_date' => $now->parse($row['start_date'])->toDateTimeString(),
                 'uni_ref_no' => $row['uni_ref_no'],
-                'intake_id' => 10,
-                'uni_id' => 10,
-                'created_at' => $now,
-                'added_by' => 10,
+                'intake_id' => 0,
+                'uni_id' => 0,
+                'created_at' => now()->toDateTimeString(),
+                'added_by' => 0,
         ];
         array_push($this->imported_list, $insertArray);
     }
