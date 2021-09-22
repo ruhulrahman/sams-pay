@@ -209,6 +209,7 @@ class AjaxController extends Controller
 	        if($current_page > 1) $skip=$per_page*($current_page-1);
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
+			
 
 	        $past_date=now()->subDays(30)->toDateTimeString();
 	        $cur_date=now()->toDateTimeString();
@@ -411,12 +412,22 @@ class AjaxController extends Controller
 			]);
 		}else if ($name == "get_bulk_agent_student_list") {
 			
+	        /*Pagination insilization code*/
+	        $per_page = $default_per_page;
+	        $current_page = 1;
 
-			$list = model('BulkAgentStudent')::orderBy('id', 'DESC')->get();
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
 
-			return res_msg('Bulk agent student list', 200, [
-				'list' => $list
-			]);
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+			$qb = model('BulkAgentStudent')::with('intake', 'university', 'added_by')->orderBy('id', 'DESC');
+			
+			$list_count=(clone $qb)->count();
+			$list = $qb->skip($skip)->take($per_page)->get();
+
+			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
 		}
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
@@ -669,34 +680,6 @@ class AjaxController extends Controller
 
 			return res_msg('Excel file imported successfully!', 201, [
 				'imported_list' => $agentCompanies->getImportedRows(),
-			]);
-
-		} else if ($name == "bulk_agent_student_file_upload") {
-			info($req->all());
-
-			$validator = Validator::make($req->all(), [
-				'file' => 'required|mimes:xlsx',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			$file = $req->file('file');
-
-			// Excel::import(new BulkAgentStudentImport, $file);
-
-			$bulk_agent_student_import = new BulkAgentStudentImport;
-			try{
-				$bulk_agent_student_import->import($file);
-			}catch(\Exception $ex){
-				return res_msg($ex->getMessage(), 403);
-			}
-
-			return res_msg('Excel file imported successfully!', 201, [
-				'success' => true,
 			]);
 
 		} else if ($name == "add_university_course_level") {
@@ -1536,7 +1519,91 @@ class AjaxController extends Controller
                 return response(['msg'=>'Form submission failed!, try again later.'], 403);
             }
 
-        }
+        } else if ($name == "bulk_agent_student_file_upload") {
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			$bulk_agent_student_import = new BulkAgentStudentImport;
+
+			$bulk_agent_student_import->import($file);
+
+			$list_info = model('AgentStudentList')::find($req->list_id);
+
+			$insert_data = $bulk_agent_student_import->export_data($list_info, $auth_user);
+
+	        $validator = Validator::make($insert_data, [
+	            'data_array'=> 'required|array',
+	            'data_array.*.agent_ref_no' => 'required',
+	            'data_array.*.first_name' => 'required',
+	            'data_array.*.last_name' => 'required',
+	            // 'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
+	            'data_array.*.start_date' => 'required|date',
+	            'data_array.*.uni_ref_no' => 'required',
+	        ]);
+
+	        if ($validator->fails()) {
+
+	            $errors = $validator->errors()->all();
+	            return response(['msg' => $errors[0]], 422);
+	        }
+			
+
+			foreach ($insert_data['data_array'] as $bulk_agent) {
+				$bulk_agent_student = model('BulkAgentStudent')::create([
+					'agent_ref_no' => $bulk_agent['agent_ref_no'],
+					'first_name' => $bulk_agent['first_name'],
+					'last_name' => $bulk_agent['last_name'],
+					'start_date' => $bulk_agent['start_date'],
+					'uni_ref_no' => $bulk_agent['uni_ref_no'],
+					'intake_id' => $bulk_agent['intake_id'],
+					'uni_id' => $bulk_agent['uni_id'],
+					'added_by' => $bulk_agent['added_by'],
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			act_log([
+				'code'=>'bulk_student_addition',
+				'model'=>$bulk_agent_student,
+				'action'=>'Add',
+				'subject'=> count($insert_data['data_array']).' Bulk agent student added successfully!.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Bulk agent student Excel file imported successfully!', 201, [
+				// 'imported_list' => $bulk_agent_student,
+				'success' => true,
+			]);
+
+		} else if ($name == "bulk_agent_student_verify") {
+
+			$BulkAgentStudent = model('BulkAgentStudent')::find($req->id);
+			
+			$BulkAgentStudent->update([
+				'verified_at' => $carbon->now()
+			]);
+			
+			// act_log([
+			// 	'code'=>'bulk_agent_student_verify',
+			// 	'model'=>$BulkAgentStudent,
+			// 	'action'=>'Update',
+			// 	'subject'=> "Bulk agent student verified successfully",
+			// 	'user'=>$auth_user,
+			// ]);
+
+			return res_msg('Bulk agent student verified successfully!', 200);
+		}
+
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 }

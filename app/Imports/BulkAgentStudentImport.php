@@ -12,7 +12,6 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\RemembersRowNumber;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
-use DB;
 
 class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithHeadingRow, WithChunkReading, WithBatchInserts
 {
@@ -22,59 +21,40 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
+    private $imported_list = [];
+
     public function model(array $row)
     {
-        $now = now()->toDateTimeString();
-
-        // DB::table('users')->insert[
-        //     'agent_ref_no' => $row['agent_ref_no'],
-        //     'first_name' => $row['first_name'],
-        //     'last_name' => $row['last_name'],
-        //     'start_date' => $row['start_date'],
-        //     'uni_ref_no' => $row['uni_ref_no'],
-        //     'intake_id' => 1,
-        //     'uni_id' => 1,
-        //     'created_at' => $now,
-        //     'added_by' => 1,
-        // ];
-
-        $validate_data = [
-            'data_array'=> $row
-        ];
-        info($validate_data);
-        $validator = \Validator::make($validate_data, [
-            'data_array'=> 'array',
-            'data_array.*.agent_ref_no' => 'required',
-            'data_array.*.first_name' => 'required',
-            'data_array.*.last_name' => 'required',
-            'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
-            'data_array.*.uni_ref_no' => 'required',
-        ]);
-
-        if ($validator->fails()) {
-
-            $errors = $validator->errors()->all();
-            // return response(['msg' => $errors[0]], 422);
-
-            throw new \Exception($errors[0]);
-        }
-
-        DB::table('bulk_agent_students')->insert(
-             array(
+        $now = new Carbon;
+        info ($row);
+        $insertArray = [
                 'agent_ref_no' => $row['agent_ref_no'],
                 'first_name' => $row['first_name'],
                 'last_name' => $row['last_name'],
-                'start_date' => now()->parse($row['start_date']),
+                'start_date' => $now->parse($row['start_date'])->toDateTimeString(),
                 'uni_ref_no' => $row['uni_ref_no'],
-                'intake_id' => 1,
-                'uni_id' => 1,
-                'created_at' => $now,
-                'added_by' => 1,
-             )
-        );
-        // return new BulkAgentStudent($insertArray);
+                'intake_id' => 0,
+                'uni_id' => 0,
+                'created_at' => now()->toDateTimeString(),
+                'added_by' => 0,
+        ];
+        array_push($this->imported_list, $insertArray);
     }
 
+    public function export_data($list_info, $auth_user){
+
+        foreach($this->imported_list as $key=>$row){
+
+            $this->imported_list[$key]['intake_id']= $list_info->intake_id;
+            $this->imported_list[$key]['uni_id']= $auth_user->institute_id;
+            $this->imported_list[$key]['added_by']= $auth_user->id;
+
+        }
+
+        return [
+            'data_array'=> $this->imported_list
+        ];
+    }
     public function onError(\Throwable $e)
     {
         return res_msg('Excel file import failed!', 403);

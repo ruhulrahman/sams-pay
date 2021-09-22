@@ -16,21 +16,32 @@
                         <thead>
                             <tr>
                                 <th width="75px">#</th>
-                                <th>Intake</th>
+                                <th>Agent Ref.</th>
                                 <th>Student Name</th>
+                                <th>Intake</th>
+                                <th>University</th>
+                                <th>University Ref.</th>
                                 <th>Start Date</th>
-                                <th>Action</th>
+                                <th>Added By</th>
+                                <th>Verified At</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
-                                <td>
+                                <td v-html="item.agent_ref_no"></td>
+                                <td v-html="item.first_name + ' ' + item.last_name"></td>
+                                <td v-html="item.intake.name">
                                     <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
                                 </td>
-                                <td v-html="item.first_name + ' ' + item.last_name"></td>
+                                <td v-html="item.university.name"></td>
+                                <td v-html="item.uni_ref_no"></td>
                                 <td v-html="dDate(item.start_date)"></td>
-                                <td><button class="btn btn-success">Verfication</button></td>
+                                <td v-html="item.added_by.name"></td>
+                                <td>
+                                    <button v-if="item.verified_at == null" class="btn btn-success" @click="bulkAgentStudentVerify(item)">Verify</button>
+                                    <small v-else class="badge badge-success" v-html="'Vefified at : ' + dDate(item.verified_at)"></small>
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -105,13 +116,14 @@ export default{
         gotoIntakeWiseAgentListPage: function (item) {
             this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
         },
-        uni_course_level_insert_or_delete: async function(item){
+        bulkAgentStudentVerify: async function(item){
 
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.post(ref.url('api/v1/university/ajax/uni_course_level_insert_or_delete'));
+                var res = await jq.post(ref.url('api/v1/university/ajax/bulk_agent_student_verify'), item);
                 ref.alert(res.msg)
+                this.getListData()
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -126,7 +138,7 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
-                this.listData = res.data.list
+                this.listData = res.data
                 this.paginationData(res)
 
             } catch (err) {

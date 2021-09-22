@@ -40,6 +40,17 @@
                                         :options="dropzone_configs"
                                         v-on:vdropzone-sending="dropzoneSendingEvent"
                                         >
+                                    <!-- <vue-dropzone 
+                                        ref="agent_list_upload_dropzone"
+                                        class="dropzone dropzone-area"
+                                        id="dpz-remove-all-thumb"
+                                        @vdropzone-success="vsuccess"
+                                        @vdropzone-error="verror"
+                                        :uploadMultiple=false
+                                        :duplicateCheck=false
+                                        :useCustomSlot=true
+                                        :options="dropzone_configs"
+                                        > -->
                                         <div class="dropzone-custom-content">
                                             <h1 class="dropzone-custom-title text-primary">Drop files here or click to upload.</h1>
                                         </div>
