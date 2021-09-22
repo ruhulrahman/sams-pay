@@ -32,7 +32,9 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
                 'agent_ref_no' => $row['agent_ref_no'],
                 'first_name' => $row['first_name'],
                 'last_name' => $row['last_name'],
-                'start_date' => now()->parse($row['start_date']),
+                // 'start_date' => now()->parse($row['start_date']),
+                // 'start_date' => Carbon::parse($row['start_date']),
+                'start_date' => $row['start_date'],
                 'uni_ref_no' => $row['uni_ref_no'],
                 'intake_id' => 10,
                 'uni_id' => 10,
@@ -51,7 +53,6 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
             $this->imported_list[$key]['added_by']= $auth_user->id;
 
         }
-
 
         return [
             'data_array'=> $this->imported_list

@@ -25,7 +25,7 @@
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
-                                <td>
+                                <td v-html="item.intake.name">
                                     <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
                                 </td>
                                 <td v-html="item.first_name + ' ' + item.last_name"></td>
@@ -126,7 +126,7 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
-                this.listData = res.data.list
+                this.listData = res.data
                 this.paginationData(res)
 
             } catch (err) {
