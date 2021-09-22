@@ -201,6 +201,10 @@ export default {
 				ref.$router.push({ name: 'Login' });
 			}
 
-		}
+		},
+        avatarText: function (value) {
+            var matches = value.match(/\b(\w)/g);
+            return matches.join(''); 
+        },
 	} //End of method
 }

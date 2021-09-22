@@ -38,6 +38,7 @@
                                         :duplicateCheck=false
                                         :useCustomSlot=true
                                         :options="dropzone_configs"
+                                        v-on:vdropzone-sending="dropzoneSendingEvent"
                                         >
                                         <div class="dropzone-custom-content">
                                             <h1 class="dropzone-custom-title text-primary">Drop files here or click to upload.</h1>
@@ -60,7 +61,6 @@ import vue2Dropzone from 'vue2-dropzone'
 import 'vue2-dropzone/dist/vue2Dropzone.min.css'
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import swal from 'bootstrap-sweetalert';
 
 export default{
     name: 'BulkVerficationUpload',
@@ -81,6 +81,20 @@ export default{
         this.dropzoneOptions()
     },
     methods:{
+        dropzoneSendingEvent: function (file, xhr, formData) {
+            var list_id = null;
+            if (!this.$route.params.id) {
+               this.$router.push({ name: 'AgentWiseStudentList' })
+            } else {
+                list_id = this.hash_id(this.$route.params.id, false)[0]
+                if (!list_id) {
+                    this.$router.push({ name: 'AgentWiseStudentList' })
+                    this.alert('list argument missing', 'error')
+                }
+            }
+
+            formData.append('list_id', list_id);
+        },
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
@@ -96,32 +110,13 @@ export default{
                 }
             }
         },
-        deleteItem: function (index) {
-            swal({
-                title: "Are you sure?",
-                text: "Press Yes to confirm or Cancel",
-                type: "warning",
-                showCancelButton: true,
-                cancelButtonClass: "btn-light",
-                confirmButtonClass: "btn-danger",
-                confirmButtonText: "Yes",
-                cancelButtonText: "Cancel",
-            }, (isConfirm)=>{
-
-                if(!isConfirm) return;
-                this.importedList.splice(index, 1);
-                
-
-            });
-        },
         vsuccess: function (file, response) {
-            // this.alert(response.data);
-            swal(response.msg, "", "success")
+            this.alert(response.msg);
             this.$refs.agent_list_upload_dropzone.removeAllFiles();
             this.$router.push({ name: 'BulkVerficationList' })
         },
         verror: function (file, response) {
-            swal(response.msg, "", "danger")
+            this.alert(response.msg, 'error');
         },
         clearDropzone: function () {
             this.$refs.agent_list_upload_dropzone.removeAllFiles();

@@ -35,12 +35,13 @@
                                 <td>
                                     <div class="d-flex justify-content-left align-items-center"  @click="gotoAgentWiseStudentListPage(item)">
                                         <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1">
+                                            <!-- <div class="avatar  mr-1">
                                                 <img :src="item.accepted_user_image" alt="Avatar" height="32" width="32">
-                                            </div>
+                                            </div> -->
+                                            <b-avatar variant="primary" :text="avatarText(item.agent_name)"></b-avatar>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="app-user-list.html" class="user_name text-truncate">
+                                            <a class="user_name text-truncate">
                                                 <span class="font-weight-bold" v-html="item.agent_name"></span>
                                             </a>
                                             <small class="emp_post text-muted">
@@ -116,7 +117,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination } from 'bootstrap-vue'
+import { BPagination, BAvatar } from 'bootstrap-vue'
 import moment from 'moment'
 
 import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
@@ -125,7 +126,7 @@ export default{
     name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
-        BPagination,
+        BPagination, BAvatar,
         MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
     data:()=>{
@@ -156,6 +157,11 @@ export default{
             } else {
                 return null
             }
+        },
+        avatarText: function (value) {
+            // var str = "Java Script Object Notation";
+            var matches = value.match(/\b(\w)/g); // ['J','S','O','N']
+            return matches.join(''); 
         },
         paginationData (data) {
             this.pagination.currentPage = data.current_page

@@ -93,7 +93,7 @@ export default [
       component: AgentWiseStudentList,
       name: 'AgentWiseStudentList'
     },{
-      path: '/gateway/bulk-verfication-upload',
+      path: '/gateway/bulk-verfication-upload/:id',
       component: BulkVerficationUpload,
       name: 'BulkVerficationUpload'
     },{
