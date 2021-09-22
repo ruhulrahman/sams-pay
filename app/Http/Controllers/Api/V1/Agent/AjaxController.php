@@ -245,9 +245,7 @@ class AjaxController extends Controller
 			}
 
 			return res_msg('Student created successfully!');
-
-		} else if ($name == "mulitiple_agent_file_upload") {
-			info($req->all());
+		} else if ($name == "mulitiple_agent_student_excel_file_import") {
 
 			$validator = Validator::make($req->all(), [
 				'file' => 'required|mimes:xlsx',
@@ -261,15 +259,53 @@ class AjaxController extends Controller
 
 			$file = $req->file('file');
 
+			$agent_student_import = new AgentStudentImport;
+
+			$agent_student_import->import($file);
+
+			$imported_data = $agent_student_import->getImportedRows();
+
+	        $validator = Validator::make($imported_data, [
+	            'data_array'=> 'required|array',
+	            'data_array.*.uni_ref_no' => 'required',
+	            'data_array.*.first_name' => 'required',
+	            'data_array.*.last_name' => 'required',
+	            // 'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
+	            'data_array.*.dob' => 'required|date',
+	            'data_array.*.country_id' => 'required',
+	            'data_array.*.subject' => 'required',
+	        ]);
+
+	        if ($validator->fails()) {
+
+	            $errors = $validator->errors()->all();
+	            return response(['msg' => $errors[0]], 422);
+	        }
 			
-			$agentStudents = new AgentStudentImport;
 
-			$agentStudents->import($file);
+			foreach ($imported_data['data_array'] as $agent_student) {
+				$agent_student_data = model('AgentStudent')::create([
+					'uni_ref_no' => $agent_student['uni_ref_no'],
+					'first_name' => $agent_student['first_name'],
+					'last_name' => $agent_student['last_name'],
+					'dob' => $agent_student['dob'],
+					'country_id' => $agent_student['country_id'],
+					'subject' => $agent_student['subject'],
+					'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
 
-			// info($agentStudents->getImportedRows());
+			act_log([
+				'code'=>'agent_student_addition',
+				'model'=>$agent_student_data,
+				'action'=>'Add',
+				'subject'=> count($imported_data['data_array']).' Agent student added successfully!.',
+				'user'=>$auth_user,
+			]);
 
-			return res_msg('Excel file imported successfully!', 201, [
-				'imported_list' => $agentStudents->getImportedRows(),
+			return res_msg('Agent student Excel file imported successfully!', 201, [
+				'success' => true,
 			]);
 
 		} else if ($name == "update_agency_general_data") {

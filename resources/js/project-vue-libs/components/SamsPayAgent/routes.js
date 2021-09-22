@@ -16,7 +16,7 @@ export default [
       path: '/dashboard',
       component: Dashboard
     },{
-      path: '/sign-up',
+      path: '/sign-up/:signup_token',
       component: AgentSignup,
       name: 'AgentSignup'
     },{

@@ -8,13 +8,19 @@ class AgentStudent extends Model{
 
     protected $guarded=['id'];
 
-   public function country()
-   {
-      return $this->belongsTo(Country::class, 'country_id', 'id');
-   }
-   public function course_level_data()
-   {
-      return $this->belongsTo(CourseLevel::class, 'course_level_id', 'id');
-   }
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_id', 'id');
+    }
+    
+    public function course_level_data()
+    {
+        return $this->belongsTo(CourseLevel::class, 'course_level_id', 'id');
+    }
+            
+    public function added_by()
+    {
+        return $this->belongsTo(User::class, 'added_by');
+    }
     
 }
