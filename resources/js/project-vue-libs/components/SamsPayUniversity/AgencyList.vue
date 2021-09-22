@@ -122,11 +122,11 @@
                                             <a class="dropdown-item" href="javascript:void(0);">Approved</a>
                                         </div>
                                     </div> -->
-                                    <b-dropdown size="sm" :text="agent_status(item).label" :variant="agent_status(item).btn_color">
+                                    <!-- <b-dropdown size="sm" :text="agent_status(item).label" :variant="agent_status(item).btn_color">
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in list.agent_statuses" :key="dropdown.id" v-on:click="agent_status_update_confirmation(item.id, dropdown.id)" :disabled="item.status==dropdown.id">
                                             <span :class="dropdown.text_color" v-html="dropdown.label"></span>                                            
                                         </b-dropdown-item>
-                                    </b-dropdown>
+                                    </b-dropdown> -->
                                 </td>
                                 <td>
                                     <!-- <div class="custom-control custom-checkbox">
@@ -192,7 +192,8 @@
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
-import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
+// import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
+import { BModal, BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 
 import {MailIcon} from 'vue-feather-icons';
@@ -202,8 +203,8 @@ export default{
     components:{
         MainLayout,
         BModal,
-        BDropdown,
-        BDropdownItem,
+        // BDropdown,
+        // BDropdownItem,
         BPagination,
         MailIcon,
         Treeselect
