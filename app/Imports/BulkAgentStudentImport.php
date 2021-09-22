@@ -22,45 +22,13 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
+    private $imported_list = [];
+
     public function model(array $row)
     {
         $now = now()->toDateTimeString();
 
-        // DB::table('users')->insert[
-        //     'agent_ref_no' => $row['agent_ref_no'],
-        //     'first_name' => $row['first_name'],
-        //     'last_name' => $row['last_name'],
-        //     'start_date' => $row['start_date'],
-        //     'uni_ref_no' => $row['uni_ref_no'],
-        //     'intake_id' => 1,
-        //     'uni_id' => 1,
-        //     'created_at' => $now,
-        //     'added_by' => 1,
-        // ];
-
-        $validate_data = [
-            'data_array'=> $row
-        ];
-        info($validate_data);
-        $validator = \Validator::make($validate_data, [
-            'data_array'=> 'array',
-            'data_array.*.agent_ref_no' => 'required',
-            'data_array.*.first_name' => 'required',
-            'data_array.*.last_name' => 'required',
-            'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
-            'data_array.*.uni_ref_no' => 'required',
-        ]);
-
-        if ($validator->fails()) {
-
-            $errors = $validator->errors()->all();
-            // return response(['msg' => $errors[0]], 422);
-
-            throw new \Exception($errors[0]);
-        }
-
-        DB::table('bulk_agent_students')->insert(
-             array(
+        $insertArray = [
                 'agent_ref_no' => $row['agent_ref_no'],
                 'first_name' => $row['first_name'],
                 'last_name' => $row['last_name'],
@@ -70,11 +38,16 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
                 'uni_id' => 1,
                 'created_at' => $now,
                 'added_by' => 1,
-             )
-        );
-        // return new BulkAgentStudent($insertArray);
+        ];
+        array_push($this->imported_list, $insertArray);
     }
 
+    public function export_data(){
+
+        return [
+            'data_array'=> $this->imported_list;
+        ];
+    }
     public function onError(\Throwable $e)
     {
         return res_msg('Excel file import failed!', 403);

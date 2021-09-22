@@ -689,11 +689,27 @@ class AjaxController extends Controller
 			// Excel::import(new BulkAgentStudentImport, $file);
 
 			$bulk_agent_student_import = new BulkAgentStudentImport;
-			try{
-				$bulk_agent_student_import->import($file);
-			}catch(\Exception $ex){
-				return res_msg($ex->getMessage(), 403);
-			}
+
+			$bulk_agent_student_import->import($file);
+
+			$list_info = model('AgentStudentList')::find($req->list_id);
+
+	        $validator = \Validator::make($bulk_agent_student_import->export_data($list_info, $auth_user), [
+	            'data_array'=> 'array',
+	            'data_array.*.agent_ref_no' => 'required',
+	            'data_array.*.first_name' => 'required',
+	            'data_array.*.last_name' => 'required',
+	            'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
+	            'data_array.*.uni_ref_no' => 'required',
+	        ]);
+
+	        if ($validator->fails()) {
+
+	            $errors = $validator->errors()->all();
+	            // return response(['msg' => $errors[0]], 422);
+
+	            throw new \Exception($errors[0]);
+	        }
 
 			return res_msg('Excel file imported successfully!', 201, [
 				'success' => true,
