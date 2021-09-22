@@ -694,6 +694,12 @@ class AjaxController extends Controller
 
 			$list_info = model('AgentStudentList')::find($req->list_id);
 
+			$insert_data = $bulk_agent_student_import->export_data($list_info, $auth_user);
+
+			info($insert_data);
+
+			return res_msg('Excel file imported successfully!', 403);
+
 	        $validator = \Validator::make($bulk_agent_student_import->export_data($list_info, $auth_user), [
 	            'data_array'=> 'array',
 	            'data_array.*.agent_ref_no' => 'required',
@@ -706,9 +712,7 @@ class AjaxController extends Controller
 	        if ($validator->fails()) {
 
 	            $errors = $validator->errors()->all();
-	            // return response(['msg' => $errors[0]], 422);
-
-	            throw new \Exception($errors[0]);
+	            return response(['msg' => $errors[0]], 422);
 	        }
 
 			return res_msg('Excel file imported successfully!', 201, [

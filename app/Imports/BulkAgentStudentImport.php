@@ -42,7 +42,16 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
         array_push($this->imported_list, $insertArray);
     }
 
-    public function export_data(){
+    public function export_data($list_info, $auth_user){
+
+        foreach($this->imported_list as $row){
+
+            $row['intake_id']= $list_info->intake_id,
+            $row['uni_id']= $auth_user->institute_id,
+            $row['added_by']= $auth_user->id,
+
+        }
+
 
         return [
             'data_array'=> $this->imported_list;
