@@ -143,11 +143,13 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "delete_intake_data") {
+
 			$list = model('UniversityIntake')::find($req->id)->delete();
 
 			return res_msg('University intake data deleted successfully', 200, [
 				'list' => $list
 			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

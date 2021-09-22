@@ -1,7 +1,7 @@
 <template>
 <section class="login">
     <!-- BEGIN: Content-->
-    <div class="app-content content ">
+    <div class="app-content content wait_me">
         <div class="content-overlay"></div>
         <div class="header-navbar-shadow"></div>
         <div class="content-wrapper">
@@ -133,11 +133,29 @@ export default{
             ref.form.agent.email = '';
             ref.form.agent.password = '';
             ref.form.agent.confirm_password = '';
-        }
+        },
+        getDataByToken: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.wait_me');
+                const params = Object.assign({}, { signup_token: this.$route.params.signup_token })
+                var res = await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
+                ref.alert(res.msg);
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me', 'hide');
+            }
+        },
     },
     mounted: function(){
         var jq=this.jq();
         jq('body').addClass('blank-page');
+        this.getDataByToken()
     },
     created () {
         this.setup_urls();
