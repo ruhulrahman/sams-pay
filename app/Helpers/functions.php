@@ -757,26 +757,36 @@ function act_log(Array $args){
 }
 function validate_ajax(array $rules, array $msg=[]){
 
-        $validator=\Validator::make(request()->all(), $rules, $msg);
+	$validator=\Validator::make(request()->all(), $rules, $msg);
 
-        if($validator->fails()){
+	if($validator->fails()){
 
-            $errors=$validator->errors()->all();
+		$errors=$validator->errors()->all();
 
-            $result=[
-            	'error'=>TRUE,
-            	'msg'=>response(['msg'=>$errors[0]], 422)
-            ];            
+		$result=[
+			'error'=>TRUE,
+			'msg'=>response(['msg'=>$errors[0]], 422)
+		];            
 
-        }else{
+	}else{
 
-	        $result=[
-	        	'error'=>FALSE,
-	        	'msg'=>NULL
-	        ];
-
-        }
-
-        return (Object) $result;
+		$result=[
+			'error'=>FALSE,
+			'msg'=>NULL
+		];
 
 	}
+
+	return (Object) $result;
+	
+
+}
+
+function name_initials($name){
+
+    $nameParts=explode(' ', trim($name));
+    $firstName=array_shift($nameParts);
+    $lastName=array_pop($nameParts);
+	return strtoupper(mb_substr($firstName, 0, 1) . mb_substr($lastName, 0, 1));
+
+}
