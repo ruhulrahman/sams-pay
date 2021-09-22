@@ -76,7 +76,7 @@ function nf($value, $decimal=2){
 
 function flag_url($code, $size='1x1'){
 	//alt size 4x3
-	return asset("assets/img/flags/{$size}/".strtolower($code).".svg");
+	return asset("static/flags/{$size}/".strtolower($code).".svg");
 }
 
 function die_log($value){

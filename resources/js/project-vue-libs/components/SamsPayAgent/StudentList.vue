@@ -62,7 +62,7 @@
                                         </div>
                                         <div class="avatar-wrapper">
                                             <div class="avatar  mr-1">
-                                                <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32">
+                                                <img :src="url(item.flag_url)" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
