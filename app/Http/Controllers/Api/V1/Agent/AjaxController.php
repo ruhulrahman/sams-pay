@@ -51,39 +51,53 @@ class AjaxController extends Controller
 			return res_msg('University users data list', 200, [
 				'usersList' => model('User')::where('user_type', 'university')->select('id', 'name')->get()
 			]);
+
 		} else if ($name == "get_student_list") {
 
-			// $per_page=3;
-	  //       $current_page=1;
+			/* $per_page=3;
+	        $current_page=1;
 
-	  //       if(request()->query('page')) $current_page=(int) request()->query('page');
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
 
-	  //       if($current_page > 1) $skip=$per_page*($current_page-1);
-	  //       else $skip=0;
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
 
-	  //       $qb=model('AgentStudent')::with('country','course_level_data');
+	        $qb=model('AgentStudent')::with('country','course_level_data');
 
-			// if($req->country_id){
-			// 	$qb->where('country_id', $req->country_id);
-			// }
+			if($req->country_id){
+				$qb->where('country_id', $req->country_id);
+			}
 
-			// if($req->name){
-			// 	$qb->where('first_name', 'like', '%'.$req->name.'%');
-			// }
+			if($req->name){
+				$qb->where('first_name', 'like', '%'.$req->name.'%');
+			}
 
-	  //       $total_row=(clone $qb)->count();
-	  //       $qbd=$qb->skip($skip)->take($per_page)->get();
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
-	  //       $result=[];
+	        $result=[];
 
-	  //       return laravel_paginate_array(
-	  //           $total_row,
-	  //           $per_page,
-	  //           $current_page,
-	  //           $qbd->toArray()
-	  //       );
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $qbd->toArray()
+	        ); */
 
 			$studentList=model('AgentStudent')::with('country','course_level_data')->get();
+
+			foreach($studentList as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				
+			}
+
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
 			]);
@@ -139,8 +153,7 @@ class AjaxController extends Controller
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 
-	public function post(Request $req, $name)
-	{
+	public function post(Request $req, $name){
 
 		$auth_user = $req->user();
 		$carbon = new Carbon;
