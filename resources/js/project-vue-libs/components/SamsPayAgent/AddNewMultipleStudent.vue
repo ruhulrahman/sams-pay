@@ -66,18 +66,9 @@
                                                     <th>Uni Ref No</th>
                                                     <th>First Name</th>
                                                     <th>Last Name</th>
-                                                    <th>Email</th>
-                                                    <th>Mobile</th>
                                                     <th>DOB</th>
-                                                    <th>Gender</th>
                                                     <th>Nationality</th>
-                                                    <th>Passport No</th>
-                                                    <th>Intake</th>
-                                                    <th>Course Level</th>
                                                     <th>Subject Name</th>
-                                                    <th>Tuition fee</th>
-                                                    <th>Progression</th>
-                                                    <th>Commission Type</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -86,21 +77,13 @@
                                                     <td v-html="item.uni_ref_no"></td>
                                                     <td v-html="item.first_name"></td>
                                                     <td v-html="item.last_name"></td>
-                                                    <td>
+                                                    <!-- <td>
                                                         <span v-html="item.email"></span>
                                                         <i v-if="item.duplicate_item == 1" title="This email already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
-                                                    </td>
-                                                    <td v-html="item.mobile"></td>
+                                                    </td> -->
                                                     <td v-html="item.dob"></td>
-                                                    <td v-html="item.gender"></td>
                                                     <td v-html="item.nationality_id"></td>
-                                                    <td v-html="item.passport_no"></td>
-                                                    <td v-html="item.intake_id"></td>
-                                                    <td v-html="item.course_level_id"></td>
-                                                    <td v-html="item.subject_name"></td>
-                                                    <td v-html="item.tuition_fee"></td>
-                                                    <td v-html="item.progression"></td>
-                                                    <td v-html="item.commission_type"></td>
+                                                    <td v-html="item.subject"></td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
                                                             <i title="Delete" class="fa fa-trash" aria-hidden="true"></i>
@@ -184,10 +167,10 @@ export default{
             });
         },
         vsuccess: function (file, response) {
-            swal(response.msg, "", "success")
+            // swal(response.msg, "", "success")
             this.importedList = response.data.imported_list;
             this.$refs.agent_list_upload_dropzone.removeAllFiles();
-            this.$router.push({ name: 'StudentList' })
+            this.excelFileImported = true
         },
         verror: function (file, response) {
             swal(response.msg, "", "danger")
@@ -201,11 +184,12 @@ export default{
             var jq=ref.jq();
             try{
                 var formData = {
-                    agents: data
+                    agent_students: data
                 }
                 ref.wait_me('.wait_me_to_process');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/add_student'), formData);
+                var res = await jq.post(ref.url('api/v1/agent/ajax/mulitiple_agent_student_store'), formData);
                 ref.alert(res.msg);
+                this.$router.push({ name: 'StudentList' })
                 this.excelFileImported = false
 
             } catch (err) {

@@ -232,69 +232,6 @@ class AjaxController extends Controller
 			}
 
 			return res_msg('Student created successfully!');
-		} else if ($name == "mulitiple_agent_student_excel_file_import") {
-
-			$validator = Validator::make($req->all(), [
-				'file' => 'required|mimes:xlsx',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			$file = $req->file('file');
-
-			$agent_student_import = new AgentStudentImport;
-
-			$agent_student_import->import($file);
-
-			$imported_data = $agent_student_import->getImportedRows();
-
-	        $validator = Validator::make($imported_data, [
-	            'data_array'=> 'required|array',
-	            'data_array.*.uni_ref_no' => 'required',
-	            'data_array.*.first_name' => 'required',
-	            'data_array.*.last_name' => 'required',
-	            // 'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
-	            'data_array.*.dob' => 'required|date',
-	            'data_array.*.country_id' => 'required',
-	            'data_array.*.subject' => 'required',
-	        ]);
-
-	        if ($validator->fails()) {
-
-	            $errors = $validator->errors()->all();
-	            return response(['msg' => $errors[0]], 422);
-	        }
-			
-
-			foreach ($imported_data['data_array'] as $agent_student) {
-				$agent_student_data = model('AgentStudent')::create([
-					'uni_ref_no' => $agent_student['uni_ref_no'],
-					'first_name' => $agent_student['first_name'],
-					'last_name' => $agent_student['last_name'],
-					'dob' => $agent_student['dob'],
-					'country_id' => $agent_student['country_id'],
-					'subject' => $agent_student['subject'],
-					'added_by' => $auth_user->id,
-					'created_at' => $carbon->now()
-				]);
-			}
-
-			act_log([
-				'code'=>'agent_student_addition',
-				'model'=>$agent_student_data,
-				'action'=>'Add',
-				'subject'=> count($imported_data['data_array']).' Agent student added successfully!.',
-				'user'=>$auth_user,
-			]);
-
-			return res_msg('Agent student Excel file imported successfully!', 201, [
-				'success' => true,
-			]);
-
 		} else if ($name == "update_agency_general_data") {
 			$validator = \Validator::make($req->all(), [
 				'company_name' => 'required',
@@ -549,6 +486,62 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent status updated successfully!.');
+
+		} else if ($name == "mulitiple_agent_student_excel_file_import") {
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			$agent_student_import = new AgentStudentImport;
+
+			$agent_student_import->import($file);
+
+			return res_msg('Agent student Excel file imported successfully!', 201, [
+				'success' => true,
+				'imported_list' => $agent_student_import->getImportedRows(),
+			]);
+
+		} else if ($name == "mulitiple_agent_student_store") {
+
+	        $validator = Validator::make($req->all(), [
+	            'agent_students'=> 'required|array',
+	            'agent_students.*.uni_ref_no' => 'required',
+	            'agent_students.*.first_name' => 'required',
+	            'agent_students.*.last_name' => 'required',
+	            'agent_students.*.dob' => 'required|date',
+	            'agent_students.*.country_id' => 'required',
+	            'agent_students.*.subject' => 'required',
+	        ]);
+
+	        if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			foreach ($req->agent_students as $item) {
+				model('AgentStudent')::create([
+					'uni_ref_no' => $item['uni_ref_no'],
+					'first_name' => $item['first_name'],
+					'last_name' => $item['last_name'],
+					'dob' => $item['dob'],
+					'country_id' => $item['country_id'],
+					'subject' => $item['subject'],
+					'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Agent created successfully!');
 
 		}
 

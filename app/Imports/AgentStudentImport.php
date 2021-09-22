@@ -36,6 +36,7 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
             'dob' => $now->parse($row['dob'])->toDateTimeString(),
             'country_id' => $country->id,
             'subject' => $row['subject'],
+            'country_name' => $country->name,
         ];
 
         array_push($this->imported_list, $insertArray);
@@ -43,9 +44,7 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
 
     public function getImportedRows()
     {
-        return [
-            'data_array'=> $this->imported_list
-        ];
+        return $this->imported_list;
     }
 
     public function onError(\Throwable $e)
