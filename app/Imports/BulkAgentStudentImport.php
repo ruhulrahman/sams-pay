@@ -54,7 +54,7 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
 
 
         return [
-            'data_array'=> $this->imported_list;
+            'data_array'=> $this->imported_list
         ];
     }
     public function onError(\Throwable $e)
