@@ -550,6 +550,7 @@ class AjaxController extends Controller
 					'country_id' => $item['country_id'],
 					'subject' => $item['subject'],
 					'added_by' => $auth_user->id,
+					'agent_company_id' => $auth_user->institute_id,
 					'created_at' => $carbon->now()
 				]);
 			}

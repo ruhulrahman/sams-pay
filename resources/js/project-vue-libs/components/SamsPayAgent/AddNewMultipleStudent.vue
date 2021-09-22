@@ -63,12 +63,14 @@
                                         <table class="table table-hover">
                                             <thead>
                                                 <tr>
+                                                    <th>#</th>
                                                     <th>Uni Ref No</th>
                                                     <th>First Name</th>
                                                     <th>Last Name</th>
                                                     <th>DOB</th>
                                                     <th>Nationality</th>
                                                     <th>Subject Name</th>
+                                                    <th>Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -81,8 +83,8 @@
                                                         <span v-html="item.email"></span>
                                                         <i v-if="item.duplicate_item == 1" title="This email already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
                                                     </td> -->
-                                                    <td v-html="item.dob"></td>
-                                                    <td v-html="item.nationality_id"></td>
+                                                    <td v-html="dDate(item.dob)"></td>
+                                                    <td v-html="item.nationality"></td>
                                                     <td v-html="item.subject"></td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">

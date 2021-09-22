@@ -37,6 +37,7 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
             'country_id' => $country->id,
             'subject' => $row['subject'],
             'country_name' => $country->name,
+            'nationality' => $country->citizenship,
         ];
 
         array_push($this->imported_list, $insertArray);
