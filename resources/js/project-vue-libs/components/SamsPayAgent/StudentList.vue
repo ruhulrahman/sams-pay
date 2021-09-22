@@ -79,7 +79,7 @@
                                 <td>
                                     <span class="text-truncate align-middle"><span v-html="item.subject"></span><br>
                                         <small class="emp_post text-muted">
-                                            <span v-html="item.course_level_data.name"></span> ★ <span>July 2021</span></small>
+                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')"></span> ★ <span>July 2021</span></small>
                                     </span>
                                 </td>
                                 <td>
