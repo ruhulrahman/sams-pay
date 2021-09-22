@@ -88,13 +88,13 @@ class AjaxController extends Controller
 
 			foreach($studentList as $student){
 
-				$flag_url=NULL;
+				$country_code=NULL;
 
 				if(cn($student, 'country.iso_3166_2', NULL)){
-					$flag_url=$student->country->iso_3166_2;
+					$country_code=$student->country->iso_3166_2;
 				}
 
-				$student->flag_url=$flag_url;
+				$student->flag_url=flag_url($country_code);
 				
 			}
 
