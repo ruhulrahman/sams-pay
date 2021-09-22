@@ -116,8 +116,8 @@
                                                     <button v-if="index==0" v-on:click="add_student_form_row(index)" type="button" class="btn btn-primary btn-sm btn-block">
                                                         <plus-icon size="1.5x" class="custom-class"></plus-icon>
                                                     </button>
-                                                    <button v-else v-on:click="remove_student_form_row(index)" type="button" class="btn btn-danger btn-sm" style="height:30px;width: 30px;margin-top: -1px;">
-
+                                                    <button v-else v-on:click="remove_student_form_row(index)" type="button" class="btn btn-danger btn-sm btn-block">
+                                                        <x-icon size="1.5x" class="custom-class"></x-icon>
                                                     </button>                                 
                                                 </td>
                                             </tr>                                               
@@ -148,7 +148,7 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 import flatPickr from 'vue-flatpickr-component';
-import { PlusIcon } from 'vue-feather-icons'
+import { PlusIcon, XIcon } from 'vue-feather-icons'
 
 export default{
     name: 'AddStudent',
@@ -156,10 +156,14 @@ export default{
         MainLayout,
         Treeselect,
         flatPickr,
-        PlusIcon
+        PlusIcon, XIcon
     },
     data:()=>{
         return {
+            list:{
+                countries:[],
+                course_levels:[]
+            },
             saveData: true,
             configs: {
                 flatpickr: {
@@ -207,8 +211,25 @@ export default{
     },
     created () {
         this.setup_urls();
+        this.init_data();
     },
     methods:{
+        init_data: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/agent/ajax/auth_user_info');
+
+            try{
+                var res=await jq.get(url);
+                ref.list.countries=res.data.countries;
+                ref.list.course_levels=res.data.course_level;
+                console.log(res.data);
+            }catch(err){
+                res.msg(res.err_msg(err));
+            }
+
+        },
         student_form_row: ()=>{
             return {
                 uni_ref_no: '',
@@ -295,22 +316,22 @@ export default{
         },
     },
     computed:{
-        store_countries: function(){
+        /* store_countries: function(){
             return this.$store.state.site.countries
-        },
+        }, */
         treeselect_countries: function(){
-            return this.store_countries.map(each=>{
+            return this.list.countries.map(each=>{
                 return {
                     id: each.id,
                     label: each.name
                 }
             });
-        },
+        },/* ,
         store_course_levels: function(){
             return this.$store.state.site.course_levels
-        },
+        }, */
         treeselect_course_levels: function(){
-            return this.store_course_levels.map(each=>{
+            return this.list.course_levels.map(each=>{
                 return {
                     id: each.id,
                     label: each.name
