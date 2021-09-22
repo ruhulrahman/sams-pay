@@ -844,6 +844,11 @@ class AjaxController extends Controller
 			//return res_msg('Working...', 403);
 
 			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+			$message_stream=env('BATCH_MESSAGE_STREAM', NULL);
+
+			if(empty($message_stream)){
+				return res_msg('Batch email message stream id is missing.', 403);
+			}
 
 			if(empty($batchmail_api_token)){
 			  return res_msg('Batch email api credential is missing.', 403);
@@ -912,7 +917,7 @@ class AjaxController extends Controller
 				  'Subject'=>$subject,
 				  'HtmlBody'=>$html_body,
 				  'From'=>$mail_from,
-				  'MessageStream'=>'batch-email'
+				  'MessageStream'=>$message_stream
 				]);
 	  
 			}

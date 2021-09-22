@@ -114,14 +114,10 @@ export default {
         });
 
         ref.$store.commit('siteInfo', {
-          key: 'uni_user',
-          val: res.data.auth_user.uni_user
-        });
-
-        ref.$store.commit('siteInfo', {
           key: 'countries',
           val: res.data.countries
         });
+        
         ref.$store.commit('siteInfo', {
           key: 'course_levels',
           val: res.data.course_level

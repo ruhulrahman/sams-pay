@@ -20,10 +20,12 @@
         
         <div class="row">
             <div class="col-12">
-                <div class="card" style="overflow: hidden;overflow-x: scroll">
+                <div class="card">
+
                     <div class="card-header">
                         <h4 class="card-title">Multiple Column</h4>
                     </div>
+
                     <div class="card-body card-body-add-student">
                         <form class="form">
                             <div class="row">
@@ -31,42 +33,42 @@
                                     <table class="table table-striped table-bordered"  id="dynamicTable">
                                         <thead class="bg-primary">
                                             <tr>
-                                                <th>Uni Ref No</th>
-                                                <th>First Name</th>
-                                                <th>Last Name</th>
-                                                <th>Email</th>
-                                                <th>Mobile</th>
-                                                <th>DOB</th>
-                                                <th>Gender</th>
-                                                <th>Nationality</th>
-                                                <th>Passport No</th>
-                                                <th>Intake</th>
-                                                <th>Course Level</th>
-                                                <th>Subject Name</th>
-                                                <th>Tuition fee</th>
-                                                <th>Progression</th>
-                                                <th>Commission Type</th>
-                                                <th style="width: 34px;"></th>
+                                                <th width="6%">Uni Ref No</th>
+                                                <th width="7%">Given Name</th>
+                                                <th width="7%">Family Name</th>
+                                                <!-- <th>Email</th>
+                                                <th>Mobile</th> -->
+                                                <th width="5%">DOB</th>
+                                                <!-- <th>Gender</th> -->
+                                                <th width="8%">Nationality</th>
+                                                <!-- <th>Passport No</th> -->
+                                                <th width="6%">Intake</th>
+                                                <th width="7%">Course Level</th>
+                                                <th width="8%">Subject Name</th>
+                                                <!-- <th>Tuition fee</th>
+                                                <th>Progression</th> -->
+                                                <th width="8%">Commission Type</th>
+                                                <th width="3%"></th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr v-for="(row, index) in form.students" :key="index">
-                                                <td>
+                                                <td width="6%">
                                                     <input type="text" id="uni_ref_no" class="form-control form-control-sm" v-model="row.uni_ref_no"/>
                                                 </td> 
-                                                <td>
+                                                <td width="7%">
                                                     <input type="text" id="first_name" class="form-control form-control-sm" v-model="row.first_name"/>
                                                 </td>                                                      
-                                                <td>
+                                                <td width="7%">
                                                     <input type="text" id="last_name" class="form-control form-control-sm" v-model="row.last_name"/>
                                                 </td> 
-                                                <td>
+                                                <!-- <td>
                                                     <input type="text" id="email" class="form-control form-control-sm" v-model="row.email"/>
                                                 </td>                            
                                                 <td>
                                                     <input type="text" id="mobile" class="form-control form-control-sm flatpickr-basic" v-model="row.mobile"/>
-                                                </td>  
-                                                <td>
+                                                </td>   -->
+                                                <td width="5%">
                                                     <flat-pickr
                                                         id="dob"
                                                         v-model="row.dob"
@@ -74,30 +76,30 @@
                                                         class="form-control form-control-sm"
                                                         placeholder="DOB"/>
                                                 </td>                                            
-                                                <td>
+                                                <!-- <td>
                                                     <select class="form-control form-control-sm" id="gender" v-model="row.gender">
                                                         <option hidden=""></option>
                                                         <option value="Male">Male</option>
                                                         <option value="Female">Female</option>
                                                         <option value="Other">Other</option>
                                                     </select>
-                                                </td>                                                    
-                                                <td>
+                                                </td>-->
+                                                <td width="8%">
                                                     <treeselect v-model="row.nationality_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
                                                 </td>                                                  
-                                                <td>
+                                                <!-- <td>
                                                     <input type="text" id="passport_no" class="form-control form-control-sm" v-model="row.passport_no"/>
-                                                </td>                                                
-                                                <td>
+                                                </td>-->
+                                                <td width="6%">
                                                     <treeselect v-model="row.intake_id" :options="intake_lists" placeholder="Select Status" id="intake_id" autocomplete="off"/>
                                                 </td>                                                             
-                                                <td>
-                                                    <treeselect v-model="row.course_level_id" :options="treeselect_course_levels" placeholder="Select Country" autocomplete="off"/>
+                                                <td width="7%">
+                                                    <treeselect v-model="row.course_level_id" :options="treeselect_course_levels" placeholder="Select Course" autocomplete="off"/>
                                                 </td>                                                    
-                                                <td>
+                                                <td width="8%">
                                                     <input type="text" id="subject_name" class="form-control form-control-sm" v-model="row.subject_name"/>
                                                 </td>                                                    
-                                                <td>
+                                                <!-- <td>
                                                     <input type="text" id="tuition_fee" class="form-control form-control-sm" v-model="row.tuition_fee"/>
                                                 </td>                                                             
                                                 <td>
@@ -106,14 +108,16 @@
                                                         <option value="1">Yes</option>
                                                         <option value="0">No</option>
                                                     </select>
-                                                </td>                                                    
-                                                <td>
+                                                </td>-->
+                                                <td width="8%">
                                                     <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/>
                                                 </td>                              
-                                                <td  style="width: 34px;">
-                                                    <button v-if="index==0" v-on:click="add_student_form_row(index)" type="button" class="btn btn-primary btn-sm" style="height:30px;width: 30px;margin-top: -1px;">+
+                                                <td class="text-center" width="3%">
+                                                    <button v-if="index==0" v-on:click="add_student_form_row(index)" type="button" class="btn btn-primary btn-sm btn-block">
+                                                        <plus-icon size="1.5x" class="custom-class"></plus-icon>
                                                     </button>
-                                                    <button v-else v-on:click="remove_student_form_row(index)" type="button" class="btn btn-danger btn-sm" style="height:30px;width: 30px;margin-top: -1px;">x
+                                                    <button v-else v-on:click="remove_student_form_row(index)" type="button" class="btn btn-danger btn-sm" style="height:30px;width: 30px;margin-top: -1px;">
+
                                                     </button>                                 
                                                 </td>
                                             </tr>                                               
@@ -123,6 +127,7 @@
                             </div>
                         </form>
                     </div>
+
                 </div>
                 <div class="card">
                     <div class="col-12 mt-2  mb-2">
@@ -131,6 +136,7 @@
                 </div>
             </div>
         </div>
+
     </main-layout>
 </section>
 </template>
@@ -142,13 +148,15 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 import flatPickr from 'vue-flatpickr-component';
+import { PlusIcon } from 'vue-feather-icons'
 
 export default{
     name: 'AddStudent',
     components:{
         MainLayout,
         Treeselect,
-        flatPickr
+        flatPickr,
+        PlusIcon
     },
     data:()=>{
         return {
@@ -255,10 +263,12 @@ export default{
                 }
                 ref.wait_me('.new-agent-form');
                 var res = await jq.post(ref.url('api/v1/agent/ajax/add_student'), formData);
-                ref.alert(res.msg);
-                // ref.form.agents = this.row
-                this.$router.push('/student-list')
-                this.student_form_row()
+                ref.alert(res.msg, 'success', ()=>{
+                    ref.$router.push('/student-list')
+                });
+                
+                this.student_form_row();
+
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -317,11 +327,11 @@ export default{
 
 <style>
     .card-body-add-student{
-      width: 2600px;
+      /* width: 2600px; */
       /*height: 500px;*/
-      overflow-x: hidden;
+      /* overflow-x: hidden; */
       /*overflow-y: scroll;*/
-      padding-bottom: 0rem;
+      /* padding-bottom: 0rem; */
     }
 
     .gridtable tbody{
