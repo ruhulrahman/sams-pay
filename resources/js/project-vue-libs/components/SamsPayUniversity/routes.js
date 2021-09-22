@@ -21,6 +21,8 @@ import Commission from './Settings/Commission.vue';
 import AllApplication from './Gateway/AllApplication.vue';
 import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
+import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
+import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 
 export default [
     { 
@@ -90,6 +92,14 @@ export default [
       path: '/gateway/agent-wise-student-list/:id',
       component: AgentWiseStudentList,
       name: 'AgentWiseStudentList'
+    },{
+      path: '/gateway/bulk-verfication-upload/:id',
+      component: BulkVerficationUpload,
+      name: 'BulkVerficationUpload'
+    },{
+      path: '/gateway/bulk-verfication-list',
+      component: BulkVerficationList,
+      name: 'BulkVerficationList'
     },{
       path: '/settings/statuses',
       component: SettingsStatuses,

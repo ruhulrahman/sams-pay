@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
+use App\Imports\BulkAgentStudentImport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 
@@ -408,6 +409,14 @@ class AjaxController extends Controller
 			return res_msg('University commission type', 200, [
 				'list' => $result
 			]);
+		}else if ($name == "get_bulk_agent_student_list") {
+			
+
+			$list = model('BulkAgentStudent')::orderBy('id', 'DESC')->get();
+
+			return res_msg('Bulk agent student list', 200, [
+				'list' => $list
+			]);
 		}
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
@@ -638,7 +647,6 @@ class AjaxController extends Controller
 			return res_msg('Agent created successfully!');
 
 		} else if ($name == "mulitiple_agent_file_upload") {
-			info($req->all());
 
 			$validator = Validator::make($req->all(), [
 				'file' => 'required|mimes:xlsx',
@@ -661,6 +669,34 @@ class AjaxController extends Controller
 
 			return res_msg('Excel file imported successfully!', 201, [
 				'imported_list' => $agentCompanies->getImportedRows(),
+			]);
+
+		} else if ($name == "bulk_agent_student_file_upload") {
+			info($req->all());
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			// Excel::import(new BulkAgentStudentImport, $file);
+
+			$bulk_agent_student_import = new BulkAgentStudentImport;
+			try{
+				$bulk_agent_student_import->import($file);
+			}catch(\Exception $ex){
+				return res_msg($ex->getMessage(), 403);
+			}
+
+			return res_msg('Excel file imported successfully!', 201, [
+				'success' => true,
 			]);
 
 		} else if ($name == "add_university_course_level") {
