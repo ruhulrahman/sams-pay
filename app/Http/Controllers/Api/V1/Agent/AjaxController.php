@@ -87,6 +87,7 @@ class AjaxController extends Controller
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
 			]);
+
 		} else if ($name == "get_agency_list") {
 			$agencyList = model('AgentCompany')::with('country', 'supervisor.user')->get();
 
@@ -144,157 +145,43 @@ class AjaxController extends Controller
 		$auth_user = $req->user();
 		$carbon = new Carbon;
 
-		if ($name == "add_region") {
-			$validator = \Validator::make(
-				$req->all(),
-				[
-					'title' => 'required|unique:regions',
-					'country_ids' => 'required|array',
-				],
-				[
-					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
-				]
-			);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			$region = model('Region')::create([
-				'title' => $req->title,
-				'added_by' => $auth_user->id,
-				'created_at' => $carbon->now()
-			]);
-
-			foreach ($req->country_ids as $country_id) {
-				model('RegionsCountry')::create([
-					'region_id' => $region->id,
-					'country_id' => $country_id,
-					'added_by' => $auth_user->id,
-					'created_at' => $carbon->now()
-				]);
-			}
-
-			return res_msg('Region created successfully!');
-		} else if ($name == "update_region") {
-			$validator = \Validator::make(
-				$req->all(),
-				[
-					'title' => 'required',
-					// 'title'=>'required|unique:regions',
-					'country_ids' => 'required|array',
-				],
-				[
-					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
-				]
-			);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			$region = model('Region')::find($req->id);
-			$region->update([
-				'title' => $req->title,
-				'added_by' => $auth_user->id,
-				'updated_at' => $carbon->now()
-			]);
-
-			model('RegionsCountry')::where('region_id', $req->id)->delete();
-
-			foreach ($req->country_ids as $country_id) {
-				model('RegionsCountry')::create([
-					'region_id' => $region->id,
-					'country_id' => $country_id,
-					'added_by' => $auth_user->id,
-					'created_at' => $carbon->now()
-				]);
-			}
-
-			return res_msg('Region updated successfully!');
-		} else if ($name == "add_regional_supervisor") {
-			$validator = \Validator::make($req->all(), [
-				'region_id' => 'required',
-				'uni_user_id' => 'required',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			model('RegionalSupervisorSetting')::create([
-				'region_id' => $req->region_id,
-				'uni_user_id' => $req->uni_user_id,
-				'added_by' => $auth_user->id,
-				'created_at' => $carbon->now()
-			]);
-
-			return res_msg('Regional Supervisor created successfully!');
-		} else if ($name == "update_regional_supervisor") {
-			$validator = \Validator::make($req->all(), [
-				'region_id' => 'required',
-				'uni_user_id' => 'required',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->id);
-
-			$RegionalSupervisorSetting->update([
-				'region_id' => $req->region_id,
-				'uni_user_id' => $req->uni_user_id,
-				'edited_by' => $auth_user->id,
-				'updated_at' => $carbon->now()
-			]);
-
-			return res_msg('Regional Supervisor updated successfully!');
-		} else if ($name == "add_student") {
+		if($name == "add_student") {
 
 			$validator = Validator::make($req->all(), [
 				'students' => 'required|array',
 				'students.*.uni_ref_no' => 'required',
 				'students.*.first_name' => 'required',
 				'students.*.last_name' => 'required',
-				'students.*.email' => 'required|email',
+				//'students.*.email' => 'required|email',
 				'students.*.dob' => 'required',
-				'students.*.mobile' => 'required|numeric',
-				'students.*.gender' => 'required',
-				'students.*.passport_no' => 'required',
+				//'students.*.mobile' => 'required|numeric',
+				//'students.*.gender' => 'required',
+				//'students.*.passport_no' => 'required',
 				'students.*.nationality_id' => 'required',
 				'students.*.intake_id' => 'required',
 				'students.*.course_level_id' => 'required',
 				'students.*.subject_name' => 'required',
-				'students.*.tuition_fee' => 'required',
-				'students.*.progression' => 'required',
+				//'students.*.tuition_fee' => 'required',
+				//'students.*.progression' => 'required',
 				'students.*.commission_type' => 'required',
 			]
 			, [
 				'students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
-				'students.*.first_name.required' => 'Please fill the first name field.',
-				'students.*.last_name.required' => 'Please fill the last name field.',
-				'students.*.email.required' => 'Please fill the email field.',
-				'students.*.email.email' => 'Enter valid email address.',
+				'students.*.first_name.required' => 'Please fill the given name field.',
+				'students.*.last_name.required' => 'Please fill the family name field.',
+				//'students.*.email.required' => 'Please fill the email field.',
+				//'students.*.email.email' => 'Enter valid email address.',
 				'students.*.dob.required' => 'Please fill the dob field.',
-				'students.*.mobile.required' => 'Please fill the mobile field.',
-				'students.*.mobile.numeric' => 'Please enter valid mobile.',
-				'students.*.gender.required' => 'The gender field is required.',
-				'students.*.passport_no.required' => 'Please fill the passport no field.',
+				//'students.*.mobile.required' => 'Please fill the mobile field.',
+				//'students.*.mobile.numeric' => 'Please enter valid mobile.',
+				//'students.*.gender.required' => 'The gender field is required.',
+				//'students.*.passport_no.required' => 'Please fill the passport no field.',
 				'students.*.nationality_id' => 'Please select nationality.',
 				'students.*.intake_id' => 'Please select intake.',
 				'students.*.course_level_id' => 'Please select course level.',
 				'students.*.subject_name' => 'Please fill the subject name field.',
-				'students.*.tuition_fee' => 'Please fill the tuition fee field.',
-				'students.*.progression' => 'The progression field is required.',
+				//'students.*.tuition_fee' => 'Please fill the tuition fee field.',
+				//'students.*.progression' => 'The progression field is required.',
 				'students.*.commission_type' => 'Please fill the commission type field.',
 			]
 			);
@@ -311,18 +198,18 @@ class AjaxController extends Controller
 					'country_id' => $student['nationality_id'],
 					'first_name' => $student['first_name'],
 					'last_name' => $student['last_name'],
-					'email' => $student['email'],
+					//'email' => $student['email'],
 					'dob' => now()->parse($student['dob']),
-					'mobile_country_id' => $student['nationality_id'],
-					'mobile' => $student['mobile'],
-					'gender' => $student['gender'],
-					'passport_no' => $student['passport_no'],
+					//'mobile_country_id' => $student['nationality_id'],
+					//'mobile' => $student['mobile'],
+					//'gender' => $student['gender'],
+					//'passport_no' => $student['passport_no'],
 					'intake_id' => $student['intake_id'],
 					'course_level_id' => $student['course_level_id'],
 					'subject' => $student['subject_name'],
-					'tuition_fee' => $student['tuition_fee'],
-					'progression' => $student['progression'],
-					'commission_type' => $student['commission_type'],
+					//'tuition_fee' => $student['tuition_fee'],
+					//'progression' => $student['progression'],
+					//'commission_type' => $student['commission_type'],
 					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
@@ -345,6 +232,7 @@ class AjaxController extends Controller
 			}
 
 			return res_msg('Student created successfully!');
+
 		} else if ($name == "mulitiple_agent_file_upload") {
 			info($req->all());
 
