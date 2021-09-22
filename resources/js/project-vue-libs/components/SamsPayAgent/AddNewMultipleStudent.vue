@@ -128,7 +128,6 @@ import vue2Dropzone from 'vue2-dropzone'
 import 'vue2-dropzone/dist/vue2Dropzone.min.css'
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
-// import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 
 export default{
@@ -136,7 +135,6 @@ export default{
     components:{
         MainLayout,
         vueDropzone: vue2Dropzone
-        // Treeselect,
     },
     data:()=>{
         return {
@@ -155,7 +153,7 @@ export default{
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
-                url: ref.url('api/v1/agent/ajax/mulitiple_agent_file_upload'),
+                url: ref.url('api/v1/agent/ajax/mulitiple_agent_student_excel_file_import'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
                 multipleUpload: false,
@@ -186,10 +184,10 @@ export default{
             });
         },
         vsuccess: function (file, response) {
-            // swal(response.msg, "", "success")
+            swal(response.msg, "", "success")
             this.importedList = response.data.imported_list;
-            this.excelFileImported = true;
             this.$refs.agent_list_upload_dropzone.removeAllFiles();
+            this.$router.push({ name: 'StudentList' })
         },
         verror: function (file, response) {
             swal(response.msg, "", "danger")

@@ -25,43 +25,27 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
     */
     public function model(array $row)
     {
-        $now = now()->toDateTimeString();
+        $now = new Carbon;
 
-        $matchEmailRows = AgentStudent::where('email', $row['email'])->first();
+        $country = model('Country')::where('name', $row['country'])->first();
 
         $insertArray = [
             'uni_ref_no' => $row['uni_ref_no'],
-            'nationality_id' => $row['nationality_id'],
-            'first_name' => $row['first_name'],
-            'last_name' => $row['last_name'],
-            'email' => $row['email'],
-            'duplicate_item' => $matchEmailRows ? 1 : 0,
-            'dob' => $row['dob'],
-            'mobile' => $row['mobile'],
-            'gender' => $row['gender'],
-            'passport_no' => $row['passport_no'],
-            'intake_id' => $row['intake_id'],
-            'course_level_id' => $row['course_level_id'],
-            'subject_name' => $row['subject_name'],
-            'tuition_fee' => $row['tuition_fee'],
-            'progression' => $row['progression'],
-            'commission_type' => $row['commission_type']
+            'first_name' => $row['given_name'],
+            'last_name' => $row['family_name'],
+            'dob' => $now->parse($row['dob'])->toDateTimeString(),
+            'country_id' => $country->id,
+            'subject' => $row['subject'],
         ];
 
         array_push($this->imported_list, $insertArray);
-
-        // foreach($insertArray as $item) {
-        //     $matchEmailRows = AgentCompany::where('email', $item['email'])->first();
-        // }
-
-        // array_push($this->duplicate_list, $$matchEmailRows);
-
-        // return new AgentCompany($insertArray);
     }
 
     public function getImportedRows()
     {
-        return $this->imported_list;
+        return [
+            'data_array'=> $this->imported_list
+        ];
     }
 
     public function onError(\Throwable $e)

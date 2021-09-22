@@ -55,6 +55,7 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
             'data_array'=> $this->imported_list
         ];
     }
+    
     public function onError(\Throwable $e)
     {
         return res_msg('Excel file import failed!', 403);
