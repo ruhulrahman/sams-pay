@@ -1,5 +1,5 @@
 <template>
-<section class="dashboard">
+<section class="add-student">
     <main-layout>
         <div class="content-header row">
                 <div class="content-header-left col-md-9 col-12 mb-2">
@@ -18,7 +18,7 @@
                 </div>
             </div>
         
-        <div class="row">
+        <div class="row add-student-form-section">
             <div class="col-12">
                 <div class="card">
 
@@ -279,10 +279,12 @@ export default{
             var jq=ref.jq();
             
             try {
+
+                ref.wait_me('.add-student-form-section');
+
                 var formData = {
                     students: ref.form.students
                 }
-                ref.wait_me('.new-agent-form');
                 var res = await jq.post(ref.url('api/v1/agent/ajax/add_student'), formData);
                 ref.alert(res.msg, 'success', ()=>{
                     ref.$router.push('/student-list')
@@ -295,7 +297,7 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.new-agent-form', 'hide');
+                ref.wait_me('.add-student-form-section', 'hide');
             }
         },
 
