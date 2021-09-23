@@ -27,7 +27,7 @@ class AuthController extends Controller{
         $agent_invitation=model('AgentInvitation')::where([
             'signup_token'=>$req->signup_token
         ])->whereDate(
-            'expire_at', '<=', now()->toDateTimeString()
+            'expire_at', '>=', now()->toDateTimeString()
         )->first();
 
         if(empty($agent_invitation)){
