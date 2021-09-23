@@ -84,5 +84,21 @@ class AuthController extends Controller{
         }else return res_msg($err_txt, 422);
 
     }
+
+    public function signup_token_verification(Request $req)
+    {
+        $AgentInvitation = model('AgentInvitation')::where('signup_token', $req->signup_token)->first();
+
+        // return $AgentInvitation;
+
+        if ($AgentInvitation) {
+            model('UniversityAgentCompany')::create([
+                'uni_id' => $AgentInvitation->university_id,
+                'agent_company_id' => $AgentInvitation->agent_company_id,
+            ]);
+
+            return res_msg('Signup token verified successfully', 201);
+        }
+    }
     
 }

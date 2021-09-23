@@ -70,6 +70,8 @@
                                                     <th>DOB</th>
                                                     <th>Nationality</th>
                                                     <th>Subject Name</th>
+                                                    <th>Course Level</th>
+                                                    <th>Intake Month</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -86,6 +88,8 @@
                                                     <td v-html="dDate(item.dob)"></td>
                                                     <td v-html="item.nationality"></td>
                                                     <td v-html="item.subject"></td>
+                                                    <td v-html="item.course_level"></td>
+                                                    <td v-html="dDate(item.intake_month)"></td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
                                                             <i title="Delete" class="fa fa-trash" aria-hidden="true"></i>

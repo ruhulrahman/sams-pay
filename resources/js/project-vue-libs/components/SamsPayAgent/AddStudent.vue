@@ -110,7 +110,8 @@
                                                     </select>
                                                 </td>-->
                                                 <td width="8%">
-                                                    <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/>
+                                                    <!-- <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/> -->
+                                                    <treeselect v-model="row.commission_type" :options="commissionTypeList" placeholder="Select" id="commission_type" autocomplete="off"/>
                                                 </td>                              
                                                 <td class="text-center" width="3%">
                                                     <button v-if="index==0" v-on:click="add_student_form_row(index)" type="button" class="btn btn-primary btn-sm btn-block">
@@ -186,7 +187,7 @@ export default{
                     subject_name:'',
                     tuition_fee:'',
                     progression:'',
-                    commission_type:''
+                    commission_type: null
                 }]
             },
             row: [{
@@ -204,14 +205,16 @@ export default{
                 subject_name:'',
                 tuition_fee:'',
                 progression:'',
-                commission_type:''
+                commission_type: null
             }],
-            intake_lists:[]
+            intake_lists:[],
+            commissionTypeList:[],
         };
     },
     created () {
         this.setup_urls();
         this.init_data();
+        this.getStatusListByGroupCode();
     },
     methods:{
         init_data: async function(){
@@ -225,6 +228,26 @@ export default{
                 ref.list.countries=res.data.countries;
                 ref.list.course_levels=res.data.course_level;
                 console.log(res.data);
+            }catch(err){
+                res.msg(res.err_msg(err));
+            }
+
+        },
+        getStatusListByGroupCode: async function(){
+
+            var ref = this;
+            var jq = this.jq();
+            const params = { group_code: 'agent_commission_type_statuses' }
+            var url = ref.url('api/v1/agent/ajax/get_statuses_list_by_group_code');
+
+            try{
+                var res = await jq.get(url, params);
+                this.commissionTypeList = res.data.list.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name,
+                    }
+                })
             }catch(err){
                 res.msg(res.err_msg(err));
             }
@@ -246,7 +269,7 @@ export default{
                 subject_name:'',
                 tuition_fee:'',
                 progression:'',
-                commission_type:''
+                commission_type: null
             }
         },
         add_student_form_row: function(){

@@ -134,7 +134,7 @@ class AjaxController extends Controller
 			return res_msg('University intake data list', 200, [
 				'list' => $list
 			]);
-		}else if ($name == "get_company_university_intake_list") {
+		} else if ($name == "get_company_university_intake_list") {
 			if ($req->agent_company_id) {
 				$uni_ids = model('AgentInvitation')::where('agent_company_id',$req->agent_company_id)->pluck('university_id')->toArray();
 			}else{
@@ -145,9 +145,19 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "delete_intake_data") {
+
 			$list = model('UniversityIntake')::find($req->id)->delete();
 
 			return res_msg('University intake data deleted successfully', 200, [
+				'list' => $list
+			]);
+
+		} else if ($name == "get_statuses_list_by_group_code") {
+			if ($req->group_code) {
+				$list = model('StatusGroup')::with('statuses')->where('code',$req->group_code)->first();
+			}
+
+			return res_msg('Statuses list by group code', 200, [
 				'list' => $list
 			]);
 		}elseif($name=="pre_uni_submit_intakes"){
@@ -591,6 +601,10 @@ class AjaxController extends Controller
 	            'agent_students.*.dob' => 'required|date',
 	            'agent_students.*.country_id' => 'required',
 	            'agent_students.*.subject' => 'required',
+	            'agent_students.*.course_level' => 'required',
+	            'agent_students.*.intake_month' => 'required',
+	            'agent_students.*.intake_year' => 'required',
+	            'agent_students.*.intake_id' => 'required',
 	        ]);
 
 	        if ($validator->fails()) {
@@ -607,6 +621,10 @@ class AjaxController extends Controller
 					'dob' => $item['dob'],
 					'country_id' => $item['country_id'],
 					'subject' => $item['subject'],
+					'course_level_id' => $item['course_level_id'],
+					'intake_id' => $item['intake_id'],
+					'intake_month' => $item['intake_month'],
+					'intake_year' => $item['intake_year'],
 					'added_by' => $auth_user->id,
 					'agent_company_id' => $auth_user->institute_id,
 					'created_at' => $carbon->now()
