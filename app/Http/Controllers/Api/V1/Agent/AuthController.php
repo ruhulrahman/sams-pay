@@ -27,12 +27,14 @@ class AuthController extends Controller{
         $agent_invitation=model('AgentInvitation')::where([
             'signup_token'=>$req->signup_token
         ])->whereDate(
-            'expire_at', '<=', now()->toDateTimeString()
+            'expire_at', '>=', now()->toDateTimeString()
         )->first();
 
         if(empty($agent_invitation)){
             return res_msg('Sorry!, invalid signup token.', 403);
         }
+
+        $agent_company=$agent_invitation->uni;
 
         $agent = new User;
         $agent->name = $agent_company->name;
@@ -111,7 +113,7 @@ class AuthController extends Controller{
         if ($AgentInvitation) {
             return res_msg('Signup token verified successfully', 201);
         }else{
-            return res_msg('Signup token not found', 404);
+            return res_msg('Signup token not found', 403);
         }
     }
     
