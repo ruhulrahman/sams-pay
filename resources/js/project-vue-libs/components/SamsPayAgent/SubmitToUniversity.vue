@@ -1,0 +1,116 @@
+<template>
+<section class="submit-to-student">
+    <main-layout>
+        <div class="card">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>University Intake List</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="75px">#</th>
+                                <th>Intake</th>
+                                <th>Student</th>
+                                <th>Tution Fees</th>
+                                <th>Commission</th>
+                                <th>Starts</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="list.intakes.length > 0">
+                            <tr v-for="(item, index) in list.intakes" :key="index">
+                                <td v-html="index + pagination.slOffset"></td>
+                                <td>
+                                    <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                </td>
+                                <td v-html="item.student"></td>
+                                <td v-html="item.tuition_fees"></td>
+                                <td v-html="item.commission"></td>
+                                <td v-html="dDate(item.start)"></td>
+                                <td v-html="dDate(item.deadline)"></td>
+                                <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="7" class="text-center">
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        >
+                    </b-pagination>
+                </div>
+            </div>
+        </div>
+    </main-layout>
+</section>
+</template>
+
+<script>
+import MainLayout from './MainLayout.vue';
+import { BPagination } from 'bootstrap-vue';
+
+export default {
+    name: 'SubmitToUniversity',
+    components:{
+        MainLayout,
+        BPagination
+    },
+    data:()=>{
+        return {
+            list: {
+                intakes:[]
+            },
+            pagination: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 2,
+                slOffset: 1
+            }
+        }
+    },
+    methods:{
+        init_data: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/agent/ajax/pre_uni_submit_intakes');
+
+            try{
+
+                ref.wait_me('.submit-to-student');
+                var res= await jq.get(url);
+                console.log(res);
+                ref.list.intakes=res.data;
+
+            }catch(err){
+
+                ref.alert(ref.err_msg(err), 'error');
+
+            }
+
+        }
+    },
+    created: function(){
+        this.setup_urls();
+        this.init_data();
+    }
+}
+</script>

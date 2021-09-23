@@ -356,7 +356,7 @@ export default{
                         id:'submit_to_university',
                         label:'Submit To University',
                         icon:'file-text',
-                        url:null,
+                        url:'/submit-to-university',
                         expand:false,
                         children: null
                     },{

@@ -6,6 +6,7 @@ import AccountSettings from './AccountSettings.vue';
 import AddStudent from './AddStudent.vue';
 import StudentList from './StudentList.vue';
 import AddNewMultipleStudent from './AddNewMultipleStudent.vue';
+import SubmitToUniversity from './SubmitToUniversity.vue';
 
 export default [
     {
@@ -35,5 +36,9 @@ export default [
       path: '/student-list',
       component: StudentList,
       name: 'StudentList'
+    },{
+      path: '/submit-to-university',
+      component: SubmitToUniversity,
+      name: 'SubmitToUniversity'
     }
 ]

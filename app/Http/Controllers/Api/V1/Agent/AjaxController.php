@@ -19,6 +19,7 @@ class AjaxController extends Controller
 
 		$auth_user = $req->user();
 		$carbon = new Carbon;
+		$agent_company=$auth_user->agent;
 
 		if ($name == "auth_user_info") {
 			return res_msg('Authenticated user information', 200, [
@@ -158,6 +159,57 @@ class AjaxController extends Controller
 			return res_msg('Statuses list by group code', 200, [
 				'list' => $list
 			]);
+		}elseif($name=="pre_uni_submit_intakes"){
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+			
+
+	        $past_date=now()->subDays(30)->toDateTimeString();
+	        $cur_date=now()->toDateTimeString();
+
+	        $qb = model('UniversityIntake')::where(
+	            'uni_id',$auth_user->institute_id
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+	        $intake_count=(clone $qb)->count();
+	        $intakes=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+	        foreach($intakes as $row){
+
+	            array_push($result, [
+					'id'=>$row->id,
+	                'intake_name'=>$row->name,
+	                'agent'=>$row->name,
+	                'student'=>'Not Specified',
+	                'tuition_fees'=>'Not Specified',
+	                'commission'=>'Not Specified',
+	                'start'=>$row->start_date,
+	                'deadline'=>$row->end_date,
+	                'status'=>$row->intake_status->name,
+	                'status_colour'=>$row->intake_status->colour_code,
+	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
+	            ]);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $intake_count,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
