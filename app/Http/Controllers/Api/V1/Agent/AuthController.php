@@ -108,10 +108,12 @@ class AuthController extends Controller{
 
     public function signup_token_verification(Request $req){
 
-        $AgentInvitation = model('AgentInvitation')::where('signup_token', $req->signup_token)->first();
+        $AgentInvitation = model('AgentInvitation')::with('agent_company')->where('signup_token', $req->signup_token)->first();
 
         if ($AgentInvitation) {
-            return res_msg('Signup token verified successfully', 201);
+            return res_msg('Signup token verified successfully', 201, [
+                'data' => $AgentInvitation
+            ]);
         }else{
             return res_msg('Signup token not found', 403);
         }

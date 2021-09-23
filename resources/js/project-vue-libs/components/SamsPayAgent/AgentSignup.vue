@@ -31,12 +31,12 @@
                                 </div>
                                 <div class="add_region_form mt-2">
                                     <div class="form-group">
-                                        <label class="form-label">Email</label>
+                                        <label class="form-label">Email <span class="text-danger">*</span></label>
                                         <input class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.agent.email"/>
                                     </div>
                                     <div class="form-group">
                                         <div class="d-flex justify-content-between">
-                                            <label>Password</label>
+                                            <label>Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
                                             <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password"/>
@@ -44,7 +44,7 @@
                                     </div>                                    
                                     <div class="form-group">
                                         <div class="d-flex justify-content-between">
-                                            <label>Confirm Password</label>
+                                            <label>Confirm Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
                                             <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password"/>
@@ -52,7 +52,7 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input" id="register-privacy-policy" type="checkbox" tabindex="4" />
+                                            <input class="custom-control-input" v-model="form.agent.agree_check" id="register-privacy-policy" type="checkbox" tabindex="4" />
                                             <label class="custom-control-label" for="register-privacy-policy">I agree to<a href="javascript:void(0);">&nbsp;privacy policy & terms</a></label>
                                         </div>
                                     </div>
@@ -94,6 +94,7 @@ export default{
                     email: '',
                     password: '',
                     confirm_password: '',
+                    agree_check: false,
                     signup_token: ''
                 }
             },
@@ -105,33 +106,41 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
-            try{
-                ref.wait_me('.add_region_form');
-                ref.form.agent.signup_token = this.$route.params.signup_token
-                var res = await jq.post(ref.url('api/v1/agent/auth/signup'), ref.form.agent);
-                ref.alert(res.msg);
-                ref.reset_agent_form();
-                
-                localStorage.setItem('api_token', res.data.api_token);
-                ref.$store.commit('setApiToken', res.data.api_token);
-                ref.ajax_setup();
 
-                ref.$store.commit('siteInfo', {
-                    key: 'auth_user',
-                    val: res.data.user
-                });
+            if (!ref.form.agent.agree_check) {
+                this.invalid_token = 'Please make sure have agreed to privacy policy & terms';
+            } else {
+                this.invalid_token = '';
 
-                ref.$store.commit('siteInfo', {
-                    key: 'agent_company',
-                    val: res.data.agent_company
-                });
+                try{
+                    ref.wait_me('.add_region_form');
+                    ref.form.agent.signup_token = this.$route.params.signup_token
+                    var res = await jq.post(ref.url('api/v1/agent/auth/signup'), ref.form.agent);
+                    ref.alert(res.msg);
+                    ref.reset_agent_form();
+                    
+                    localStorage.setItem('api_token', res.data.api_token);
+                    ref.$store.commit('setApiToken', res.data.api_token);
+                    ref.ajax_setup();
 
-                ref.$router.push('/account-settings');
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add_region_form', 'hide');
+                    ref.$store.commit('siteInfo', {
+                        key: 'auth_user',
+                        val: res.data.user
+                    });
+
+                    ref.$store.commit('siteInfo', {
+                        key: 'agent_company',
+                        val: res.data.agent_company
+                    });
+
+                    ref.$router.push('/account-settings');
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+                finally {
+                    ref.wait_me('.add_region_form', 'hide');
+                }
+
             }
         },
         reset_agent_form: function(){
@@ -147,7 +156,9 @@ export default{
             try {
                 ref.wait_me('.wait_me');
                 const params = Object.assign({}, { signup_token: this.$route.params.signup_token })
-                await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
+                const res = await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
+                console.log('res', res)
+                ref.form.agent.email = res.data.data.agent_company.email;
 
             }catch(err){
                 this.invalid_token=ref.err_msg(err);
@@ -159,7 +170,7 @@ export default{
     mounted: function(){
         var jq=this.jq();
         jq('body').addClass('blank-page');
-        // this.getDataByToken()
+        this.getDataByToken()
     },
     created () {
         this.setup_urls();

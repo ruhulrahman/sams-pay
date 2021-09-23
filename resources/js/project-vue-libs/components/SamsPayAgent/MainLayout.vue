@@ -336,6 +336,11 @@ export default{
                         expand:false,
                         children:[
                             {
+                                id:'student_list',
+                                label:'Student Lists',
+                                url:'/student-list',
+                                icon:'plus-square'
+                            },{
                                 id:'add_student',
                                 label:'Add Student',
                                 url:'/add-student',
@@ -345,11 +350,6 @@ export default{
                                 label:'Add Multiple Student',
                                 url:'/add-new-multiple-student',
                                 icon:'users'
-                            },{
-                                id:'student_list',
-                                label:'Student Lists',
-                                url:'/student-list',
-                                icon:'plus-square'
                             }
                         ]
                     },{

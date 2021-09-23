@@ -245,10 +245,11 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
                 if (this.search.intake_id) {
-                    console.log('res.data.studentList', res.data.studentList)
                     this.studentList = res.data.studentList.filter(item => item.intake_id == this.search.intake_id);
+                    console.log('res.data.studentList = with intake id', res.data.studentList)
                 } else {
                     this.studentList = res.data.studentList;
+                    console.log('res.data.studentList', res.data.studentList)
                 }
                 this.paginationData(res)
 
