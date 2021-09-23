@@ -34,6 +34,8 @@ class AuthController extends Controller{
             return res_msg('Sorry!, invalid signup token.', 403);
         }
 
+        $agent_company=$agent_invitation->uni;
+
         $agent = new User;
         $agent->name = $agent_company->name;
         $agent->email = $req->email;
