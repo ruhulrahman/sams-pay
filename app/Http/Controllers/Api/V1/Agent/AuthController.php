@@ -13,7 +13,8 @@ class AuthController extends Controller{
         $validator=\Validator::make($req->all(), [
             'email'=>'required|unique:users',
             'password'=>'required|string|min:8|max:30|required_with:confirm_password|same:confirm_password',
-            'confirm_password'=>'required|string|min:8|max:30'
+            'confirm_password'=>'required|string|min:8|max:30',
+            'signup_token'=>'required'
         ]);
   
         if($validator->fails()){
@@ -23,9 +24,15 @@ class AuthController extends Controller{
   
         }
 
-        $agent_company = model('AgentCompany')::where('email', $req->email)->first();
+        $agent_invitation=model('AgentInvitation')::where([
+            'signup_token'=>$req->signup_token
+        ])->whereDate(
+            'expire_at', '<=', now()->toDateTimeString()
+        )->first();
 
-        if(empty($agent_company)) return res_msg('Invalid email address!', 422);
+        if(empty($agent_invitation)){
+            return res_msg('Sorry!, invalid signup token.', 403);
+        }
 
         $agent = new User;
         $agent->name = $agent_company->name;
@@ -37,6 +44,18 @@ class AuthController extends Controller{
 
         $agent->tokens()->delete();
         $sanctum_token=$agent->createToken('agent_api_login_token');
+
+        $uni_agent_company=model('UniAgentCompany')::where([
+            'uni_id'=>$agent_invitation->university_id,
+            'agent_company_id'=>$agent_invitation->agent_company_id
+        ])->exists();
+
+        if(empty($uni_agent_company)){
+            model('UniAgentCompany')::create([
+                'uni_id'=>$agent_invitation->university_id,
+                'agent_company_id'=>$agent_invitation->agent_company_id
+            ]);
+        }
 
         return res_msg('Agent signup process completed successfully!.', 200, [
             'api_token'=>$sanctum_token->plainTextToken,
@@ -85,20 +104,13 @@ class AuthController extends Controller{
 
     }
 
-    public function signup_token_verification(Request $req)
-    {
+    public function signup_token_verification(Request $req){
+
         $AgentInvitation = model('AgentInvitation')::where('signup_token', $req->signup_token)->first();
 
-        // return $AgentInvitation;
-
         if ($AgentInvitation) {
-            // model('UniversityAgentCompany')::create([
-            //     'uni_id' => $AgentInvitation->university_id,
-            //     'agent_company_id' => $AgentInvitation->agent_company_id,
-            // ]);
-
             return res_msg('Signup token verified successfully', 201);
-        } else {
+        }else{
             return res_msg('Signup token not found', 404);
         }
     }
