@@ -170,8 +170,8 @@ export default {
             this.pagination.totalRows = data.total
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
-		dDate: function (value) {
-			return moment(value).format('D MMM  YYYY')
+		dDate: function (value, format='D MMM  YYYY') {
+			return moment(value).format(format)
 		},
 		hash_id: function (value, encode = true) {
 			var hashids = new Hashids('hashids_for_passing_url_id', 32);

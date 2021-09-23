@@ -89,7 +89,7 @@
                                                     <td v-html="item.nationality"></td>
                                                     <td v-html="item.subject"></td>
                                                     <td v-html="item.course_level"></td>
-                                                    <td v-html="dDate(item.intake_month)"></td>
+                                                    <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
                                                             <i title="Delete" class="fa fa-trash" aria-hidden="true"></i>
