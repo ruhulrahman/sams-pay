@@ -149,10 +149,9 @@ export default{
                 const params = Object.assign({}, { signup_token: this.$route.params.signup_token })
                 await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
 
-            } catch (err) {
-                this.invalid_token = 'Invalid Signup Token'
-            }
-            finally {
+            }catch(err){
+                this.invalid_token=ref.err_msg(err);
+            }finally{
                 ref.wait_me('.wait_me', 'hide');
             }
         },

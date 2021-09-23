@@ -4,9 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class UniversityAgentCompany extends Model
+class UniAgentCompany extends Model
 {
-    protected $table = 'uni_agent_company';
+    protected $table='uni_agent_company';
     protected $guarded = ['id'];
     public $timestamps = false;
         
