@@ -178,11 +178,16 @@ class AjaxController extends Controller
 
 	        foreach($intakes as $row){
 
+				$count_intake_student=model('AgentStudent')::where([
+					'intake_id'=>$row->id,
+					'agent_company_id'=>$agent_company->id
+				])->count();
+
 	            array_push($result, [
 					'id'=>$row->id,
 	                'intake_name'=>$row->name,
 	                'agent'=>$row->name,
-	                'student'=>'Not Specified',
+	                'student'=>$count_intake_student,
 	                'tuition_fees'=>'Not Specified',
 	                'commission'=>'Not Specified',
 	                'start'=>$row->start_date,
