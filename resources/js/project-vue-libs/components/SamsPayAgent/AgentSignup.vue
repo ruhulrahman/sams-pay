@@ -26,6 +26,9 @@
                                 <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
                                 <h2 class="card-title font-weight-bold mb-1">Adventure starts here 🚀</h2>
                                 <p class="card-text mb-2">Make your application management easy!</p>
+                                <div class="alert alert-danger" role="alert" v-show="invalid_token">
+                                    <div class="alert-body text-center" v-html="invalid_token"></div>
+                                </div>
                                 <div class="add_region_form mt-2">
                                     <div class="form-group">
                                         <label class="form-label">Email</label>
@@ -91,8 +94,10 @@ export default{
                     email: '',
                     password: '',
                     confirm_password: '',
+                    signup_token: ''
                 }
-            }
+            },
+            invalid_token: ''
         };
     },
     methods:{
@@ -102,6 +107,7 @@ export default{
             var jq=ref.jq();
             try{
                 ref.wait_me('.add_region_form');
+                ref.form.agent.signup_token = this.$route.params.signup_token
                 var res = await jq.post(ref.url('api/v1/agent/auth/signup'), ref.form.agent);
                 ref.alert(res.msg);
                 ref.reset_agent_form();
@@ -141,11 +147,10 @@ export default{
             try {
                 ref.wait_me('.wait_me');
                 const params = Object.assign({}, { signup_token: this.$route.params.signup_token })
-                var res = await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
-                ref.alert(res.msg);
+                await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
 
             } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
+                this.invalid_token = 'Invalid Signup Token'
             }
             finally {
                 ref.wait_me('.wait_me', 'hide');

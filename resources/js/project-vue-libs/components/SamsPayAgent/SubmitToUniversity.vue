@@ -28,7 +28,7 @@
                             <tr v-for="(item, index) in list.intakes" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                    <span  @click="gotoIntakeWiseStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
                                 <td v-html="item.student"></td>
                                 <!-- <td v-html="item.tuition_fees"></td>
@@ -106,7 +106,10 @@ export default {
 
             }
 
-        }
+        },
+        gotoIntakeWiseStudentListPage: function (item) {
+            this.$router.push({ name: 'StudentList', params: { id: this.hash_id(item.id) } })
+        },
     },
     created: function(){
         this.setup_urls();

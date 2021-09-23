@@ -92,12 +92,14 @@ class AuthController extends Controller{
         // return $AgentInvitation;
 
         if ($AgentInvitation) {
-            model('UniversityAgentCompany')::create([
-                'uni_id' => $AgentInvitation->university_id,
-                'agent_company_id' => $AgentInvitation->agent_company_id,
-            ]);
+            // model('UniversityAgentCompany')::create([
+            //     'uni_id' => $AgentInvitation->university_id,
+            //     'agent_company_id' => $AgentInvitation->agent_company_id,
+            // ]);
 
             return res_msg('Signup token verified successfully', 201);
+        } else {
+            return res_msg('Signup token not found', 404);
         }
     }
     
