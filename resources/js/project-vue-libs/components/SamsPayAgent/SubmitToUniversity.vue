@@ -17,8 +17,8 @@
                                 <th width="75px">#</th>
                                 <th>Intake</th>
                                 <th>Student</th>
-                                <th>Tution Fees</th>
-                                <th>Commission</th>
+                                <!-- <th>Tution Fees</th>
+                                <th>Commission</th> -->
                                 <th>Starts</th>
                                 <th>Deadline</th>
                                 <th>Status</th>
@@ -31,8 +31,8 @@
                                     <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
                                 <td v-html="item.student"></td>
-                                <td v-html="item.tuition_fees"></td>
-                                <td v-html="item.commission"></td>
+                                <!-- <td v-html="item.tuition_fees"></td>
+                                <td v-html="item.commission"></td> -->
                                 <td v-html="dDate(item.start)"></td>
                                 <td v-html="dDate(item.deadline)"></td>
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
