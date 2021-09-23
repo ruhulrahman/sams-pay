@@ -159,7 +159,7 @@ export default{
     mounted: function(){
         var jq=this.jq();
         jq('body').addClass('blank-page');
-        this.getDataByToken()
+        // this.getDataByToken()
     },
     created () {
         this.setup_urls();
