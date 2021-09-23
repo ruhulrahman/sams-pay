@@ -132,7 +132,7 @@ class AjaxController extends Controller
 			return res_msg('University intake data list', 200, [
 				'list' => $list
 			]);
-		}else if ($name == "get_company_university_intake_list") {
+		} else if ($name == "get_company_university_intake_list") {
 			if ($req->agent_company_id) {
 				$uni_ids = model('AgentInvitation')::where('agent_company_id',$req->agent_company_id)->pluck('university_id')->toArray();
 			}else{
@@ -150,6 +150,14 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 
+		} else if ($name == "get_statuses_list_by_group_code") {
+			if ($req->group_code) {
+				$list = model('StatusGroup')::with('statuses')->where('code',$req->group_code)->first();
+			}
+
+			return res_msg('Statuses list by group code', 200, [
+				'list' => $list
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -538,6 +546,7 @@ class AjaxController extends Controller
 	            'agent_students.*.course_level' => 'required',
 	            'agent_students.*.intake_month' => 'required',
 	            'agent_students.*.intake_year' => 'required',
+	            'agent_students.*.intake_id' => 'required',
 	        ]);
 
 	        if ($validator->fails()) {
