@@ -233,22 +233,23 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'SubmitToUniversity' })
-            } else {
+
+            if (ref.$route.params.id) {
                 this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!this.search.intake_id) {
-                    this.$router.push({ name: 'SubmitToUniversity' })
-                }
+            } else {
+                this.search.intake_id = null
             }
 
             try {
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
-                console.log('res;', res)
-                this.studentList=res.data.studentList;
-                console.log(this.studentList);
+                if (this.search.intake_id) {
+                    console.log('res.data.studentList', res.data.studentList)
+                    this.studentList = res.data.studentList.filter(item => item.intake_id == this.search.intake_id);
+                } else {
+                    this.studentList = res.data.studentList;
+                }
                 this.paginationData(res)
 
             } catch (err) {
@@ -262,7 +263,6 @@ export default{
             var ref=this;
             var jq=ref.jq();
             var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
-            console.log('res.data.regionList', res.data.regionList)
             this.regionList = res.data.regionList.map(item => {
                 return {
                     id: item.id,
@@ -318,7 +318,6 @@ export default{
 
         },
         getCountryList: function (regionId) {
-            console.log('regionId', regionId)
             if (regionId) {
                 const regionCountryList = this.regionCountryList.filter(item => item.region_id == regionId)
                 const countryMappingData = regionCountryList.map(item => {
