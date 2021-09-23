@@ -166,6 +166,7 @@ export default{
                 region_id: null,
                 country_id: null,
                 name: '',
+                intake_id: null,
             },
             list:{
                 agent_statuses:[{
@@ -231,6 +232,16 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
+
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'SubmitToUniversity' })
+            } else {
+                this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
+                if (!this.search.intake_id) {
+                    this.$router.push({ name: 'SubmitToUniversity' })
+                }
+            }
+
             try {
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)

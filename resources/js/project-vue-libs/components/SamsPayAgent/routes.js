@@ -33,7 +33,7 @@ export default [
       component: AddNewMultipleStudent,
       name: 'AddNewMultipleStudent'
     },{
-      path: '/student-list',
+      path: '/student-list/:id',
       component: StudentList,
       name: 'StudentList'
     },{
