@@ -32,7 +32,7 @@
                                 <div class="add_region_form mt-2">
                                     <div class="form-group">
                                         <label class="form-label">Email <span class="text-danger">*</span></label>
-                                        <input class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.agent.email"/>
+                                        <input readonly class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.agent.email"/>
                                     </div>
                                     <div class="form-group">
                                         <div class="d-flex justify-content-between">

@@ -643,6 +643,26 @@ class AjaxController extends Controller
 
 			return res_msg('Agent created successfully!');
 
+		} else if ($name == "configs_upload_company_logo") {
+			info ($req->all());
+			$validator = Validator::make($req->all(), [
+				'image_file' => 'required|mimes:jpg,gif,png',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$file = $req->file('image_file');
+
+			upload_aws_media($file, '', '');
+
+			return res_msg('Need to implement!', 201, [
+				'success' => true,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

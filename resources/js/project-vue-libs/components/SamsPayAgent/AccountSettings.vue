@@ -55,15 +55,16 @@
                                     <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'general' }" id="account-vertical-general" aria-labelledby="account-pill-general" aria-expanded="true">
                                         <!-- header media -->
                                         <div class="media">
-                                            <a href="javascript:void(0);" class="mr-25">
-                                                <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" />
-                                            </a>
+                                                <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
+                                                <div style="height: 150px; width: 200px">
+                                                    <vue-upload-avatar class="company-logo-uploader" :init_img="null" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                                </div>
                                             <!-- upload and reset button -->
                                             <div class="media-body mt-75 ml-1">
-                                                <label for="account-upload" class="btn btn-sm btn-primary mb-75 mr-75">Upload Logo</label>
+                                                <!-- <label for="account-upload" class="btn btn-sm btn-primary mb-75 mr-75">Upload Logo</label>
                                                 <input type="file" id="account-upload" hidden accept="image/*" />
-                                                <button class="btn btn-sm btn-outline-secondary mb-75">Remove Logo</button>
-                                                <p>Allowed JPG, GIF or PNG. Max size of 800kB</p>
+                                                <button class="btn btn-sm btn-outline-secondary mb-75">Remove Logo</button> -->
+                                                <p class="mt-2">Allowed JPG, GIF or PNG. Max size of 800kB</p>
                                             </div>
                                             <!--/ upload and reset button -->
                                         </div>
@@ -197,9 +198,12 @@
 </template>
 
 <script>
-
-export default{
+import VueUploadAvatar from '../VueUploadAvatar.vue'
+export default {
     name: 'AccountSettings',
+    components: {
+        VueUploadAvatar
+    },
     data:()=>{
         return {
             form: {
@@ -214,6 +218,36 @@ export default{
         };
     },
     methods:{
+        upload_company_logo: function(form_data){
+
+          var ref=this;
+          ref.ajax_setup();
+          var jq=ref.jq();
+          var url=ref.url('api/v1/agent/ajax/configs_upload_company_logo');
+
+         ref.wait_me('.company-logo-uploader');
+
+          jq.ajax({
+            url: url,
+            data: form_data,
+            processData: false,
+            contentType: false,
+            type: 'POST',
+            success: res=>{
+              ref.info.company.logo_url=res.data.logo_url;
+
+              ref.$store.commit('siteInfo', {
+                  key: 'company',
+                  val: ref.info.company
+              });
+
+              ref.alert(res.msg);
+            }
+          }).fail(
+            err=>ref.alert(ref.err_msg(err), 'error')
+          ).always(()=>ref.wait_me('.company-logo-uploader', 'hide'));
+          
+        },
         agent_general_data: async function () {
             var ref=this;
             var jq=ref.jq();
