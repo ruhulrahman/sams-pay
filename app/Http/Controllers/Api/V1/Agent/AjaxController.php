@@ -605,7 +605,17 @@ class AjaxController extends Controller
 	            'agent_students.*.intake_month' => 'required',
 	            'agent_students.*.intake_year' => 'required',
 	            'agent_students.*.intake_id' => 'required',
-	        ]);
+	        ], [
+				'agent_students.*.uni_ref_no.required' => 'Please fill the uni_ref_no field.',
+				'agent_students.*.first_name.required' => 'Please fill the first_name field.',
+				'agent_students.*.last_name.required' => 'Please fill the last_name field.',
+				'agent_students.*.dob.required' => 'Please fill the dob field.',
+				'agent_students.*.country_id.required' => 'Please fill the country_id field.',
+				'agent_students.*.subject.required' => 'Please fill the subject field.',
+				'agent_students.*.course_level.required' => 'Please enter course_level number.',
+				'agent_students.*.intake_month.required' => 'intake_month Not match or empty.',
+				'agent_students.*.intake_year.required' => 'intake_year Not match or empty.',
+			]);
 
 	        if ($validator->fails()) {
 

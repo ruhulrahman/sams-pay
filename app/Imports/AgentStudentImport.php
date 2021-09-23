@@ -32,24 +32,43 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
         $intake = model('UniversityIntake')::whereMonth('intake_month', $row['intake_month'])
                                             ->whereYear('intake_month', $row['intake_year'])
                                             ->first();
+        if (!$intake) {
+            $insertArray = [
+                'uni_ref_no' => $row['uni_ref_no'],
+                'first_name' => $row['given_name'],
+                'last_name' => $row['family_name'],
+                'dob' => $now->parse($row['dob'])->toDateTimeString(),
+                'country_id' => $country->id,
+                'subject' => $row['subject'],
+                'course_level' => $row['course_level'],
+                'course_level_id' => $course_level->id,
+                'intake_month' => '',
+                'intake_year' => $row['intake_year'],
+                'intake_id' => '',
+                'country_name' => $country->name,
+                'nationality' => $country->citizenship,
+            ];
 
-        $insertArray = [
-            'uni_ref_no' => $row['uni_ref_no'],
-            'first_name' => $row['given_name'],
-            'last_name' => $row['family_name'],
-            'dob' => $now->parse($row['dob'])->toDateTimeString(),
-            'country_id' => $country->id,
-            'subject' => $row['subject'],
-            'course_level' => $row['course_level'],
-            'course_level_id' => $course_level->id,
-            'intake_month' => $intake->intake_month,
-            'intake_year' => $row['intake_year'],
-            'intake_id' => cn($intake, 'id', null),
-            'country_name' => $country->name,
-            'nationality' => $country->citizenship,
-        ];
+            array_push($this->imported_list, $insertArray);
+        } else {
+            $insertArray = [
+                'uni_ref_no' => $row['uni_ref_no'],
+                'first_name' => $row['given_name'],
+                'last_name' => $row['family_name'],
+                'dob' => $now->parse($row['dob'])->toDateTimeString(),
+                'country_id' => $country->id,
+                'subject' => $row['subject'],
+                'course_level' => $row['course_level'],
+                'course_level_id' => $course_level->id,
+                'intake_month' => $intake->intake_month,
+                'intake_year' => $row['intake_year'],
+                'intake_id' => cn($intake, 'id', null),
+                'country_name' => $country->name,
+                'nationality' => $country->citizenship,
+            ];
 
-        array_push($this->imported_list, $insertArray);
+            array_push($this->imported_list, $insertArray);
+        }
     }
 
     public function getImportedRows()
