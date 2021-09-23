@@ -227,7 +227,6 @@ export default{
                 var res=await jq.get(url);
                 ref.list.countries=res.data.countries;
                 ref.list.course_levels=res.data.course_level;
-                console.log(res.data);
             }catch(err){
                 res.msg(res.err_msg(err));
             }
@@ -372,13 +371,6 @@ export default{
 </script>
 
 <style>
-    .card-body-add-student{
-      /* width: 2600px; */
-      /*height: 500px;*/
-      /* overflow-x: hidden; */
-      /*overflow-y: scroll;*/
-      /* padding-bottom: 0rem; */
-    }
 
     .gridtable tbody{
       display: block;

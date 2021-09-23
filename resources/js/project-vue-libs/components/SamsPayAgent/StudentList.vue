@@ -35,7 +35,7 @@
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
                         <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" to="/add-student">
                             <i data-feather="plus-square"></i>
-                            Add New Agent
+                            Add New Student
                         </router-link>
                     </div>
                 </div>
