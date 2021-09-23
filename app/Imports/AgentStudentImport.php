@@ -28,6 +28,10 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
         $now = new Carbon;
 
         $country = model('Country')::where('name', $row['country'])->first();
+        $course_level = model('CourseLevel')::where('name', $row['course_level'])->first();
+        $intake = model('UniversityIntake')::whereMonth('intake_month', $row['intake_month'])
+                                            ->whereYear('intake_month', $row['intake_year'])
+                                            ->first();
 
         $insertArray = [
             'uni_ref_no' => $row['uni_ref_no'],
@@ -36,6 +40,11 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
             'dob' => $now->parse($row['dob'])->toDateTimeString(),
             'country_id' => $country->id,
             'subject' => $row['subject'],
+            'course_level' => $row['course_level'],
+            'course_level_id' => $course_level->id,
+            'intake_month' => $intake->intake_month,
+            'intake_year' => $row['intake_year'],
+            'intake_id' => $intake->id,
             'country_name' => $country->name,
             'nationality' => $country->citizenship,
         ];
