@@ -111,7 +111,7 @@ class AuthController extends Controller{
         if ($AgentInvitation) {
             return res_msg('Signup token verified successfully', 201);
         }else{
-            return res_msg('Signup token not found', 404);
+            return res_msg('Signup token not found', 403);
         }
     }
     
