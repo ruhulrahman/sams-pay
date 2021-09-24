@@ -46,7 +46,7 @@
                                 <!-- social -->
                                 <li class="nav-item">
                                     <a class="nav-link" id="account-pill-info" :class="{ active: active_tab === 'social' }" @click="onChangeTab('social')">
-                                        <i data-feather="user" class="font-medium-3 mr-1"></i>
+                                        <i data-feather="link" class="font-medium-3 mr-1"></i>
                                         <span class="font-weight-bold">Web & Social</span>
                                     </a>
                                 </li>
@@ -261,6 +261,7 @@
 <script>
 import VueUploadAvatar from '../VueUploadAvatar.vue'
 import Treeselect from '@riophae/vue-treeselect';
+import feather from 'feather-icons';
 import { LinkIcon } from 'vue-feather-icons'
 
 export default {
@@ -471,6 +472,7 @@ export default {
         }
     },
     mounted: function(){
+        feather.replace();
         var jq=this.jq();
         jq('body').addClass('blank-page');
         this.set_general_form_data();
