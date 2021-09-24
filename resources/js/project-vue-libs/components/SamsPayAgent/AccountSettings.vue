@@ -87,7 +87,7 @@
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-name">Admin Email <span class="text-danger">*</span></label>
-                                                    <input type="text" class="form-control" id="account-name" v-model="form.general.admin_email" placeholder="Admin E-mail" value="" />
+                                                    <input type="email" class="form-control" id="account-name" v-model="form.general.admin_email" placeholder="Admin E-mail" value="" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">

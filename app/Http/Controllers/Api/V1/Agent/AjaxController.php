@@ -322,10 +322,10 @@ class AjaxController extends Controller
 
 			return res_msg('Student created successfully!');
 		} else if ($name == "update_agency_general_data") {
-			$validator = \Validator::make($req->all(), [
+			$validator = Validator::make($req->all(), [
 				'company_name' => 'required',
-				'admin_email' => 'required',
-				'primary_phone' => 'required',
+				'admin_email' => 'required|email',
+				'primary_phone' => 'required|min:11|numeric',
 			]);
 
 			if ($validator->fails()) {
@@ -716,8 +716,8 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'contact_person_designation' => 'required',
 				// 'contact_country_id' => 'required',
-				'contact_phone' => 'required',
-				'contact_email' => 'required',
+				'contact_phone' => 'required|min:11|numeric',
+				'contact_email' => 'required|email',
 			]);
 
 			if ($validator->fails()) {
