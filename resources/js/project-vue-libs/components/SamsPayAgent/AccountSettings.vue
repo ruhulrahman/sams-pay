@@ -23,7 +23,7 @@
                             <ul class="nav nav-pills flex-column nav-left">
                                 <!-- general -->
                                 <li class="nav-item">
-                                    <a class="nav-link" :class="{ active: active_tab === 'general' }" @click="onChangeTab('general')" id="account-pill-general" data-toggle="pill" aria-expanded="true">
+                                    <a class="nav-link" id="account-pill-general" :class="{ active: active_tab === 'general' }" @click="onChangeTab('general')">
                                         <i data-feather="home" class="font-medium-3 mr-1"></i>
                                         <span class="font-weight-bold">General </span>
                                     </a>
@@ -31,16 +31,23 @@
 
                                 <!-- general -->
                                 <li class="nav-item">
-                                    <a class="nav-link" id="agent-pill-address" data-toggle="pill" :class="{ active: active_tab === 'headquarter' }" @click="onChangeTab('headquarter')" aria-expanded="true">
+                                    <a class="nav-link" id="agent-pill-address" :class="{ active: active_tab === 'headquarter' }" @click="onChangeTab('headquarter')">
                                         <i data-feather="map-pin" class="font-medium-3 mr-1"></i>
                                         <span class="font-weight-bold">Headquarter</span>
                                     </a>
                                 </li>
                                 <!-- information -->
                                 <li class="nav-item">
-                                    <a class="nav-link" id="account-pill-info" data-toggle="pill" :class="{ active: active_tab === 'contact_person' }" @click="onChangeTab('contact_person')" aria-expanded="false">
+                                    <a class="nav-link" id="account-pill-info" :class="{ active: active_tab === 'contact_person' }" @click="onChangeTab('contact_person')">
                                         <i data-feather="user" class="font-medium-3 mr-1"></i>
                                         <span class="font-weight-bold">Contact Person</span>
+                                    </a>
+                                </li>
+                                <!-- social -->
+                                <li class="nav-item">
+                                    <a class="nav-link" id="account-pill-info" :class="{ active: active_tab === 'social' }" @click="onChangeTab('social')">
+                                        <i data-feather="user" class="font-medium-3 mr-1"></i>
+                                        <span class="font-weight-bold">Web & Social</span>
                                     </a>
                                 </li>
                             </ul>
@@ -52,7 +59,7 @@
                             <div class="card">
                                 <div class="tab-content" style="padding:15px;">
                                     <!-- general tab -->
-                                    <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'general' }" id="account-vertical-general" aria-labelledby="account-pill-general" aria-expanded="true">
+                                    <div class="tab-pane" :class="{ active: active_tab === 'general' }" id="account-vertical-general">
                                         <!-- header media -->
                                         <div class="media">
                                                 <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
@@ -73,19 +80,19 @@
                                         <div class="row">
                                             <div class="col-12 col-sm-12">
                                                 <div class="form-group">
-                                                    <label for="account-username">Company Name</label>
+                                                    <label for="account-username">Company Name <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control" id="account-username" v-model="form.general.company_name" placeholder="Agent Name" value="" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-name">Admin E-mail</label>
+                                                    <label for="account-name">Admin Email <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control" id="account-name" v-model="form.general.admin_email" placeholder="Admin E-mail" value="" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-company">Primary Phone</label>
+                                                    <label for="account-company">Primary Phone <span class="text-danger">*</span></label>
                                                     <input type="text" class="form-control  country-phone" id="account-company" v-model="form.general.primary_phone" placeholder="Primary Phone" value="" />
                                                 </div>
                                             </div>
@@ -97,51 +104,43 @@
                                     <!--/ general tab -->                                        
 
                                     <!-- agent-address tab -->
-                                    <div role="tabpanel" class="tab-pane" :class="{ active: active_tab === 'headquarter' }" id="agent-address" aria-labelledby="agent-pill-address" aria-expanded="true">
+                                    <div class="tab-pane" :class="{ active: active_tab === 'headquarter' }" id="wait_me_loader">
                                         <!-- header media -->
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-name">Address 1</label>
-                                                    <input type="text" class="form-control" id="account-name" name="name" placeholder="Address 1" value="" />
+                                                    <label for="address_one">Address 1 <span class="text-danger">*</span></label>
+                                                    <input type="text" v-model="form.headquarter.address_one" class="form-control" id="address_one" placeholder="Address 1" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-name">Address 2 [Optional]</label>
-                                                    <input type="text" class="form-control" id="account-name2" name="name2" placeholder="Address 2" value="" />
+                                                    <label for="address_two">Address 2 [Optional]</label>
+                                                    <input type="text" v-model="form.headquarter.address_two" class="form-control" id="address_two" placeholder="Address 2" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-username">State</label>
-                                                    <input type="text" class="form-control" id="account-username" name="username" placeholder="State" value="" />
+                                                    <label for="state">State <span class="text-danger">*</span></label>
+                                                    <input type="text" v-model="form.headquarter.state" class="form-control" id="state" placeholder="State" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-name">City</label>
-                                                    <input type="text" class="form-control" id="account-name" name="name" placeholder="City" value="" />
+                                                    <label for="city">City</label>
+                                                    <input type="text" v-model="form.headquarter.city" class="form-control" id="city" placeholder="City" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-company">Zipcode</label>
-                                                    <input type="text" class="form-control" id="account-company" name="zipcode" placeholder="Zipcode" value="" />
+                                                    <label for="zipcode">Zipcode</label>
+                                                    <input type="text" v-model="form.headquarter.zipcode" class="form-control" id="zipcode" placeholder="Zipcode" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
-                                                <label class="form-label" for="country">Country</label>
-                                                <select class="select2 form-control" name="country">
-                                                    <option hidden> Select Country</option>
-                                                </select>
+                                                <label class="form-label" for="country_id">Country</label>
+                                                <treeselect v-model="form.headquarter.country_id" :options="treeselect_countries" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                             </div>
-                                            <div class="col-12 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="account-twitter">Website</label>
-                                                    <input type="text" id="account-twitter" class="form-control" placeholder="Website" value="" />
-                                                </div>
-                                            </div> 
                                             <div class="col-12">
                                                 <button type="button" v-on:click="agent_headquarter_data()" class="btn btn-primary mt-2 mr-1">Next</button>
                                             </div>
@@ -150,38 +149,100 @@
                                     <!--/ general tab -->
 
                                     <!-- information -->
-                                    <div class="tab-pane fade"  :class="{ active: active_tab === 'contact_person' }" id="account-vertical-info" role="tabpanel" aria-labelledby="account-pill-info" aria-expanded="false">
+                                    <div class="tab-pane"  :class="{ active: active_tab === 'contact_person' }" id="wait_me_loader">
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-birth-date">Name</label>
-                                                    <input type="text" class="form-control" placeholder="Name" id="account-birth-date" name="Name" />
+                                                    <input type="text" v-model="form.contact_person.contact_person_name" class="form-control" placeholder="Name" id="account-birth-date" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-website">Designation</label>
-                                                    <input type="text" class="form-control" name="website" id="account-website" placeholder="Designation" />
+                                                    <label for="account-website">Designation <span class="text-danger">*</span></label>
+                                                    <input type="text" v-model="form.contact_person.contact_person_designation" class="form-control" id="account-website" placeholder="Designation" />
                                                 </div>
                                             </div>                                                    
+                                            <!-- <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="account-website">Phone <span class="text-danger">*</span></label>
+                                                    <input type="text" v-model="form.contact_person.contact_phone" class="form-control country-phone" id="account-website" placeholder="Phone" />
+                                                </div>
+                                            </div> -->
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-website">Phone</label>
-                                                    <input type="text" class="form-control country-phone" name="website" id="account-website" placeholder="Phone" />
+                                                    <label for="account-website">Phone <span class="text-danger">*</span></label>
+                                                    <div class="input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text" id="basic-addon1">
+                                                                <select  v-model="form.contact_person.contact_country_id"  class="county_calling_code_select">
+                                                                    <option selected>Calling code</option>
+                                                                    <option v-for="(item, index) in treeselect_countries_calling_code" :key="index" :value="item.id" >{{ item.label }}</option>
+                                                                </select>
+                                                            </span>
+                                                        </div>
+                                                        <input type="text" v-model="form.contact_person.contact_phone" class="form-control country-phone" id="account-website" placeholder="Phone" aria-label="Username" aria-describedby="basic-addon1">
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-phone">E-mail</label>
-                                                    <input type="text" class="form-control" id="account-phone" placeholder="E-mail" value="" name="phone" />
+                                                    <label for="account-phone">Email <span class="text-danger">*</span></label>
+                                                    <input type="text" v-model="form.contact_person.contact_email" class="form-control" id="account-phone" placeholder="E-mail" />
                                                 </div>
                                             </div>
                                             <div class="col-12">
-                                                <button type="button" v-on:click="agent_contact_person_data()" class="btn btn-primary mt-1 mr-1">Submit</button>
+                                                <button type="button" v-on:click="agent_contact_person_data()" class="btn btn-primary mt-1 mr-1">Next</button>
                                             </div>
                                         </div>
                                     </div>
                                     <!--/ information -->
+
+                                    <!-- social -->
+                                    <div class="tab-pane"  :class="{ active: active_tab === 'social' }" id="wait_me_loader">
+                                        <div class="row">
+                                            <div class="col-12 mb-1">
+                                                <h4>
+                                                    <link-icon size="1.5x" class="custom-class"></link-icon>
+                                                    <span class="ml-75">Social Links</span>
+                                                </h4>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label for="website">Website</label>
+                                                    <input type="url" v-model="form.contact_person.website"  class="form-control" placeholder="Website" id="website" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="twitter">Twitter</label>
+                                                    <input type="url" v-model="form.contact_person.twitter" class="form-control" id="twitter" placeholder="Twitter" />
+                                                </div>
+                                            </div>                                                    
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="facebook">Facebook</label>
+                                                    <input type="url" v-model="form.contact_person.facebook" class="form-control" id="facebook" placeholder="Facebook" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="linkedin">LinkedIn</label>
+                                                    <input type="url" v-model="form.contact_person.linkedin" class="form-control" id="linkedin" placeholder="LinkedIn" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <label for="instagram">Instagram</label>
+                                                    <input type="url" v-model="form.contact_person.instagram" class="form-control" id="instagram" placeholder="Instagram" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <button type="button" v-on:click="agent_web_and_social_data()" class="btn btn-primary mt-1 mr-1">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--/ social -->
                                 </div>
                             </div>
                         </div>
@@ -199,10 +260,15 @@
 
 <script>
 import VueUploadAvatar from '../VueUploadAvatar.vue'
+import Treeselect from '@riophae/vue-treeselect';
+import { LinkIcon } from 'vue-feather-icons'
+
 export default {
     name: 'AccountSettings',
     components: {
-        VueUploadAvatar
+        VueUploadAvatar,
+        Treeselect,
+        LinkIcon
     },
     data:()=>{
         return {
@@ -212,6 +278,30 @@ export default {
                     company_name: '',
                     admin_email: '',
                     primary_phone: '',
+                },
+                headquarter: {
+                    id: '',
+                    address_one: '',
+                    address_two: '',
+                    state: '',
+                    city: '',
+                    zipcode: '',
+                    country_id: null,
+                    agent_company_id: null
+                },
+                contact_person: {
+                    id: '',
+                    contact_person_name: '',
+                    contact_person_designation: '',
+                    contact_country_id: null,
+                    contact_phone: '',
+                    contact_email: '',
+                    website: '',
+                    twitter: '',
+                    facebook: '',
+                    linkedin: '',
+                    instagram: '',
+                    agent_company_id: null
                 }
             },
             active_tab:'general'
@@ -255,6 +345,7 @@ export default {
                 ref.wait_me('#account-vertical-general');
                 var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_general_data'), ref.form.general);
                 ref.alert(res.msg);
+                this.get_agent_data();
                 ref.onChangeTab('headquarter');
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -265,25 +356,53 @@ export default {
         },
         agent_headquarter_data: async function () {
             var ref=this;
-            ref.$router.push('/dashboard');
-            // ref.onChangeTab('contact_person');
-            // var ref=this;
-            // var jq=ref.jq();
-            // try{
-            //     ref.wait_me('#account-vertical-general');
-            //     var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_general_data'), ref.form.general);
-            //     ref.alert(res.msg);
+            var jq=ref.jq();
+            try{
+                ref.wait_me('#wait_me_loader');
+                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_headquarter_data'), ref.form.headquarter);
+                ref.alert(res.msg);
+                this.get_agent_data();
+                ref.onChangeTab('contact_person');
                 
-            // } catch (err) {
-            //     ref.alert(ref.err_msg(err), 'error');
-            // }
-            // finally {
-            //     ref.wait_me('#account-vertical-general', 'hide');
-            // }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('#wait_me', 'hide');
+            }
         },
         agent_contact_person_data: async function () {
             var ref=this;
-            ref.$router.push('/dashboard');
+            var jq=ref.jq();
+            try{
+                ref.wait_me('#wait_me_loader');
+                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_contact_person_data'), ref.form.contact_person);
+                ref.alert(res.msg);
+                this.get_agent_data();
+                ref.onChangeTab('social');
+                
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('#wait_me', 'hide');
+            }
+        },
+        agent_web_and_social_data: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('#wait_me_loader');
+                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_web_and_social_data'), ref.form.contact_person);
+                ref.alert(res.msg);
+                ref.$router.push('/dashboard')
+                
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('#wait_me', 'hide');
+            }
         },
         onChangeTab:function(value){
             var ref=this;
@@ -301,11 +420,54 @@ export default {
             ref.form.general.company_name = this.cn(this.$store.state, 'site.auth_user.agent.name', null);
             ref.form.general.admin_email = this.cn(this.$store.state, 'site.auth_user.agent.email', null);
             ref.form.general.primary_phone = this.cn(this.$store.state, 'site.auth_user.agent.agent_mobile', null);
-        }
+            ref.form.headquarter.agent_company_id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
+            ref.form.contact_person.agent_company_id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
+        },
+        get_agent_data: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('#wait_me_loader');
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_agency_detials_by_id'), ref.form.general);
+                ref.form.general.company_name = res.data.agentCompany.name;
+                ref.form.general.admin_email = res.data.agentCompany.email;
+                ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
+
+                ref.form.headquarter = res.data.agentCompany.office
+                ref.form.contact_person = res.data.agentCompany.profile
+                
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('#wait_me', 'hide');
+            }
+        },
     },
     computed:{
         store_auth_user:function(){
             return this.cn(this.$store.state, 'site.auth_user', null);
+        },
+        store_countries: function(){
+            
+            return this.$store.state.site.countries
+
+        },
+        treeselect_countries: function(){
+            return this.store_countries.map(each=>{
+                    return {
+                        id: each.id,
+                        label: each.name
+                    }
+                });
+        },
+        treeselect_countries_calling_code: function(){
+            return this.store_countries.map(each=>{
+                    return {
+                        id: each.id,
+                        label: each.name
+                    }
+                });
         }
     },
     mounted: function(){
@@ -317,6 +479,14 @@ export default {
     created () {
         this.setup_urls();
         this.set_general_form_data();
+        this.get_agent_data();
     },
 }
 </script>
+
+<style>
+    .county_calling_code_select{
+        border: none !important;
+        width: 120px;
+    }
+</style>

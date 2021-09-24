@@ -160,7 +160,7 @@ class AjaxController extends Controller
 			return res_msg('Statuses list by group code', 200, [
 				'list' => $list
 			]);
-		}elseif($name=="pre_uni_submit_intakes"){
+		} elseif($name=="pre_uni_submit_intakes"){
 
 	        /*Pagination insilization code*/
 	        $per_page=$default_per_page;
@@ -216,6 +216,14 @@ class AjaxController extends Controller
 	            $result
 	        );
 
+		} else if ($name == "get_agency_detials_by_id") {
+			if ($req->id) {
+				$agentCompany = model('AgentCompany')::with('office', 'profile')->where('id', $req->id)->first();
+
+				return res_msg('Agent company data by id', 200, [
+					'agentCompany' => $agentCompany
+				]);
+			}
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -663,6 +671,117 @@ class AjaxController extends Controller
 				'success' => true,
 			]);
 
+		} else if ($name == "update_agency_headquarter_data") {
+			
+			$validator = Validator::make($req->all(), [
+				'address_one' => 'required',
+				'state' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agentoffice = model('Agentoffice')::where('agent_company_id', $req->agent_company_id)->first();
+
+			if ($agentoffice) {
+				$agentoffice->update([
+					'address_one' => $req->address_one,
+					'address_two' => $req->address_two,
+					'state' => $req->state,
+					'city' => $req->city,
+					'zipcode' => $req->zipcode,
+					'country_id' => $req->country_id,
+					'added_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+			} else {
+				model('Agentoffice')::create([
+					'agent_company_id' => $req->agent_company_id,
+					'address_one' => $req->address_one,
+					'address_two' => $req->address_two,
+					'state' => $req->state,
+					'city' => $req->city,
+					'zipcode' => $req->zipcode,
+					'country_id' => $req->country_id,
+					'added_by' => $auth_user->id,
+				]);
+			}
+
+			return res_msg('Headquarter data updated successfully!', 201);
+		} else if ($name == "update_agency_contact_person_data") {
+
+			$validator = Validator::make($req->all(), [
+				'contact_person_designation' => 'required',
+				// 'contact_country_id' => 'required',
+				'contact_phone' => 'required',
+				'contact_email' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agentCompanyProfile = model('AgentCompanyProfile')::where('agent_company_id', $req->agent_company_id)->first();
+
+			if ($agentCompanyProfile) {
+				$agentCompanyProfile->update([
+					'contact_person_name' => $req->contact_person_name,
+					'address_two' => $req->address_two,
+					'contact_person_designation' => $req->contact_person_designation,
+					'contact_country_id' => $req->contact_country_id,
+					'contact_phone' => $req->contact_phone,
+					'contact_email' => $req->contact_email,
+					'added_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+			} else {
+				model('AgentCompanyProfile')::create([
+					'agent_company_id' => $req->agent_company_id,
+					'contact_person_name' => $req->contact_person_name,
+					'address_two' => $req->address_two,
+					'contact_person_designation' => $req->contact_person_designation,
+					'contact_country_id' => $req->contact_country_id,
+					'contact_phone' => $req->contact_phone,
+					'contact_email' => $req->contact_email,
+					'added_by' => $auth_user->id,
+				]);
+			}
+
+			return res_msg('Contact person data updated successfully!', 201);
+		} else if ($name == "update_agency_web_and_social_data") {
+
+			$agentCompanyProfile = model('AgentCompanyProfile')::where('agent_company_id', $req->agent_company_id)->first();
+
+			if ($agentCompanyProfile) {
+				$agentCompanyProfile->update([
+					'website' => $req->website,
+					'twitter' => $req->twitter,
+					'facebook' => $req->facebook,
+					'linkedin' => $req->linkedin,
+					'instagram' => $req->instagram,
+					'agent_company_id' => $req->agent_company_id,
+					'added_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+			} else {
+				model('AgentCompanyProfile')::create([
+					'agent_company_id' => $req->agent_company_id,
+					'website' => $req->website,
+					'twitter' => $req->twitter,
+					'facebook' => $req->facebook,
+					'linkedin' => $req->linkedin,
+					'instagram' => $req->instagram,
+					'agent_company_id' => $req->agent_company_id,
+					'added_by' => $auth_user->id,
+				]);
+			}
+
+			return res_msg('Web & social data updated successfully!', 201);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

@@ -20,12 +20,24 @@ class AgentCompany extends Model
     {
        return $this->belongsTo(RegionalSupervisorSetting::class, 'supervisor_id', 'id');
     }
+
     public function agent_universities()
     {
       return $this->belongsToMany(University::class, 'uni_agent_company', 'agent_company_id', 'uni_id');
-    }    
+    }
+    
     public function uni_status()
     {
       return $this->belongsTo(Status::class, 'uni_status_id');
+    }
+    
+    public function office ()
+    {
+        return $this->hasOne(AgentOffice::class);
+    }
+    
+    public function profile ()
+    {
+        return $this->hasOne(AgentCompanyProfile::class);
     }
 }
