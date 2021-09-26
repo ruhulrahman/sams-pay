@@ -109,8 +109,9 @@
                           <img src="{{ asset('static/vuexy/images/dh.jpg') }}" width="500" alt="Vuexy Admin" style="border: 0; max-width: 100%; line-height: 100%; vertical-align: middle;">
                         </a>
                         <p style="margin: 24px 0;">
-                          <span style="font-weight: 600;">Dhaka University</span>
-                          It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like)
+                          {!! $template->body_content !!}
+                          {{-- <span style="font-weight: 600;">Dhaka University</span>
+                          It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like) --}}
                         </p>
                         
                         <table style="font-family: 'Montserrat',Arial,sans-serif;" cellpadding="0" cellspacing="0" role="presentation">
@@ -127,7 +128,7 @@
                             </td>
                           </tr>
                         </table>
-                        <p style="margin: 0 0 16px;">Thanks, <br>{{ $uni->name ?? 'University Not Specified' }}</p>
+                        <p style="margin: 0 0 16px;">{!! $template->footer_content !!}</p>
                       </td>
                     </tr>
                     <tr>

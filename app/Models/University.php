@@ -14,4 +14,13 @@ class University extends Model
     {
       return $this->belongsToMany(AgentCompany::class, 'uni_agent_company', 'uni_id', 'agent_company_id');
     }
+
+    
+    public function added_by () {
+      return $this->belongsTo(User::class, 'added_by_id', 'id');
+    }
+
+    public function updated_by () {
+        return $this->belongsTo(User::class, 'updated_by_id', 'id');
+    }
 }

@@ -198,7 +198,7 @@ class AjaxController extends Controller
 			return res_msg('Agent status data deleted successfully', 200, [
 				'list' => $list
 			]);
-		}else if($name == "gateway_all_applications"){
+		} else if($name == "gateway_all_applications"){
 
 	        /*Pagination insilization code*/
 	        $per_page=$default_per_page;
@@ -249,7 +249,7 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		}elseif($name=="gateway_intake_wise_agent_list"){
+		} elseif($name=="gateway_intake_wise_agent_list"){
 
 			$intake=model('UniversityIntake')::where([
 				'id'=>$req->intake_id,
@@ -317,7 +317,7 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		}elseif($name=="gateway_agent_wise_student_list"){
+		} elseif($name=="gateway_agent_wise_student_list"){
 
 			$list_code_info=model('AgentStudentList')::where(
 				'id', $req->list_id
@@ -374,21 +374,21 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		}elseif($name == 'get_university_commission_type'){
+		} elseif($name == 'get_university_commission_type'){
 
 			$list = model('UniversityCommissionType')::get();
 
 			return res_msg('University commission type', 200, [
 				'list' => $list
 			]);
-		}elseif($name=="get_statuses_with_groups"){
+		} elseif($name=="get_statuses_with_groups"){
 
 			return res_msg('Statuses and status group list', 200, [
 				'status_groups'=>model('StatusGroup')::with('statuses')->get(),
 				'statuses'=>model('Status')::with('group')->get()
 			]);
 
-		}else if ($name == "get_flat_commission") {
+		} else if ($name == "get_flat_commission") {
 			
 
 			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->orderBy('id', 'DESC')->get();
@@ -410,7 +410,7 @@ class AjaxController extends Controller
 			return res_msg('University commission type', 200, [
 				'list' => $result
 			]);
-		}else if ($name == "get_bulk_agent_student_list") {
+		} else if ($name == "get_bulk_agent_student_list") {
 			
 	        /*Pagination insilization code*/
 	        $per_page = $default_per_page;
@@ -428,6 +428,20 @@ class AjaxController extends Controller
 			$list = $qb->skip($skip)->take($per_page)->get();
 
 			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
+		} else if ($name == "get_email_settings_data") {
+
+			$emailSetting = model('EmailSetting')::with('added_by', 'updated_by')->where('uni_id', $auth_user->institute_id)->first();
+
+			return res_msg('Email Setting data', 200, [
+				'email_settings' => $emailSetting
+
+			]);
+		} else if ($name == "get_university_data_by_auth_user") {
+			$university = model('University')::with('added_by', 'updated_by')->where('id', $auth_user->institute_id)->first();
+
+			return res_msg('University data by auth user', 200, [
+				'university' => $university
+			]);
 		}
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
@@ -1602,6 +1616,81 @@ class AjaxController extends Controller
 			// ]);
 
 			return res_msg('Bulk agent student verified successfully!', 200);
+		} else if ($name == "update_email_settings") {
+
+			$validator = Validator::make($req->all(), [
+				// 'photo' => 'required|mimes:jpg,png,gif',
+				'photo' => 'required',
+				'body_content' => 'required',
+				'footer_content' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			// $photo = $req->file('photo');
+
+			$emailSetting = model('EmailSetting')::find($req->id);
+
+			$emailSetting->update([
+				'photo' => $req->photo,
+				'body_content' => $req->body_content,
+				'footer_content' => $req->footer_content,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Email settings updated successfully!', 201, [
+				'success' => true,
+			]);
+
+		} else if ($name == "update_university_profile_data") {
+
+			$validator = Validator::make($req->all(), [
+				// 'logo' => 'required|mimes:jpg,png,gif',
+				// 'cover' => 'required|mimes:jpg,png,gif',
+				'country_id' => 'required',
+				'name' => 'required',
+				'description' => 'required',
+				'address' => 'required',
+				'email' => 'required|email',
+				'web_address' => 'required|url',
+				'city' => 'required',
+				'short_name' => 'required',
+				'description' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			// $logo = $req->file('logo');
+			// $cover = $req->file('cover');
+
+			$University = model('University')::find($req->id);
+
+			$University->update([
+				'country_id' => $req->country_id,
+				'name' => $req->name,
+				'description' => $req->description,
+				'address' => $req->address,
+				'email' => $req->email,
+				'web_address' => $req->web_address,
+				'contact_details' => $req->contact_details,
+				'city' => $req->city,
+				'uni_type' => $req->uni_type,
+				'short_name' => $req->short_name,
+				'updated_by_id' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('University profile updated successfully!', 201);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

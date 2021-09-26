@@ -8,15 +8,20 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
 use App\Models\University;
+use App\Models\EmailSetting;
 
 class AgentInvitationEmail extends Mailable{
 
     use Queueable, SerializesModels;
-    public $uni, $info;
+    public $uni, $info, $template;
 
     public function __construct(University $uni, Array $info=[]){
         $this->uni=$uni;
         $this->info=$info;
+        $this->template = EmailSetting::where('uni_id', $uni->id)->first();
+        if (empty($this->template)) {
+            throw new \Exception('Invitation email template is missing.');
+        }
     }
 
     public function build(){
