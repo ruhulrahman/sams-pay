@@ -103,7 +103,7 @@ import { VueEditor } from "vue2-editor";
 // import { EditIcon } from 'vue-feather-icons'
 
 export default{
-    name: 'Intake',
+    name: 'EmailSettings',
     components:{
         MainLayout,
         VueUploadAvatar,

@@ -410,7 +410,7 @@ export default{
                             {
                                 id:'profile',
                                 label:'Profile',
-                                url:'',
+                                url:'/settings/university-profile',
                                 icon:'user'
                             },{
                                 id:'email_settings',
