@@ -92,8 +92,20 @@
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-company">Primary Phone <span class="text-danger">*</span></label>
-                                                    <input type="text" class="form-control  country-phone" id="account-company" v-model="form.general.primary_phone" placeholder="Primary Phone" value="" />
+                                                    <label for="primary_phone">Primary Phone <span class="text-danger">*</span></label>
+                                                    <div class="input-group">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text" id="basic-addon1">
+                                                                <select  v-model="form.general.agent_mobile_country_id"  class="county_calling_code_select">
+                                                                    <option selected>Calling code</option>
+                                                                    <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
+                                                                        {{ item.name + ' +' + item.calling_code }}
+                                                                    </option>
+                                                                </select>
+                                                            </span>
+                                                        </div>
+                                                        <input type="text" v-model="form.general.primary_phone" class="form-control country-phone" id="primary_phone" placeholder="Primary Phone" aria-label="Username" aria-describedby="basic-addon1">
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-12">
@@ -162,13 +174,7 @@
                                                     <label for="account-website">Designation <span class="text-danger">*</span></label>
                                                     <input type="text" v-model="form.contact_person.contact_person_designation" class="form-control" id="account-website" placeholder="Designation" />
                                                 </div>
-                                            </div>                                                    
-                                            <!-- <div class="col-12 col-sm-6">
-                                                <div class="form-group">
-                                                    <label for="account-website">Phone <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.contact_person.contact_phone" class="form-control country-phone" id="account-website" placeholder="Phone" />
-                                                </div>
-                                            </div> -->
+                                            </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-website">Phone <span class="text-danger">*</span></label>
@@ -177,7 +183,9 @@
                                                             <span class="input-group-text" id="basic-addon1">
                                                                 <select  v-model="form.contact_person.contact_country_id"  class="county_calling_code_select">
                                                                     <option selected>Calling code</option>
-                                                                    <option v-for="(item, index) in treeselect_countries_calling_code" :key="index" :value="item.id" >{{ item.label }}</option>
+                                                                    <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
+                                                                        {{ item.name + ' +' + item.calling_code }}
+                                                                    </option>
                                                                 </select>
                                                             </span>
                                                         </div>
@@ -279,6 +287,7 @@ export default {
                     company_name: '',
                     admin_email: '',
                     primary_phone: '',
+                    agent_mobile_country_id: null,
                 },
                 headquarter: {
                     id: '',
@@ -305,6 +314,7 @@ export default {
                     agent_company_id: null
                 }
             },
+            countryList: [],
             active_tab:'general'
         };
     },
@@ -444,6 +454,22 @@ export default {
                 ref.wait_me('#wait_me', 'hide');
             }
         },
+        get_country_data: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('#wait_me_loader');
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_country_list'),);
+                ref.countryList = res.data.country
+                console.log('ref.countryList', ref.countryList)
+                
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('#wait_me', 'hide');
+            }
+        },
     },
     computed:{
         store_auth_user:function(){
@@ -481,6 +507,7 @@ export default {
     created () {
         this.setup_urls();
         this.set_general_form_data();
+        this.get_country_data();
         this.get_agent_data();
     },
 }

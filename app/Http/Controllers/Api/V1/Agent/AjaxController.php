@@ -224,6 +224,12 @@ class AjaxController extends Controller
 					'agentCompany' => $agentCompany
 				]);
 			}
+		} else if ($name == "get_country_list") {
+			$country = model('Country')::all();
+
+			return res_msg('Country list', 200, [
+				'country' => $country
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -326,6 +332,7 @@ class AjaxController extends Controller
 				'company_name' => 'required',
 				'admin_email' => 'required|email',
 				'primary_phone' => 'required|min:11|numeric',
+				'agent_mobile_country_id' => 'required',
 			]);
 
 			if ($validator->fails()) {
@@ -339,6 +346,7 @@ class AjaxController extends Controller
 			$agent_company->update([
 				'name' => $req->company_name,
 				'email' => $req->admin_email,
+				'agent_mobile_country_id' => $req->agent_mobile_country_id,
 				'agent_mobile' => $req->primary_phone,
 				'signup_setup_completed' => 1,
 				'updated_at' => $carbon->now()
@@ -715,7 +723,7 @@ class AjaxController extends Controller
 
 			$validator = Validator::make($req->all(), [
 				'contact_person_designation' => 'required',
-				// 'contact_country_id' => 'required',
+				'contact_country_id' => 'required',
 				'contact_phone' => 'required|min:11|numeric',
 				'contact_email' => 'required|email',
 			]);
