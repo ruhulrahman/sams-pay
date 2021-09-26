@@ -416,7 +416,7 @@ export default{
                                 id:'email_settings',
                                 label:'Email Settings',
                                 icon:'mail',
-                                url:''
+                                url:'/settings/email-settings'
                             },{
                                 id:'intake',
                                 label:'Intake',

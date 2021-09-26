@@ -13,9 +13,9 @@ import IntakeStatus from './Settings/IntakeStatus.vue';
 import InvoiceStatus from './Settings/InvoiceStatus.vue';
 import StudentStatus from './Settings/StudentStatus.vue';
 import AgentStatus from './Settings/AgentStatus.vue';
-
 import SettingsStatuses from './Settings/Statuses.vue';
 import Commission from './Settings/Commission.vue';
+import EmailSettings from './Settings/EmailSettings.vue';
 
 //Gateway
 import AllApplication from './Gateway/AllApplication.vue';
@@ -108,5 +108,10 @@ export default [
       path: '/settings/commission',
       component: Commission,
       name: 'Commission'
+    },
+    {
+      path: '/settings/email-settings',
+      component: EmailSettings,
+      name: 'EmailSettings'
     }
 ]

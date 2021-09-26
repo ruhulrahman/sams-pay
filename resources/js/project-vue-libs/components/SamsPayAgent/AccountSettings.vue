@@ -461,7 +461,6 @@ export default {
                 ref.wait_me('#wait_me_loader');
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_country_list'),);
                 ref.countryList = res.data.country
-                console.log('ref.countryList', ref.countryList)
                 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
