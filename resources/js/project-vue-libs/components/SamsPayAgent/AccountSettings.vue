@@ -1,15 +1,15 @@
 <template>
 <section class="account-settings">
 <!-- BEGIN: Content-->
-    <div class="app-content content" style="margin-top:125px">
+    <div class="app-content content m-2 mt-5">
         <div class="content-overlay"></div>
         <div class="header-navbar-shadow"></div>
         <div class="content-wrapper container-xxl p-0">
             <div class="content-header row">
                 <div class="content-header-left col-md-9 col-12 mb-2">
-                    <div class="row breadcrumbs-top">
+                    <div class="row">
                         <div class="col-12">
-                            <h2 class="content-header-title float-left mb-0">Account Settings</h2>
+                            <h2>Account Settings</h2>
                         </div>
                     </div>
                 </div>
@@ -425,7 +425,7 @@ export default {
             ref.form.general.admin_email = '';
             ref.form.general.primary_phone = '';
         },
-        set_general_form_data: function(){
+        /* set_general_form_data: function(){
             var ref=this;
             ref.form.general.id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
             ref.form.general.company_name = this.cn(this.$store.state, 'site.auth_user.agent.name', null);
@@ -433,26 +433,29 @@ export default {
             ref.form.general.primary_phone = this.cn(this.$store.state, 'site.auth_user.agent.agent_mobile', null);
             ref.form.headquarter.agent_company_id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
             ref.form.contact_person.agent_company_id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
-        },
-        get_agent_data: async function () {
+        }, */
+        get_agent_data: async function(){
+
             var ref=this;
             var jq=ref.jq();
+            var url=ref.url('api/v1/agent/ajax/get_agency_detials');
+
             try{
                 ref.wait_me('#wait_me_loader');
-                var res = await jq.get(ref.url('api/v1/agent/ajax/get_agency_detials_by_id'), ref.form.general);
+
+                var res = await jq.get(url);
                 ref.form.general.company_name = res.data.agentCompany.name;
                 ref.form.general.admin_email = res.data.agentCompany.email;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
-
                 ref.form.headquarter = res.data.agentCompany.office
                 ref.form.contact_person = res.data.agentCompany.profile
                 
-            } catch (err) {
+            }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
+            }finally {
                 ref.wait_me('#wait_me', 'hide');
             }
+
         },
         get_country_data: async function () {
             var ref=this;

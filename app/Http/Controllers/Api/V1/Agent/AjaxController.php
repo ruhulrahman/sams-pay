@@ -216,14 +216,14 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		} else if ($name == "get_agency_detials_by_id") {
-			if ($req->id) {
-				$agentCompany = model('AgentCompany')::with('office', 'profile')->where('id', $req->id)->first();
+		}elseif($name == "get_agency_detials"){
 
-				return res_msg('Agent company data by id', 200, [
-					'agentCompany' => $agentCompany
-				]);
-			}
+			return res_msg('Agent company data by id', 200, [
+				'agentCompany' => model('AgentCompany')::with('office', 'profile')->where(
+					'id', $agent_company->id
+				)->first()
+			]);
+
 		} else if ($name == "get_country_list") {
 			$country = model('Country')::all();
 
@@ -660,7 +660,9 @@ class AjaxController extends Controller
 			return res_msg('Agent created successfully!');
 
 		} else if ($name == "configs_upload_company_logo") {
-			info ($req->all());
+			
+			//info ($req->all());
+
 			$validator = Validator::make($req->all(), [
 				'image_file' => 'required|mimes:jpg,gif,png',
 			]);
