@@ -218,10 +218,17 @@ class AjaxController extends Controller
 
 		}elseif($name == "get_agency_detials"){
 
+			if(cn($agent_company, 'logo_media', NULL)){
+				$logo_url=temp_aws_media($agent_company->logo_media);
+			}else{
+				$logo_url=NULL;
+			}			
+
 			return res_msg('Agent company data by id', 200, [
 				'agentCompany' => model('AgentCompany')::with('office', 'profile')->where(
 					'id', $agent_company->id
-				)->first()
+				)->first(),
+				'logo_url'=>$logo_url
 			]);
 
 		} else if ($name == "get_country_list") {

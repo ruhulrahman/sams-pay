@@ -64,7 +64,7 @@
                                         <div class="media">
                                                 <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
                                                 <div style="height: 150px; width: 200px">
-                                                    <vue-upload-avatar class="company-logo-uploader" :init_img="null" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                                    <vue-upload-avatar class="company-logo-uploader" :init_img="info.company.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
                                                 </div>
                                             <!-- upload and reset button -->
                                             <div class="media-body mt-75 ml-1">
@@ -314,6 +314,11 @@ export default {
                     agent_company_id: null
                 }
             },
+            info:{
+                company:{
+                    logo_url: null
+                }
+            },
             countryList: [],
             active_tab:'general'
         };
@@ -447,6 +452,8 @@ export default {
                 ref.form.general.company_name = res.data.agentCompany.name;
                 ref.form.general.admin_email = res.data.agentCompany.email;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
+
+                ref.info.company.logo_url=res.data.logo_url;
 
                 if(res.data.agentCompany.office){
                     ref.form.headquarter = res.data.agentCompany.office

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models\University;
 use App\Models\Status;
+use App\Models\AwsMedia;
 
 class AgentCompany extends Model
 {
@@ -38,6 +39,12 @@ class AgentCompany extends Model
     
     public function profile ()
     {
-        return $this->hasOne(AgentCompanyProfile::class);
+       
+      return $this->hasOne(AgentCompanyProfile::class);
     }
+
+    public function logo_media(){
+      return $this->belongsTo(AwsMedia::class, 'logo_media_id');
+    }
+
 }
