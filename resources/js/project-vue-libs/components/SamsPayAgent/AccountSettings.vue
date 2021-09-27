@@ -449,6 +449,7 @@ export default {
                 ref.wait_me('#wait_me_loader');
 
                 var res = await jq.get(url);
+                ref.form.general.id = res.data.agentCompany.id;
                 ref.form.general.company_name = res.data.agentCompany.name;
                 ref.form.general.admin_email = res.data.agentCompany.email;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
