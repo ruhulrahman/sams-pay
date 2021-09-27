@@ -211,8 +211,8 @@ class AjaxController extends Controller
 	        /*End of Pagination insilization code*/
 			
 
-	        $past_date=now()->subDays(30)->toDateTimeString();
-	        $cur_date=now()->toDateTimeString();
+	        $past_date = now()->subDays(30)->toDateTimeString();
+	        $cur_date = now()->toDateTimeString();
 
 	        $qb = model('UniversityIntake')::with('verification_status')->where(
 	            'uni_id',$auth_user->institute_id
@@ -1564,9 +1564,7 @@ class AjaxController extends Controller
 
 			$bulk_agent_student_import->import($file);
 
-			$list_info = model('AgentStudentList')::find($req->list_id);
-
-			$insert_data = $bulk_agent_student_import->export_data($list_info, $auth_user);
+			$insert_data = $bulk_agent_student_import->export_data();
 
 	        $validator = Validator::make($insert_data, [
 	            'data_array'=> 'required|array',
@@ -1592,12 +1590,21 @@ class AjaxController extends Controller
 					'last_name' => $bulk_agent['last_name'],
 					'start_date' => $bulk_agent['start_date'],
 					'uni_ref_no' => $bulk_agent['uni_ref_no'],
-					'intake_id' => $bulk_agent['intake_id'],
-					'uni_id' => $bulk_agent['uni_id'],
-					'added_by' => $bulk_agent['added_by'],
+					'intake_id' => $req->intake_id,
+					'uni_id' => $auth_user->institute_id,
+					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
 			}
+
+			$universityIntake = model('UniversityIntake')::find($req->intake_id);
+			$status = model('Status')::where(['active' => 1, 'code' => 'uploaded_bulk_student'])->first();
+
+			$universityIntake->update([
+				'bulk_verification_status_id' => $status->id,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now(),
+			]);
 
 			act_log([
 				'code'=>'bulk_student_addition',
@@ -1715,6 +1722,17 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Verfication updated successfully!', 201);
+
+		} else if ($name == "intake_wise_bulk_agent_student_verify") {
+
+			$bulkAgentStudent = model('BulkAgentStudent')::where(['intake_id' => $req->intake_id, 'uni_id' => $auth_user->institute_id])->get();
+
+			$bulkAgentStudent->update([
+				'updated_by' => $auth_user->id,
+				'verified_at' => $carbon->now()
+			]);
+
+			return res_msg('Bulk agent student verfication done successfully!', 201);
 
 		}
 

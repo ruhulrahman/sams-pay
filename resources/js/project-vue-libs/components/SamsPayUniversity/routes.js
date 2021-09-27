@@ -90,7 +90,7 @@ export default [
       component: IntakeWiseAgentList,
       name: 'IntakeWiseAgentList'
     },{
-      path: '/gateway/agent-wise-student-list/:id',
+      path: '/gateway/agent-wise-student-list/:id/:intake_id',
       component: AgentWiseStudentList,
       name: 'AgentWiseStudentList'
     },{

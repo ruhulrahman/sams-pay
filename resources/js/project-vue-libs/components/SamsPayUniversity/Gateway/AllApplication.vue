@@ -41,9 +41,9 @@
                                 <td v-html="dDate(item.deadline)"></td>
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
                                 <td>
-                                    <b-dropdown size="sm" :text="bulk_student_verification_status(item).name" :variant="bulk_student_verification_status(item).color">
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item.id, dropdown.id)" :disabled="item.bulk_verification_status_id==dropdown.id">
-                                            <span :class="dropdown.color" v-html="dropdown.name"></span>                                            
+                                    <b-dropdown size="sm" :text="bulk_student_verification_status(item).name" :variant="'outline-' + bulk_student_verification_status(item).color">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item.id, dropdown)" :disabled="item.bulk_verification_status_id==dropdown.id">
+                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
                                 </td>
@@ -158,7 +158,7 @@ export default{
                 this.listData = res.data.map(item => {
                     return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data))
                 })
-                console.log('this.listData', this.listData)
+                // console.log('this.listData', this.listData)
                 this.paginationData(res)
 
             } catch (err) {
@@ -177,25 +177,40 @@ export default{
                 this.bv_status = res.data.bv_status.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
-                console.log('this.bv_status', this.bv_status)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        bulk_student_status_update: async function(itemId, dropdownId){
-
+        bulk_student_status_update: async function(itemId, dropdown){
+            
             var ref=this;
             var jq=ref.jq();
-            try {
-                const params = Object.assign({}, { id: itemId, bulk_verification_status_id: dropdownId })
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_bulk_student_verification'), params);
-                this.getListData();
-                // ref.alert(res.msg);
-                swal("Bulk Student Verify!", res.msg, "success")
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
+            if (dropdown.name == 'Upload Student') {
+                this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(itemId) } })
+            } else if (dropdown.name == 'Verify') {
+                try {
+                    const params = Object.assign({}, { intake_id: itemId })
+                    var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
+                    this.getListData();
+                    // ref.alert(res.msg);
+                    swal("Bulk Student Verify!", response.msg, "success")
+
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            } else {
+                try {
+                    const params = Object.assign({}, { id: itemId, bulk_verification_status_id: dropdown.id })
+                    var res = await jq.post(ref.url('api/v1/university/ajax/update_bulk_student_verification'), params);
+                    this.getListData();
+                    // ref.alert(res.msg);
+                    swal("Bulk Student Verify!", res.msg, "success")
+
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
             }
         },
         uni_course_level_email: async function(){
