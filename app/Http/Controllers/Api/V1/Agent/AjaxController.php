@@ -682,7 +682,7 @@ class AjaxController extends Controller
 			$agent_company->logo_media_id=$aws_media->id;
 			$agent_company->update();
 
-			return res_msg('Company logo uploaded successfully!.', 201, [
+			return res_msg('Company logo uploaded successfully!.', 200, [
 				'logo_url' => tmp_aws_media($aws_media)
 			]);
 

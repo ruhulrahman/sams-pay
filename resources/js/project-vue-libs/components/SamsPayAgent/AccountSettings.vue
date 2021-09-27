@@ -335,14 +335,14 @@ export default {
                 contentType: false,
                 type: 'POST',
                 success: res=>{
-                ref.info.company.logo_url=res.data.logo_url;
+                    ref.info.company.logo_url=res.data.logo_url;
 
-                ref.$store.commit('siteInfo', {
-                    key: 'company',
-                    val: ref.info.company
-                });
+                    ref.$store.commit('siteInfo', {
+                        key: 'company',
+                        val: ref.info.company
+                    });
 
-                ref.alert(res.msg);
+                    ref.alert(res.msg);
                 }
             }).fail(
                 err=>ref.alert(ref.err_msg(err), 'error')
