@@ -214,7 +214,7 @@ class AjaxController extends Controller
 	        $past_date=now()->subDays(30)->toDateTimeString();
 	        $cur_date=now()->toDateTimeString();
 
-	        $qb = model('UniversityIntake')::where(
+	        $qb = model('UniversityIntake')::with('verification_status')->where(
 	            'uni_id',$auth_user->institute_id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -238,6 +238,9 @@ class AjaxController extends Controller
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
 	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
+	                'bulk_verification_status_id'=> $row->verification_status ? $row->verification_status->id : '',
+	                'bulk_verification_status_name'=> $row->verification_status ? $row->verification_status->name : '',
+	                'bulk_verification_status_data'=> $row->verification_status ? $row->verification_status->data : '',
 	            ]);
 
 	        }
@@ -442,7 +445,14 @@ class AjaxController extends Controller
 			return res_msg('University data by auth user', 200, [
 				'university' => $university
 			]);
+		} else if ($name == "get_bulk_student_verification_status_list") {
+			$bv_status = model('Status')::where(['active' => 1, 'status_group_id' => 4])->get();
+
+			return res_msg('Bulk student verification status list', 200, [
+				'bv_status' => $bv_status
+			]);
 		}
+
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 
@@ -762,10 +772,13 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$bv_status = model('Status')::where(['active' => 1, 'code' => 'upload_bulk_student'])->first();
+
 			$university_intake = model('UniversityIntake')::create([
 				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status ? $req->status : 1,
+				'bulk_verification_status_id' => $bv_status->id,
 				'intake_month' => new Carbon($req->start_date),
 				'start_date' => new Carbon($req->start_date),
 				'end_date' => new Carbon($req->end_date),

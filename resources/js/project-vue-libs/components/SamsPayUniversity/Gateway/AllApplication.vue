@@ -24,6 +24,7 @@
                                 <th>Starts</th>
                                 <th>Deadline</th>
                                 <th>Status</th>
+                                <th> V. Status</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
@@ -39,6 +40,13 @@
                                 <td v-html="dDate(item.start)"></td>
                                 <td v-html="dDate(item.deadline)"></td>
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
+                                <td>
+                                    <b-dropdown size="sm" :text="bulk_student_verification_status(item).name" :variant="bulk_student_verification_status(item).color">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="agent_status_update_confirmation(item.id, dropdown.id)" :disabled="item.bulk_verification_status_id==dropdown.id">
+                                            <span :class="dropdown.color" v-html="dropdown.name"></span>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -73,7 +81,7 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BFormCheckbox } from 'bootstrap-vue'
-import { BPagination } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem, } from 'bootstrap-vue'
 // import Hashids from 'hashids'
 
 // import { BModal } from 'bootstrap-vue';
@@ -82,7 +90,7 @@ export default{
     name: 'AllApplication',
     components:{
         MainLayout,
-        BPagination
+        BPagination, BDropdown, BDropdownItem,
     },
     data:()=>{
         return {
@@ -94,6 +102,7 @@ export default{
             },
             agencyList: [],
             listData: [],
+            bv_status: [],
             flag:{
                 show_agent_form: false
             },
@@ -117,6 +126,14 @@ export default{
         gotoIntakeWiseAgentListPage: function (item) {
             this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
         },
+        bulk_student_verification_status: function(row){
+
+            var ref=this;
+            return ref.bv_status.find(each=>{
+                return each.id==row.bulk_verification_status_id;
+            });
+
+        },
         uni_course_level_insert_or_delete: async function(item){
 
             var ref=this;
@@ -138,7 +155,10 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
-                this.listData = res.data
+                this.listData = res.data.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data))
+                })
+                console.log('this.listData', this.listData)
                 this.paginationData(res)
 
             } catch (err) {
@@ -146,6 +166,21 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getBulkStudentVerificationStatusList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_student_verification_status_list'));
+                this.bv_status = res.data.bv_status.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+                console.log('this.bv_status', this.bv_status)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         uni_course_level_email: async function(){
@@ -193,6 +228,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.getBulkStudentVerificationStatusList()
         this.getListData()
     }
 }

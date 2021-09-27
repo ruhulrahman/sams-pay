@@ -13,7 +13,12 @@ class UniversityIntake extends Model
     {
         return $this->belongsTo(University::class, 'uni_id', 'id');
     }
+    
     public function intake_status(){
         return $this->belongsTo('App\Models\IntakeStatus','status','id');
+    }
+
+    public function verification_status(){
+        return $this->belongsTo(Status::class, 'bulk_verification_status_id', 'id');
     }
 }
