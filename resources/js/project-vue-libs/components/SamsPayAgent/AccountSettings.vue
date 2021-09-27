@@ -1,15 +1,15 @@
 <template>
 <section class="account-settings">
 <!-- BEGIN: Content-->
-    <div class="app-content content" style="margin-top:125px">
+    <div class="app-content content m-2 mt-5">
         <div class="content-overlay"></div>
         <div class="header-navbar-shadow"></div>
         <div class="content-wrapper container-xxl p-0">
             <div class="content-header row">
                 <div class="content-header-left col-md-9 col-12 mb-2">
-                    <div class="row breadcrumbs-top">
+                    <div class="row">
                         <div class="col-12">
-                            <h2 class="content-header-title float-left mb-0">Account Settings</h2>
+                            <h2>Account Settings</h2>
                         </div>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
                                         <div class="media">
                                                 <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
                                                 <div style="height: 150px; width: 200px">
-                                                    <vue-upload-avatar class="company-logo-uploader" :init_img="null" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                                    <vue-upload-avatar class="company-logo-uploader" :init_img="info.company.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
                                                 </div>
                                             <!-- upload and reset button -->
                                             <div class="media-body mt-75 ml-1">
@@ -314,6 +314,11 @@ export default {
                     agent_company_id: null
                 }
             },
+            info:{
+                company:{
+                    logo_url: null
+                }
+            },
             countryList: [],
             active_tab:'general'
         };
@@ -321,32 +326,32 @@ export default {
     methods:{
         upload_company_logo: function(form_data){
 
-          var ref=this;
-          ref.ajax_setup();
-          var jq=ref.jq();
-          var url=ref.url('api/v1/agent/ajax/configs_upload_company_logo');
+            var ref=this;
+            ref.ajax_setup();
+            var jq=ref.jq();
+            var url=ref.url('api/v1/agent/ajax/upload_agent_company_logo');
 
-         ref.wait_me('.company-logo-uploader');
+            ref.wait_me('.company-logo-uploader');
 
-          jq.ajax({
-            url: url,
-            data: form_data,
-            processData: false,
-            contentType: false,
-            type: 'POST',
-            success: res=>{
-              ref.info.company.logo_url=res.data.logo_url;
+            jq.ajax({
+                url: url,
+                data: form_data,
+                processData: false,
+                contentType: false,
+                type: 'POST',
+                success: res=>{
+                    ref.info.company.logo_url=res.data.logo_url;
 
-              ref.$store.commit('siteInfo', {
-                  key: 'company',
-                  val: ref.info.company
-              });
+                    ref.$store.commit('siteInfo', {
+                        key: 'company',
+                        val: ref.info.company
+                    });
 
-              ref.alert(res.msg);
-            }
-          }).fail(
-            err=>ref.alert(ref.err_msg(err), 'error')
-          ).always(()=>ref.wait_me('.company-logo-uploader', 'hide'));
+                    ref.alert(res.msg);
+                }
+            }).fail(
+                err=>ref.alert(ref.err_msg(err), 'error')
+            ).always(()=>ref.wait_me('.company-logo-uploader', 'hide'));
           
         },
         agent_general_data: async function () {
@@ -425,7 +430,7 @@ export default {
             ref.form.general.admin_email = '';
             ref.form.general.primary_phone = '';
         },
-        set_general_form_data: function(){
+        /* set_general_form_data: function(){
             var ref=this;
             ref.form.general.id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
             ref.form.general.company_name = this.cn(this.$store.state, 'site.auth_user.agent.name', null);
@@ -433,26 +438,38 @@ export default {
             ref.form.general.primary_phone = this.cn(this.$store.state, 'site.auth_user.agent.agent_mobile', null);
             ref.form.headquarter.agent_company_id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
             ref.form.contact_person.agent_company_id = this.cn(this.$store.state, 'site.auth_user.agent.id', null);
-        },
-        get_agent_data: async function () {
+        }, */
+        get_agent_data: async function(){
+
             var ref=this;
             var jq=ref.jq();
+            var url=ref.url('api/v1/agent/ajax/get_agency_detials');
+
             try{
                 ref.wait_me('#wait_me_loader');
-                var res = await jq.get(ref.url('api/v1/agent/ajax/get_agency_detials_by_id'), ref.form.general);
+
+                var res = await jq.get(url);
+                ref.form.general.id = res.data.agentCompany.id;
                 ref.form.general.company_name = res.data.agentCompany.name;
                 ref.form.general.admin_email = res.data.agentCompany.email;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
 
-                ref.form.headquarter = res.data.agentCompany.office
-                ref.form.contact_person = res.data.agentCompany.profile
+                ref.info.company.logo_url=res.data.logo_url;
+
+                if(res.data.agentCompany.office){
+                    ref.form.headquarter = res.data.agentCompany.office
+                }
+
+                if(res.data.agentCompany.profile){
+                    ref.form.contact_person = res.data.agentCompany.profile
+                }               
                 
-            } catch (err) {
+            }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
+            }finally {
                 ref.wait_me('#wait_me', 'hide');
             }
+
         },
         get_country_data: async function () {
             var ref=this;
@@ -500,12 +517,12 @@ export default {
         feather.replace();
         var jq=this.jq();
         jq('body').addClass('blank-page');
-        this.set_general_form_data();
+        //this.set_general_form_data();
         
     },
     created () {
         this.setup_urls();
-        this.set_general_form_data();
+        //this.set_general_form_data();
         this.get_country_data();
         this.get_agent_data();
     },

@@ -216,14 +216,21 @@ class AjaxController extends Controller
 	            $result
 	        );
 
-		} else if ($name == "get_agency_detials_by_id") {
-			if ($req->id) {
-				$agentCompany = model('AgentCompany')::with('office', 'profile')->where('id', $req->id)->first();
+		}elseif($name == "get_agency_detials"){
 
-				return res_msg('Agent company data by id', 200, [
-					'agentCompany' => $agentCompany
-				]);
-			}
+			if(cn($agent_company, 'logo_media', NULL)){
+				$logo_url=tmp_aws_media($agent_company->logo_media);
+			}else{
+				$logo_url=NULL;
+			}			
+
+			return res_msg('Agent company data by id', 200, [
+				'agentCompany' => model('AgentCompany')::with('office', 'profile')->where(
+					'id', $agent_company->id
+				)->first(),
+				'logo_url'=>$logo_url
+			]);
+
 		} else if ($name == "get_country_list") {
 			$country = model('Country')::all();
 
@@ -239,6 +246,7 @@ class AjaxController extends Controller
 
 		$auth_user = $req->user();
 		$carbon = new Carbon;
+		$agent_company=$auth_user->agent;
 
 		if($name == "add_student") {
 
@@ -659,8 +667,10 @@ class AjaxController extends Controller
 
 			return res_msg('Agent created successfully!');
 
-		} else if ($name == "configs_upload_company_logo") {
-			info ($req->all());
+		} else if ($name == "upload_agent_company_logo") {
+			
+			//info ($req->all());
+
 			$validator = Validator::make($req->all(), [
 				'image_file' => 'required|mimes:jpg,gif,png',
 			]);
@@ -670,13 +680,17 @@ class AjaxController extends Controller
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
-			
-			$file = $req->file('image_file');
 
-			upload_aws_media($file, '', '');
+			$aws_media=upload_aws_media($req->image_file, [
+				'model'=>get_class($agent_company),
+				'model_id'=>$agent_company->id
+			]);
 
-			return res_msg('Need to implement!', 201, [
-				'success' => true,
+			$agent_company->logo_media_id=$aws_media->id;
+			$agent_company->update();
+
+			return res_msg('Company logo uploaded successfully!.', 200, [
+				'logo_url' => tmp_aws_media($aws_media)
 			]);
 
 		} else if ($name == "update_agency_headquarter_data") {
