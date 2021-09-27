@@ -321,32 +321,32 @@ export default {
     methods:{
         upload_company_logo: function(form_data){
 
-          var ref=this;
-          ref.ajax_setup();
-          var jq=ref.jq();
-          var url=ref.url('api/v1/agent/ajax/configs_upload_company_logo');
+            var ref=this;
+            ref.ajax_setup();
+            var jq=ref.jq();
+            var url=ref.url('api/v1/agent/ajax/upload_agent_company_logo');
 
-         ref.wait_me('.company-logo-uploader');
+            ref.wait_me('.company-logo-uploader');
 
-          jq.ajax({
-            url: url,
-            data: form_data,
-            processData: false,
-            contentType: false,
-            type: 'POST',
-            success: res=>{
-              ref.info.company.logo_url=res.data.logo_url;
+            jq.ajax({
+                url: url,
+                data: form_data,
+                processData: false,
+                contentType: false,
+                type: 'POST',
+                success: res=>{
+                ref.info.company.logo_url=res.data.logo_url;
 
-              ref.$store.commit('siteInfo', {
-                  key: 'company',
-                  val: ref.info.company
-              });
+                ref.$store.commit('siteInfo', {
+                    key: 'company',
+                    val: ref.info.company
+                });
 
-              ref.alert(res.msg);
-            }
-          }).fail(
-            err=>ref.alert(ref.err_msg(err), 'error')
-          ).always(()=>ref.wait_me('.company-logo-uploader', 'hide'));
+                ref.alert(res.msg);
+                }
+            }).fail(
+                err=>ref.alert(ref.err_msg(err), 'error')
+            ).always(()=>ref.wait_me('.company-logo-uploader', 'hide'));
           
         },
         agent_general_data: async function () {
@@ -447,8 +447,14 @@ export default {
                 ref.form.general.company_name = res.data.agentCompany.name;
                 ref.form.general.admin_email = res.data.agentCompany.email;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
-                ref.form.headquarter = res.data.agentCompany.office
-                ref.form.contact_person = res.data.agentCompany.profile
+
+                if(res.data.agentCompany.office){
+                    ref.form.headquarter = res.data.agentCompany.office
+                }
+
+                if(res.data.agentCompany.profile){
+                    ref.form.contact_person = res.data.agentCompany.profile
+                }               
                 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
@@ -503,12 +509,12 @@ export default {
         feather.replace();
         var jq=this.jq();
         jq('body').addClass('blank-page');
-        this.set_general_form_data();
+        //this.set_general_form_data();
         
     },
     created () {
         this.setup_urls();
-        this.set_general_form_data();
+        //this.set_general_form_data();
         this.get_country_data();
         this.get_agent_data();
     },
