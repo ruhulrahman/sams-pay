@@ -219,7 +219,7 @@ class AjaxController extends Controller
 		}elseif($name == "get_agency_detials"){
 
 			if(cn($agent_company, 'logo_media', NULL)){
-				$logo_url=temp_aws_media($agent_company->logo_media);
+				$logo_url=tmp_aws_media($agent_company->logo_media);
 			}else{
 				$logo_url=NULL;
 			}			
