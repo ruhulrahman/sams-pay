@@ -1704,6 +1704,18 @@ class AjaxController extends Controller
 
 			return res_msg('University profile updated successfully!', 201);
 
+		} else if ($name == "update_bulk_student_verification") {
+
+			$universityIntake = model('UniversityIntake')::find($req->id);
+
+			$universityIntake->update([
+				'bulk_verification_status_id' => $req->bulk_verification_status_id,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Verfication updated successfully!', 201);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

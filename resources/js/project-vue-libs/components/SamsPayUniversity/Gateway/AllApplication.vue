@@ -42,7 +42,7 @@
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
                                 <td>
                                     <b-dropdown size="sm" :text="bulk_student_verification_status(item).name" :variant="bulk_student_verification_status(item).color">
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="agent_status_update_confirmation(item.id, dropdown.id)" :disabled="item.bulk_verification_status_id==dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item.id, dropdown.id)" :disabled="item.bulk_verification_status_id==dropdown.id">
                                             <span :class="dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -82,7 +82,7 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BFormCheckbox } from 'bootstrap-vue'
 import { BPagination, BDropdown, BDropdownItem, } from 'bootstrap-vue'
-// import Hashids from 'hashids'
+import swal from 'bootstrap-sweetalert';
 
 // import { BModal } from 'bootstrap-vue';
 
@@ -178,6 +178,21 @@ export default{
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
                 console.log('this.bv_status', this.bv_status)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        bulk_student_status_update: async function(itemId, dropdownId){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = Object.assign({}, { id: itemId, bulk_verification_status_id: dropdownId })
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_bulk_student_verification'), params);
+                this.getListData();
+                // ref.alert(res.msg);
+                swal("Bulk Student Verify!", res.msg, "success")
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
