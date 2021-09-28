@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 use App\Models\AgentCompany;
+use App\Models\AwsMedia;
 
 class University extends Model
 {
     protected $guarded = ['id'];
+    protected $appends = ['logo_url'];
 
     public function agent_companies()
     {
@@ -23,4 +25,17 @@ class University extends Model
     public function updated_by () {
         return $this->belongsTo(User::class, 'updated_by_id', 'id');
     }
+
+    public function logo(){
+      return $this->belongsTo(AwsMedia::class, 'logo_media_id');
+    }
+
+    public function getLogoUrlAttribute(){
+
+      if($this->logo_media_id){
+        return tmp_aws_media($this->logo);
+      }else return NULL;
+
+    }
+
 }
