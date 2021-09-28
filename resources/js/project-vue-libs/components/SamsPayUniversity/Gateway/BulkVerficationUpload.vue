@@ -18,7 +18,7 @@
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-header">
-                                    <h4 class="card-title">EXCEL File Upload For Multiple  Agent Add</h4>
+                                    <h4 class="card-title">EXCEL File Upload For Multiple  Bulk Agent Student Add</h4>
                                     <a :href="url('static/bulk_agent_student_upload_file_sample.xlsx')" download>
                                         Download a sample EXCEL format
                                     </a>
@@ -93,18 +93,18 @@ export default{
     },
     methods:{
         dropzoneSendingEvent: function (file, xhr, formData) {
-            var list_id = null;
+            var intake_id = null;
             if (!this.$route.params.id) {
                this.$router.push({ name: 'AgentWiseStudentList' })
             } else {
-                list_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!list_id) {
+                intake_id = this.hash_id(this.$route.params.id, false)[0]
+                if (!intake_id) {
                     this.$router.push({ name: 'AgentWiseStudentList' })
                     this.alert('list argument missing', 'error')
                 }
             }
 
-            formData.append('list_id', list_id);
+            formData.append('intake_id', intake_id);
         },
         dropzoneOptions: function () {
             var ref = this;

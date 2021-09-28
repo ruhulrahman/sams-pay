@@ -41,9 +41,9 @@
                                 <td v-html="dDate(item.deadline)"></td>
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
                                 <td>
-                                    <b-dropdown size="sm" :text="bulk_student_verification_status(item).name" :variant="bulk_student_verification_status(item).color">
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item.id, dropdown.id)" :disabled="item.bulk_verification_status_id==dropdown.id">
-                                            <span :class="dropdown.color" v-html="dropdown.name"></span>                                            
+                                    <b-dropdown size="sm" :text="bulk_student_verification_status_name(item)" :variant="'outline-' + bulk_student_verification_status_color(item)">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :selected="dropdown.id == item.bulk_verification_status_id" :disabled="statusDropdownDisable(dropdown, item)">
+                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
                                 </td>
@@ -126,12 +126,44 @@ export default{
         gotoIntakeWiseAgentListPage: function (item) {
             this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
         },
-        bulk_student_verification_status: function(row){
+        bulk_student_verification_status_name: function(row){
 
             var ref=this;
-            return ref.bv_status.find(each=>{
-                return each.id==row.bulk_verification_status_id;
+            const status =  ref.bv_status.find(item=>{
+                if (item.id == row.bulk_verification_status_id) {
+                    return item
+                }
             });
+
+            if (!status) {
+                return 'Loading ...'
+            } else {
+                return status.name
+            }
+
+        },
+        bulk_student_verification_status_color: function(row){
+
+            var ref=this;
+            const status =  ref.bv_status.find(item=>{
+                if (item.id == row.bulk_verification_status_id) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'dark'
+            } else {
+                return status.color
+            }
+
+        },
+        statusDropdownDisable: function(dropdown){
+            if (dropdown.name == 'Uploaded' || dropdown.name == 'Verified') {
+                return true
+            } else {
+                return false
+            }
 
         },
         uni_course_level_insert_or_delete: async function(item){
@@ -177,25 +209,44 @@ export default{
                 this.bv_status = res.data.bv_status.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
-                console.log('this.bv_status', this.bv_status)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        bulk_student_status_update: async function(itemId, dropdownId){
-
+        bulk_student_status_update: async function(item, dropdown){
+            
             var ref=this;
             var jq=ref.jq();
-            try {
-                const params = Object.assign({}, { id: itemId, bulk_verification_status_id: dropdownId })
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_bulk_student_verification'), params);
-                this.getListData();
-                // ref.alert(res.msg);
-                swal("Bulk Student Verify!", res.msg, "success")
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
+            if (dropdown.name == 'Upload Student') {
+                this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })
+            } else if (dropdown.name == 'Verify') {
+                if (item.bulk_agent_student.length) {
+                    try {
+                        const params = Object.assign({}, { intake_id: item.id, status_id: dropdown.id })
+                        var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
+                        this.getListData();
+                        // ref.alert(res.msg);
+                        swal("Bulk Student Verify!", response.msg, "success")
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+                } else {
+                    swal("Verify Failed", "Bulk agent student doesn't have  under this intake!. Please Upload Student", "error");
+                }
+            } else {
+                try {
+                    const params = Object.assign({}, { id: item.id, bulk_verification_status_id: dropdown.id })
+                    var res = await jq.post(ref.url('api/v1/university/ajax/update_bulk_student_verification'), params);
+                    this.getListData();
+                    // ref.alert(res.msg);
+                    swal("Bulk Student Verify!", res.msg, "success")
+
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
             }
         },
         uni_course_level_email: async function(){

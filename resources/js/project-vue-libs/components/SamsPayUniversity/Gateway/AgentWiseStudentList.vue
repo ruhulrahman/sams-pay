@@ -476,6 +476,7 @@ export default{
     data:()=>{
         return {
             list_id: null,
+            intake_id: null,
             activeItem: 'one',
             pagination: {
                 currentPage: 1,
@@ -697,7 +698,7 @@ export default{
             }
         },
         gotoBulkVerficationUploadPage: function () {
-            this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.$route.params.id } })
+            this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.$route.params.intake_id } })
         },
         getInternationListData: async function(){
 
@@ -709,6 +710,10 @@ export default{
             } else {
                 this.list_id = this.hash_id(this.$route.params.id, false)[0]
                 if (!this.list_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }
+                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
+                if (!this.intake_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
                 }
             }

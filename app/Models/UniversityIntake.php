@@ -21,4 +21,8 @@ class UniversityIntake extends Model
     public function verification_status(){
         return $this->belongsTo(Status::class, 'bulk_verification_status_id', 'id');
     }
+
+    public function bulk_agent_student(){
+        return $this->hasMany(BulkAgentStudent::class, 'intake_id', 'id');
+    }
 }

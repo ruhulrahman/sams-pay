@@ -211,10 +211,10 @@ class AjaxController extends Controller
 	        /*End of Pagination insilization code*/
 			
 
-	        $past_date=now()->subDays(30)->toDateTimeString();
-	        $cur_date=now()->toDateTimeString();
+	        $past_date = now()->subDays(30)->toDateTimeString();
+	        $cur_date = now()->toDateTimeString();
 
-	        $qb = model('UniversityIntake')::with('verification_status')->where(
+	        $qb = model('UniversityIntake')::with('verification_status', 'bulk_agent_student')->where(
 	            'uni_id',$auth_user->institute_id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -235,6 +235,7 @@ class AjaxController extends Controller
 	                'commission'=>'Not Specified',
 	                'start'=>$row->start_date,
 	                'deadline'=>$row->end_date,
+	                'bulk_agent_student'=>$row->bulk_agent_student,
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
 	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
@@ -1564,9 +1565,7 @@ class AjaxController extends Controller
 
 			$bulk_agent_student_import->import($file);
 
-			$list_info = model('AgentStudentList')::find($req->list_id);
-
-			$insert_data = $bulk_agent_student_import->export_data($list_info, $auth_user);
+			$insert_data = $bulk_agent_student_import->export_data();
 
 	        $validator = Validator::make($insert_data, [
 	            'data_array'=> 'required|array',
@@ -1584,20 +1583,33 @@ class AjaxController extends Controller
 	            return response(['msg' => $errors[0]], 422);
 	        }
 			
+			$agents = model('AgentCompany')::select('id', 'agent_code')->get();
 
 			foreach ($insert_data['data_array'] as $bulk_agent) {
+				$agent = $agents->where('agent_code', $bulk_agent['agent_ref_no'])->first();
+
 				$bulk_agent_student = model('BulkAgentStudent')::create([
 					'agent_ref_no' => $bulk_agent['agent_ref_no'],
 					'first_name' => $bulk_agent['first_name'],
 					'last_name' => $bulk_agent['last_name'],
 					'start_date' => $bulk_agent['start_date'],
 					'uni_ref_no' => $bulk_agent['uni_ref_no'],
-					'intake_id' => $bulk_agent['intake_id'],
-					'uni_id' => $bulk_agent['uni_id'],
-					'added_by' => $bulk_agent['added_by'],
+					'intake_id' => $req->intake_id,
+					'uni_id' => $auth_user->institute_id,
+					'agent_company_id' => empty($agent) ? NULL : $agent->id,
+					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
 			}
+
+			$universityIntake = model('UniversityIntake')::find($req->intake_id);
+			$status = model('Status')::where(['active' => 1, 'code' => 'uploaded_bulk_student'])->first();
+
+			$universityIntake->update([
+				'bulk_verification_status_id' => $status->id,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now(),
+			]);
 
 			act_log([
 				'code'=>'bulk_student_addition',
@@ -1715,6 +1727,122 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Verfication updated successfully!', 201);
+
+		} else if ($name == "intake_wise_bulk_agent_student_verify") {
+
+			$validator = Validator::make($req->all(), [
+	            'intake_id' => 'required|exists:uni_intakes,id',
+	        ]);
+
+	        if ($validator->fails()) {
+
+	            $errors = $validator->errors()->all();
+	            return response(['msg' => $errors[0]], 422);
+	        }
+			
+			$agent_students = model('AgentStudent')::where([
+				'intake_id' => $req->intake_id,
+			])
+			->select('id', 'uni_ref_no', 'intake_id')
+			->get();
+
+			$bulkAgentStudent = model('BulkAgentStudent')::where([
+				'intake_id' => $req->intake_id,
+				'uni_id' => $auth_user->institute_id,
+			])
+			->whereNull('verified_at')
+			->get();
+
+			foreach($bulkAgentStudent as $bulk_student) {
+				$student_exist = $agent_students->where(
+					'intake_id', $bulk_student->intake_id
+				)->where('uni_ref_no', $bulk_student->uni_ref_no)
+				->first();
+
+				info($student_exist);
+				
+				if ($student_exist) {
+					\DB::table('bulk_agent_students')->where('id', $bulk_student->id)->update([
+						'duplicate_student_id' => $student_exist->id,
+						'verified_at' => $carbon->now()
+					]);
+				}
+
+			}
+			
+			$universityIntake = model('UniversityIntake')::find($req->intake_id);
+			$universityIntake->update([
+				'bulk_verification_status_id' => $req->status_id,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+			
+			return res_msg('Bulk agent student verfication done successfully!', 201);
+
+		}elseif($name=="upload_uni_logo"){
+
+			$validator = Validator::make($req->all(), [
+				'image_file' => 'required|mimes:jpg,gif,png',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+
+			}
+
+			$aws_media=upload_aws_media($req->image_file, [
+				'model'=>get_class($auth_uni),
+				'model_id'=>$auth_uni->id
+			]);
+
+			if($auth_uni->logo_media_id){
+				delete_aws_media($auth_uni->logo_media_id);
+			}
+
+			$auth_uni->logo_media_id=$aws_media->id;
+			$auth_uni->update();
+
+			return res_msg('University\'s logo uploaded successfully!.', 200, [
+				'uni'=>$auth_uni
+			]);
+
+		}elseif($name=="upload_invitation_email_image"){
+
+			$validator = Validator::make($req->all(), [
+				'image_file' => 'required|mimes:jpg,gif,png',
+				'invitation_email_id'=>'required'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+
+			}
+
+			$invitation_email=model('EmailSetting')::find($req->invitation_email_id);
+
+			if(empty($invitation_email)){
+				return res_msg('Found no invitation email setting.', 403);
+			}
+
+			$aws_media=upload_aws_media($req->image_file, [
+				'model'=>get_class($invitation_email),
+				'model_id'=>$invitation_email->id
+			]);
+
+			if($invitation_email->image_media_id){
+				delete_aws_media($invitation_email->image_media_id);
+			}
+
+			$invitation_email->image_media_id=$aws_media->id;
+			$invitation_email->update();
+
+			return res_msg('Invitation email image uploaded successfully!.', 200, [
+				'image_url'=>$invitation_email->image_url
+			]);
 
 		}
 

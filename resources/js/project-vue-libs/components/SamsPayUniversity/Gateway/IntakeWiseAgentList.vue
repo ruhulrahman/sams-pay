@@ -169,7 +169,7 @@ export default{
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
         },
         gotoAgentWiseStudentListPage: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id) } })
+            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id), intake_id: this.$route.params.id } })
         },
         async searchData () {
             this.getListData()
