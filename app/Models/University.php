@@ -34,7 +34,7 @@ class University extends Model
 
       if($this->logo_media_id){
         return tmp_aws_media($this->logo);
-      }else return NULL;
+      }else return no_img();
 
     }
 
