@@ -129,12 +129,13 @@
                                                     <th class="text-right">Fees/Comm</th>  
                                                     <th>Agent</th>
                                                     <th>Student</th> 
+                                                    <th>V.Status</th> 
                                                     <th>IO.Status</th> 
                                                     <th>Actions</th>
                                                 </tr>
                                             </thead>
-                                            <tbody v-if="intternationalListData.length > 0">
-                                                <tr v-for="(item, index) in intternationalListData" :key="index">
+                                            <tbody v-if="agentStudentListData.length > 0">
+                                                <tr v-for="(item, index) in agentStudentListData" :key="index">
                                                     <td v-html="index + pagination.slOffset"></td>
                                                     <td>
                                                           <div class="d-flex justify-content-left align-items-center">
@@ -194,6 +195,10 @@
                                                     </td>
                                                     <td>
                                                         
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
+                                                        <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
                                                     </td>
                                                     <td>
                                                         
@@ -336,7 +341,7 @@
                                                     <th>Fund</th>
                                                     <th> Paid/Fees  </th>
                                                     <th>Payment</th>  
-                                                    <th>IO. Status</th> 
+                                                    <th>IO. Status</th>
                                                     <th>Actions</th>
                                                     <th></th>
                                                 </tr>
@@ -484,7 +489,7 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
-            intternationalListData: [],
+            agentStudentListData: [],
             flag:{
                 show_agent_form:false
             },
@@ -723,7 +728,7 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_agent_wise_student_list'), params);
-                this.intternationalListData = res.data
+                this.agentStudentListData = res.data
                 this.paginationData(res)
                 // console.log('listData', this.listData)
 

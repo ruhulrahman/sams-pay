@@ -44,6 +44,10 @@
                                             <a class="user_name text-truncate">
                                                 <span class="font-weight-bold" v-html="item.agent_name"></span>
                                             </a>
+                                            <div>
+                                                <span class="badge badge-pill badge-light-success" v-html="'Verified: ' + item.verified_students"></span>
+                                                <span class="badge badge-pill badge-light-warning" v-html="'Unverified: ' + item.unverified_students"></span>
+                                            </div>
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
                                                 <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>

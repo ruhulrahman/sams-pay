@@ -238,10 +238,12 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
+            console.log('item', item)
+            console.log('dropdown', dropdown)
+
             if (dropdown.code == 'upload_bulk_student') {
                 this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })
             } else if (dropdown.code == 'verify_bulk_student') {
-                if (item.bulk_agent_student.length) {
                     try {
                         const params = Object.assign({}, { intake_id: item.id, status_id: dropdown.id })
                         var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
@@ -252,9 +254,6 @@ export default{
                     } catch (err) {
                         ref.alert(ref.err_msg(err), 'error');
                     }
-                } else {
-                    swal("Verify Failed", "Bulk agent student doesn't have  under this intake!. Please Upload Student", "error");
-                }
             } else {
                 try {
                     const params = Object.assign({}, { id: item.id, bulk_verification_status_id: dropdown.id })

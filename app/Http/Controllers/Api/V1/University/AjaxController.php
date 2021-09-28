@@ -389,6 +389,7 @@ class AjaxController extends Controller
 				$student['agent_status_id']=$row->funding_source;
 				$student['student_status_id']=$row->funding_source;
 				$student['io_status_id']=$row->funding_source;
+				$student['verified_at']=$row->verified_at;
 	            array_push($result, $student);
 
 	        }
@@ -1804,9 +1805,11 @@ class AjaxController extends Controller
 				)->where('uni_ref_no', $bulk_student->uni_ref_no)
 				->first();
 
-				info($student_exist);
-				
 				if ($student_exist) {
+					$student_exist->update([
+						'verified_at' => $carbon->now()
+					]);
+
 					\DB::table('bulk_agent_students')->where('id', $bulk_student->id)->update([
 						'duplicate_student_id' => $student_exist->id,
 						'verified_at' => $carbon->now()
