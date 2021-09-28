@@ -11,18 +11,22 @@ class UniversityIntake extends Model
     
     public function university()
     {
-        return $this->belongsTo(University::class, 'uni_id', 'id');
+        return $this->belongsTo(University::class, 'uni_id');
     }
     
     public function intake_status(){
-        return $this->belongsTo('App\Models\IntakeStatus','status','id');
+        return $this->belongsTo('App\Models\IntakeStatus','status');
     }
 
     public function verification_status(){
-        return $this->belongsTo(Status::class, 'bulk_verification_status_id', 'id');
+        return $this->belongsTo(Status::class, 'bulk_verification_status_id');
     }
 
     public function bulk_agent_student(){
-        return $this->hasMany(BulkAgentStudent::class, 'intake_id', 'id');
+        return $this->hasMany(BulkAgentStudent::class, 'intake_id');
+    }
+
+    public function agent_students(){
+        return $this->hasMany(AgentStudentList::class, 'intake_id');
     }
 }

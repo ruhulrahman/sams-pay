@@ -11,6 +11,7 @@ use App\Imports\AgentCompaniesImport;
 use App\Imports\BulkAgentStudentImport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
+use phpDocumentor\Reflection\Types\Null_;
 
 class AjaxController extends Controller
 {
@@ -77,7 +78,7 @@ class AjaxController extends Controller
 	        /*End of Pagination insilization code*/
 
 	        $qb=$auth_uni->agent_companies()->with(
-				'country', 'supervisor.user'
+				'country', 'supervisor.user', 'uni_status'
 			)->orderBy(
 	            'id', 'DESC'
 	        );
@@ -214,17 +215,20 @@ class AjaxController extends Controller
 	        $past_date = now()->subDays(30)->toDateTimeString();
 	        $cur_date = now()->toDateTimeString();
 
-	        $qb = model('UniversityIntake')::with('verification_status', 'bulk_agent_student')->where(
-	            'uni_id',$auth_user->institute_id
+	        $qb = model('UniversityIntake')::with('verification_status', 'university.agent_companies')->where(
+	            'uni_id', $auth_user->institute_id
 	        )->orderBy(
 	            'id', 'DESC'
 	        );
+
 	        $intake_count=(clone $qb)->count();
 	        $intakes=$qb->skip($skip)->take($per_page)->get();
 
 	        $result=[];
 
 	        foreach($intakes as $row){
+				$related_agents = model('AgentStudentList')::where(['intake_id' => $row->id])->count();
+				$related_students = model('AgentStudent')::where(['intake_id' => $row->id])->count();
 
 	            array_push($result, [
 					'id'=>$row->id,
@@ -235,13 +239,18 @@ class AjaxController extends Controller
 	                'commission'=>'Not Specified',
 	                'start'=>$row->start_date,
 	                'deadline'=>$row->end_date,
-	                'bulk_agent_student'=>$row->bulk_agent_student,
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
 	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
 	                'bulk_verification_status_id'=> $row->verification_status ? $row->verification_status->id : '',
 	                'bulk_verification_status_name'=> $row->verification_status ? $row->verification_status->name : '',
 	                'bulk_verification_status_data'=> $row->verification_status ? $row->verification_status->data : '',
+	                'bulk_verification_status_code'=> $row->verification_status ? $row->verification_status->code : '',
+	                'verified_bulk_student'=> model('BulkAgentStudent')::where(['intake_id' => $row->id])->whereNotNull('verified_at')->count(),
+	                'unverified_bulk_student'=> model('BulkAgentStudent')::where(['intake_id' => $row->id])->whereNull('verified_at')->count(),
+	                // 'related_agents'=> cn($row, 'university.agent_companies', NULL),
+	                'related_agents'=> $related_agents,
+	                'related_students'=> $related_students,
 	            ]);
 
 	        }
@@ -274,7 +283,7 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudentList')::where(
+	        $qb=model('AgentStudentList')::with('agent_company')->where(
 	            'intake_id', $intake->id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -288,7 +297,18 @@ class AjaxController extends Controller
 
 	        foreach($qbd as $row){
 
-	        	$students=model('AgentStudent')::where('agent_company_id',$row->agent_company_id)->get();
+	        	$students = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)->count();
+				
+	        	$verified_students = model('BulkAgentStudent')::where([
+					'agent_company_id' => $row->agent_company_id,
+					'intake_id' => $row->intake_id
+				])->WhereNotNull('verified_at')->count();
+
+	        	$unverified_students = model('BulkAgentStudent')::where([
+					'agent_company_id' => $row->agent_company_id,
+					'intake_id' => $row->intake_id
+				])->WhereNull('verified_at')->count();
+
 	        	if(empty($students)){
 	        		$students=[];
 	        	}
@@ -301,7 +321,9 @@ class AjaxController extends Controller
 				$tmp['list_code']=$row->list_code;
 				$tmp['submission_date']='Not Specified';
 				$tmp['dispute_icon']=1;
-				$tmp['student_total']=count($students);
+				$tmp['student_total'] = $students;
+				$tmp['verified_students'] = $verified_students;
+				$tmp['unverified_students'] = $unverified_students;
 				$tmp['student_total_confirmed']=1;
 				$tmp['student_total_partially_paid']=1;
 				$tmp['student_total_dispute']=1;
@@ -452,6 +474,26 @@ class AjaxController extends Controller
 			return res_msg('Bulk student verification status list', 200, [
 				'bv_status' => $bv_status
 			]);
+		}else if ($name == "get_statuses_by_groups") {
+
+			//use this to fetch all status dropdown list
+
+			if(empty($req->group_code)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			$statuses = model('Status')::whereHas('group', function($q)use($req){
+				$q->where(['active' => 1, 'code' =>$req->group_code]);
+			})->where(['active' => 1])->get();
+
+			if(empty($statuses)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			return res_msg('Statuses by group', 200, [
+				'statuses' => $statuses
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -651,6 +693,8 @@ class AjaxController extends Controller
 					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
 				}
 
+				$status = model('Status')::where('code', 'uni_agent_status_pending')->first();
+
 				$agent_company = model('AgentCompany')::create([
 					'country_id' => $agent['country_id'],
 					'supervisor_id' => $supervisor ? $supervisor->id : 0,
@@ -662,6 +706,7 @@ class AjaxController extends Controller
 					'contact_person' => $agent['contact_person'],
 					'contact_number_country_id' => $agent['country_id'],
 					'contact_number' => $agent['contact_number'],
+					'uni_status_id' => $status->id,
 					'created_at' => $carbon->now()
 				]);
 				
@@ -1771,8 +1816,11 @@ class AjaxController extends Controller
 			}
 			
 			$universityIntake = model('UniversityIntake')::find($req->intake_id);
+			$status = model('Status')::where(['active' => 1, 'code' => 'bulk_student_verified'])->first();
+
 			$universityIntake->update([
-				'bulk_verification_status_id' => $req->status_id,
+				// 'bulk_verification_status_id' => $req->status_id,
+				'bulk_verification_status_id' => $status->id,
 				'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);

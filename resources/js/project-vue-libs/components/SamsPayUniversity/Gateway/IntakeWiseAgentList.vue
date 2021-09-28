@@ -47,6 +47,7 @@
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
                                                 <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
+                                                <!-- <span style="font-size: 13px" title="Submitted date" v-show="item.student_total" v-html="item.student_total"></span> -->
                                                 <span style="font-size: 13px" title="Submitted date" v-if="isValidDate(item.submission_date)" v-html="dDate(item.submission_date)"></span>
                                                 <span style="font-size: 13px" title="Submitted date" v-else>Invalid Date</span>
                                             </small>
