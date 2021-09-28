@@ -7,7 +7,8 @@
             <ul class="nav navbar-nav">
                 <li class="nav-item">
                     <a class="navbar-brand" href="#">
-                        <img :src="url('static/vuexy/images/logo.png')" width="100">
+                        <!-- <img :src="url('static/vuexy/images/logo.png')" width="100"> -->
+                        <img v-if="cn(store_uni, 'logo_url', null)" :src="store_uni.logo_url" width="100">
                     </a>
                 </li>
             </ul>
@@ -526,7 +527,10 @@ export default{
     },
     computed:{
         store_auth_user:function(){
-            return this.cn(this.$store.state, 'site.auth_user', null);
+            return this.$store.state.site.auth_user;
+        },
+        store_uni: function(){
+            return this.$store.state.site.university;
         }
     },
     mounted: function(){

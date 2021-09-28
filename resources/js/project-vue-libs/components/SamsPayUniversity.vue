@@ -39,11 +39,11 @@ const store=new Vuex.Store({
     api_token:'',
     //api_key:'',
     site:{
-      company:{
-        logo_url:'#'
-      },
       auth_user:{
         name: 'Unknown'
+      },
+      university:{
+        logo_url:'#'
       },
       countries:[]
     }
