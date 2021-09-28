@@ -1789,7 +1789,7 @@ class AjaxController extends Controller
 
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
-				
+
 			}
 
 			$aws_media=upload_aws_media($req->image_file, [
@@ -1801,7 +1801,7 @@ class AjaxController extends Controller
 			$auth_uni->update();
 
 			return res_msg('University\'s logo uploaded successfully!.', 200, [
-				'logo_url' => tmp_aws_media($aws_media)
+				'uni'=>$auth_uni
 			]);
 
 		}

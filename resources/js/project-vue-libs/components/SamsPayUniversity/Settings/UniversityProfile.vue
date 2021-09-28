@@ -180,7 +180,7 @@ export default{
           var ref=this;
           ref.ajax_setup();
           var jq=ref.jq();
-          var url=ref.url('api/v1/agent/ajax/upload_uni_logo');
+          var url=ref.url('api/v1/university/ajax/upload_uni_logo');
 
          ref.wait_me('.company-logo-uploader');
 
@@ -191,8 +191,16 @@ export default{
             contentType: false,
             type: 'POST',
             success: res=>{
-              ref.form.university_profile.logo_url=res.data.logo_url;
-              ref.alert(res.msg);
+
+                ref.form.university_profile.logo_url=res.data.uni.logo_url;
+
+                ref.$store.commit('siteInfo', {
+                    key: 'university',
+                    val: res.data.uni
+                });
+
+                ref.alert(res.msg);
+                
             }
           }).fail(
             err=>ref.alert(ref.err_msg(err), 'error')
