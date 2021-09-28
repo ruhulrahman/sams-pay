@@ -1837,7 +1837,7 @@ class AjaxController extends Controller
 				delete_aws_media($invitation_email->image_media_id);
 			}
 
-			$invitation_email->logo_media_id=$aws_media->id;
+			$invitation_email->image_media_id=$aws_media->id;
 			$invitation_email->update();
 
 			return res_msg('Invitation email image uploaded successfully!.', 200, [

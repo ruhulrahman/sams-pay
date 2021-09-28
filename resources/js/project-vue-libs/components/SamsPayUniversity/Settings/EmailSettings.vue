@@ -46,22 +46,14 @@
                                     </div>
                                     <div class="card-body wait_me_insert_form">
                                         <div class="row">
-                                            <div class="col-12">
-                                                <div class="media">
-                                                        <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
-                                                        <div style="height: 150px; width: 200px">
-                                                            <vue-upload-avatar class="company-logo-uploader" :init_img="form.email_settings.image_url" v-on:confirmedUpload="upload_invitation_email_image"></vue-upload-avatar>
-                                                        </div>
-                                                    <!-- upload and reset button -->
-                                                    <div class="media-body mt-75 ml-1">
-                                                        <!-- <label for="account-upload" class="btn btn-sm btn-primary mb-75 mr-75">Upload Logo</label>
-                                                        <input type="file" id="account-upload" hidden accept="image/*" />
-                                                        <button class="btn btn-sm btn-outline-secondary mb-75">Remove Logo</button> -->
-                                                        <p class="mt-2">Allowed JPG, GIF or PNG. Max size of 800kB</p>
-                                                    </div>
-                                                    <!--/ upload and reset button -->
-                                                </div>
+                                            <div class="col-md-2">
+                                                <vue-upload-avatar class="company-logo-uploader" :init_img="form.email_settings.image_url" v-on:confirmedUpload="upload_invitation_email_image"></vue-upload-avatar>
                                             </div>
+                                            <div class="col-10">
+                                                <p class="mt-2">Allowed JPG, GIF or PNG. Max size of 800kB</p>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="body_content"><h4>Email Body Content <span class="text-danger">*</span></h4></label>
@@ -146,7 +138,7 @@ export default{
           var ref=this;
           ref.ajax_setup();
           var jq=ref.jq();
-          var url=ref.url('api/v1/agent/ajax/upload_invitation_email_image');
+          var url=ref.url('api/v1/university/ajax/upload_invitation_email_image');
           form_data.append('invitation_email_id', ref.form.email_settings.id);
 
          ref.wait_me('.company-logo-uploader');
