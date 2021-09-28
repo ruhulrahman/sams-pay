@@ -1797,6 +1797,10 @@ class AjaxController extends Controller
 				'model_id'=>$auth_uni->id
 			]);
 
+			if($auth_uni->logo_media_id){
+				delete_aws_media($auth_uni->logo_media_id);
+			}
+
 			$auth_uni->logo_media_id=$aws_media->id;
 			$auth_uni->update();
 

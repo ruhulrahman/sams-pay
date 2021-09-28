@@ -686,6 +686,10 @@ class AjaxController extends Controller
 				'model_id'=>$agent_company->id
 			]);
 
+			if($agent_company->logo_media_id){
+				delete_aws_media($agent_company->logo_media_id);
+			}
+
 			$agent_company->logo_media_id=$aws_media->id;
 			$agent_company->update();
 
