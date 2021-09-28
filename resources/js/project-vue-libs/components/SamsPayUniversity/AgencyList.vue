@@ -127,6 +127,11 @@
                                             <span :class="dropdown.text_color" v-html="dropdown.label"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown> -->
+                                    <b-dropdown size="sm" :text="status_name(item)" :variant="'outline-' + status_color(item)">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
+                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
                                 </td>
                                 <td>
                                     <!-- <div class="custom-control custom-checkbox">
@@ -192,9 +197,10 @@
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
-// import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
-import { BModal, BPagination } from 'bootstrap-vue';
+import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
+// import { BModal, BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
+import swal from 'bootstrap-sweetalert';
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -203,8 +209,8 @@ export default{
     components:{
         MainLayout,
         BModal,
-        // BDropdown,
-        // BDropdownItem,
+        BDropdown,
+        BDropdownItem,
         BPagination,
         MailIcon,
         Treeselect
@@ -259,6 +265,38 @@ export default{
     watch: {
     },
     methods:{
+        status_name: function(row){
+
+            var ref=this;
+            const status =  ref.statusList.find(item=>{
+                if (item.id == row.uni_status.id) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'Loading ...'
+            } else {
+                return status.name
+            }
+
+        },
+        status_color: function(row){
+
+            var ref=this;
+            const status =  ref.statusList.find(item=>{
+                if (item.id == row.uni_status.id) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'dark'
+            } else {
+                return status.color
+            }
+
+        },
         check_all_invitaion: function(check_all=false){
 
             var ref=this;
@@ -303,7 +341,11 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
-                this.agencyList=res.data;
+                this.agencyList=res.data.map(item => {
+                    item.uni_status = Object.assign({}, item.uni_status, JSON.parse(item.uni_status.data))
+                    return Object.assign({}, item)
+                });
+                console.log('this.agencyList', this.agencyList)
                 this.paginationData(res)
 
             } catch (err) {
@@ -365,6 +407,48 @@ export default{
             this.form.agent_status_update.new_status=new_status;
             this.$refs.agent_status_confirmation.show();
         },
+        statusDropdownDisable: function(dropdown, item){
+            if (dropdown.name == 'Uploaded' || dropdown.name == 'Verified' || item.bulk_verification_status_name == 'Verify') {
+                return true
+            } else {
+                return false
+            }
+        },
+        bulk_student_status_update: async function(item, dropdown){
+            
+            var ref=this;
+            var jq=ref.jq();
+
+            if (dropdown.name == 'Upload Student') {
+                this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })
+            } else if (dropdown.name == 'Verify') {
+                if (item.bulk_agent_student.length) {
+                    try {
+                        const params = Object.assign({}, { intake_id: item.id, status_id: dropdown.id })
+                        var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
+                        this.getListData();
+                        // ref.alert(res.msg);
+                        swal("Bulk Student Verify!", response.msg, "success")
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+                } else {
+                    swal("Verify Failed", "Bulk agent student doesn't have  under this intake!. Please Upload Student", "error");
+                }
+            } else {
+                try {
+                    const params = Object.assign({}, { id: item.id, bulk_verification_status_id: dropdown.id })
+                    var res = await jq.post(ref.url('api/v1/university/ajax/update_bulk_student_verification'), params);
+                    this.getListData();
+                    // ref.alert(res.msg);
+                    swal("Bulk Student Verify!", res.msg, "success")
+
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            }
+        },
         update_agent_status: async function(){
 
             this.$refs.agent_status_confirmation.hide();
@@ -411,7 +495,22 @@ export default{
                 })
                 return countryMappingData
             }
-        }
+        },
+        getStatusList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'uni_agent_statuses' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.statusList = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -446,6 +545,7 @@ export default{
     },
     created: function(){
         this.setup_urls();
+        this.getStatusList();
     },
     mounted: function(){
         this.getListData();

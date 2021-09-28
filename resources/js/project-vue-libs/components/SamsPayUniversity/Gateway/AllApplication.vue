@@ -16,11 +16,11 @@
                         <thead>
                             <tr>
                                 <th width="75px">#</th>
-                                <th>Intake</th>
-                                <th>Agency</th>
+                                <th width="18%">Intake</th>
+                                <th width="20%" class="text-center">Agency</th>
                                 <th>Student</th>
-                                <th>Tution Fees</th>
-                                <th>Commission</th>
+                                <!-- <th>Tution Fees</th>
+                                <th>Commission</th> -->
                                 <th>Starts</th>
                                 <th>Deadline</th>
                                 <th>Status</th>
@@ -30,19 +30,31 @@
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
-                                <td>
-                                    <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                <td @click="gotoIntakeWiseAgentListPage(item)">
+                                    <span class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                    <div v-if="item.bulk_verification_status_code == 'bulk_student_verified'">
+                                        <span class="badge badge-pill badge-light-success" v-html="'Verified: ' + item.verified_bulk_student"></span>
+                                        <span class="badge badge-pill badge-light-warning" v-html="'Unverified: ' + item.unverified_bulk_student"></span>
+                                    </div>
                                 </td>
-                                <td v-html="item.agent"></td>
-                                <td v-html="item.student"></td>
-                                <td v-html="item.tuition_fees"></td>
-                                <td v-html="item.commission"></td>
+                                <td class="text-center">
+                                    <div v-show="item.related_agents">
+                                        <span v-html="item.related_agents"></span> Agency
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div v-show="item.related_students">
+                                        <span v-html="item.related_students"></span> Student
+                                    </div>
+                                </td>
+                                <!-- <td v-html="item.tuition_fees"></td>
+                                <td v-html="item.commission"></td> -->
                                 <td v-html="dDate(item.start)"></td>
                                 <td v-html="dDate(item.deadline)"></td>
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
                                 <td>
-                                    <b-dropdown size="sm" :text="bulk_student_verification_status_name(item)" :variant="'outline-' + bulk_student_verification_status_color(item)">
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :selected="dropdown.id == item.bulk_verification_status_id" :disabled="statusDropdownDisable(dropdown, item)">
+                                    <b-dropdown size="sm" :text="verification_status_name(item)" :variant="'outline-' + verification_status_color(item)">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -126,7 +138,15 @@ export default{
         gotoIntakeWiseAgentListPage: function (item) {
             this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
         },
-        bulk_student_verification_status_name: function(row){
+        verifiedCount: function(item){
+            const verfiedData = item.filter(data => data.verified_at != null)
+            return verfiedData.length
+        },
+        unverifiedCount: function(item){
+            const verfiedData = item.filter(data => data.verified_at == null)
+            return verfiedData.length
+        },
+        verification_status_name: function(row){
 
             var ref=this;
             const status =  ref.bv_status.find(item=>{
@@ -142,7 +162,7 @@ export default{
             }
 
         },
-        bulk_student_verification_status_color: function(row){
+        verification_status_color: function(row){
 
             var ref=this;
             const status =  ref.bv_status.find(item=>{
@@ -158,13 +178,12 @@ export default{
             }
 
         },
-        statusDropdownDisable: function(dropdown){
-            if (dropdown.name == 'Uploaded' || dropdown.name == 'Verified') {
+        statusDropdownDisable: function(dropdown, item){
+            if (dropdown.code == 'uploaded_bulk_student' || dropdown.code == 'bulk_student_verified' || item.bulk_verification_status_code == 'bulk_student_verified') {
                 return true
             } else {
                 return false
             }
-
         },
         uni_course_level_insert_or_delete: async function(item){
 
@@ -219,9 +238,9 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            if (dropdown.name == 'Upload Student') {
+            if (dropdown.code == 'upload_bulk_student') {
                 this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })
-            } else if (dropdown.name == 'Verify') {
+            } else if (dropdown.code == 'verify_bulk_student') {
                 if (item.bulk_agent_student.length) {
                     try {
                         const params = Object.assign({}, { intake_id: item.id, status_id: dropdown.id })
