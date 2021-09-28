@@ -6,7 +6,7 @@
                     <div class="content-header-left col-md-9 col-12 mb-2">
                         <div class="row">
                             <div class="col-12">
-                                <h2 class="content-header-title mb-0">Univesity Profile</h2>
+                                <h2>Univesity Profile</h2>
                             </div>
                         </div>
                     </div>
@@ -23,7 +23,19 @@
                                     <div class="card-body wait_me_insert_form">
                                         <div class="form-row">
                                             <div class="col-md-2">
-                                                <vue-upload-avatar class="company-logo-uploader" :init_img="form.university_profile.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                                <div class="form-row">
+                                                    <div class="col">
+                                                        <vue-upload-avatar class="company-logo-uploader" :init_img="form.university_profile.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row mt-1">
+                                                    <div class="col">
+                                                        <small class="text-warning">
+                                                            <alert-triangle-icon size="1.5x" class="custom-class"></alert-triangle-icon>
+                                                            Please upload .jpg and .png formatted image.
+                                                        </small>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <div class="col-md-10">
                                                 <div class="form-row">
@@ -41,10 +53,12 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-row">
-                                                    <div class="col-md-4 form-group">
+                                                    <div class="col form-group">
                                                         <label for="address">Address <span class="text-danger">*</span></label>
                                                         <input type="text" v-model="form.university_profile.address" class="form-control" id="address" placeholder="Enter address"/>
                                                     </div>
+                                                </div>
+                                                <div class="form-row">
                                                     <div class="col-md-4 form-group">
                                                         <label for="city">City <span class="text-danger">*</span></label>
                                                         <input type="text" v-model="form.university_profile.city" class="form-control" id="city" placeholder="Enter city"/>
@@ -52,6 +66,10 @@
                                                     <div class="col-md-4 form-group">
                                                         <label for="country_id">Country <span class="text-danger">*</span></label>
                                                         <treeselect v-model="form.university_profile.country_id" :options="treeselect_countries" placeholder="Select Coutry" id="country_id" autocomplete="off"/>
+                                                    </div>
+                                                    <div class="col-md-4 form-group">
+                                                        <label for="web_address">Web Address <span class="text-danger">*</span></label>
+                                                        <input type="url" v-model="form.university_profile.web_address" class="form-control" id="web_address" placeholder="Enter web address"/>
                                                     </div>
                                                 </div>
                                                 <div class="form-row">
@@ -64,41 +82,14 @@
                                                         <textarea v-model="form.university_profile.contact_details" class="form-control" id="contact_details" placeholder="Enter contact_details"></textarea>
                                                     </div>
                                                 </div>
+                                                <dib class="form-row">
+                                                    <div class="col text-right">
+                                                        <button type="button" class="btn btn-success" @click.prevent="updateFormData()">Update</button>
+                                                    </div>
+                                                </dib>
                                             </div>
                                         </div>
 
-                                        <div class="row mt-2">
-
-
-                                            <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="web_address">Web Address <span class="text-danger">*</span></label>
-                                                    <input type="url" v-model="form.university_profile.web_address" class="form-control" id="web_address" placeholder="Enter web address"/>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-
-                                            </div>
-                                            <div class="col-12">
-                                                <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -122,13 +113,15 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 // import swal from 'bootstrap-sweetalert';
 // import { EditIcon } from 'vue-feather-icons'
+import { AlertTriangleIcon } from 'vue-feather-icons'
 
 export default{
     name: 'UniversityProfile',
     components:{
         MainLayout,
         VueUploadAvatar,
-        Treeselect
+        Treeselect,
+        AlertTriangleIcon
         // EditIcon,
     },
     data:()=>{
@@ -187,7 +180,7 @@ export default{
           var ref=this;
           ref.ajax_setup();
           var jq=ref.jq();
-          var url=ref.url('api/v1/agent/ajax/configs_upload_company_logo');
+          var url=ref.url('api/v1/agent/ajax/upload_uni_logo');
 
          ref.wait_me('.company-logo-uploader');
 
@@ -199,7 +192,6 @@ export default{
             type: 'POST',
             success: res=>{
               ref.form.university_profile.logo_url=res.data.logo_url;
-
               ref.alert(res.msg);
             }
           }).fail(

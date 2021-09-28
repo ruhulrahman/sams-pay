@@ -1779,6 +1779,31 @@ class AjaxController extends Controller
 			
 			return res_msg('Bulk agent student verfication done successfully!', 201);
 
+		}elseif($name=="upload_uni_logo"){
+
+			$validator = Validator::make($req->all(), [
+				'image_file' => 'required|mimes:jpg,gif,png',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+				
+			}
+
+			$aws_media=upload_aws_media($req->image_file, [
+				'model'=>get_class($auth_uni),
+				'model_id'=>$auth_uni->id
+			]);
+
+			$auth_uni->logo_media_id=$aws_media->id;
+			$auth_uni->update();
+
+			return res_msg('University\'s logo uploaded successfully!.', 200, [
+				'logo_url' => tmp_aws_media($aws_media)
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
