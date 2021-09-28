@@ -24,7 +24,7 @@
                         <div class="d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5">
                             <div class="col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto">
                                 <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
-                                <h2 class="card-title font-weight-bold mb-1">Welcome to Dhaka University! 👋</h2>
+                                <h2 class="card-title font-weight-bold mb-1">Agent Login! 👋</h2>
                                 <p class="card-text mb-2">Please sign-in to your account and start the adventure</p>
                                 <div class="auth-login-form mt-2">
                                     <div class="form-group">
