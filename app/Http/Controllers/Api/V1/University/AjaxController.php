@@ -1808,6 +1808,42 @@ class AjaxController extends Controller
 				'uni'=>$auth_uni
 			]);
 
+		}elseif($name=="upload_invitation_email_image"){
+
+			$validator = Validator::make($req->all(), [
+				'image_file' => 'required|mimes:jpg,gif,png',
+				'invitation_email_id'=>'required'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+
+			}
+
+			$invitation_email=model('EmailSetting')::find($req->invitation_email_id);
+
+			if(empty($invitation_email)){
+				return res_msg('Found no invitation email setting.', 403);
+			}
+
+			$aws_media=upload_aws_media($req->image_file, [
+				'model'=>get_class($invitation_email),
+				'model_id'=>$invitation_email->id
+			]);
+
+			if($invitation_email->image_media_id){
+				delete_aws_media($invitation_email->image_media_id);
+			}
+
+			$invitation_email->logo_media_id=$aws_media->id;
+			$invitation_email->update();
+
+			return res_msg('Invitation email image uploaded successfully!.', 200, [
+				'image_url'=>$invitation_email->image_url
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

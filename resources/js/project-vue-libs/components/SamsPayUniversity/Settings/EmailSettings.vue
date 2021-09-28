@@ -50,7 +50,7 @@
                                                 <div class="media">
                                                         <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
                                                         <div style="height: 150px; width: 200px">
-                                                            <vue-upload-avatar class="company-logo-uploader" :init_img="null" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                                            <vue-upload-avatar class="company-logo-uploader" :init_img="form.email_settings.image_url" v-on:confirmedUpload="upload_invitation_email_image"></vue-upload-avatar>
                                                         </div>
                                                     <!-- upload and reset button -->
                                                     <div class="media-body mt-75 ml-1">
@@ -124,7 +124,7 @@ export default{
                     photo: '',
                     body_content: '',
                     footer_content: '',
-                    logo_url: ''
+                    image_url: null
                 }
             },
             customToolbar: [
@@ -141,12 +141,13 @@ export default{
         this.setup_urls();
     },
     methods:{
-        upload_company_logo: function(form_data){
+        upload_invitation_email_image: function(form_data){
 
           var ref=this;
           ref.ajax_setup();
           var jq=ref.jq();
-          var url=ref.url('api/v1/agent/ajax/configs_upload_company_logo');
+          var url=ref.url('api/v1/agent/ajax/upload_invitation_email_image');
+          form_data.append('invitation_email_id', ref.form.email_settings.id);
 
          ref.wait_me('.company-logo-uploader');
 
@@ -157,8 +158,7 @@ export default{
             contentType: false,
             type: 'POST',
             success: res=>{
-              ref.form.email_settings.logo_url=res.data.logo_url;
-
+              ref.form.email_settings.image_url=res.data.image_url;
               ref.alert(res.msg);
             }
           }).fail(
