@@ -39,7 +39,7 @@ function cn($object, $string, $if_false="N/A"){
 
 }
 
-function no_img($url='static/img/no_img.jpg'){
+function no_img($url='static/img/no_img_v2.png'){
 	return asset($url);
 }
 

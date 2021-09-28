@@ -21,51 +21,63 @@
                                         <h4 class="card-title">Update Univesity Profile</h4>
                                     </div>
                                     <div class="card-body wait_me_insert_form">
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <div class="media">
-                                                        <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
-                                                        <div style="height: 150px; width: 200px">
-                                                            <vue-upload-avatar class="company-logo-uploader" :init_img="null" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
-                                                        </div>
-                                                    <!-- upload and reset button -->
-                                                    <div class="media-body mt-75 ml-1">
-                                                        <!-- <label for="account-upload" class="btn btn-sm btn-primary mb-75 mr-75">Upload Logo</label>
-                                                        <input type="file" id="account-upload" hidden accept="image/*" />
-                                                        <button class="btn btn-sm btn-outline-secondary mb-75">Remove Logo</button> -->
-                                                        <p class="mt-2">Allowed JPG, GIF or PNG. Max size of 800kB</p>
+                                        <div class="form-row">
+                                            <div class="col-md-2">
+                                                <vue-upload-avatar class="company-logo-uploader" :init_img="form.university_profile.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <div class="form-row">
+                                                    <div class="col-md-4 form-group">
+                                                            <label for="name">Name <span class="text-danger">*</span></label>
+                                                            <input type="text" v-model="form.university_profile.name" class="form-control" id="name" placeholder="Enter name"/>
                                                     </div>
-                                                    <!--/ upload and reset button -->
+                                                    <div class="col-md-4 form-group">
+                                                            <label for="short_name">Short Name <span class="text-danger">*</span></label>
+                                                            <input type="text" v-model="form.university_profile.short_name" class="form-control" id="short_name" placeholder="Enter short name"/>
+                                                    </div>
+                                                    <div class="col-md-4 form-group">
+                                                            <label for="email">Email <span class="text-danger">*</span></label>
+                                                            <input type="email" v-model="form.university_profile.email" class="form-control" id="email" placeholder="Enter email"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-md-4 form-group">
+                                                        <label for="address">Address <span class="text-danger">*</span></label>
+                                                        <input type="text" v-model="form.university_profile.address" class="form-control" id="address" placeholder="Enter address"/>
+                                                    </div>
+                                                    <div class="col-md-4 form-group">
+                                                        <label for="city">City <span class="text-danger">*</span></label>
+                                                        <input type="text" v-model="form.university_profile.city" class="form-control" id="city" placeholder="Enter city"/>
+                                                    </div>
+                                                    <div class="col-md-4 form-group">
+                                                        <label for="country_id">Country <span class="text-danger">*</span></label>
+                                                        <treeselect v-model="form.university_profile.country_id" :options="treeselect_countries" placeholder="Select Coutry" id="country_id" autocomplete="off"/>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-md-6 form-group">
+                                                        <label for="description">Description <span class="text-danger">*</span></label>
+                                                        <textarea v-model="form.university_profile.description" class="form-control" id="description" placeholder="Enter description"></textarea>
+                                                    </div>
+                                                    <div class="col-md-6 form-group">
+                                                        <label for="contact_details">Contact Details</label>
+                                                        <textarea v-model="form.university_profile.contact_details" class="form-control" id="contact_details" placeholder="Enter contact_details"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-2">
+
+
+                                            <div class="col-md-6 col-sm-12">
+                                                <div class="form-group">
+
                                                 </div>
                                             </div>
                                             <div class="col-md-6 col-sm-12">
                                                 <div class="form-group">
-                                                    <label for="name">Name <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.university_profile.name" class="form-control" id="name" placeholder="Enter name"/>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="short_name">Short Name <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.university_profile.short_name" class="form-control" id="short_name" placeholder="Enter short name"/>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="address">Address <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.university_profile.address" class="form-control" id="address" placeholder="Enter address"/>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="city">City <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.university_profile.city" class="form-control" id="city" placeholder="Enter city"/>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="email">Email <span class="text-danger">*</span></label>
-                                                    <input type="email" v-model="form.university_profile.email" class="form-control" id="email" placeholder="Enter email"/>
+
                                                 </div>
                                             </div>
                                             <div class="col-md-6 col-sm-12">
@@ -75,22 +87,13 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="description">Description <span class="text-danger">*</span></label>
-                                                    <textarea v-model="form.university_profile.description" class="form-control" id="description" placeholder="Enter description"></textarea>
-                                                </div>
+
                                             </div>
                                             <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="contact_details">Contact Details</label>
-                                                    <textarea v-model="form.university_profile.contact_details" class="form-control" id="contact_details" placeholder="Enter contact_details"></textarea>
-                                                </div>
+
                                             </div>
                                             <div class="col-md-6 col-sm-12">
-                                                <div class="form-group">
-                                                    <label for="country_id">Country <span class="text-danger">*</span></label>
-                                                    <treeselect v-model="form.university_profile.country_id" :options="treeselect_countries" placeholder="Select Coutry" id="country_id" autocomplete="off"/>
-                                                </div>
+
                                             </div>
                                             <div class="col-12">
                                                 <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
@@ -149,8 +152,6 @@ export default{
                     city: '',
                     uni_type: '',
                     short_name: '',
-                    logo: '',
-                    cover: '',
                     logo_url: ''
                 }
             },
