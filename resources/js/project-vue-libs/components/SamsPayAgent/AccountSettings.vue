@@ -94,17 +94,15 @@
                                                 <div class="form-group">
                                                     <label for="primary_phone">Primary Phone <span class="text-danger">*</span></label>
                                                     <div class="input-group">
-                                                        <div class="input-group-prepend">
-                                                            <span class="input-group-text" id="basic-addon1">
-                                                                <select  v-model="form.general.agent_mobile_country_id"  class="county_calling_code_select">
-                                                                    <option selected>Calling code</option>
-                                                                    <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
-                                                                        {{ item.name + ' +' + item.calling_code }}
-                                                                    </option>
-                                                                </select>
-                                                            </span>
+                                                        <select  v-model="form.general.agent_mobile_country_id" class="browser-default custom-select">
+                                                            <option selected>Calling code</option>
+                                                            <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
+                                                                {{ item.iso_3166_2 + ' +' + item.calling_code }}
+                                                            </option>
+                                                        </select>
+                                                        <div class="input-group-append">
+                                                            <input type="text" v-model="form.general.primary_phone" class="form-control"  placeholder="Primary Phone" >
                                                         </div>
-                                                        <input type="text" v-model="form.general.primary_phone" class="form-control country-phone" id="primary_phone" placeholder="Primary Phone" aria-label="Username" aria-describedby="basic-addon1">
                                                     </div>
                                                 </div>
                                             </div>
@@ -116,7 +114,7 @@
                                     <!--/ general tab -->                                        
 
                                     <!-- agent-address tab -->
-                                    <div class="tab-pane" :class="{ active: active_tab === 'headquarter' }" id="wait_me_loader">
+                                    <div class="tab-pane wait_me_loader" :class="{ active: active_tab === 'headquarter' }">
                                         <!-- header media -->
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
@@ -161,7 +159,7 @@
                                     <!--/ general tab -->
 
                                     <!-- information -->
-                                    <div class="tab-pane"  :class="{ active: active_tab === 'contact_person' }" id="wait_me_loader">
+                                    <div class="tab-pane wait_me_loader"  :class="{ active: active_tab === 'contact_person' }">
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
@@ -177,21 +175,20 @@
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-website">Phone <span class="text-danger">*</span></label>
+                                                    <label for="primary_phone">Phone <span class="text-danger">*</span></label>
                                                     <div class="input-group">
-                                                        <div class="input-group-prepend">
-                                                            <span class="input-group-text" id="basic-addon1">
-                                                                <select  v-model="form.contact_person.contact_country_id"  class="county_calling_code_select">
-                                                                    <option selected>Calling code</option>
-                                                                    <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
-                                                                        {{ item.name + ' +' + item.calling_code }}
-                                                                    </option>
-                                                                </select>
-                                                            </span>
+                                                        <select  v-model="form.contact_person.contact_country_id" class="browser-default custom-select">
+                                                            <option selected>Calling code</option>
+                                                            <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
+                                                                {{ item.iso_3166_2 + ' +' + item.calling_code }}
+                                                            </option>
+                                                        </select>
+                                                        <div class="input-group-append">
+                                                            <input type="text" v-model="form.contact_person.contact_phone" class="form-control"  placeholder="Phone" >
                                                         </div>
-                                                        <input type="text" v-model="form.contact_person.contact_phone" class="form-control country-phone" id="account-website" placeholder="Phone" aria-label="Username" aria-describedby="basic-addon1">
                                                     </div>
                                                 </div>
+
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
@@ -207,7 +204,7 @@
                                     <!--/ information -->
 
                                     <!-- social -->
-                                    <div class="tab-pane"  :class="{ active: active_tab === 'social' }" id="wait_me_loader">
+                                    <div class="tab-pane wait_me_loader"  :class="{ active: active_tab === 'social' }">
                                         <div class="row">
                                             <div class="col-12 mb-1">
                                                 <h4>
@@ -374,7 +371,7 @@ export default {
             var ref=this;
             var jq=ref.jq();
             try{
-                ref.wait_me('#wait_me_loader');
+                ref.wait_me('.wait_me_loader');
                 var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_headquarter_data'), ref.form.headquarter);
                 ref.alert(res.msg);
                 this.get_agent_data();
@@ -384,14 +381,14 @@ export default {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('#wait_me', 'hide');
+                ref.wait_me('.wait_me_loader', 'hide');
             }
         },
         agent_contact_person_data: async function () {
             var ref=this;
             var jq=ref.jq();
             try{
-                ref.wait_me('#wait_me_loader');
+                ref.wait_me('.wait_me_loader');
                 var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_contact_person_data'), ref.form.contact_person);
                 ref.alert(res.msg);
                 this.get_agent_data();
@@ -401,14 +398,14 @@ export default {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('#wait_me', 'hide');
+                ref.wait_me('.wait_me_loader', 'hide');
             }
         },
         agent_web_and_social_data: async function () {
             var ref=this;
             var jq=ref.jq();
             try{
-                ref.wait_me('#wait_me_loader');
+                // ref.wait_me('#wait_me_loader');
                 var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_web_and_social_data'), ref.form.contact_person);
                 ref.alert(res.msg);
                 ref.$router.push('/dashboard')
@@ -417,7 +414,7 @@ export default {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('#wait_me', 'hide');
+                // ref.wait_me('#wait_me', 'hide');
             }
         },
         onChangeTab:function(value){
@@ -446,12 +443,13 @@ export default {
             var url=ref.url('api/v1/agent/ajax/get_agency_detials');
 
             try{
-                ref.wait_me('#wait_me_loader');
+                // ref.wait_me('#wait_me_loader');
 
                 var res = await jq.get(url);
                 ref.form.general.id = res.data.agentCompany.id;
                 ref.form.general.company_name = res.data.agentCompany.name;
                 ref.form.general.admin_email = res.data.agentCompany.email;
+                ref.form.general.agent_mobile_country_id = res.data.agentCompany.agent_mobile_country_id;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
 
                 ref.info.company.logo_url=res.data.logo_url;
@@ -467,7 +465,7 @@ export default {
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
             }finally {
-                ref.wait_me('#wait_me', 'hide');
+                ref.wait_me('.wait_me_loader', 'hide');
             }
 
         },
@@ -475,7 +473,7 @@ export default {
             var ref=this;
             var jq=ref.jq();
             try{
-                ref.wait_me('#wait_me_loader');
+                ref.wait_me('.wait_me_loader');
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_country_list'),);
                 ref.countryList = res.data.country
                 
@@ -483,7 +481,7 @@ export default {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('#wait_me', 'hide');
+                ref.wait_me('.wait_me_loader', 'hide');
             }
         },
     },
