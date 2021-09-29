@@ -15,7 +15,7 @@ class UniversityIntake extends Model
     }
     
     public function intake_status(){
-        return $this->belongsTo('App\Models\IntakeStatus','status');
+        return $this->belongsTo('App\Models\Status','status');
     }
 
     public function verification_status(){

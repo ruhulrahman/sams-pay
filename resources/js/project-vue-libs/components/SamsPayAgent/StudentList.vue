@@ -46,8 +46,8 @@
                                 <th>Name & Office</th>
                                 <th>Course Information</th>
                                 <th>Tuition fee</th>
-                                <th>Scholarship</th>
-                                <th>Due</th>
+                                <!-- <th>Scholarship</th>
+                                <th>Due</th> -->
                                 <th>Commission</th>
                                 <th class="text-center">Status</th>
                                 <th>Actions</th>
@@ -57,16 +57,16 @@
                             <tr v-for="(item, index) in studentList" :key="index">
                                 <td class="sorting_1">
                                     <div class="d-flex justify-content-left align-items-center">
-                                        <div class="custom-control custom-checkbox">
+                                        <!-- <div class="custom-control custom-checkbox">
                                             <input type="checkbox" class="form-check-input" value="">
-                                        </div>
+                                        </div> -->
                                         <div class="avatar-wrapper">
                                             <div class="avatar  mr-1">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="app-user-view.html" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                            <a href="#/student-list" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
                                                 <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
                                                     <span title="Possible conflict with other agents">
                                                         <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
@@ -85,10 +85,10 @@
                                 <td>
                                     <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
                                 </td>
-                                <td>
+                                <!-- <td>
                                     <span class="d-block">£ 00</span>
                                 </td>
-                                <td class="text-center">£ 00</td>
+                                <td class="text-center">£ 00</td> -->
                                 <td>
                                     <span class="text-truncate align-middle float-right">£ 3,200</span><br>
                                     <small class="emp_post text-muted float-right">@ 20%</small>
