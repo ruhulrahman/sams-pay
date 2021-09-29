@@ -372,4 +372,7 @@ export default{
          padding: 0.72rem 0rem; 
         vertical-align: middle;
     }
+    .avatar-wrapper {
+        border: unset; 
+    }
 </style>

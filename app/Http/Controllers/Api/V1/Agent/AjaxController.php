@@ -648,7 +648,7 @@ class AjaxController extends Controller
 			}
 
 			foreach ($req->agent_students as $item) {
-				model('AgentStudent')::create([
+				$student_info = model('AgentStudent')::create([
 					'uni_ref_no' => $item['uni_ref_no'],
 					'first_name' => $item['first_name'],
 					'last_name' => $item['last_name'],
@@ -663,6 +663,18 @@ class AjaxController extends Controller
 					'agent_company_id' => $auth_user->institute_id,
 					'created_at' => $carbon->now()
 				]);
+
+				$list_id = model('AgentStudentList')::create([
+					'intake_id'=>$item['intake_id'],
+					'agent_company_id'=>$auth_user->institute_id,
+					'list_code'=>'ddd',
+					'added_by'=>$auth_user->id,
+					'created_at'=>$carbon->now()
+				]);
+
+				$student_info->list_id = $list_id->id;
+				$student_info->update();
+
 			}
 
 			return res_msg('Agent created successfully!');
