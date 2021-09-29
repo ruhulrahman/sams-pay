@@ -741,6 +741,10 @@ function gen_student_code($agent_student_id){
      
 }
 
+function gen_agent_student_list_code($agent_id, $intake_id){
+	return 'ASL'.str_pad($agent_id, 3, '0', STR_PAD_LEFT).str_pad($intake_id, 3, '0', STR_PAD_LEFT);
+}
+
 function act_log(Array $args){
 
 	return \App\Models\ActivityLog::create([
