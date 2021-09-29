@@ -39,17 +39,17 @@
                                     </div>
                                 </div>
                             </div> -->
-                            <div class="col-md-12 col-12">
+                            <div class="col-sm-12 col-md-6">
                                 <div class="card">
                                     <div class="card-header">
                                         <h4 class="card-title">Update Email Setting</h4>
                                     </div>
                                     <div class="card-body wait_me_insert_form">
                                         <div class="row">
-                                            <div class="col-md-2">
+                                            <div class="col-md-4">
                                                 <vue-upload-avatar class="company-logo-uploader" :init_img="form.email_settings.image_url" v-on:confirmedUpload="upload_invitation_email_image"></vue-upload-avatar>
                                             </div>
-                                            <div class="col-10">
+                                            <div class="col-8">
                                                 <p class="mt-2">Allowed JPG, GIF or PNG. Max size of 800kB</p>
                                             </div>
                                         </div>
@@ -70,6 +70,30 @@
                                                 <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4 class="card-title">Email Preview</h4>
+                                    </div>
+                                    <div class="card-body wait_me_insert_form">
+                                        <h4 class="mt-3 mb-2" style="color: #571B7E"><b>Hey</b></h4>
+                                        <h4 class="mb-2"><a href="mailto:demo@gmail.com" style="color: blue" target="_blank">demo@gmail.com</a></h4>
+                                        <h4 class="mb-3" style="color: #571B7E">👋 <b>Please sign up to our system now!</b></h4>
+
+                                        <p>
+                                            <img :src="form.email_settings.image_url" alt="Invitation Email">
+                                        </p>
+
+                                        <div class="mt-3" v-html="form.email_settings.body_content"></div>
+
+                                        <div>
+                                            <a href="#/settings/email-settings" class="btn" style="color: #571B7E"><b>Sign Up Now &rarr;</b></a>
+                                        </div>
+
+                                        <div class="mt-5" v-html="form.email_settings.footer_content"></div>
                                     </div>
                                 </div>
                             </div>
@@ -152,6 +176,7 @@ export default{
             success: res=>{
               ref.form.email_settings.image_url=res.data.image_url;
               ref.alert(res.msg);
+                console.log('ref.form.email_settings.image_url', ref.form.email_settings.image_url);
             }
           }).fail(
             err=>ref.alert(ref.err_msg(err), 'error')

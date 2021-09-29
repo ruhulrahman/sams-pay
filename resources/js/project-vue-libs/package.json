@@ -31,6 +31,7 @@
     "perfect-scrollbar": "^1.5.2",
     "popper.js": "^1.16.1",
     "simple-encryptor": "^4.0.0",
+    "sweetalert2": "^11.1.7",
     "timezones.json": "^1.5.2",
     "tiny-slider": "^2.9.3",
     "v-tooltip": "^2.1.3",

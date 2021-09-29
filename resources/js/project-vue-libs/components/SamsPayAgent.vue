@@ -165,4 +165,8 @@ export default {
 .hand{
    cursor: pointer;
 }
+
+.swal2-cancel {
+  margin-right: 10px;
+}
 </style>

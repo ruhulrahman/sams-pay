@@ -28,7 +28,7 @@
                                                 <div v-for="(item, index) in listData" :key="index" class="alert alert-primary alert-dismissible fade show" role="alert" style="width: 100%;">
                                                     <div class="alert-body">
                                                         <span v-html="item.name"></span>
-                                                        <small class="badge badge-dark ml-1" v-html="getStatusName(item)"></small>
+                                                        <small :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></small>
                                                     </div>
                                                     <button type="button" @click="editData(item)" class="close" style="margin-right: 25px;">
                                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
@@ -88,7 +88,7 @@
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="status">Status</label>
-                                                    <treeselect v-model="form.intake.status" :options="statusList" placeholder="Select Status" id="status" autocomplete="off"/>
+                                                    <treeselect v-model="form.intake.status" :options="statusTreeSlectList" placeholder="Select Status" id="status" autocomplete="off"/>
                                                 </div>
                                             </div>
                                             <div class="col-12">
@@ -154,7 +154,7 @@
                     <div class="col-12">
                         <div class="form-group">
                             <label for="status">Status</label>
-                            <treeselect v-model="editItem.status" :options="statusList" placeholder="Select Status" id="status" autocomplete="off"/>
+                            <treeselect v-model="editItem.status" :options="statusTreeSlectList" placeholder="Select Status" id="status" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-12">
@@ -222,6 +222,7 @@ export default{
             editItem: {},
             listData: [],
             universityList: [],
+            statusTreeSlectList: [],
             statusList: [],
         };
     },
@@ -244,10 +245,6 @@ export default{
         this.setup_urls();
     },
     methods:{
-        getStatusName: function (item) {
-            const status = this.statusList.find(status => status.id == item.status)
-            return status.label
-        },
         insert_reset: function () {
             this.form.intake.uni_id = null
             this.form.intake.status = null
@@ -307,8 +304,14 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
                 this.listData = res.data.list.map(item => {
                     const data = { icon: 'edit' }
-                    return Object.assign({}, item, data)
+                    const statusObj= this.statusList.find(status => status.id == item.status)
+                    const statusData = {
+                        status_name: statusObj != undefined ? statusObj.name : '',
+                        status_color: statusObj != undefined ? statusObj.color : ''
+                    }
+                    return Object.assign({}, item, data, statusData)
                 })
+                console.log('this.listData', this.listData)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -335,12 +338,16 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_status_list'));
-                this.statusList = res.data.list.map(item => {
+                const params = { group_code: 'uni_intake_statuses' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.statusTreeSlectList = res.data.statuses.map(item => {
                     return {
                         id: item.id,
                         label: item.name
                     }
+                })
+                this.statusList = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
                 })
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

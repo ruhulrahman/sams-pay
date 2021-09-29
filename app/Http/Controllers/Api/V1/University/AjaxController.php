@@ -106,6 +106,11 @@ class AjaxController extends Controller
 
 	        $result=[];
 
+			foreach ($qbd as $row) {
+				$row->count_invitation = $row->email_invitaions()->count();
+				$row->last_invitation = $row->email_invitaions()->latest()->first();
+			}
+
 	        return laravel_paginate_array(
 	            $total_row,
 	            $per_page,

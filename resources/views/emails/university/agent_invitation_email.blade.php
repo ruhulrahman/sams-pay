@@ -106,7 +106,7 @@
                           👋 Please sign up to our system now!
                         </p>
                         <a href="javascript::void(0)">
-                          <img src="{{ $template->image_url }}" width="500" alt="Vuexy Admin" style="border: 0; max-width: 100%; line-height: 100%; vertical-align: middle;">
+                          <img src="{{ $template->image_url }}" width="500" alt="Invitation Email" style="border: 0; max-width: 100%; line-height: 100%; vertical-align: middle;">
                         </a>
                         <p style="margin: 24px 0;">
                           {!! $template->body_content !!}

@@ -45,7 +45,7 @@
                             <i data-feather="plus-square"></i>
                             Add New Agent
                         </router-link>
-                        <button v-show="form.send_invitation.agent_ids.length" class="btn btn-info waves-effect waves-float waves-light" v-on:click="invitation_confirmation()">
+                        <button v-show="sendInvitationEmailButtonShow" class="btn btn-info waves-effect waves-float waves-light" v-on:click="invitation_confirmation()">
                             <i data-feather="send"></i>
                             Send Invitation Email
                         </button>
@@ -61,7 +61,8 @@
                                 <th>Name / Country</th>
                                 <th>Email / Mobile</th>
                                 <th>Contact Person / Mobile</th>
-                                <th>Enrolled</th>
+                                <!-- <th>Enrolled</th> -->
+                                <th>Email Invitation</th>
                                 <th>Status</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -112,7 +113,17 @@
                                     <span class="d-block" v-html="item.contact_person"></span>
                                     <span class="emp_post text-muted" v-html="'+' + item.contact_number_country_id + item.contact_number"></span>
                                 </td>
-                                <td class="text-center">0</td>
+                                <!-- <td class="text-center">0</td> -->
+                                <td>
+                                    <div v-if="item.last_invitation">
+                                        <span class="badge badge-pill badge-light-success" v-html="'Yes'"></span><br/>
+                                        <span class="badge badge-pill badge-light-info"  v-html="item.count_invitation"></span>
+                                        <span class="badge badge-pill badge-light-info" v-html="dDate(item.last_invitation.created_at)"></span>
+                                    </div>
+                                    <div v-else>
+                                        <span class="badge badge-pill badge-light-danger" v-html="'No'"></span><br/>
+                                    </div>
+                                </td>
                                 <td>
                                     <!-- <div class="btn-group">
                                         <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Approved </button>
@@ -138,7 +149,7 @@
                                         <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
                                         <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
                                     </div> -->
-                                    <mail-icon v-on:click="send_single_mail(item.id)"></mail-icon>
+                                    <mail-icon v-on:click="send_single_mail(item)"></mail-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -201,6 +212,7 @@ import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
 // import { BModal, BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
+import Swal from 'sweetalert2'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -219,6 +231,7 @@ export default{
     },
     data:()=>{
         return {
+            sendInvitationEmailButtonShow: false,
             agencyList: [],
             regionList: [],
             regionCountryList: [],
@@ -298,12 +311,13 @@ export default{
 
         },
         check_all_invitaion: function(check_all=false){
+            
 
             var ref=this;
             var invitation_from=ref.form.send_invitation;
 
             if(check_all){
-
+                ref.sendInvitationEmailButtonShow = !ref.sendInvitationEmailButtonShow
                 if(invitation_from.checked_all){
                    ref.agencyList.forEach(row=>{
                        invitation_from.agent_ids.push(row.id);
@@ -311,12 +325,10 @@ export default{
                 }else  invitation_from.agent_ids=[];
 
             }else{
-                
                 if(invitation_from.agent_ids.length==ref.agencyList.length){
                     invitation_from.checked_all=true;
                 }else invitation_from.checked_all=false;
             }
-
         },
         clearSearchData: function () {
             this.search.country_id = null
@@ -341,7 +353,9 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
-                this.agencyList=res.data.map(item => {
+                console.log('this.agencyList  ========', res.data)
+                this.agencyList = res.data.map(item => {
+                    console.log('item.uni_status', item.uni_status)
                     item.uni_status = Object.assign({}, item.uni_status, JSON.parse(item.uni_status.data))
                     return Object.assign({}, item)
                 });
@@ -368,7 +382,28 @@ export default{
             this.regionData = res.data.regionList
         },
         invitation_confirmation: function(){
-            this.$refs.invitation_confirmation.show();
+            // this.$refs.invitation_confirmation.show();
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Invitation email confirmation',
+                html: "Are you sure do you want to send invitation for all?",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.send_invitation_email()
+                }
+            })
         },
         send_invitation_email: async function(){
 
@@ -385,7 +420,14 @@ export default{
 
                 ref.form.send_invitation.checked_all=false;
                 ref.form.send_invitation.agent_ids=[];
-                ref.alert(res.msg);
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error')
@@ -474,12 +516,33 @@ export default{
             }
 
         },
-        send_single_mail: function(agent_id){
+        send_single_mail: function(item){
 
             var ref=this;
             ref.form.send_invitation.checked_all=false;
-            ref.form.send_invitation.agent_ids.push(agent_id);
-            ref.invitation_confirmation();
+            ref.form.send_invitation.agent_ids.push(item.id);
+            // ref.invitation_confirmation();
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Invitation email confirmation',
+                html: "Are you sure do you want to send invitation to <b>"+ item.name + "</b>?",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.send_invitation_email()
+                }
+            })
 
         },
         getCountryList: function (regionId) {
@@ -528,10 +591,8 @@ export default{
         },
         region_countries: function () {
             var regionId = this.search.region_id
-            console.log('regionId', regionId)
             if (regionId) {
                 var region = this.regionData.find(item => item.id == regionId)
-                console.log('region', region)
                 return region.region_countries.map(item => {
                     return {
                         id: item.country.id,

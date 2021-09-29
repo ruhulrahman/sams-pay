@@ -1,5 +1,5 @@
 <template>
-<div class="avatar-wrapper rounded">
+<div class="upload-avatar-wrapper rounded">
     <label v-show="!new_avatar_url" class="hand avatar-upload-icon" :for="'vue-avatar-upload-input-'+label_for_id">      
         <!-- <i class="fa fa-camera text-primary"></i> -->
         <span class="fa-stack" style="color: rgba(0, 0, 255, 0.1);" title="Update Image">
@@ -94,7 +94,7 @@ export default {
 </script>
 
 <style>
-.avatar-wrapper{
+.upload-avatar-wrapper{
     position: relative;
     border: 0.5px solid #ddd;
     margin-top: 16px;

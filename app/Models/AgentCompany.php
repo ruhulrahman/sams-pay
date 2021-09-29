@@ -39,8 +39,12 @@ class AgentCompany extends Model
     
     public function profile ()
     {
-       
       return $this->hasOne(AgentCompanyProfile::class);
+    }
+    
+    public function email_invitaions ()
+    {
+      return $this->hasMany(AgentInvitation::class);
     }
 
     public function logo_media(){
