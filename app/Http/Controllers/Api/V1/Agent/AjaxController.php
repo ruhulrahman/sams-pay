@@ -181,7 +181,7 @@ class AjaxController extends Controller
 	        $cur_date=now()->toDateTimeString();
 
 	        $qb = model('UniversityIntake')::whereIn(
-	            'status', [1,2] 
+	            'status', [2] 
 	        )->orderBy(
 	            'id', 'DESC'
 	        );
