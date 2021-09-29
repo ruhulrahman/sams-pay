@@ -86,7 +86,11 @@ class AjaxController extends Controller
 	            $qbd->toArray()
 	        ); */
 
-			$studentList=model('AgentStudent')::with('country','course_level_data')->get();
+			$studentList=model('AgentStudent')::with(
+				'country','course_level_data'
+			)->where(
+				'agent_company_id', $agent_company->id
+			)->get();
 
 			foreach($studentList as $student){
 
@@ -647,7 +651,20 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$insert_data = [];
+			$now=$carbon->now()->toDateTimeString();
+
 			foreach ($req->agent_students as $item) {
+
+				$as_list=model('AgentStudentList')::firstOrCreate([
+					'intake_id'=> $item['intake_id'],
+					'agent_company_id'=> $auth_user->institute_id,
+				], [
+					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $item['intake_id']),
+					'added_by'=>$auth_user->id,
+					'created_at'=>$now
+				]);
+
 				$student_info = model('AgentStudent')::create([
 					'uni_ref_no' => $item['uni_ref_no'],
 					'first_name' => $item['first_name'],
@@ -661,21 +678,13 @@ class AjaxController extends Controller
 					'intake_year' => $item['intake_year'],
 					'added_by' => $auth_user->id,
 					'agent_company_id' => $auth_user->institute_id,
-					'created_at' => $carbon->now()
+					'list_id'=>$as_list->id,
+					'created_at' =>$now
 				]);
-
-				$list_id = model('AgentStudentList')::create([
-					'intake_id'=>$item['intake_id'],
-					'agent_company_id'=>$auth_user->institute_id,
-					'list_code'=>'ddd',
-					'added_by'=>$auth_user->id,
-					'created_at'=>$carbon->now()
-				]);
-
-				$student_info->list_id = $list_id->id;
-				$student_info->update();
 
 			}
+
+			\DB::table('agent_student_lists')->insert($insert_data);
 
 			return res_msg('Agent created successfully!');
 
