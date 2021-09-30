@@ -31,7 +31,9 @@
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                        <button class="btn btn-primary col-md-6 mr-2" @click="searchData()"><i data-feather='search'></i> Search</button>
+                        
+                        <button class="btn btn-outline-danger  col-md-5 float-right"><i data-feather='x'></i> Clear</button>
                     </div>
                 </div>
 
