@@ -335,28 +335,28 @@ export default{
                         children: null
                     }, {
                         id:'agency',
-                        label:'Agency',
+                        label:'Manage Agent',
                         icon:'users',
-                        url:null,
-                        expand:false,
-                        children:[
-                            {
-                                id:'agency_list',
-                                label:'Agency List',
-                                url:'/agency-list',
-                                icon:'users'
-                            },{
-                                id:'add_new_agent',
-                                label:'Add Agency',
-                                url:'/add-new-agent',
-                                icon:'plus-square'
-                            },{
-                                id:'bulk_email',
-                                label:'Bulk Email',
-                                url:null,
-                                icon:'mail'
-                            }
-                        ]
+                        url: '/agency-list',
+                        // expand:false,
+                        // children:[
+                        //     {
+                        //         id:'agency_list',
+                        //         label:'Agency List',
+                        //         url:'/agency-list',
+                        //         icon:'users'
+                        //     },{
+                        //         id:'add_new_agent',
+                        //         label:'Add Agency',
+                        //         url:'/add-new-agent',
+                        //         icon:'plus-square'
+                        //     },{
+                        //         id:'bulk_email',
+                        //         label:'Bulk Email',
+                        //         url:null,
+                        //         icon:'mail'
+                        //     }
+                        // ]
                     },{
                         id:'gateway',
                         label:'Gateway',

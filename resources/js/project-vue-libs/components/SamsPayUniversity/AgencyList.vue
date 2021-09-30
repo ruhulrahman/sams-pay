@@ -57,10 +57,10 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="75px">Account Manager</th>
-                                <th>Name / Country</th>
-                                <th>Email / Mobile</th>
-                                <th>Contact Person / Mobile</th>
+                                <th width="75px">Supervisor</th>
+                                <th>Business Name</th>
+                                <th>Contact Info</th>
+                                <th>Key Contact</th>
                                 <!-- <th>Enrolled</th> -->
                                 <th>Email Invitation</th>
                                 <th>Status</th>
@@ -76,9 +76,11 @@
                             <tr v-for="(item, index) in agencyList" :key="index">
                                 <td>
                                     <div class="d-flex" v-if="cn(item, 'supervisor.user.name', null)">
-                                        <div class="avatar-wrapper">
-                                            <div style="text-align: center;" class="avatar  mr-1">
-                                                <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name">
+                                        <div class="avatar-wrapper align-center">
+                                            <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
+                                            <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
+                                            <div class="avatar bg-light-primary mr-1">
+                                                <span class="avatar-content" v-html="avatarText(item.supervisor.user.name)"></span>
                                             </div>
                                         </div>
                                     </div>
@@ -208,6 +210,7 @@
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
+// import { BModal, BDropdown, BDropdownItem, BPagination, BAvatar } from 'bootstrap-vue';
 import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
 // import { BModal, BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
