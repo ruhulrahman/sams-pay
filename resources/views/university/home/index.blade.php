@@ -8,7 +8,7 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{{ asset("vue-libs/sams-pay-university/dist/wc.css") }}" crossorigin="anonymous">
 
-    <title>SAMS Pay University</title>
+    <title>University of Central Lancashire | SAMS Pay</title>
 
   </head>
   <body class="horizontal-layout horizontal-menu  navbar-floating footer-static  " data-open="hover" data-menu="horizontal-menu">
