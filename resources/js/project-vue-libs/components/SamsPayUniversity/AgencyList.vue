@@ -62,7 +62,9 @@
                                 <th>Contact Info</th>
                                 <th>Key Contact</th>
                                 <!-- <th>Enrolled</th> -->
+                                <th>Agreement Expiry</th>
                                 <th>Email Invitation</th>
+                                <th>Signed Up</th>
                                 <th>Status</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -121,16 +123,24 @@
                                     <span class="d-block" v-html="item.contact_person"></span>
                                     <span class="emp_post text-muted" v-html="'+' + item.contact_number_country_id + item.contact_number"></span>
                                 </td>
+                                <td>
+                                    <span class="emp_post text-muted">
+                                        {{ dDate('2022-05-06') }}
+                                    </span>                                       
+                                </td>
                                 <!-- <td class="text-center">0</td> -->
                                 <td>
                                     <div v-if="item.last_invitation">
-                                        <span class="badge badge-pill badge-light-success" v-html="'Yes'"></span><br/>
-                                        <span class="badge badge-pill badge-light-info"  v-html="item.count_invitation"></span>
-                                        <span class="badge badge-pill badge-light-info" v-html="dDate(item.last_invitation.created_at)"></span>
+                                        <!-- <span class="badge badge-pill badge-light-success" v-html="'Yes'"></span><br/> -->
+                                        <span class="text-muted" v-html="dDate(item.last_invitation.created_at)"></span>
+                                        <span class="badge badge-pill badge-light-info ml-1"  v-html="item.count_invitation"></span>
                                     </div>
-                                    <div v-else>
+                                    <!-- <div v-else>
                                         <span class="badge badge-pill badge-light-danger" v-html="'No'"></span><br/>
-                                    </div>
+                                    </div> -->
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge badge-pill badge-light-danger" v-html="'No'"></span><br/>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">

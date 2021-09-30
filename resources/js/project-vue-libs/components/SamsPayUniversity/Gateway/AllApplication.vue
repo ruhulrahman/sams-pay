@@ -21,10 +21,13 @@
                                 <th>Student</th>
                                 <!-- <th>Tution Fees</th>
                                 <th>Commission</th> -->
-                                <th>Starts</th>
-                                <th>Deadline</th>
+                                <!-- <th>Starts</th>
+                                <th>Deadline</th> -->
+                                <th>
+                                    Timeline
+                                </th>
                                 <th>Status</th>
-                                <th> V. Status</th>
+                                <!-- <th> V. Status</th> -->
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
@@ -32,33 +35,36 @@
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td @click="gotoIntakeWiseAgentListPage(item)">
                                     <span class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
-                                    <div v-if="item.bulk_verification_status_code == 'bulk_student_verified'">
-                                        <span class="badge badge-pill badge-light-success" v-html="'Verified: ' + item.verified_bulk_student"></span>
-                                        <span class="badge badge-pill badge-light-warning" v-html="'Unverified: ' + item.unverified_bulk_student"></span>
+                                    <div class="d-inline" v-if="item.bulk_verification_status_code == 'bulk_student_verified'">
+                                        <span class="badge badge-pill badge-light-success" v-html="item.verified_bulk_student"></span>
+                                        <span class="badge badge-pill badge-light-warning" v-html="item.unverified_bulk_student"></span>
                                     </div>
                                 </td>
                                 <td class="text-center">
                                     <div v-show="item.related_agents">
-                                        <span v-html="item.related_agents"></span> Agency
+                                        <span v-html="item.related_agents"></span>
                                     </div>
                                 </td>
                                 <td class="text-center">
                                     <div v-show="item.related_students">
-                                        <span v-html="item.related_students"></span> Student
+                                        <span v-html="item.related_students"></span>
                                     </div>
                                 </td>
                                 <!-- <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td> -->
-                                <td v-html="dDate(item.start)"></td>
-                                <td v-html="dDate(item.deadline)"></td>
-                                <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
+                                <!-- <td v-html="dDate(item.start)"></td>
+                                <td v-html="dDate(item.deadline)"></td> -->
                                 <td>
+                                    <span v-html="dDate(item.deadline)"></span> To <span v-html="dDate(item.deadline)"></span>
+                                </td>
+                                <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
+                                <!-- <td>
                                     <b-dropdown size="sm" :text="verification_status_name(item)" :variant="'outline-' + verification_status_color(item)">
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
-                                </td>
+                                </td> -->
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -93,7 +99,8 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BFormCheckbox } from 'bootstrap-vue'
-import { BPagination, BDropdown, BDropdownItem, } from 'bootstrap-vue'
+//import { BPagination, BDropdown, BDropdownItem, } from 'bootstrap-vue'
+import { BPagination } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
 
 // import { BModal } from 'bootstrap-vue';
@@ -102,7 +109,7 @@ export default{
     name: 'AllApplication',
     components:{
         MainLayout,
-        BPagination, BDropdown, BDropdownItem,
+        BPagination
     },
     data:()=>{
         return {
