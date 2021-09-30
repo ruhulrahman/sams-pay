@@ -12,12 +12,14 @@
                     <div class="auth-inner row m-0">
                         <!-- Brand logo-->
                         <a class="brand-logo" href="javascript:void(0);">
-                            <img :src="url('static/vuexy/images/logo.png')" width="100">
+                            <!-- <img :src="url('static/vuexy/images/logo.png')" width="100"> -->
+                            <img :src="url('static/agent/agent_uni_logo.png')" width="300">
                         </a>
                         <!-- /Brand logo-->
                         <!-- Left Text-->
-                        <div class="d-none d-lg-flex col-lg-8 align-items-center p-5">
-                            <div class="w-100 d-lg-flex align-items-center justify-content-center px-5"><img class="img-fluid" :src="url('static/vuexy/app-assets/images/pages/register-v2.svg')" alt="Login V2" /></div>
+                        <div class="d-none d-lg-flex col-lg-8 align-items-center p-5 signup_cover_image">
+                            <!-- <div class="w-100 d-lg-flex align-items-center justify-content-center px-5"><img class="img-fluid" :src="url('static/vuexy/app-assets/images/pages/register-v2.svg')" alt="Login V2" /></div> -->
+                            <img class="img-fluid" :src="url('static/agent/login.jpg')" alt="Agent Logo" />
                         </div>
                         <!-- /Left Text-->
                         <!-- Login-->
@@ -177,3 +179,18 @@ export default{
     },
 }
 </script>
+
+<style>
+.signup_cover_image {
+    position: relative;
+}
+
+.signup_cover_image img {
+    position: absolute;
+    left: 0;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+</style>
