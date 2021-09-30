@@ -340,26 +340,26 @@ export default{
                         id:'manage_student',
                         label:'Manage Students',
                         icon:'users',
-                        url:null,
+                        url:'/student-list',
                         expand:false,
-                        children:[
-                            {
-                                id:'student_list',
-                                label:'Student Lists',
-                                url:'/student-list',
-                                icon:'plus-square'
-                            },{
-                                id:'add_student',
-                                label:'Add Student',
-                                url:'/add-student',
-                                icon:'users'
-                            },{
-                                id:'add_new_multiple_student',
-                                label:'Add Multiple Student',
-                                url:'/add-new-multiple-student',
-                                icon:'users'
-                            }
-                        ]
+                        // children:[
+                        //     {
+                        //         id:'student_list',
+                        //         label:'Student Lists',
+                        //         url:'/student-list',
+                        //         icon:'plus-square'
+                        //     },{
+                        //         id:'add_student',
+                        //         label:'Add Student',
+                        //         url:'/add-student',
+                        //         icon:'users'
+                        //     },{
+                        //         id:'add_new_multiple_student',
+                        //         label:'Add Multiple Student',
+                        //         url:'/add-new-multiple-student',
+                        //         icon:'users'
+                        //     }
+                        // ]
                     },{
                         id:'submit_to_university',
                         label:'Submit To University',
@@ -474,3 +474,11 @@ export default{
     }
 }
 </script>
+<style type="text/css">
+    .bookmark-wrapper{
+        margin-left:15px;
+    }    
+    .navbar-nav{
+        margin-right: 7px;
+    }
+</style>

@@ -1,7 +1,7 @@
 <template>
 <section class="dashboard">
     <main-layout>
-        <div class="card">
+        <div class="card" v-show="flag.show_filter">
             <div class="card-body">
                 <div class="row">
                     <div class="col">
@@ -33,10 +33,12 @@
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" to="/add-student">
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
                             <i data-feather="plus-square"></i>
                             Add New Student
                         </router-link>
+
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
                 <div class="table-responsive">
@@ -150,7 +152,8 @@ export default{
             regionCountryList: [],
             countryList: [],
             flag:{
-                show_agent_form:false
+                show_agent_form:false,
+                show_filter:false,
             },
             form:{
                 send_invitation:{
@@ -331,6 +334,9 @@ export default{
                 })
                 return countryMappingData
             }
+        },
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
         }
     },
     computed: {
