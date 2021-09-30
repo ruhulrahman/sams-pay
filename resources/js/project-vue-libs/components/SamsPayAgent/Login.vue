@@ -12,7 +12,7 @@
                     <div class="auth-inner row m-0">
                         <!-- Brand logo-->
                         <a class="brand-logo" href="javascript:void(0);">
-                            <img :src="url('static/agent/agent_uni_logo.png')" width="200">
+                            <img :src="url('static/agent/agent_uni_logo.png')" width="300">
                         </a>
                         <!-- /Brand logo-->
                         <!-- Left Text-->
