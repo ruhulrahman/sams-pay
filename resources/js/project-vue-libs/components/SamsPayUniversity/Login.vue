@@ -12,19 +12,20 @@
                     <div class="auth-inner row m-0">
                         <!-- Brand logo-->
                         <a class="brand-logo" href="javascript:void(0);">
-                            <img :src="url('static/vuexy/images/logo.png')" width="100">
+                            <img :src="url('static/vuexy/images/UCLan_logo_reverse_rgb-1.png')" width="300">
                         </a>
                         <!-- /Brand logo-->
                         <!-- Left Text-->
-                        <div class="d-none d-lg-flex col-lg-8 align-items-center p-5">
-                            <div class="w-100 d-lg-flex align-items-center justify-content-center px-5"><img class="img-fluid" :src="url('static/vuexy/app-assets/images/pages/login-page.jpg')" alt="Login V2" /></div>
+                        <div class="d-none d-lg-flex col-lg-8 align-items-center p-5 login_cover_image">
+                            <!-- <div class="w-100 d-lg-flex align-items-center justify-content-center px-5"><img class="img-fluid" :src="url('static/vuexy/app-assets/images/pages/login-page.jpg')" alt="Login V2" /></div> -->
+                            <img :src="url('static/vuexy/app-assets/images/pages/login-page.jpg')" alt="Login V2" />
                         </div>
                         <!-- /Left Text-->
                         <!-- Login-->
                         <div class="d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5">
                             <div class="col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto">
                                 <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
-                                <h2 class="card-title font-weight-bold mb-1">Welcome to Dhaka University! 👋</h2>
+                                <h2 class="card-title font-weight-bold mb-1">Welcome to University of Central Lancashire! 👋</h2>
                                 <p class="card-text mb-2">Please sign-in to your account and start the adventure</p>
                                 <div class="auth-login-form mt-2">
                                     <div class="form-group">
@@ -154,4 +155,17 @@ export default {
 
 <style scoped>
 @import "../../static/vuexy/app-assets/css/pages/page-auth.css";
+
+.login_cover_image {
+    position: relative;
+}
+
+.login_cover_image img {
+    position: absolute;
+    left: 0;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
 </style>
