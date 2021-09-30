@@ -1,29 +1,6 @@
 <template>
 <section class="dashboard">
     <main-layout>
-        <div class="card" v-show="flag.show_filter">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col">
-                        <h5>Search Filter</h5>
-                    </div>
-                </div>
-                <div class="row mt-1">
-                    <div class="col-md-3">
-                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
-                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
-                    </div>
-                    <div class="col-md-3">
-                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <div class="card agency-list-card">
             <div class="card-body">
@@ -41,6 +18,25 @@
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
+
+
+                <div class="row mt-1 mb-2"  v-show="flag.show_filter">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                    </div>
+                </div>
+
+     
+
                 <div class="table-responsive">
                     <table class="table table-hover">
                         <thead>
