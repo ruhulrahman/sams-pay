@@ -243,6 +243,19 @@ class AjaxController extends Controller
 			return res_msg('Country list', 200, [
 				'country' => $country
 			]);
+		} else if ($name == "check_in_intake_deadline") {
+			$intake_in_deadline = model('UniversityIntake')::where('id', $req->intake_id)
+												->where('start_date', '<=', $carbon->now())
+												->where('end_date', '>=', $carbon->now())
+												->exists();
+
+			$intake = model('UniversityIntake')::where('id', $req->intake_id)->first();
+
+
+			return res_msg('Check in intake deadline', 200, [
+				'intake' => $intake,
+				'in_expiry_intake' => $intake_in_deadline
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
