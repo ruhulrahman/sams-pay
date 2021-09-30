@@ -20,7 +20,7 @@
                 </div>
 
 
-                <div class="row mt-1 mb-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1 mb-2"  v-show="flag.show_filter">
                     <div class="col-md-3">
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
@@ -31,9 +31,17 @@
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-primary col-md-6 mr-2" @click="searchData()"><i data-feather='search'></i> Search</button>
+                        <div class="form-row">
+                            <div class="col">
+                                <button class="btn btn-outline-danger btn-block"><i data-feather='x'></i> Clear</button>
+                            </div>                            
+                            <div class="col">
+                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
+                            </div>
+                        </div>
                         
-                        <button class="btn btn-outline-danger  col-md-5 float-right"><i data-feather='x'></i> Clear</button>
+                        
+                        
                     </div>
                 </div>
 
