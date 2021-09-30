@@ -140,7 +140,8 @@
                                     </div> -->
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge badge-pill badge-light-danger" v-html="'No'"></span><br/>
+                                    <span v-if="index==3||index==5||index==6" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
+                                    <span v-else>-</span>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">
