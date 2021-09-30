@@ -88,9 +88,15 @@
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-left align-items-center">
-                                        <div class="avatar-wrapper">
+                                        <!-- <div class="avatar-wrapper">
                                             <div class="avatar  bg-light-warning  mr-1">
                                                 <span class="avatar-content" v-html="limit_str(item.country.name, 4, '')"></span>
+                                            </div>
+                                        </div> -->
+                                        
+                                        <div class="avatar-wrapper">
+                                            <div class="avatar  mr-1">
+                                                <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">

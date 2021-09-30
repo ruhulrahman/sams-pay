@@ -109,6 +109,13 @@ class AjaxController extends Controller
 			foreach ($qbd as $row) {
 				$row->count_invitation = $row->email_invitaions()->count();
 				$row->last_invitation = $row->email_invitaions()->latest()->first();
+				$country_code=NULL;
+
+				if(cn($row, 'country.iso_3166_2', NULL)){
+					$country_code=$row->country->iso_3166_2;
+				}
+
+				$row->flag_url=flag_url($country_code);
 			}
 
 	        return laravel_paginate_array(
