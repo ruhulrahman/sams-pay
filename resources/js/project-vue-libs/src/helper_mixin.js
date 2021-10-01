@@ -24,7 +24,7 @@ export default {
 			pagination: {
                 currentPage: 1,
                 totalRows: 0,
-                perPage: 0,
+                perPage: 10,
                 slOffset: 1
             },
 		}
@@ -206,7 +206,17 @@ export default {
 		},
         avatarText: function (value) {
             var matches = value.match(/\b(\w)/g);
-            return matches.join(''); 
+			
+			if (matches.length == 1) {
+				return value.substring(0, 2).toLocaleUpperCase()
+			} else {
+				const data = matches.filter((item, index) => {
+					if (index < 2) {
+						return Object.assign({}, item)
+					}
+				})
+				return data.join(''); 
+			}
         },
 	} //End of method
 }
