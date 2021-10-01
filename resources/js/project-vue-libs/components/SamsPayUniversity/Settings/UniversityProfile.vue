@@ -25,7 +25,14 @@
                                             <div class="col-md-2">
                                                 <div class="form-row">
                                                     <div class="col">
+                                                        <h4 class="text-primary">Profile Logo</h4>
                                                         <vue-upload-avatar class="company-logo-uploader" :init_img="form.university_profile.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
+                                                    </div>
+                                                </div>
+                                                <div class="form-row mt-3">
+                                                    <div class="col">
+                                                        <h4 class="text-primary">Cover Logo</h4>
+                                                        <vue-upload-avatar class="company-cover-uploader" :init_img="form.university_profile.cover_url" v-on:confirmedUpload="upload_company_cover"></vue-upload-avatar>
                                                     </div>
                                                 </div>
                                                 <div class="form-row mt-1">
@@ -145,7 +152,8 @@ export default{
                     city: '',
                     uni_type: '',
                     short_name: '',
-                    logo_url: ''
+                    logo_url: '',
+                    cover_url: ''
                 }
             },
             customToolbar: [
@@ -192,6 +200,8 @@ export default{
             type: 'POST',
             success: res=>{
 
+                console.log('res.data.uni.logo_url', res.data.uni.logo_url)
+
                 ref.form.university_profile.logo_url=res.data.uni.logo_url;
 
                 ref.$store.commit('siteInfo', {
@@ -205,6 +215,39 @@ export default{
           }).fail(
             err=>ref.alert(ref.err_msg(err), 'error')
           ).always(()=>ref.wait_me('.company-logo-uploader', 'hide'));
+          
+        },
+        upload_company_cover: function(form_data){
+
+          var ref=this;
+          ref.ajax_setup();
+          var jq=ref.jq();
+          var url=ref.url('api/v1/university/ajax/upload_uni_cover');
+
+         ref.wait_me('.company-cover-uploader');
+
+          jq.ajax({
+            url: url,
+            data: form_data,
+            processData: false,
+            contentType: false,
+            type: 'POST',
+            success: res=>{
+                console.log('res.data.uni.cover_url', res.data.uni.cover_url)
+
+                ref.form.university_profile.cover_url = res.data.uni.cover_url;
+
+                ref.$store.commit('siteInfo', {
+                    key: 'university',
+                    val: res.data.uni
+                });
+
+                ref.alert(res.msg);
+                
+            }
+          }).fail(
+            err=>ref.alert(ref.err_msg(err), 'error')
+          ).always(()=>ref.wait_me('.company-cover-uploader', 'hide'));
           
         },
         getUniversityProfileData: async function () {

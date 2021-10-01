@@ -10,7 +10,7 @@ use App\Models\AwsMedia;
 class University extends Model
 {
     protected $guarded = ['id'];
-    protected $appends = ['logo_url'];
+    protected $appends = ['logo_url', 'cover_url'];
 
     public function agent_companies()
     {
@@ -34,6 +34,18 @@ class University extends Model
 
       if($this->logo_media_id){
         return tmp_aws_media($this->logo);
+      }else return no_img();
+
+    }
+
+    public function cover(){
+      return $this->belongsTo(AwsMedia::class, 'cover_media_id');
+    }
+
+    public function getCoverUrlAttribute(){
+
+      if($this->cover_media_id){
+        return tmp_aws_media($this->cover);
       }else return no_img();
 
     }

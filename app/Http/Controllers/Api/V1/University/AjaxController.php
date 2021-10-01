@@ -1871,7 +1871,7 @@ class AjaxController extends Controller
 				'uni'=>$auth_uni
 			]);
 
-		}elseif($name=="upload_invitation_email_image"){
+		} elseif($name=="upload_invitation_email_image"){
 
 			$validator = Validator::make($req->all(), [
 				'image_file' => 'required|mimes:jpg,gif,png',
@@ -1905,6 +1905,35 @@ class AjaxController extends Controller
 
 			return res_msg('Invitation email image uploaded successfully!.', 200, [
 				'image_url'=>$invitation_email->image_url
+			]);
+
+		} elseif($name=="upload_uni_cover"){
+
+			$validator = Validator::make($req->all(), [
+				'image_file' => 'required|mimes:jpg,gif,png',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+
+			}
+
+			$aws_media = upload_aws_media($req->image_file, [
+				'model' => get_class($auth_uni),
+				'model_id' => $auth_uni->id
+			]);
+
+			if($auth_uni->cover_media_id){
+				delete_aws_media($auth_uni->cover_media_id);
+			}
+
+			$auth_uni->cover_media_id = $aws_media->id;
+			$auth_uni->update();
+
+			return res_msg('University\'s cover photo uploaded successfully!.', 200, [
+				'uni' => $auth_uni
 			]);
 
 		}

@@ -24,7 +24,7 @@ export default {
 			pagination: {
                 currentPage: 1,
                 totalRows: 0,
-                perPage: 2,
+                perPage: 0,
                 slOffset: 1
             },
 		}
@@ -168,7 +168,9 @@ export default {
         paginationData (data) {
             this.pagination.currentPage = data.current_page
             this.pagination.totalRows = data.total
+            this.pagination.perPage = data.per_page
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
+			console.log('this.pagination', this.pagination)
         },
 		dDate: function (value, format='D MMM  YYYY') {
 			return moment(value).format(format)
