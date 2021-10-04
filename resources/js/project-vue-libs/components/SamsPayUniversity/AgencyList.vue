@@ -117,11 +117,11 @@
                                 </td>
                                 <td>
                                     <span class="d-block" v-html="item.email"></span>
-                                    <span class="emp_post text-muted" v-html="'+' + item.agent_mobile_country_id + item.agent_mobile"></span>
+                                    <span class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td>
                                 <td>
                                     <span class="d-block" v-html="item.contact_person"></span>
-                                    <span class="emp_post text-muted" v-html="'+' + item.contact_number_country_id + item.contact_number"></span>
+                                    <span class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></span>
                                 </td>
                                 <td>
                                     <span class="emp_post text-muted">
