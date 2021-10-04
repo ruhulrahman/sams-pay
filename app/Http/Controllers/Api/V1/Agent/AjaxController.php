@@ -746,7 +746,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$agentoffice = model('Agentoffice')::where('agent_company_id', $req->agent_company_id)->first();
+			$agentoffice = model('Agentoffice')::where('agent_company_id', $agent_company->id)->first();
 
 			if ($agentoffice) {
 				$agentoffice->update([
@@ -761,7 +761,7 @@ class AjaxController extends Controller
 				]);
 			} else {
 				model('Agentoffice')::create([
-					'agent_company_id' => $req->agent_company_id,
+					'agent_company_id' => $agent_company->id,
 					'address_one' => $req->address_one,
 					'address_two' => $req->address_two,
 					'state' => $req->state,
