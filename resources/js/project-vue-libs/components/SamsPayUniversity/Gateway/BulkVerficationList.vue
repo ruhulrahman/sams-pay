@@ -108,11 +108,6 @@ export default{
         async searchData () {
             this.getListData()
         },
-        paginationData (data) {
-            this.pagination.currentPage = data.current_page
-            this.pagination.totalRows = data.total
-            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
-        },
         gotoIntakeWiseAgentListPage: function (item) {
             this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
         },

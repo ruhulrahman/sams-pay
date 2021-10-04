@@ -27,7 +27,7 @@
                                     Timeline
                                 </th>
                                 <th>Status</th>
-                                <!-- <th> V. Status</th> -->
+                                <th> V. Status</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
@@ -58,13 +58,13 @@
                                     <span v-html="dDate(item.deadline)"></span> To <span v-html="dDate(item.deadline)"></span>
                                 </td>
                                 <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
-                                <!-- <td>
+                                <td>
                                     <b-dropdown size="sm" :text="verification_status_name(item)" :variant="'outline-' + verification_status_color(item)">
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
-                                </td> -->
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -99,8 +99,8 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BFormCheckbox } from 'bootstrap-vue'
-//import { BPagination, BDropdown, BDropdownItem, } from 'bootstrap-vue'
-import { BPagination } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+// import { BPagination } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
 
 // import { BModal } from 'bootstrap-vue';
@@ -109,7 +109,9 @@ export default{
     name: 'AllApplication',
     components:{
         MainLayout,
-        BPagination
+        BPagination,
+        BDropdown,
+        BDropdownItem
     },
     data:()=>{
         return {
