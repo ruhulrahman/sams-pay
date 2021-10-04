@@ -57,7 +57,7 @@
                                 <td>
                                     <span v-html="dDate(item.deadline)"></span> To <span v-html="dDate(item.deadline)"></span>
                                 </td>
-                                <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
+                                <td><span :class="'badge badge-pill badge-light-' + item.intake_status.color" v-html="item.intake_status.name"></span></td>
                                 <td>
                                     <b-dropdown size="sm" :text="verification_status_name(item)" :variant="'outline-' + verification_status_color(item)">
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
@@ -205,10 +205,14 @@ export default{
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_all_applications'), params);
                 this.listData = res.data.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data))
+                    // const instakeStatus = {
+                    //     instake_status: item.intake_status,
+                    // }
+                    const instakeStatus = Object.assign({}, item.intake_status, JSON.parse(item.intake_status.data))
+                    return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus })
                 })
                 this.paginationData(res)
-                console.log('this.listData', res)
+                console.log('this.listData', this.listData)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -226,6 +230,8 @@ export default{
                 this.bv_status = res.data.bv_status.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
+
+                console.log('this.bv_status', this.bv_status)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

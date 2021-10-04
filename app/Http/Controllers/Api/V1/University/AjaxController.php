@@ -227,7 +227,7 @@ class AjaxController extends Controller
 	        $past_date = now()->subDays(30)->toDateTimeString();
 	        $cur_date = now()->toDateTimeString();
 
-	        $qb = model('UniversityIntake')::with('verification_status', 'university.agent_companies')->where(
+	        $qb = model('UniversityIntake')::with('intake_status', 'verification_status', 'university.agent_companies')->where(
 	            'uni_id', $auth_user->institute_id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -251,9 +251,7 @@ class AjaxController extends Controller
 	                'commission'=>'Not Specified',
 	                'start'=>$row->start_date,
 	                'deadline'=>$row->end_date,
-	                'status'=>$row->intake_status->name,
-	                'status_colour'=>$row->intake_status->colour_code,
-	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
+	                'intake_status'=>$row->intake_status,
 	                'bulk_verification_status_id'=> $row->verification_status ? $row->verification_status->id : '',
 	                'bulk_verification_status_name'=> $row->verification_status ? $row->verification_status->name : '',
 	                'bulk_verification_status_data'=> $row->verification_status ? $row->verification_status->data : '',
