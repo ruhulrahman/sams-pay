@@ -4,7 +4,8 @@ import Dashboard from './Dashboard.vue';
 import AgentSignup from './AgentSignup.vue';
 import AccountSettings from './AccountSettings.vue';
 import AddStudent from './AddStudent.vue';
-import StudentList from './StudentList.vue';
+import AllStudentList from './AllStudentList.vue';
+import StudentListByIntake from './StudentListByIntake.vue';
 import AddNewMultipleStudent from './AddNewMultipleStudent.vue';
 import SubmitToUniversity from './SubmitToUniversity.vue';
 
@@ -32,11 +33,18 @@ export default [
       path: '/add-new-multiple-student',
       component: AddNewMultipleStudent,
       name: 'AddNewMultipleStudent'
-    },{
-      path: '/student-list/:id?',
-      component: StudentList,
-      name: 'StudentList'
-    },{
+    },
+    {
+      path: '/student-list',
+      component: AllStudentList,
+      name: 'AllStudentList'
+    },
+    {
+      path: '/student-list/:id',
+      component: StudentListByIntake,
+      name: 'StudentListByIntake'
+    },
+    {
       path: '/submit-to-university',
       component: SubmitToUniversity,
       name: 'SubmitToUniversity'

@@ -117,7 +117,7 @@
                                     <small class="emp_post text-muted float-right">@ 20%</small>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge badge-pill badge-light-blue">Submitted</span>
+                                    <span :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></span>
                                 </td>
                                 <td><div class="btn-group"><a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a><div class="dropdown-menu dropdown-menu-right" style=""><a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a><a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a><a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a></div></div></td>
                             </tr>
@@ -159,7 +159,7 @@ import Treeselect from '@riophae/vue-treeselect';
 // import flatPickr from 'vue-flatpickr-component';
 
 export default{
-    name: 'StudentList',
+    name: 'StudentListByIntake',
     components:{
         MainLayout,
         BPagination,
@@ -292,9 +292,11 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
                 if (this.search.intake_id) {
-                    this.studentList = res.data.studentList.filter(item => item.intake_id == this.search.intake_id);
-                } else {
-                    this.studentList = res.data.studentList;
+                    const studentListFilter = res.data.studentList.filter(item => item.intake_id == this.search.intake_id);
+                    this.studentList = studentListFilter.map(item => {
+                    const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
+                    return Object.assign({}, item, { submission_status: StatusData })
+                });
                 }
                 this.paginationData(res)
 
@@ -401,8 +403,6 @@ export default{
 
         if (this.$route.params.id) {
             this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
-        } else {
-            this.search.intake_id = null
         }
     },
     mounted: function(){

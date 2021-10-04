@@ -45,15 +45,15 @@
                                                 <span class="font-weight-bold" v-html="item.agent_name"></span>
                                             </a>
                                             <div>
-                                                <span class="badge badge-pill badge-light-success" v-html="'Verified: ' + item.verified_students"></span>
-                                                <span class="badge badge-pill badge-light-warning" v-html="'Unverified: ' + item.unverified_students"></span>
+                                                <span class="badge badge-pill badge-light-success" v-html="item.verified_students"></span>
+                                                <span class="badge badge-pill badge-light-warning" v-html="item.unverified_students"></span>
                                             </div>
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
                                                 <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
                                                 <!-- <span style="font-size: 13px" title="Submitted date" v-show="item.student_total" v-html="item.student_total"></span> -->
-                                                <span style="font-size: 13px" title="Submitted date" v-if="isValidDate(item.submission_date)" v-html="dDate(item.submission_date)"></span>
-                                                <span style="font-size: 13px" title="Submitted date" v-else>Invalid Date</span>
+                                                <span style="font-size: 13px" title="Submitted date" v-if="isValidDate(item.submission_date)">Invalid Date</span>
+                                                <span style="font-size: 13px" title="Submitted date" v-else  v-html="dDate(item.submission_date)"></span>
                                             </small>
                                         </div>
                                     </div>
@@ -71,8 +71,8 @@
                                 <td>
                                     <span class="text-truncate align-middle">
                                         <img :src="item.accepted_user_image" alt="Avatar" height="25" width="25" style="border-radius:50%; margin-right: 5px">
-                                        <span v-if="isValidDate(item.accepted_date)" v-html="dDate(item.accepted_date)"></span>
-                                        <span v-else>Invalid Date</span>
+                                        <span v-if="isValidDate(item.accepted_date)">Invalid Date</span>
+                                        <span v-else v-html="dDate(item.accepted_date)"></span>
                                     </span>
                                 </td>
                                 <td>
@@ -168,11 +168,6 @@ export default{
             var matches = value.match(/\b(\w)/g); // ['J','S','O','N']
             return matches.join(''); 
         },
-        paginationData (data) {
-            this.pagination.currentPage = data.current_page
-            this.pagination.totalRows = data.total
-            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
-        },
         gotoAgentWiseStudentListPage: function (item) {
             this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id), intake_id: this.$route.params.id } })
         },
@@ -264,7 +259,7 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
                 this.listData = res.data
                 this.paginationData(res)
-                // console.log('listData', this.listData)
+                console.log('listData', this.listData)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

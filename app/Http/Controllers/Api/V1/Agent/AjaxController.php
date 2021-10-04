@@ -87,7 +87,7 @@ class AjaxController extends Controller
 	        ); */
 
 			$studentList=model('AgentStudent')::with(
-				'country','course_level_data'
+				'country','course_level_data', 'submission_status'
 			)->where(
 				'agent_company_id', $agent_company->id
 			)->get();
@@ -669,6 +669,8 @@ class AjaxController extends Controller
 			$insert_data = [];
 			$now=$carbon->now()->toDateTimeString();
 
+			$status = model('Status')::where('code', 'as_submission_pending')->first();
+
 			foreach ($req->agent_students as $item) {
 
 				$as_list=model('AgentStudentList')::firstOrCreate([
@@ -691,6 +693,7 @@ class AjaxController extends Controller
 					'intake_id' => $item['intake_id'],
 					'intake_month' => $item['intake_month'],
 					'intake_year' => $item['intake_year'],
+					'submission_status_id' => $status->id,
 					'added_by' => $auth_user->id,
 					'agent_company_id' => $auth_user->institute_id,
 					'list_id'=>$as_list->id,
@@ -844,6 +847,37 @@ class AjaxController extends Controller
 			}
 
 			return res_msg('Web & social data updated successfully!', 201);
+		} else if ($name == "submit_agent_all_student") {
+
+			$agentStudentCurrentStatus = model('Status')::where('code', 'as_submission_pending')->first();
+			$agentStudentSubmissionStatus = model('Status')::where('code', 'as_submission_submitted')->first();
+
+			DB::beginTransaction();
+
+			try {
+				DB::table('agent_students')->where([
+					'agent_company_id' => $agent_company->id,
+					'submission_status_id' => $agentStudentCurrentStatus->id,
+				])->update([
+						'submission_status_id' => $agentStudentSubmissionStatus->id,
+						'added_by' => $auth_user->id,
+						'updated_at' => $carbon->now()
+					]);
+
+				DB::commit();
+				// all good
+			} catch (\Exception $e) {
+				DB::rollback();
+				// something went wrong
+			}
+
+			// $AgentStudent::update([
+			// 		'submission_status_id' => $agentStudentSubmissionStatus->id,
+			// 		'added_by' => $auth_user->id,
+			// 		'updated_at' => $carbon->now()
+			// 	]);
+
+			return res_msg('Agent all student submitted successfully!', 201);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

@@ -22,5 +22,10 @@ class AgentStudent extends Model{
     {
         return $this->belongsTo(User::class, 'added_by');
     }
+            
+    public function submission_status()
+    {
+        return $this->belongsTo(Status::class, 'submission_status_id');
+    }
     
 }

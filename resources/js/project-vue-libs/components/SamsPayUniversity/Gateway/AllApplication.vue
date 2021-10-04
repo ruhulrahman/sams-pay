@@ -37,7 +37,7 @@
                                     <span class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                     <div class="d-inline" v-if="item.bulk_verification_status_code == 'bulk_student_verified'">
                                         <span class="badge badge-pill badge-light-success" v-html="item.verified_bulk_student"></span>
-                                        <span class="badge badge-pill badge-light-warning" v-html="item.unverified_bulk_student"></span>
+                                        <span class="badge badge-pill badge-light-warning" v-html="(item.related_students - item.verified_bulk_student)"></span>
                                     </div>
                                 </td>
                                 <td class="text-center">
@@ -55,7 +55,7 @@
                                 <!-- <td v-html="dDate(item.start)"></td>
                                 <td v-html="dDate(item.deadline)"></td> -->
                                 <td>
-                                    <span v-html="dDate(item.deadline)"></span> To <span v-html="dDate(item.deadline)"></span>
+                                    <span v-html="dDate(item.start)"></span> To <span v-html="dDate(item.deadline)"></span>
                                 </td>
                                 <td><span :class="'badge badge-pill badge-light-' + item.intake_status.color" v-html="item.intake_status.name"></span></td>
                                 <td>

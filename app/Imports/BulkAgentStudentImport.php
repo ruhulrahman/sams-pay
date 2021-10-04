@@ -26,19 +26,43 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
     public function model(array $row)
     {
         $now = new Carbon;
-        info ($row);
-        $insertArray = [
+        $intake = model('UniversityIntake')::whereMonth('start_date', $row['start_month'])
+                                            ->whereYear('start_date', $row['start_year'])
+                                            ->first();
+
+        $agentCompany = model('AgentCompany')::where('agent_code', $row['agent_ref_no'])->first();
+
+        if (!$intake) {
+            $insertArray = [
+                    'agent_ref_no' => $row['agent_ref_no'],
+                    'first_name' => $row['first_name'],
+                    'last_name' => $row['last_name'],
+                    'last_name' => $row['last_name'],
+                    'start_date' => NULL,
+                    'uni_ref_no' => $row['uni_ref_no'],
+                    'intake_id' => NULL,
+                    'agent_company_id' => $agentCompany ? $agentCompany->id : NULL,
+                    'uni_id' => 0,
+                    'created_at' => now()->toDateTimeString(),
+                    'added_by' => 0,
+            ];
+            array_push($this->imported_list, $insertArray);
+        } else {
+            $insertArray = [
                 'agent_ref_no' => $row['agent_ref_no'],
                 'first_name' => $row['first_name'],
                 'last_name' => $row['last_name'],
-                'start_date' => $now->parse($row['start_date'])->toDateTimeString(),
+                'last_name' => $row['last_name'],
+                'start_date' => $intake->start_date,
                 'uni_ref_no' => $row['uni_ref_no'],
-                'intake_id' => 0,
+                'intake_id' => $intake->id,
+                'agent_company_id' => $agentCompany ? $agentCompany->id : NULL,
                 'uni_id' => 0,
                 'created_at' => now()->toDateTimeString(),
                 'added_by' => 0,
-        ];
-        array_push($this->imported_list, $insertArray);
+            ];
+            array_push($this->imported_list, $insertArray);
+        }
     }
 
     public function export_data(){

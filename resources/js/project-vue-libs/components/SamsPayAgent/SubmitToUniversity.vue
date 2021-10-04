@@ -19,9 +19,8 @@
                                 <th>Student</th>
                                 <!-- <th>Tution Fees</th>
                                 <th>Commission</th> -->
-                                <th>Starts</th>
-                                <th>Deadline</th>
-                                <th>Status</th>
+                                <th>Timeline</th>
+                                <!-- <th>Status</th> -->
                             </tr>
                         </thead>
                         <tbody v-if="list.intakes.length > 0">
@@ -33,9 +32,8 @@
                                 <td v-html="item.student"></td>
                                 <!-- <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td> -->
-                                <td v-html="dDate(item.start)"></td>
-                                <td v-html="dDate(item.deadline)"></td>
-                                <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td>
+                                <td v-html="dDate(item.start) + ' - ' + dDate(item.deadline)"></td>
+                                <!-- <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td> -->
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -108,7 +106,7 @@ export default {
 
         },
         gotoIntakeWiseStudentListPage: function (item) {
-            this.$router.push({ name: 'StudentList', params: { id: this.hash_id(item.id) } })
+            this.$router.push({ name: 'StudentListByIntake', params: { id: this.hash_id(item.id) } })
         },
     },
     created: function(){

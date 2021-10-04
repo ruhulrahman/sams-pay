@@ -307,17 +307,23 @@ class AjaxController extends Controller
 
 	        foreach($qbd as $row){
 
-	        	$students = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)->count();
-				
-	        	$verified_students = model('BulkAgentStudent')::where([
-					'agent_company_id' => $row->agent_company_id,
-					'intake_id' => $row->intake_id
-				])->WhereNotNull('verified_at')->count();
+	        	$students = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)
+												->where('intake_id', $req->intake_id)
+												->first();
 
-	        	$unverified_students = model('BulkAgentStudent')::where([
+	        	$studentCount = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)
+												->where('intake_id', $req->intake_id)
+												->count();
+				
+	        	$verifiedStudentsCount = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
-					'intake_id' => $row->intake_id
-				])->WhereNull('verified_at')->count();
+					'intake_id' => $req->intake_id
+				])->WhereNotNull('verified_at')->count();
+				
+	        	$verifiedStudents = model('BulkAgentStudent')::where([
+					'agent_company_id' => $row->agent_company_id,
+					'intake_id' => $req->intake_id
+				])->WhereNotNull('verified_at')->get();
 
 	        	if(empty($students)){
 	        		$students=[];
@@ -329,19 +335,19 @@ class AjaxController extends Controller
 				$tmp['agent_code']=@$row->agent_company->agent_code;
 				$tmp['list_id']=$row->id;
 				$tmp['list_code']=$row->list_code;
-				$tmp['submission_date']='Not Specified';
+				$tmp['submission_date']= $students->created_at;
 				$tmp['dispute_icon']=1;
-				$tmp['student_total'] = $students;
-				$tmp['verified_students'] = $verified_students;
-				$tmp['unverified_students'] = $unverified_students;
+				$tmp['student_total'] = $studentCount;
+				$tmp['verified_students'] = $verifiedStudentsCount;
+				$tmp['unverified_students'] = ($studentCount - $verifiedStudentsCount);
 				$tmp['student_total_confirmed']=1;
 				$tmp['student_total_partially_paid']=1;
 				$tmp['student_total_dispute']=1;
 				$tmp['student_fees']=number_format(1000000);
 				$tmp['student_commission']=number_format(10000);
-				$tmp['accepted_by_name']='Not Specified';
+				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
-				$tmp['accepted_date']='Not Specified';
+				$tmp['accepted_date'] = $students->created_at;
 	            array_push($result, $tmp);
 
 	        }
@@ -1645,20 +1651,16 @@ class AjaxController extends Controller
 	            return response(['msg' => $errors[0]], 422);
 	        }
 			
-			$agents = model('AgentCompany')::select('id', 'agent_code')->get();
-
 			foreach ($insert_data['data_array'] as $bulk_agent) {
-				$agent = $agents->where('agent_code', $bulk_agent['agent_ref_no'])->first();
-
 				$bulk_agent_student = model('BulkAgentStudent')::create([
 					'agent_ref_no' => $bulk_agent['agent_ref_no'],
 					'first_name' => $bulk_agent['first_name'],
 					'last_name' => $bulk_agent['last_name'],
 					'start_date' => $bulk_agent['start_date'],
 					'uni_ref_no' => $bulk_agent['uni_ref_no'],
-					'intake_id' => $req->intake_id,
+					'intake_id' => $bulk_agent['intake_id'],
 					'uni_id' => $auth_user->institute_id,
-					'agent_company_id' => empty($agent) ? NULL : $agent->id,
+					'agent_company_id' => $bulk_agent['agent_company_id'],
 					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
