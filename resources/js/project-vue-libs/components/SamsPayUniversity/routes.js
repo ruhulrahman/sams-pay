@@ -17,6 +17,7 @@ import SettingsStatuses from './Settings/Statuses.vue';
 import Commission from './Settings/Commission.vue';
 import EmailSettings from './Settings/EmailSettings.vue';
 import UniversityProfile from './Settings/UniversityProfile.vue';
+import UniversitySignup from './UniversitySignup.vue';
 
 //Gateway
 import AllApplication from './Gateway/AllApplication.vue';
@@ -119,5 +120,10 @@ export default [
       path: '/settings/university-profile',
       component: UniversityProfile,
       name: 'UniversityProfile'
+    },
+    {
+      path: '/signup',
+      component: UniversitySignup,
+      name: 'UniversitySignup'
     }
 ]

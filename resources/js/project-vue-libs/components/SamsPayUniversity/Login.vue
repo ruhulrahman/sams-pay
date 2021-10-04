@@ -53,7 +53,7 @@
                                 <div class="divider my-2">
                                     <div class="divider-text">or</div>
                                 </div> -->
-
+                                <p class="text-center mt-2"><span>Don't have an account?</span><a href="#/signup"><span>&nbsp;Sign Up instead</span></a></p>
                             </div>
                         </div>
                         <!-- /Login-->
