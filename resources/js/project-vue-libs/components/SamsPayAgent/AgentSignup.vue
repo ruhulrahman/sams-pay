@@ -71,7 +71,7 @@
                                         
                                     </div>
                                 </div>
-                                <p class="text-center mt-2"><span>Already have an account?</span><a href="login.html"><span>&nbsp;Sign in instead</span></a></p>
+                                <p class="text-center mt-2"><span>Already have an account?</span><a href="/login"><span>&nbsp;Sign in instead</span></a></p>
 
                             </div>
                         </div>

@@ -487,7 +487,7 @@ class AjaxController extends Controller
 			return res_msg('Bulk student verification status list', 200, [
 				'bv_status' => $bv_status
 			]);
-		}else if ($name == "get_statuses_by_groups") {
+		} else if ($name == "get_statuses_by_groups") {
 
 			//use this to fetch all status dropdown list
 
@@ -507,6 +507,12 @@ class AjaxController extends Controller
 				'statuses' => $statuses
 			]);
 
+		}  else if ($name == "get_country_list") {
+			$country = model('Country')::all();
+
+			return res_msg('Country list', 200, [
+				'country' => $country
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
