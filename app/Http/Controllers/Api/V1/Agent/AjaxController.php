@@ -871,12 +871,6 @@ class AjaxController extends Controller
 				// something went wrong
 			}
 
-			// $AgentStudent::update([
-			// 		'submission_status_id' => $agentStudentSubmissionStatus->id,
-			// 		'added_by' => $auth_user->id,
-			// 		'updated_at' => $carbon->now()
-			// 	]);
-
 			return res_msg('Agent all student submitted successfully!', 201);
 		}
 
