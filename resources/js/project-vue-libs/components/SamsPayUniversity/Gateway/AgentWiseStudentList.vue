@@ -142,7 +142,8 @@
                                                           <div class="d-flex justify-content-left align-items-center">
                                                             <div class="avatar-wrapper">
                                                             <div class="avatar mr-1">
-                                                                <img src="" alt="Avatar" height="20" width="20"/>
+                                                                <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
+                                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
                                                             </div>
                                                             </div>
                                                             <div class="d-flex flex-column">
@@ -456,7 +457,7 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BPagination, BDropdownItem } from 'bootstrap-vue'
-import { BPagination } from 'bootstrap-vue'
+import { BPagination, BAvatar } from 'bootstrap-vue'
 
 import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
@@ -465,7 +466,7 @@ export default{
     components:{
         MainLayout,
         // BPagination, BDropdownItem,
-        BPagination,
+        BPagination, BAvatar,
         MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
     data:()=>{

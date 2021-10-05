@@ -163,11 +163,6 @@ export default{
                 return null
             }
         },
-        avatarText: function (value) {
-            // var str = "Java Script Object Notation";
-            var matches = value.match(/\b(\w)/g); // ['J','S','O','N']
-            return matches.join(''); 
-        },
         gotoAgentWiseStudentListPage: function (item) {
             this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id), intake_id: this.$route.params.id } })
         },
