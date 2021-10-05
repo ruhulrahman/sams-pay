@@ -26,7 +26,7 @@ class AgentInvitationEmail extends Mailable{
 
     public function build(){
 
-        return $this->view('emails.university.agent_invitation_email');
+        return $this->view('emails.university.agent_invitation_email_v2');
 
     }
 

@@ -26,7 +26,10 @@ class HomeController extends Controller{
 
             $uni=model('University')::first();
             $email=new \App\Mail\University\AgentInvitationEmail($uni);
-
+            $email->with([
+                  'to_name'=>'Libon',
+                  'signup_token'=>'9537e69c-d109-4a67-8a1c-bad25718f72f'
+                ]);
         }
 
         if(empty($email)){
