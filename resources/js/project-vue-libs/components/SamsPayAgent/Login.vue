@@ -35,7 +35,11 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="d-flex justify-content-between">
-                                            <label>Password</label><a href="forgot-password.html"><small>Forgot Password?</small></a>
+                                            <label>Password</label>
+                                            <router-link  to="/forgot-password">
+                                                <small>Forgot Password?</small>
+                                            </router-link>
+
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
                                             <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.login.password" v-on:keyup.enter="login()"/>

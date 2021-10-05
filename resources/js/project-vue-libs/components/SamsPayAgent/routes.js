@@ -8,6 +8,7 @@ import AllStudentList from './AllStudentList.vue';
 import StudentListByIntake from './StudentListByIntake.vue';
 import AddNewMultipleStudent from './AddNewMultipleStudent.vue';
 import SubmitToUniversity from './SubmitToUniversity.vue';
+import ResetPasswordLink from './ForgotPassword.vue';
 
 export default [
     {
@@ -48,5 +49,10 @@ export default [
       path: '/submit-to-university',
       component: SubmitToUniversity,
       name: 'SubmitToUniversity'
+    },
+    {
+      path: '/forgot-password',
+      component: ResetPasswordLink,
+      name: 'ResetPasswordLink'
     }
 ]
