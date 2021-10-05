@@ -27,5 +27,10 @@ class AgentStudent extends Model{
     {
         return $this->belongsTo(Status::class, 'submission_status_id');
     }
+         
+    public function intake()
+    {
+       return $this->belongsTo(UniversityIntake::class, 'intake_id');
+    }
     
 }

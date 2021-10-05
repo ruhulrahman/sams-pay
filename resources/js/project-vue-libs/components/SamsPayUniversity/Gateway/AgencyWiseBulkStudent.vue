@@ -1,6 +1,11 @@
 <template>
 <section class="agency-list">
     <main-layout>
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <router-link to="/agency-list" class="btn btn-outline-primary mb-2">Back Page</router-link>
+            </div>
+        </div>
 
         <div class="card wait_me_list_data">
             <div class="card-header d-block">
@@ -28,7 +33,7 @@
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
-                                <td v-html="index + verified_pagination.slOffset"></td>
+                                <td v-html="index + pagination.slOffset"></td>
                                 <!-- <td v-html="item.agent_ref_no"></td> -->
                                 <td>
                                     <span class="d-block" v-html="item.first_name + ' ' + item.last_name"></span>
@@ -61,10 +66,10 @@
                     <b-pagination
                         class="mt-1 mr-1"
                         align="right"
-                        v-model="verified_pagination.currentPage"
+                        v-model="pagination.currentPage"
                         pills
-                        :per-page="verified_pagination.perPage"
-                        :total-rows="verified_pagination.totalRows"
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
                         @input="searchData"
                         >
                     </b-pagination>
@@ -96,9 +101,9 @@
                                 <!-- <th>Verified At</th> -->
                             </tr>
                         </thead>
-                        <tbody v-if="listData.length > 0">
-                            <tr v-for="(item, index) in listData" :key="index">
-                                <td v-html="index + unverified_pagination.slOffset"></td>
+                        <tbody v-if="unverfiedListData.length > 0">
+                            <tr v-for="(item, index) in unverfiedListData" :key="index">
+                                <td v-html="index + paginationCustom.slOffset"></td>
                                 <!-- <td v-html="item.agent_ref_no"></td> -->
                                 <td>
                                     <span class="d-block" v-html="item.first_name + ' ' + item.last_name"></span>
@@ -131,11 +136,11 @@
                     <b-pagination
                         class="mt-1 mr-1"
                         align="right"
-                        v-model="unverified_pagination.currentPage"
+                        v-model="paginationCustom.currentPage"
                         pills
-                        :per-page="unverified_pagination.perPage"
-                        :total-rows="unverified_pagination.totalRows"
-                        @input="searchData"
+                        :per-page="paginationCustom.perPage"
+                        :total-rows="paginationCustom.totalRows"
+                        @input="searchPaginationCustom"
                         >
                     </b-pagination>
                 </div>
@@ -160,20 +165,9 @@ export default{
     },
     data:()=>{
         return {
-            verified_pagination: {
-                currentPage: 1,
-                totalRows: 0,
-                perPage: 2,
-                slOffset: 1
-            },
-            unverified_pagination: {
-                currentPage: 1,
-                totalRows: 0,
-                perPage: 2,
-                slOffset: 1
-            },
             agencyList: [],
             listData: [],
+            unverfiedListData: [],
             flag:{
                 show_agent_form: false
             },
@@ -182,12 +176,16 @@ export default{
                     checked_all: false,
                     agent_ids:[]
                 }
-            }
+            },
+            list_id: '',
         };
     },
     methods:{
         async searchData () {
             this.getListData()
+        },
+        async searchPaginationCustom () {
+            this.getUnverifiedListData()
         },
         gotoIntakeWiseAgentListPage: function (item) {
             this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
@@ -210,12 +208,50 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
+
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'AgentWiseStudentList' })
+            } else {
+                this.list_id = this.hash_id(ref.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.list_id } })
+                }
+            }
+
             try {
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
+                const params = Object.assign({}, { list_id: this.list_id, page: this.pagination.currentPage, per_page: this.pagination.perPage })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_verified_bulk_agent_student_list'), params);
                 this.listData = res.data
-                this.paginationData(res)
+                this.paginationCustomData(res)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getUnverifiedListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'AgentWiseStudentList' })
+            } else {
+                this.list_id = this.hash_id(ref.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.list_id } })
+                }
+            }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id, page: this.paginationCustom.currentPage, per_page: this.paginationCustom.perPage })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_unverified_bulk_agent_student_list'), params);
+                this.unverfiedListData = res.data
+                this.paginationCustomData(res)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -270,6 +306,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.getListData()
+        this.getUnverifiedListData()
     }
 }
 </script>

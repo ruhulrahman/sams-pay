@@ -27,6 +27,12 @@ export default {
                 perPage: 10,
                 slOffset: 1
             },
+			paginationCustom: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 10,
+                slOffset: 1
+            },
 			countryList: [],
 		}
 	},
@@ -171,7 +177,13 @@ export default {
             this.pagination.totalRows = data.total
             this.pagination.perPage = data.per_page
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
-			console.log('this.pagination.slOffset', this.pagination.perPage)
+        },
+        paginationCustomData (data) {
+            this.paginationCustom.currentPage = data.current_page
+            this.paginationCustom.totalRows = data.total
+            this.paginationCustom.perPage = data.per_page
+            this.paginationCustom.slOffset = data.per_page * this.paginationCustom.currentPage - data.per_page + 1
+			console.log('this.paginationCustom.slOffset', this.paginationCustom.perPage)
         },
 		dDate: function (value, format='D MMM  YYYY') {
 			return moment(value).format(format)

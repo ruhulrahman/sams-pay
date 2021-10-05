@@ -128,7 +128,7 @@ export default [
       name: 'UniversitySignup'
     },
     {
-      path: '/agency-wise-bulk-students/:hash',
+      path: '/agency-wise-bulk-students/:id',
       component: AgencyWiseBulkStudent,
       name: 'AgencyWiseBulkStudent'
     }

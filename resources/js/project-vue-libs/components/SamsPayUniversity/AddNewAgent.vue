@@ -1,6 +1,13 @@
 <template>
 <section class="add-new-agency">
     <main-layout>
+        
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <router-link to="/agency-list" class="btn btn-outline-primary mb-2">Back Page</router-link>
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-header d-block">
                 <div class="row">

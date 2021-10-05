@@ -462,7 +462,7 @@ class AjaxController extends Controller
 			return res_msg('University commission type', 200, [
 				'list' => $result
 			]);
-		} else if ($name == "get_bulk_agent_student_list") {
+		} else if ($name == "get_verified_bulk_agent_student_list") {
 			
 	        /*Pagination insilization code*/
 	        $per_page = $default_per_page;
@@ -474,7 +474,37 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-			$qb = model('BulkAgentStudent')::with('intake', 'university', 'added_by')->orderBy('id', 'DESC');
+			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+
+			info($agentStudentList);
+
+			$qb = model('AgentStudent')::with('intake', 'added_by')
+										->where('intake_id', $agentStudentList->intake_id)
+										->whereNotNull('verified_at')
+										->orderBy('id', 'DESC');
+			
+			$list_count=(clone $qb)->count();
+			$list = $qb->skip($skip)->take($per_page)->get();
+
+			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
+		} else if ($name == "get_unverified_bulk_agent_student_list") {
+			
+	        /*Pagination insilization code*/
+	        $per_page = $default_per_page;
+	        $current_page = 1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+
+			$qb = model('AgentStudent')::with('intake', 'added_by')
+										->where('intake_id', $agentStudentList->intake_id)
+										->whereNull('verified_at')
+										->orderBy('id', 'DESC');
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();

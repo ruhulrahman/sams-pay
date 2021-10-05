@@ -2,15 +2,16 @@
 <section class="region-list">
     <main-layout>
             <div class="content-header row">
-                <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="content-header-left col-md-6 col-12 mb-2">
                     <div class="row">
                         <div class="col-12">
                             <h2 class="content-header-title">All Agency</h2>
                         </div>
                     </div>
                 </div>
-                 <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
+                 <div class="content-header-right text-md-right col-md-6 col-12 d-md-block d-none">
                     <div class="form-group breadcrumb-right">
+                        <router-link to="/agency-list" class="btn btn-outline-primary mr-1">Back Page</router-link>
                         <router-link to="/add-new-agent" class="dt-button btn btn-primary btn-add-record mr-1">Add Agent Manually</router-link>
                     </div>
                 </div>
