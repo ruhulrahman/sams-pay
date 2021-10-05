@@ -9,7 +9,8 @@
                         <div class="bs-stepper-header">
 
                              <div>
-                                <button @click="gotoBulkVerficationUploadPage()" class="step-trigger" style="text-decoration: none;">
+                                <!-- <button @click="gotoBulkVerficationUploadPage()" class="step-trigger" style="text-decoration: none;"> -->
+                                <button v-on:click="goto_agent_wise_bulk_students()" class="step-trigger" style="text-decoration: none;">
                                     <span class="bs-stepper-box" style="width: 38px;height: 38px; color: #babfc7; background-color: rgba(186, 191, 199, 0.12); padding: 0.5em 0; border-radius: 0.35rem; font-weight: 500;">0</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Bulk Verification 
@@ -688,6 +689,9 @@ export default{
         },
         gotoBulkVerficationUploadPage: function () {
             this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.$route.params.intake_id } })
+        },
+        goto_agent_wise_bulk_students: function () {
+            this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
         },
         getInternationListData: async function(){
 

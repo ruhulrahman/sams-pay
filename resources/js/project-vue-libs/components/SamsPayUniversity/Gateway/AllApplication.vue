@@ -15,9 +15,12 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="75px">#</th>
-                                <th width="18%">Intake</th>
-                                <th width="20%" class="text-center">Agency</th>
+                                <th>#</th>
+                                <th>Intake</th>
+                                <th>Action</th>
+                                <th class="text-center">
+                                    Agency                                    
+                                </th>
                                 <th>Student</th>
                                 <!-- <th>Tution Fees</th>
                                 <th>Commission</th> -->
@@ -40,15 +43,24 @@
                                         <span class="badge badge-pill badge-light-warning" v-html="(item.related_students - item.verified_bulk_student)"></span>
                                     </div>
                                 </td>
-                                <td class="text-center">
-                                    <div v-show="item.related_agents">
-                                        <span v-html="item.related_agents"></span>
-                                    </div>
+                                <td>                                    
+                                    <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="badge badge-info mr-1" v-on:click="goto_bulk_import(item)">
+                                        <download-icon size="1.5x" class="custom-class"></download-icon> Import
+                                    </span>
+                                    <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="badge badge-warning mr-1" v-on:click="verify_bulk_students(item)">
+                                        <user-check-icon size="1.5x" class="custom-class"></user-check-icon> Verify
+                                    </span>
+
+                                    <span v-on:click="gotoIntakeWiseAgentListPage(item)" class="badge badge-light-info">
+                                        <list-icon size="1.5x" class="custom-class"></list-icon>
+                                        Agent List
+                                    </span>
                                 </td>
                                 <td class="text-center">
-                                    <div v-show="item.related_students">
-                                        <span v-html="item.related_students"></span>
-                                    </div>
+                                    <span v-show="item.related_agents" v-html="item.related_agents"></span>                   
+                                </td>
+                                <td class="text-center">
+                                    <span v-show="item.related_students" v-html="item.related_students"></span>
                                 </td>
                                 <!-- <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td> -->
@@ -57,13 +69,16 @@
                                 <td>
                                     <span v-html="dDate(item.start)"></span> To <span v-html="dDate(item.deadline)"></span>
                                 </td>
-                                <td><span :class="'badge badge-pill badge-light-' + item.intake_status.color" v-html="item.intake_status.name"></span></td>
                                 <td>
-                                    <b-dropdown size="sm" :text="verification_status_name(item)" :variant="'outline-' + verification_status_color(item)">
+                                    <span :class="'badge badge-pill badge-light-' + item.intake_status.color" v-html="item.intake_status.name"></span>
+                                </td>
+                                <td>
+                                    <span :class="'badge badge-pill badge-light-' + verification_status_color(item)" v-html="cn(item, 'verification_status.name', 'N/A')"></span>
+                                    <!-- <b-dropdown size="sm" :text="verification_status_name(item)" :variant="'outline-' + verification_status_color(item)">
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
-                                    </b-dropdown>
+                                    </b-dropdown> -->
                                 </td>
                             </tr>
                         </tbody>
@@ -99,9 +114,11 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BFormCheckbox } from 'bootstrap-vue'
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+//import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+import { BPagination } from 'bootstrap-vue';
 // import { BPagination } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
+import { DownloadIcon, UserCheckIcon, ListIcon } from 'vue-feather-icons'
 
 // import { BModal } from 'bootstrap-vue';
 
@@ -110,8 +127,11 @@ export default{
     components:{
         MainLayout,
         BPagination,
-        BDropdown,
-        BDropdownItem
+        //BDropdown,
+        //BDropdownItem,
+        DownloadIcon,
+        UserCheckIcon,
+        ListIcon
     },
     data:()=>{
         return {
@@ -236,6 +256,29 @@ export default{
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
+        },
+        goto_bulk_import: function(item){
+            this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })
+        },
+        verify_bulk_students: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            ref.wait_me('.table-responsive');
+
+            try {
+                const params = Object.assign({}, { intake_id: item.id });
+                var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
+                this.getListData();
+                swal("Bulk Student Verified!", response.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.table-responsive', 'hide');
+            }
+
         },
         bulk_student_status_update: async function(item, dropdown){
             
