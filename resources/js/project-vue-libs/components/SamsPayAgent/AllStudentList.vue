@@ -107,7 +107,7 @@
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label for="country_id">Country</label>
-                                            <treeselect v-model="editItem.country_id" :options="treeselect_countries" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                            <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                         </div>
                                     </div>
                                     <div class="col-12">
@@ -127,7 +127,7 @@
                         <thead>
                             <tr>
                                 <th width="2%">#</th>
-                                <th width="8%">Name</th>
+                                <th width="5%">Name</th>
                                 <th>DOB</th>
                                 <th>Course Level</th>
                                 <th>Start Date</th>
@@ -266,7 +266,6 @@ export default{
             studentList: [],
             regionList: [],
             regionCountryList: [],
-            countryList: [],
             inDeadline: true,
             intakeItem: {},
             flag:{
@@ -320,10 +319,10 @@ export default{
         };
     },
     watch: {
-        'search.region_id': function (value) {
-            this.countryList = this.getCountryList(value)
-            // this.getListData()
-        },
+        // 'search.region_id': function (value) {
+        //     // this.countryList = this.getCountryList(value)
+        //     // this.getListData()
+        // },
         'search.country_id': function () {
             // this.getListData()
         },
@@ -600,8 +599,15 @@ export default{
             });
         }
     },
-    created: function(){
+    created: async function(){
         this.setup_urls();
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
     },
     mounted: function(){
         // this.checkIntakeInDeadline();

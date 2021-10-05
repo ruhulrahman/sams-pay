@@ -18,6 +18,11 @@ class Region extends Model
       return $this->hasMany(RegionalSupervisorSetting::class);
    }
 
+   public function supervisor()
+   {
+      return $this->hasOne(RegionalSupervisorSetting::class);
+   }
+
    public function added_by()
    {
       return $this->belongsTo(User::class, 'added_by', 'id');

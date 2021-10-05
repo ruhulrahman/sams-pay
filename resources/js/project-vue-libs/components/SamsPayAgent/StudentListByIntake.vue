@@ -605,12 +605,20 @@ export default{
             });
         }
     },
-    created: function(){
+    created: async function(){
         this.setup_urls();
 
         if (this.$route.params.id) {
             this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
         }
+
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
     },
     mounted: function(){
         this.checkIntakeInDeadline();

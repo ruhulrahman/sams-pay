@@ -36,14 +36,20 @@ class AjaxController extends Controller
 		} else if ($name == "get_region_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::with('region_countries')->get()
+				'regionList' => model('Region')::with('region_countries', 'supervisor.user')->get()
 			]);
 		} else if ($name == "delete_region_data") {
-			$list = model('Region')::find($req->id)->delete();
+			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->supervisor['id']);
+			$RegionalSupervisorSetting->delete();
 
-			return res_msg('Region data deleted successfully', 200, [
-				'list' => $list
-			]);
+			$RegionalSupervisorSetting = model('RegionsCountry')::where('region_id', $req->id);
+			$RegionalSupervisorSetting->delete();
+
+			$region = model('Region')::find($req->id);
+			$region->delete();
+
+			return res_msg('Region data deleted successfully');
+
 		} else if ($name == "get_regional_supervisor_list") {
 
 			return res_msg('Region data list', 200, [
@@ -537,8 +543,10 @@ class AjaxController extends Controller
 				[
 					'title' => 'required|unique:regions',
 					'country_ids' => 'required|array',
+					'uni_user_id' => 'required',
 				],
 				[
+					'uni_user_id.required' => 'Please select regional supervisor form supervisor dropdown.',
 					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
 				]
 			);
@@ -551,6 +559,13 @@ class AjaxController extends Controller
 
 			$region = model('Region')::create([
 				'title' => $req->title,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			$regional_supervisor = model('RegionalSupervisorSetting')::create([
+				'region_id' => $region->id,
+				'uni_user_id' => $req->uni_user_id,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -576,11 +591,12 @@ class AjaxController extends Controller
 			$validator = \Validator::make(
 				$req->all(),
 				[
-					'title' => 'required',
-					// 'title'=>'required|unique:regions',
+					'title' => 'required|unique:regions,title,'.$req->id,
 					'country_ids' => 'required|array',
+					'uni_user_id' => 'required',
 				],
 				[
+					'uni_user_id.required' => 'Please select regional supervisor form supervisor dropdown.',
 					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
 				]
 			);
@@ -595,6 +611,14 @@ class AjaxController extends Controller
 			$region->update([
 				'title' => $req->title,
 				'added_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			$regional_supervisor = model('RegionalSupervisorSetting')::find($req->supervisor_id);
+
+			$regional_supervisor->update([
+				'uni_user_id' => $req->uni_user_id,
+				'edited_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
 
