@@ -25,6 +25,7 @@ import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
+import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
 
 export default [
     { 
@@ -125,5 +126,10 @@ export default [
       path: '/signup',
       component: UniversitySignup,
       name: 'UniversitySignup'
+    },
+    {
+      path: '/agency-wise-bulk-students/:hash',
+      component: AgencyWiseBulkStudent,
+      name: 'AgencyWiseBulkStudent'
     }
 ]

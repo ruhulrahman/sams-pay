@@ -36,14 +36,20 @@ class AjaxController extends Controller
 		} else if ($name == "get_region_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::with('region_countries')->get()
+				'regionList' => model('Region')::with('region_countries', 'supervisor.user')->get()
 			]);
 		} else if ($name == "delete_region_data") {
-			$list = model('Region')::find($req->id)->delete();
+			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->supervisor['id']);
+			$RegionalSupervisorSetting->delete();
 
-			return res_msg('Region data deleted successfully', 200, [
-				'list' => $list
-			]);
+			$RegionalSupervisorSetting = model('RegionsCountry')::where('region_id', $req->id);
+			$RegionalSupervisorSetting->delete();
+
+			$region = model('Region')::find($req->id);
+			$region->delete();
+
+			return res_msg('Region data deleted successfully');
+
 		} else if ($name == "get_regional_supervisor_list") {
 
 			return res_msg('Region data list', 200, [
@@ -261,6 +267,7 @@ class AjaxController extends Controller
 	                'verified_bulk_student'=> model('BulkAgentStudent')::where(['intake_id' => $row->id])->whereNotNull('verified_at')->count(),
 	                'unverified_bulk_student'=> model('BulkAgentStudent')::where(['intake_id' => $row->id])->whereNull('verified_at')->count(),
 	                // 'related_agents'=> cn($row, 'university.agent_companies', NULL),
+					'verification_status'=>$row->verification_status,
 	                'related_agents'=> $related_agents,
 	                'related_students'=> $related_students,
 	            ]);
@@ -327,9 +334,9 @@ class AjaxController extends Controller
 					'intake_id' => $req->intake_id
 				])->WhereNotNull('verified_at')->get();
 
-	        	if(empty($students)){
+	        	/* if(empty($students)){
 	        		$students=[];
-	        	}
+	        	} */
 
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
@@ -337,7 +344,7 @@ class AjaxController extends Controller
 				$tmp['agent_code']=@$row->agent_company->agent_code;
 				$tmp['list_id']=$row->id;
 				$tmp['list_code']=$row->list_code;
-				$tmp['submission_date']= $students->created_at;
+				$tmp['submission_date']= empty($students->created_at)?NULL:$students->created_at;
 				$tmp['dispute_icon']=1;
 				$tmp['student_total'] = $studentCount;
 				$tmp['verified_students'] = $verifiedStudentsCount;
@@ -349,7 +356,7 @@ class AjaxController extends Controller
 				$tmp['student_commission']=number_format(10000);
 				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
-				$tmp['accepted_date'] = $students->created_at;
+				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
 	            array_push($result, $tmp);
 
 	        }
@@ -537,8 +544,10 @@ class AjaxController extends Controller
 				[
 					'title' => 'required|unique:regions',
 					'country_ids' => 'required|array',
+					'uni_user_id' => 'required',
 				],
 				[
+					'uni_user_id.required' => 'Please select regional supervisor form supervisor dropdown.',
 					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
 				]
 			);
@@ -551,6 +560,13 @@ class AjaxController extends Controller
 
 			$region = model('Region')::create([
 				'title' => $req->title,
+				'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			$regional_supervisor = model('RegionalSupervisorSetting')::create([
+				'region_id' => $region->id,
+				'uni_user_id' => $req->uni_user_id,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -576,11 +592,12 @@ class AjaxController extends Controller
 			$validator = \Validator::make(
 				$req->all(),
 				[
-					'title' => 'required',
-					// 'title'=>'required|unique:regions',
+					'title' => 'required|unique:regions,title,'.$req->id,
 					'country_ids' => 'required|array',
+					'uni_user_id' => 'required',
 				],
 				[
+					'uni_user_id.required' => 'Please select regional supervisor form supervisor dropdown.',
 					'country_ids.required' => 'Please insert minimum one country from countries dropdown.'
 				]
 			);
@@ -595,6 +612,14 @@ class AjaxController extends Controller
 			$region->update([
 				'title' => $req->title,
 				'added_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			$regional_supervisor = model('RegionalSupervisorSetting')::find($req->supervisor_id);
+
+			$regional_supervisor->update([
+				'uni_user_id' => $req->uni_user_id,
+				'edited_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
 
@@ -1664,7 +1689,10 @@ class AjaxController extends Controller
 	            // 'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
 	            'data_array.*.start_date' => 'required|date',
 	            'data_array.*.uni_ref_no' => 'required',
-	        ]);
+	        ], [
+				'data_array.*.start_date.required'=>'Given start date does not match with our intake list.',
+				'data_array.*.start_date.date'=>'Given start date is invalid.'
+			]);
 
 	        if ($validator->fails()) {
 

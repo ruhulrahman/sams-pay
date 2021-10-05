@@ -27,6 +27,7 @@ export default {
                 perPage: 10,
                 slOffset: 1
             },
+			countryList: [],
 		}
 	},
 	methods:{
@@ -221,5 +222,18 @@ export default {
 				return data.join(''); 
 			}
         },
+		countries: async function(){
+
+			var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/common/ajax/countries'));
+                return res.data.countries;
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+		},
 	} //End of method
 }

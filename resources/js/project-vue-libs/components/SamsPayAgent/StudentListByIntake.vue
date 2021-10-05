@@ -51,6 +51,73 @@
                     </div>
                 </div>
 
+                
+                <div class="row" v-if="this.editItem">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <sidebar-form 
+                            :show_sidebar="flag.show_modal_form"
+                            v-on:toggle-sidebar="toggle_modal_form()"
+                            title="Edit Student"
+                            >
+                            <div class="mb-1">
+                                <h5 class="">
+                                    <span class="align-middle">Edit Student</span>
+                                </h5>
+                            </div>
+                            <div class="flex-grow-1 wait_me_edit_form">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
+                                            <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_intake_name">Last/Family Name <span class="text-danger">*</span></label>
+                                            <input type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_end_date">Date of Birth</label>
+                                                <flat-pickr
+                                                    id="edit_end_date"
+                                                    v-model="editItem.dob"
+                                                    :config="configs.flatpickr"
+                                                    class="form-control"
+                                                    placeholder="Select end date"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="course_level_id">Course Level</label>
+                                            <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="course_title">Course Title</label>
+                                            <input type="text" v-model="editItem.subject" class="form-control" id="course_title" placeholder="Enter course title">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="country_id">Country</label>
+                                            <treeselect v-model="editItem.country_id" :options="treeselect_countries" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                                        <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </sidebar-form>
+                    </div>
+                </div>
+
      
 
                 <div class="table-responsive" v-show="inDeadline">
@@ -123,7 +190,26 @@
                                 <td class="text-center">
                                     <span :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></span>
                                 </td>
-                                <td><div class="btn-group"><a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a><div class="dropdown-menu dropdown-menu-right" style=""><a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a><a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a><a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a></div></div></td>
+                                <td>
+                                    <!-- <div class="btn-group">
+                                        <a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a>
+
+                                        <div class="dropdown-menu dropdown-menu-right" style="">
+                                            <a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a>
+                                            <a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a>
+                                            <a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a>
+                                        </div>
+                                    </div> -->
+
+                                    <b-dropdown variant="'outline-primary'">
+                                        <template #button-content>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+                                        </template>
+                                        <b-dropdown-item href="#" class="btn btn-outline-primary btn-block" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
+                                            Edit
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -157,10 +243,10 @@
 
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination } from 'bootstrap-vue';
+import { BPagination, BDropdown } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
-// import swal from 'bootstrap-sweetalert';
-// import flatPickr from 'vue-flatpickr-component';
+import SidebarForm from '../SidebarForm';
+import flatPickr from 'vue-flatpickr-component';
 import Swal from 'sweetalert2'
 
 export default{
@@ -168,8 +254,10 @@ export default{
     components:{
         MainLayout,
         BPagination,
+        BDropdown,
         Treeselect,
-        //SidebarForm
+        SidebarForm,
+        flatPickr
     },
     data:()=>{
         return {
@@ -182,6 +270,7 @@ export default{
             flag:{
                 show_agent_form:false,
                 show_filter:false,
+                show_modal_form:false
             },
             form:{
                 send_invitation:{
@@ -216,7 +305,16 @@ export default{
                     btn_color: 'outline-success',
                     text_color: 'text-success'
                 }]
-            }
+            },
+            editItem: {},
+            configs: {
+                flatpickr: {
+                    dateFormat: 'd M Y',
+                    maxDate: new Date()
+                }        
+            },
+            courseLevelList: [],
+            courseTitleList: [],
         };
     },
     watch: {
@@ -435,7 +533,62 @@ export default{
         },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
-        }
+        },
+        getCourseLevelList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_uni_course_level_list'));
+                this.courseLevelList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                });
+                this.courseTitleList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                });
+                console.log('this.courseLevelList', res.data.list)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        toggle_modal_form: function(){
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+        },
+        editData: function (item) {
+            this.editItem = item
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agent_student_info'), ref.editItem);
+                this.getListData()
+                this.toggle_modal_form()
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -452,18 +605,27 @@ export default{
             });
         }
     },
-    created: function(){
+    created: async function(){
         this.setup_urls();
 
         if (this.$route.params.id) {
             this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
         }
+
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
     },
     mounted: function(){
         this.checkIntakeInDeadline();
         this.getListData();
         this.getRegionList()
         this.getRegionCountryList()
+        this.getCourseLevelList()
         feather.replace();
     }
 }

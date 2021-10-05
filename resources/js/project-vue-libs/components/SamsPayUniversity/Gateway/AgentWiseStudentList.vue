@@ -9,7 +9,8 @@
                         <div class="bs-stepper-header">
 
                              <div>
-                                <button @click="gotoBulkVerficationUploadPage()" class="step-trigger" style="text-decoration: none;">
+                                <!-- <button @click="gotoBulkVerficationUploadPage()" class="step-trigger" style="text-decoration: none;"> -->
+                                <button v-on:click="goto_agent_wise_bulk_students()" class="step-trigger" style="text-decoration: none;">
                                     <span class="bs-stepper-box" style="width: 38px;height: 38px; color: #babfc7; background-color: rgba(186, 191, 199, 0.12); padding: 0.5em 0; border-radius: 0.35rem; font-weight: 500;">0</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Bulk Verification 
@@ -141,7 +142,8 @@
                                                           <div class="d-flex justify-content-left align-items-center">
                                                             <div class="avatar-wrapper">
                                                             <div class="avatar mr-1">
-                                                                <img src="" alt="Avatar" height="20" width="20"/>
+                                                                <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
+                                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
                                                             </div>
                                                             </div>
                                                             <div class="d-flex flex-column">
@@ -455,7 +457,7 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BPagination, BDropdownItem } from 'bootstrap-vue'
-import { BPagination } from 'bootstrap-vue'
+import { BPagination, BAvatar } from 'bootstrap-vue'
 
 import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
@@ -464,7 +466,7 @@ export default{
     components:{
         MainLayout,
         // BPagination, BDropdownItem,
-        BPagination,
+        BPagination, BAvatar,
         MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
     data:()=>{
@@ -688,6 +690,9 @@ export default{
         },
         gotoBulkVerficationUploadPage: function () {
             this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.$route.params.intake_id } })
+        },
+        goto_agent_wise_bulk_students: function () {
+            this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
         },
         getInternationListData: async function(){
 

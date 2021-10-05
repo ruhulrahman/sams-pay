@@ -29,3 +29,9 @@ Route::group([
     'prefix'=>'v1/agent',
     'as'=>'api.v1.agent'
 ], __DIR__.'/api/agent.php');
+
+Route::group([
+    'namespace'=>'Api\V1\Common',
+    'prefix'=>'v1/common',
+    'as'=>'api.v1.common'
+], __DIR__.'/api/common.php');

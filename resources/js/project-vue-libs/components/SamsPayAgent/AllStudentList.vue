@@ -27,13 +27,40 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-row">
+                            <div class="col">
+                                <button class="btn btn-outline-danger btn-block"><i data-feather='x'></i> Clear</button>
+                            </div>                            
+                            <div class="col">
+                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
+                            </div>
+                        </div>
+                        
+                        
+                        
+                    </div>
+                </div>
+
+                
                 <div class="row" v-if="this.editItem">
                     <div class="col-md-6"></div>
                     <div class="col-md-6">
                         <sidebar-form 
                             :show_sidebar="flag.show_modal_form"
                             v-on:toggle-sidebar="toggle_modal_form()"
-                            title="Add Regional Supervisor"
+                            title="Edit Student"
                             >
                             <div class="mb-1">
                                 <h5 class="">
@@ -80,7 +107,7 @@
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label for="country_id">Country</label>
-                                            <treeselect v-model="editItem.country_id" :options="treeselect_countries" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                            <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                         </div>
                                     </div>
                                     <div class="col-12">
@@ -93,31 +120,6 @@
                     </div>
                 </div>
 
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
-                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
-                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
-                    </div>
-                    <div class="col-md-3">
-                        <div class="form-row">
-                            <div class="col">
-                                <button class="btn btn-outline-danger btn-block"><i data-feather='x'></i> Clear</button>
-                            </div>                            
-                            <div class="col">
-                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
-                            </div>
-                        </div>
-                        
-                        
-                        
-                    </div>
-                </div>
-
      
 
                 <div class="table-responsive" v-show="inDeadline">
@@ -125,7 +127,7 @@
                         <thead>
                             <tr>
                                 <th width="2%">#</th>
-                                <th width="8%">Name</th>
+                                <th width="5%">Name</th>
                                 <th>DOB</th>
                                 <th>Course Level</th>
                                 <th>Start Date</th>
@@ -205,7 +207,7 @@
                                         <template #button-content>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
                                         </template>
-                                        <b-dropdown-item href="#" class="btn btn-outline-primary btn-block" @click="editData(item)">
+                                        <b-dropdown-item href="#" class="btn btn-outline-primary btn-block" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
                                             Edit
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -246,7 +248,6 @@ import feather from 'feather-icons';
 import { BPagination, BDropdown } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
-// import swal from 'bootstrap-sweetalert';
 import flatPickr from 'vue-flatpickr-component';
 import Swal from 'sweetalert2'
 
@@ -265,7 +266,6 @@ export default{
             studentList: [],
             regionList: [],
             regionCountryList: [],
-            countryList: [],
             inDeadline: true,
             intakeItem: {},
             flag:{
@@ -319,10 +319,10 @@ export default{
         };
     },
     watch: {
-        'search.region_id': function (value) {
-            this.countryList = this.getCountryList(value)
-            // this.getListData()
-        },
+        // 'search.region_id': function (value) {
+        //     // this.countryList = this.getCountryList(value)
+        //     // this.getListData()
+        // },
         'search.country_id': function () {
             // this.getListData()
         },
@@ -599,8 +599,15 @@ export default{
             });
         }
     },
-    created: function(){
+    created: async function(){
         this.setup_urls();
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
     },
     mounted: function(){
         // this.checkIntakeInDeadline();
