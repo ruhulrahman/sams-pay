@@ -37,7 +37,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Agency List</h3>
+                        <h3>Agent List</h3>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -57,7 +57,7 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="75px">Supervisor</th>
+                                <th width="75px">Account Manager</th>
                                 <th>Business Name</th>
                                 <th>Contact Info</th>
                                 <th>Key Contact</th>
