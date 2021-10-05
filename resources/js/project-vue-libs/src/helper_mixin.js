@@ -34,6 +34,27 @@ export default {
                 slOffset: 1
             },
 			countryList: [],
+			monthList: [
+				{ id: 1, label: 'January' },
+				{ id: 2, label: 'February' },
+				{ id: 3, label: 'March' },
+				{ id: 4, label: 'April' },
+				{ id: 5, label: 'May' },
+				{ id: 6, label: 'June' },
+				{ id: 7, label: 'July' },
+				{ id: 8, label: 'August' },
+				{ id: 9, label: 'September' },
+				{ id: 10, label: 'October' },
+				{ id: 11, label: 'November' },
+				{ id: 12, label: 'December' },
+			],
+			yearList: [
+				{ id: 1, label: '2021' },
+				{ id: 2, label: '2022' },
+				{ id: 3, label: '2023' },
+				{ id: 4, label: '2024' },
+				{ id: 5, label: '2025' },
+			],
 		}
 	},
 	methods:{

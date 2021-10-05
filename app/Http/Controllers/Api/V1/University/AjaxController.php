@@ -905,6 +905,7 @@ class AjaxController extends Controller
 				'name' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
+				'status' => 'required',
 			], [
 				'name.required' => 'Please fill the name field.',
 				'start_date.required' => 'Please select end date from date picker',
@@ -919,12 +920,14 @@ class AjaxController extends Controller
 
 			$bv_status = model('Status')::where(['active' => 1, 'code' => 'upload_bulk_student'])->first();
 
+			$customIntakeMonth = strtotime($req->month.'/20/'.$req->year);
+
 			$university_intake = model('UniversityIntake')::create([
 				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status ? $req->status : 1,
 				'bulk_verification_status_id' => $bv_status->id,
-				'intake_month' => new Carbon($req->start_date),
+				'intake_month' => new Carbon($customIntakeMonth),
 				'start_date' => new Carbon($req->start_date),
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,

@@ -25,7 +25,7 @@
                         <thead>
                             <tr>
                                 <th>Serial No.</th>
-                                <th>Intake Name</th>
+                                <th>Intake Month</th>
                                 <th>Start Date</th>
                                 <th>End Date</th>
                                 <th>Status</th>
@@ -35,7 +35,7 @@
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
-                                <td v-html="item.name"></td>
+                                <td v-html="dMonth(item.intake_month)"></td>
                                 <td v-html="dDate(item.start_date)"></td>
                                 <td v-html="dDate(item.end_date)"></td>
                                 <td>
@@ -96,6 +96,14 @@
                         <label for="status">Status</label>
                         <treeselect v-model="form.intake.status" :options="statusTreeSlectList" placeholder="Select Status" id="status" autocomplete="off"/>
                     </div>
+                    <div class="form-group">
+                        <label for="status">Intake Year</label>
+                        <treeselect v-model="form.intake.year" :options="yearList" placeholder="Select Year" id="status" autocomplete="off"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Intake Month</label>
+                        <treeselect v-model="form.intake.month" :options="monthList" placeholder="Select Month" id="status" autocomplete="off"/>
+                    </div>
                     
                     <button type="submit" class="btn btn-success pull-right" v-if="saveData" @click.prevent="insertFormData()">Save</button>
                     <button type="submit" class="btn btn-success pull-right" v-if="!saveData" @click.prevent="updateFormData()">Update</button>
@@ -143,7 +151,9 @@ export default{
                     name: '',
                     intake_month: null,
                     start_date: '',
-                    end_date: ''
+                    end_date: '',
+                    year: '',
+                    month: '',
                 }
             },
             statusTreeSlectList: [],
@@ -254,7 +264,11 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_university_intake'), ref.form.intake);
+                const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
+                console.log('yearData', ref.form.intake.year)
+                // const monthData = this.monthList.find(ref.form.intake.month)
+                const params = Object.assign({}, ref.form.intake, { year: yearData.label })
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
                 this.update_reset()
