@@ -59,6 +59,9 @@ class AuthController extends Controller{
             ]);
         }
 
+        $agent_invitation->status='signed_up';
+        $agent_invitation->update();
+
         return res_msg('Agent signup process completed successfully!.', 200, [
             'api_token'=>$sanctum_token->plainTextToken,
             'user'=>$agent,

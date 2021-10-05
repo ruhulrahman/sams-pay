@@ -36,6 +36,12 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
             $supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
         }
 
+        if(empty($row['banner_code'])){
+            $banner_code_exists=FALSE;
+        }else{
+            $banner_code_exists=AgentCompany::where('agent_code', $row['banner_code'])->exists();
+        }
+
         $insertArray = [
             'country_id' => $country->id,
             'supervisor_id' => $supervisor ? $supervisor->id : 0,
@@ -43,13 +49,16 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
             'contact_number_country_id' => $country->id,
             'name' => $row['name'],
             'email' => $row['email'],
-            'agent_mobile' => $row['agent_mobile'],
+            'agent_mobile' => empty($row['agent_mobile'])?NULL:$row['agent_mobile'],
             'contact_person' => $row['contact_person'],
+            'contact_email' => $row['contact_email'],
             'contact_number' => $row['contact_number'],
             'created_at' => $now,
-            'duplicate_item' => $matchEmailRows ? 1 : 0,
+            'duplicate_item' => ($matchEmailRows || $banner_code_exists) ? 1 : 0,
             'country_name' => $country->name,
             'calling_code' => $country->calling_code,
+            'agent_code'=>empty($row['banner_code'])?NULL:$row['banner_code'],
+            'agreement_expiry'=>$row['agreement_expiry']
         ];
 
         array_push($this->imported_list, $insertArray);
