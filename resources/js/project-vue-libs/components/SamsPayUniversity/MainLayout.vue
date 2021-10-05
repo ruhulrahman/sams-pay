@@ -398,14 +398,14 @@ export default{
                         url:null,
                         expand:false,
                         children: null
-                    },{
+                    }/* ,{
                         id:'communication',
                         label:'Communication',
                         icon:'mail',
                         url:null,
                         expand:false,
                         children: null
-                    },{
+                    } */,{
                         id:'settings',
                         label:'Settings',
                         icon:'settings',
@@ -427,7 +427,7 @@ export default{
                                 label:'Intake',
                                 icon:'linkedin',
                                 url:'/settings/intake'
-                            },{
+                            }/* ,{
                                 id:'currency',
                                 label:'Currency',
                                 icon:'dollar-sign',
@@ -437,7 +437,7 @@ export default{
                                 label:'Commission',
                                 icon:'percent',
                                 url:'/settings/commission'
-                            },{
+                            } */,{
                                 id:'region_list',
                                 label:'Region List',
                                 icon:'percent',
