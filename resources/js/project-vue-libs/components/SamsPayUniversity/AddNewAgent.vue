@@ -4,7 +4,7 @@
         
         <div class="row">
             <div class="col-md-12 text-right">
-                <router-link to="/agency-list" class="btn btn-outline-primary mb-2">Back Page</router-link>
+                <router-link to="/agency-list" class="btn btn-outline-primary mb-2">Go Back</router-link>
             </div>
         </div>
 

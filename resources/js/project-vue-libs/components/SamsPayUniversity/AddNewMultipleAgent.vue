@@ -11,7 +11,7 @@
                 </div>
                  <div class="content-header-right text-md-right col-md-6 col-12 d-md-block d-none">
                     <div class="form-group breadcrumb-right">
-                        <router-link to="/agency-list" class="btn btn-outline-primary mr-1">Back Page</router-link>
+                        <router-link to="/agency-list" class="btn btn-outline-primary mr-1">Go Back</router-link>
                         <router-link to="/add-new-agent" class="dt-button btn btn-primary btn-add-record mr-1">Add Agent Manually</router-link>
                     </div>
                 </div>
