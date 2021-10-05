@@ -59,10 +59,10 @@
                             <tr>
                                 <th width="75px">Account Manager</th>
                                 <th>Business Name</th>
-                                <th>Contact Info</th>
+                                <!-- <th>Contact Info</th> -->
                                 <th>Key Contact</th>
                                 <!-- <th>Enrolled</th> -->
-                                <th>Agreement Expiry</th>
+                                <th class="text-center">Agreement Expiry</th>
                                 <th>Email Invitation</th>
                                 <th>Signed Up</th>
                                 <th>Status</th>
@@ -106,26 +106,28 @@
                                                 <span class="font-weight-bold" v-html="item.name"></span>
                                             </a>
                                             <small class="emp_post text-muted">
-                                                <span v-html="item.country.name"></span>  
+                                                <!-- <span v-html="item.country.name"></span>   -->
                                                 <!-- ★
                                                 <span class="badge badge-pill badge-light-warning mr-1">A54320</span> -->
+                                                <span class="d-block" v-html="item.email"></span>
                                             </small>
                                         </div>
                                     </div>
                                     <!-- <span class="text-primary d-block" v-html="item.name"></span>
                                     <span class="emp_post text-muted" v-html="item.country.name"></span> -->
                                 </td>
-                                <td>
+                                <!-- <td>
                                     <span class="d-block" v-html="item.email"></span>
-                                    <span class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
-                                </td>
+                                    <span v-if="item.agent_mobile" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
+                                </td> -->
                                 <td>
                                     <span class="d-block" v-html="item.contact_person"></span>
                                     <span class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></span>
                                 </td>
-                                <td>
-                                    <span class="emp_post text-muted">
-                                        {{ dDate('2022-05-06') }}
+                                <td class="text-center">
+                                    <span class="emp_post text-muted agreement_expiry">
+                                        <span v-if="item.agreement_expiry" v-html="dDate(item.agreement_expiry)"></span>
+                                        <span v-else>-</span>
                                     </span>                                       
                                 </td>
                                 <!-- <td class="text-center">0</td> -->
@@ -140,7 +142,7 @@
                                     </div> -->
                                 </td>
                                 <td class="text-center">
-                                    <span v-if="index==3||index==5||index==6" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
+                                    <span v-if="item.signed_up" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
                                     <span v-else>-</span>
                                 </td>
                                 <td>
@@ -373,7 +375,7 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
-                console.log('this.agencyList  ========', res.data)
+                //console.log('this.agencyList  ========', res.data)
                 this.agencyList = res.data.map(item => {
                     console.log('item.uni_status', item.uni_status)
                     item.uni_status = Object.assign({}, item.uni_status, JSON.parse(item.uni_status.data))

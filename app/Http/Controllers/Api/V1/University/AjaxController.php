@@ -116,6 +116,8 @@ class AjaxController extends Controller
 				}
 
 				$row->flag_url=flag_url($country_code);
+				$row->signed_up=$row->email_invitaions()->where('status', 'signed_up')->exists();
+
 			}
 
 	        return laravel_paginate_array(
@@ -686,7 +688,7 @@ class AjaxController extends Controller
 				'agents.*.country_id' => 'required',
 				'agents.*.name' => 'required',
 				'agents.*.email' => 'required|email',
-				'agents.*.agent_mobile' => 'required|numeric',
+				//'agents.*.agent_mobile' => 'required|numeric',
 				'agents.*.contact_person' => 'required',
 				'agents.*.contact_number' => 'required|numeric',
 				'agents.*.contact_email' => 'required|email',
@@ -695,7 +697,7 @@ class AjaxController extends Controller
 				'agents.*.name.required' => 'Please fill the name field.',
 				'agents.*.email.required' => 'Please fill the email field.',
 				'agents.*.agreement_expiry.required' => 'Please fill the agreement expiry date.',
-				'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
+				//'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
 				'agents.*.contact_person.required' => 'Please fill the contact person field.',
 				'agents.*.contact_number.required' => 'Please fill the contact number field.',
 				//'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
@@ -742,8 +744,16 @@ class AjaxController extends Controller
 				if(empty($agent['agent_code'])){
 					$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
 				}else{
-					$agent_company->agent_code=$agent['agent_code'];
-				}				
+
+					$agent_code_exists=model('AgentCompany')::where('agent_code', $agent['agent_code'])->exists();
+
+					if($agent_code_exists){
+						$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+					}else $agent_company->agent_code=$agent['agent_code'];
+
+				}
+				
+				
 				
 				$agent_company->save();
 				array_push($agent_company_ids, $agent_company->id);

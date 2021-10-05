@@ -732,7 +732,8 @@ if(!function_exists('phone_code')){
 }
 function gen_agent_code($uni_id, $agent_company_id){
 
-    return 'A'.$uni_id.str_pad($agent_company_id, 6, '0', STR_PAD_LEFT);
+	$count_agent=\App\Models\AgentCompany::count();
+    return 'A'.$uni_id.$agent_company_id.str_pad(++$count_agent, 6, '0', STR_PAD_LEFT);
      
 }
 function gen_student_code($agent_student_id){
