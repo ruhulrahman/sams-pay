@@ -1,0 +1,328 @@
+<template>
+<section class="intake-list">
+    <main-layout>
+        <div class="card">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>Intake List</h3>
+                    </div>
+                    <div class="col-6 text-right">
+                        <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_add_intake_form()">
+                            <i data-feather="plus-square"></i>
+                            Add New Intake
+                        </button>
+                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-intake">
+                            <i data-feather="plus-square"></i>
+                            Add New Region
+                        </router-link> -->
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Serial No.</th>
+                                <th>Intake Name</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="listData.length > 0">
+                            <tr v-for="(item, index) in listData" :key="index">
+                                <td v-html="index + 1"></td>
+                                <td v-html="item.name"></td>
+                                <td v-html="dDate(item.start_date)"></td>
+                                <td v-html="dDate(item.end_date)"></td>
+                                <td>
+                                    <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
+                                </td>
+                                <td>
+                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
+                                        <edit-icon size="1.5x" class="custom-class"></edit-icon>
+                                    </button>                                                
+
+                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm">
+                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <td colspan="4" class="text-danger text-center">Data not found!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <sidebar-form
+            :show_sidebar="flag.show_add_intake_form"
+            v-on:toggle-sidebar="toggle_add_intake_form()"
+            title="Add New Intake"
+        >
+            
+            <div class="card-body">
+                <h5 class="card-title text-primary">Add Intake</h5>
+                <div class="add_intake_form">
+                    <div class="form-group">
+                        <label for="intake_name">Intake Name <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.intake.name" class="form-control" id="intake_name" placeholder="Enter intake name">
+                    </div>
+                    <div class="form-group">
+                        <label for="start_date">Start Date</label>
+                        <flat-pickr
+                            id="start_date"
+                            v-model="form.intake.start_date"
+                            :config="configs.flatpickr"
+                            class="form-control"
+                            placeholder="Select start date"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="end_date">End Date</label>
+                        <flat-pickr
+                            id="end_date"
+                            v-model="form.intake.end_date"
+                            :config="configs.flatpickr"
+                            class="form-control"
+                            placeholder="Select end date"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <treeselect v-model="form.intake.status" :options="statusTreeSlectList" placeholder="Select Status" id="status" autocomplete="off"/>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success pull-right" v-if="saveData" @click.prevent="insertFormData()">Save</button>
+                    <button type="submit" class="btn btn-success pull-right" v-if="!saveData" @click.prevent="updateFormData()">Update</button>
+                    <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
+                </div>
+            </div>
+        </sidebar-form>
+    </main-layout>
+</section>
+</template>
+
+<script>
+
+import MainLayout from '../MainLayout.vue';
+import feather from 'feather-icons';
+import Treeselect from '@riophae/vue-treeselect';
+import SidebarForm from '../../SidebarForm.vue';
+import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+import swal from 'bootstrap-sweetalert';
+import flatPickr from 'vue-flatpickr-component';
+import moment from 'moment'
+
+export default{
+    name: 'RegionList',
+    components:{
+        MainLayout,
+        Treeselect,
+        SidebarForm,
+        EditIcon,
+        Trash2Icon,
+        XIcon,
+        flatPickr
+    },
+    data:()=>{
+        return {
+            saveData: true,
+            flag:{
+                show_add_intake_form:false
+            },
+            form: {
+                intake: {
+                    id: '',
+                    uni_id: null,
+                    status: null,
+                    name: '',
+                    intake_month: null,
+                    start_date: '',
+                    end_date: ''
+                }
+            },
+            statusTreeSlectList: [],
+            configs: {
+                flatpickr: {
+                    dateFormat: 'd M Y',
+                }        
+            },
+            intakeCountryList: [],
+            listData: []
+        };
+    },
+    computed: {
+        intakeExcludedCountry: function () {
+            var ref = this;
+            if (ref.cn(ref.form.intake, 'id', null)) {
+                var country_ids = []
+                ref.listData.forEach(item => {
+                    if (item.id == ref.form.intake.id) {
+                        return ;
+                    }
+
+                    item.intake_countries.forEach(country => {
+                        country_ids.push(country.country_id);
+                    })
+                })
+                return this.countryList.filter(item => {
+                    return !country_ids.includes(item.id);
+                })
+            } else {
+                return this.countryList
+            }
+        },
+        store_countries: function(){
+            
+            return this.$store.state.site.countries
+
+        },
+        treeselect_countries: function(){
+            return this.store_countries.map(each=>{
+                    return {
+                        id: each.id,
+                        label: each.name
+                    }
+                });
+        }
+    },
+    created: async function(){
+        this.setup_urls();
+    },
+    methods:{
+        toggle_add_intake_form: function(){
+            this.flag.show_add_intake_form = !this.flag.show_add_intake_form;
+            this.form.intake = {}
+        },
+        update_reset: function () {
+            this.form.intake = {};
+            this.flag.show_add_intake_form = !this.flag.show_add_intake_form;
+        },
+        formClose: function() {
+            this.toggle_add_intake_form()
+        },
+        getIntakeList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
+                this.listData = res.data.list.map(item => {
+                    const data = { icon: 'edit' }
+                    const statusObj= this.statusList.find(status => status.id == item.status)
+                    const statusData = {
+                        status_name: statusObj != undefined ? statusObj.name : '',
+                        status_color: statusObj != undefined ? statusObj.color : ''
+                    }
+                    return Object.assign({}, item, data, statusData)
+                })
+                // console.log('this.listData', this.listData)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getStatusList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'uni_intake_statuses' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.statusTreeSlectList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+                this.statusList = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        insertFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.wait_me_insert_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_university_intake'), ref.form.intake);
+                this.getIntakeList()
+                ref.alert(res.msg);
+                this.update_reset()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_insert_form', 'hide');
+            }
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_university_intake'), ref.form.intake);
+                this.getIntakeList()
+                ref.alert(res.msg);
+                this.update_reset()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
+            }
+        },
+        editData: function (item) {
+            this.toggle_add_intake_form()
+            this.saveData = false
+
+            this.form.intake = JSON.parse(JSON.stringify(item))
+            this.form.intake.start_date = moment(this.form.intake.start_date).format("DD MMM YYYY");
+            this.form.intake.end_date = moment(this.form.intake.end_date).format("DD MMM YYYY");
+        },
+        deleteData: async function (item, index) {
+            swal({
+                title: "Are you sure to delete?",
+                text: "Press Yes to confirm or Cancel",
+                type: "warning",
+                showCancelButton: true,
+                cancelButtonClass: "btn-light",
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+            }, (isConfirm)=>{
+                if(!isConfirm) return;
+                this.deleteDataConfirm(item, index)
+            });
+        },
+        deleteDataConfirm: async function (item, index) {
+            var ref=this;
+                var jq=ref.jq();
+                try {
+                    var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
+                    this.listData.splice(index, 1)
+                    ref.alert(res.msg)
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+        },
+    },
+    mounted: function(){
+        feather.replace();
+        this.getStatusList();
+        this.getIntakeList();
+    }
+}
+</script>

@@ -443,11 +443,6 @@ export default{
                                 icon:'percent',
                                 url:'/settings/region-list'
                             },{
-                                id:'regional_supervisor_list',
-                                label:'Regional Supervisor List',
-                                icon:'user',
-                                url:'/settings/regional-supervisor-list'
-                            },{
                                 id:'course_level',
                                 label:'Course Level List',
                                 icon:'percent',

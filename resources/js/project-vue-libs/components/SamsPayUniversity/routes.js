@@ -3,7 +3,7 @@ import Login from './Login.vue';
 import Dashboard from './Dashboard.vue';
 import AgencyList from './AgencyList.vue';
 import AddNewAgent from './AddNewAgent.vue';
-import Intake from './Settings/Intake.vue';
+import Intake from './Settings/IntakeList.vue';
 import AddNewMultipleAgent from './AddNewMultipleAgent.vue';
 // import AddRegion from './Settings/AddRegion.vue';
 import RegionList from './Settings/RegionList.vue';

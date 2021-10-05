@@ -129,7 +129,8 @@ export default{
                 }
             },
             regionCountryList: [],
-            regionList: []
+            regionList: [],
+            usersList: [],
         };
     },
     computed: {
@@ -179,7 +180,7 @@ export default{
                 label: item.name
             }
         })
-        console.log('this.countryList', this.countryList)
+        // console.log('this.countryList', this.countryList)
     },
     methods:{
         toggle_add_region_form: function(){
@@ -267,7 +268,7 @@ export default{
                 })
             }
 
-            this.form.region = editItem
+            this.form.region = JSON.parse(JSON.stringify(editItem))
         },
         deleteData: async function (item, index) {
             swal({
