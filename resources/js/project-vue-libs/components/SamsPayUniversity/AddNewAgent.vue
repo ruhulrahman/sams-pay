@@ -5,13 +5,13 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Add Agency</h3>
+                        <h3>Add Agent</h3>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
                         <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-multiple-agent">
                             <i data-feather="plus-square"></i>
-                            Add Multiple Agent
+                            Import Excel
                         </router-link>
                     </div>
                 </div>
@@ -19,28 +19,45 @@
             <div class="card-body new-agent-form">
 
                 <div class="form-row mt-1" v-for="(row, index) in form.agents" :key="index">
-                    <div class="col">
-                        <treeselect v-model="row.country_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
-                    </div>
                     <!-- <div class="col">
                         <select name="" id="" class="form-control">
                             <option value="">Select Supervisor</option>
                         </select>
                     </div> -->
-                    <div class="col-2">
-                        <input v-model="row.name" type="text" class="form-control" placeholder="Agent Name">
+                    <div class="col">
+                        <input v-model="row.name" type="text" class="form-control" placeholder="Business Name">
                     </div>
                     <div class="col">
-                        <input v-model="row.email" type="email" class="form-control" placeholder="Agent Email">
+                        <input v-model="row.agent_code" type="text" class="form-control" placeholder="Banner Code">
                     </div>
                     <div class="col">
+                        <treeselect v-model="row.country_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col">
+                        <input v-model="row.email" type="email" class="form-control" placeholder="Registered Email">
+                    </div>
+
+                    <div class="col">
+                        <flat-pickr
+                            id="email-count-date-filter"
+                            :config="config.flatpickr"
+                            class="form-control"
+                            placeholder="Agreement Expiry"
+                            v-model="row.agreement_expiry"
+                        ></flat-pickr>
+                    </div>   
+
+                    <!-- <div class="col">
                         <input v-model="row.agent_mobile" type="text" class="form-control" placeholder="Agent Mobile">
+                    </div> -->
+                    <div class="col">
+                        <input v-model="row.contact_person" type="text" class="form-control" placeholder="Key Contact Person">
                     </div>
                     <div class="col">
-                        <input v-model="row.contact_person" type="text" class="form-control" placeholder="Contact Person">
+                        <input v-model="row.contact_email" type="text" class="form-control" placeholder="Key Contact Email">
                     </div>
                     <div class="col">
-                        <input v-model="row.contact_number" type="text" class="form-control" placeholder="Contact Mobile">
+                        <input v-model="row.contact_number" type="text" class="form-control" placeholder="Key Contact Number">
                     </div>
                     <div class="col-1 text-right">
                         <button class="btn btn-outline-danger waves-effect" type="button" data-repeater-create="" v-on:click="remove_agent_form_row(index)">
@@ -76,17 +93,23 @@ export default {
     },
     data:()=>{
         return {
+            list:{
+                countries: []
+            },
             saveData: true,
             form:{
                 agents: [{
                     country_id: null,
                     supervisor_id: null,
                     name:'',
+                    agent_code: '',
                     email:'',
                     type:'',
+                    agreement_expiry:'',
                     agent_mobile_country_id:'',
                     agent_mobile:'',
                     contact_person:'',
+                    contact_email:'',
                     contact_number_country_id:'',
                     contact_number:''
                 }]
@@ -102,18 +125,40 @@ export default {
                 contact_person:'',
                 contact_number_country_id:'',
                 contact_number:''
-            }]
+            }],
+            config:{
+                flatpickr:{
+                    dateFormat: 'd M Y'
+                }
+            }
         }
     },
     created () {
         this.setup_urls();
+        this.init_data();
     },
     methods:{
+        init_data: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/auth_user_info');
+
+            try {
+
+                var res = await jq.get(url);
+                ref.list.countries=res.data.countries;
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
         agent_form_row: ()=>{
             return {
-                country_id: null,
-                supervisor_id: null,
                 name:'',
+                supervisor_id: null,
+                country_id: null,
                 email:'',
                 type:'',
                 agent_mobile_country_id:'',
@@ -168,6 +213,7 @@ export default {
             finally {
                 ref.wait_me('.new-agent-form', 'hide');
             }
+
         },
         updateFormData: async function () {
 
@@ -196,7 +242,7 @@ export default {
 
         },
         treeselect_countries: function(){
-            return this.store_countries.map(each=>{
+            return this.list.countries.map(each=>{
                 return {
                     id: each.id,
                     label: each.name

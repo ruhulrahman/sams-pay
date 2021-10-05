@@ -237,7 +237,7 @@
                                     </div>
                                 </div>
 
-                                <div class="card" style="background: #fbf3f5;">
+                                <!-- <div class="card" style="background: #fbf3f5;">
                                 <h5>Late Submission</h5>
                                 <div class="card-datatable table-responsive pt-0">
                                           
@@ -252,19 +252,8 @@
                                                 </tr>
                                             </thead>
                                         </table>
-
-                                        <!-- <b-pagination
-                                            class="mt-1 mr-1"
-                                            align="right"
-                                            v-model="pagination.currentPage"
-                                            pills
-                                            :per-page="pagination.perPage"
-                                            :total-rows="pagination.totalRows"
-                                            @input="searchData"
-                                            >
-                                        </b-pagination> -->
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
 
                             <div id="finance-office" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
@@ -587,11 +576,6 @@ export default{
         };
     },
     methods:{
-        paginationData (data) {
-            this.pagination.currentPage = data.current_page
-            this.pagination.totalRows = data.total
-            this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
-        },
         async searchData () {
             this.getInternationListData()
         },

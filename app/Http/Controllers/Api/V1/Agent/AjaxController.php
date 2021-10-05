@@ -86,11 +86,13 @@ class AjaxController extends Controller
 	            $qbd->toArray()
 	        ); */
 
-			$studentList=model('AgentStudent')::with(
-				'country','course_level_data'
+			$query=model('AgentStudent')::with(
+				'country','course_level_data', 'submission_status'
 			)->where(
 				'agent_company_id', $agent_company->id
-			)->get();
+			);
+
+			$studentList = $query->paginate($default_per_page);
 
 			foreach($studentList as $student){
 
@@ -255,6 +257,14 @@ class AjaxController extends Controller
 			return res_msg('Check in intake deadline', 200, [
 				'intake' => $intake,
 				'in_expiry_intake' => $intake_in_deadline
+			]);
+		} else if ($name == "get_uni_course_level_list") {
+			$uni = $agent_company->agent_universities()->first();
+
+			$course_level_ids = model('UniversityCourseLevel')::where('university_id', $uni->id)->pluck('course_level_id');
+
+			return res_msg('Course level data list', 200, [
+				'list' => model('CourseLevel')::whereIn('id', $course_level_ids)->where('status', 1)->orderby('serial_count')->get()
 			]);
 		}
 
@@ -669,6 +679,8 @@ class AjaxController extends Controller
 			$insert_data = [];
 			$now=$carbon->now()->toDateTimeString();
 
+			$status = model('Status')::where('code', 'as_submission_pending')->first();
+
 			foreach ($req->agent_students as $item) {
 
 				$as_list=model('AgentStudentList')::firstOrCreate([
@@ -691,6 +703,7 @@ class AjaxController extends Controller
 					'intake_id' => $item['intake_id'],
 					'intake_month' => $item['intake_month'],
 					'intake_year' => $item['intake_year'],
+					'submission_status_id' => $status->id,
 					'added_by' => $auth_user->id,
 					'agent_company_id' => $auth_user->institute_id,
 					'list_id'=>$as_list->id,
@@ -844,6 +857,61 @@ class AjaxController extends Controller
 			}
 
 			return res_msg('Web & social data updated successfully!', 201);
+		} else if ($name == "submit_agent_all_student") {
+
+			$agentStudentCurrentStatus = model('Status')::where('code', 'as_submission_pending')->first();
+			$agentStudentSubmissionStatus = model('Status')::where('code', 'as_submission_submitted')->first();
+
+			DB::beginTransaction();
+
+			try {
+				DB::table('agent_students')->where([
+					'agent_company_id' => $agent_company->id,
+					'submission_status_id' => $agentStudentCurrentStatus->id,
+				])->update([
+						'submission_status_id' => $agentStudentSubmissionStatus->id,
+						'added_by' => $auth_user->id,
+						'updated_at' => $carbon->now()
+					]);
+
+				DB::commit();
+				// all good
+			} catch (\Exception $e) {
+				DB::rollback();
+				// something went wrong
+			}
+
+			return res_msg('Agent all student submitted successfully!', 201);
+		} else if ($name == "update_agent_student_info") {
+
+			$validator = Validator::make($req->all(), [
+				'first_name' => 'required',
+				'last_name' => 'required',
+				'dob' => 'required',
+				'course_level_id' => 'required',
+				'subject' => 'required',
+				'country_id' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$AgentStudent = model('AgentStudent')::find($req->id);
+			$AgentStudent->update([
+				'uni_id' => $auth_user->institute_id,
+				'first_name' => $req->first_name,
+				'last_name' => $req->last_name,
+				'dob' => new Carbon($req->dob),
+				'course_level_id' => $req->course_level_id,
+				'subject' => $req->subject,
+				'country_id' => $req->country_id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Data updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

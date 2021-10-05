@@ -116,6 +116,8 @@ class AjaxController extends Controller
 				}
 
 				$row->flag_url=flag_url($country_code);
+				$row->signed_up=$row->email_invitaions()->where('status', 'signed_up')->exists();
+
 			}
 
 	        return laravel_paginate_array(
@@ -133,7 +135,7 @@ class AjaxController extends Controller
 			]);
 		} else if ($name == "get_course_level_with_uni_course_list") {
 			$list = model('CourseLevel')::with('uni_course')->where('status', 1)->get();
-
+			
 			foreach ($list as $row) {
 				if ($row->uni_course) {
 					$row->mapped_with_uni = TRUE;
@@ -227,7 +229,7 @@ class AjaxController extends Controller
 	        $past_date = now()->subDays(30)->toDateTimeString();
 	        $cur_date = now()->toDateTimeString();
 
-	        $qb = model('UniversityIntake')::with('verification_status', 'university.agent_companies')->where(
+	        $qb = model('UniversityIntake')::with('intake_status', 'verification_status', 'university.agent_companies')->where(
 	            'uni_id', $auth_user->institute_id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -251,9 +253,7 @@ class AjaxController extends Controller
 	                'commission'=>'Not Specified',
 	                'start'=>$row->start_date,
 	                'deadline'=>$row->end_date,
-	                'status'=>$row->intake_status->name,
-	                'status_colour'=>$row->intake_status->colour_code,
-	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
+	                'intake_status'=>$row->intake_status,
 	                'bulk_verification_status_id'=> $row->verification_status ? $row->verification_status->id : '',
 	                'bulk_verification_status_name'=> $row->verification_status ? $row->verification_status->name : '',
 	                'bulk_verification_status_data'=> $row->verification_status ? $row->verification_status->data : '',
@@ -309,17 +309,23 @@ class AjaxController extends Controller
 
 	        foreach($qbd as $row){
 
-	        	$students = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)->count();
-				
-	        	$verified_students = model('BulkAgentStudent')::where([
-					'agent_company_id' => $row->agent_company_id,
-					'intake_id' => $row->intake_id
-				])->WhereNotNull('verified_at')->count();
+	        	$students = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)
+												->where('intake_id', $req->intake_id)
+												->first();
 
-	        	$unverified_students = model('BulkAgentStudent')::where([
+	        	$studentCount = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)
+												->where('intake_id', $req->intake_id)
+												->count();
+				
+	        	$verifiedStudentsCount = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
-					'intake_id' => $row->intake_id
-				])->WhereNull('verified_at')->count();
+					'intake_id' => $req->intake_id
+				])->WhereNotNull('verified_at')->count();
+				
+	        	$verifiedStudents = model('BulkAgentStudent')::where([
+					'agent_company_id' => $row->agent_company_id,
+					'intake_id' => $req->intake_id
+				])->WhereNotNull('verified_at')->get();
 
 	        	if(empty($students)){
 	        		$students=[];
@@ -331,19 +337,19 @@ class AjaxController extends Controller
 				$tmp['agent_code']=@$row->agent_company->agent_code;
 				$tmp['list_id']=$row->id;
 				$tmp['list_code']=$row->list_code;
-				$tmp['submission_date']='Not Specified';
+				$tmp['submission_date']= $students->created_at;
 				$tmp['dispute_icon']=1;
-				$tmp['student_total'] = $students;
-				$tmp['verified_students'] = $verified_students;
-				$tmp['unverified_students'] = $unverified_students;
+				$tmp['student_total'] = $studentCount;
+				$tmp['verified_students'] = $verifiedStudentsCount;
+				$tmp['unverified_students'] = ($studentCount - $verifiedStudentsCount);
 				$tmp['student_total_confirmed']=1;
 				$tmp['student_total_partially_paid']=1;
 				$tmp['student_total_dispute']=1;
 				$tmp['student_fees']=number_format(1000000);
 				$tmp['student_commission']=number_format(10000);
-				$tmp['accepted_by_name']='Not Specified';
+				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
-				$tmp['accepted_date']='Not Specified';
+				$tmp['accepted_date'] = $students->created_at;
 	            array_push($result, $tmp);
 
 	        }
@@ -682,18 +688,22 @@ class AjaxController extends Controller
 				'agents.*.country_id' => 'required',
 				'agents.*.name' => 'required',
 				'agents.*.email' => 'required|email',
-				'agents.*.agent_mobile' => 'required|numeric',
+				//'agents.*.agent_mobile' => 'required|numeric',
 				'agents.*.contact_person' => 'required',
 				'agents.*.contact_number' => 'required|numeric',
+				'agents.*.contact_email' => 'required|email',
 			], [
 				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
 				'agents.*.name.required' => 'Please fill the name field.',
 				'agents.*.email.required' => 'Please fill the email field.',
-				'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
+				'agents.*.agreement_expiry.required' => 'Please fill the agreement expiry date.',
+				//'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
 				'agents.*.contact_person.required' => 'Please fill the contact person field.',
 				'agents.*.contact_number.required' => 'Please fill the contact number field.',
-				'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
+				//'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
 				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
+				'agents.*.contact_email.required' => 'Please enter key contact email address.',
+				'agents.*.contact_email.email' => 'Please enter key a valid contact email address.',
 			]);
 
 			if ($validator->fails()) {
@@ -720,16 +730,31 @@ class AjaxController extends Controller
 					'name' => $agent['name'],
 					'email' => $agent['email'],
 					// 'agent_mobile_country_id' => $country->calling_code,
+					'agreement_expiry'=>now()->parse($agent['agreement_expiry'])->toDateString(),
 					'agent_mobile_country_id' => $agent['country_id'],
-					'agent_mobile' => $agent['agent_mobile'],
+					//'agent_mobile' => $agent['agent_mobile'],
 					'contact_person' => $agent['contact_person'],
 					'contact_number_country_id' => $agent['country_id'],
+					'contact_email' => $agent['contact_email'],
 					'contact_number' => $agent['contact_number'],
 					'uni_status_id' => $status->id,
 					'created_at' => $carbon->now()
 				]);
+
+				if(empty($agent['agent_code'])){
+					$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+				}else{
+
+					$agent_code_exists=model('AgentCompany')::where('agent_code', $agent['agent_code'])->exists();
+
+					if($agent_code_exists){
+						$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+					}else $agent_company->agent_code=$agent['agent_code'];
+
+				}
 				
-				$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+				
+				
 				$agent_company->save();
 				array_push($agent_company_ids, $agent_company->id);
 			}
@@ -1647,20 +1672,16 @@ class AjaxController extends Controller
 	            return response(['msg' => $errors[0]], 422);
 	        }
 			
-			$agents = model('AgentCompany')::select('id', 'agent_code')->get();
-
 			foreach ($insert_data['data_array'] as $bulk_agent) {
-				$agent = $agents->where('agent_code', $bulk_agent['agent_ref_no'])->first();
-
 				$bulk_agent_student = model('BulkAgentStudent')::create([
 					'agent_ref_no' => $bulk_agent['agent_ref_no'],
 					'first_name' => $bulk_agent['first_name'],
 					'last_name' => $bulk_agent['last_name'],
 					'start_date' => $bulk_agent['start_date'],
 					'uni_ref_no' => $bulk_agent['uni_ref_no'],
-					'intake_id' => $req->intake_id,
+					'intake_id' => $bulk_agent['intake_id'],
 					'uni_id' => $auth_user->institute_id,
-					'agent_company_id' => empty($agent) ? NULL : $agent->id,
+					'agent_company_id' => $bulk_agent['agent_company_id'],
 					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);

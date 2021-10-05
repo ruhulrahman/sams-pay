@@ -362,7 +362,7 @@ export default{
                         // ]
                     },{
                         id:'submit_to_university',
-                        label:'Submit To University',
+                        label:'Submit List',
                         icon:'file-text',
                         url:'/submit-to-university',
                         expand:false,

@@ -4,9 +4,15 @@
 
         <div class="card agency-list-card">
             <div class="card-body">
-                <div class="row">
-                    <div class="col-md-12">
+                <div class="row  mb-2">
+                    <div class="col-md-6">
                         <h3>Student List</h3>
+                    </div>
+                    <div class="col-md-6  text-right" v-show="inDeadline">
+                        <button  @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            Submit All Students
+                        </button>
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
                 <div class="row">
@@ -19,21 +25,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="row mb-2">
-                    <div class="col-6 col-md-6">
-                        
-                    </div>
-                    <div class="col-6 text-right" v-show="inDeadline">
-                        <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
-                            <i data-feather="plus-square"></i>
-                            Add New Student
-                        </router-link>
-
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                    </div>
-                </div>
-
 
                 <div class="form-row mt-1 mb-2"  v-show="flag.show_filter">
                     <div class="col-md-3">
@@ -66,11 +57,13 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>Name & Office</th>
-                                <th>Course Information</th>
+                                <th width="2%">#</th>
+                                <th width="8%">Name</th>
+                                <th>DOB</th>
+                                <th>Course Level</th>
+                                <th>Start Date</th>
+                                <th>Course Title</th>
                                 <th>Tuition fee</th>
-                                <!-- <th>Scholarship</th>
-                                <th>Due</th> -->
                                 <th>Commission</th>
                                 <th class="text-center">Status</th>
                                 <th>Actions</th>
@@ -78,6 +71,9 @@
                         </thead>
                         <tbody v-if="studentList.length > 0">
                             <tr v-for="(item, index) in studentList" :key="index">
+                                <td>
+                                    <span v-html="index + pagination.slOffset"></span>
+                                </td>
                                 <td class="sorting_1">
                                     <div class="d-flex justify-content-left align-items-center">
                                         <!-- <div class="custom-control custom-checkbox">
@@ -100,10 +96,18 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="text-truncate align-middle"><span v-html="item.subject"></span><br>
-                                        <small class="emp_post text-muted">
-                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')"></span> ★ <span>July 2021</span></small>
+                                    <span v-if="item.dob" v-html="dDate(item.dob)"></span>
+                                </td>
+                                <td>
+                                    <span class="text-truncate align-middle">
+                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')"></span>
                                     </span>
+                                </td>
+                                <td>
+                                    <span v-html="dMonth(item.start_date)"></span>
+                                </td>
+                                <td>
+                                    <span v-html="item.subject"></span>
                                 </td>
                                 <td>
                                     <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
@@ -117,7 +121,7 @@
                                     <small class="emp_post text-muted float-right">@ 20%</small>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge badge-pill badge-light-blue">Submitted</span>
+                                    <span :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></span>
                                 </td>
                                 <td><div class="btn-group"><a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a><div class="dropdown-menu dropdown-menu-right" style=""><a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a><a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a><a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a></div></div></td>
                             </tr>
@@ -157,9 +161,10 @@ import { BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 // import swal from 'bootstrap-sweetalert';
 // import flatPickr from 'vue-flatpickr-component';
+import Swal from 'sweetalert2'
 
 export default{
-    name: 'StudentList',
+    name: 'StudentListByIntake',
     components:{
         MainLayout,
         BPagination,
@@ -292,14 +297,65 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
                 if (this.search.intake_id) {
-                    this.studentList = res.data.studentList.filter(item => item.intake_id == this.search.intake_id);
-                } else {
-                    this.studentList = res.data.studentList;
+                    const studentListFilter = res.data.studentList.data.filter(item => item.intake_id == this.search.intake_id);
+                    this.studentList = studentListFilter.map(item => {
+                    const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
+                    return Object.assign({}, item, { submission_status: StatusData })
+                });
                 }
-                this.paginationData(res)
+                this.paginationData(res.data.studentList)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+        },
+        
+        submitAllStudent: function(){
+            // this.$refs.invitation_confirmation.show();
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Agent Student Submission',
+                html: "Are you sure do you want to submit all students?",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.submitAllStudentConfirm()
+                }
+            })
+        },
+        submitAllStudentConfirm: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                ref.wait_me('.agency-list-card');
+                var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'));
+                this.getListData()
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            } catch (err) {
+                // ref.alert(ref.err_msg(err), 'error');
             }
             finally {
                 ref.wait_me('.agency-list-card', 'hide');
@@ -401,8 +457,6 @@ export default{
 
         if (this.$route.params.id) {
             this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
-        } else {
-            this.search.intake_id = null
         }
     },
     mounted: function(){
