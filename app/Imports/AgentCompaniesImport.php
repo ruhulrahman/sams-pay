@@ -49,7 +49,7 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
             'contact_number_country_id' => $country->id,
             'name' => $row['name'],
             'email' => $row['email'],
-            'agent_mobile' => $row['agent_mobile'],
+            'agent_mobile' => empty($row['agent_mobile'])?NULL:$row['agent_mobile'],
             'contact_person' => $row['contact_person'],
             'contact_email' => $row['contact_email'],
             'contact_number' => $row['contact_number'],
