@@ -170,9 +170,12 @@ export default {
             this.pagination.totalRows = data.total
             this.pagination.perPage = data.per_page
             this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
-			console.log('this.pagination', this.pagination)
+			console.log('this.pagination.slOffset', this.pagination.perPage)
         },
 		dDate: function (value, format='D MMM  YYYY') {
+			return moment(value).format(format)
+		},
+		dMonth: function (value, format='MMM  YYYY') {
 			return moment(value).format(format)
 		},
 		hash_id: function (value, encode = true) {
