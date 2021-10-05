@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Carbon\Carbon;
 class AuthController extends Controller{
 
     public function signup(Request $req){
@@ -120,6 +121,41 @@ class AuthController extends Controller{
         }else{
             return res_msg('Signup token not found', 403);
         }
+    }
+
+    public function send_reset_link(Request $req){
+
+        $validator=\Validator::make($req->all(), [
+            'email'=>'required|email|exists:users,email'
+        ]);
+  
+        if($validator->fails()){
+            
+            $errors=$validator->errors()->all();
+            return response(['msg'=>$errors[0]], 422);
+  
+        }
+
+        $user = model('User')::where([
+            'email'=>$req->email,
+            'user_type'=> 'agent',
+        ])->first();
+
+
+        $batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+        $message_stream=env('BATCH_MESSAGE_STREAM', NULL);
+
+        if(empty($message_stream)){
+            return res_msg('Batch email message stream id is missing.', 403);
+        }
+
+        if(empty($batchmail_api_token)){
+          return res_msg('Batch email api credential is missing.', 403);
+        }else{
+          $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
+        }
+
+        return res_msg('A password reset link has been sent to your registered email inbox.', 200);
     }
     
 }

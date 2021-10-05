@@ -12,6 +12,10 @@ Route::get(
 	'auth/get_agent_invitation_data_by_signup_token', 'AuthController@signup_token_verification'
 )->name('auth.signup_token_verification');
 
+Route::post(
+	'auth/send_reset_link', 'AuthController@send_reset_link'
+)->name('auth.send_reset_link');
+
 Route::group([
     'middleware'=>['auth:sanctum'],
 ], function(){
