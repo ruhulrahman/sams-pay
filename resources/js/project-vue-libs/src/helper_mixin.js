@@ -33,6 +33,18 @@ export default {
                 perPage: 10,
                 slOffset: 1
             },
+			paginationVerified: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 10,
+                slOffset: 1
+            },
+			paginationUnverified: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 10,
+                slOffset: 1
+            },
 			countryList: [],
 			monthList: [
 				{ id: 1, label: 'January' },
@@ -204,7 +216,18 @@ export default {
             this.paginationCustom.totalRows = data.total
             this.paginationCustom.perPage = data.per_page
             this.paginationCustom.slOffset = data.per_page * this.paginationCustom.currentPage - data.per_page + 1
-			console.log('this.paginationCustom.slOffset', this.paginationCustom.perPage)
+        },
+        paginationVerifiedData (data) {
+            this.paginationVerified.currentPage = data.current_page
+            this.paginationVerified.totalRows = data.total
+            this.paginationVerified.perPage = data.per_page
+            this.paginationVerified.slOffset = data.per_page * this.paginationVerified.currentPage - data.per_page + 1
+        },
+        paginationUnverifiedData (data) {
+            this.paginationUnverified.currentPage = data.current_page
+            this.paginationUnverified.totalRows = data.total
+            this.paginationUnverified.perPage = data.per_page
+            this.paginationUnverified.slOffset = data.per_page * this.paginationUnverified.currentPage - data.per_page + 1
         },
 		dDate: function (value, format='D MMM  YYYY') {
 			return moment(value).format(format)

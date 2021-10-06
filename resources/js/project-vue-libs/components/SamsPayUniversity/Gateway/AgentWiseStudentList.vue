@@ -8,8 +8,7 @@
                     <div class="bs-stepper wizard-modern modern-wizard-example">
                         <div class="bs-stepper-header">
 
-                             <div>
-                                <!-- <button @click="gotoBulkVerficationUploadPage()" class="step-trigger" style="text-decoration: none;"> -->
+                             <!-- <div>
                                 <button v-on:click="goto_agent_wise_bulk_students()" class="step-trigger" style="text-decoration: none;">
                                     <span class="bs-stepper-box" style="width: 38px;height: 38px; color: #babfc7; background-color: rgba(186, 191, 199, 0.12); padding: 0.5em 0; border-radius: 0.35rem; font-weight: 500;">0</span>
                                     <span class="bs-stepper-label">
@@ -21,8 +20,19 @@
 
                             <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
+                            </div> -->
 
+                            <div class="step" :class="{ active: isActive('zero') }">
+                                <button  @click="setActive('zero')" type="button" class="step-trigger" aria-selected="true">
+                                    <span class="bs-stepper-box">0</span>
+                                    <span class="bs-stepper-label">
+                                        <span class="bs-stepper-title">Bulk Verification  <span class="badge badge-primary badge-pill"> {{ verifiedBulkStudentListData.length }} / {{ unverifiedBulkStudentListData.length }}</span></span>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="line">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
                             <div class="step" :class="{ active: isActive('one') }">
                                 <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
@@ -55,6 +65,147 @@
                             </div>
                         </div>
                         <div class="bs-stepper-content">
+                            <div id="bulk-student" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
+                                        <div class="card wait_me_verified_list_data">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>Verified Student List</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="75px">#</th>
+                                <!-- <th>Agent Ref.</th> -->
+                                <th>Student Name</th>
+                                <th>Intake</th>
+                                <!-- <th>University</th> -->
+                                <!-- <th>University Ref.</th> -->
+                                <th>Start Date</th>
+                                <th>Added By</th>
+                                <!-- <th>Verified At</th> -->
+                            </tr>
+                        </thead>
+                        <tbody v-if="verifiedBulkStudentListData.length > 0">
+                            <tr v-for="(item, index) in verifiedBulkStudentListData" :key="index">
+                                <td v-html="index + paginationVerified.slOffset"></td>
+                                <!-- <td v-html="item.agent_ref_no"></td> -->
+                                <td>
+                                    <span class="d-block" v-html="item.first_name + ' ' + item.last_name"></span>
+                                    <span class="badge badge-pill badge-light-info">
+                                        Uni Ref: <span v-html="item.uni_ref_no"></span>
+                                    </span>
+                                </td>
+                                <td v-html="item.intake.name">
+                                    <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
+                                </td>
+                                <!-- <td v-html="item.university.name"></td> -->
+                                <!-- <td v-html="item.uni_ref_no"></td> -->
+                                <td v-html="dDate(item.start_date)"></td>
+                                <td v-html="item.added_by.name"></td>
+                                <!-- <td>
+                                    <button v-if="item.verified_at == null" class="btn btn-success" @click="bulkAgentStudentVerify(item)">Verify</button>
+                                    <small v-else class="badge badge-success" v-html="'Vefified at : ' + dDate(item.verified_at)"></small>
+                                </td> -->
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="7" class="text-center">
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="paginationVerified.currentPage"
+                        pills
+                        :per-page="paginationVerified.perPage"
+                        :total-rows="paginationVerified.totalRows"
+                        @input="searcVerifiedBulkStudenthData"
+                        >
+                    </b-pagination>
+                </div>
+            </div>
+        </div>
+
+        <div class="card wait_me_unverified_list_data">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>Unverified Student List</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="75px">#</th>
+                                <!-- <th>Agent Ref.</th> -->
+                                <th>Student Name</th>
+                                <th>Intake</th>
+                                <!-- <th>University</th> -->
+                                <!-- <th>University Ref.</th> -->
+                                <th>Start Date</th>
+                                <th>Added By</th>
+                                <!-- <th>Verified At</th> -->
+                            </tr>
+                        </thead>
+                        <tbody v-if="unverifiedBulkStudentListData.length > 0">
+                            <tr v-for="(item, index) in unverifiedBulkStudentListData" :key="index">
+                                <td v-html="index + paginationUnverified.slOffset"></td>
+                                <!-- <td v-html="item.agent_ref_no"></td> -->
+                                <td>
+                                    <span class="d-block" v-html="item.first_name + ' ' + item.last_name"></span>
+                                    <span class="badge badge-pill badge-light-info">
+                                        Uni Ref: <span v-html="item.uni_ref_no"></span>
+                                    </span>
+                                </td>
+                                <td v-html="item.intake.name">
+                                    <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
+                                </td>
+                                <!-- <td v-html="item.university.name"></td> -->
+                                <!-- <td v-html="item.uni_ref_no"></td> -->
+                                <td v-html="dDate(item.start_date)"></td>
+                                <td v-html="item.added_by.name"></td>
+                                <!-- <td>
+                                    <button v-if="item.verified_at == null" class="btn btn-success" @click="bulkAgentStudentVerify(item)">Verify</button>
+                                    <small v-else class="badge badge-success" v-html="'Vefified at : ' + dDate(item.verified_at)"></small>
+                                </td> -->
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="7" class="text-center">
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="paginationUnverified.currentPage"
+                        pills
+                        :per-page="paginationUnverified.perPage"
+                        :total-rows="paginationUnverified.totalRows"
+                        @input="searchUnverifiedBulkStudentData"
+                        >
+                    </b-pagination>
+                </div>
+            </div>
+        </div>
+                            </div>
                             <div id="international-office" class="content wait_me_list_data" :class="{ active: isActive('one') }">
                                 <div class="col-md-12 d-flex content-header">
                                     <div class="col-md-6 d-flex">
@@ -473,7 +624,9 @@ export default{
         return {
             list_id: null,
             intake_id: null,
-            activeItem: 'one',
+            verifiedBulkStudentListData: [],
+            unverifiedBulkStudentListData: [],
+            activeItem: 'zero',
             pagination: {
                 currentPage: 1,
                 totalRows: 0,
@@ -751,7 +904,70 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
 
-        }
+        },
+        
+        async searcVerifiedBulkStudenthData () {
+            this.getVerifiedBulkStudentListData()
+        },
+        async searchUnverifiedBulkStudentData () {
+            this.getUnverifiedBulkStudentListData()
+        },
+        getVerifiedBulkStudentListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'AgentWiseStudentList' })
+            } else {
+                this.list_id = this.hash_id(ref.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.list_id } })
+                }
+            }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id, page: this.paginationVerified.currentPage, per_page: this.paginationVerified.perPage })
+                ref.wait_me('.wait_me_verified_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_verified_bulk_agent_student_list'), params);
+                this.verifiedBulkStudentListData = res.data
+                this.paginationVerifiedData(res)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_verified_list_data', 'hide');
+            }
+        },
+        getUnverifiedBulkStudentListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'AgentWiseStudentList' })
+            } else {
+                this.list_id = this.hash_id(ref.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.list_id } })
+                }
+            }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id, page: this.paginationUnverified.currentPage, per_page: this.paginationUnverified.perPage })
+                ref.wait_me('.wait_me_unverified_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_unverified_bulk_agent_student_list'), params);
+                this.unverifiedBulkStudentListData = res.data
+                this.paginationUnverifiedData(res)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_unverified_list_data', 'hide');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -773,6 +989,8 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.getVerifiedBulkStudentListData()
+        this.getUnverifiedBulkStudentListData()
         this.getInternationListData()
     }
 }
