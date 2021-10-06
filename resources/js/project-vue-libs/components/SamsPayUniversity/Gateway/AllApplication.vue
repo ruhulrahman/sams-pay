@@ -45,7 +45,7 @@
                                 </td>
                                 <td>                                    
                                     <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="badge badge-info mr-1" v-on:click="goto_bulk_import(item)">
-                                        <download-icon size="1.5x" class="custom-class"></download-icon> Import
+                                        <upload-icon size="1.5x" class="custom-class"></upload-icon> Import
                                     </span>
                                     <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="badge badge-warning mr-1" v-on:click="verify_bulk_students(item)">
                                         <user-check-icon size="1.5x" class="custom-class"></user-check-icon> Verify
@@ -118,7 +118,7 @@ import feather from 'feather-icons';
 import { BPagination } from 'bootstrap-vue';
 // import { BPagination } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
-import { DownloadIcon, UserCheckIcon, ListIcon } from 'vue-feather-icons'
+import { UploadIcon, UserCheckIcon, ListIcon } from 'vue-feather-icons'
 
 // import { BModal } from 'bootstrap-vue';
 
@@ -129,7 +129,7 @@ export default{
         BPagination,
         //BDropdown,
         //BDropdownItem,
-        DownloadIcon,
+        UploadIcon,
         UserCheckIcon,
         ListIcon
     },

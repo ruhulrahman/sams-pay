@@ -27,8 +27,8 @@
                                 <th>Serial No.</th>
                                 <th  width="10%">Region Name</th>
                                 <th>Supervisor</th>
-                                <th width="70%">Country Names</th>
-                                <th width="12%">Action</th>
+                                <th width="65%">Country Names</th>
+                                <th width="15%">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="regionList.length > 0">
@@ -40,7 +40,7 @@
                                 </td>
                                 <td>
                                     <!-- {{ region_countries }} -->
-                                    <span class="badge badge-primary mr-1" v-for="(country, index2) in regionCountry(region)" :key="index2" v-html="country.name"></span>
+                                    <span class="badge badge-primary mr-1 mt-1" v-for="(country, index2) in regionCountry(region)" :key="index2" v-html="country.name"></span>
                                 </td>
                                 <td>
                                     <!-- <button class="btn btn-info" @click="editData(region)">Edit</button> -->

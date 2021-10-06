@@ -25,7 +25,7 @@
                         <thead>
                             <tr>
                                 <th>Serial No.</th>
-                                <th>Intake Month</th>
+                                <th>Intake</th>
                                 <th>Start Date</th>
                                 <th>End Date</th>
                                 <th>Status</th>
