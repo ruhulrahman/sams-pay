@@ -578,6 +578,24 @@ class AjaxController extends Controller
 			return res_msg('Country list', 200, [
 				'country' => $country
 			]);
+		}  else if ($name == "get_agency_list_count") {
+
+	        $total_row = $auth_uni->agent_companies()->count();
+
+	        return res_msg('Agency list count', 200, [
+				'list_count' => $total_row
+			]);
+
+		}  else if ($name == "get_agency_signup_list_count") {
+
+			$count = model('AgentInvitation')::where('status', 'signed_up')
+											->where('university_id', $auth_uni->id)
+											->count();
+
+	        return res_msg('Agency list count', 200, [
+				'list_count' => $count
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1879,6 +1897,7 @@ class AjaxController extends Controller
 				'web_address' => $req->web_address,
 				'contact_details' => $req->contact_details,
 				'city' => $req->city,
+				'post_code' => $req->post_code,
 				'uni_type' => $req->uni_type,
 				'short_name' => $req->short_name,
 				'updated_by_id' => $auth_user->id,
@@ -2048,6 +2067,18 @@ class AjaxController extends Controller
 			return res_msg('University\'s cover photo uploaded successfully!.', 200, [
 				'uni' => $auth_uni
 			]);
+
+		}  else if ($name == "update_agent_uni_status") {
+
+			$AgentCompany = model('AgentCompany')::find($req->id);
+
+			$AgentCompany->update([
+				'uni_status_id' => $req->uni_status_id,
+				// 'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Agent Status updated successfully!', 201);
 
 		}
 

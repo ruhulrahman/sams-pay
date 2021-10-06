@@ -414,7 +414,7 @@ export default{
                         children:[
                             {
                                 id:'profile',
-                                label:'Profile',
+                                label:'University Profile',
                                 url:'/settings/university-profile',
                                 icon:'user'
                             },{

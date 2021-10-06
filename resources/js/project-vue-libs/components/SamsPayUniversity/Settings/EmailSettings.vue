@@ -57,13 +57,13 @@
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="body_content"><h4>Email Body Content <span class="text-danger">*</span></h4></label>
-                                                    <vue-editor v-model="form.email_settings.body_content" id="body_content" placeholder="Enter email body content"></vue-editor>
+                                                    <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="form.email_settings.body_content" id="body_content" placeholder="Enter email body content"></vue-editor>
                                                 </div>
                                             </div>
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label for="footer_content"><h4>Email Footer Content <span class="text-danger">*</span></h4></label>
-                                                    <vue-editor :editor-toolbar="customToolbar" v-model="form.email_settings.footer_content" id="footer_content" placeholder="Enter email footer content"></vue-editor>
+                                                    <label for="footer_content"><h4>Email Signature <span class="text-danger">*</span></h4></label>
+                                                    <vue-editor :editor-toolbar="footerContentCustomToolbar" v-model="form.email_settings.footer_content" id="footer_content" placeholder="Enter email footer content"></vue-editor>
                                                 </div>
                                             </div>
                                             <div class="col-12">
@@ -84,7 +84,7 @@
                                         <h4 class="mb-3" style="color: #571B7E">👋 <b>Please sign up to our system now!</b></h4>
 
                                         <p>
-                                            <img :src="form.email_settings.image_url" alt="Invitation Email">
+                                            <img :src="form.email_settings.image_url" alt="Invitation Email" style="width: 100%">
                                         </p>
 
                                         <div class="mt-3" v-html="form.email_settings.body_content"></div>
@@ -143,9 +143,12 @@ export default{
                     image_url: null
                 }
             },
-            customToolbar: [
-                ["bold", "italic", "underline"],
+            bodyContentCustomToolbar: [
+                ["bold", "italic", "underline", "link"],
                 [{ list: "ordered" }, { list: "bullet" }],
+            ],
+            footerContentCustomToolbar: [
+                ["bold", "italic", "underline", "link"],
             ],
             editItem: {},
             listData: [],

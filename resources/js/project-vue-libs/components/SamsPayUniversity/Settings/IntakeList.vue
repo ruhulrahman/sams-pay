@@ -25,7 +25,7 @@
                         <thead>
                             <tr>
                                 <th>Serial No.</th>
-                                <th>Intake Month</th>
+                                <th>Intake</th>
                                 <th>Start Date</th>
                                 <th>End Date</th>
                                 <th>Status</th>
@@ -123,7 +123,8 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
-import swal from 'bootstrap-sweetalert';
+// import swal from 'bootstrap-sweetalert';
+import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import moment from 'moment'
 
@@ -313,19 +314,42 @@ export default{
             this.form.intake.end_date = moment(this.form.intake.end_date).format("DD MMM YYYY");
         },
         deleteData: async function (item, index) {
-            swal({
-                title: "Are you sure to delete?",
-                text: "Press Yes to confirm or Cancel",
-                type: "warning",
+            // swal({
+            //     title: "Are you sure to delete?",
+            //     // text: "Press Yes to confirm or Cancel",
+            //     html: "Press Yes to delete <b>" + this.dMonth(item.intake_month) + "</b>",
+            //     type: "warning",
+            //     showCancelButton: true,
+            //     cancelButtonClass: "btn-light",
+            //     confirmButtonClass: "btn-danger",
+            //     confirmButtonText: "Yes",
+            //     cancelButtonText: "Cancel",
+            // }, (isConfirm)=>{
+            //     if(!isConfirm) return;
+            //     this.deleteDataConfirm(item, index)
+            // });
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Delete!',
+                html: "Are you sure to delete <b>"+ this.dMonth(item.intake_month) + "</b>?",
+                icon: 'warning',
                 showCancelButton: true,
-                cancelButtonClass: "btn-light",
-                confirmButtonClass: "btn-danger",
-                confirmButtonText: "Yes",
-                cancelButtonText: "Cancel",
-            }, (isConfirm)=>{
-                if(!isConfirm) return;
-                this.deleteDataConfirm(item, index)
-            });
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteDataConfirm(item, index)
+                }
+            })
         },
         deleteDataConfirm: async function (item, index) {
             var ref=this;

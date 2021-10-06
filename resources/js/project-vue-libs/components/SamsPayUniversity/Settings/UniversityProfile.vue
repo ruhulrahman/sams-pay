@@ -29,12 +29,12 @@
                                                         <vue-upload-avatar class="company-logo-uploader" :init_img="form.university_profile.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
                                                     </div>
                                                 </div>
-                                                <div class="form-row mt-3">
+                                                <!-- <div class="form-row mt-3">
                                                     <div class="col">
                                                         <h4 class="text-primary">Cover Logo</h4>
                                                         <vue-upload-avatar class="company-cover-uploader" :init_img="form.university_profile.cover_url" v-on:confirmedUpload="upload_company_cover"></vue-upload-avatar>
                                                     </div>
-                                                </div>
+                                                </div> -->
                                                 <div class="form-row mt-1">
                                                     <div class="col">
                                                         <small class="text-warning">
@@ -66,15 +66,19 @@
                                                     </div>
                                                 </div>
                                                 <div class="form-row">
-                                                    <div class="col-md-4 form-group">
+                                                    <div class="col-md-3 form-group">
                                                         <label for="city">City <span class="text-danger">*</span></label>
                                                         <input type="text" v-model="form.university_profile.city" class="form-control" id="city" placeholder="Enter city"/>
                                                     </div>
-                                                    <div class="col-md-4 form-group">
-                                                        <label for="country_id">Country <span class="text-danger">*</span></label>
-                                                        <treeselect v-model="form.university_profile.country_id" :options="treeselect_countries" placeholder="Select Coutry" id="country_id" autocomplete="off"/>
+                                                    <div class="col-md-3 form-group">
+                                                        <label for="post_code">Post Code <span class="text-danger"></span></label>
+                                                        <input type="text" v-model="form.university_profile.post_code" class="form-control" id="post_code" placeholder="Enter post code"/>
                                                     </div>
-                                                    <div class="col-md-4 form-group">
+                                                    <div class="col-md-3 form-group">
+                                                        <label for="country_id">Country <span class="text-danger">*</span></label>
+                                                        <treeselect v-model="form.university_profile.country_id" :options="countryList" placeholder="Select Coutry" id="country_id" autocomplete="off"/>
+                                                    </div>
+                                                    <div class="col-md-3 form-group">
                                                         <label for="web_address">Web Address <span class="text-danger">*</span></label>
                                                         <input type="url" v-model="form.university_profile.web_address" class="form-control" id="web_address" placeholder="Enter web address"/>
                                                     </div>
@@ -150,6 +154,7 @@ export default{
                     web_address: '',
                     contact_details: '',
                     city: '',
+                    post_code: '',
                     uni_type: '',
                     short_name: '',
                     logo_url: '',
@@ -162,6 +167,7 @@ export default{
             ],
             editItem: {},
             listData: [],
+            countryList: [],
         };
     },
     computed: {
@@ -179,8 +185,15 @@ export default{
                 });
         },
     },
-    created () {
+    created: async function () {
         this.setup_urls();
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
     },
     methods:{
         upload_company_logo: function(form_data){

@@ -46,6 +46,12 @@ class AgentCompany extends Model
     {
       return $this->hasMany(AgentInvitation::class);
     }
+    
+    public function signup_invitaions_count ()
+    {
+      return $this->hasMany(AgentInvitation::class);
+    }
+    
 
     public function logo_media(){
       return $this->belongsTo(AwsMedia::class, 'logo_media_id');

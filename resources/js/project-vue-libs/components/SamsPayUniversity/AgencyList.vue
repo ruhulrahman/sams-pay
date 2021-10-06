@@ -37,7 +37,11 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Agent List</h3>
+                        <h3>
+                            Agent List
+                            <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
+                            <small class="badge badge-pill badge-light-success" v-html="'Sign Up - ' + agencySingUpListCount"></small>
+                        </h3>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -259,6 +263,8 @@ export default{
             regionCountryList: [],
             countryList: [],
             regionData: [],
+            agencyListCount: '',
+            agencySingUpListCount: '',
             flag:{
                 show_agent_form:false
             },
@@ -377,11 +383,10 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
                 //console.log('this.agencyList  ========', res.data)
                 this.agencyList = res.data.map(item => {
-                    console.log('item.uni_status', item.uni_status)
                     item.uni_status = Object.assign({}, item.uni_status, JSON.parse(item.uni_status.data))
                     return Object.assign({}, item)
                 });
-                console.log('this.agencyList', this.agencyList)
+                // console.log('this.agencyList', this.agencyList)
                 this.paginationData(res)
 
             } catch (err) {
@@ -389,6 +394,30 @@ export default{
             }
             finally {
                 ref.wait_me('.agency-list-card', 'hide');
+            }
+        },
+        getListCount: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list_count'));
+                this.agencyListCount = res.data.list_count
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getListSignUpCount: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_signup_list_count'));
+                this.agencySingUpListCount = res.data.list_count
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         getRegionList: async function () {
@@ -483,34 +512,14 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            if (dropdown.name == 'Upload Student') {
-                this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })
-            } else if (dropdown.name == 'Verify') {
-                if (item.bulk_agent_student.length) {
-                    try {
-                        const params = Object.assign({}, { intake_id: item.id, status_id: dropdown.id })
-                        var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
-                        this.getListData();
-                        // ref.alert(res.msg);
-                        swal("Bulk Student Verify!", response.msg, "success")
+            try {
+                const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id })
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_uni_status'), params);
+                this.getListData();
+                swal("Status Update", res.msg, "success")
 
-                    } catch (err) {
-                        ref.alert(ref.err_msg(err), 'error');
-                    }
-                } else {
-                    swal("Verify Failed", "Bulk agent student doesn't have  under this intake!. Please Upload Student", "error");
-                }
-            } else {
-                try {
-                    const params = Object.assign({}, { id: item.id, bulk_verification_status_id: dropdown.id })
-                    var res = await jq.post(ref.url('api/v1/university/ajax/update_bulk_student_verification'), params);
-                    this.getListData();
-                    // ref.alert(res.msg);
-                    swal("Bulk Student Verify!", res.msg, "success")
-
-                } catch (err) {
-                    ref.alert(ref.err_msg(err), 'error');
-                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         update_agent_status: async function(){
@@ -631,6 +640,8 @@ export default{
         this.getStatusList();
     },
     mounted: function(){
+        this.getListCount();
+        this.getListSignUpCount();
         this.getListData();
         this.getRegionList()
         feather.replace();
