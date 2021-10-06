@@ -110,7 +110,7 @@
                               <td  style="width:400px;">
                                 
                                 <img
-                                height="auto" src="logo.jpg" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="400"
+                                height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="400"
                                 />
                                 
                               </td>
@@ -166,8 +166,7 @@
                     
                     <div
                     style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;"
-                    ><p style="text-align: left; margin: 10px 0;color:#151e23;font-size:16px;font-family:'open sans', sans-serif;">Dear Shah Rakibur,</p>
-                    
+                    >
                     <p style="text-align: left; margin: 10px 0;color:#151e23;font-size:14px;font-family:'open sans', sans-serif;">To reset you login password please click below rest link button.</p></div>
                     
                   </td>
@@ -223,11 +222,7 @@
                   <td
                   align="center" bgcolor="#ffffff" role="presentation" style="border:2px red solid;border-radius:5px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle"
                   >
-                  <a
-                  href="https://mjml.io" style="display:inline-block;background:#ffffff;color:#990033;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:25px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:5px;" target="_blank"
-                  >
-                  Reset Password
-                </a>
+                  <a href="{{ url('agent#/reset-password/'.$info['token']) }}" style="display:inline-block;background:#ffffff;color:#990033;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:25px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:5px;" target="_blank"> Reset Password </a>
               </td>
             </tr>
           </table>
@@ -440,9 +435,9 @@
               
               <div
               style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;"
-              ><p style="text-align: center; margin: 10px 0;color:#151e23;font-size:10px;font-family:'open sans', sans-serif;">This email was sent by Western Sydney International, Western Sydney University, Locked Bag 1797,</p>
-              <p style="text-align: center; margin: 10px 0;color:#151e23;font-size:10px;font-family:'open sans', sans-serif;">Penrith NSW 2751, Australia to shamim@iecc.co.uk</p>
-              <p style="text-align: center; margin: 10px 0;color:#151e23;font-size:10px;font-family:'open sans', sans-serif;">Unsubscribe</p></div>
+              ><p style="text-align: center; margin: 10px 0;color:#151e23;font-size:10px;font-family:'open sans', sans-serif;">{{ $uni->name }}, {{ $uni->address }}</p>
+              <p style="text-align: center; margin: 10px 0;color:#151e23;font-size:10px;font-family:'open sans', sans-serif;">{{ $uni->web_address }}</p>
+              </div>
               
             </td>
           </tr>
@@ -460,7 +455,7 @@
                 <td  style="width:200px;">
                   
                   <img
-                  height="auto" src="logo.jpg" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="200"
+                  height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="200"
                   />
                   
                 </td>

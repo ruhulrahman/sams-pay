@@ -35,7 +35,7 @@
                     </li> -->
                     <li class="nav-item">
                         <a class="navbar-brand" href="#">
-                            <img :src="url('static/vuexy/images/logo.png')" width="100">
+                            <img :src="url('static/vuexy/images/logo.png')" height="50">
                         </a>
                     </li>
                 </ul>

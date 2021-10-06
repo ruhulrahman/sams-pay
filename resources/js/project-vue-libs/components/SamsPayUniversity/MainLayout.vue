@@ -545,3 +545,12 @@ export default{
     }
 }
 </script>
+
+<style type="text/css">
+    .bookmark-wrapper{
+        margin-left:15px;
+    }    
+    .navbar-nav{
+        margin-right: 7px;
+    }
+</style>
