@@ -68,7 +68,8 @@
         >
             
             <div class="card-body">
-                <h5 class="card-title text-primary">Add Intake</h5>
+                <h5 class="card-title text-primary" v-if="!form.intake.id">Add Intake</h5>
+                <h5 class="card-title text-primary" v-if="form.intake.id">Edit Intake</h5>
                 <div class="add_intake_form">
                     <div class="form-group">
                         <label for="intake_name">Intake Name <span class="text-danger">*</span></label>
