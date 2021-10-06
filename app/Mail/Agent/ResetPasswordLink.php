@@ -6,9 +6,10 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-
 use App\Models\University;
 use App\Models\User;
+
+use Carbon\Carbon;
 
 class ResetPasswordLink extends Mailable{
 
@@ -20,7 +21,7 @@ class ResetPasswordLink extends Mailable{
         $this->user=$user;
         $this->info=$info;
 
-        $token = Str::random(60);
+        $token = \Str::random(60);
 
         \DB::table('password_resets')->insert([
             'email'=>$user->email,

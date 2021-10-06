@@ -77,7 +77,7 @@ router.beforeEach((to, from, next)=>{
   //var jwt_token=localStorage.getItem('jwt_token');
   var api_token=localStorage.getItem('api_token');
 
-  if(to.name=='AgentSignup' || to.name=='ResetPasswordLink') next();
+  if(to.name=='AgentSignup' || to.name=='ForgotPassword' || to.name=='ResetPassword') next();
   else if(to.name!=='Login' && !api_token) next({ name: 'Login' });
   else if(to.name=='Login' && api_token) next('/dashboard');
   else next();

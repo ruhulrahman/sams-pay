@@ -155,7 +155,63 @@ class AuthController extends Controller{
           $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
         }
 
+        $uni=model('University')::first();
+        $mail_view=new \App\Mail\Agent\ResetPasswordLink($uni, $user);
+
+        $mail_from='newsletter@samsglobal.co.uk';
+        $subject="Reset Password";
+        $date_time=now()->toDateTimeString();
+
+        $html_body=$mail_view->render();
+
+        $mail_array=[];
+
+        array_push($mail_array, [
+          'To'=>$req->email,
+          'Subject'=>$subject,
+          'HtmlBody'=>$html_body,
+          'From'=>$mail_from,
+          'MessageStream'=>$message_stream
+        ]);
+
+        $postmark_client->sendEmailBatch($mail_array);
+
         return res_msg('A password reset link has been sent to your registered email inbox.', 200);
     }
     
+    public function set_new_password(Request $req){
+        $validator=\Validator::make($req->all(), [
+            'email'=>'required|email|exists:password_resets,email',
+            'password'=>'required|string|min:8|max:30|required_with:confirm_password|same:confirm_password',
+            'confirm_password'=>'required|string|min:8|max:30',
+            'password_reset_token'=>'required'
+        ]);
+        if($validator->fails()){
+            
+            $errors=$validator->errors()->all();
+            return response(['msg'=>$errors[0]], 422);
+  
+        }
+
+        $password_reset = \DB::table('password_resets')->where('email', $req->email)->first();
+
+        $user = model('User')::where('email', $req->email)->first();
+
+        if(empty($user))return response(['msg'=>'Invalid user!.'], 403);
+        
+
+        if (\Hash::check($req->password_reset_token, $password_reset->token)) {
+
+            $user->password = Hash::make($req->password);
+            $user->update();
+
+            \DB::table('password_resets')->where('email', $req->email)->delete();
+            
+            return response(['msg'=>'New password set successfully!.'], 200);
+        }else{
+            return response(['msg'=>'Invalid reset password token!.'], 403);
+        }  
+
+
+    }
 }
