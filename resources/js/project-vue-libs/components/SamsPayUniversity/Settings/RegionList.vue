@@ -70,7 +70,8 @@
         >
             
             <div class="card-body">
-                <h5 class="card-title text-primary">Add Region</h5>
+                <h5 class="card-title text-primary" v-if="!form.region.id">Add Region</h5>
+                <h5 class="card-title text-primary" v-if="form.region.id">Edit Region</h5>
                 <div class="add_region_form">
                     <div class="form-group">
                         <label for="title">Region Title <span class="text-danger">*</span></label>

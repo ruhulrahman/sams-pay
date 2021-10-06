@@ -195,7 +195,7 @@ export default{
                 ref.wait_me('.wait_me_to_process');
                 var res = await jq.post(ref.url('api/v1/agent/ajax/mulitiple_agent_student_store'), formData);
                 ref.alert(res.msg);
-                this.$router.push({ name: 'StudentList' })
+                this.$router.push({ name: 'AllStudentList' })
                 this.excelFileImported = false
 
             } catch (err) {

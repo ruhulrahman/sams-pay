@@ -68,7 +68,8 @@
         >
             
             <div class="card-body">
-                <h5 class="card-title text-primary">Add Intake</h5>
+                <h5 class="card-title text-primary" v-if="!form.intake.id">Add Intake</h5>
+                <h5 class="card-title text-primary" v-if="form.intake.id">Edit Intake</h5>
                 <div class="add_intake_form">
                     <div class="form-group">
                         <label for="intake_name">Intake Name <span class="text-danger">*</span></label>
@@ -105,8 +106,8 @@
                         <treeselect v-model="form.intake.month" :options="monthList" placeholder="Select Month" id="status" autocomplete="off"/>
                     </div>
                     
-                    <button type="submit" class="btn btn-success pull-right" v-if="saveData" @click.prevent="insertFormData()">Save</button>
-                    <button type="submit" class="btn btn-success pull-right" v-if="!saveData" @click.prevent="updateFormData()">Update</button>
+                    <button type="submit" class="btn btn-success pull-right" v-if="!form.intake.id" @click.prevent="insertFormData()">Save</button>
+                    <button type="submit" class="btn btn-success pull-right" v-if="form.intake.id" @click.prevent="updateFormData()">Update</button>
                     <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
                 </div>
             </div>
@@ -224,10 +225,15 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
                 this.listData = res.data.list.map(item => {
                     const data = { icon: 'edit' }
-                    const statusObj= this.statusList.find(status => status.id == item.status)
+                    const statusObj = this.statusList.find(status => status.id == item.status)
+                    const yearObj = this.yearList.find(year => year.label == item.intake_month.split('-')[0])
+                    const monthObj = this.monthList.find(month => month.id == parseInt(item.intake_month.split('-')[1], 10))
+
                     const statusData = {
                         status_name: statusObj != undefined ? statusObj.name : '',
-                        status_color: statusObj != undefined ? statusObj.color : ''
+                        status_color: statusObj != undefined ? statusObj.color : '',
+                        month: monthObj != undefined ? monthObj.id : '',
+                        year: yearObj != undefined ? yearObj.id : ''
                     }
                     return Object.assign({}, item, data, statusData)
                 })
@@ -265,8 +271,6 @@ export default{
             try {
                 ref.wait_me('.wait_me_insert_form');
                 const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
-                console.log('yearData', ref.form.intake.year)
-                // const monthData = this.monthList.find(ref.form.intake.month)
                 const params = Object.assign({}, ref.form.intake, { year: yearData.label })
                 var res = await jq.post(ref.url('api/v1/university/ajax/add_university_intake'), params);
                 this.getIntakeList()
@@ -286,7 +290,9 @@ export default{
             var jq=ref.jq();
             try{
                 ref.wait_me('.wait_me_edit_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_university_intake'), ref.form.intake);
+                const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
+                const params = Object.assign({}, ref.form.intake, { year: yearData.label })
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
                 this.update_reset()
