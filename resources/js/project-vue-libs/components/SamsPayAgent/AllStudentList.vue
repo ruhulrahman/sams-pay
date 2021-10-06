@@ -629,7 +629,7 @@ export default{
         color: #ff3300 !important;
     }
     .table th, .table td {
-         padding: 0.72rem 0rem; 
+         padding: 0.72rem 0.5rem !important; 
         vertical-align: middle;
     }
 </style>

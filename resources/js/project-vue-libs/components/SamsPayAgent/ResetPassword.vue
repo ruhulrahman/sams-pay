@@ -22,11 +22,11 @@
                         </div>
                         <!-- /Left Text-->
                         <!-- Forgot password-->
-                        <div class="d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5">
+                        <div class="d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5 forgot-password-form">
                             <div class="col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto">
                                 <h2 class="card-title font-weight-bold mb-1">Set New Password 🔒</h2>
                                 <!-- <p class="card-text mb-2">Enter your email and we'll send you instructions to reset your password</p> -->
-                                <div class="forgot-password-form mt-2">
+                                <div class="mt-2">
                                     <div class="form-group">
                                         <label class="form-label" for="forgot-password-email">Email</label>
                                         <input class="form-control"  type="text" name="email" placeholder="john@example.com" aria-describedby="forgot-password-email" v-model="form.new_password.email" autofocus="" tabindex="1"/>
@@ -90,7 +90,6 @@ export default {
 
             try{
 
-                ref.wait_me('.forgot-password-form', 'hide');
                 var res=await jq.post(url, form_data);
                 ref.alert(res.msg);
                 ref.reset_forms();
