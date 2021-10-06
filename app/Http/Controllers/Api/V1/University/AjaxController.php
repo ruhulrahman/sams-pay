@@ -962,11 +962,14 @@ class AjaxController extends Controller
 			}
 			
 			$UniversityIntake = model('UniversityIntake')::find($req->id);
+
+			$customIntakeMonth = strtotime($req->month.'/20/'.$req->year);
+			
 			$UniversityIntake->update([
 				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'status' => $req->status,
-				'intake_month' => new Carbon($req->start_date),
+				'intake_month' => new Carbon($customIntakeMonth),
 				'start_date' => new Carbon($req->start_date),
 				'end_date' => new Carbon($req->end_date),
 				'created_by' => $auth_user->id,
