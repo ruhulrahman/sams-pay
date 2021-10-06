@@ -26,6 +26,8 @@ import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
+import ForgotPassword from './ForgotPassword.vue';
+import ResetPassword from './ResetPassword.vue';
 
 export default [
     { 
@@ -131,5 +133,15 @@ export default [
       path: '/agency-wise-bulk-students/:id',
       component: AgencyWiseBulkStudent,
       name: 'AgencyWiseBulkStudent'
+    },
+    {
+      path: '/forgot-password',
+      component: ForgotPassword,
+      name: 'ForgotPassword'
+    },
+    {
+      path: '/reset-password/:password_reset_token',
+      component: ResetPassword,
+      name: 'ResetPassword'
     }
 ]

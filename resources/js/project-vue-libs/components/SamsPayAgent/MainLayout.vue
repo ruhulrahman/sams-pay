@@ -367,17 +367,19 @@ export default{
                         url:'/submit-to-university',
                         expand:false,
                         children: null
-                    },{
-                        id:'confirm_list',
-                        label:'Confirm List',
-                        icon:'mail',
-                        url:null,
-                        expand:false,
-                        children: null
-                    },{
+                    },
+                    // {
+                    //     id:'confirm_list',
+                    //     label:'Confirm List',
+                    //     icon:'mail',
+                    //     url:null,
+                    //     expand:false,
+                    //     children: null
+                    // },
+                    {
                         id:'invoices',
                         label:'Invoices',
-                        icon:'settings',
+                        icon:'file-text',
                         url:null,
                         expand:false,
                         children:[

@@ -13,6 +13,14 @@ Route::get(
 	'auth/get_country_list', 'AuthController@get_country_list'
 )->name('auth.get_country_list');
 
+Route::post(
+	'auth/send_reset_link', 'AuthController@send_reset_link'
+)->name('auth.send_reset_link');
+
+Route::post(
+	'auth/set_new_password', 'AuthController@set_new_password'
+)->name('auth.set_new_password');
+
 Route::group([
     'middleware'=>['auth:sanctum'],
 ], function(){
