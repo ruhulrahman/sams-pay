@@ -96,7 +96,7 @@
                                                 </td>                                                             
                                                 <td width="7%">
                                                     <!-- <treeselect v-model="row.course_level_id" :options="treeselect_course_levels" placeholder="Select Course" autocomplete="off"/> -->
-                                                    <v-select v-model="row.course_level_id" :options="treeselect_course_levels"></v-select>
+                                                    <v-select v-model="row.course_level_id" :options="courseLevelList"></v-select>
                                                 </td>                                                    
                                                 <td width="8%">
                                                     <input type="text" id="subject_name" class="form-control form-control-sm" v-model="row.subject_name"/>
@@ -212,6 +212,7 @@ export default{
             }],
             intake_lists:[],
             commissionTypeList:[],
+            courseLevelList:[],
         };
     },
     created () {
@@ -325,7 +326,6 @@ export default{
                 ref.wait_me('.add-student-form-section', 'hide');
             }
         },
-
         getStatusList: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -337,6 +337,23 @@ export default{
                         label: item.name
                     }
                 })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getCourseLevelList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_uni_course_level_list'));
+                this.courseLevelList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                });
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -369,6 +386,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.getStatusList();
+        this.getCourseLevelList();
     }
 }
 </script>

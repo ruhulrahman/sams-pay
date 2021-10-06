@@ -363,7 +363,7 @@ export default{
                     },{
                         id:'submit_to_university',
                         label:'Submit List',
-                        icon:'file-text',
+                        icon:'send',
                         url:'/submit-to-university',
                         expand:false,
                         children: null
