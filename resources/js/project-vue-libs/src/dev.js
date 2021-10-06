@@ -14,6 +14,11 @@ import 'sweetalert2/dist/sweetalert2.min.css';
 
 Vue.use(VueSweetalert2);
 
+// V-select 
+import vSelect from 'vue-select'
+import 'vue-select/dist/vue-select.css';
+Vue.component('v-select', vSelect)
+
 Vue.use(VueFlatPickr);
 Vue.use(VTooltip);
 Vue.mixin(helperMixin);
