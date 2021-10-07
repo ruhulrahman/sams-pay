@@ -56,6 +56,79 @@
                     </div>
                 </div>
             </div>
+            
+<div class="row" v-if="this.editItem">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <sidebar-form 
+                            :show_sidebar="flag.show_modal_form"
+                            v-on:toggle-sidebar="toggle_modal_form()"
+                            title="Edit Student"
+                            >
+                            <div class="mb-1">
+                                <h5 class="">
+                                    <span class="align-middle">Edit Agent</span>
+                                </h5>
+                            </div>
+                            <div class="flex-grow-1 wait_me_edit_form">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_name">Business Name <span class="text-danger">*</span></label>
+                                            <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_email">Email <span class="text-danger">*</span></label>
+                                            <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="country_id">Country</label>
+                                            <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_contact_person">Key Contact Person <span class="text-danger">*</span></label>
+                                            <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_contact_email">Key Contact Email <span class="text-danger">*</span></label>
+                                            <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_contact_number">Key Contact Number <span class="text-danger">*</span></label>
+                                            <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="edit_end_date">Date of Birth</label>
+                                                <flat-pickr
+                                                    id="edit_end_date"
+                                                    v-model="editItem.dob"
+                                                    :config="configs.flatpickr"
+                                                    class="form-control"
+                                                    placeholder="Select end date"/>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                                        <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </sidebar-form>
+                    </div>
+                </div>
+
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover">
@@ -93,7 +166,7 @@
                                     <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
                                 </td>
                                 <td>
-                                    <div class="d-flex justify-content-left align-items-center">
+                                    <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
                                         <!-- <div class="avatar-wrapper">
                                             <div class="avatar  bg-light-warning  mr-1">
                                                 <span class="avatar-content" v-html="limit_str(item.country.name, 4, '')"></span>
@@ -106,9 +179,9 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="app-user-view.html" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                            <span class="user_name text-truncate text-primary" data-toggle="modal" data-target="#modals-show-student">
                                                 <span class="font-weight-bold" v-html="item.name"></span>
-                                            </a>
+                                            </span>
                                             <small class="emp_post text-muted">
                                                 <!-- <span v-html="item.country.name"></span>   -->
                                                 <!-- ★
@@ -243,6 +316,8 @@ import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
+import SidebarForm from '../SidebarForm';
+// import flatPickr from 'vue-flatpickr-component';
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -255,14 +330,24 @@ export default{
         BDropdownItem,
         BPagination,
         MailIcon,
-        Treeselect
+        Treeselect,
+        SidebarForm,
+        // flatPickr
         
         //SidebarForm
     },
     data:()=>{
         return {
             sendInvitationEmailButtonShow: false,
+            editItem: {},
+            configs: {
+                flatpickr: {
+                    dateFormat: 'd M Y',
+                    maxDate: new Date()
+                }        
+            },
             agencyList: [],
+            statusList: [],
             regionList: [],
             regionCountryList: [],
             countryList: [],
@@ -270,7 +355,8 @@ export default{
             agencyListCount: '',
             agencySingUpListCount: '',
             flag:{
-                show_agent_form:false
+                show_agent_form:false,
+                show_modal_form:false,
             },
             form:{
                 send_invitation:{
@@ -310,6 +396,38 @@ export default{
     watch: {
     },
     methods:{
+        toggle_modal_form: function(){
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+        },
+        editData: function (item) {
+            this.editItem = item
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+            console.log('edit data', item)
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_info'), ref.editItem);
+                this.getListData()
+                this.toggle_modal_form()
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
+            }
+        },
         status_name: function(row){
 
             var ref=this;
@@ -364,10 +482,10 @@ export default{
         },
         clearSearchData: function () {
             this.search.country_id = null
-            this.countryList = this.treeselect_countries
+            // this.countryList = this.countryList
             this.search.region_id = null
             this.regionList = this.regionList
-            this.countryList = this.treeselect_countries
+            // this.countryList = this.countryList
             this.search.name = ''
             this.getListData()
         },
@@ -616,14 +734,14 @@ export default{
             return this.$store.state.site.countries
 
         },
-        treeselect_countries: function(){
-            return this.store_countries.map(each=>{
-                return {
-                    id: each.id,
-                    label: each.name
-                }
-            });
-        },
+        // countryList: function(){
+        //     return this.store_countries.map(each=>{
+        //         return {
+        //             id: each.id,
+        //             label: each.name
+        //         }
+        //     });
+        // },
         region_countries: function () {
             var regionId = this.search.region_id
             if (regionId) {
@@ -635,12 +753,19 @@ export default{
                     }
                 })
             } else {
-                return this.treeselect_countries
+                return this.countryList
             }
         }
     },
-    created: function(){
+    created: async function(){
         this.setup_urls();
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
         this.getStatusList();
     },
     mounted: function(){

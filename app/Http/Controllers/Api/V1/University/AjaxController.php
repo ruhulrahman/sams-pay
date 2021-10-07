@@ -836,6 +836,13 @@ class AjaxController extends Controller
 					'created_at' => $carbon->now()
 				]);
 
+				model('AgentOffice')::create([
+					'agent_company_id' => $agent_company->id,
+					'country_id' => $agent['country_id'],
+					'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+
 				if(empty($agent['agent_code'])){
 					$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
 				}else{
@@ -2068,7 +2075,7 @@ class AjaxController extends Controller
 				'uni' => $auth_uni
 			]);
 
-		}  else if ($name == "update_agent_uni_status") {
+		} else if ($name == "update_agent_uni_status") {
 
 			$AgentCompany = model('AgentCompany')::find($req->id);
 
@@ -2080,6 +2087,38 @@ class AjaxController extends Controller
 
 			return res_msg('Agent Status updated successfully!', 201);
 
+		} else if ($name == "update_agent_info") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'email' => 'required',
+				'country_id' => 'required',
+				'contact_person' => 'required',
+				'contact_email' => 'required',
+				'country_id' => 'required',
+				'contact_number' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$AgentCompany = model('AgentCompany')::find($req->id);
+			$AgentCompany->update([
+				'uni_id' => $auth_user->institute_id,
+				'name' => $req->name,
+				'email' => $req->email,
+				'country_id' => $req->country_id,
+				// 'dob' => new Carbon($req->dob),
+				'contact_person' => $req->contact_person,
+				'contact_email' => $req->contact_email,
+				'contact_number' => $req->contact_number,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Data updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
