@@ -112,7 +112,7 @@
                                     </div>
                                     <div class="col-12">
                                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
-                                        <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
+                                        <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
                                 </div>
                             </div>
