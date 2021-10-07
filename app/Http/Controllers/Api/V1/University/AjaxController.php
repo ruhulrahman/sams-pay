@@ -836,6 +836,13 @@ class AjaxController extends Controller
 					'created_at' => $carbon->now()
 				]);
 
+				model('AgentOffice')::create([
+					'agent_company_id' => $agent_company->id,
+					'country_id' => $agent['country_id'],
+					'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+
 				if(empty($agent['agent_code'])){
 					$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
 				}else{
