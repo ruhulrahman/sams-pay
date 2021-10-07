@@ -47,6 +47,7 @@
                                         >
                                         <div class="dropzone-custom-content">
                                             <h1 class="dropzone-custom-title text-primary">Drop files here or click to upload.</h1>
+                                            <h2 class="dropzone-custom-title text-primary">Maximum 100 rows</h2>
                                         </div>
                                     </vue-dropzone>
                                 </div>
@@ -85,7 +86,7 @@
                                                     <td v-html="'+' + item.calling_code  + item.agent_mobile"></td>
                                                     <td>
                                                         <span v-html="item.contact_person"></span><br>
-                                                        <span class="badge badge-primary" v-html="'+' + item.calling_code + item.contact_number"></span>
+                                                        <span v-html="'+' + item.calling_code + item.contact_number"></span>
                                                     </td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
@@ -237,6 +238,7 @@ export default{
                 ref.wait_me('.wait_me_to_process');
                 var res = await jq.post(ref.url('api/v1/university/ajax/add_agency'), formData);
                 ref.alert(res.msg);
+                this.$router.push('/agency-list');
                 this.excelFileImported = false
 
             } catch (err) {
