@@ -5,7 +5,7 @@
                 <div class="content-header-left col-md-9 col-12 mb-2">
                     <div class="row">
                         <div class="col-12">
-                            <h2 class="content-header-title">Add Multiple Student</h2>
+                            <h2 class="content-header-title">Import Students</h2>
                         </div>
                     </div>
                 </div>

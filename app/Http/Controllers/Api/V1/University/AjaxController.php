@@ -244,11 +244,18 @@ class AjaxController extends Controller
 	        $intake_count=(clone $qb)->count();
 	        $intakes=$qb->skip($skip)->take($per_page)->get();
 
+			$as_submitted_status=get_status('as_submission_submitted');
+
 	        $result=[];
 
 	        foreach($intakes as $row){
+
 				$related_agents = model('AgentStudentList')::where(['intake_id' => $row->id])->count();
-				$related_students = model('AgentStudent')::where(['intake_id' => $row->id])->count();
+
+				$related_students = model('AgentStudent')::where([
+					'intake_id' => $row->id,
+					'submission_status_id'=>$as_submitted_status->id
+				])->count();
 
 	            array_push($result, [
 					'id'=>$row->id,
@@ -313,26 +320,28 @@ class AjaxController extends Controller
 
 	        $result=[];
 
+			$as_submitted_status=get_status('as_submission_submitted');
 
 	        foreach($qbd as $row){
 
-	        	$students = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)
-												->where('intake_id', $req->intake_id)
-												->first();
+	        	$students = model('AgentStudent')::where([
+					'intake_id'=>$intake->id,
+					'agent_company_id'=>$row->agent_company_id,
+					'submission_status_id'=>$as_submitted_status->id
+				])->first();
 
-	        	$studentCount = model('AgentStudent')::where('agent_company_id', $row->agent_company_id)
-												->where('intake_id', $req->intake_id)
-												->count();
-				
-	        	$verifiedStudentsCount = model('BulkAgentStudent')::where([
-					'agent_company_id' => $row->agent_company_id,
-					'intake_id' => $req->intake_id
-				])->WhereNotNull('verified_at')->count();
-				
+	        	$studentCount = model('AgentStudent')::where([
+					'agent_company_id'=>$row->agent_company_id,
+					'intake_id'=>$req->intake_id,
+					'submission_status_id'=>$as_submitted_status->id
+				])->count();
+
 	        	$verifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
 					'intake_id' => $req->intake_id
 				])->WhereNotNull('verified_at')->get();
+				
+	        	$verifiedStudentsCount=$verifiedStudents->count();
 
 	        	/* if(empty($students)){
 	        		$students=[];
@@ -498,12 +507,16 @@ class AjaxController extends Controller
 
 			$agentStudentList = model('AgentStudentList')::find($req->list_id);
 
-			info($agentStudentList);
+			//info($agentStudentList);
 
-			$qb = model('AgentStudent')::with('intake', 'added_by')
-										->where('intake_id', $agentStudentList->intake_id)
-										->whereNotNull('verified_at')
-										->orderBy('id', 'DESC');
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			$qb = model('AgentStudent')::with(
+				'intake', 'added_by'
+			)->where([
+				'intake_id'=>$agentStudentList->intake_id,
+				'submission_status_id'=>$as_submitted_status->id
+			])->whereNotNull('verified_at')->orderBy('id', 'DESC');
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();
@@ -522,11 +535,14 @@ class AjaxController extends Controller
 	        /*End of Pagination insilization code*/
 
 			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+			$as_submitted_status=get_status('as_submission_submitted');
 
-			$qb = model('AgentStudent')::with('intake', 'added_by')
-										->where('intake_id', $agentStudentList->intake_id)
-										->whereNull('verified_at')
-										->orderBy('id', 'DESC');
+			$qb = model('AgentStudent')::with(
+				'intake', 'added_by'
+			)->where([
+				'intake_id'=>$agentStudentList->intake_id,
+				'submission_status_id'=>$as_submitted_status->id
+			])->whereNull('verified_at')->orderBy('id', 'DESC');
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();
@@ -1765,9 +1781,11 @@ class AjaxController extends Controller
 	            // 'data_array.*.start_date' => 'required|date|date_format:d-M-Y',
 	            'data_array.*.start_date' => 'required|date',
 	            'data_array.*.uni_ref_no' => 'required',
+				'data_array.*.agent_company_id'=>'required'
 	        ], [
 				'data_array.*.start_date.required'=>'Given start date does not match with our intake list.',
-				'data_array.*.start_date.date'=>'Given start date is invalid.'
+				'data_array.*.start_date.date'=>'Given start date is invalid.',
+				'data_array.*.agent_company_id.required'=>'Agent information is mission in given stident list.'
 			]);
 
 	        if ($validator->fails()) {
@@ -1815,21 +1833,42 @@ class AjaxController extends Controller
 
 		} else if ($name == "bulk_agent_student_verify") {
 
-			$BulkAgentStudent = model('BulkAgentStudent')::find($req->id);
-			
-			$BulkAgentStudent->update([
-				'verified_at' => $carbon->now()
-			]);
-			
-			// act_log([
-			// 	'code'=>'bulk_agent_student_verify',
-			// 	'model'=>$BulkAgentStudent,
-			// 	'action'=>'Update',
-			// 	'subject'=> "Bulk agent student verified successfully",
-			// 	'user'=>$auth_user,
-			// ]);
+			$as_submitted_status=get_status('as_submission_submitted');
 
-			return res_msg('Bulk agent student verified successfully!', 200);
+			$bas=model('BulkAgentStudent')::find($req->id);
+
+			$as=model('AgentStudent')::where([
+				'uni_ref_no'=>$bas->uni_ref_no,
+				'agent_company_id'=>$bas->agent_company_id,
+				'intake_id'=>$bas->intake_id,
+				'submission_status_id'=>$as_submitted_status->id
+			])->first();
+
+			if($as){
+
+				$as->verified_at=$carbon->now();
+				$as->update();
+
+				$bas->verified_at=$carbon->now();
+				$bas->duplicate_student_id=$as->id;
+				$bas->update();
+
+				$msg="Bulk student verified successfully!.";
+
+				act_log([
+					'code'=>'bulk_as_verified',
+					'model'=>$as,
+					'action'=>'Update',
+					'subject'=>$msg,
+					'user'=>$auth_user
+				]);
+
+				return res_msg($msg);
+
+			}else{
+				return res_msg('Sorry given student data do not match with our records.', 403);
+			}
+
 		} else if ($name == "update_email_settings") {
 
 			$validator = Validator::make($req->all(), [
@@ -2079,6 +2118,45 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Agent Status updated successfully!', 201);
+
+		}elseif($name == "verify_unverified_agent_student"){
+
+			$as_submitted_status=get_status('as_submission_submitted');							
+
+			$as=model('AgentStudent')::where([
+				'submission_status_id'=>$as_submitted_status->id
+			])->first($req->id);
+
+			$bas=model('BulkAgentStudent')::where([
+				'uni_ref_no'=>$as->uni_ref_no,
+				'agent_company_id'=>$as->agent_company_id,
+				'intake_id'=>$as->intake_id
+			])->first();
+
+			if($bas){
+
+				$as->verified_at=$carbon->now();
+				$as->update();
+
+				$bas->verified_at=$carbon->now();
+				$bas->duplicate_student_id=$as->id;
+				$bas->update();
+
+				$msg="Bulk student verified successfully!.";
+
+				act_log([
+					'code'=>'bulk_as_verified',
+					'model'=>$as,
+					'action'=>'Update',
+					'subject'=>$msg,
+					'user'=>$auth_user
+				]);
+
+				return res_msg($msg);
+
+			}else{
+				return res_msg('Sorry given student data do not match with our records.', 403);
+			}
 
 		}
 

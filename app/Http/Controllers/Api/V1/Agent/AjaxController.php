@@ -159,13 +159,23 @@ class AjaxController extends Controller
 			]);
 
 		} else if ($name == "get_statuses_list_by_group_code") {
+
+			$list=[];
+
 			if ($req->group_code) {
-				$list = model('StatusGroup')::with('statuses')->where('code',$req->group_code)->first();
+
+				$list = model('Status')::whereHas('group', function($q)use($req){
+					$q->where('code', $req->group_code);
+				})->where([
+					'active'=>1
+				])->get();
+
 			}
 
 			return res_msg('Statuses list by group code', 200, [
 				'list' => $list
 			]);
+
 		} elseif($name=="pre_uni_submit_intakes"){
 
 	        /*Pagination insilization code*/
@@ -192,20 +202,35 @@ class AjaxController extends Controller
 	        $intake_count=(clone $qb)->count();
 	        $intakes=$qb->skip($skip)->take($per_page)->get();
 
+			$as_submission_submitted=get_status('as_submission_submitted');
+
 	        $result=[];
 
 	        foreach($intakes as $row){
 
-				$count_intake_student=model('AgentStudent')::where([
+				$asqb=model('AgentStudent')::where([
 					'intake_id'=>$row->id,
 					'agent_company_id'=>$agent_company->id
+				]);
+
+				$count_intake_student=(clone $asqb)->count();
+
+				$submitted_students=(clone $asqb)->where([
+					'submission_status_id'=>$as_submission_submitted->id
 				])->count();
+
+				$verified_students=(clone $asqb)->whereNotNull('verified_at')->count();
+
+				$unverified_students=(clone $asqb)->whereNull('verified_at')->count();
 
 	            array_push($result, [
 					'id'=>$row->id,
 	                'intake_name'=>$row->name,
 	                'agent'=>$row->name,
 	                'student'=>$count_intake_student,
+					'submitted_students'=>$submitted_students,
+					'verified_students'=>$verified_students,
+					'unverified_students'=>$unverified_students,
 	                'tuition_fees'=>'Not Specified',
 	                'commission'=>'Not Specified',
 	                'start'=>$row->start_date,

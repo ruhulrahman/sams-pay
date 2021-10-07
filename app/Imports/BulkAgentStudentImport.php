@@ -23,12 +23,15 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
     */
     private $imported_list = [];
 
-    public function model(array $row)
-    {
+    public function model(array $row){
+        
         $now = new Carbon;
-        $intake = model('UniversityIntake')::whereMonth('start_date', $row['start_month'])
-                                            ->whereYear('start_date', $row['start_year'])
-                                            ->first();
+
+        $intake = model('UniversityIntake')::whereMonth(
+            'intake_month', $row['start_month']
+        )->whereYear(
+            'intake_month', $row['start_year']
+        )->first();
 
         $agentCompany = model('AgentCompany')::where('agent_code', $row['agent_ref_no'])->first();
 

@@ -126,7 +126,7 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="2%">#</th>
+                                <!-- <th width="2%">#</th> -->
                                 <th width="5%">Name</th>
                                 <th>DOB</th>
                                 <th>Course Level</th>
@@ -140,9 +140,9 @@
                         </thead>
                         <tbody v-if="studentList.length > 0">
                             <tr v-for="(item, index) in studentList" :key="index">
-                                <td>
+                                <!-- <td>
                                     <span v-html="index + pagination.slOffset"></span>
-                                </td>
+                                </td> -->
                                 <td class="sorting_1">
                                     <div class="d-flex justify-content-left align-items-center">
                                         <!-- <div class="custom-control custom-checkbox">
@@ -216,9 +216,9 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="7" class="text-center">
+                                <th colspan="9" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                    Found no student data.
                                 </th>
                             </tr>
                         </tbody>

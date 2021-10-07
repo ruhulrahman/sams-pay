@@ -795,3 +795,15 @@ function name_initials($name){
 	return strtoupper(mb_substr($firstName, 0, 1) . mb_substr($lastName, 0, 1));
 
 }
+
+function get_status($args){
+
+	$qb=\App\Models\Status::where('active', 1);
+
+	if(is_string($args)) $qb->where('code', $args);
+	elseif(is_int($args)) $qb->where('id', $args);
+	else return new \App\Models\Status;
+
+	return $qb->first();
+
+}

@@ -6,7 +6,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Intake Wise All Agent List</h3>
+                        <h3>Intake wise Agents</h3>
                     </div>
                 </div>
             </div>
@@ -44,32 +44,40 @@
                                             <a class="user_name text-truncate">
                                                 <span class="font-weight-bold" v-html="item.agent_name"></span>
                                             </a>
-                                            <div>
-                                                <span class="badge badge-pill badge-light-success" v-html="item.verified_students"></span>
-                                                <span class="badge badge-pill badge-light-warning" v-html="item.unverified_students"></span>
-                                            </div>
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
                                                 <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
                                                 <!-- <span style="font-size: 13px" title="Submitted date" v-show="item.student_total" v-html="item.student_total"></span> -->
-                                                <span style="font-size: 13px" title="Submitted date" v-if="isValidDate(item.submission_date)">Invalid Date</span>
-                                                <span style="font-size: 13px" title="Submitted date" v-else  v-html="dDate(item.submission_date)"></span>
+                                                <!-- <span style="font-size: 13px" title="Submitted date" v-if="isValidDate(item.submission_date)">Invalid Date</span> -->
+                                                <span style="font-size: 13px" title="Submitted date" v-if="item.submission_date"  v-html="dDate(item.submission_date)"></span>
                                             </small>
                                         </div>
                                     </div>
                                 </td>
+
                                 <td>
+                                    <div v-if="item.accepted_date">
+                                        <span class="badge badge-pill badge-light-success">
+                                            <span v-html="item.verified_students"></span> Verified
+                                        </span>
+                                        <span class="badge badge-pill badge-light-warning">
+                                            <span v-html="item.unverified_students"></span> Unverified
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <!-- <td>
                                     <small class="badge badge-light-secondary" v-html="item.student_total"></small><br>
                                     <small class="text-success" v-html="item.student_total_confirmed + ' Confirmed'"></small>, 
                                     <small class="text-info" v-html="item.student_total_partially_paid + ' Partially Paid'"></small>, 
                                     <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
+                                </td> -->
+                                <td>
+                                    <span class="text-truncate align-middle" v-html="'£ ' + item.student_fees"></span><br>
+                                    <small class="emp_post text-muted text-truncate align-middle" v-html="'£ ' + item.student_commission"></small><br>
                                 </td>
                                 <td>
-                                    <span class="text-truncate align-middle float-right" v-html="'£ ' + item.student_fees"></span><br>
-                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + item.student_commission"></small><br>
-                                </td>
-                                <td>
-                                    <span class="text-truncate align-middle">
+                                    <span class="text-truncate align-middle" v-if="item.accepted_date">
                                         <img :src="item.accepted_user_image" alt="Avatar" height="25" width="25" style="border-radius:50%; margin-right: 5px">
                                         <span v-if="isValidDate(item.accepted_date)">Invalid Date</span>
                                         <span v-else v-html="dDate(item.accepted_date)"></span>

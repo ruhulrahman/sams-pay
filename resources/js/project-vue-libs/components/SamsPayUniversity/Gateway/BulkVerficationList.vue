@@ -48,7 +48,7 @@
                             <tr>
                                 <th colspan="7" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                    Found no student data.
                                 </th>
                             </tr>
                         </tbody>

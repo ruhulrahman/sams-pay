@@ -65,6 +65,7 @@
                                             <thead>
                                                 <tr>
                                                     <th>Sl. No.</th>
+                                                    <th>Banner Code</th>
                                                     <th>Country</th>
                                                     <th>Name</th>
                                                     <th>Email</th>
@@ -76,6 +77,7 @@
                                             <tbody>
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
+                                                    <td v-html="item.agent_code"></td>
                                                     <td v-html="item.country_name"></td>
                                                     <td v-html="item.name"></td>
                                                     <td>

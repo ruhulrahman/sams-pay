@@ -87,7 +87,7 @@
                                 <!-- <th>University Ref.</th> -->
                                 <th>Start Date</th>
                                 <th>Added By</th>
-                                <!-- <th>Verified At</th> -->
+                                <th>Verified At</th>
                             </tr>
                         </thead>
                         <tbody v-if="verifiedBulkStudentListData.length > 0">
@@ -107,17 +107,16 @@
                                 <!-- <td v-html="item.uni_ref_no"></td> -->
                                 <td v-html="dDate(item.start_date)"></td>
                                 <td v-html="item.added_by.name"></td>
-                                <!-- <td>
-                                    <button v-if="item.verified_at == null" class="btn btn-success" @click="bulkAgentStudentVerify(item)">Verify</button>
-                                    <small v-else class="badge badge-success" v-html="'Vefified at : ' + dDate(item.verified_at)"></small>
-                                </td> -->
+                                <td>
+                                    <small v-show="item.verified_at" class="badge badge-success" v-html="'Vefified at : ' + dDate(item.verified_at)"></small>
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
                             <tr>
                                 <th colspan="7" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                    Found no student data.
                                 </th>
                             </tr>
                         </tbody>
@@ -157,7 +156,7 @@
                                 <!-- <th>University Ref.</th> -->
                                 <th>Start Date</th>
                                 <th>Added By</th>
-                                <!-- <th>Verified At</th> -->
+                                <th>Verify</th>
                             </tr>
                         </thead>
                         <tbody v-if="unverifiedBulkStudentListData.length > 0">
@@ -177,17 +176,16 @@
                                 <!-- <td v-html="item.uni_ref_no"></td> -->
                                 <td v-html="dDate(item.start_date)"></td>
                                 <td v-html="item.added_by.name"></td>
-                                <!-- <td>
-                                    <button v-if="item.verified_at == null" class="btn btn-success" @click="bulkAgentStudentVerify(item)">Verify</button>
-                                    <small v-else class="badge badge-success" v-html="'Vefified at : ' + dDate(item.verified_at)"></small>
-                                </td> -->
+                                <td>
+                                    <button class="btn btn-info btn-sm" @click="bulkAgentStudentVerify(item)">Verify</button>
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="7" class="text-center">
+                                <th colspan="5" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                    Found no student data.
                                 </th>
                             </tr>
                         </tbody>
@@ -369,9 +367,9 @@
                                             </tbody>
                                             <tbody v-else>
                                                 <tr>
-                                                    <th colspan="7" class="text-center">
+                                                    <th colspan="9" class="text-center">
                                                         <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                                        Found no agent data.
+                                                        Found no student data.
                                                     </th>
                                                 </tr>
                                             </tbody>
@@ -965,6 +963,26 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
+                ref.wait_me('.wait_me_unverified_list_data', 'hide');
+            }
+        },
+        bulkAgentStudentVerify: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            ref.wait_me('.wait_me_unverified_list_data');
+
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/verify_unverified_agent_student'), item);
+                ref.alert(res.msg)
+                this.getVerifiedBulkStudentListData();
+                this.getUnverifiedBulkStudentListData();
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+                //item.mapped_with_uni = !item.mapped_with_uni
+            }finally{
                 ref.wait_me('.wait_me_unverified_list_data', 'hide');
             }
         },

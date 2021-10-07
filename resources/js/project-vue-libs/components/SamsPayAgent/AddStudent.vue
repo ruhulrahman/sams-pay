@@ -172,6 +172,7 @@ export default{
             configs: {
                 flatpickr: {
                     dateFormat: 'd M Y',
+                    maxDate: 'today'
                 }        
             },
             form:{
@@ -245,7 +246,7 @@ export default{
 
             try{
                 var res = await jq.get(url, params);
-                this.commissionTypeList = res.data.list.statuses.map(item => {
+                this.commissionTypeList = res.data.list.map(item => {
                     return {
                         id: item.id,
                         label: item.name,
