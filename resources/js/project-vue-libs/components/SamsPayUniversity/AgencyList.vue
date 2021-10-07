@@ -57,7 +57,7 @@
                 </div>
             </div>
             
-<div class="row" v-if="this.editItem">
+                <div class="row" v-if="this.editItem">
                     <div class="col-md-6"></div>
                     <div class="col-md-6">
                         <sidebar-form 
@@ -123,6 +123,147 @@
                                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                                         <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
+                                </div>
+                            </div>
+                        </sidebar-form>
+                    </div>
+                </div>
+            
+                <div class="row">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <sidebar-form 
+                            :show_sidebar="flag.show_modal_activity_log"
+                            v-on:toggle-sidebar="toggle_modal_activity_log()"
+                            title="Edit Student"
+                            >
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4 class="card-title">Active Log</h4>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="timeline">
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">12 min ago</span>
+                                                </div>
+                                                <p><b>Libon</b> changed the invoice amount.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p>101 Invoice created by <b>Robin</b>.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>User</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p><b>Robin</b> update profile image.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">12 min ago</span>
+                                                </div>
+                                                <p><b>Libon</b> changed the invoice amount.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p>101 Invoice created by <b>Robin</b>.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>User</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p><b>Robin</b> update profile image.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">12 min ago</span>
+                                                </div>
+                                                <p><b>Libon</b> changed the invoice amount.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p>101 Invoice created by <b>Robin</b>.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>User</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p><b>Robin</b> update profile image.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">12 min ago</span>
+                                                </div>
+                                                <p><b>Libon</b> changed the invoice amount.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Invoice</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p>101 Invoice created by <b>Robin</b>.</p>
+                                            </div>
+                                        </li>                                        
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>User</h6>
+                                                    <span class="timeline-event-time">35 min ago</span>
+                                                </div>
+                                                <p><b>Robin</b> update profile image.</p>
+                                            </div>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         </sidebar-form>
@@ -247,11 +388,15 @@
                                         <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
                                         <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
                                     </div> -->
+                                    <!-- <mail-icon v-on:click="send_single_mail(item)"></mail-icon> -->
+                                    <!-- <file-text-icon v-on:click="showActiviyLog()" class="ml-1"></file-text-icon> -->
+                                    <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     
                                     <div class="position-relative d-inline-block">
                                         <mail-icon v-on:click="send_single_mail(item)"  class="font-medium-5 text-secondary"></mail-icon>
                                         <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
                                     </div>
+                                    <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -318,6 +463,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
+import { FileTextIcon } from 'vue-feather-icons'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -332,6 +478,7 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
+        FileTextIcon
         // flatPickr
         
         //SidebarForm
@@ -357,6 +504,7 @@ export default{
             flag:{
                 show_agent_form:false,
                 show_modal_form:false,
+                show_modal_activity_log:false,
             },
             form:{
                 send_invitation:{
@@ -399,10 +547,16 @@ export default{
         toggle_modal_form: function(){
             this.flag.show_modal_form = !this.flag.show_modal_form;
         },
+        toggle_modal_activity_log: function(){
+            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
+        },
         editData: function (item) {
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
             console.log('edit data', item)
+        },
+        showActiviyLog: function () {
+            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
         updateFormData: async function () {
 
