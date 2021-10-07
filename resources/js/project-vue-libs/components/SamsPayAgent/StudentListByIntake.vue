@@ -159,7 +159,7 @@
                                                     </span>
                                                 </span>
                                             </a>
-                                        <small class="emp_post text-muted">Dhaka</small></div>
+                                        <small class="emp_post text-muted" v-html="item.country.name"></small></div>
                                     </div>
                                 </td>
                                 <td>
