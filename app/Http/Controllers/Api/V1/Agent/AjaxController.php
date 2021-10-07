@@ -96,6 +96,23 @@ class AjaxController extends Controller
 				$query->where('country_id', $req->country_id);
 			}
 
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$query->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
 			$studentList = $query->paginate($default_per_page);
 
 			foreach($studentList as $student){
@@ -270,6 +287,26 @@ class AjaxController extends Controller
 			return res_msg('Course level data list', 200, [
 				'list' => model('CourseLevel')::whereIn('id', $course_level_ids)->where('status', 1)->orderby('serial_count')->get()
 			]);
+		} else if ($name == "get_statuses_by_groups") {
+
+			//use this to fetch all status dropdown list
+
+			if(empty($req->group_code)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			$statuses = model('Status')::whereHas('group', function($q)use($req){
+				$q->where(['active' => 1, 'code' =>$req->group_code]);
+			})->where(['active' => 1])->get();
+
+			if(empty($statuses)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			return res_msg('Statuses by group', 200, [
+				'statuses' => $statuses
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

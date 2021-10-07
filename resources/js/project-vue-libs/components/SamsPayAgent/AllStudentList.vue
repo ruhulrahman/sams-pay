@@ -29,14 +29,23 @@
                 </div>
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
-                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
-                    <div class="col-md-3">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student name">
+                    <div class="col-md-2">
+                        <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
+                    </div>
+                    <!-- <div class="col-md-1">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student first name">
+                    </div> -->
+                    <div class="col-md-1">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="first name">
+                    </div>
+                    <div class="col-md-1">
+                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="last name">
                     </div>
                     <div class="col-md-3">
                         <div class="form-row">
@@ -47,9 +56,6 @@
                                 <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
                             </div>
                         </div>
-                        
-                        
-                        
                     </div>
                 </div>
 
@@ -245,7 +251,7 @@
 
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, BDropdown } from 'bootstrap-vue';
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
@@ -257,6 +263,7 @@ export default{
         MainLayout,
         BPagination,
         BDropdown,
+        BDropdownItem,
         Treeselect,
         SidebarForm,
         flatPickr
@@ -266,6 +273,8 @@ export default{
             studentList: [],
             regionList: [],
             regionCountryList: [],
+            statusTreeSlectList: [],
+            statusList: [],
             inDeadline: true,
             intakeItem: {},
             flag:{
@@ -284,9 +293,11 @@ export default{
                 }
             },
             search: {
-                region_id: null,
+                course_level_id: null,
                 country_id: null,
                 name: '',
+                last_name: '',
+                submission_status_id: null,
                 intake_id: null,
             },
             list:{
@@ -583,6 +594,26 @@ export default{
                 ref.wait_me('.wait_me_edit_form', 'hide');
             }
         },
+        getStatusList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'agent_student_submission_statuses' }
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_statuses_by_groups'), params);
+                this.statusTreeSlectList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+                // console.log('res.data.statuses', this.statusTreeSlectList)
+                this.statusList = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -615,6 +646,7 @@ export default{
         this.getRegionList()
         this.getRegionCountryList()
         this.getCourseLevelList()
+        this.getStatusList()
         feather.replace();
     }
 }
