@@ -39,9 +39,12 @@
                     <div class="col-6 col-md-6">
                         <h3>
                             Agent List
+
+                        </h3>
                             <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
                             <small class="badge badge-pill badge-light-success" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
-                        </h3>
+                            <small class="badge badge-pill badge-light-danger" v-html="'Inactive  - ' + agencyInactive"></small>
+                        
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -500,6 +503,7 @@ export default{
             countryList: [],
             regionData: [],
             agencyListCount: '',
+            agencyInactive: '',
             agencySingUpListCount: '',
             flag:{
                 show_agent_form:false,
