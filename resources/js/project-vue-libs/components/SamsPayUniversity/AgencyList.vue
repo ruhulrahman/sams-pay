@@ -602,6 +602,8 @@ export default{
                     timer: 1500
                 })
 
+                ref.getListData();
+
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error')
             }finally{
