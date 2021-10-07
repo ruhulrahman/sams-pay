@@ -92,6 +92,10 @@ class AjaxController extends Controller
 				'agent_company_id', $agent_company->id
 			);
 
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
 			$studentList = $query->paginate($default_per_page);
 
 			foreach($studentList as $student){
@@ -385,6 +389,11 @@ class AjaxController extends Controller
 				'email' => $req->admin_email,
 				'agent_mobile_country_id' => $req->agent_mobile_country_id,
 				'agent_mobile' => $req->primary_phone,
+				'contact_person' => $req->contact_person,
+				'contact_email' => $req->contact_email,
+				'contact_number_country_id' => $req->contact_number_country_id,
+				'contact_number' => $req->contact_number,
+				'contact_person_designation' => $req->contact_person_designation,
 				'signup_setup_completed' => 1,
 				'updated_at' => $carbon->now()
 			]);
@@ -714,7 +723,7 @@ class AjaxController extends Controller
 
 			\DB::table('agent_student_lists')->insert($insert_data);
 
-			return res_msg('Agent created successfully!');
+			return res_msg('Student Created Successfully!');
 
 		} else if ($name == "upload_agent_company_logo") {
 			
@@ -912,6 +921,38 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Data updated successfully!');
+		} else if ($name == "update_agency_contact_data") {
+			
+			$validator = Validator::make($req->all(), [
+				'company_name' => 'required',
+				'admin_email' => 'required|email',
+				'primary_phone' => 'required|min:11|numeric',
+				'agent_mobile_country_id' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agent_company = model('AgentCompany')::find($req->id);
+
+			$agent_company->update([
+				'name' => $req->company_name,
+				'email' => $req->admin_email,
+				'agent_mobile_country_id' => $req->agent_mobile_country_id,
+				'agent_mobile' => $req->primary_phone,
+				'contact_person' => $req->contact_person,
+				'contact_email' => $req->contact_email,
+				'contact_number_country_id' => $req->contact_number_country_id,
+				'contact_number' => $req->contact_number,
+				'contact_person_designation' => $req->contact_person_designation,
+				'signup_setup_completed' => 1,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('You have successfully setup your account. Now enjoy the journey!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

@@ -6,10 +6,13 @@
         <div class="header-navbar-shadow"></div>
         <div class="content-wrapper container-xxl p-0">
             <div class="content-header row">
-                <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="content-header-left col-md-12 mb-2">
                     <div class="row">
-                        <div class="col-12">
-                            <h2>Account Settings</h2>
+                        <div class="col-3">
+                            <h2>Account Setup</h2>
+                        </div>
+                        <div class="col-md-8">
+                            <h4 class="text-warning">You have successfully signed up in the system. Please complete your profile</h4>
                         </div>
                     </div>
                 </div>
@@ -44,12 +47,12 @@
                                     </a>
                                 </li>
                                 <!-- social -->
-                                <li class="nav-item">
+                                <!-- <li class="nav-item">
                                     <a class="nav-link" id="account-pill-info" :class="{ active: active_tab === 'social' }" @click="onChangeTab('social')">
                                         <i data-feather="link" class="font-medium-3 mr-1"></i>
                                         <span class="font-weight-bold">Web & Social</span>
                                     </a>
-                                </li>
+                                </li> -->
                             </ul>
                         </div>
                         <!--/ left menu section -->
@@ -81,13 +84,13 @@
                                             <div class="col-12 col-sm-12">
                                                 <div class="form-group">
                                                     <label for="account-username">Company Name <span class="text-danger">*</span></label>
-                                                    <input type="text" class="form-control" id="account-username" v-model="form.general.company_name" placeholder="Agent Name" value="" />
+                                                    <input readonly type="text" class="form-control" id="account-username" v-model="form.general.company_name" placeholder="Agent Name" value="" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-name">Admin Email <span class="text-danger">*</span></label>
-                                                    <input type="email" class="form-control" id="account-name" v-model="form.general.admin_email" placeholder="Admin E-mail" value="" />
+                                                    <input readonly type="email" class="form-control" id="account-name" v-model="form.general.admin_email" placeholder="Admin E-mail" value="" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
@@ -97,7 +100,7 @@
                                                         <select  v-model="form.general.agent_mobile_country_id" class="browser-default custom-select">
                                                             <option selected>Calling code</option>
                                                             <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
-                                                                {{ item.iso_3166_2 + ' +' + item.calling_code }}
+                                                                {{ item.name + '(+' + item.calling_code + ')' }}
                                                             </option>
                                                         </select>
                                                         <div class="input-group-append">
@@ -107,7 +110,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-12">
-                                                <button type="button" v-on:click="agent_general_data()" class="btn btn-primary mt-2 mr-1">Next</button>
+                                                <button type="button" v-on:click="update_agent_general_data()" class="btn btn-primary mt-2 mr-1">Next</button>
                                             </div>
                                         </div>
                                     </div>
@@ -149,7 +152,7 @@
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <label class="form-label" for="country_id">Country</label>
-                                                <treeselect v-model="form.headquarter.country_id" :options="treeselect_countries" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                                <treeselect disabled v-model="form.headquarter.country_id" :options="treeselect_countries" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                             </div>
                                             <div class="col-12">
                                                 <button type="button" v-on:click="agent_headquarter_data()" class="btn btn-primary mt-2 mr-1">Next</button>
@@ -164,27 +167,27 @@
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-birth-date">Name</label>
-                                                    <input type="text" v-model="form.contact_person.contact_person_name" class="form-control" placeholder="Name" id="account-birth-date" />
+                                                    <input type="text" v-model="form.general.contact_person" class="form-control" placeholder="Name" id="account-birth-date" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-website">Designation <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.contact_person.contact_person_designation" class="form-control" id="account-website" placeholder="Designation" />
+                                                    <input type="text" v-model="form.general.contact_person_designation" class="form-control" id="account-website" placeholder="Designation" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="primary_phone">Phone <span class="text-danger">*</span></label>
                                                     <div class="input-group">
-                                                        <select  v-model="form.contact_person.contact_country_id" class="browser-default custom-select">
+                                                        <select  v-model="form.general.contact_number_country_id" class="browser-default custom-select">
                                                             <option selected>Calling code</option>
                                                             <option v-for="(item, index) in countryList" :key="index" :value="item.id" >
-                                                                {{ item.iso_3166_2 + ' +' + item.calling_code }}
+                                                                {{ item.name + '(+' + item.calling_code + ')' }}
                                                             </option>
                                                         </select>
                                                         <div class="input-group-append">
-                                                            <input type="text" v-model="form.contact_person.contact_phone" class="form-control"  placeholder="Phone" >
+                                                            <input type="text" v-model="form.general.contact_number" class="form-control"  placeholder="Phone" >
                                                         </div>
                                                     </div>
                                                 </div>
@@ -193,18 +196,18 @@
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
                                                     <label for="account-phone">Email <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.contact_person.contact_email" class="form-control" id="account-phone" placeholder="E-mail" />
+                                                    <input type="text" v-model="form.general.contact_email" class="form-control" id="account-phone" placeholder="E-mail" />
                                                 </div>
                                             </div>
                                             <div class="col-12">
-                                                <button type="button" v-on:click="agent_contact_person_data()" class="btn btn-primary mt-1 mr-1">Next</button>
+                                                <button type="button" v-on:click="update_agent_contact_person_data()" class="btn btn-primary mt-1 mr-1">Submit</button>
                                             </div>
                                         </div>
                                     </div>
                                     <!--/ information -->
 
                                     <!-- social -->
-                                    <div class="tab-pane wait_me_loader"  :class="{ active: active_tab === 'social' }">
+                                    <!-- <div class="tab-pane wait_me_loader"  :class="{ active: active_tab === 'social' }">
                                         <div class="row">
                                             <div class="col-12 mb-1">
                                                 <h4>
@@ -246,7 +249,7 @@
                                                 <button type="button" v-on:click="agent_web_and_social_data()" class="btn btn-primary mt-1 mr-1">Submit</button>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <!--/ social -->
                                 </div>
                             </div>
@@ -267,14 +270,14 @@
 import VueUploadAvatar from '../VueUploadAvatar.vue'
 import Treeselect from '@riophae/vue-treeselect';
 import feather from 'feather-icons';
-import { LinkIcon } from 'vue-feather-icons'
+// import { LinkIcon } from 'vue-feather-icons'
 
 export default {
     name: 'AccountSettings',
     components: {
         VueUploadAvatar,
         Treeselect,
-        LinkIcon
+        // LinkIcon
     },
     data:()=>{
         return {
@@ -285,6 +288,11 @@ export default {
                     admin_email: '',
                     primary_phone: '',
                     agent_mobile_country_id: null,
+                    contact_person: '',
+                    contact_person_designation: '',
+                    contact_number_country_id: null,
+                    contact_number: '',
+                    contact_email: '',
                 },
                 headquarter: {
                     id: '',
@@ -298,10 +306,10 @@ export default {
                 },
                 contact_person: {
                     id: '',
-                    contact_person_name: '',
+                    contact_person: '',
                     contact_person_designation: '',
-                    contact_country_id: null,
-                    contact_phone: '',
+                    contact_number_country_id: null,
+                    contact_number: '',
                     contact_email: '',
                     website: '',
                     twitter: '',
@@ -351,7 +359,7 @@ export default {
             ).always(()=>ref.wait_me('.company-logo-uploader', 'hide'));
           
         },
-        agent_general_data: async function () {
+        update_agent_general_data: async function () {
             var ref=this;
             var jq=ref.jq();
             try{
@@ -384,15 +392,16 @@ export default {
                 ref.wait_me('.wait_me_loader', 'hide');
             }
         },
-        agent_contact_person_data: async function () {
+        update_agent_contact_person_data: async function () {
             var ref=this;
             var jq=ref.jq();
             try{
                 ref.wait_me('.wait_me_loader');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_contact_person_data'), ref.form.contact_person);
+                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_contact_data'), ref.form.general);
                 ref.alert(res.msg);
-                this.get_agent_data();
-                ref.onChangeTab('social');
+                // this.get_agent_data();
+                // ref.onChangeTab('social');
+                ref.$router.push('/dashboard')
                 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -451,16 +460,23 @@ export default {
                 ref.form.general.admin_email = res.data.agentCompany.email;
                 ref.form.general.agent_mobile_country_id = res.data.agentCompany.agent_mobile_country_id;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
+                ref.form.headquarter.country_id = res.data.agentCompany.country_id;
 
                 ref.info.company.logo_url=res.data.logo_url;
 
                 if(res.data.agentCompany.office){
                     ref.form.headquarter = res.data.agentCompany.office
                 }
+                
+                ref.form.general.contact_person = res.data.agentCompany.contact_person;
+                ref.form.general.contact_person_designation = res.data.agentCompany.contact_person_designation;
+                ref.form.general.contact_number_country_id = res.data.agentCompany.contact_number_country_id;
+                ref.form.general.contact_number = res.data.agentCompany.contact_number;
+                ref.form.general.contact_email = res.data.agentCompany.contact_email;
 
-                if(res.data.agentCompany.profile){
-                    ref.form.contact_person = res.data.agentCompany.profile
-                }               
+                // if(res.data.agentCompany.profile){
+                //     ref.form.contact_person = res.data.agentCompany.profile
+                // }               
                 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
