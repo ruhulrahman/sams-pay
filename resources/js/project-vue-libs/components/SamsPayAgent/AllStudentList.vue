@@ -35,12 +35,12 @@
                     <div class="col-md-2">
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
                     </div>
-                    <!-- <div class="col-md-1">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Student first name">
-                    </div> -->
+                    <div class="col-md-1">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
+                    </div>
                     <div class="col-md-1">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="first name">
                     </div>
@@ -295,6 +295,7 @@ export default{
             search: {
                 course_level_id: null,
                 country_id: null,
+                uni_ref_no: '',
                 name: '',
                 last_name: '',
                 submission_status_id: null,

@@ -104,6 +104,10 @@ class AjaxController extends Controller
 				$query->where('submission_status_id', $req->submission_status_id);
 			}
 
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
 			if ($req->name) {
 				$query->where('first_name', 'like', "{$req->name}%")
 					->orwhere('last_name', 'like', "{$req->name}%");
