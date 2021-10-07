@@ -614,7 +614,8 @@ class AjaxController extends Controller
 
 		}  else if ($name == "get_agency_inactive_list_count") {
 
-			$count = model('AgentCompany')::where('uni_status_id', 3)->count();
+			$status = model('Status')::where('code', 'uni_agent_status_inactive')->first();
+			$count = model('AgentCompany')::where('uni_status_id', $status->id)->count();
 
 	        return res_msg('Agency inactive list count', 200, [
 				'list_count' => $count
