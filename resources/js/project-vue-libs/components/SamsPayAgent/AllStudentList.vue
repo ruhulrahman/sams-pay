@@ -29,23 +29,34 @@
                 </div>
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
-                    <div class="col-md-1">
+                    <div class="col-md-3">
                         <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
                     </div>
-                    <div class="col-md-1">
+                    <div class="col-md-3">
                         <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
                     </div>
-                    <div class="col-md-1">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="first name">
+                </div>
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                    <div class="col-md-3">
+                        <flat-pickr
+                        id="edit_end_date"
+                        v-model="search.start_date"
+                        :config="configs.flatpickr2"
+                        class="form-control"
+                        placeholder="Select start date"/>
                     </div>
-                    <div class="col-md-1">
-                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="last name">
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
                     </div>
                     <div class="col-md-3">
                         <div class="form-row">
@@ -53,7 +64,8 @@
                                 <button class="btn btn-outline-danger btn-block"><i data-feather='x'></i> Clear</button>
                             </div>                            
                             <div class="col">
-                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
+                                <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
                         </div>
                     </div>
@@ -298,6 +310,7 @@ export default{
                 uni_ref_no: '',
                 name: '',
                 last_name: '',
+                start_date: '',
                 submission_status_id: null,
                 intake_id: null,
             },
@@ -324,6 +337,10 @@ export default{
                 flatpickr: {
                     dateFormat: 'd M Y',
                     maxDate: new Date()
+                },        
+                flatpickr2: {
+                    dateFormat: 'd M Y',
+                    mode: "range"
                 }        
             },
             courseLevelList: [],

@@ -117,6 +117,18 @@ class AjaxController extends Controller
 				$query->where('last_name', 'like', "{$req->last_name}%");
 			}
 
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				}
+			}
+
 			$studentList = $query->paginate($default_per_page);
 
 			foreach($studentList as $student){
