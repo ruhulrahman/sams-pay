@@ -460,7 +460,6 @@ export default {
                 ref.form.general.admin_email = res.data.agentCompany.email;
                 ref.form.general.agent_mobile_country_id = res.data.agentCompany.agent_mobile_country_id;
                 ref.form.general.primary_phone = res.data.agentCompany.agent_mobile;
-                ref.form.headquarter.country_id = res.data.agentCompany.country_id;
 
                 ref.info.company.logo_url=res.data.logo_url;
 
