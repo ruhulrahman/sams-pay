@@ -9,12 +9,22 @@
                         <h3>Student List</h3>
                     </div>
                     <div class="col-md-6 text-right" v-show="inDeadline">
+
+                        <b-dropdown class="mr-2" text="Download" variant="outline-primary">
+                            <b-dropdown-item>
+                                PDF                                            
+                            </b-dropdown-item>
+                            <b-dropdown-item>
+                                Excel                                            
+                            </b-dropdown-item>
+                        </b-dropdown>                        
+
                         <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
                             <i data-feather="plus-square"></i>
                             Add New Student
                         </router-link>
 
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light ml-2"><i data-feather='filter'></i></button>
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
                 <div class="row">
@@ -134,10 +144,11 @@
                             <tr>
                                 <!-- <th width="2%">#</th> -->
                                 <th width="5%">Name</th>
+                                <th>Uni Ref</th>
                                 <th>DOB</th>
-                                <th>Course Level</th>
-                                <th>Start Date</th>
-                                <th>Course Title</th>
+                                <th>Course Info</th>
+                                <!-- <th>Start Date</th> -->
+                                <!-- <th>Course Title</th> -->
                                 <th>Tuition fee</th>
                                 <th>Commission</th>
                                 <th class="text-center">Status</th>
@@ -171,19 +182,24 @@
                                     </div>
                                 </td>
                                 <td>
+                                    <span v-if="item.dob" v-html="item.uni_ref_no"></span>
+                                </td>                                <td>
                                     <span v-if="item.dob" v-html="dDate(item.dob)"></span>
                                 </td>
                                 <td>
-                                    <span class="text-truncate align-middle">
-                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')"></span>
-                                    </span>
+                                    <span  class="text-truncate align-middle" v-html="item.subject"></span><br>
+                                    <small class="emp_post text-muted">
+                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></span>
+
+                                            <span v-html="dMonth(item.start_date)"></span>
+                                    </small>
                                 </td>
-                                <td>
+<!--                                 <td>
                                     <span v-html="dMonth(item.start_date)"></span>
-                                </td>
-                                <td>
+                                </td> -->
+<!--                                 <td>
                                     <span v-html="item.subject"></span>
-                                </td>
+                                </td> -->
                                 <td>
                                     <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
                                 </td>
@@ -209,7 +225,7 @@
                                         </div>
                                     </div> -->
 
-                                    <b-dropdown variant="'outline-primary'">
+                                    <b-dropdown variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
                                         <template #button-content>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
                                         </template>
