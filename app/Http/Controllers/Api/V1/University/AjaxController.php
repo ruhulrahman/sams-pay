@@ -825,49 +825,64 @@ class AjaxController extends Controller
 
 			$agent_company_ids = [];
 
+			$total_rows_save = 0;
 			foreach ($req->agents as $agent) {
-				// $country = model('Country')::find($agent['country_id']);
-				$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
-				$supervisor ='';
-				if($regionalCountry){
-					$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
-				}
 
-				$status = model('Status')::where('code', 'uni_agent_status_pending')->first();
+				$agent_email_match = model('AgentCompany')::where('email', $agent['email'])->first();
+					
+				if(empty($agent_email_match)){
+					++$total_rows_save;
+					// $country = model('Country')::find($agent['country_id']);
+					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
+					$supervisor ='';
+					if($regionalCountry){
+						$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+					}
 
-				$agent_company = model('AgentCompany')::create([
-					'country_id' => $agent['country_id'],
-					'supervisor_id' => $supervisor ? $supervisor->id : 0,
-					'name' => $agent['name'],
-					'email' => $agent['email'],
-					// 'agent_mobile_country_id' => $country->calling_code,
-					'agreement_expiry'=>now()->parse($agent['agreement_expiry'])->toDateString(),
-					'agent_mobile_country_id' => $agent['country_id'],
-					//'agent_mobile' => $agent['agent_mobile'],
-					'contact_person' => $agent['contact_person'],
-					'contact_number_country_id' => $agent['country_id'],
-					'contact_email' => $agent['contact_email'],
-					'contact_number' => $agent['contact_number'],
-					'uni_status_id' => $status->id,
-					'created_at' => $carbon->now()
-				]);
+					$status = model('Status')::where('code', 'uni_agent_status_pending')->first();
 
-				if(empty($agent['agent_code'])){
-					$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
-				}else{
 
-					$agent_code_exists=model('AgentCompany')::where('agent_code', $agent['agent_code'])->exists();
+					$agent_company = model('AgentCompany')::create([
+						'country_id' => $agent['country_id'],
+						'supervisor_id' => $supervisor ? $supervisor->id : 0,
+						'name' => $agent['name'],
+						'email' => $agent['email'],
+						// 'agent_mobile_country_id' => $country->calling_code,
+						'agreement_expiry'=>now()->parse($agent['agreement_expiry'])->toDateString(),
+						'agent_mobile_country_id' => $agent['country_id'],
+						//'agent_mobile' => $agent['agent_mobile'],
+						'contact_person' => $agent['contact_person'],
+						'contact_number_country_id' => $agent['country_id'],
+						'contact_email' => $agent['contact_email'],
+						'contact_number' => $agent['contact_number'],
+						'uni_status_id' => $status->id,
+						'created_at' => $carbon->now()
+					]);
 
-					if($agent_code_exists){
+					model('AgentOffice')::create([
+						'agent_company_id' => $agent_company->id,
+						'country_id' => $agent['country_id'],
+						'added_by' => $auth_user->id,
+						'created_at' => $carbon->now()
+					]);
+
+					if(empty($agent['agent_code'])){
 						$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
-					}else $agent_company->agent_code=$agent['agent_code'];
+					}else{
 
+						$agent_code_exists=model('AgentCompany')::where('agent_code', $agent['agent_code'])->exists();
+
+						if($agent_code_exists){
+							$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+						}else $agent_company->agent_code=$agent['agent_code'];
+
+					}
+					
+					
+					
+					$agent_company->save();
+					array_push($agent_company_ids, $agent_company->id);
 				}
-				
-				
-				
-				$agent_company->save();
-				array_push($agent_company_ids, $agent_company->id);
 			}
 			
 			$auth_uni->agent_companies()->attach($agent_company_ids);
@@ -876,11 +891,11 @@ class AjaxController extends Controller
 				'code'=>'agent_added',
 				'model'=>$agent_company,
 				'action'=>'Add',
-				'subject'=> count($req->agents).' Agents added successfully!.',
+				'subject'=> $total_rows_save.' Agents added successfully!.',
 				'user'=>$auth_user,
 			]);
 
-			return res_msg('Agent created successfully!');
+			return res_msg($total_rows_save.' Agents added successfully!');
 
 		} else if ($name == "mulitiple_agent_file_upload") {
 
@@ -2107,7 +2122,7 @@ class AjaxController extends Controller
 				'uni' => $auth_uni
 			]);
 
-		}  else if ($name == "update_agent_uni_status") {
+		} else if ($name == "update_agent_uni_status") {
 
 			$AgentCompany = model('AgentCompany')::find($req->id);
 
@@ -2158,6 +2173,38 @@ class AjaxController extends Controller
 				return res_msg('Sorry given student data do not match with our records.', 403);
 			}
 
+		} else if ($name == "update_agent_info") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'email' => 'required',
+				'country_id' => 'required',
+				'contact_person' => 'required',
+				'contact_email' => 'required',
+				'country_id' => 'required',
+				'contact_number' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$AgentCompany = model('AgentCompany')::find($req->id);
+			$AgentCompany->update([
+				'uni_id' => $auth_user->institute_id,
+				'name' => $req->name,
+				'email' => $req->email,
+				'country_id' => $req->country_id,
+				// 'dob' => new Carbon($req->dob),
+				'contact_person' => $req->contact_person,
+				'contact_email' => $req->contact_email,
+				'contact_number' => $req->contact_number,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Data updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

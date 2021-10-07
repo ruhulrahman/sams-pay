@@ -92,6 +92,31 @@ class AjaxController extends Controller
 				'agent_company_id', $agent_company->id
 			);
 
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$query->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
 			$studentList = $query->paginate($default_per_page);
 
 			foreach($studentList as $student){
@@ -291,6 +316,26 @@ class AjaxController extends Controller
 			return res_msg('Course level data list', 200, [
 				'list' => model('CourseLevel')::whereIn('id', $course_level_ids)->where('status', 1)->orderby('serial_count')->get()
 			]);
+		} else if ($name == "get_statuses_by_groups") {
+
+			//use this to fetch all status dropdown list
+
+			if(empty($req->group_code)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			$statuses = model('Status')::whereHas('group', function($q)use($req){
+				$q->where(['active' => 1, 'code' =>$req->group_code]);
+			})->where(['active' => 1])->get();
+
+			if(empty($statuses)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			return res_msg('Statuses by group', 200, [
+				'statuses' => $statuses
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -410,6 +455,11 @@ class AjaxController extends Controller
 				'email' => $req->admin_email,
 				'agent_mobile_country_id' => $req->agent_mobile_country_id,
 				'agent_mobile' => $req->primary_phone,
+				'contact_person' => $req->contact_person,
+				'contact_email' => $req->contact_email,
+				'contact_number_country_id' => $req->contact_number_country_id,
+				'contact_number' => $req->contact_number,
+				'contact_person_designation' => $req->contact_person_designation,
 				'signup_setup_completed' => 1,
 				'updated_at' => $carbon->now()
 			]);
@@ -739,7 +789,7 @@ class AjaxController extends Controller
 
 			\DB::table('agent_student_lists')->insert($insert_data);
 
-			return res_msg('Agent created successfully!');
+			return res_msg('Student Created Successfully!');
 
 		} else if ($name == "upload_agent_company_logo") {
 			
@@ -937,6 +987,38 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Data updated successfully!');
+		} else if ($name == "update_agency_contact_data") {
+			
+			$validator = Validator::make($req->all(), [
+				'company_name' => 'required',
+				'admin_email' => 'required|email',
+				'primary_phone' => 'required|min:11|numeric',
+				'agent_mobile_country_id' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agent_company = model('AgentCompany')::find($req->id);
+
+			$agent_company->update([
+				'name' => $req->company_name,
+				'email' => $req->admin_email,
+				'agent_mobile_country_id' => $req->agent_mobile_country_id,
+				'agent_mobile' => $req->primary_phone,
+				'contact_person' => $req->contact_person,
+				'contact_email' => $req->contact_email,
+				'contact_number_country_id' => $req->contact_number_country_id,
+				'contact_number' => $req->contact_number,
+				'contact_person_designation' => $req->contact_person_designation,
+				'signup_setup_completed' => 1,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('You have successfully setup your account. Now enjoy the journey!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
