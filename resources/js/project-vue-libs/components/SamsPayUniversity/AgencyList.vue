@@ -37,9 +37,11 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Agent List </h3>
-                        <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
-                        <small class="badge badge-pill badge-light-success" v-html="'Signed Up - ' + agencySingUpListCount"></small>
+                        <h3>
+                            Agent List
+                            <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
+                            <small class="badge badge-pill badge-light-success" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
+                        </h3>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -351,7 +353,7 @@
                                     <div v-if="item.last_invitation">
                                         <!-- <span class="badge badge-pill badge-light-success" v-html="'Yes'"></span><br/> -->
                                         <span class="text-muted" v-html="dDate(item.last_invitation.created_at)"></span>
-                                        <span class="badge badge-pill badge-light-info ml-1"  v-html="item.count_invitation"></span>
+                                        <!-- <span class="badge badge-pill badge-light-info ml-1"  v-html="item.count_invitation"></span> -->
                                     </div>
                                     <!-- <div v-else>
                                         <span class="badge badge-pill badge-light-danger" v-html="'No'"></span><br/>
@@ -386,8 +388,14 @@
                                         <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
                                         <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
                                     </div> -->
-                                    <mail-icon v-on:click="send_single_mail(item)"></mail-icon>
+                                    <!-- <mail-icon v-on:click="send_single_mail(item)"></mail-icon> -->
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" class="ml-1"></file-text-icon> -->
+                                    <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
+                                    
+                                    <div class="position-relative d-inline-block">
+                                        <mail-icon v-on:click="send_single_mail(item)"  class="font-medium-5 text-secondary"></mail-icon>
+                                        <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
+                                    </div>
                                     <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon>
                                 </td>
                             </tr>
