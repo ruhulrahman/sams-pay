@@ -237,11 +237,15 @@
                                         </div>
                                     </div> -->
 
-                                    <b-dropdown variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
-                                        <template #button-content>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+                                    <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
+                                        <template #button-content class="hide-arrow">
+                                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg> -->
+                                             <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
                                         </template>
-                                        <b-dropdown-item href="#" class="btn btn-outline-primary btn-block" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
+                                        <!-- <li class="list-group-item">
+                                            <button @click="editData(item)" class="btn btn-outline-primary btn-block" v-if="item.submission_status.color !== 'success'">Edit</button>
+                                        </li> -->
+                                        <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
                                             Edit
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -284,6 +288,7 @@ import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
 import Swal from 'sweetalert2'
+import { MoreVerticalIcon } from 'vue-feather-icons'
 
 export default{
     name: 'AllStudentList',
@@ -294,7 +299,8 @@ export default{
         BDropdownItem,
         Treeselect,
         SidebarForm,
-        flatPickr
+        flatPickr,
+        MoreVerticalIcon
     },
     data:()=>{
         return {
@@ -698,4 +704,5 @@ export default{
          padding: 0.72rem 0.5rem !important; 
         vertical-align: middle;
     }
+
 </style>
