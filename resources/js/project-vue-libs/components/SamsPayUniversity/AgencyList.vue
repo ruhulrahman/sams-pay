@@ -37,14 +37,10 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>
-                            Agent List
-
-                        </h3>
-                            <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
-                            <small class="badge badge-pill badge-light-success" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
-                            <small class="badge badge-pill badge-light-danger" v-html="'Inactive  - ' + agencyInactive"></small>
-                        
+                        <h3> Agent List</h3>
+                        <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
+                        <small class="badge badge-pill badge-light-success mr-1" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
+                        <small class="badge badge-pill badge-light-danger" v-html="'Inactive - ' + agencyInactiveListCount"></small>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -503,8 +499,8 @@ export default{
             countryList: [],
             regionData: [],
             agencyListCount: '',
-            agencyInactive: '',
             agencySingUpListCount: '',
+            agencyInactiveListCount: '',
             flag:{
                 show_agent_form:false,
                 show_modal_form:false,
@@ -700,6 +696,18 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getInactiveListCountCount: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_inactive_list_count'));
+                this.agencyInactiveListCount = res.data.list_count
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         getRegionList: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -759,8 +767,6 @@ export default{
                     showConfirmButton: false,
                     timer: 1500
                 })
-
-                ref.getListData();
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error')
@@ -931,6 +937,7 @@ export default{
     mounted: function(){
         this.getListCount();
         this.getListSignUpCount();
+        this.getInactiveListCountCount();
         this.getListData();
         this.getRegionList()
         feather.replace();

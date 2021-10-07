@@ -612,6 +612,14 @@ class AjaxController extends Controller
 				'list_count' => $count
 			]);
 
+		}  else if ($name == "get_agency_inactive_list_count") {
+
+			$count = model('AgentCompany')::where('uni_status_id', 3)->count();
+
+	        return res_msg('Agency inactive list count', 200, [
+				'list_count' => $count
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
