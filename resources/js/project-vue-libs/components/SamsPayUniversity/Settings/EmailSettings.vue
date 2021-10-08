@@ -1,5 +1,5 @@
 <template>
-<section class="component-data-list">
+<section class="component-data-list ">
     <main-layout>
         <!-- BEGIN: Content-->
                 <div class="content-header row">
@@ -56,7 +56,7 @@
                                         <div class="row mt-2">
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label for="body_content"><h4>Email Body Content <span class="text-danger">*</span></h4></label>
+                                                    <label for="body_content"><h4>Email Body <span class="text-danger">*</span></h4></label>
                                                     <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="form.email_settings.body_content" id="body_content" placeholder="Enter email body content"></vue-editor>
                                                 </div>
                                             </div>
@@ -73,15 +73,15 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-12 col-md-6">
+                            <div class="col-sm-12 col-md-6 email_template">
                                 <div class="card">
                                     <div class="card-header">
                                         <h4 class="card-title">Email Preview</h4>
                                     </div>
                                     <div class="card-body wait_me_insert_form">
-                                        <h4 class="mt-3 mb-2" style="color: #571B7E"><b>Hey</b></h4>
+                                        <!-- <h4 class="mt-3 mb-2" style="color: #571B7E"><b>Hey</b></h4>
                                         <h4 class="mb-2"><a href="mailto:demo@gmail.com" style="color: blue" target="_blank">demo@gmail.com</a></h4>
-                                        <h4 class="mb-3" style="color: #571B7E">👋 <b>Please sign up to our system now!</b></h4>
+                                        <h4 class="mb-3" style="color: #571B7E">👋 <b>Please sign up to our system now!</b></h4> -->
 
                                         <p>
                                             <img :src="form.email_settings.image_url" alt="Invitation Email" style="width: 100%">
@@ -229,5 +229,8 @@ export default{
     /* .regional-form-section {
         min-height: 100% !important;
     } */
-
+    .email_template p {
+        padding: 0px !important;
+        line-height: 1rem;
+    }
 </style>
