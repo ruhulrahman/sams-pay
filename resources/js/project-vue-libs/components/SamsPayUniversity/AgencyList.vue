@@ -11,6 +11,9 @@
                 </div>
                 <div class="form-row mt-1">
                     <div class="col-md-3">
+                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
+                    </div>
+                    <div class="col-md-3">
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
@@ -19,13 +22,24 @@
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
                     </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.uni_status_id" :options="treeselectStatusList" id="uni_status_id" placeholder="Select status" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.contact_person" class="form-control" id="contact_person" placeholder="Contact person">
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.supervisor_id" :options="supervisorList" id="supervisor_id" placeholder="Select supervisor" autocomplete="off"/>
+                    </div>
                     <div class="col-md-3">
                         <div class="form-row">
                             <div class="col-md-6">
                                 <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-danger btn-block" @click="clearSearchData()">Clear</button>
+                                <button class="btn btn-outline-danger btn-block" @click="clearSearchData()">Clear</button>
                             </div>
                         </div>
                     </div>
@@ -395,7 +409,8 @@
                                         <mail-icon v-on:click="send_single_mail(item)"  class="font-medium-5 text-secondary"></mail-icon>
                                         <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
                                     </div>
-                                    <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon>
+                                    <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
+                                    <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -462,7 +477,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
-import { FileTextIcon } from 'vue-feather-icons'
+import { ClockIcon } from 'vue-feather-icons'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -477,7 +492,7 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
-        FileTextIcon
+        ClockIcon
         // flatPickr
         
         //SidebarForm
@@ -494,6 +509,8 @@ export default{
             },
             agencyList: [],
             statusList: [],
+            treeselectStatusList: [],
+            supervisorList: [],
             regionList: [],
             regionCountryList: [],
             countryList: [],
@@ -520,6 +537,9 @@ export default{
                 region_id: null,
                 country_id: null,
                 name: '',
+                agent_code: '',
+                contact_person: '',
+                uni_status_id: null,
             },
             list:{
                 agent_statuses:[{
@@ -890,6 +910,30 @@ export default{
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
 
+                this.treeselectStatusList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getSupervisorList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_supervisor_list'));
+                this.supervisorList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -934,6 +978,7 @@ export default{
             }
         })
         this.getStatusList();
+        this.getSupervisorList();
     },
     mounted: function(){
         this.getListCount();
