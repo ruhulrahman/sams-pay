@@ -103,8 +103,24 @@ class AjaxController extends Controller
 				$qb->where('country_id', $req->country_id);
 			}
 
+			if($req->supervisor_id){
+				$qb->where('supervisor_id', $req->supervisor_id);
+			}
+
+			if($req->uni_status_id){
+				$qb->where('uni_status_id', $req->uni_status_id);
+			}
+
+			if($req->agent_code){
+				$qb->where('agent_code', $req->agent_code);
+			}
+
 			if($req->name){
 				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
+
+			if($req->contact_person){
+				$qb->where('contact_person', 'like', '%'.$req->contact_person.'%');
 			}
 
 	        $total_row=(clone $qb)->count();
@@ -629,6 +645,17 @@ class AjaxController extends Controller
 
 	        return res_msg('Agency inactive list count', 200, [
 				'list_count' => $count
+			]);
+
+		} else if ($name == "get_university_supervisor_list") {
+
+			$supervisor = model('User')::where([
+				'user_type' => 'university',
+				'institute_id' => $auth_user->institute_id,
+			])->get();
+
+	        return res_msg('University supervisor list', 200, [
+				'list' => $supervisor
 			]);
 
 		}
