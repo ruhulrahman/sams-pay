@@ -68,11 +68,11 @@
 
 
     </head>
-    <body style="word-spacing:normal;background-color:#eeeeee;">
+    <body style="word-spacing:normal;background-color:#ffffff;">
 
 
       <div
-      style="background-color:#eeeeee;"
+      style="background-color:#ffffff;"
       >
 
       
@@ -102,7 +102,7 @@
 
                   <tr>
                     <td
-                    align="center" style="font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;background-color: #EEEEEE;"
+                    align="center" style="font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;background-color: #ffffff;"
                     >
 
                     <table
@@ -473,7 +473,7 @@
   <div  style="background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;">
 
     <table
-    align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#EEEEEE;width:100%;"
+    align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;"
     >
     <tbody>
       <tr>
