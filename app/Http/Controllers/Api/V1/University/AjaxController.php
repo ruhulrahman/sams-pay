@@ -159,12 +159,22 @@ class AjaxController extends Controller
 			return res_msg('University course level data list', 200, [
 				'list' => $list
 			]);
-		} else if ($name == "get_university_intake_list") {
-			$list = model('UniversityIntake')::with('university')->orderBy('id', 'DESC')->get();
+		}elseif($name=="get_university_intake_list"){
+
+			$list=model('UniversityIntake')::with([
+				'university', 'related_agent_list'
+			])->orderBy(
+				'intake_month', 'DESC'
+			)->get();
+
+			foreach($list as $row){
+				$row->verified_bulk_students=$row->bulk_agent_student()->whereNotNull('verified_at')->count();
+			}
 
 			return res_msg('University intake data list', 200, [
 				'list' => $list
 			]);
+
 		} else if ($name == "delete_intake_data") {
 			$list = model('UniversityIntake')::find($req->id)->delete();
 
