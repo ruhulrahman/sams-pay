@@ -329,7 +329,7 @@
                 >
                 <td  style="padding:4px;vertical-align:middle;">
                   <table
-                  border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#3b5998;border-radius:3px;width:20px;"
+                  border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
                   >
                   <tr>
                     <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
@@ -354,7 +354,7 @@
             >
             <td  style="padding:4px;vertical-align:middle;">
               <table
-              border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#55acee;border-radius:3px;width:20px;"
+              border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
               >
               <tr>
                 <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
@@ -379,7 +379,7 @@
         >
         <td  style="padding:4px;vertical-align:middle;">
           <table
-          border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#3f729b;border-radius:3px;width:20px;"
+          border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
           >
           <tr>
             <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
@@ -404,7 +404,7 @@
         >
         <td  style="padding:4px;vertical-align:middle;">
           <table
-          border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#3f729b;border-radius:3px;width:20px;"
+          border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
           >
           <tr>
             <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
