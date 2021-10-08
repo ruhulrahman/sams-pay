@@ -16,7 +16,7 @@ class AuthController extends Controller{
 
         $validator=\Validator::make($req->all(), [
             'email'=>'required|unique:users',
-            // 'password'=>'required|string|min:8|max:30|required_with:confirm_password|same:confirm_password',
+            'password'=>'required|string|min:8|max:30',
             // 'confirm_password'=>'required|string|min:8|max:30',
             'signup_token'=>'required'
         ]);
@@ -28,32 +28,22 @@ class AuthController extends Controller{
   
         }
 
-        $data = $req->all();
-        $arr =[];
-        $arr['has_validation_error']=FALSE;
-
-        $v_min = Validator::make($data, ['password' => 'min:8']);
-        if ($v_min->fails()) {
-            $errors=$v_min->errors()->all();
-            return response(['msg'=>$errors[0]], 422);
-        }
-
-        $vu = Validator::make($data, ['password' => 'regex:/[A-Z]/']);
+        $vu = Validator::make($req->all(), ['password' => 'regex:/[A-Z]/']);
         if ($vu->fails()) {
             return response(['msg'=> 'Password must be minimum 1 uppercase letter'], 422);
         }
 
-        $vl = Validator::make($data, ['password' => 'regex:/[a-z]/']);
+        $vl = Validator::make($req->all(), ['password' => 'regex:/[a-z]/']);
         if ($vl->fails()) {
             return response(['msg'=> 'Password must be minimum 1 lowercase letter'], 422);
         }
 
-        $vn = Validator::make($data, ['password' => 'regex:/[0-9]/']);
+        $vn = Validator::make($req->all(), ['password' => 'regex:/[0-9]/']);
         if ($vn->fails()) {
             return response(['msg'=> 'Password must be minimum 1 number'], 422);
         }
 
-        $vs = Validator::make($data, ['password' => 'regex:/[@$!%*#?&]/']);
+        $vs = Validator::make($req->all(), ['password' => 'regex:/[@$!%*#?&]/']);
         if ($vs->fails()) {
             return response(['msg'=> 'Password must be minimum 1 special character (@$!%*#?&)'], 422);
         }
