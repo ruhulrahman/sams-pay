@@ -170,8 +170,6 @@ export default{
             },
             intakeCountryList: [],
             listData: [],
-            monthList:[],
-            yearList:[],
             statusList:[]
         };
     },
