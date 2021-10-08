@@ -2,19 +2,22 @@
 
 namespace App\Http\Controllers\Api\V1\Agent;
 
+use Carbon\Carbon;
+use App\Models\User;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Http\Request;
-use App\Models\User;
-use Carbon\Carbon;
+use Illuminate\Support\Facades\Validator;
+use Symfony\Component\Console\Input\Input;
+
 class AuthController extends Controller{
 
     public function signup(Request $req){
 
         $validator=\Validator::make($req->all(), [
             'email'=>'required|unique:users',
-            'password'=>'required|string|min:8|max:30|required_with:confirm_password|same:confirm_password',
-            'confirm_password'=>'required|string|min:8|max:30',
+            'password'=>'required|string|min:8|max:30',
+            // 'confirm_password'=>'required|string|min:8|max:30',
             'signup_token'=>'required'
         ]);
   
@@ -24,6 +27,30 @@ class AuthController extends Controller{
             return response(['msg'=>$errors[0]], 422);
   
         }
+
+        $vu = Validator::make($req->all(), ['password' => 'regex:/[A-Z]/']);
+        if ($vu->fails()) {
+            return response(['msg'=> 'Password must be minimum 1 uppercase letter'], 422);
+        }
+
+        // $vl = Validator::make($req->all(), ['password' => 'regex:/[a-z]/']);
+        // if ($vl->fails()) {
+        //     return response(['msg'=> 'Password must be minimum 1 lowercase letter'], 422);
+        // }
+
+        // $vn = Validator::make($req->all(), ['password' => 'regex:/[0-9]/']);
+        // if ($vn->fails()) {
+        //     return response(['msg'=> 'Password must be minimum 1 number'], 422);
+        // }
+
+        // $vs = Validator::make($req->all(), ['password' => 'regex:/[@$!%*#?&]/']);
+        // if ($vs->fails()) {
+        //     return response(['msg'=> 'Password must be minimum 1 special character (@$!%*#?&)'], 422);
+        // }
+
+        // if($req->password !=$req->confirm_password){
+        //     return response(['msg'=> 'Confirm Password not match'], 422);
+        // }
 
         $agent_invitation=model('AgentInvitation')::where([
             'signup_token'=>$req->signup_token
@@ -36,6 +63,8 @@ class AuthController extends Controller{
         }
 
         $agent_company=$agent_invitation->agent_company;
+        $agent_company->signed_up_at = now()->toDateTimeString();
+        $agent_company->update();
 
         $agent = new User;
         $agent->name = $agent_company->name;
@@ -69,6 +98,62 @@ class AuthController extends Controller{
             'agent_company'=>$agent_company
         ]);
 
+    }
+
+    public function password_validation_check(Request $request){
+
+
+        $data = $request->all();
+        $arr =[];
+        $arr['has_validation_error']=FALSE;
+
+        $v_min = Validator::make($data, ['password' => 'min:8']);
+        if ($v_min->fails()) {
+            $arr['character']= 0;
+        }else{
+            $arr['character']= 1;
+        }
+        $vl = Validator::make($data, ['password' => 'regex:/[a-z]/']);
+        if ($vl->fails()) {
+            $arr['lowercase']= 0;
+        }else{
+            $arr['lowercase']= 1;
+        }
+        $vu = Validator::make($data, ['password' => 'regex:/[A-Z]/']);
+        if ($vu->fails()) {
+            $arr['uppercase']= 0;
+        }else{
+            $arr['uppercase']= 1;
+        }
+        $vn = Validator::make($data, ['password' => 'regex:/[0-9]/']);
+        if ($vn->fails()) {
+            $arr['number']= 0;
+        }else{
+            $arr['number']= 1;
+        }
+        $vs = Validator::make($data, ['password' => 'regex:/[@$!%*#?&]/']);
+        if ($vs->fails()) {
+            $arr['symbol']= 0;
+        }else{
+            $arr['symbol']= 1;
+        }
+
+        if($request->password==$request->confirm_password){
+            $arr['confirm_password']=1;
+        }else{
+            $arr['confirm_password']=0;
+        }
+
+        foreach ($arr as $key=>$value){
+
+            if($value===0){
+                $arr['has_validation_error']=TRUE;
+                break;
+            }
+
+        }
+
+        return $arr;
     }
 
     public function login(Request $req){

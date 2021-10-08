@@ -604,7 +604,7 @@ class AjaxController extends Controller
 
 			$statuses = model('Status')::whereHas('group', function($q)use($req){
 				$q->where(['active' => 1, 'code' =>$req->group_code]);
-			})->where(['active' => 1])->get();
+			})->where(['active' => 1])->orderBy('serial')->get();
 
 			if(empty($statuses)){
 				return res_msg('Group code not found.', 403);

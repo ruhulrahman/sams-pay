@@ -425,6 +425,7 @@ export default{
 
 			let ref=this;
 			localStorage.clear();
+            localStorage.removeItem('api_token')
 			ref.$router.push('/');
 
 		},

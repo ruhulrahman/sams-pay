@@ -291,12 +291,10 @@
                                 <th width="75px">Account Manager</th>
                                 <th>Business Name</th>
                                 <th>Banner code</th>
-                                <!-- <th>Contact Info</th> -->
                                 <th>Key Contact</th>
-                                <!-- <th>Enrolled</th> -->
                                 <th class="text-center">Agreement Expiry</th>
-                                <th>Email Invitation</th>
-                                <th>Signed Up</th>
+                                <th>Registered</th>
+                                <th>Requested</th>
                                 <th>Status</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -314,7 +312,7 @@
                                             <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
                                             <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
                                             <div class="avatar bg-light-primary mr-1">
-                                                <span class="avatar-content" v-html="avatarText(item.supervisor.user.name)"></span>
+                                                <small class="avatar-content" v-html="avatarText(item.supervisor.user.name)"></small>
                                             </div>
                                         </div>
                                     </div>
@@ -334,14 +332,14 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <span class="user_name text-truncate text-primary" data-toggle="modal" data-target="#modals-show-student">
-                                                <span class="font-weight-bold" v-html="item.name"></span>
-                                            </span>
+                                            <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                                <small class="font-weight-bold" v-html="item.name"></small>
+                                            </small>
                                             <small class="emp_post text-muted">
                                                 <!-- <span v-html="item.country.name"></span>   -->
                                                 <!-- ★
                                                 <span class="badge badge-pill badge-light-warning mr-1">A54320</span> -->
-                                                <span class="d-block" v-html="item.email"></span>
+                                                <small class="d-block" v-html="item.email"></small>
                                             </small>
                                         </div>
                                     </div>
@@ -356,29 +354,25 @@
                                     <small v-html="item.agent_code"></small>
                                 </td>
                                 <td>
-                                    <span class="d-block" v-html="item.contact_person"></span>
-                                    <span class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></span>
+                                    <small class="d-block" v-html="item.contact_person"></small>
+                                    <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small>
                                 </td>
                                 <td class="text-center">
-                                    <span class="emp_post text-muted agreement_expiry">
-                                        <span v-if="item.agreement_expiry" v-html="dDate(item.agreement_expiry)"></span>
-                                        <span v-else>-</span>
-                                    </span>                                       
+                                    <small class="emp_post text-muted agreement_expiry">
+                                        <small v-if="item.agreement_expiry" v-html="dDate(item.agreement_expiry)"></small>
+                                        <small v-else>-</small>
+                                    </small>                                       
                                 </td>
-                                <!-- <td class="text-center">0</td> -->
-                                <td>
+                                <td class="text-center">
+                                    <!-- <span v-if="item.signed_up" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
+                                    <span v-else>-</span> -->
+                                    <small v-if="item.signed_up_at" v-html="dDate(item.signed_up_at)"></small>
+                                    <small v-else>-</small>
+                                </td>
+                                <td class="text-center">
                                     <div v-if="item.last_invitation">
-                                        <!-- <span class="badge badge-pill badge-light-success" v-html="'Yes'"></span><br/> -->
-                                        <span class="text-muted" v-html="dDate(item.last_invitation.created_at)"></span>
-                                        <!-- <span class="badge badge-pill badge-light-info ml-1"  v-html="item.count_invitation"></span> -->
+                                        <small v-html="dDate(item.last_invitation.created_at)"></small>
                                     </div>
-                                    <!-- <div v-else>
-                                        <span class="badge badge-pill badge-light-danger" v-html="'No'"></span><br/>
-                                    </div> -->
-                                </td>
-                                <td class="text-center">
-                                    <span v-if="item.signed_up" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
-                                    <span v-else>-</span>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">
@@ -410,7 +404,7 @@
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     
                                     <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending'">
-                                        <mail-icon v-on:click="send_single_mail(item)"  class="font-medium-5 text-secondary"></mail-icon>
+                                        <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon>
                                         <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
@@ -784,6 +778,7 @@ export default{
 
                 ref.form.send_invitation.checked_all=false;
                 ref.form.send_invitation.agent_ids=[];
+                this.getListData();
                 // ref.alert(res.msg);
                 Swal.fire({
                     position: 'top-center',
