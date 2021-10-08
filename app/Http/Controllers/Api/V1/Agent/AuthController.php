@@ -36,6 +36,8 @@ class AuthController extends Controller{
         }
 
         $agent_company=$agent_invitation->agent_company;
+        $agent_company->signed_up_at = now()->toDateTimeString();
+        $agent_company->update();
 
         $agent = new User;
         $agent->name = $agent_company->name;
