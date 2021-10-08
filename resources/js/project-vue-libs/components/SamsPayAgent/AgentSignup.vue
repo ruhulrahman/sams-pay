@@ -41,7 +41,7 @@
                                             <label>Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password" @keyup="password_validation_check()"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password" v-on:keyup="agent_signup()"/>
                                         </div>
                                     </div>                                    
                                     <div class="form-group">
@@ -49,7 +49,7 @@
                                             <label>Confirm Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password" @keyup="password_validation_check()"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password" v-on:keyup="agent_signup()"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
