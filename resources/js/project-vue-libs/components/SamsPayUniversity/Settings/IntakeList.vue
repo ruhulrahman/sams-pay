@@ -20,15 +20,17 @@
                 </div>
             </div>
             <div class="card-body p-0">
-                <div class="table-responsive">
+                <div class="table-responsive intake-list-table">
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>Serial No.</th>
+                                <th>SL</th>
                                 <th>Intake</th>
-                                <th>Start Date</th>
-                                <th>End Date</th>
-                                <th>Status</th>
+                                <th>Gateway Open</th>
+                                <th>Deadline</th>
+                                <th class="text-center">Total Agents</th>
+                                <th class="text-center">Auto Verified</th>
+                                <th class="text-center">Status</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -38,7 +40,9 @@
                                 <td v-html="dMonth(item.intake_month)"></td>
                                 <td v-html="dDate(item.start_date)"></td>
                                 <td v-html="dDate(item.end_date)"></td>
-                                <td>
+                                <td class="total-agents text-center" v-html="item.related_agent_list.length"></td>
+                                <td class="auto-verified text-center" v-html="item.verified_bulk_students"></td>
+                                <td class="text-center">
                                     <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
                                 </td>
                                 <td>
@@ -54,7 +58,7 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <td colspan="4" class="text-danger text-center">Data not found!</td>
+                                <td colspan="8" class="text-danger text-center">Data not found!</td>
                             </tr>
                         </tbody>
                     </table>
@@ -165,7 +169,10 @@ export default{
                 }        
             },
             intakeCountryList: [],
-            listData: []
+            listData: [],
+            monthList:[],
+            yearList:[],
+            statusList:[]
         };
     },
     computed: {
@@ -222,7 +229,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                ref.wait_me('.wait_me_list_data');
+                ref.wait_me('.intake-list-table');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
                 this.listData = res.data.list.map(item => {
                     const data = { icon: 'edit' }
@@ -243,7 +250,7 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
+                ref.wait_me('.intake-list-table', 'hide');
             }
         },
         getStatusList: async function () {

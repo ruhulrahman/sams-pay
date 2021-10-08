@@ -159,12 +159,22 @@ class AjaxController extends Controller
 			return res_msg('University course level data list', 200, [
 				'list' => $list
 			]);
-		} else if ($name == "get_university_intake_list") {
-			$list = model('UniversityIntake')::with('university')->orderBy('id', 'DESC')->get();
+		}elseif($name=="get_university_intake_list"){
+
+			$list=model('UniversityIntake')::with([
+				'university', 'related_agent_list'
+			])->orderBy(
+				'intake_month', 'DESC'
+			)->get();
+
+			foreach($list as $row){
+				$row->verified_bulk_students=$row->bulk_agent_student()->whereNotNull('verified_at')->count();
+			}
 
 			return res_msg('University intake data list', 200, [
 				'list' => $list
 			]);
+
 		} else if ($name == "delete_intake_data") {
 			$list = model('UniversityIntake')::find($req->id)->delete();
 
@@ -807,7 +817,7 @@ class AjaxController extends Controller
 				'agents' => 'required|array',
 				'agents.*.country_id' => 'required',
 				'agents.*.name' => 'required',
-				'agents.*.email' => 'required|email',
+				'agents.*.email' => 'required|email|unique:users,email',
 				//'agents.*.agent_mobile' => 'required|numeric',
 				'agents.*.contact_person' => 'required',
 				'agents.*.contact_number' => 'required|numeric',
@@ -824,6 +834,7 @@ class AjaxController extends Controller
 				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
 				'agents.*.contact_email.required' => 'Please enter key contact email address.',
 				'agents.*.contact_email.email' => 'Please enter key a valid contact email address.',
+				'agents.*.email.unique'=>'Found duplicate email address in submitted form.'
 			]);
 
 			if ($validator->fails()) {
@@ -834,13 +845,13 @@ class AjaxController extends Controller
 
 			$agent_company_ids = [];
 
-			$total_rows_save = 0;
+			//$total_rows_save = 0;
 			foreach ($req->agents as $agent) {
 
-				$agent_email_match = model('AgentCompany')::where('email', $agent['email'])->first();
+				/* $agent_email_match = model('AgentCompany')::where('email', $agent['email'])->first(); */
 					
-				if(empty($agent_email_match)){
-					++$total_rows_save;
+				//if(empty($agent_email_match)){
+					//++$total_rows_save;
 					// $country = model('Country')::find($agent['country_id']);
 					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
 					$supervisor ='';
@@ -891,7 +902,7 @@ class AjaxController extends Controller
 					
 					$agent_company->save();
 					array_push($agent_company_ids, $agent_company->id);
-				}
+				//}
 			}
 			
 			$auth_uni->agent_companies()->attach($agent_company_ids);
@@ -904,7 +915,7 @@ class AjaxController extends Controller
 				'user'=>$auth_user,
 			]); */
 
-			return res_msg($total_rows_save.' Agents added successfully!');
+			return res_msg(count($total_rows_save).' Agents added successfully!');
 
 		} else if ($name == "mulitiple_agent_file_upload") {
 
