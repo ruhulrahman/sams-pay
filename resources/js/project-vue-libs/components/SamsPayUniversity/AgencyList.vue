@@ -391,7 +391,7 @@
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" class="ml-1"></file-text-icon> -->
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     
-                                    <div class="position-relative d-inline-block">
+                                    <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending'">
                                         <mail-icon v-on:click="send_single_mail(item)"  class="font-medium-5 text-secondary"></mail-icon>
                                         <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
                                     </div>
@@ -590,6 +590,7 @@ export default{
                     return item
                 }
             });
+            console.log('row', row)
 
             if (!status) {
                 return 'Loading ...'
