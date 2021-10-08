@@ -104,28 +104,16 @@ export default{
         };
     },
     methods:{
-        password_validation_check: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-
-            try{
-                var res = await jq.post(ref.url('api/v1/agent/auth/password_validation_check'), ref.form.agent);
-                ref.alert(res.msg);
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         agent_signup: async function () {
 
             var ref=this;
             var jq=ref.jq();
 
             if (!ref.form.agent.agree_check) {
-                this.invalid_token = 'Please make sure have agreed to privacy policy & terms';
+                // this.invalid_token = 'Please make sure have agreed to privacy policy & terms';
+                ref.alert('Please make sure have agreed to privacy policy & terms');
             } else {
-                this.invalid_token = '';
+                // this.invalid_token = '';
 
                 try{
                     ref.wait_me('.add_region_form');

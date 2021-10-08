@@ -100,62 +100,6 @@ class AuthController extends Controller{
 
     }
 
-    public function password_validation_check(Request $request){
-
-
-        $data = $request->all();
-        $arr =[];
-        $arr['has_validation_error']=FALSE;
-
-        $v_min = Validator::make($data, ['password' => 'min:8']);
-        if ($v_min->fails()) {
-            $arr['character']= 0;
-        }else{
-            $arr['character']= 1;
-        }
-        $vl = Validator::make($data, ['password' => 'regex:/[a-z]/']);
-        if ($vl->fails()) {
-            $arr['lowercase']= 0;
-        }else{
-            $arr['lowercase']= 1;
-        }
-        $vu = Validator::make($data, ['password' => 'regex:/[A-Z]/']);
-        if ($vu->fails()) {
-            $arr['uppercase']= 0;
-        }else{
-            $arr['uppercase']= 1;
-        }
-        $vn = Validator::make($data, ['password' => 'regex:/[0-9]/']);
-        if ($vn->fails()) {
-            $arr['number']= 0;
-        }else{
-            $arr['number']= 1;
-        }
-        $vs = Validator::make($data, ['password' => 'regex:/[@$!%*#?&]/']);
-        if ($vs->fails()) {
-            $arr['symbol']= 0;
-        }else{
-            $arr['symbol']= 1;
-        }
-
-        if($request->password==$request->confirm_password){
-            $arr['confirm_password']=1;
-        }else{
-            $arr['confirm_password']=0;
-        }
-
-        foreach ($arr as $key=>$value){
-
-            if($value===0){
-                $arr['has_validation_error']=TRUE;
-                break;
-            }
-
-        }
-
-        return $arr;
-    }
-
     public function login(Request $req){
 
         $validator=\Validator::make($req->all(), [
