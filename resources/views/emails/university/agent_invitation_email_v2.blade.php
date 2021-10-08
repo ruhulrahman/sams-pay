@@ -334,7 +334,7 @@
                   <tr>
                     <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
                       <a href="https://www.facebook.com/official.uclan" target="_blank">
-                        <img height="20" :src="url('static/univesity/f.png')" style="border-radius:3px;display:block;" width="20"/>
+                        <img height="20" src="{{ url('static/univesity/f.png') }}" style="border-radius:3px;display:block;" width="20"/>
                       </a>
                     </td>
                   </tr>
@@ -359,7 +359,7 @@
               <tr>
                 <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
                   <a href="https://twitter.com/uclan" target="_blank">
-                    <img height="20" :src="url('static/univesity/t.png')" style="border-radius:3px;display:block;" width="20"/>
+                    <img height="20" src="{{ url('static/univesity/t.png') }}" style="border-radius:3px;display:block;" width="20"/>
                   </a>
                 </td>
               </tr>
@@ -384,7 +384,7 @@
           <tr>
             <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
               <a href="https://www.instagram.com/uclanuni/" target="_blank">
-                <img height="20" :src="url('static/univesity/i.png')" style="border-radius:3px;display:block;" width="20"/>
+                <img height="20" src="{{ url('static/univesity/i.png') }}" style="border-radius:3px;display:block;" width="20"/>
               </a>
             </td>
           </tr>
@@ -409,7 +409,7 @@
           <tr>
             <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
               <a href="https://www.youtube.com/user/uclanvideo" target="_blank">
-                <img height="20" :src="url('static/univesity/y.png')" style="border-radius:3px;display:block;" width="20"/>
+                <img height="20" src="{{ url('static/univesity/y.png') }}" style="border-radius:3px;display:block;" width="20"/>
               </a>
             </td>
           </tr>
