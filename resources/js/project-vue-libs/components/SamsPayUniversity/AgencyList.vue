@@ -290,6 +290,7 @@
                             <tr>
                                 <th width="75px">Account Manager</th>
                                 <th>Business Name</th>
+                                <th>Banner code</th>
                                 <!-- <th>Contact Info</th> -->
                                 <th>Key Contact</th>
                                 <!-- <th>Enrolled</th> -->
@@ -351,6 +352,9 @@
                                     <span class="d-block" v-html="item.email"></span>
                                     <span v-if="item.agent_mobile" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td> -->
+                                <td>
+                                    <small v-html="item.agent_code"></small>
+                                </td>
                                 <td>
                                     <span class="d-block" v-html="item.contact_person"></span>
                                     <span class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></span>
