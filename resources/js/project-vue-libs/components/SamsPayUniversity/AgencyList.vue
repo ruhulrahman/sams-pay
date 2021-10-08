@@ -778,6 +778,7 @@ export default{
 
                 ref.form.send_invitation.checked_all=false;
                 ref.form.send_invitation.agent_ids=[];
+                this.getListData();
                 // ref.alert(res.msg);
                 Swal.fire({
                     position: 'top-center',

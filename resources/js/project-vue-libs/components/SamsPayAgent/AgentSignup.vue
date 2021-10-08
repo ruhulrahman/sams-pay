@@ -41,7 +41,7 @@
                                             <label>Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password" @keyup="password_validation_check()"/>
                                         </div>
                                     </div>                                    
                                     <div class="form-group">
@@ -49,7 +49,7 @@
                                             <label>Confirm Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password" @keyup="password_validation_check()"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -104,6 +104,19 @@ export default{
         };
     },
     methods:{
+        password_validation_check: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try{
+                var res = await jq.post(ref.url('api/v1/agent/auth/password_validation_check'), ref.form.agent);
+                ref.alert(res.msg);
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         agent_signup: async function () {
 
             var ref=this;
