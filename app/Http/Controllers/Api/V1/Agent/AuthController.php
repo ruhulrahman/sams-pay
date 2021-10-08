@@ -114,9 +114,14 @@ class AuthController extends Controller{
 
         $AgentInvitation = model('AgentInvitation')::with('agent_company')->where('signup_token', $req->signup_token)->first();
 
-        if ($AgentInvitation) {
+        $user_signed_up=model('User')::where([
+            'email'=>cn($AgentInvitation, 'agent_company.email', NULL)
+        ])->exists();
+
+        if($AgentInvitation){
             return res_msg('Signup token verified successfully', 201, [
-                'data' => $AgentInvitation
+                'agent_invit'=>$AgentInvitation,
+                'user_signed_up'=>$user_signed_up
             ]);
         }else{
             return res_msg('Signup token not found', 403);

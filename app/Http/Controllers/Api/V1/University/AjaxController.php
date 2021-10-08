@@ -896,13 +896,13 @@ class AjaxController extends Controller
 			
 			$auth_uni->agent_companies()->attach($agent_company_ids);
 
-			act_log([
+			/* act_log([
 				'code'=>'agent_added',
 				'model'=>$agent_company,
 				'action'=>'Add',
 				'subject'=> $total_rows_save.' Agents added successfully!.',
 				'user'=>$auth_user,
-			]);
+			]); */
 
 			return res_msg($total_rows_save.' Agents added successfully!');
 
