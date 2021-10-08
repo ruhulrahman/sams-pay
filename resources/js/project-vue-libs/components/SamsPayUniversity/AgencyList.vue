@@ -39,7 +39,7 @@
                                 <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-danger btn-block" @click="clearSearchData()">Clear</button>
+                                <button class="btn btn-outline-danger btn-block" @click="clearSearchData()">Clear</button>
                             </div>
                         </div>
                     </div>
@@ -409,7 +409,8 @@
                                         <mail-icon v-on:click="send_single_mail(item)"  class="font-medium-5 text-secondary"></mail-icon>
                                         <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
                                     </div>
-                                    <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon>
+                                    <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
+                                    <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -476,7 +477,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
-import { FileTextIcon } from 'vue-feather-icons'
+import { ClockIcon } from 'vue-feather-icons'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -491,7 +492,7 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
-        FileTextIcon
+        ClockIcon
         // flatPickr
         
         //SidebarForm
