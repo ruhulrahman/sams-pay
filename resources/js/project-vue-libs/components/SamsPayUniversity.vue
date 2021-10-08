@@ -179,7 +179,7 @@ export default {
 .form-control:focus {
     color: #6e6b7b;
     background-color: #fff;
-    border-color: rgb(189, 23, 33) !important;
+    border-color: rgb(4, 126, 175) !important;
     outline: 0;
     box-shadow: 0 3px 10px 0 rgb(34 41 47 / 10%);
 }
@@ -190,7 +190,7 @@ export default {
     border-radius: 4px !important;
 }
 .page-item.active .page-link {
-    background-color: rgba(189, 23, 33) !important;
+    background-color: rgb(4, 126, 175) !important;
 }
 .horizontal-menu .header-navbar.navbar-horizontal .nav-link.dropdown-toggle::after {
   left: 0.4rem;
