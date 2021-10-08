@@ -25,7 +25,7 @@ import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
-import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
+// import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 
@@ -129,11 +129,11 @@ export default [
       component: UniversitySignup,
       name: 'UniversitySignup'
     },
-    {
-      path: '/agency-wise-bulk-students/:id',
-      component: AgencyWiseBulkStudent,
-      name: 'AgencyWiseBulkStudent'
-    },
+    // {
+    //   path: '/agency-wise-bulk-students/:id',
+    //   component: AgencyWiseBulkStudent,
+    //   name: 'AgencyWiseBulkStudent'
+    // },
     {
       path: '/forgot-password',
       component: ForgotPassword,

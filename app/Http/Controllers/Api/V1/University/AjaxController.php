@@ -538,7 +538,7 @@ class AjaxController extends Controller
 			$as_submitted_status=get_status('as_submission_submitted');
 
 			$qb = model('AgentStudent')::with(
-				'intake', 'added_by'
+				'intake', 'added_by', 'country','course_level_data', 'submission_status'
 			)->where([
 				'intake_id'=>$agentStudentList->intake_id,
 				'submission_status_id'=>$as_submitted_status->id
@@ -546,6 +546,18 @@ class AjaxController extends Controller
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();
+
+			foreach($list as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				
+			}
 
 			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
 		} else if ($name == "get_unverified_bulk_agent_student_list") {
@@ -564,7 +576,7 @@ class AjaxController extends Controller
 			$as_submitted_status=get_status('as_submission_submitted');
 
 			$qb = model('AgentStudent')::with(
-				'intake', 'added_by'
+				'intake', 'added_by', 'country','course_level_data', 'submission_status'
 			)->where([
 				'intake_id'=>$agentStudentList->intake_id,
 				'submission_status_id'=>$as_submitted_status->id
@@ -572,6 +584,18 @@ class AjaxController extends Controller
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();
+
+			foreach($list as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				
+			}
 
 			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
 		} else if ($name == "get_email_settings_data") {
