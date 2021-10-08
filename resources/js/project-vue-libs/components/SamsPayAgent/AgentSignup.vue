@@ -159,8 +159,15 @@ export default{
                 ref.wait_me('.wait_me');
                 const params = Object.assign({}, { signup_token: this.$route.params.signup_token })
                 const res = await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
-                console.log('res', res)
-                ref.form.agent.email = res.data.data.agent_company.email;
+                //console.log('res', res)
+                ref.form.agent.email = res.data.agent_invit.agent_company.email;
+                var user_signed_up=res.data.user_signed_up;
+
+                if(user_signed_up){
+                    ref.alert('This email address already registered. Please login by using your registered password.', 'info', ()=>{
+                        ref.$router.push({name: 'Login'});
+                    });
+                }
 
             }catch(err){
                 this.invalid_token=ref.err_msg(err);
