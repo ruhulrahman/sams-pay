@@ -41,7 +41,9 @@
                                 <td v-html="dDate(item.start_date)"></td>
                                 <td v-html="dDate(item.end_date)"></td>
                                 <td class="total-agents text-center" v-html="item.related_agent_list.length"></td>
-                                <td class="auto-verified text-center" v-html="item.verified_bulk_students"></td>
+                                <td class="auto-verified text-center">
+                                    <span v-html="item.verified_bulk_students"></span>/<span v-html="item.unverified_bulk_students"></span>
+                                </td>
                                 <td class="text-center">
                                     <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
                                 </td>

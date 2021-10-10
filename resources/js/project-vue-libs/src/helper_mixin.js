@@ -291,5 +291,8 @@ export default {
             }
 
 		},
+		random_number:function(limit=10){
+			return Math.floor(Math.random() * (limit+1));
+		}
 	} //End of method
 }

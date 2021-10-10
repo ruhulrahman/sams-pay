@@ -167,8 +167,11 @@ class AjaxController extends Controller
 				'intake_month', 'DESC'
 			)->get();
 
+			$as_submitted_status=get_status('as_submission_submitted');
+
 			foreach($list as $row){
-				$row->verified_bulk_students=$row->bulk_agent_student()->whereNotNull('verified_at')->count();
+				$row->verified_bulk_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count();
+				$row->unverified_bulk_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count();
 			}
 
 			return res_msg('University intake data list', 200, [
@@ -281,12 +284,15 @@ class AjaxController extends Controller
 	                'bulk_verification_status_name'=> $row->verification_status ? $row->verification_status->name : '',
 	                'bulk_verification_status_data'=> $row->verification_status ? $row->verification_status->data : '',
 	                'bulk_verification_status_code'=> $row->verification_status ? $row->verification_status->code : '',
-	                'verified_bulk_student'=> model('BulkAgentStudent')::where(['intake_id' => $row->id])->whereNotNull('verified_at')->count(),
-	                'unverified_bulk_student'=> model('BulkAgentStudent')::where(['intake_id' => $row->id])->whereNull('verified_at')->count(),
+	                'verified_bulk_student'=>$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count(),
+	                'unverified_bulk_student'=>$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count(),
 	                // 'related_agents'=> cn($row, 'university.agent_companies', NULL),
 					'verification_status'=>$row->verification_status,
 	                'related_agents'=> $related_agents,
 	                'related_students'=> $related_students,
+					'verified_at'=>act_logs(
+						$row, 'act_log_bulk_as_verified'
+					)->first()
 	            ]);
 
 	        }
@@ -629,6 +635,25 @@ class AjaxController extends Controller
 
 	        return res_msg('Agency inactive list count', 200, [
 				'list_count' => $count
+			]);
+
+		}elseif($name=="get_uni_intake_info"){
+
+			$intake=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id,
+				'id'=>$req->intake_id
+			])->first();
+
+			$as_submitted_status=get_status('as_submission_submitted');
+			
+			$total_agents = model('AgentStudentList')::where([
+				'intake_id' => $intake->id
+			])->count();
+
+			return res_msg('Universities intake infromation', 200, [
+				'intake'=>$intake,
+				'total_agents'=>$total_agents,
+				'total_students'=>$intake->students()->where('submission_status_id', $as_submitted_status->id)->count()
 			]);
 
 		}
@@ -2045,6 +2070,14 @@ class AjaxController extends Controller
 				'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
+
+			act_log([
+				'code'=>'act_log_bulk_as_verified',
+				'model'=>$universityIntake,
+				'action'=>'Update',
+				'subject'=>"Intake bulk student verified.",
+				'user'=>$auth_user
+			]);
 			
 			return res_msg('Bulk agent student verfication done successfully!', 201);
 
@@ -2160,7 +2193,7 @@ class AjaxController extends Controller
 
 			$as=model('AgentStudent')::where([
 				'submission_status_id'=>$as_submitted_status->id
-			])->first($req->id);
+			])->find($req->id);
 
 			$bas=model('BulkAgentStudent')::where([
 				'uni_ref_no'=>$as->uni_ref_no,

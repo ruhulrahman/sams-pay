@@ -15,70 +15,70 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>#</th>
+                                <th>SL</th>
                                 <th>Intake</th>
-                                <th>Action</th>
-                                <th class="text-center">
-                                    Agency                                    
-                                </th>
+                                <th class="text-center">Agent</th>
                                 <th>Student</th>
-                                <!-- <th>Tution Fees</th>
-                                <th>Commission</th> -->
-                                <!-- <th>Starts</th>
-                                <th>Deadline</th> -->
-                                <th>
-                                    Timeline
+                                <th class="text-center">
+                                    Auto Verified                                    
                                 </th>
+                                <th>Dispute Req</th>
+                                <th>Timeline</th>
                                 <th>Status</th>
-                                <th> V. Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
+
                                 <td v-html="index + pagination.slOffset"></td>
-                                <td @click="gotoIntakeWiseAgentListPage(item)">
-                                    <span class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
-                                    <div class="d-inline" v-if="item.bulk_verification_status_code == 'bulk_student_verified'">
-                                        <span class="badge badge-pill badge-light-success" v-html="item.verified_bulk_student"></span>
-                                        <span class="badge badge-pill badge-light-warning" v-html="(item.related_students - item.verified_bulk_student)"></span>
-                                    </div>
+
+                                <td class="intake" @click="gotoIntakeWiseAgentListPage(item)">
+                                    <h4>
+                                    <span class="badge badge-pill badge-info" v-html="item.intake_name"></span>
+                                    </h4>
                                 </td>
-                                <td>                                    
+
+                                <td class="text-center agent">                                  
+                                    <span class="d-block" v-show="item.related_agents" v-html="item.related_agents"></span>
+                                    <span class="text-danger" v-html="random_number()"></span>
+                                </td>
+
+                                <td class="text-center students">
+                                    <span class="d-block" v-show="item.related_students" v-html="item.related_students"></span>  
+                                    <span class="text-danger" v-html="random_number()"></span>             
+                                </td>
+
+                                <td class="text-center auto-verified">
+                                    <span v-html="item.verified_bulk_student"></span>/<span v-html="item.unverified_bulk_student"></span>
+                                </td>
+                                <td class="text-center" v-html="random_number()">
+                                    
+                                </td>
+                                <td class="timeline">
+                                    <span class="d-block" v-html="dDate(item.start)"></span>
+                                    <span class="d-block" v-html="dDate(item.deadline)"></span>
+                                </td>
+                                <td class="status">
+                                    <span :class="'badge badge-pill badge-light-' + item.intake_status.color" v-html="item.intake_status.name"></span>
+                                </td>
+                                <!-- <td>
+                                    <span :class="'badge badge-pill badge-light-' + verification_status_color(item)" v-html="cn(item, 'verification_status.name', 'N/A')"></span>
+                                </td> -->
+                                <td>
                                     <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="badge badge-info mr-1" v-on:click="goto_bulk_import(item)">
                                         <upload-icon size="1.5x" class="custom-class"></upload-icon> Import
                                     </span>
+                                    
                                     <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="badge badge-warning mr-1" v-on:click="verify_bulk_students(item)">
                                         <user-check-icon size="1.5x" class="custom-class"></user-check-icon> Verify
                                     </span>
 
-                                    <span v-on:click="gotoIntakeWiseAgentListPage(item)" class="badge badge-light-info">
-                                        <list-icon size="1.5x" class="custom-class"></list-icon>
-                                        Agent List
-                                    </span>
-                                </td>
-                                <td class="text-center">
-                                    <span v-show="item.related_agents" v-html="item.related_agents"></span>                   
-                                </td>
-                                <td class="text-center">
-                                    <span v-show="item.related_students" v-html="item.related_students"></span>
-                                </td>
-                                <!-- <td v-html="item.tuition_fees"></td>
-                                <td v-html="item.commission"></td> -->
-                                <!-- <td v-html="dDate(item.start)"></td>
-                                <td v-html="dDate(item.deadline)"></td> -->
-                                <td>
-                                    <span v-html="dDate(item.start)"></span> To <span v-html="dDate(item.deadline)"></span>
-                                </td>
-                                <td>
-                                    <span :class="'badge badge-pill badge-light-' + item.intake_status.color" v-html="item.intake_status.name"></span>
-                                </td>
-                                <td>
-                                    <span :class="'badge badge-pill badge-light-' + verification_status_color(item)" v-html="cn(item, 'verification_status.name', 'N/A')"></span>
-                                    <!-- <b-dropdown size="sm" :text="verification_status_name(item)" :variant="'outline-' + verification_status_color(item)">
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in bv_status" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
-                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
-                                        </b-dropdown-item>
-                                    </b-dropdown> -->
+                                    <div v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'">
+                                        <span class="d-block">Auto Verified</span>
+                                        <span v-if="item.verified_at" class="d-block" v-html="dDate(item.verified_at.created_at)"></span>
+                                    </div>
+
                                 </td>
                             </tr>
                         </tbody>
@@ -118,7 +118,7 @@ import feather from 'feather-icons';
 import { BPagination } from 'bootstrap-vue';
 // import { BPagination } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
-import { UploadIcon, UserCheckIcon, ListIcon } from 'vue-feather-icons'
+import { UploadIcon, UserCheckIcon } from 'vue-feather-icons'
 
 // import { BModal } from 'bootstrap-vue';
 
@@ -130,8 +130,7 @@ export default{
         //BDropdown,
         //BDropdownItem,
         UploadIcon,
-        UserCheckIcon,
-        ListIcon
+        UserCheckIcon
     },
     data:()=>{
         return {

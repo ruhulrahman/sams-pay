@@ -6,7 +6,15 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Intake wise Agents</h3>
+                        <h3>
+                            Intake wise Agents
+                            <small class="ml-1">
+                                <strong>
+                                <span v-html="info.intake.name"></span>
+                                (<span v-html="info.total_agents"></span>/<span v-html="info.total_students"></span>)
+                                </strong>
+                            </small>
+                        </h3>
                     </div>
                 </div>
             </div>
@@ -15,29 +23,39 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="2%">#</th>
-                                <th width="26%">Agency</th>
-                                <th width="20%">Students</th>
-                                <th width="17%">Tution Fees/Commission</th>
-                                <th width="6%">Accepted</th>
-                                <th width="2%">
+                                <th>SL</th>
+                                <th>List Ref</th>
+                                <th>Business Name &#38; Banner ID</th>
+                                <th>Total Students</th>
+                                <th class="text-center">Auto Verified</th>
+                                <th>Dispute</th>
+                                <th>Summary</th>
+                                <th>Projected Comm</th>
+                                <th>Submission &amp; Accepted Date</th>
+                                <th>Account Manager</th>
+                                <!-- <th>Accepted</th>
+                                <th>
                                     <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.send_invitation.checked_all" v-on:change="check_all_invitaion(true)">
                                         <label class="custom-control-label" for="check-all-invitation"></label>
                                     </div>
                                 </th>
-                                <th width="15%">Action</th>
+                                <th width="15%">Action</th> -->
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
-                                <td>
-                                    <div class="d-flex justify-content-left align-items-center"  @click="gotoAgentWiseStudentListPage(item)">
+                                <td class="list-ref">
+                                    <span class="badge badge-light-info"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
+                                </td>
+                                <td class="business-name-and-banner-id">
+
+                                    <span class="d-block" v-html="item.agent_name"></span>
+                                    <span v-html="item.agent_code"></span>
+
+                                    <!-- <div class="d-flex justify-content-left align-items-center"  @click="gotoAgentWiseStudentListPage(item)">
                                         <div class="avatar-wrapper">
-                                            <!-- <div class="avatar  mr-1">
-                                                <img :src="item.accepted_user_image" alt="Avatar" height="32" width="32">
-                                            </div> -->
                                             <b-avatar variant="primary" :text="avatarText(item.agent_name)"></b-avatar>
                                         </div>
                                         <div class="d-flex flex-column">
@@ -47,23 +65,17 @@
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
                                                 <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
-                                                <!-- <span style="font-size: 13px" title="Submitted date" v-show="item.student_total" v-html="item.student_total"></span> -->
-                                                <!-- <span style="font-size: 13px" title="Submitted date" v-if="isValidDate(item.submission_date)">Invalid Date</span> -->
                                                 <span style="font-size: 13px" title="Submitted date" v-if="item.submission_date"  v-html="dDate(item.submission_date)"></span>
                                             </small>
                                         </div>
-                                    </div>
+                                    </div> -->
+                                    
                                 </td>
 
-                                <td>
-                                    <div v-if="item.accepted_date">
-                                        <span class="badge badge-pill badge-light-success">
-                                            <span v-html="item.verified_students"></span> Verified
-                                        </span>
-                                        <span class="badge badge-pill badge-light-warning">
-                                            <span v-html="item.unverified_students"></span> Unverified
-                                        </span>
-                                    </div>
+                                <td class="text-center total-students" v-html="item.student_total"></td>
+
+                                <td class="text-center auto-verified">
+                                    <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
                                 </td>
 
                                 <!-- <td>
@@ -72,7 +84,17 @@
                                     <small class="text-info" v-html="item.student_total_partially_paid + ' Partially Paid'"></small>, 
                                     <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
                                 </td> -->
+                                <td class="text-center dispute" v-html="random_number()"></td>
+
+                                <td class="Summary">12, 8, 1</td>
+                                <td class="projected-comm">
+                                    &#163;<span v-html="random_number(15000)"></span>
+                                </td>
                                 <td>
+                                    <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span>                                    
+                                </td>
+                                <td></td>
+                                <!-- <td>
                                     <span class="text-truncate align-middle" v-html="'£ ' + item.student_fees"></span><br>
                                     <small class="emp_post text-muted text-truncate align-middle" v-html="'£ ' + item.student_commission"></small><br>
                                 </td>
@@ -88,18 +110,12 @@
                                         <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-' + item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
                                         <label class="custom-control-label" :for="'invitation-checkbox-' + item.id"></label>
                                     </div>
-                                </td>
-                                <td>
-                                    <span title="Write message"><message-square-icon size="3x" class="custom-class mr-1"></message-square-icon></span>
-                                    <span title="Send message"><send-icon size="3x" class="custom-class mr-1"></send-icon></span>
-                                    <span title="Send message"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
-                                    <span title="Activity log"><check-square-icon size="3x" class="custom-class ml-4"></check-square-icon></span>
-                                </td>
+                                </td> -->
                             </tr>
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="7" class="text-center">
+                                <th colspan="10" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
                                     Found no agent data.
                                 </th>
@@ -130,17 +146,18 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, BAvatar } from 'bootstrap-vue'
+import { BPagination, /*BAvatar*/ } from 'bootstrap-vue'
 import moment from 'moment'
 
-import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
+//import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
 export default{
     name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
-        BPagination, BAvatar,
-        MessageSquareIcon, SendIcon, CheckSquareIcon,
+        BPagination,
+        //BAvatar,
+        //MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
     data:()=>{
         return {
@@ -159,6 +176,13 @@ export default{
                     checked_all: false,
                     agent_ids:[]
                 },
+            },
+            info:{
+                intake:{
+                    name: 'Loading...'
+                },
+                total_agents:0,
+                total_students:0
             }
         };
     },
@@ -253,6 +277,22 @@ export default{
                 intake_id = this.hash_id(this.$route.params.id, false)[0]
                 if (!intake_id) {
                     this.$router.push({ name: 'AllApplication' })
+                }else{
+
+                    try{
+
+                        var server_res=await jq.get(ref.url('api/v1/university/ajax/get_uni_intake_info'), {
+                            intake_id: intake_id
+                        });
+
+                        ref.info.intake=server_res.data.intake;
+                        ref.info.total_agents=server_res.data.total_agents;
+                        ref.info.total_students=server_res.data.total_students;
+
+                    }catch(err){
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+
                 }
             }
 

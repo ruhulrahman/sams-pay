@@ -34,4 +34,8 @@ class UniversityIntake extends Model
         return $this->hasMany(AgentStudentList::class, 'intake_id');
     }
 
+    public function students(){
+        return $this->hasMany(AgentStudent::class, 'intake_id');
+    }
+
 }

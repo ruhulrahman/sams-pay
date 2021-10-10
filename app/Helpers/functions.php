@@ -748,10 +748,15 @@ function gen_agent_student_list_code($agent_id, $intake_id){
 
 function act_log(Array $args){
 
+	$log_code=\App\Models\Status::where([
+		'active'=>1,
+		'code'=>empty($args['code'])?NULL:$args['code']
+	])->first();
+
 	return \App\Models\ActivityLog::create([
 		'model'=>empty($args['model'])?NULL:get_class($args['model']),
 		'model_id'=>empty($args['model'])?NULL:$args['model']->id,
-		'log_code'=>empty($args['code'])? 'general' : $args['code'],
+		'log_type_id'=>$log_code?$log_code->id:NULL,
 		'action'=>empty($args['action'])? 'General' : $args['action'],
 		'data'=>empty($args['data'])? NULL : json_encode($args['data']),
 		'subject'=>empty($args['subject'])?'Not Specified':$args['subject'],
@@ -760,6 +765,7 @@ function act_log(Array $args){
 	]);
 
 }
+
 function validate_ajax(array $rules, array $msg=[]){
 
 	$validator=\Validator::make(request()->all(), $rules, $msg);
@@ -805,5 +811,20 @@ function get_status($args){
 	else return new \App\Models\Status;
 
 	return $qb->first();
+
+}
+
+function act_logs(Object $model, $log_code=NULL){
+
+	$qb=\App\Models\ActivityLog::where([
+		'model'=>get_class($model),
+		'model_id'=>$model->id
+	]);
+
+	if($log_code){
+		$qb->where('log_type_id', get_status('act_log_bulk_as_verified')->id);
+	}
+
+	return $qb;
 
 }
