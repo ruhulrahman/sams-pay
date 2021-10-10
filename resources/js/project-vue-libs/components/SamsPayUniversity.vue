@@ -176,4 +176,32 @@ export default {
 .swal2-cancel {
   margin-right: 10px;
 }
+.form-control:focus {
+    color: #6e6b7b;
+    background-color: #fff;
+    border-color: rgb(4, 126, 175) !important;
+    outline: 0;
+    box-shadow: 0 3px 10px 0 rgb(34 41 47 / 10%);
+}
+.horizontal-menu .header-navbar.navbar-horizontal ul#main-menu-navigation > li.active > a {
+    background: rgba(189, 23, 33) !important;
+    box-shadow: unset !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+}
+.page-item.active .page-link {
+    background-color: rgb(4, 126, 175) !important;
+}
+.horizontal-menu .header-navbar.navbar-horizontal .nav-link.dropdown-toggle::after {
+  left: 0.4rem;
+ 
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6b7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-chevron-down'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;
+}
+
+.horizontal-menu .header-navbar.navbar-horizontal .sidebar-group-active .dropdown-toggle::after {
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-chevron-down'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;
+}
+
+
+
 </style>

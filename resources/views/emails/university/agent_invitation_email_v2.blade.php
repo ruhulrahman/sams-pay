@@ -68,11 +68,11 @@
 
 
     </head>
-    <body style="word-spacing:normal;background-color:#eeeeee;">
+    <body style="word-spacing:normal;background-color:#ffffff;">
 
 
       <div
-      style="background-color:#eeeeee;"
+      style="background-color:#ffffff;"
       >
 
       
@@ -102,7 +102,7 @@
 
                   <tr>
                     <td
-                    align="center" style="font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;background-color: #EEEEEE;"
+                    align="center" style="font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;background-color: #ffffff;"
                     >
 
                     <table
@@ -112,7 +112,7 @@
                       <tr>
                         <td  style="width:400px;">
 
-                          <img height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="400"/>
+                          <img height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;" width="400"/>
 
                         </td>
                       </tr>
@@ -135,7 +135,7 @@
                     <td  style="width:600px;">
 
                       <img
-                      height="auto" src="{{ $template->image_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600"
+                      height="auto" src="{{ $template->image_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;" width="600"
                       />
 
                     </td>
@@ -149,7 +149,7 @@
           <tr>
             <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
 
-            <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height: 20px;text-align:justify;color:#555555;"><p style="line-height: 20px;text-align: justify; margin: 30px 0;color:#151e23;font-size:16px;font-family:'open sans', sans-serif;">{!! $template->body_content !!}</p>
+            <div style="font-family:'open sans', sans-serif;font-size:14px;line-height: 20px;text-align:justify;color:#555555;"><p style="line-height: 20px;text-align: justify; margin: 30px 0;color:#151e23;font-size:14px;font-family:'open sans', sans-serif;">{!! $template->body_content !!}</p>
           </div>
 
         </td>
@@ -204,8 +204,8 @@
               >
 
               <div
-              style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#555555;"
-              ><p style="text-align: left; margin: 10px 0;color:#151e23;font-size:10px;font-family:'open sans', sans-serif;">{!! $template->footer_content !!}</p>
+              style="font-family:'open sans', sans-serif;font-size:14px;line-height:1;text-align:left;color:#555555;"
+              ><p style="text-align: left; margin: 10px 0;color:#151e23;font-size:14px;font-family:'open sans', sans-serif;">{!! $template->footer_content !!}</p>
               </div>
 
             </td>
@@ -256,7 +256,7 @@
                 <td
                 align="center" bgcolor="#7367f0" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#7367f0;" valign="middle"
                 >
-                <a href="{{ url("/agent#/sign-up/{$signup_token}") }}" style="display:inline-block;background:rgb(189, 23, 33);color:#ffffff;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:24px;font-weight:bold;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:18px 24px;mso-padding-alt:0px;border-radius:3px;" target="_blank"
+                <a href="{{ url("/agent#/sign-up/{$signup_token}") }}" style="display:inline-block;background:rgb(189, 23, 33);color:#ffffff;font-family:'open sans', sans-serif;font-size:24px;font-weight:bold;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:18px 24px;mso-padding-alt:0px;border-radius:3px;" target="_blank"
                 >
                 Sign Up Now
               </a>
@@ -329,12 +329,12 @@
                 >
                 <td  style="padding:4px;vertical-align:middle;">
                   <table
-                  border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#3b5998;border-radius:3px;width:20px;"
+                  border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
                   >
                   <tr>
                     <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
                       <a href="https://www.facebook.com/official.uclan" target="_blank">
-                        <img height="20" src="https://www.mailjet.com/images/theme/v1/icons/ico-social/facebook.png" style="border-radius:3px;display:block;" width="20"/>
+                        <img height="20" src="{{ asset('static/university/f.png') }}" style="border-radius:3px;display:block;" width="20"/>
                       </a>
                     </td>
                   </tr>
@@ -354,12 +354,12 @@
             >
             <td  style="padding:4px;vertical-align:middle;">
               <table
-              border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#55acee;border-radius:3px;width:20px;"
+              border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
               >
               <tr>
                 <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
                   <a href="https://twitter.com/uclan" target="_blank">
-                    <img height="20" src="https://www.mailjet.com/images/theme/v1/icons/ico-social/twitter.png" style="border-radius:3px;display:block;" width="20"/>
+                    <img height="20" src="{{ asset('static/university/t.png') }}" style="border-radius:3px;display:block;" width="20"/>
                   </a>
                 </td>
               </tr>
@@ -379,12 +379,12 @@
         >
         <td  style="padding:4px;vertical-align:middle;">
           <table
-          border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#3f729b;border-radius:3px;width:20px;"
+          border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
           >
           <tr>
             <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
               <a href="https://www.instagram.com/uclanuni/" target="_blank">
-                <img height="20" src="https://www.mailjet.com/images/theme/v1/icons/ico-social/instagram.png" style="border-radius:3px;display:block;" width="20"/>
+                <img height="20" src="{{ asset('static/university/i.png') }}" style="border-radius:3px;display:block;" width="20"/>
               </a>
             </td>
           </tr>
@@ -404,12 +404,12 @@
         >
         <td  style="padding:4px;vertical-align:middle;">
           <table
-          border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#3f729b;border-radius:3px;width:20px;"
+          border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-radius:3px;width:20px;"
           >
           <tr>
             <td  style="font-size:0;height:20px;vertical-align:middle;width:20px;">
               <a href="https://www.youtube.com/user/uclanvideo" target="_blank">
-                <img height="20" src="https://www.mailjet.com/images/theme/v1/icons/ico-social/youtube.png" style="border-radius:3px;display:block;" width="20"/>
+                <img height="20" src="{{ asset('static/university/y.png') }}" style="border-radius:3px;display:block;" width="20"/>
               </a>
             </td>
           </tr>
@@ -445,10 +445,10 @@
       align="left" style="font-size:0px;padding:10px 25px;padding-top:5px;padding-bottom:0px;word-break:break-word;"
       >
 
-      <div style="font-family:Arial, sans-serif;font-size:13px;line-height:22px;text-align:left;color:#55575d;">
+      <div style="font-family:'open sans', sans-serif;font-size:13px;line-height:22px;text-align:left;color:#55575d;">
 
-        <p style="line-height: 18px; text-align: center; margin: 10px 0;font-size:12px;color:#ffffff;font-family:'Times New Roman',Helvetica,Arial,sans-serif">{{ $uni->name }}, {{ $uni->address }}</p>
-        <p class="website" style="line-height: 16px; text-align: center; margin: 10px 0;font-size:12px;text-decoration: none;color:#ffffff!important;font-family:'Times New Roman',Helvetica,Arial,sans-serif">{{ $uni->web_address }}</p></div>
+        <p style="line-height: 18px; text-align: center; margin: 10px 0;font-size:12px;color:#ffffff;font-family:'open sans', sans-serif;">{{ $uni->name }}, {{ $uni->address }}</p>
+        <p class="website" style="line-height: 16px; text-align: center; margin: 10px 0;font-size:12px;text-decoration: none;color:#ffffff!important;font-family:'open sans', sans-serif;">{{ $uni->web_address }}</p></div>
 
       </td>
     </tr>
@@ -473,7 +473,7 @@
   <div  style="background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;">
 
     <table
-    align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#EEEEEE;width:100%;"
+    align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#ffffff;background-color:#ffffff;width:100%;"
     >
     <tbody>
       <tr>

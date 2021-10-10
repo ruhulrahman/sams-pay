@@ -103,8 +103,24 @@ class AjaxController extends Controller
 				$qb->where('country_id', $req->country_id);
 			}
 
+			if($req->supervisor_id){
+				$qb->where('supervisor_id', $req->supervisor_id);
+			}
+
+			if($req->uni_status_id){
+				$qb->where('uni_status_id', $req->uni_status_id);
+			}
+
+			if($req->agent_code){
+				$qb->where('agent_code', $req->agent_code);
+			}
+
 			if($req->name){
 				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
+
+			if($req->contact_person){
+				$qb->where('contact_person', 'like', '%'.$req->contact_person.'%');
 			}
 
 	        $total_row=(clone $qb)->count();
@@ -528,7 +544,7 @@ class AjaxController extends Controller
 			$as_submitted_status=get_status('as_submission_submitted');
 
 			$qb = model('AgentStudent')::with(
-				'intake', 'added_by'
+				'intake', 'added_by', 'country','course_level_data', 'submission_status'
 			)->where([
 				'intake_id'=>$agentStudentList->intake_id,
 				'submission_status_id'=>$as_submitted_status->id
@@ -536,6 +552,18 @@ class AjaxController extends Controller
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();
+
+			foreach($list as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				
+			}
 
 			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
 		} else if ($name == "get_unverified_bulk_agent_student_list") {
@@ -554,7 +582,7 @@ class AjaxController extends Controller
 			$as_submitted_status=get_status('as_submission_submitted');
 
 			$qb = model('AgentStudent')::with(
-				'intake', 'added_by'
+				'intake', 'added_by', 'country','course_level_data', 'submission_status'
 			)->where([
 				'intake_id'=>$agentStudentList->intake_id,
 				'submission_status_id'=>$as_submitted_status->id
@@ -562,6 +590,18 @@ class AjaxController extends Controller
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();
+
+			foreach($list as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				
+			}
 
 			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
 		} else if ($name == "get_email_settings_data") {
@@ -594,7 +634,7 @@ class AjaxController extends Controller
 
 			$statuses = model('Status')::whereHas('group', function($q)use($req){
 				$q->where(['active' => 1, 'code' =>$req->group_code]);
-			})->where(['active' => 1])->get();
+			})->where(['active' => 1])->orderBy('serial')->get();
 
 			if(empty($statuses)){
 				return res_msg('Group code not found.', 403);
@@ -653,7 +693,20 @@ class AjaxController extends Controller
 			return res_msg('Universities intake infromation', 200, [
 				'intake'=>$intake,
 				'total_agents'=>$total_agents,
-				'total_students'=>$intake->students()->where('submission_status_id', $as_submitted_status->id)->count()
+				'total_students'=>$intake->students()->where(
+					'submission_status_id', $as_submitted_status->id
+				)->count()
+			]);
+
+		} else if ($name == "get_university_supervisor_list") {
+
+			$supervisor = model('User')::where([
+				'user_type' => 'university',
+				'institute_id' => $auth_user->institute_id,
+			])->get();
+
+	        return res_msg('University supervisor list', 200, [
+				'list' => $supervisor
 			]);
 
 		}

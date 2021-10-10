@@ -26,8 +26,9 @@
                         <div class="d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5">
                             <div class="col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto">
                                 <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
-                                <h2 class="card-title font-weight-bold mb-1">Adventure starts here 🚀</h2>
-                                <p class="card-text mb-2">Make your application management easy!</p>
+                                <h2 class="card-title font-weight-bold p-0">Welcome!</h2>
+                                <h5 class="card-title font-weight-bold mb-1 mt-m">UCLan Commission Management System.</h5>
+                                <p class="card-text mb-2">Please activate your account to submit your list.</p>
                                 <div class="alert alert-danger" role="alert" v-show="invalid_token">
                                     <div class="alert-body text-center" v-html="invalid_token"></div>
                                 </div>
@@ -41,7 +42,7 @@
                                             <label>Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password" v-on:keyup="password_validation_check()"/>
                                         </div>
                                     </div>                                    
                                     <div class="form-group">
@@ -49,7 +50,39 @@
                                             <label>Confirm Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password" v-on:keyup="password_validation_check()"/>
+                                        </div>
+                                        <div class="mt-1">
+                                            <span>
+                                                <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.character"></check-icon>
+                                                <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.character"></x-icon>
+                                                At least 8 character long.
+                                            </span><br>
+                                            <span>
+                                                <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.lowercase"></check-icon>
+                                                <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.lowercase"></x-icon>
+                                                One lowercase character
+                                            </span><br>
+                                            <span>
+                                                <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.uppercase"></check-icon>
+                                                <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.uppercase"></x-icon>
+                                                One uppercase character
+                                            </span><br>
+                                            <span>
+                                                <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.number"></check-icon>
+                                                <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.number"></x-icon>
+                                                One Number
+                                            </span><br>
+                                            <span>
+                                                <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.symbol"></check-icon>
+                                                <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.symbol"></x-icon>
+                                                One special character
+                                            </span><br>
+                                            <span>
+                                                <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.confirm_password"></check-icon>
+                                                <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.confirm_password"></x-icon>
+                                                Confirm password not match.
+                                            </span><br>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -86,9 +119,13 @@
 </template>
 
 <script>
+import { CheckIcon, XIcon } from 'vue-feather-icons'
 
 export default{
     name: 'AddRegion',
+    components: {
+        CheckIcon, XIcon
+    },
     data:()=>{
         return {
             form: {
@@ -100,19 +137,33 @@ export default{
                     signup_token: ''
                 }
             },
-            invalid_token: ''
+            invalid_token: '',
+            errorMessages: {}
         };
     },
     methods:{
+        password_validation_check: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                var res = await jq.post(ref.url('api/v1/agent/auth/password_validation_check'), ref.form.agent);
+                ref.errorMessages = res
+                console.log('errorMessages', ref.errorMessages)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         agent_signup: async function () {
 
             var ref=this;
             var jq=ref.jq();
 
             if (!ref.form.agent.agree_check) {
-                this.invalid_token = 'Please make sure have agreed to privacy policy & terms';
+                // this.invalid_token = 'Please make sure have agreed to privacy policy & terms';
+                ref.alert('Please make sure have agreed to privacy policy & terms');
             } else {
-                this.invalid_token = '';
+                // this.invalid_token = '';
 
                 try{
                     ref.wait_me('.add_region_form');
@@ -199,5 +250,8 @@ export default{
     top: 0;
     height: 100%;
     width: 100%;
+}
+.mt-m {
+    margin-top: -15px;
 }
 </style>

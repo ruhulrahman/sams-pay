@@ -73,7 +73,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-12 col-md-6 email_template">
+                            <div class="col-sm-12 col-md-6">
                                 <div class="card">
                                     <div class="card-header">
                                         <h4 class="card-title">Email Preview</h4>
@@ -87,7 +87,7 @@
                                             <img :src="form.email_settings.image_url" alt="Invitation Email" style="width: 100%">
                                         </p>
 
-                                        <div class="mt-3" v-html="form.email_settings.body_content"></div>
+                                        <div class="mt-3 email_template" v-html="form.email_settings.body_content"></div>
 
                                         <div>
                                             <a href="#/settings/email-settings" class="btn" style="color: #571B7E"><b>Sign Up Now &rarr;</b></a>
@@ -229,8 +229,8 @@ export default{
     /* .regional-form-section {
         min-height: 100% !important;
     } */
-    .email_template p {
-        padding: 0px !important;
-        line-height: 1rem;
+    .email_template p br{
+        display:none !important;
     }
+
 </style>

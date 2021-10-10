@@ -25,8 +25,8 @@
                         <div class="d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5">
                             <div class="col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto">
                                 <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
-                                <h2 class="card-title font-weight-bold mb-1">Welcome to University of Central Lancashire! 👋</h2>
-                                <p class="card-text mb-2">Please sign-in to your account and start the adventure</p>
+                                <h2 class="card-title font-weight-bold mb-1">Welcome !</h2>
+                                <p class="card-text mb-2">Please sign-in to your account.</p>
                                 <div class="auth-login-form mt-2">
                                     <div class="form-group">
                                         <label class="form-label">Email</label>
@@ -57,8 +57,10 @@
                                 <div class="divider my-2">
                                     <div class="divider-text">or</div>
                                 </div> -->
-                                <!-- <p class="text-center mt-2"><span>Don't have an account?</span><a href="#/signup"><span>&nbsp;Sign Up instead</span></a></p> -->
                             </div>
+                                <p class="text-center copyright">
+                                    <span>copyright &copy; 2021 SAMS Pay. All rights reserved.</span>
+                                </p>
                         </div>
                         <!-- /Login-->
                     </div>
@@ -67,21 +69,7 @@
         </div>
     </div>
 
-    <!-- END: Content-->
-    <div class="toast toast-basic hide position-fixed" role="alert" aria-live="assertive" aria-atomic="true" data-delay="5000" style="top: 1rem; right: 1rem">
-        <div class="toast-header">
-            <!-- <img src="images/logo.png" width="100"> -->
-            <!-- <img src="images/logo.png" class="mr-1" alt="Toast image" width="50" /> -->
-            <i data-feather='check-circle'  style="color: #28c76f;"></i>
-            <strong class="mr-auto" style="color: #28c76f; margin-left: 10px;">Thank you for signup</strong>
-            <small class="text-muted">just now</small>
-            <button type="button" class="ml-1 close" data-dismiss="toast" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="toast-body">Hello, DU! please wait for confirmation email. Hope you're doing well.. :)</div>
-    </div>
-    <!-- Basic toast ends -->
+
 
 </section>
 </template>
@@ -171,5 +159,11 @@ export default {
     top: 0;
     height: 100%;
     width: 100%;
+}
+.copyright{
+    position: absolute;
+    bottom: 0;
+    left: 90px;
+    color:#d8d6de;
 }
 </style>

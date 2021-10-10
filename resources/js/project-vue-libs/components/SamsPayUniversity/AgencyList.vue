@@ -11,6 +11,9 @@
                 </div>
                 <div class="form-row mt-1">
                     <div class="col-md-3">
+                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
+                    </div>
+                    <div class="col-md-3">
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
@@ -19,13 +22,24 @@
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
                     </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.uni_status_id" :options="treeselectStatusList" id="uni_status_id" placeholder="Select status" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.contact_person" class="form-control" id="contact_person" placeholder="Contact person">
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.supervisor_id" :options="supervisorList" id="supervisor_id" placeholder="Select supervisor" autocomplete="off"/>
+                    </div>
                     <div class="col-md-3">
                         <div class="form-row">
                             <div class="col-md-6">
                                 <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-danger btn-block" @click="clearSearchData()">Clear</button>
+                                <button class="btn btn-outline-danger btn-block" @click="clearSearchData()">Clear</button>
                             </div>
                         </div>
                     </div>
@@ -276,12 +290,11 @@
                             <tr>
                                 <th width="75px">Account Manager</th>
                                 <th>Business Name</th>
-                                <!-- <th>Contact Info</th> -->
+                                <th>Banner code</th>
                                 <th>Key Contact</th>
-                                <!-- <th>Enrolled</th> -->
                                 <th class="text-center">Agreement Expiry</th>
-                                <th>Email Invitation</th>
-                                <th>Signed Up</th>
+                                <th>Registered</th>
+                                <th>Requested</th>
                                 <th>Status</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -299,7 +312,7 @@
                                             <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
                                             <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
                                             <div class="avatar bg-light-primary mr-1">
-                                                <span class="avatar-content" v-html="avatarText(item.supervisor.user.name)"></span>
+                                                <small class="avatar-content" v-html="avatarText(item.supervisor.user.name)"></small>
                                             </div>
                                         </div>
                                     </div>
@@ -319,14 +332,14 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <span class="user_name text-truncate text-primary" data-toggle="modal" data-target="#modals-show-student">
-                                                <span class="font-weight-bold" v-html="item.name"></span>
-                                            </span>
+                                            <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                                <small class="font-weight-bold" v-html="item.name"></small>
+                                            </small>
                                             <small class="emp_post text-muted">
                                                 <!-- <span v-html="item.country.name"></span>   -->
                                                 <!-- ★
                                                 <span class="badge badge-pill badge-light-warning mr-1">A54320</span> -->
-                                                <span class="d-block" v-html="item.email"></span>
+                                                <small class="d-block" v-html="item.email"></small>
                                             </small>
                                         </div>
                                     </div>
@@ -338,29 +351,28 @@
                                     <span v-if="item.agent_mobile" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td> -->
                                 <td>
-                                    <span class="d-block" v-html="item.contact_person"></span>
-                                    <span class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></span>
+                                    <small v-html="item.agent_code"></small>
                                 </td>
-                                <td class="text-center">
-                                    <span class="emp_post text-muted agreement_expiry">
-                                        <span v-if="item.agreement_expiry" v-html="dDate(item.agreement_expiry)"></span>
-                                        <span v-else>-</span>
-                                    </span>                                       
-                                </td>
-                                <!-- <td class="text-center">0</td> -->
                                 <td>
-                                    <div v-if="item.last_invitation">
-                                        <!-- <span class="badge badge-pill badge-light-success" v-html="'Yes'"></span><br/> -->
-                                        <span class="text-muted" v-html="dDate(item.last_invitation.created_at)"></span>
-                                        <!-- <span class="badge badge-pill badge-light-info ml-1"  v-html="item.count_invitation"></span> -->
-                                    </div>
-                                    <!-- <div v-else>
-                                        <span class="badge badge-pill badge-light-danger" v-html="'No'"></span><br/>
-                                    </div> -->
+                                    <small class="d-block" v-html="item.contact_person"></small>
+                                    <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small>
                                 </td>
                                 <td class="text-center">
-                                    <span v-if="item.signed_up" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
-                                    <span v-else>-</span>
+                                    <small class="emp_post text-muted agreement_expiry">
+                                        <small v-if="item.agreement_expiry" v-html="dDate(item.agreement_expiry)"></small>
+                                        <small v-else>-</small>
+                                    </small>                                       
+                                </td>
+                                <td class="text-center">
+                                    <!-- <span v-if="item.signed_up" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
+                                    <span v-else>-</span> -->
+                                    <small v-if="item.signed_up_at" v-html="dDate(item.signed_up_at)"></small>
+                                    <small v-else>-</small>
+                                </td>
+                                <td class="text-center">
+                                    <div v-if="item.last_invitation">
+                                        <small v-html="dDate(item.last_invitation.created_at)"></small>
+                                    </div>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">
@@ -392,10 +404,11 @@
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     
                                     <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending'">
-                                        <mail-icon v-on:click="send_single_mail(item)"  class="font-medium-5 text-secondary"></mail-icon>
+                                        <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon>
                                         <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
                                     </div>
-                                    <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon>
+                                    <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
+                                    <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -462,7 +475,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
-import { FileTextIcon } from 'vue-feather-icons'
+import { ClockIcon } from 'vue-feather-icons'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -477,7 +490,7 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
-        FileTextIcon
+        ClockIcon
         // flatPickr
         
         //SidebarForm
@@ -494,6 +507,8 @@ export default{
             },
             agencyList: [],
             statusList: [],
+            treeselectStatusList: [],
+            supervisorList: [],
             regionList: [],
             regionCountryList: [],
             countryList: [],
@@ -520,6 +535,9 @@ export default{
                 region_id: null,
                 country_id: null,
                 name: '',
+                agent_code: '',
+                contact_person: '',
+                uni_status_id: null,
             },
             list:{
                 agent_statuses:[{
@@ -760,6 +778,7 @@ export default{
 
                 ref.form.send_invitation.checked_all=false;
                 ref.form.send_invitation.agent_ids=[];
+                this.getListData();
                 // ref.alert(res.msg);
                 Swal.fire({
                     position: 'top-center',
@@ -890,6 +909,30 @@ export default{
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
 
+                this.treeselectStatusList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getSupervisorList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_supervisor_list'));
+                this.supervisorList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -934,6 +977,7 @@ export default{
             }
         })
         this.getStatusList();
+        this.getSupervisorList();
     },
     mounted: function(){
         this.getListCount();

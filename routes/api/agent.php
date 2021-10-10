@@ -13,6 +13,10 @@ Route::get(
 )->name('auth.signup_token_verification');
 
 Route::post(
+	'auth/password_validation_check', 'AuthController@password_validation_check'
+)->name('auth.password_validation_check');
+
+Route::post(
 	'auth/send_reset_link', 'AuthController@send_reset_link'
 )->name('auth.send_reset_link');
 
