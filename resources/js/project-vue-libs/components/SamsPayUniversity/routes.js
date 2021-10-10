@@ -29,6 +29,8 @@ import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 
+import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
+
 export default [
     { 
       path: '/',
@@ -143,5 +145,10 @@ export default [
       path: '/reset-password/:password_reset_token',
       component: ResetPassword,
       name: 'ResetPassword'
+    },
+    {
+      path: '/settings/agent-account-managers',
+      component: AgentAccountManagers,
+      name: 'AgentAccountManagers'
     }
 ]

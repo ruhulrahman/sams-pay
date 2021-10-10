@@ -447,6 +447,12 @@ export default{
                                 label:'Course Level List',
                                 icon:'percent',
                                 url:'/settings/course-level'
+                            },
+                            {
+                                id: 'agent_account_managers',
+                                label: 'Account Managers',
+                                icon: 'users',
+                                url:'/settings/agent-account-managers'
                             }
                             // },{
                             //     id:'intake_status',

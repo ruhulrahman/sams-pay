@@ -709,13 +709,47 @@ class AjaxController extends Controller
 				'list' => $supervisor
 			]);
 
+		}elseif($name=="get_agent_account_managers"){
+
+			$managers=model('AgentAccountManager')::with(
+				'region', 'countries'
+			)->where([
+				'uni_id'=>$auth_uni->id
+			])->get();
+
+			$regions_data=model('Region')::OrderBy('title')->get();
+
+			$regions=[];
+
+			foreach($regions_data as $row){
+
+				$region_country_ids=$row->region_countries()->pluck('country_id');
+
+				array_push($regions, [
+					'id'=>$row->id,
+					'label'=>$row->title,
+					'countries'=>model('Country')::whereIn(
+						'id', $region_country_ids
+					)->orderBy(
+						"name"
+					)->select(
+						"id", "name AS label"
+					)->get()
+				]);
+
+			}
+
+			return res_msg('Agent manager list', 200, [
+				'managers'=>$managers,
+				'regions'=>$regions
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
 
-	public function post(Request $req, $name)
-	{
+	public function post(Request $req, $name){
 
 		$auth_user = $req->user();
 		$auth_uni = $auth_user->university;
@@ -2311,6 +2345,85 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Data updated successfully!');
+		}elseif($name=="save_agent_account_managers"){
+
+			$v_rules=[
+				'given_name'=>"required|string|max:255",
+				'family_name'=>"required|string|max:255",
+				'designation'=>"required|string|max:255",
+				'region_id'=>"required|exists:regions,id",
+				'countries'=>"required|array"
+			];
+
+			$v_msg=[
+				'region_id.required'=>'Select a region form dropdown.'
+			];
+
+			if($req->id){
+
+				$v_rules['id']="required|exists:agent_account_managers";
+				$v_rules['email']="required|email|unique:agent_account_managers,email,{$req->id}";
+
+				if($req->password){
+					$v_rules['password']="string|confirmed|min:8";
+				}
+
+			}else{
+				$v_rules['email']="required|email|unique:agent_account_managers";
+				$v_rules['email']="required|email|unique:users";
+				$v_rules['password']="required|string|confirmed|min:8";
+			}
+
+	        $validation=validate_ajax($v_rules, $v_msg);
+            if($validation->error) return $validation->msg;
+
+			if($req->id){
+
+				$manager=model('AgentAccountManager')::find($req->id);
+				$manager->fill($req->only(
+					'given_name', 'family_name',
+					'designation', 'email', 'region_id'
+				));
+
+				$user=$manager->user;
+
+				$msg="Account manager information updated successfully!.";
+
+			}else{
+
+				$manager=new \App\Models\AgentAccountManager;
+				$manager->uni_id=$auth_uni->id;
+				$manager->added_by=$auth_user->id;
+
+				$manager->fill($req->only(
+					'given_name', 'family_name',
+					'designation', 'email', 'region_id'
+				));
+
+				$user=model('User')::create([
+					'email'=>$req->email,
+					'name'=>$req->given_name.' '.$req->family_name,
+					'user_type'=>'university',
+					'institute_id'=>$auth_uni->id,
+					'password'=>bcrypt($req->password)
+				]);
+
+				$manager->user()->associate($user);
+				
+				$msg="New agent account manager created successfully!.";
+				
+			}
+
+			if($req->password && $user instanceof \App\Models\User){
+				$user->password=bcrypt($req->password);
+				$user->save();
+			}
+
+			$manager->save();
+			$manager->countries()->sync($req->countries);
+
+			return res_msg($msg);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
