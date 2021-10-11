@@ -420,7 +420,8 @@
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
-                                    <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon>
+                                    <!-- <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon> -->
+                                    <eye-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1 text-info"></eye-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -487,7 +488,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
-import { ClockIcon } from 'vue-feather-icons'
+import { EyeIcon } from 'vue-feather-icons'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -502,7 +503,8 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
-        ClockIcon
+        EyeIcon
+        // ClockIcon
         // flatPickr
         
         //SidebarForm
