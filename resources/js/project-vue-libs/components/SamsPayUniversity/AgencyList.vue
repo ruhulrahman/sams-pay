@@ -14,24 +14,27 @@
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
                     </div>
                     <div class="col-md-3">
-                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
-                        <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
                     </div>
-                </div>
-                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <treeselect v-model="search.uni_status_id" :options="treeselectStatusList" id="uni_status_id" placeholder="Select status" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" v-model="search.contact_person" class="form-control" id="contact_person" placeholder="Contact person">
+                        <input type="text" v-model="search.contact_email" class="form-control" id="contact_email" placeholder="Key contact email">
                     </div>
-                    <div class="col-md-3">
-                        <treeselect v-model="search.supervisor_id" :options="supervisorList" id="supervisor_id" placeholder="Select supervisor" autocomplete="off"/>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-2">
+                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.account_manager_id" :options="supervisorList" id="supervisor_id" placeholder="Select account manager" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Select singned up status" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <div class="form-row">
@@ -289,8 +292,8 @@
                         <thead>
                             <tr>
                                 <th width="75px">Account Manager</th>
-                                <th>Business Name</th>
                                 <th>Banner code</th>
+                                <th>Business Name</th>
                                 <th>Key Contact</th>
                                 <th class="text-center">Agreement Expiry</th>
                                 <th>Registered</th>
@@ -307,16 +310,19 @@
                         <tbody v-if="agencyList.length > 0">
                             <tr v-for="(item, index) in agencyList" :key="index">
                                 <td>
-                                    <div class="d-flex" v-if="cn(item, 'supervisor.user.name', null)">
+                                    <div class="d-flex" v-if="cn(item, 'account_manager.user.name', null)">
                                         <div class="avatar-wrapper align-center">
                                             <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
                                             <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
                                             <div class="avatar bg-light-primary mr-1">
-                                                <small class="avatar-content" v-html="avatarText(item.supervisor.user.name)"></small>
+                                                <small class="avatar-content" v-html="avatarText(item.account_manager.user.name)" :title="item.supervisor.user.name"></small>
                                             </div>
                                         </div>
                                     </div>
                                     <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
+                                </td>
+                                <td>
+                                    <small v-html="item.agent_code"></small>
                                 </td>
                                 <td>
                                     <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
@@ -350,9 +356,6 @@
                                     <span class="d-block" v-html="item.email"></span>
                                     <span v-if="item.agent_mobile" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td> -->
-                                <td>
-                                    <small v-html="item.agent_code"></small>
-                                </td>
                                 <td>
                                     <small class="d-block" v-html="item.contact_person"></small>
                                     <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small>
@@ -405,7 +408,8 @@
                                     
                                     <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending'">
                                         <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon>
-                                        <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
+                                        <!-- <span class="badge badge-pill badge-secondary badge-up text-dark" v-html="item.count_invitation"></span> -->
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon>
@@ -537,26 +541,22 @@ export default{
                 name: '',
                 agent_code: '',
                 contact_person: '',
+                contact_email: '',
+                supervisor_id: null,
+                account_manager_id: null,
                 uni_status_id: null,
+                signed_up_id: null,
             },
-            list:{
-                agent_statuses:[{
-                    id: 'inactive',
-                    label: 'Inactive',
-                    btn_color: 'outline-danger',
-                    text_color: 'text-danger'
-                }, {
-                    id: 'pending',
-                    label: 'Pending',
-                    btn_color: 'outline-warning',
-                    text_color: 'text-warning'
-                },{
-                    id: 'approved',
-                    label: 'Approved',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                }]
-            }
+            signedUpStatusList:[
+                {
+                    id: 1,
+                    label: 'Signed Up',
+                },
+                {
+                    id: 2,
+                    label: 'Not Signed Up',
+                }
+            ]
         };
     },
     watch: {
@@ -920,16 +920,16 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getSupervisorList: async function(){
+        getAccountManagerList: async function(){
 
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_supervisor_list'));
-                this.supervisorList = res.data.list.map(item => {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_account_managers'));
+                this.supervisorList = res.data.managers.map(item => {
                     return {
                         id: item.id,
-                        label: item.name
+                        label: item.user.name
                     }
                 })
 
@@ -977,7 +977,7 @@ export default{
             }
         })
         this.getStatusList();
-        this.getSupervisorList();
+        this.getAccountManagerList();
     },
     mounted: function(){
         this.getListCount();
