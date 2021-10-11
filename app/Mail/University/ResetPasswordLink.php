@@ -8,6 +8,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use App\Models\University;
 use App\Models\User;
+use App\Models\EmailSetting;
 
 use Carbon\Carbon;
 
@@ -20,7 +21,11 @@ class ResetPasswordLink extends Mailable{
         $this->uni=$uni;
         $this->user=$user;
         $this->info=$info;
-
+        $this->template = EmailSetting::where('uni_id', $uni->id)->first();
+        if (empty($this->template)) {
+            throw new \Exception('Invitation email template is missing.');
+        }
+        
         $token = \Str::random(60);
 
         \DB::table('password_resets')->insert([
@@ -34,7 +39,7 @@ class ResetPasswordLink extends Mailable{
 
     public function build(){
 
-        return $this->view('emails.university.reset_password_link');
+        return $this->view('emails.university.reset_password_link_v3');
 
     }
 
