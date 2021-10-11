@@ -21,6 +21,11 @@ class AgentCompany extends Model
     {
        return $this->belongsTo(RegionalSupervisorSetting::class, 'supervisor_id', 'id');
     }
+ 
+    public function account_manager()
+    {
+       return $this->belongsTo(AgentAccountManager::class, 'account_manager_id', 'id');
+    }
 
     public function agent_universities()
     {

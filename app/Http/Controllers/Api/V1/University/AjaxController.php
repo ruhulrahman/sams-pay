@@ -84,7 +84,7 @@ class AjaxController extends Controller
 	        /*End of Pagination insilization code*/
 
 	        $qb=$auth_uni->agent_companies()->with(
-				'country', 'supervisor.user', 'uni_status'
+				'country', 'supervisor.user', 'uni_status', 'account_manager.user',
 			)->orderBy(
 	            'id', 'DESC'
 	        );
@@ -103,8 +103,8 @@ class AjaxController extends Controller
 				$qb->where('country_id', $req->country_id);
 			}
 
-			if($req->supervisor_id){
-				$qb->where('supervisor_id', $req->supervisor_id);
+			if($req->account_manager_id){
+				$qb->where('account_manager_id', $req->account_manager_id);
 			}
 
 			if($req->uni_status_id){
@@ -121,6 +121,18 @@ class AjaxController extends Controller
 
 			if($req->contact_person){
 				$qb->where('contact_person', 'like', '%'.$req->contact_person.'%');
+			}
+
+			if($req->contact_email){
+				$qb->where('contact_email', $req->contact_email);
+			}
+
+			if ($req->signed_up_id == 1){
+				$qb->whereNotNull('signed_up_at');
+			}
+
+			if ($req->signed_up_id == 2){
+				$qb->whereNull('signed_up_at');
 			}
 
 	        $total_row=(clone $qb)->count();
@@ -677,7 +689,7 @@ class AjaxController extends Controller
 				'list_count' => $count
 			]);
 
-		}elseif($name=="get_uni_intake_info"){
+		} else if($name=="get_uni_intake_info"){
 
 			$intake=model('UniversityIntake')::where([
 				'uni_id'=>$auth_uni->id,
@@ -709,10 +721,10 @@ class AjaxController extends Controller
 				'list' => $supervisor
 			]);
 
-		}elseif($name=="get_agent_account_managers"){
+		} else if($name=="get_agent_account_managers"){
 
 			$managers=model('AgentAccountManager')::with(
-				'region', 'countries'
+				'region', 'countries', 'user'
 			)->where([
 				'uni_id'=>$auth_uni->id
 			])->get();
@@ -973,10 +985,14 @@ class AjaxController extends Controller
 
 					$status = model('Status')::where('code', 'uni_agent_status_pending')->first();
 
+					$agentAccountManager = model('AgentAccountManager')::where('uni_id', $auth_uni->id)->first();
+
+					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
 
 					$agent_company = model('AgentCompany')::create([
 						'country_id' => $agent['country_id'],
 						'supervisor_id' => $supervisor ? $supervisor->id : 0,
+						'account_manager_id' => $agentAccountManager ? $agentAccountManager->id : 0,
 						'name' => $agent['name'],
 						'email' => $agent['email'],
 						// 'agent_mobile_country_id' => $country->calling_code,
