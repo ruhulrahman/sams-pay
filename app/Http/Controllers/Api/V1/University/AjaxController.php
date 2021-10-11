@@ -2038,7 +2038,7 @@ class AjaxController extends Controller
 				// 'photo' => 'required|mimes:jpg,png,gif',
 				'photo' => 'required',
 				'body_content' => 'required',
-				'footer_content' => 'required',
+				// 'footer_content' => 'required',
 			]);
 
 			if ($validator->fails()) {
