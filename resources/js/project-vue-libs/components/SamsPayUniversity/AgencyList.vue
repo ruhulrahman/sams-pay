@@ -405,7 +405,8 @@
                                     
                                     <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending'">
                                         <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon>
-                                        <span class="badge badge-pill badge-secondary badge-up" v-html="item.count_invitation"></span>
+                                        <!-- <span class="badge badge-pill badge-secondary badge-up text-dark" v-html="item.count_invitation"></span> -->
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon>
