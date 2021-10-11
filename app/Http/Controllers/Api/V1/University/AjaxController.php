@@ -756,13 +756,23 @@ class AjaxController extends Controller
 				'regions'=>$regions
 			]);
 
-		}  else if ($name == "get_agency_newly_signed_up_count") {
+		} else if ($name == "get_agency_newly_signed_up_count") {
 			$count = model('AgentCompany')::where([
 				['signed_up_at', '>=', Carbon::now()->subDays(30)]
 			])->count();
 
 	        return res_msg('Agency inactive list count', 200, [
 				'list_count' => $count
+			]);
+
+		} elseif($name=="ger_agent_wise_student_list_code"){
+
+			$list_code_info = model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+	        return res_msg('Agent Student List code', 200, [
+				'item' => $list_code_info
 			]);
 
 		}
