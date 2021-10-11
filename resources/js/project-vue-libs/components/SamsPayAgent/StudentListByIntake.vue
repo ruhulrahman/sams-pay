@@ -48,7 +48,7 @@
                     <div class="col-md-3">
                         <div class="form-row">
                             <div class="col">
-                                <button class="btn btn-outline-danger btn-block"><i data-feather='x'></i> Clear</button>
+                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
                             </div>                            
                             <div class="col">
                                 <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
@@ -296,6 +296,7 @@ export default{
                 uni_ref_no: '',
                 name: '',
                 last_name: '',
+                start_date: '',
                 submission_status_id: null,
                 intake_id: null,
             },
@@ -341,6 +342,16 @@ export default{
         }
     },
     methods:{
+        ClearSearchData () {
+            this.search.course_level_id = null
+            this.search.country_id = null
+            this.search.uni_ref_no = ''
+            this.search.name = ''
+            this.search.last_name = ''
+            this.search.start_date = ''
+            this.search.submission_status_id = null
+            this.search.intake_id = null
+        },
         check_all_invitaion: function(check_all=false){
 
             var ref=this;
