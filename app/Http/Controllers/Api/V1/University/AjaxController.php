@@ -84,7 +84,7 @@ class AjaxController extends Controller
 	        /*End of Pagination insilization code*/
 
 	        $qb=$auth_uni->agent_companies()->with(
-				'country', 'supervisor.user', 'uni_status', 'account_manager.user',
+				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region_country.region'
 			)->orderBy(
 	            'id', 'DESC'
 	        );

@@ -295,6 +295,7 @@
                                 <th>Banner code</th>
                                 <th>Business Name</th>
                                 <th>Key Contact</th>
+                                <th>Region</th>
                                 <th class="text-center">Agreement Expiry</th>
                                 <th>Registered</th>
                                 <th>Requested</th>
@@ -340,6 +341,8 @@
                                         <div class="d-flex flex-column">
                                             <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
                                                 <small class="font-weight-bold" v-html="item.name"></small>
+                                                <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
+                                                <i class="fa fa-circle ml-1 text-danger" v-if="item.signed_up_at == null" title="Not Signed Up"></i>
                                             </small>
                                             <small class="emp_post text-muted">
                                                 <!-- <span v-html="item.country.name"></span>   -->
@@ -359,6 +362,11 @@
                                 <td>
                                     <small class="d-block" v-html="item.contact_person"></small>
                                     <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small>
+                                </td>
+                                <td>
+                                    <div v-if="item.region_country">
+                                        <small class="d-block" v-if="item.region_country.region" v-html="item.region_country.region.title"></small>
+                                    </div>
                                 </td>
                                 <td class="text-center">
                                     <small class="emp_post text-muted agreement_expiry">
@@ -412,7 +420,8 @@
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
-                                    <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon>
+                                    <!-- <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon> -->
+                                    <eye-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1 text-info"></eye-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -479,7 +488,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
-import { ClockIcon } from 'vue-feather-icons'
+import { EyeIcon } from 'vue-feather-icons'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -494,7 +503,8 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
-        ClockIcon
+        EyeIcon
+        // ClockIcon
         // flatPickr
         
         //SidebarForm
@@ -571,7 +581,7 @@ export default{
         editData: function (item) {
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
-            console.log('edit data', item)
+            // console.log('edit data', item)
         },
         showActiviyLog: function () {
             this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
@@ -608,7 +618,7 @@ export default{
                     return item
                 }
             });
-            console.log('row', row)
+            // console.log('row', row)
 
             if (!status) {
                 return 'Loading ...'
