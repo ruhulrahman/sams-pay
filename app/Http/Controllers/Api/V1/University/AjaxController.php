@@ -1249,7 +1249,7 @@ class AjaxController extends Controller
 			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject="Agent signup invitation!";
+			$subject= $auth_uni->short_name." Agent Signup Invitation";
 			$date_time=now()->toDateTimeString();
 	  
 			$test_email=env(
@@ -1298,7 +1298,8 @@ class AjaxController extends Controller
 	  
 				$html_body=$mail_view->with([
 				  'to_name'=>$to_name,
-				  'signup_token'=>$signup_token
+				  'signup_token'=>$signup_token,
+				  'to_email'=>$to_email
 				])->render();
 	  
 				array_push($mail_array, [
