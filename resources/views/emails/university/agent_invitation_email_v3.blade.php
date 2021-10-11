@@ -296,7 +296,7 @@
                                  <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
 
                                     <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
-                                       <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at {{$user->email}} because it is officially registered </br> with the University Finance office</p>
+                                       <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at {{$to_email ?? ''}} because it is officially registered </br> with the University Finance office</p>
                                        <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;margin-top:-7px; font-weight:bold">{{ $uni->name }}, {{ $uni->address }}</p>
                                     </div>
 

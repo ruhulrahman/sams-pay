@@ -1289,7 +1289,8 @@ class AjaxController extends Controller
 	  
 				$html_body=$mail_view->with([
 				  'to_name'=>$to_name,
-				  'signup_token'=>$signup_token
+				  'signup_token'=>$signup_token,
+				  'to_email'=>$to_email
 				])->render();
 	  
 				array_push($mail_array, [
