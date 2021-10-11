@@ -249,7 +249,7 @@ class AuthController extends Controller{
         $mail_view=new \App\Mail\Agent\ResetPasswordLink($uni, $user);
 
         $mail_from='newsletter@samsglobal.co.uk';
-        $subject="Reset Password for '.$uni->short_name.' Commission Management System";
+        $subject="Reset Password for {$uni->short_name} Commission Management System";
         $date_time=now()->toDateTimeString();
 
         $html_body=$mail_view->render();
