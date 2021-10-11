@@ -890,9 +890,6 @@ export default{
                 showLoaderOnConfirm: true,
                 reverseButtons: true,
                 preConfirm: async (reason_value) => {
-                    console.log('reason_value', reason_value)
-                    console.log('item', item)
-                    console.log('dropdown', dropdown)
                     var ref=this;
                     var jq=ref.jq();
 
