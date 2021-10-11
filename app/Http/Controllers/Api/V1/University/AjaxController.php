@@ -756,6 +756,15 @@ class AjaxController extends Controller
 				'regions'=>$regions
 			]);
 
+		}  else if ($name == "get_agency_newly_signed_up_count") {
+			$count = model('AgentCompany')::where([
+				['signed_up_at', '>=', Carbon::now()->subDays(30)]
+			])->count();
+
+	        return res_msg('Agency inactive list count', 200, [
+				'list_count' => $count
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2285,6 +2294,7 @@ class AjaxController extends Controller
 
 			$AgentCompany->update([
 				'uni_status_id' => $req->uni_status_id,
+				'uni_agent_status_reason' => $req->uni_agent_status_reason,
 				// 'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
