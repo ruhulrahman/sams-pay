@@ -294,7 +294,7 @@
                 </div>
             </div> -->
 
-            <div class="content-body" style="min-height: 65vh;">
+            <div class="content-body" style="min-height: 70vh;">
                 <slot></slot>
             </div>
 

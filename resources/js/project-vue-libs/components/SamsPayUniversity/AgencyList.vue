@@ -154,7 +154,7 @@
                             v-on:toggle-sidebar="toggle_modal_activity_log()"
                             title="Edit Student"
                             >
-                            <div class="card responsive">
+                            <div class="card overflow-auto">
                                 <div class="card-header">
                                     <h4 class="card-title">Active Log</h4>
                                 </div>
