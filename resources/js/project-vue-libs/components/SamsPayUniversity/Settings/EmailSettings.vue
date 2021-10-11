@@ -89,9 +89,9 @@
 
                                         <div class="mt-3 email_template" v-html="form.email_settings.body_content"></div>
 
-                                        <div>
+                                        <!-- <div>
                                             <a href="#/settings/email-settings" class="btn" style="color: #571B7E"><b>Sign Up Now &rarr;</b></a>
-                                        </div>
+                                        </div> -->
 
                                         <div class="mt-5" v-html="form.email_settings.footer_content"></div>
                                     </div>
