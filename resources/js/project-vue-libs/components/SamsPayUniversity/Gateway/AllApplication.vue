@@ -16,7 +16,7 @@
                         <thead>
                             <tr>
                                 <th>SL</th>
-                                <th>Intake</th>
+                                <th>Intake Name</th>
                                 <th class="text-center">Agent</th>
                                 <th>Student</th>
                                 <th class="text-center">

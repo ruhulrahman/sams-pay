@@ -29,30 +29,50 @@
                                 <th>Gateway Open</th>
                                 <th>Deadline</th>
                                 <th class="text-center">Total Agents</th>
+                                <th class="text-center">Total Students</th>
                                 <th class="text-center">Auto Verified</th>
+                                <th class="text-center">Not Tagged</th>
                                 <th class="text-center">Status</th>
-                                <th>Action</th>
+                                <th class="text-center" width="205">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
-                                <td v-html="dMonth(item.intake_month)"></td>
+                                <td>
+                                    <span class="d-block" v-html="dMonth(item.intake_month)"></span>
+                                    <span class="badge badge-light-info" v-html="item.name"></span>
+                                </td>
                                 <td v-html="dDate(item.start_date)"></td>
                                 <td v-html="dDate(item.end_date)"></td>
                                 <td class="total-agents text-center" v-html="item.related_agent_list.length"></td>
+                                <td class="total-students text-center" v-html="item.total_submitted_students"></td>
                                 <td class="auto-verified text-center">
-                                    <span v-html="item.verified_bulk_students"></span>/<span v-html="item.unverified_bulk_students"></span>
+                                    <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
                                 </td>
+
+                                <td class="not-tagged text-center">
+                                    <span v-if="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'" v-html="item.unverified_bulk_students"></span>
+                                    <span v-else>-</span>
+                                </td>
+
                                 <td class="text-center">
                                     <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
                                 </td>
-                                <td>
-                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
+                                <td class="text-center">
+                                    <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="goto_bulk_import(item)" style="margin-right: 5px;" v-tooltip="'Import'">
+                                        <upload-icon size="1.5x" class="custom-class"></upload-icon>
+                                    </button>
+
+                                    <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
+                                        <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
+                                    </button>
+
+                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>                                                
 
-                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm">
+                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
                                 </td>
@@ -113,8 +133,11 @@
                     </div>
                     
                     <button type="submit" class="btn btn-success pull-right" v-if="!form.intake.id" @click.prevent="insertFormData()">Save</button>
+
                     <button type="submit" class="btn btn-success pull-right" v-if="form.intake.id" @click.prevent="updateFormData()">Update</button>
+
                     <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
+                    
                 </div>
             </div>
         </sidebar-form>
@@ -128,11 +151,12 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
-import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+import { EditIcon, Trash2Icon, XIcon, UserCheckIcon, UploadIcon } from 'vue-feather-icons'
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
-import moment from 'moment'
+import moment from 'moment';
+import swal from 'bootstrap-sweetalert';
 
 export default{
     name: 'RegionList',
@@ -143,7 +167,9 @@ export default{
         EditIcon,
         Trash2Icon,
         XIcon,
-        flatPickr
+        flatPickr,
+        UserCheckIcon,
+        UploadIcon
     },
     data:()=>{
         return {
@@ -369,6 +395,29 @@ export default{
                     ref.alert(ref.err_msg(err), 'error');
                 }
         },
+        goto_bulk_import: function(item){
+            this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })
+        },
+        verify_bulk_students: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            ref.wait_me('.table-responsive');
+
+            try {
+                const params = Object.assign({}, { intake_id: item.id });
+                var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
+                this.getListData();
+                swal("Bulk Student Verified!", response.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.table-responsive', 'hide');
+            }
+
+        }
     },
     mounted: function(){
         feather.replace();

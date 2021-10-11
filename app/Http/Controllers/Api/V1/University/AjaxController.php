@@ -190,7 +190,7 @@ class AjaxController extends Controller
 		}elseif($name=="get_university_intake_list"){
 
 			$list=model('UniversityIntake')::with([
-				'university', 'related_agent_list'
+				'university', 'related_agent_list', 'verification_status'
 			])->orderBy(
 				'intake_month', 'DESC'
 			)->get();
@@ -198,8 +198,10 @@ class AjaxController extends Controller
 			$as_submitted_status=get_status('as_submission_submitted');
 
 			foreach($list as $row){
-				$row->verified_bulk_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count();
-				$row->unverified_bulk_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count();
+				$row->verified_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count();
+				$row->unverified_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count();
+				$row->total_submitted_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->count();
+				$row->unverified_bulk_students=$row->bulk_agent_student()->whereNull('verified_at')->count();
 			}
 
 			return res_msg('University intake data list', 200, [

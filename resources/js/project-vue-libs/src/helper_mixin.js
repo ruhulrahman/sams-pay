@@ -260,7 +260,7 @@ export default {
 			}catch(err){
 				ref.alert(ref.err_msg(err), 'error');
 				localStorage.clear();
-				ref.$router.push({ name: 'Login' });
+				await ref.$router.push({ name: 'Login' });
 			}
 
 		},
