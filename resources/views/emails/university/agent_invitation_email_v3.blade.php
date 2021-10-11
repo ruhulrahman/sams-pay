@@ -209,7 +209,7 @@
                               <tr>
                                  <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
 
-                                    <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
+                                    <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:justify;color:#555555;">
                                        <p style="line-height: 25px;text-align: justify; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">{!! $template->body_content !!}</p>
                                     </div>
 
