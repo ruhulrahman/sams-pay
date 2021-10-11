@@ -166,7 +166,7 @@ class AuthController extends Controller{
         $mail_view=new \App\Mail\University\ResetPasswordLink($uni, $user);
 
         $mail_from='newsletter@samsglobal.co.uk';
-        $subject="Reset Password";
+        $subject="Reset Password for SAMS Pay University Portal";
         $date_time=now()->toDateTimeString();
 
         $html_body=$mail_view->render();

@@ -44,18 +44,18 @@
       }
    </style>
    <!--[if mso]>
-            <xml>
-            <o:OfficeDocumentSettings>
-                <o:AllowPNG/>
-                <o:PixelsPerInch>96</o:PixelsPerInch>
-            </o:OfficeDocumentSettings>
-            </xml>
-            <![endif]-->
+        <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG/>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+        </xml>
+        <![endif]-->
    <!--[if lte mso 11]>
-            <style type="text/css">
-                .mj-outlook-group-fix { width:100% !important; }
-            </style>
-            <![endif]-->
+        <style type="text/css">
+          .mj-outlook-group-fix { width:100% !important; }
+        </style>
+        <![endif]-->
 
    <!--[if !mso]><!-->
    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,700" rel="stylesheet" type="text/css">
@@ -193,9 +193,9 @@
       <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
 
 
-      <div style="background:#F8F5F3;background-color:#F8F5F3;margin:0px auto;max-width:600px;">
+      <div style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;max-width:600px;">
 
-         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#F8F5F3;background-color:#F8F5F3;width:100%;">
+         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;background-color:#FFFFFF;width:100%;">
             <tbody>
                <tr>
                   <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
@@ -233,9 +233,9 @@
       <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
 
 
-      <div style="margin:0px auto;max-width:600px;">
+      <div style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;max-width:600px;">
 
-         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
+         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;background-color:#FFFFFF;width:100%;">
             <tbody>
                <tr>
                   <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
@@ -251,8 +251,8 @@
 
                                     <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
                                        <tr>
-                                          <td align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:5px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
-                                             <a href="{{ url("/agent#/sign-up/{$signup_token}") }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:30px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:5px;" target="_blank">
+                                          <td align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
+                                             <a href="{{ url("/agent#/sign-up/{$signup_token}") }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank">
                                                 Sign Up Now
                                              </a>
                                           </td>
@@ -293,30 +293,30 @@
                            <tbody>
 
                               <tr>
-                                 <td align="center" style="font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
 
-                                    <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
-                                       <tbody>
-                                          <tr>
-                                             <td style="width:250px;">
-
-                                                <img height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="250" />
-
-                                             </td>
-                                          </tr>
-                                       </tbody>
-                                    </table>
+                                    <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
+                                       <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at {{$user->email}} because it is officially registered </br> with the University Finance office</p>
+                                       <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;margin-top:-7px; font-weight:bold">{{ $uni->name }}, {{ $uni->address }}</p>
+                                    </div>
 
                                  </td>
                               </tr>
 
                               <tr>
-                                 <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                                 <td align="center" style="font-size:0px;padding:10px 25px;padding-right:0px;padding-bottom:0px;padding-left:0px;word-break:break-word;">
 
-                                    <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
-                                       <p style="text-align: center;color:#151e23;font-size:16px;font-family:'open sans', sans-serif;font-size: 11px;">You're receiving this email because you are one of the partner agencies of UCLan</p>
-                                       <p style="line-height: 10%;text-align: center; margin: 30px 0;color:#151e23;font-size:16px;font-family:'open sans', sans-serif;font-size: 11px;">{{ $uni->name }}, {{ $uni->address }}</p>
-                                    </div>
+                                    <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+                                       <tbody>
+                                          <tr>
+                                             <td style="width:150px;">
+
+                                                <img height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" />
+
+                                             </td>
+                                          </tr>
+                                       </tbody>
+                                    </table>
 
                                  </td>
                               </tr>
