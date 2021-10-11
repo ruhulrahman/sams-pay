@@ -758,6 +758,15 @@ class AjaxController extends Controller
 				'regions'=>$regions
 			]);
 
+		}  else if ($name == "get_agency_newly_signed_up_count") {
+			$count = model('AgentCompany')::where([
+				['signed_up_at', '>=', Carbon::now()->subDays(30)]
+			])->count();
+
+	        return res_msg('Agency inactive list count', 200, [
+				'list_count' => $count
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1242,7 +1251,7 @@ class AjaxController extends Controller
 			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject="Agent signup invitation!";
+			$subject= $auth_uni->short_name." Agent Signup Invitation";
 			$date_time=now()->toDateTimeString();
 	  
 			$test_email=env(
@@ -1291,7 +1300,8 @@ class AjaxController extends Controller
 	  
 				$html_body=$mail_view->with([
 				  'to_name'=>$to_name,
-				  'signup_token'=>$signup_token
+				  'signup_token'=>$signup_token,
+				  'to_email'=>$to_email
 				])->render();
 	  
 				array_push($mail_array, [
@@ -2286,6 +2296,7 @@ class AjaxController extends Controller
 
 			$AgentCompany->update([
 				'uni_status_id' => $req->uni_status_id,
+				'uni_agent_status_reason' => $req->uni_agent_status_reason,
 				// 'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);

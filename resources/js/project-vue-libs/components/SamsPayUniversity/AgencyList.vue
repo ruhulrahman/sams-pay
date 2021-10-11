@@ -31,10 +31,10 @@
                         <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.account_manager_id" :options="supervisorList" id="supervisor_id" placeholder="Select account manager" autocomplete="off"/>
+                        <treeselect v-model="search.account_manager_id" :options="supervisorList" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Select singned up status" autocomplete="off"/>
+                        <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Singned up" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <div class="form-row">
@@ -57,7 +57,8 @@
                         <h3> Agent List</h3>
                         <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
                         <small class="badge badge-pill badge-light-success mr-1" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
-                        <small class="badge badge-pill badge-light-danger" v-html="'Inactive - ' + agencyInactiveListCount"></small>
+                        <small class="badge badge-pill badge-light-danger mr-1" v-html="'Inactive - ' + agencyInactiveListCount"></small>
+                        <small class="badge badge-pill badge-light-secondary" v-html="'Newly Signed Up - ' + agencyNewlySignedUpCount"></small>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -153,7 +154,7 @@
                             v-on:toggle-sidebar="toggle_modal_activity_log()"
                             title="Edit Student"
                             >
-                            <div class="card">
+                            <div class="card responsive">
                                 <div class="card-header">
                                     <h4 class="card-title">Active Log</h4>
                                 </div>
@@ -291,14 +292,14 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="75px">Account Manager</th>
+                                <th class="align-middle"><span v-tooltip="'Account Manager'">AM</span></th>
                                 <th>Banner code</th>
                                 <th>Business Name</th>
                                 <th>Key Contact</th>
                                 <th>Region</th>
                                 <th class="text-center">Agreement Expiry</th>
-                                <th>Registered</th>
-                                <th>Requested</th>
+                                <!-- <th>Registered</th>
+                                <th>Requested</th> -->
                                 <th>Status</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -341,14 +342,17 @@
                                         <div class="d-flex flex-column">
                                             <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
                                                 <small class="font-weight-bold" v-html="item.name"></small>
-                                                <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
-                                                <i class="fa fa-circle ml-1 text-danger" v-if="item.signed_up_at == null" title="Not Signed Up"></i>
+                                                <i class="fa fa-check ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
+                                                <!-- <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
+                                                <i class="fa fa-circle ml-1 text-danger" v-if="item.signed_up_at == null" title="Not Signed Up"></i> -->
                                             </small>
                                             <small class="emp_post text-muted">
                                                 <!-- <span v-html="item.country.name"></span>   -->
                                                 <!-- ★
                                                 <span class="badge badge-pill badge-light-warning mr-1">A54320</span> -->
                                                 <small class="d-block" v-html="item.email"></small>
+                                                <!-- <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i> -->
+                                                <!-- <i class="fa fa-check text-success" v-if="item.signed_up_at != null" title="Sined Up"></i> -->
                                             </small>
                                         </div>
                                     </div>
@@ -361,7 +365,8 @@
                                 </td> -->
                                 <td>
                                     <small class="d-block" v-html="item.contact_person"></small>
-                                    <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small>
+                                    <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small><br>
+                                    <small class="emp_post text-muted" v-html="item.contact_email" v-if="item.contact_email"></small>
                                 </td>
                                 <td>
                                     <div v-if="item.region_country">
@@ -374,9 +379,7 @@
                                         <small v-else>-</small>
                                     </small>                                       
                                 </td>
-                                <td class="text-center">
-                                    <!-- <span v-if="item.signed_up" class="badge badge-pill badge-light-success" v-html="'Yes'"></span>
-                                    <span v-else>-</span> -->
+                                <!-- <td class="text-center">
                                     <small v-if="item.signed_up_at" v-html="dDate(item.signed_up_at)"></small>
                                     <small v-else>-</small>
                                 </td>
@@ -384,7 +387,7 @@
                                     <div v-if="item.last_invitation">
                                         <small v-html="dDate(item.last_invitation.created_at)"></small>
                                     </div>
-                                </td>
+                                </td> -->
                                 <td>
                                     <!-- <div class="btn-group">
                                         <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Approved </button>
@@ -404,6 +407,7 @@
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
+                                    <i :class="'fa fa-info-circle ml-1 text-' + status_color(item)" v-if="item.uni_agent_status_reason" v-tooltip="item.uni_agent_status_reason"></i>
                                 </td>
                                 <td>
                                     <!-- <div class="custom-control custom-checkbox">
@@ -527,9 +531,10 @@ export default{
             regionCountryList: [],
             countryList: [],
             regionData: [],
-            agencyListCount: '',
-            agencySingUpListCount: '',
-            agencyInactiveListCount: '',
+            agencyListCount: 0,
+            agencySingUpListCount: 0,
+            agencyInactiveListCount: 0,
+            agencyNewlySignedUpCount: 0,
             flag:{
                 show_agent_form:false,
                 show_modal_form:false,
@@ -737,6 +742,18 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getNewlySignedUpCountCount: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_newly_signed_up_count'));
+                this.agencyNewlySignedUpCount = res.data.list_count
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         getRegionList: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -825,8 +842,71 @@ export default{
                 return false
             }
         },
-        bulk_student_status_update: async function(item, dropdown){
-            
+        bulk_student_status_update: function(item, dropdown){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Status Update!',
+                html: "Are you sure to change status?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (dropdown.code == "uni_agent_status_inactive" || dropdown.code == "uni_agent_status_suspended") {
+                        this.bulk_student_status_update_with_reason_confirm(item, dropdown)
+                    } else {
+                        this.bulk_student_status_update_without_reason_confirm(item, dropdown)
+                    }
+                }
+            })
+        },
+        bulk_student_status_update_with_reason_confirm: async function(item, dropdown){
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+            const reason = dropdown.code == "uni_agent_status_suspended" ? 'Suspension' : 'Termination'
+            swalWithBootstrapButtons.fire({
+                title: 'Write the reason for ' + reason,
+                input: 'textarea',
+                inputAttributes: {
+                    autocapitalize: 'off'
+                },
+                showCancelButton: true,
+                confirmButtonText: 'Submit',
+                showLoaderOnConfirm: true,
+                reverseButtons: true,
+                preConfirm: async (reason_value) => {
+                    var ref=this;
+                    var jq=ref.jq();
+
+                    try {
+                        const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id, uni_agent_status_reason: reason_value })
+                        var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_uni_status'), params);
+                        this.getListData();
+                        swal("Status Update", res.msg, "success")
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+                },
+                allowOutsideClick: () => !Swal.isLoading()
+             })
+        },
+        bulk_student_status_update_without_reason_confirm: async function(item, dropdown){
             var ref=this;
             var jq=ref.jq();
 
@@ -993,6 +1073,7 @@ export default{
         this.getListCount();
         this.getListSignUpCount();
         this.getInactiveListCountCount();
+        this.getNewlySignedUpCountCount();
         this.getListData();
         this.getRegionList()
         feather.replace();
