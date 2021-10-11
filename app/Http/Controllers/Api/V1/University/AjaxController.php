@@ -20,7 +20,7 @@ class AjaxController extends Controller
 		$auth_user = $req->user();
 		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
-		$default_per_page = 10;
+		$default_per_page = 50;
 
 		if ($name == "auth_user_info") {
 

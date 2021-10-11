@@ -25,7 +25,7 @@
                                 <th>Dispute Req</th>
                                 <th>Timeline</th>
                                 <th>Status</th>
-                                <th>Action</th>
+                                <th>Auto-Verify</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
@@ -40,12 +40,12 @@
                                 </td>
 
                                 <td class="text-center agent">                                  
-                                    <span class="d-block" v-show="item.related_agents" v-html="item.related_agents"></span>
+                                    <strong class="d-block" v-show="item.related_agents" v-html="item.related_agents"></strong>
                                     <span class="text-danger" v-html="random_number()"></span>
                                 </td>
 
                                 <td class="text-center students">
-                                    <span class="d-block" v-show="item.related_students" v-html="item.related_students"></span>  
+                                    <strong class="d-block" v-show="item.related_students" v-html="item.related_students"></strong>  
                                     <span class="text-danger" v-html="random_number()"></span>             
                                 </td>
 

@@ -17,9 +17,9 @@
                                 <th width="75px">#</th>
                                 <th>Intake</th>
                                 <th class="text-center">Student</th>
-                                <th class="text-center">Submitted</th>
+                                <!-- <th class="text-center">Submitted</th>
                                 <th class="text-center">Verified</th>
-                                <th class="text-center">Unverified</th>
+                                <th class="text-center">Unverified</th> -->
                                 <!-- <th>Tution Fees</th>
                                 <th>Commission</th> -->
                                 <th>Timeline</th>
@@ -33,9 +33,9 @@
                                     <span  @click="gotoIntakeWiseStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
                                 <td class="text-center" v-html="item.student"></td>
-                                <td class="text-center" v-html="item.submitted_students"></td>
+                                <!-- <td class="text-center" v-html="item.submitted_students"></td>
                                 <td class="text-center" v-html="item.verified_students"></td>
-                                <td class="text-center" v-html="item.unverified_students"></td>
+                                <td class="text-center" v-html="item.unverified_students"></td> -->
                                 <!-- <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td> -->
                                 <td v-html="dDate(item.start) + ' - ' + dDate(item.deadline)"></td>

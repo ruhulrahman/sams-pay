@@ -10,7 +10,7 @@
                     </div>
                     <div class="col-md-6  text-right" v-show="inDeadline">
                         <button  @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
-                            Submit All Students
+                            Submit List
                         </button>
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
@@ -19,8 +19,7 @@
                     <div class="col-md-12">
                         <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
                             <div class="alert-body">
-                                <p class="text-center">Only allowed to submit student withing <strong>{{ dDate(intakeItem.start_date) }}</strong> to <strong>{{ dDate(intakeItem.end_date) }}</strong></p>
-                                <!-- <span class="">Only allowed to submit student withing <strong>{{ dDate(intakeItem.start_date) }}</strong> to <strong>{{ dDate(intakeItem.end_date) }}</strong></span> -->
+                                <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
                             </div>
                         </div>
                     </div>

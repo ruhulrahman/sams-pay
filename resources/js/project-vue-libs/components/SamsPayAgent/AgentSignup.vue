@@ -93,11 +93,11 @@
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row">
-                                            <div class="col-md-6"  style="padding-left: 0px;">
+                                            <!-- <div class="col-md-6"  style="padding-left: 0px;">
                                                 <button type="button" class="btn btn-outline-secondary btn-block" tabindex="5" v-on:click="reset_agent_form()">Reset</button>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <button style="padding-right: 0px;" type="button" class="btn btn-primary btn-block" tabindex="4" v-on:click="agent_signup()">Sign up</button>
+                                            </div> -->
+                                            <div class="col-md-12 text-right">
+                                                <button type="button" class="btn btn-primary" tabindex="4" v-on:click="agent_signup()">Sign up</button>
                                             </div>
                                         </div>
                                         
@@ -161,7 +161,7 @@ export default{
 
             if (!ref.form.agent.agree_check) {
                 // this.invalid_token = 'Please make sure have agreed to privacy policy & terms';
-                ref.alert('Please make sure have agreed to privacy policy & terms');
+                ref.alert('Please make sure have agreed to privacy policy & terms', 'warning');
             } else {
                 // this.invalid_token = '';
 
@@ -221,7 +221,7 @@ export default{
                 }
 
             }catch(err){
-                this.invalid_token=ref.err_msg(err);
+                this.invalid_token=ref.err_msg(err, 'error');
             }finally{
                 ref.wait_me('.wait_me', 'hide');
             }

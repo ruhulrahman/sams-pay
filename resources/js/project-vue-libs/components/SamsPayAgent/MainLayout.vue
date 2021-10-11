@@ -146,7 +146,7 @@
                         </span>
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" :class="flag.acc_dropdown?'show':''" aria-labelledby="dropdown-user">
-                        <a class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="user"></i> Profile</a>
+                        <!-- <a class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="user"></i> Profile</a> -->
                         <a v-on:click="logout()" class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="power"></i> Logout</a>
                     </div>
                 </li>
@@ -376,7 +376,7 @@ export default{
                     //     expand:false,
                     //     children: null
                     // },
-                    {
+                    /* {
                         id:'invoices',
                         label:'Invoices',
                         icon:'file-text',
@@ -405,7 +405,7 @@ export default{
                                 url:''
                             }
                         ]
-                    }
+                    } */
 
                 ]
             },

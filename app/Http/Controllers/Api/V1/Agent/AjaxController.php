@@ -20,7 +20,7 @@ class AjaxController extends Controller
 		$auth_user = $req->user();
 		$carbon = new Carbon;
 		$agent_company=$auth_user->agent;
-		$default_per_page = 30;
+		$default_per_page = 50;
 
 		if ($name == "auth_user_info") {
 			return res_msg('Authenticated user information', 200, [

@@ -31,8 +31,7 @@
                     <div class="col-md-12">
                         <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
                             <div class="alert-body">
-                                <p class="text-center">Only allowed to submit student withing <strong>{{ dDate(intakeItem.start_date) }}</strong> to <strong>{{ dDate(intakeItem.end_date) }}</strong></p>
-                                <!-- <span class="">Only allowed to submit student withing <strong>{{ dDate(intakeItem.start_date) }}</strong> to <strong>{{ dDate(intakeItem.end_date) }}</strong></span> -->
+                                <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
                             </div>
                         </div>
                     </div>
@@ -157,7 +156,7 @@
                                 <!-- <th width="2%">#</th> -->
                                 <th width="5%">Name</th>
                                 <th>Uni Ref</th>
-                                <th>DOB</th>
+                                <!-- <th>DOB</th> -->
                                 <th>Course Info</th>
                                 <!-- <th>Start Date</th> -->
                                 <!-- <th>Course Title</th> -->
@@ -178,7 +177,7 @@
                                             <input type="checkbox" class="form-check-input" value="">
                                         </div> -->
                                         <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1">
+                                            <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
@@ -190,14 +189,17 @@
                                                     </span>
                                                 </span>
                                             </a>
-                                        <small class="emp_post text-muted" v-html="item.country.name"></small></div>
+                                            <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
+                                            <small v-if="item.dob" v-html="dDate(item.dob)"></small>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
                                     <span v-if="item.dob" v-html="item.uni_ref_no"></span>
-                                </td>                                <td>
-                                    <span v-if="item.dob" v-html="dDate(item.dob)"></span>
                                 </td>
+                                <!-- <td>
+                                    <span v-if="item.dob" v-html="dDate(item.dob)"></span>
+                                </td> -->
                                 <td>
                                     <span  class="text-truncate align-middle" v-html="item.subject"></span><br>
                                     <small class="emp_post text-muted">
