@@ -2,6 +2,25 @@
 <section class="agency-list">
     <main-layout>
 
+        <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Gateway</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Applications</router-link></li>
+                                
+                                <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.id}`">{{ agentStudentListItem.list_code }}</router-link></li>
+                                <li class="breadcrumb-item active">Agent wise students</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
             <div class="content-body">
                 <section class="app-user-list">
                 <section class="modern-horizontal-wizard">
@@ -26,7 +45,7 @@
                                 <button  @click="setActive('zero')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">0</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Bulk Verification  <span class="badge badge-primary badge-pill"> {{ verifiedBulkStudentListData.length }} / {{ unverifiedBulkStudentListData.length }}</span></span>
+                                        <span class="bs-stepper-title">Auto-Verification  <span class="badge badge-primary badge-pill"> {{ verifiedBulkStudentListData.length }} / {{ unverifiedBulkStudentListData.length }}</span></span>
                                     </span>
                                 </button>
                             </div>
@@ -762,6 +781,7 @@ export default{
                 slOffset: 1
             },
             agentStudentListData: [],
+            agentStudentListItem: {},
             flag:{
                 show_agent_form:false
             },
@@ -1014,6 +1034,33 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
+        getAgentStudentListCodeByListId: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'IntakeWiseAgentList' })
+            } else {
+                this.list_id = this.hash_id(this.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }
+                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
+                if (!this.intake_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }
+            }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var res = await jq.get(ref.url('api/v1/university/ajax/ger_agent_wise_student_list_code'), params);
+                this.agentStudentListItem = res.data.item
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         uni_course_level_email: async function(){
 
             this.$refs.invitation_confirmation.hide();
@@ -1150,6 +1197,7 @@ export default{
         feather.replace();
         this.getVerifiedBulkStudentListData()
         this.getUnverifiedBulkStudentListData()
+        this.getAgentStudentListCodeByListId()
         this.getInternationListData()
     }
 }
