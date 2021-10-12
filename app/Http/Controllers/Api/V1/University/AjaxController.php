@@ -990,13 +990,13 @@ class AjaxController extends Controller
 
 			$agent_company_ids = [];
 
-			//$total_rows_save = 0;
+			$total_rows_save = 0;
 			foreach ($req->agents as $agent) {
 
 				/* $agent_email_match = model('AgentCompany')::where('email', $agent['email'])->first(); */
 					
 				//if(empty($agent_email_match)){
-					//++$total_rows_save;
+					++$total_rows_save;
 					// $country = model('Country')::find($agent['country_id']);
 					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
 					$supervisor ='';
@@ -1064,7 +1064,7 @@ class AjaxController extends Controller
 				'user'=>$auth_user,
 			]); */
 
-			return res_msg(count($total_rows_save).' Agents added successfully!');
+			return res_msg($total_rows_save.' Agents added successfully!');
 
 		} else if ($name == "mulitiple_agent_file_upload") {
 
