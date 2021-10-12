@@ -828,3 +828,37 @@ function act_logs(Object $model, $log_code=NULL){
 	return $qb;
 
 }
+
+function postmark_tsn_email($from, $to, $subject, $body){
+
+	$postmark_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
+
+	if(empty($postmark_api_token)){
+
+	  throw new \Exception('Postmark api credential is missing.');
+	}else{
+	  $postmark_client=new \App\Helpers\Postmark\PostmarkClient($postmark_api_token);
+	}
+
+	try{
+
+		$sendResult = $postmark_client->sendEmail(
+			$from, 
+			$to, 
+			$subject,
+			$body
+		);
+
+		return (Object) [
+			'status'=>true, 
+			'message'=>$sendResult->MessageID, 
+		];
+
+	}catch(\App\Helpers\Postmark\PostmarkException $ex){
+
+		return (Object) [
+			'status'=>false, 
+			'message'=>$ex->message, 
+		];
+	}
+}

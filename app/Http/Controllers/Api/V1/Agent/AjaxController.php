@@ -1030,6 +1030,25 @@ class AjaxController extends Controller
 				'updated_at' => $carbon->now()
 			]);
 
+			// $uni=model('University')::first();
+			$uni=$agent_company->agent_universities->first();
+			if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+			$mail_view=new \App\Mail\Agent\WelcomeEmail($uni);
+	
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Welcome Email";
+	
+			
+			$html_body=$mail_view->with([
+				'to_email'=>$req->admin_email
+			  ])->render();
+
+	
+			postmark_tsn_email($mail_from, $req->admin_email, $subject, $html_body);
+
+
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
 		}
 
