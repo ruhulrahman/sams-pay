@@ -2465,6 +2465,77 @@ class AjaxController extends Controller
 
 			return res_msg($msg);
 
+		}elseif($name=="intake_email"){
+
+			$intake_info=model('UniversityIntake')::find($req->intake_id);
+			
+			if(empty($intake_info)){
+				return res_msg('Found no intake info.', 403);
+			}
+			
+
+			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+			$message_stream=env('BATCH_MESSAGE_STREAM', NULL);
+
+			if(empty($message_stream)){
+				return res_msg('Batch email message stream id is missing.', 403);
+			}
+
+			if(empty($batchmail_api_token)){
+			  return res_msg('Batch email api credential is missing.', 403);
+			}else{
+			  $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
+			}
+
+			$uni=$auth_user->university;
+			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject= $auth_uni->short_name." Intake info";
+			$date_time=now()->toDateTimeString();
+	  
+			$test_email=env(
+			  'BATCH_TEST_EMAIL',
+			  'asraful3161@gmail.com'
+			);
+
+			$qb=model('AgentCompany')::whereIn('active_status', [0,1]);
+			$qb->select('id', 'name', 'email');
+
+			$mail_array=[];
+
+			foreach($qb->cursor() as $key=>$row){
+	  
+				if($test_email===FALSE){
+					$to_name=$row->name;
+				  	$to_email=$row->email;
+				}else{
+				  	if($key > 1) continue;
+				  	$to_name=$test_email;
+				  	$to_email=$test_email;
+	  
+				}
+	  
+				$html_body=$mail_view->with([
+				  'to_email'=>$to_email
+				])->render();
+	  
+				array_push($mail_array, [
+				  'To'=>$to_email,
+				  'Subject'=>$subject,
+				  'HtmlBody'=>$html_body,
+				  'From'=>$mail_from,
+				  'MessageStream'=>$message_stream
+				]);
+	  
+			}
+
+			$collect_mail_array=collect($mail_array);
+
+			foreach($collect_mail_array->chunk(400) as $chunk){
+			  $postmark_client->sendEmailBatch($chunk->toArray());
+			}
+			return res_msg('Intake Email Send!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

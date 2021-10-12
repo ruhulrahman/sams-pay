@@ -92,6 +92,10 @@
                                     <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
+
+                                    <button @click="intake_email(item)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                        e
+                                    </button>
                                 </td>
                             </tr>
                         </tbody>
@@ -427,6 +431,26 @@ export default{
                 var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
                 this.getListData();
                 swal("Bulk Student Verified!", response.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.table-responsive', 'hide');
+            }
+
+        },
+        intake_email: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            ref.wait_me('.table-responsive');
+
+            try {
+                const params = Object.assign({}, { intake_id: item.id });
+                var response = await jq.post(ref.url('api/v1/university/ajax/intake_email'), params);
+                this.getIntakeList();
+                swal("Intake Email Send!", response.msg, "success")
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
