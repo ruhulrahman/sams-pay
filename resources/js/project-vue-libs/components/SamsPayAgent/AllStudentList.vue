@@ -154,7 +154,7 @@
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th class="align-middle" width="5%"><span>Name</span></th>
+                                <th class="align-middle" width="5%"><span class="ml-1">Name</span></th>
                                 <th>Uni Ref</th>
                                 <!-- <th>DOB</th> -->
                                 <th>Course Info</th>
@@ -172,7 +172,7 @@
                                     <span v-html="index + pagination.slOffset"></span>
                                 </td> -->
                                 <td class="sorting_1">
-                                    <div class="d-flex justify-content-left align-items-center">
+                                    <div class="ml-1 d-flex justify-content-left align-items-center">
                                         <!-- <div class="custom-control custom-checkbox">
                                             <input type="checkbox" class="form-check-input" value="">
                                         </div> -->
