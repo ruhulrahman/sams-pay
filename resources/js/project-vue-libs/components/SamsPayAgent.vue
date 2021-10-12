@@ -177,7 +177,7 @@ export default {
     box-shadow: 0 3px 10px 0 rgb(34 41 47 / 10%);
 }
 .horizontal-menu .header-navbar.navbar-horizontal ul#main-menu-navigation > li.active > a {
-    background: rgba(189, 23, 33) !important;
+    background: rgb(4, 126, 175) !important;
     box-shadow: unset !important;
     color: #fff !important;
     border-radius: 4px !important;

@@ -2500,7 +2500,8 @@ class AjaxController extends Controller
 			  'asraful3161@gmail.com'
 			);
 
-			$qb=model('AgentCompany')::whereIn('active_status', [0,1]);
+			$agent_active_status = get_status('uni_agent_status_approved');
+			$qb=model('AgentCompany')::where('uni_status_id', $agent_active_status->id);
 			$qb->select('id', 'name', 'email');
 
 			$mail_array=[];
