@@ -30,6 +30,7 @@ import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 
 import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
+import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
 
 export default [
     { 
@@ -150,5 +151,10 @@ export default [
       path: '/settings/agent-account-managers',
       component: AgentAccountManagers,
       name: 'AgentAccountManagers'
+    },
+    {
+      path: '/reset-password',
+      component: PasswordResetAfterLogin,
+      name: 'PasswordResetAfterLogin'
     }
 ]

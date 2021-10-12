@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
 use App\Imports\BulkAgentStudentImport;
@@ -2208,7 +2209,7 @@ class AjaxController extends Controller
 			
 			return res_msg('Bulk agent student verfication done successfully!', 201);
 
-		}elseif($name=="upload_uni_logo"){
+		} elseif($name=="upload_uni_logo"){
 
 			$validator = Validator::make($req->all(), [
 				'image_file' => 'required|mimes:jpg,gif,png',
@@ -2315,7 +2316,7 @@ class AjaxController extends Controller
 
 			return res_msg('Agent Status updated successfully!', 201);
 
-		}elseif($name == "verify_unverified_agent_student"){
+		} elseif($name == "verify_unverified_agent_student"){
 
 			$as_submitted_status=get_status('as_submission_submitted');							
 
@@ -2386,7 +2387,7 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Data updated successfully!');
-		}elseif($name=="save_agent_account_managers"){
+		} elseif($name=="save_agent_account_managers"){
 
 			$v_rules=[
 				'given_name'=>"required|string|max:255",
@@ -2465,7 +2466,7 @@ class AjaxController extends Controller
 
 			return res_msg($msg);
 
-		}elseif($name=="intake_email"){
+		} elseif($name=="intake_email"){
 
 			$intake_info=model('UniversityIntake')::find($req->intake_id);
 			
@@ -2536,6 +2537,27 @@ class AjaxController extends Controller
 			  $postmark_client->sendEmailBatch($chunk->toArray());
 			}
 			return res_msg('Intake Email Send!');
+		} elseif($name=="reset_user_password"){
+
+			$validator = Validator::make($req->all(), [
+				'password'=>'required|string|min:8|max:30|required_with:confirm_password|same:confirm_password',
+				'confirm_password'=>'required|string|min:8|max:30',
+			]);
+
+			if($validator->fails()){
+            
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			$user = model('User')::find($req->id);
+
+			$user->password = Hash::make($req->password);
+			$user->reset_password = 0;
+			$user->update();
+			
+			return res_msg('Password has been reset successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

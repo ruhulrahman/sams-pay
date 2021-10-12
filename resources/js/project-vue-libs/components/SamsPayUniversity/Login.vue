@@ -124,7 +124,12 @@ export default {
                     val: res.data.university
                 });
 
-                ref.$router.push('/dashboard');
+                if (res.data.user.reset_password == 1) {
+                    ref.$router.push('/reset-password');
+                } else {
+                    ref.$router.push('/dashboard');
+                }
+
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
