@@ -154,7 +154,7 @@
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th width="5%">Name</th>
+                                <th class="align-middle" width="5%"><span>Name</span></th>
                                 <th>Uni Ref</th>
                                 <!-- <th>DOB</th> -->
                                 <th>Course Info</th>
@@ -182,12 +182,12 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="#/student-list" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
-                                                <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
-                                                    <span title="Possible conflict with other agents">
+                                            <a href="#/student-list" class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
+                                                <small class="font-weight-bold"><small v-html="item.first_name+' '+item.last_name"></small> 
+                                                    <small title="Possible conflict with other agents">
                                                         <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
-                                                    </span>
-                                                </span>
+                                                    </small>
+                                                </small>
                                             </a>
                                             <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
                                             <small v-if="item.dob" v-html="dDate(item.dob)"></small>
@@ -195,17 +195,17 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span v-if="item.dob" v-html="item.uni_ref_no"></span>
+                                    <small v-if="item.dob" v-html="item.uni_ref_no"></small>
                                 </td>
                                 <!-- <td>
                                     <span v-if="item.dob" v-html="dDate(item.dob)"></span>
                                 </td> -->
                                 <td>
-                                    <span  class="text-truncate align-middle" v-html="item.subject"></span><br>
+                                    <small  class="text-truncate align-middle" v-html="item.subject"></small><br>
                                     <small class="emp_post text-muted">
-                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></span>
+                                            <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
 
-                                            <span v-html="dMonth(item.start_date)"></span>
+                                            <small v-html="dMonth(item.start_date)"></small>
                                     </small>
                                 </td>
 <!--                                 <td>
@@ -215,18 +215,18 @@
                                     <span v-html="item.subject"></span>
                                 </td> -->
                                 <td>
-                                    <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
+                                    <small class="d-block" v-html="'£ '+item.tuition_fee"></small>
                                 </td>
                                 <!-- <td>
                                     <span class="d-block">£ 00</span>
                                 </td>
                                 <td class="text-center">£ 00</td> -->
                                 <td>
-                                    <span class="text-truncate align-middle float-right">£ 3,200</span><br>
+                                    <small class="text-truncate align-middle float-right">£ 3,200</small><br>
                                     <small class="emp_post text-muted float-right">@ 20%</small>
                                 </td>
                                 <td class="text-center">
-                                    <span :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></span>
+                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">
@@ -505,7 +505,7 @@ export default{
                     const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
                     return Object.assign({}, item, { submission_status: StatusData })
                 });
-                console.log('this.studentList', this.studentList)
+                // console.log('this.studentList', this.studentList)
                 this.paginationData(res.data.studentList)
 
             } catch (err) {
@@ -608,7 +608,7 @@ export default{
                         label: item.name
                     }
                 });
-                console.log('this.courseLevelList', res.data.list)
+                // console.log('this.courseLevelList', res.data.list)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -620,7 +620,7 @@ export default{
         editData: function (item) {
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
-            console.log('edit data', item)
+            // console.log('edit data', item)
         },
         updateFormData: async function () {
 
