@@ -505,7 +505,7 @@ export default{
                     const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
                     return Object.assign({}, item, { submission_status: StatusData })
                 });
-                console.log('this.studentList', this.studentList)
+                // console.log('this.studentList', this.studentList)
                 this.paginationData(res.data.studentList)
 
             } catch (err) {
@@ -608,7 +608,7 @@ export default{
                         label: item.name
                     }
                 });
-                console.log('this.courseLevelList', res.data.list)
+                // console.log('this.courseLevelList', res.data.list)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -620,7 +620,7 @@ export default{
         editData: function (item) {
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
-            console.log('edit data', item)
+            // console.log('edit data', item)
         },
         updateFormData: async function () {
 

@@ -85,18 +85,18 @@
                                                 </td>-->
                                                 <td width="8%">
                                                     <!-- <treeselect v-model="row.nationality_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/> -->
-                                                    <v-select v-model="row.nationality_id" :options="treeselect_countries"></v-select>
+                                                    <v-select v-model="row.nationality_id" :options="treeselect_countries" :reduce="item => item.id"></v-select>
                                                 </td>                                                  
                                                 <!-- <td>
                                                     <input type="text" id="passport_no" class="form-control form-control-sm" v-model="row.passport_no"/>
                                                 </td>-->
                                                 <td width="6%">
                                                     <!-- <treeselect v-model="row.intake_id" :options="intake_lists" placeholder="Select Status" id="intake_id" autocomplete="off"/> -->
-                                                    <v-select v-model="row.intake_id" :options="intake_lists"></v-select>
+                                                    <v-select v-model="row.intake_id" :options="intake_lists" :reduce="item => item.id"></v-select>
                                                 </td>                                                             
                                                 <td width="7%">
                                                     <!-- <treeselect v-model="row.course_level_id" :options="treeselect_course_levels" placeholder="Select Course" autocomplete="off"/> -->
-                                                    <v-select v-model="row.course_level_id" :options="courseLevelList"></v-select>
+                                                    <v-select v-model="row.course_level_id" :options="courseLevelList" :reduce="item => item.id"></v-select>
                                                 </td>                                                    
                                                 <td width="8%">
                                                     <input type="text" id="subject_name" class="form-control form-control-sm" v-model="row.subject_name"/>
@@ -114,7 +114,7 @@
                                                 <td width="8%">
                                                     <!-- <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/> -->
                                                     <!-- <treeselect v-model="row.commission_type" :options="commissionTypeList" placeholder="Select" id="commission_type" autocomplete="off"/> -->
-                                                    <v-select v-model="row.commission_type" :options="commissionTypeList"></v-select>
+                                                    <v-select v-model="row.commission_type" :options="commissionTypeList" :reduce="item => item.id"></v-select>
                                                 </td>                              
                                                 <td class="text-center" width="3%">
                                                     <button v-if="index==0" v-on:click="add_student_form_row(index)" type="button" class="btn btn-primary btn-sm btn-block">
@@ -194,7 +194,7 @@ export default{
                     commission_type: null
                 }]
             },
-            row: [{
+            row: {
                 uni_ref_no: '',
                 first_name:'',
                 last_name:'',
@@ -210,7 +210,7 @@ export default{
                 tuition_fee:'',
                 progression:'',
                 commission_type: null
-            }],
+            },
             intake_lists:[],
             commissionTypeList:[],
             courseLevelList:[],
