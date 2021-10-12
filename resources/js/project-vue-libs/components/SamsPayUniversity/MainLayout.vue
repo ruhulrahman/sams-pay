@@ -454,6 +454,12 @@ export default{
                                 label: 'Account Managers',
                                 icon: 'users',
                                 url:'/settings/agent-account-managers'
+                            },
+                            {
+                                id: 'user_role',
+                                label: 'User Role',
+                                icon: 'users',
+                                url:'/settings/user-role'
                             }
                             // },{
                             //     id:'intake_status',

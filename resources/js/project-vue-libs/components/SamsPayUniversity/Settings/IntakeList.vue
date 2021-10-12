@@ -180,7 +180,7 @@ import moment from 'moment';
 import swal from 'bootstrap-sweetalert';
 
 export default{
-    name: 'RegionList',
+    name: 'IntakeList',
     components:{
         MainLayout,
         Treeselect,

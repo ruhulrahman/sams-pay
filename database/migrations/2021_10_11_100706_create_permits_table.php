@@ -15,6 +15,11 @@ class CreatePermitsTable extends Migration
     {
         Schema::create('permits', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('user_type_id');
+            $table->unsignedInteger('parent_id')->nullable();
+            $table->string('permit_name');
+            $table->string('permit_code');
+            $table->boolean('active')->default(1);
             $table->timestamps();
         });
     }

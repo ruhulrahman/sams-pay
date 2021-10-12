@@ -647,7 +647,7 @@ class AjaxController extends Controller
 				return res_msg('Group code not found.', 403);
 			}
 
-			$statuses = model('Status')::whereHas('group', function($q)use($req){
+			$statuses = model('Status')::with('roles')->whereHas('group', function($q)use($req){
 				$q->where(['active' => 1, 'code' =>$req->group_code]);
 			})->where(['active' => 1])->orderBy('serial')->get();
 
@@ -779,6 +779,21 @@ class AjaxController extends Controller
 	        return res_msg('Agent Student List code', 200, [
 				'item' => $list_code_info
 			]);
+
+		} elseif($name=="get_user_role_list"){
+
+			$userRole = model('UserRole')::with('user', 'role')->get();
+
+	        return res_msg('User role list', 200, [
+				'list' => $userRole
+			]);
+
+		} elseif($name=="delete_user_role"){
+
+			$userRole = model('UserRole')::find($req->id);
+			$userRole->delete();
+
+	        return res_msg('User role deleted successfully!');
 
 		}
 
@@ -2559,6 +2574,56 @@ class AjaxController extends Controller
 			$user->update();
 			
 			return res_msg('Password has been reset successfully!');
+		} else if ($name == "add_user_role") {
+
+			$validator = Validator::make($req->all(), [
+				'user_id' => 'required',
+				'role_id' => 'required',
+			], [
+				'user_id.required' => 'Please select user from user dropdown',
+				'role_id.required' => 'Please select role from role dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('UserRole')::create([
+				'user_id' => $req->user_id,
+				'role_id' => $req->role_id,
+				// 'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('User role created successfully!');
+		} else if ($name == "update_user_role") {
+
+			$validator = Validator::make($req->all(), [
+				'user_id' => 'required',
+				'role_id' => 'required',
+			], [
+				'user_id.required' => 'Please select user from user dropdown',
+				'role_id.required' => 'Please select role from role dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$userRole = model('UserRole')::find($req->id);
+
+			$userRole->update([
+				'user_id' => $req->user_id,
+				'role_id' => $req->role_id,
+				// 'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('User role updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

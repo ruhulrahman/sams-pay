@@ -15,6 +15,10 @@ class CreateRolesTable extends Migration
     {
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('user_type_id');
+            $table->string('role_name');
+            $table->string('role_code');
+            $table->boolean('active')->default(1);
             $table->timestamps();
         });
     }

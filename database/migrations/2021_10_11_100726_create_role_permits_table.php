@@ -15,6 +15,8 @@ class CreateRolePermitsTable extends Migration
     {
         Schema::create('role_permits', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('role_id');
+            $table->unsignedInteger('permit_id');
             $table->timestamps();
         });
     }
