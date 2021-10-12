@@ -332,7 +332,7 @@
                                             <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
                                             <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
                                             <div class="avatar bg-light-primary mr-1">
-                                                <small class="avatar-content" v-html="avatarText(item.account_manager.user.name)" :title="item.supervisor.user.name"></small>
+                                                <small class="avatar-content" v-html="avatarText(item.account_manager.user.name)" :title="item.account_manager.user.name"></small>
                                             </div>
                                         </div>
                                     </div>
@@ -1034,7 +1034,7 @@ export default{
                 this.supervisorList = res.data.managers.map(item => {
                     return {
                         id: item.id,
-                        label: item.user.name
+                        label: item.user ? item.user.name : ''
                     }
                 })
 
