@@ -49,7 +49,7 @@
                         <treeselect v-model="search.account_manager_id" :options="supervisorList" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Singned up" autocomplete="off"/>
+                        <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Signed up" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <div class="form-row">
