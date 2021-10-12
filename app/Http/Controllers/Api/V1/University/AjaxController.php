@@ -674,9 +674,11 @@ class AjaxController extends Controller
 
 		}  else if ($name == "get_agency_signup_list_count") {
 
-			$count = model('AgentInvitation')::where('status', 'signed_up')
-											->where('university_id', $auth_uni->id)
-											->count();
+			// $count = model('AgentInvitation')::where('status', 'signed_up')
+			// 								->where('university_id', $auth_uni->id)
+			// 								->count();
+
+			$count = $auth_uni->agent_companies()->whereNotNull('signed_up_at')->count();
 
 	        return res_msg('Agency list count', 200, [
 				'list_count' => $count
