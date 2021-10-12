@@ -312,6 +312,7 @@ export default{
                 var formData = {
                     students: ref.form.students
                 }
+                console.log('formData', formData)
                 var res = await jq.post(ref.url('api/v1/agent/ajax/add_student'), formData);
                 ref.alert(res.msg, 'success', ()=>{
                     ref.$router.push('/student-list')
