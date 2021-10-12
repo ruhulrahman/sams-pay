@@ -846,7 +846,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$agentoffice = model('Agentoffice')::where('agent_company_id', $agent_company->id)->first();
+			$agentoffice = model('AgentOffice')::where('agent_company_id', $agent_company->id)->first();
 
 			if ($agentoffice) {
 				$agentoffice->update([
