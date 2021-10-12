@@ -39,7 +39,7 @@
                     </div>
                 </div>
                 <div class="form-row mt-1">
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
@@ -77,11 +77,11 @@
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" to="/add-new-agent">
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
                             <i data-feather="plus-square"></i>
                             Add New Agent
                         </router-link>
-                        <button v-show="sendInvitationEmailButtonShow" class="btn btn-info waves-effect waves-float waves-light" v-on:click="invitation_confirmation()">
+                        <button v-show="sendInvitationEmailButtonShow" class="btn btn-info waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
                             <i data-feather="send"></i>
                             Send Invitation Email
                         </button>
