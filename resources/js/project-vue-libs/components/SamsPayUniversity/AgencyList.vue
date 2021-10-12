@@ -73,7 +73,7 @@
                         <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
                         <small class="badge badge-pill badge-light-success mr-1" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
                         <small class="badge badge-pill badge-light-danger mr-1" v-html="'Inactive - ' + agencyInactiveListCount"></small>
-                        <small class="badge badge-pill badge-light-secondary" v-html="'Newly Signed Up - ' + agencyNewlySignedUpCount"></small>
+                        <small class="badge badge-pill badge-light-secondary" v-html="'Newly Joined - ' + agencyNewlySignedUpCount"></small>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->

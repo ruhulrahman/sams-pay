@@ -759,8 +759,8 @@ class AjaxController extends Controller
 			]);
 
 		} else if ($name == "get_agency_newly_signed_up_count") {
-			$count = model('AgentCompany')::where([
-				['signed_up_at', '>=', Carbon::now()->subDays(30)]
+			$count = $auth_uni->agent_companies()->where([
+				['signed_up_at', '>=', Carbon::now()->subDays(30)],
 			])->count();
 
 	        return res_msg('Agency inactive list count', 200, [
