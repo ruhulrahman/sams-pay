@@ -674,9 +674,11 @@ class AjaxController extends Controller
 
 		}  else if ($name == "get_agency_signup_list_count") {
 
-			$count = model('AgentInvitation')::where('status', 'signed_up')
-											->where('university_id', $auth_uni->id)
-											->count();
+			// $count = model('AgentInvitation')::where('status', 'signed_up')
+			// 								->where('university_id', $auth_uni->id)
+			// 								->count();
+
+			$count = $auth_uni->agent_companies()->whereNotNull('signed_up_at')->count();
 
 	        return res_msg('Agency list count', 200, [
 				'list_count' => $count
@@ -759,8 +761,8 @@ class AjaxController extends Controller
 			]);
 
 		} else if ($name == "get_agency_newly_signed_up_count") {
-			$count = model('AgentCompany')::where([
-				['signed_up_at', '>=', Carbon::now()->subDays(30)]
+			$count = $auth_uni->agent_companies()->where([
+				['signed_up_at', '>=', Carbon::now()->subDays(30)],
 			])->count();
 
 	        return res_msg('Agency inactive list count', 200, [
@@ -990,13 +992,13 @@ class AjaxController extends Controller
 
 			$agent_company_ids = [];
 
-			//$total_rows_save = 0;
+			$total_rows_save = 0;
 			foreach ($req->agents as $agent) {
 
 				/* $agent_email_match = model('AgentCompany')::where('email', $agent['email'])->first(); */
 					
 				//if(empty($agent_email_match)){
-					//++$total_rows_save;
+					++$total_rows_save;
 					// $country = model('Country')::find($agent['country_id']);
 					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
 					$supervisor ='';
@@ -1064,7 +1066,7 @@ class AjaxController extends Controller
 				'user'=>$auth_user,
 			]); */
 
-			return res_msg(count($total_rows_save).' Agents added successfully!');
+			return res_msg($total_rows_save.' Agents added successfully!');
 
 		} else if ($name == "mulitiple_agent_file_upload") {
 

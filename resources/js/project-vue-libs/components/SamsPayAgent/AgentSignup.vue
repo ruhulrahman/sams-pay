@@ -28,7 +28,7 @@
                                 <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
                                 <h2 class="card-title font-weight-bold p-0">Welcome!</h2>
                                 <h5 class="card-title font-weight-bold mb-1 mt-m">UCLan Commission Management System.</h5>
-                                <p class="card-text mb-2">Please activate your account to submit your list.</p>
+                                <p class="card-text mb-2">Please activate your account to get start.</p>
                                 <div class="alert alert-danger" role="alert" v-show="invalid_token">
                                     <div class="alert-body text-center" v-html="invalid_token"></div>
                                 </div>
@@ -88,7 +88,7 @@
                                     <div class="form-group">
                                         <div class="custom-control custom-checkbox">
                                             <input class="custom-control-input" v-model="form.agent.agree_check" id="register-privacy-policy" type="checkbox" tabindex="4" />
-                                            <label class="custom-control-label" for="register-privacy-policy">I agree to<a href="javascript:void(0);">&nbsp;privacy policy & terms</a></label>
+                                            <label class="custom-control-label" for="register-privacy-policy">I agree to<a href="https://www.uclan.ac.uk/legal/privacy-notices" target="_blank">&nbsp;privacy policy & terms</a></label>
                                         </div>
                                     </div>
                                     <div class="col-md-12">

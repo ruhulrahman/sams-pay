@@ -49,7 +49,7 @@
                         <treeselect v-model="search.account_manager_id" :options="supervisorList" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Singned up" autocomplete="off"/>
+                        <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Signed up" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
                         <div class="form-row">
@@ -73,7 +73,7 @@
                         <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
                         <small class="badge badge-pill badge-light-success mr-1" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
                         <small class="badge badge-pill badge-light-danger mr-1" v-html="'Inactive - ' + agencyInactiveListCount"></small>
-                        <small class="badge badge-pill badge-light-secondary" v-html="'Newly Signed Up - ' + agencyNewlySignedUpCount"></small>
+                        <small class="badge badge-pill badge-light-secondary" v-html="'Newly Joined - ' + agencyNewlySignedUpCount"></small>
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -332,7 +332,7 @@
                                             <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
                                             <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
                                             <div class="avatar bg-light-primary mr-1">
-                                                <small class="avatar-content" v-html="avatarText(item.account_manager.user.name)" :title="item.supervisor.user.name"></small>
+                                                <small class="avatar-content" v-html="avatarText(item.account_manager.user.name)" :title="item.account_manager.user.name"></small>
                                             </div>
                                         </div>
                                     </div>
@@ -1034,7 +1034,7 @@ export default{
                 this.supervisorList = res.data.managers.map(item => {
                     return {
                         id: item.id,
-                        label: item.user.name
+                        label: item.user ? item.user.name : ''
                     }
                 })
 
