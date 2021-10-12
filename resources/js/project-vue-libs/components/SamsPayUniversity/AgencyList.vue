@@ -336,6 +336,15 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                                        <div class="avatar-wrapper align-center">
+                                            <div class="avatar bg-light-warning mr-1">
+                                                <small class="avatar-content">
+                                                    <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </router-link>
                                     <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
                                 </td>
                                 <td>
@@ -507,7 +516,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
-import { EyeIcon } from 'vue-feather-icons'
+import { EyeIcon, UserPlusIcon } from 'vue-feather-icons'
 
 import {MailIcon} from 'vue-feather-icons';
 
@@ -522,7 +531,7 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
-        EyeIcon
+        EyeIcon, UserPlusIcon
         // ClockIcon
         // flatPickr
         
