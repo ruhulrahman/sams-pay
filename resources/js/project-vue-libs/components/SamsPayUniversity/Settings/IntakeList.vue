@@ -94,7 +94,7 @@
                                     </button>
 
                                     <button @click="intake_email(item)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
-                                        e
+                                        <mail-icon size="1.5x" class="custom-class"></mail-icon>
                                     </button>
                                 </td>
                             </tr>
@@ -172,7 +172,7 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
-import { EditIcon, Trash2Icon, XIcon, UserCheckIcon, UploadIcon } from 'vue-feather-icons'
+import { EditIcon, Trash2Icon, XIcon, UserCheckIcon, UploadIcon, MailIcon} from 'vue-feather-icons'
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
@@ -190,7 +190,8 @@ export default{
         XIcon,
         flatPickr,
         UserCheckIcon,
-        UploadIcon
+        UploadIcon,
+        MailIcon
     },
     data:()=>{
         return {
