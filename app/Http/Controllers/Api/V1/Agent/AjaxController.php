@@ -1060,10 +1060,10 @@ class AjaxController extends Controller
 				'code'=>'agent_company_welcome_notification',
 				'model'=>$agent_company,
 				'action'=>'Email',
-				'subject'=> "A welcome email has been sent to {$agent_company}.",
+				'subject'=> "A welcome email has been sent to ".$agent_company.".",
 				'user'=>$auth_user,
 			]);
-			
+
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
 		}
 
