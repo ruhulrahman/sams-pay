@@ -1268,7 +1268,7 @@ class AjaxController extends Controller
 				'code'=>'uni_intake',
 				'model'=>$UniversityIntake,
 				'action'=>'Update',
-				'subject'=> "University intake update successfully.",
+				'subject'=> "University intake updated successfully.",
 				'user'=>$auth_user,
 			]);
 
@@ -1379,6 +1379,15 @@ class AjaxController extends Controller
 			}
 
 			model('AgentInvitation')::insert($data_array);
+
+			act_log([
+				'code'=>'agent_invitation_batch_email',
+				'model'=>$auth_uni,
+				'action'=>'Update',
+				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents",
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('Invitation email sent to selected agents.');
 
 		}elseif($name=="update_agent_status"){

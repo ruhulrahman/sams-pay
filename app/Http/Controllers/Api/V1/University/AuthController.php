@@ -160,10 +160,10 @@ class AuthController extends Controller{
         
         act_log([
             'code'=>'password_reset_link_requested',
-            'model'=>$user,
+            'model'=> $user,
             'action'=>'Create',
             'subject'=> $user->name." requested password reset link.",
-            'user'=>$user
+            'user'=> $user
         ]);
 
         return res_msg('A password reset link has been sent to your registered email inbox.', 200);
