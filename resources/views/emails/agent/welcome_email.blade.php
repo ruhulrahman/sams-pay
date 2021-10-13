@@ -128,7 +128,7 @@
                                                         <tr>
                                                             <td style="width:600px;">
 
-                                                                <img height="auto" src="test.jpg" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" />
+                                                                <img height="auto" src="{{ $template->image_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" />
 
                                                             </td>
                                                         </tr>
@@ -296,8 +296,9 @@
                                             <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
 
                                                 <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
-                                                    <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at libon53@gmail.com because it is officially registered </br> with the University Finance office</p>
-                                                    <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;margin-top:-7px; font-weight:bold">University of Central Lancashire, Preston, Lancashire, UK, PR1 2HE</p>
+                                                    <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at {{ $to_email ?? '' }} because it is officially registered</p>
+                                                    <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">with the University Finance office</p>
+                                                    <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;margin-top:-7px; font-weight:bold">{{ $uni->name }}, {{ $uni->address }}</p>
                                                 </div>
 
                                             </td>
@@ -311,7 +312,7 @@
                                                         <tr>
                                                             <td style="width:150px;">
 
-                                                                <img height="auto" src="logo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" />
+                                                                <img height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" />
 
                                                             </td>
                                                         </tr>

@@ -232,19 +232,6 @@ class AuthController extends Controller{
         ])->first();
 
 
-        $batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
-        $message_stream=env('BATCH_MESSAGE_STREAM', NULL);
-
-        if(empty($message_stream)){
-            return res_msg('Batch email message stream id is missing.', 403);
-        }
-
-        if(empty($batchmail_api_token)){
-          return res_msg('Batch email api credential is missing.', 403);
-        }else{
-          $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
-        }
-
         $uni=model('University')::first();
         $mail_view=new \App\Mail\Agent\ResetPasswordLink($uni, $user);
 
@@ -254,17 +241,7 @@ class AuthController extends Controller{
 
         $html_body=$mail_view->render();
 
-        $mail_array=[];
-
-        array_push($mail_array, [
-          'To'=>$req->email,
-          'Subject'=>$subject,
-          'HtmlBody'=>$html_body,
-          'From'=>$mail_from,
-          'MessageStream'=>$message_stream
-        ]);
-
-        $postmark_client->sendEmailBatch($mail_array);
+        postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
 
         return res_msg('A password reset link has been sent to your registered email inbox.', 200);
     }
