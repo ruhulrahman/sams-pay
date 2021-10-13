@@ -205,7 +205,8 @@
                                             <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
 
                                                 <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
-                                                    <p style="line-height: 25px;text-align: center; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">This is a confirmation that your password have changed at {{ date('h:i A', strtotime($time)) }}. edit on {{ date('d M Y', strtotime($time)) }}.</p>
+                                                    <p style="line-height: 25px;text-align: center; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">This is a confirmation that your password have changed at </p>
+                                                    <p style="line-height: 25px;text-align: center; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">{{ date('h:i A', strtotime($time)) }}. UTC on {{ date('d M Y', strtotime($time)) }}.</p>
                                                     <p style="line-height: 25px;text-align: center; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Didn't change your password? contact <a class="text-link" href="https://google.com">support</a> so we can make sure no one else is typing to access your account.</p>
                                                 </div>
 
