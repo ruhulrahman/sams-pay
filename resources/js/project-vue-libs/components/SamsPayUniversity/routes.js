@@ -33,6 +33,7 @@ import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
 import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
 import UserRole from './Settings/UserRole.vue';
 import Permit from './Settings/Permit.vue';
+import RolePermit from './Settings/RolePermit.vue';
 
 export default [
     { 
@@ -168,5 +169,10 @@ export default [
       path: '/settings/permit',
       component: Permit,
       name: 'Permit'
+    },
+    {
+      path: '/settings/role-permit',
+      component: RolePermit,
+      name: 'RolePermit'
     },
 ]

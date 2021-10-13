@@ -467,6 +467,12 @@ export default{
                                 icon: 'key',
                                 url:'/settings/permit'
                             },
+                            {
+                                id: 'role_permit',
+                                label: 'Role Permit',
+                                icon: 'key',
+                                url:'/settings/role-permit'
+                            },
                             // },{
                             //     id:'intake_status',
                             //     label:'Intake Status',
