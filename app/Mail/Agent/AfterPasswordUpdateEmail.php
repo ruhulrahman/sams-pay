@@ -11,7 +11,7 @@ use App\Models\User;
 use App\Models\EmailSetting;
 use Carbon\Carbon;
 
-class ResetPasswordLink extends Mailable{
+class AfterPasswordUpdateEmail extends Mailable{
 
     use Queueable, SerializesModels;
     public $uni, $user, $info, $template;
