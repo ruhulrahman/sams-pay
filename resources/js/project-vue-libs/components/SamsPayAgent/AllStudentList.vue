@@ -12,9 +12,6 @@
 
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
                             <b-dropdown-item>
-                                PDF                                            
-                            </b-dropdown-item>
-                            <b-dropdown-item>
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown>                        

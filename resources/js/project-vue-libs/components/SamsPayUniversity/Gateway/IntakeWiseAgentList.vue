@@ -32,8 +32,34 @@
                             <span v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span>
                         </p>
                     </div>
+                    <div class="col-md-6  text-right">
+                        <b-dropdown class="mr-2" text="Download" variant="outline-primary">
+                            <b-dropdown-item>
+                                Excel                                            
+                            </b-dropdown-item>
+                        </b-dropdown> 
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                    </div>
                 </div>
             </div>
+
+            
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                    <div class="col-md-4">
+                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-row">
+                            <div class="col">
+                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                            </div>                            
+                            <div class="col">
+                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             
                 <div class="row">
                     <div class="col-md-6"></div>
@@ -219,7 +245,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, /*BAvatar*/ } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
 import moment from 'moment'
 import SidebarForm from '../../SidebarForm';
 import { EyeIcon } from 'vue-feather-icons'
@@ -230,7 +256,7 @@ export default{
     name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
-        BPagination,
+        BPagination, BDropdown, BDropdownItem,
         SidebarForm,
         EyeIcon
         //BAvatar,
@@ -245,9 +271,13 @@ export default{
                 slOffset: 1
             },
             activityItem: {},
+            search: {
+                agent_code: ''
+            },
             listData: [],
             flag:{
                 show_agent_form: false,
+                show_filter: false,
                 show_modal_activity_log: false,
             },
             form:{
@@ -266,6 +296,12 @@ export default{
         };
     },
     methods:{
+        ClearSearchData () {
+            this.search.agent_code = ''
+        },
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
         toggle_modal_activity_log: function(){
             this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
@@ -383,12 +419,12 @@ export default{
             }
 
             try {
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
+                const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
                 this.listData = res.data
                 this.paginationData(res)
-                console.log('listData', this.listData)
+                // console.log('listData', this.listData)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

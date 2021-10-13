@@ -45,7 +45,8 @@
                                 <button  @click="setActive('zero')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">0</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Auto-Verification  <span class="badge badge-primary badge-pill"> {{ verifiedBulkStudentListData.length }} / {{ unverifiedBulkStudentListData.length }}</span></span>
+                                        <!-- <span class="bs-stepper-title">Auto-Verification  <span class="badge badge-primary badge-pill"> {{ verifiedBulkStudentListData.length }} / {{ unverifiedBulkStudentListData.length }}</span></span> -->
+                                        <span class="bs-stepper-title">Enrolled List by Uni</span>
                                     </span>
                                 </button>
                             </div>
@@ -109,6 +110,7 @@
                                 <th>Commission</th>
                                 <th class="text-center">Status</th>
                                 <th>Actions</th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody v-if="verifiedBulkStudentListData.length > 0">
@@ -193,6 +195,10 @@
                                             Edit
                                         </b-dropdown-item>
                                     </b-dropdown>
+                                </td>
+                                <td>
+                                    <!-- <i class="fa fa-check-circle ml-1 text-success" v-tooltip="'Verified'"></i> -->
+                                    <check-circle-icon size="2x" class="text-success" v-tooltip="'Verified'"></check-circle-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -757,7 +763,7 @@ import feather from 'feather-icons';
 // import { BPagination, BDropdownItem } from 'bootstrap-vue'
 import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
 
-import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon } from 'vue-feather-icons'
+import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon } from 'vue-feather-icons'
 
 export default{
     name: 'AgentWiseStudentList',
@@ -765,7 +771,7 @@ export default{
         MainLayout,
         // BPagination, BDropdownItem,
         BPagination, BAvatar, BDropdown, BDropdownItem,
-        MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon
+        MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon
     },
     data:()=>{
         return {

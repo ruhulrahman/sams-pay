@@ -365,7 +365,7 @@
                                         <div class="d-flex flex-column">
                                             <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
                                                 <small class="font-weight-bold" v-html="item.name"></small>
-                                                <i class="fa fa-check ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
+                                                <i class="fa fa-check ml-1 text-success" v-if="item.signed_up_at != null" v-tooltip="'Sined Up'"></i>
                                                 <!-- <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
                                                 <i class="fa fa-circle ml-1 text-danger" v-if="item.signed_up_at == null" title="Not Signed Up"></i> -->
                                             </small>

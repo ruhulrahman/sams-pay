@@ -361,6 +361,13 @@ class AjaxController extends Controller
 	        )->orderBy(
 	            'id', 'DESC'
 	        );
+			
+			if ($req->agent_code) {
+				$agent_company_ids = model('AgentCompany')::where('agent_code', $req->agent_code)->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
