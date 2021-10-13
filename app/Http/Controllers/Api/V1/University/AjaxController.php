@@ -2621,6 +2621,21 @@ class AjaxController extends Controller
 			$user->reset_password = 0;
 			$user->update();
 			
+            $uni=$auth_uni;
+            if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+            $mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($uni, $user);
+    
+            $mail_from='newsletter@samsglobal.co.uk';
+            $subject="Your password has been changed";
+
+            $html_body=$mail_view->with([
+                'time'=>now()->toDateTimeString()
+            ])->render();
+
+            postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
+
 			return res_msg('Password has been reset successfully!');
 		} else if ($name == "add_user_role") {
 
