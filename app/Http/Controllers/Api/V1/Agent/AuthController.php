@@ -232,10 +232,7 @@ class AuthController extends Controller{
         ])->first();
 
 
-        $uni=$user->agent_universities->first();
-        if(empty($uni)){
-            return response(['msg' => 'Found no associated university.'], 403);
-        }
+        $uni=model('University')::first();
         $mail_view=new \App\Mail\Agent\ResetPasswordLink($uni, $user);
 
         $mail_from='newsletter@samsglobal.co.uk';
