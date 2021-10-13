@@ -189,6 +189,14 @@ class AuthController extends Controller{
 
             \DB::table('password_resets')->where('email', $req->email)->delete();
             
+            act_log([
+                'code'=>'uni_user_password_reset',
+                'model'=>$user,
+                'action'=>'Update',
+                'subject'=> $user->name." reset new password.",
+                'user'=>$user
+            ]);
+
             return response(['msg'=>'New password set successfully!.'], 200);
         }else{
             return response(['msg'=>'Invalid reset password token!.'], 403);
