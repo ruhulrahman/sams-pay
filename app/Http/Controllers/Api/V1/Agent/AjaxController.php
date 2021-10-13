@@ -1052,7 +1052,7 @@ class AjaxController extends Controller
 				'code'=>'agent_company_signup_completion',
 				'model'=>$agent_company,
 				'action'=>'Update',
-				'subject'=> "Agent company sign up process completed successfully.",
+				'subject'=> "{$agent_company->name} sign up process completed successfully.",
 				'user'=>$auth_user,
 			]);
 
