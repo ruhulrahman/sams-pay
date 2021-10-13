@@ -2591,6 +2591,15 @@ class AjaxController extends Controller
 			foreach($collect_mail_array->chunk(400) as $chunk){
 			  $postmark_client->sendEmailBatch($chunk->toArray());
 			}
+
+			act_log([
+				'code'=>'uni_intake_batch_notification',
+				'model'=>$auth_uni,
+				'action'=>'Update',
+				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents",
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('Intake Email Send!');
 		} elseif($name=="reset_user_password"){
 
