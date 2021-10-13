@@ -1063,6 +1063,7 @@ class AjaxController extends Controller
 				'subject'=> "A welcome email has been sent to {$agent_company}.",
 				'user'=>$auth_user,
 			]);
+			
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
 		}
 
