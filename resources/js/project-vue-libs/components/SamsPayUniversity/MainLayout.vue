@@ -460,7 +460,13 @@ export default{
                                 label: 'User Role',
                                 icon: 'users',
                                 url:'/settings/user-role'
-                            }
+                            },
+                            {
+                                id: 'permit',
+                                label: 'Permit',
+                                icon: 'key',
+                                url:'/settings/permit'
+                            },
                             // },{
                             //     id:'intake_status',
                             //     label:'Intake Status',
