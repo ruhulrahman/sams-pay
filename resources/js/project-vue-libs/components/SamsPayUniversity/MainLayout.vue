@@ -441,12 +441,12 @@ export default{
                             } */,{
                                 id:'region_list',
                                 label:'Region List',
-                                icon:'percent',
+                                icon:'map-pin',
                                 url:'/settings/region-list'
                             },{
                                 id:'course_level',
                                 label:'Course Level List',
-                                icon:'percent',
+                                icon:'tag',
                                 url:'/settings/course-level'
                             },
                             {
@@ -458,7 +458,7 @@ export default{
                             {
                                 id: 'user_role',
                                 label: 'User Role',
-                                icon: 'users',
+                                icon: 'square',
                                 url:'/settings/user-role'
                             },
                             {
@@ -466,6 +466,12 @@ export default{
                                 label: 'Permit',
                                 icon: 'key',
                                 url:'/settings/permit'
+                            },
+                            {
+                                id: 'role_permit',
+                                label: 'Role Permit',
+                                icon: 'lock',
+                                url:'/settings/role-permit'
                             },
                             // },{
                             //     id:'intake_status',

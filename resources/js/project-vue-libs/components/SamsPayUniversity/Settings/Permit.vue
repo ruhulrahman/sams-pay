@@ -46,6 +46,7 @@
                                 <th>Permit Name</th>
                                 <th>Permit Code</th>
                                 <th>Parent</th>
+                                <th>Status</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
                         </thead>
@@ -63,6 +64,10 @@
                                 </td>
                                 <td>
                                     <span v-if="item.parent" v-html="item.parent.permit_name"></span>
+                                </td>
+                                <td>
+                                    <span v-if="item.active == 1" class="badge badge-pill badge-light-success">Active</span>
+                                    <span v-else class="badge badge-pill badge-light-danger">Deactive</span>
                                 </td>
                                 <td class="text-center">
 

@@ -810,6 +810,21 @@ class AjaxController extends Controller
 
 	        return res_msg('Permit deleted successfully!');
 
+		} elseif($name=="get_role_permit_list"){
+
+			$rolePermit = model('RolePermit')::with('role', 'permit')->get();
+
+	        return res_msg('Permit list', 200, [
+				'list' => $rolePermit
+			]);
+
+		} elseif($name=="delete_role_permit"){
+
+			$rolePermit = model('RolePermit')::find($req->id);
+			$rolePermit->delete();
+
+	        return res_msg('Role permit deleted successfully!');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2697,6 +2712,56 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Permit updated successfully!');
+		} else if ($name == "add_role_permit") {
+
+			$validator = Validator::make($req->all(), [
+				'permit_id' => 'required',
+				'role_id' => 'required',
+			], [
+				'permit_id.required' => 'Please select permit from permit dropdown',
+				'role_id.required' => 'Please select role from role dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('RolePermit')::create([
+				'permit_id' => $req->permit_id,
+				'role_id' => $req->role_id,
+				// 'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Role permit created successfully!');
+		} else if ($name == "update_role_permit") {
+
+			$validator = Validator::make($req->all(), [
+				'permit_id' => 'required',
+				'role_id' => 'required',
+			], [
+				'permit_id.required' => 'Please select permit from permit dropdown',
+				'role_id.required' => 'Please select role from role dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$rolePermit = model('RolePermit')::find($req->id);
+
+			$rolePermit->update([
+				'permit_id' => $req->permit_id,
+				'role_id' => $req->role_id,
+				// 'added_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Role permit updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
