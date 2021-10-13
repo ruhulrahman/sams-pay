@@ -243,6 +243,14 @@ class AuthController extends Controller{
 
         postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
 
+        act_log([
+            'code'=>'password_reset_link_requested',
+            'model'=>$user,
+            'action'=>'Create',
+            'subject'=> $user->name." requested password reset link.",
+            'user'=>$user
+        ]);
+
         return res_msg('A password reset link has been sent to your registered email inbox.', 200);
     }
     
@@ -273,6 +281,14 @@ class AuthController extends Controller{
             $user->update();
 
             \DB::table('password_resets')->where('email', $req->email)->delete();
+            
+            act_log([
+                'code'=>'agent_user_password_reset',
+                'model'=>$user,
+                'action'=>'Update',
+                'subject'=> $user->name." reset new password.",
+                'user'=>$user
+            ]);
             
             return response(['msg'=>'New password set successfully!.'], 200);
         }else{

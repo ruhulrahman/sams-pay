@@ -157,6 +157,14 @@ class AuthController extends Controller{
         $html_body=$mail_view->render();
 
         postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
+        
+        act_log([
+            'code'=>'password_reset_link_requested',
+            'model'=>$user,
+            'action'=>'Create',
+            'subject'=> $user->name." requested password reset link.",
+            'user'=>$user
+        ]);
 
         return res_msg('A password reset link has been sent to your registered email inbox.', 200);
     }
