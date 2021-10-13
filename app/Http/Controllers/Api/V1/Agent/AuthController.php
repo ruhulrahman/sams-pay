@@ -237,7 +237,6 @@ class AuthController extends Controller{
 
         $mail_from='newsletter@samsglobal.co.uk';
         $subject="Reset Password for {$uni->short_name} Commission Management System";
-        $date_time=now()->toDateTimeString();
 
         $html_body=$mail_view->render();
 
@@ -282,6 +281,24 @@ class AuthController extends Controller{
 
             \DB::table('password_resets')->where('email', $req->email)->delete();
             
+
+            $uni=$user->agent->agent_universities->first();
+            if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+            $mail_view=new \App\Mail\Agent\AfterPasswordUpdateEmail($uni, $user);
+    
+            $mail_from='newsletter@samsglobal.co.uk';
+            $subject="Reset Password for {$uni->short_name} Commission Management System";
+
+            $html_body=$mail_view->render([
+                'time'=>now()->toDateTimeString()
+            ]);
+    
+            postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
+
+
+
             act_log([
                 'code'=>'agent_user_password_reset',
                 'model'=>$user,
