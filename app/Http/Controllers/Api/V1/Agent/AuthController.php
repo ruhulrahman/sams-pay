@@ -291,13 +291,11 @@ class AuthController extends Controller{
             $mail_from='newsletter@samsglobal.co.uk';
             $subject="Your password has been changed";
 
-            $html_body=$mail_view->render([
+            $html_body=$mail_view->with([
                 'time'=>now()->toDateTimeString()
-            ]);
-    
+            ])->render();
+
             postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
-
-
 
             act_log([
                 'code'=>'agent_user_password_reset',
