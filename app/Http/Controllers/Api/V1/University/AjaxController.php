@@ -2634,7 +2634,7 @@ class AjaxController extends Controller
                 'time'=>now()->toDateTimeString()
             ])->render();
 
-            postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
+            postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 			return res_msg('Password has been reset successfully!');
 		} else if ($name == "add_user_role") {
