@@ -63,22 +63,14 @@
                                 <div class="tab-content" style="padding:15px;">
                                     <!-- general tab -->
                                     <div class="tab-pane" :class="{ active: active_tab === 'general' }" id="account-vertical-general">
-                                        <!-- header media -->
-                                        <div class="media">
-                                                <!-- <img :src="url('static/vuexy/images/150.png')" id="account-upload-img" class="rounded mr-50" alt="profile image" height="80" width="80" /> -->
+                                        <!-- <div class="media">
                                                 <div style="height: 150px; width: 200px">
                                                     <vue-upload-avatar class="company-logo-uploader" :init_img="info.company.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
                                                 </div>
-                                            <!-- upload and reset button -->
                                             <div class="media-body mt-75 ml-1">
-                                                <!-- <label for="account-upload" class="btn btn-sm btn-primary mb-75 mr-75">Upload Logo</label>
-                                                <input type="file" id="account-upload" hidden accept="image/*" />
-                                                <button class="btn btn-sm btn-outline-secondary mb-75">Remove Logo</button> -->
                                                 <p class="mt-2">Allowed JPG, GIF or PNG. Max size of 800kB</p>
                                             </div>
-                                            <!--/ upload and reset button -->
-                                        </div>
-                                        <!--/ header media -->
+                                        </div> -->
 
                                         <div class="row">
                                             <div class="col-12 col-sm-12">
@@ -267,7 +259,7 @@
 </template>
 
 <script>
-import VueUploadAvatar from '../VueUploadAvatar.vue'
+// import VueUploadAvatar from '../VueUploadAvatar.vue'
 import Treeselect from '@riophae/vue-treeselect';
 import feather from 'feather-icons';
 // import { LinkIcon } from 'vue-feather-icons'
@@ -275,7 +267,7 @@ import feather from 'feather-icons';
 export default {
     name: 'AccountSettings',
     components: {
-        VueUploadAvatar,
+        // VueUploadAvatar,
         Treeselect,
         // LinkIcon
     },
