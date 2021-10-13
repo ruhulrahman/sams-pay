@@ -157,6 +157,14 @@ class AuthController extends Controller{
         $html_body=$mail_view->render();
 
         postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
+        
+        act_log([
+            'code'=>'password_reset_link_requested',
+            'model'=> $user,
+            'action'=>'Create',
+            'subject'=> $user->name." requested password reset link.",
+            'user'=> $user
+        ]);
 
         return res_msg('A password reset link has been sent to your registered email inbox.', 200);
     }
@@ -189,6 +197,21 @@ class AuthController extends Controller{
 
             \DB::table('password_resets')->where('email', $req->email)->delete();
             
+            $uni=$user->university;
+            if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+            $mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($uni, $user);
+    
+            $mail_from='newsletter@samsglobal.co.uk';
+            $subject="Your password has been changed";
+
+            $html_body=$mail_view->with([
+                'time'=>now()->toDateTimeString()
+            ])->render();
+
+            postmark_tsn_email($mail_from, $req->email, $subject, $html_body);
+
             act_log([
                 'code'=>'uni_user_password_reset',
                 'model'=>$user,

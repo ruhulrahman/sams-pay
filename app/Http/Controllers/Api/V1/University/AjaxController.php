@@ -1268,7 +1268,7 @@ class AjaxController extends Controller
 				'code'=>'uni_intake',
 				'model'=>$UniversityIntake,
 				'action'=>'Update',
-				'subject'=> "University intake update successfully.",
+				'subject'=> "University intake updated successfully.",
 				'user'=>$auth_user,
 			]);
 
@@ -1379,6 +1379,15 @@ class AjaxController extends Controller
 			}
 
 			model('AgentInvitation')::insert($data_array);
+
+			act_log([
+				'code'=>'agent_invitation_batch_email',
+				'model'=>$auth_uni,
+				'action'=>'Email',
+				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents.",
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('Invitation email sent to selected agents.');
 
 		}elseif($name=="update_agent_status"){
@@ -2582,6 +2591,15 @@ class AjaxController extends Controller
 			foreach($collect_mail_array->chunk(400) as $chunk){
 			  $postmark_client->sendEmailBatch($chunk->toArray());
 			}
+
+			act_log([
+				'code'=>'uni_intake_batch_notification',
+				'model'=>$auth_uni,
+				'action'=>'Email',
+				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents.",
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('Intake Email Send!');
 		} elseif($name=="reset_user_password"){
 
@@ -2603,6 +2621,21 @@ class AjaxController extends Controller
 			$user->reset_password = 0;
 			$user->update();
 			
+            $uni=$auth_uni;
+            if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+            $mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($uni, $user);
+    
+            $mail_from='newsletter@samsglobal.co.uk';
+            $subject="Your password has been changed";
+
+            $html_body=$mail_view->with([
+                'time'=>now()->toDateTimeString()
+            ])->render();
+
+            postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+
 			return res_msg('Password has been reset successfully!');
 		} else if ($name == "add_user_role") {
 
