@@ -289,7 +289,7 @@ class AuthController extends Controller{
             $mail_view=new \App\Mail\Agent\AfterPasswordUpdateEmail($uni, $user);
     
             $mail_from='newsletter@samsglobal.co.uk';
-            $subject="Reset Password for {$uni->short_name} Commission Management System";
+            $subject="Your password has been changed";
 
             $html_body=$mail_view->render([
                 'time'=>now()->toDateTimeString()
