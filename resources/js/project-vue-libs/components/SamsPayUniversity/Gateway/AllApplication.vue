@@ -66,14 +66,25 @@
                                 </td>
 
                                 <td class="text-center auto-verified">
-                                    <span v-html="item.verified_bulk_student"></span>/<span v-html="item.unverified_bulk_student"></span>
+                                    <!-- <span v-html="item.verified_bulk_student"></span>/<span v-html="item.unverified_bulk_student"></span> -->
+                                    <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
+                                    <span class="text-danger" v-html="item.unverified_bulk_student" v-tooltip="'Unverified'"></span> 
                                 </td>
                                 <td class="text-center" v-html="random_number()">
                                     
                                 </td>
                                 <td class="timeline">
-                                    <span class="d-block" v-html="dDate(item.start)"></span>
-                                    <span class="d-block" v-html="dDate(item.deadline)"></span>
+                                    <div v-if="item.intake_status.color != 'danger'">
+                                        <div :class="beforeStartCheck(new Date(), new Date(item.start)) == true ? 'font-weight-bolder text-dark' : ''">
+                                            <span class="d-block" v-html="dDate(item.start)"></span>
+                                        </div>
+                                        <div :class="withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''">
+                                            <span class="d-block" v-html="dDate(item.deadline)"></span>
+                                        </div>
+                                    </div>
+                                    <div v-else class="ml-3">
+                                        <span class="d-block">-</span>
+                                    </div>
                                 </td>
                                 <td class="status">
                                     <span :class="'badge badge-pill badge-light-' + item.intake_status.color" v-html="item.intake_status.name"></span>
@@ -92,7 +103,7 @@
 
                                     <div v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'">
                                         <span class="d-block">Auto Verified</span>
-                                        <span v-if="item.verified_at" class="d-block" v-html="dDate(item.verified_at.created_at)"></span>
+                                        <span v-if="item.verified_at" class="d-block text-secondary" v-html="dDate(item.verified_at.created_at)"></span>
                                     </div>
 
                                 </td>
@@ -171,6 +182,20 @@ export default{
         gotoIntakeWiseAgentListPage: function (item) {
             this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
         },
+        beforeStartCheck: function(currentDate, startDate){
+            if (currentDate < startDate) {
+                return true
+            } else {
+                return false
+            }
+        },
+        withinDeadlineCheck: function(currentDate, startDate, endDate){
+            if (currentDate >= startDate && currentDate <= endDate) {
+                return true
+            } else {
+                return false
+            }
+        },
         verifiedCount: function(item){
             const verfiedData = item.filter(data => data.verified_at != null)
             return verfiedData.length
@@ -247,7 +272,7 @@ export default{
                     return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus })
                 })
                 this.paginationData(res)
-                console.log('this.listData', this.listData)
+                // console.log('this.listData', this.listData)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -266,7 +291,7 @@ export default{
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
 
-                console.log('this.bv_status', this.bv_status)
+                // console.log('this.bv_status', this.bv_status)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -299,9 +324,6 @@ export default{
             
             var ref=this;
             var jq=ref.jq();
-
-            console.log('item', item)
-            console.log('dropdown', dropdown)
 
             if (dropdown.code == 'upload_bulk_student') {
                 this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.hash_id(item.id) } })

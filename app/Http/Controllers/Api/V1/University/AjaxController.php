@@ -282,7 +282,7 @@ class AjaxController extends Controller
 	        $qb = model('UniversityIntake')::with('intake_status', 'verification_status', 'university.agent_companies')->where(
 	            'uni_id', $auth_user->institute_id
 	        )->orderBy(
-	            'id', 'DESC'
+	            'intake_month', 'DESC'
 	        );
 
 	        $intake_count=(clone $qb)->count();
@@ -356,7 +356,7 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudentList')::with('agent_company')->where(
+	        $qb=model('AgentStudentList')::with('agent_company', 'agent_company.account_manager')->where(
 	            'intake_id', $intake->id
 	        )->orderBy(
 	            'id', 'DESC'

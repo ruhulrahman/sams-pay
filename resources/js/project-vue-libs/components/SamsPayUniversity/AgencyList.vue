@@ -167,7 +167,6 @@
                         <sidebar-form 
                             :show_sidebar="flag.show_modal_activity_log"
                             v-on:toggle-sidebar="toggle_modal_activity_log()"
-                            title="Edit Student"
                             >
                             <div class="card overflow-auto">
                                 <div class="card-header">
@@ -607,13 +606,13 @@ export default{
         toggle_modal_activity_log: function(){
             this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
+        showActiviyLog: function () {
+            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
+        },
         editData: function (item) {
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
             // console.log('edit data', item)
-        },
-        showActiviyLog: function () {
-            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
         updateFormData: async function () {
 

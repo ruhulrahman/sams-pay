@@ -3,7 +3,11 @@
             <div class="container">
                 <div class="overlay col-lg-9 col-md-7" v-on:click="toggle_sidebar()"></div>
                 <div class="sidebar-form col-lg-3 col-md-5">
-                    <!-- <button type="button" v-on:click="toggle_sidebar()" class="close">Ã—</button> -->
+                    <!-- <h4 class="card-title" v-if="title">{{ title }}
+                        <button type="button" v-on:click="toggle_sidebar()" class="close">
+                            <x-icon size="1.5x" class="custom-class"></x-icon>
+                        </button>
+                    </h4> -->
                     <button type="button" v-on:click="toggle_sidebar()" class="close">
                         <x-icon size="1.5x" class="custom-class"></x-icon>
                     </button>

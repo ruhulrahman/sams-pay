@@ -24,18 +24,49 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>
-                            Intake wise Agents
-                            <small class="ml-1">
-                                <strong>
-                                <span v-html="info.intake.name"></span>
-                                (<span v-html="info.total_agents"></span>/<span v-html="info.total_students"></span>)
-                                </strong>
-                            </small>
-                        </h3>
+                        <p>
+                            <strong>
+                                <span v-html="info.intake.name" class="h3"></span>
+                                <!-- (<span v-html="info.total_agents"></span>/<span v-html="info.total_students"></span>) -->
+                            </strong>
+                            <span v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span>
+                        </p>
                     </div>
                 </div>
             </div>
+            
+                <div class="row">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <sidebar-form 
+                            :show_sidebar="flag.show_modal_activity_log"
+                            v-on:toggle-sidebar="toggle_modal_activity_log()"
+                            >
+                            <div class="card overflow-auto">
+                                <div class="card-header">
+                                    <h4 class="card-title">Active Log</h4>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="timeline">
+                                        <li class="timeline-item">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Submission &amp; Accepted Date</h6>
+                                                    <!-- <span class="timeline-event-time">12 min ago</span> -->
+                                                </div>
+                                                <p>
+                                                    <span>5 Oct 2021</span> / <span v-if="activityItem.accepted_date" v-html="dDate(activityItem.accepted_date)"></span>
+                                                </p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </sidebar-form>
+                    </div>
+                </div>
+
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover">
@@ -47,10 +78,10 @@
                                 <th>Total Students</th>
                                 <th class="text-center">Auto Verified</th>
                                 <th>Dispute</th>
-                                <th>Summary</th>
                                 <th>Projected Comm</th>
-                                <th>Submission &amp; Accepted Date</th>
-                                <th>Account Manager</th>
+                                <!-- <th>Submission &amp; Accepted Date</th> -->
+                                <th><span v-tooltip="'Account Manager'">AM</span></th>
+                                <th></th>
                                 <!-- <th>Accepted</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -65,7 +96,8 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td class="list-ref">
-                                    <span class="badge badge-light-info"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
+                                    <span class="d-block badge badge-light-info"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
+                                    <span class="">12, 8, 1</span>
                                 </td>
                                 <td class="business-name-and-banner-id">
 
@@ -103,15 +135,38 @@
                                     <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
                                 </td> -->
                                 <td class="text-center dispute" v-html="random_number()"></td>
-
-                                <td class="Summary">12, 8, 1</td>
                                 <td class="projected-comm">
                                     &#163;<span v-html="random_number(15000)"></span>
                                 </td>
-                                <td>
-                                    <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span>                                    
+                                <td class="account-manager">
+                                    <div v-if="item.agent_company">
+                                        <div v-if="item.agent_company.account_manager">
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex" v-if="item.agent_company">
+                                        <div class="avatar-wrapper align-center"  v-if="item.agent_company.account_manager">
+                                            <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
+                                            <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
+                                            <div class="avatar bg-light-primary mr-1">
+                                                <small class="avatar-content" v-html="avatarText(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name)" v-tooltip="item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name"></small>
+                                            </div>
+                                        </div>
+                                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                                            <div class="avatar-wrapper align-center">
+                                                <div class="avatar bg-light-warning mr-1">
+                                                    <small class="avatar-content">
+                                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </router-link>
+                                    </div>
                                 </td>
-                                <td></td>
+                                <td>
+                                    <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
+                                    <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon>
+                                </td>
                                 <!-- <td>
                                     <span class="text-truncate align-middle" v-html="'£ ' + item.student_fees"></span><br>
                                     <small class="emp_post text-muted text-truncate align-middle" v-html="'£ ' + item.student_commission"></small><br>
@@ -166,6 +221,8 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import { BPagination, /*BAvatar*/ } from 'bootstrap-vue'
 import moment from 'moment'
+import SidebarForm from '../../SidebarForm';
+import { EyeIcon } from 'vue-feather-icons'
 
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
@@ -174,6 +231,8 @@ export default{
     components:{
         MainLayout,
         BPagination,
+        SidebarForm,
+        EyeIcon
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
@@ -185,9 +244,11 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
+            activityItem: {},
             listData: [],
             flag:{
-                show_agent_form:false
+                show_agent_form: false,
+                show_modal_activity_log: false,
             },
             form:{
                 send_invitation:{
@@ -205,6 +266,13 @@ export default{
         };
     },
     methods:{
+        toggle_modal_activity_log: function(){
+            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
+        },
+        showActiviyLog: function (item) {
+            this.activityItem = item
+            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
+        },
         isValidDate: function (value) {
             if (value) {
                 const dateValue = moment(value).isValid();
