@@ -1048,7 +1048,21 @@ class AjaxController extends Controller
 	
 			postmark_tsn_email($mail_from, $req->admin_email, $subject, $html_body);
 
+			act_log([
+				'code'=>'agent_company_signup_completion',
+				'model'=>$agent_company,
+				'action'=>'Update',
+				'subject'=> "Agent company sign up process completed successfully.",
+				'user'=>$auth_user,
+			]);
 
+			act_log([
+				'code'=>'agent_company_welcome_notification',
+				'model'=>$agent_company,
+				'action'=>'Email',
+				'subject'=> "A welcome email has been sent to {$agent_company}.",
+				'user'=>$auth_user,
+			]);
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
 		}
 

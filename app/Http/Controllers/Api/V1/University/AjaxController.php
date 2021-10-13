@@ -1383,8 +1383,8 @@ class AjaxController extends Controller
 			act_log([
 				'code'=>'agent_invitation_batch_email',
 				'model'=>$auth_uni,
-				'action'=>'Update',
-				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents",
+				'action'=>'Email',
+				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents.",
 				'user'=>$auth_user,
 			]);
 
@@ -2595,8 +2595,8 @@ class AjaxController extends Controller
 			act_log([
 				'code'=>'uni_intake_batch_notification',
 				'model'=>$auth_uni,
-				'action'=>'Update',
-				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents",
+				'action'=>'Email',
+				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents.",
 				'user'=>$auth_user,
 			]);
 
