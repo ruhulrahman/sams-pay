@@ -795,6 +795,21 @@ class AjaxController extends Controller
 
 	        return res_msg('User role deleted successfully!');
 
+		} elseif($name=="get_permits_list"){
+
+			$permit = model('Permit')::with('user_type', 'parent')->get();
+
+	        return res_msg('Permit list', 200, [
+				'list' => $permit
+			]);
+
+		} elseif($name=="delete_permits"){
+
+			$permit = model('Permit')::find($req->id);
+			$permit->delete();
+
+	        return res_msg('Permit deleted successfully!');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2620,10 +2635,68 @@ class AjaxController extends Controller
 				'user_id' => $req->user_id,
 				'role_id' => $req->role_id,
 				// 'added_by' => $auth_user->id,
-				'created_at' => $carbon->now()
+				'updated_at' => $carbon->now()
 			]);
 
 			return res_msg('User role updated successfully!');
+		} else if ($name == "add_permits") {
+
+			$validator = Validator::make($req->all(), [
+				'user_type_id' => 'required',
+				'permit_name' => 'required',
+				'permit_code' => 'required',
+			], [
+				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'permit_name.required' => 'Please fill the permit name field',
+				'permit_code.required' => 'Please fill the permit code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('Permit')::create([
+				'user_type_id' => $req->user_type_id,
+				'parent_id' => $req->parent_id,
+				'permit_name' => $req->permit_name,
+				'permit_code' => $req->permit_code,
+				// 'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Permit created successfully!');
+		} else if ($name == "update_permits") {
+
+			$validator = Validator::make($req->all(), [
+				'user_type_id' => 'required',
+				'permit_name' => 'required',
+				'permit_code' => 'required',
+			], [
+				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'permit_name.required' => 'Please fill the permit name field',
+				'permit_code.required' => 'Please fill the permit code field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$permit = model('Permit')::find($req->id);
+
+			$permit->update([
+				'user_type_id' => $req->user_type_id,
+				'parent_id' => $req->parent_id,
+				'permit_name' => $req->permit_name,
+				'permit_code' => $req->permit_code,
+				// 'added_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Permit updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
