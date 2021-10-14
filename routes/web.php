@@ -30,3 +30,6 @@ Route::get('/agent', 'Agent\AgentController@index')->name('agent');
 Route::get(
     '/test-emails/{name}', 'HomeController@test_emails'
 )->name('test-emails');
+
+
+Route::get('/download/{name}', 'DownloadController@index');
