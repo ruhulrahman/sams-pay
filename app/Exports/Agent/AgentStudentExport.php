@@ -2,16 +2,15 @@
 
 namespace App\Exports\Agent;
 use App\Models\AgentStudent;
-use Maatwebsite\Excel\Concerns\FromCollection;
+use Illuminate\Contracts\View\View;
 
-class AgentStudentExport implements FromCollection
+class AgentStudentExport implements FromView
 {
-    /**
-    * @return \Illuminate\Support\Collection
-    */
 
-    public function collection()
+    public function view(): View
     {
-        return AgentStudent::all();
+        return view('exports.agent.student', [
+            'students' => AgentStudent::all()
+        ]);
     }
 }
