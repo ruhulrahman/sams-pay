@@ -3,6 +3,7 @@
 namespace App\Exports\Agent;
 use App\Models\AgentStudent;
 use Illuminate\Contracts\View\View;
+use Maatwebsite\Excel\Concerns\FromView;
 
 class AgentStudentExport implements FromView
 {
