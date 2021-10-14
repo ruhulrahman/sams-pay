@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
 use App\Imports\AgentStudentImport;
+use App\Imports\IntakeWiseAgentsExport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 
