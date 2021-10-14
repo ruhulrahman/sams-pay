@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
 use App\Imports\AgentStudentImport;
-use App\Imports\Agent\StudentExport;
+use App\Exports\Agent\AgentStudentExport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 
@@ -1114,9 +1114,7 @@ class AjaxController extends Controller
 
 			$studentList=$query->get();
 
-			return res_msg('Agent student data list', 200, [
-				'studentList' => $studentList
-			]);
+			return Excel::download(new AgentStudentExport, 'student.xlsx');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
