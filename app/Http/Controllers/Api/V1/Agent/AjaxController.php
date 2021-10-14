@@ -1112,8 +1112,7 @@ class AjaxController extends Controller
 				}
 			}
 
-			$studentList = $query->get();
-
+			$studentList=(clone $query)->get();
 			foreach($studentList as $student){
 
 				$country_code=NULL;
