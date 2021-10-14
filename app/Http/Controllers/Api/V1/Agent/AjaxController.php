@@ -1114,7 +1114,7 @@ class AjaxController extends Controller
 
 			$studentList=$query->get();
 
-			return Excel::download(new AgentStudentExport, 'student.xlsx');
+			return Excel::download(new AgentStudentExport($studentList), 'student.xlsx');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
