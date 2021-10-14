@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
 use App\Imports\AgentStudentImport;
-use App\Imports\IntakeWiseAgentsExport;
+use App\Imports\Agent\StudentExport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 
@@ -1067,8 +1067,67 @@ class AjaxController extends Controller
 
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
 		}elseif($name == 'download_student_in_excel'){
+			
+			
+			$query=model('AgentStudent')::with(
+				'country','course_level_data', 'submission_status'
+			)->where(
+				'agent_company_id', $agent_company->id
+			);
 
-			return (new IntakeWiseAgentsExport)->download('invoices.csv', \Maatwebsite\Excel\Excel::CSV);
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$query->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				}
+			}
+
+			$studentList = $query->get();
+
+			foreach($studentList as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				
+			}
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
