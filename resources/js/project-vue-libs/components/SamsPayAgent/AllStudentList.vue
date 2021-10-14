@@ -668,7 +668,7 @@ export default{
             var jq=ref.jq();
             try{
                 ref.wait_me('.agency-list-card');
-                const params = { group_code: 'agent_student_submission_statuses' }
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search);
                 await jq.post(ref.url('api/v1/agent/ajax/download_student_in_excel'), params);
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

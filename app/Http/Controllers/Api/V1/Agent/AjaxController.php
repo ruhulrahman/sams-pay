@@ -1112,18 +1112,8 @@ class AjaxController extends Controller
 				}
 			}
 
-			$studentList=(clone $query)->get();
-			foreach($studentList as $student){
+			$studentList=$query->get();
 
-				$country_code=NULL;
-
-				if(cn($student, 'country.iso_3166_2', NULL)){
-					$country_code=$student->country->iso_3166_2;
-				}
-
-				$student->flag_url=flag_url($country_code);
-				
-			}
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
 			]);
