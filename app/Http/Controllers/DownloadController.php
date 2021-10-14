@@ -12,7 +12,7 @@ class DownloadController extends Controller{
 
         $hashids = new \Hashids\Hashids('sams_pay_export_hash_salt', 30);
         $args = $hashids->decode($hash_args);
-        dd($args);
+        // dd($args);
         if($name == 'agent_students_export_excel'){
             if(empty($args[0])){
                 abort(404);
