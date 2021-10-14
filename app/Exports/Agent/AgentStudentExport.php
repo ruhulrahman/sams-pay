@@ -11,7 +11,7 @@ class AgentStudentExport implements FromView
     protected $student_list=[];
 
     public function __construct($studentList){
-       $this->student_list=$studentList;
+        $this->student_list=$studentList;
     }
 
 
