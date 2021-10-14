@@ -1065,6 +1065,9 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
+		}elseif($name == 'download_student_in_excel'){
+
+			return (new IntakeWiseAgentsExport)->download('invoices.csv', \Maatwebsite\Excel\Excel::CSV);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

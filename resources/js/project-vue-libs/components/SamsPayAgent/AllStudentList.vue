@@ -11,7 +11,7 @@
                     <div class="col-md-6 text-right" v-show="inDeadline">
 
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
-                            <b-dropdown-item>
+                            <b-dropdown-item  @click="download_student_in_excel()">
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown>                        
@@ -661,6 +661,20 @@ export default{
                 })
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        download_student_in_excel:async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.agency-list-card');
+                const params = { group_code: 'agent_student_submission_statuses' }
+                await jq.post(ref.url('api/v1/agent/ajax/download_student_in_excel'), params);
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.agency-list-card', 'hide');
             }
         },
     },
