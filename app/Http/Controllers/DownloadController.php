@@ -17,7 +17,54 @@ class DownloadController extends Controller{
             if(empty($args[0])){
                 abort(404);
             }
-            return Excel::download(new AgentStudentExport($args[0]), 'students.xlsx');
+			
+			$query=model('AgentStudent')::with(
+				'country','course_level_data', 'submission_status'
+			)->where(
+				'agent_company_id', $agent_company->id
+			);
+
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$query->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				}
+			}
+
+			$studentList=$query->get();
+
+
+            return Excel::download(new AgentStudentExport($studentList), 'students.xlsx');
         }
         
     }

@@ -8,19 +8,17 @@ use Maatwebsite\Excel\Concerns\FromView;
 
 class AgentStudentExport implements FromView
 {
-    protected $agent_company_id=Null;
+    protected $student_list=[];
 
-    public function __construct(int $agent_id){
-
-        $this->agent_company_id = $agent_id;
-
+    public function __construct($studentList){
+        array_push($this->student_list, $studentList);
     }
 
 
     public function view(): View
     {
         return view('exports.agent.student', [
-            'students' => model('AgentStudent')::where('agent_company_id',$this->agent_company_id)->get()
+            'students' => $this->student_list
         ]);
     }
 }

@@ -417,7 +417,8 @@ export default{
             this.search.intake_id = null
         },
         async searchData () {
-            this.getListData()
+            this.getListData();
+            this.gen_download_url();
         },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
@@ -669,9 +670,9 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
-            var course_level_id = ref.search.course_level_id;
+            var qstr = new URLSearchParams(this.search).toString()
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
-            ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?course_level_id='+ course_level_id);
+            ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
 
         },
     },
