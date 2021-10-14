@@ -9,9 +9,9 @@ class AgentStudentExport implements FromView
 {
     protected $agent_company_id;
 
-    public function __construct(){
+    public function __construct(int $agent_id){
 
-        $agent_company_id = $agent_id;
+        $this->agent_company_id = $agent_id;
 
     }
 
