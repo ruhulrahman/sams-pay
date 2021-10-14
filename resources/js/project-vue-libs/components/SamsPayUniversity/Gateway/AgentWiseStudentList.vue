@@ -45,7 +45,7 @@
                                 <button  @click="setActive('zero')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">0</span>
                                     <span class="bs-stepper-label">
-                                        <!-- <span class="bs-stepper-title">Auto-Verification  <span class="badge badge-primary badge-pill"> {{ verifiedBulkStudentListData.length }} / {{ unverifiedBulkStudentListData.length }}</span></span> -->
+                                        <!-- <span class="bs-stepper-title">Auto-Verification  <span class="badge badge-primary badge-pill"> {{ bulkStudentListData.length }} / {{ unbulkStudentListData.length }}</span></span> -->
                                         <span class="bs-stepper-title">Enrolled List by Uni</span>
                                     </span>
                                 </button>
@@ -109,8 +109,8 @@
                                 <th>Added By</th>
                             </tr>
                         </thead>
-                        <tbody v-if="verifiedBulkStudentListData.length > 0">
-                            <tr v-for="(item, index) in verifiedBulkStudentListData" :key="index">
+                        <tbody v-if="bulkStudentListData.length > 0">
+                            <tr v-for="(item, index) in bulkStudentListData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td v-html="item.agent_ref_no"></td>
                                 <td v-html="item.first_name + ' ' + item.last_name"></td>
@@ -154,7 +154,7 @@
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
-                                            <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> L1234A78 </span>
+                                            <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span>
                                           
                                         </div>
                                          <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
@@ -199,7 +199,11 @@
 
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
-                                        <div class="d-flex align-items-center col-actions float-right" style="margin-top: 35px;">
+                                        <div class="d-flex align-items-center col-actions float-right mb-1" style="margin-top: 35px;">
+                                            <button v-show="sendStudentButtonShow" class="btn btn-info waves-effect waves-float waves-light mr-1" v-on:click="submit_to_finance_office()">
+                                                <i data-feather="send"></i>
+                                                Send to Finance Office
+                                            </button>
                                                  <span class="mr-1 font-medium-2" title=" Add a remarks">
                                                  <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
                                                  </span>
@@ -222,7 +226,14 @@
                                                     <th>Agent</th>
                                                     <th>Student</th> 
                                                     <!-- <th>V.Status</th>  -->
-                                                    <th>IO.Status</th> 
+                                                    <th>IO.Status</th>
+                                                    <th>
+                                                        <div class="custom-control custom-checkbox">
+                                                            <input class="custom-control-input" type="checkbox" id="check-all-bulk-student" v-model="form.student_approval_status.checked_all" v-on:change="check_all_student_approval_status(true)">
+                                                            <label class="custom-control-label" for="check-all-bulk-student"></label>
+                                                        </div>
+                                                        <!-- <input type="checkbox" v-model="selectAll"> -->
+                                                    </th>
                                                     <th>Actions</th>
                                                     <th></th>
                                                 </tr>
@@ -258,7 +269,7 @@
                                                                 <small class="emp_post text-info" v-html="dDate(item.student_dob)"></small>
                                                                 <span class="text-truncate align-middle cursor-pointer">
                                                                     <small class="emp_post text-muted">
-                                                                    <span class="badge badge-pill badge-light-success" style="font-size: 10px">S23448</span>
+                                                                    <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
                                                                     </small>★
                                                                     <small class="emp_post text-muted" style="font-size: 11px">
                                                                         <span class="">Sponsored</span>
@@ -269,10 +280,10 @@
                                                     </td>
                                                     <td>
                                                         <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                                            <span title="Human Resource Management" v-html="item.course_name"></span>
+                                                            <span v-tooltip="item.subject" v-html="item.subject"></span>
                                                         </span>
                                                         <br />
-                                                        <small class="emp_post text-muted" v-html="item.course_level"> ★
+                                                        <small class="emp_post text-muted" v-html="item.course_level.name"> ★
                                                             <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                                         </small>
                                                     </td>
@@ -281,11 +292,7 @@
                                                         <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + item.student_commission"></small><br>
                                                     </td>
                                                     <td>
-                                                        <!-- <b-dropdown size="sm" :text="agent_status(item).label" :variant="agent_status(item).btn_color">
-                                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in dropdownList.agent_statuses" :key="dropdown.id" v-on:click="agent_status_update_confirmation(item.id, dropdown.id)" :disabled="item.status==dropdown.id">
-                                                                <span :class="dropdown.text_color" v-html="dropdown.label"></span>                                            
-                                                            </b-dropdown-item>
-                                                        </b-dropdown> -->
+                                                        <span v-html="item.agent_company.name"></span>
                                                     </td>
                                                     <td>
                                                         
@@ -296,6 +303,18 @@
                                                     </td> -->
                                                     <td>
                                                         
+                                                    </td>
+                                                    <td>
+                                                        <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
+                                                            <div v-if="item.approval_status">
+                                                                <span v-html="item.approval_status.name" :class="'badge badge-pill badge-light-' + item.approval_status.color"></span>
+                                                            </div>
+                                                            <div v-else>
+                                                                <input class="custom-control-input" type="checkbox" name="approval_student_ids" :id="'agent-student-checkbox-' + item.id" :value="item.id" v-model="form.student_approval_status.agent_student_ids" v-on:change="check_all_student_approval_status()">
+                                                                <label class="custom-control-label" :for="'agent-student-checkbox-' + item.id"></label>
+                                                            </div>
+                                                        </div>
+                                                        <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
                                                     </td>
                                                     <td>
                                                         <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
@@ -361,7 +380,7 @@
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
-                                            <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> L1234A78 </span>
+                                            <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span>
                                          
                                         </div>
                                          <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
@@ -456,7 +475,7 @@
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
-                                            <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> L1234A78 </span>
+                                            <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span>
                                          
                                         </div>
                                          <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
@@ -556,6 +575,7 @@ import { BPagination, BAvatar } from 'bootstrap-vue'
 
 // import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon } from 'vue-feather-icons'
 import { MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon } from 'vue-feather-icons'
+import Swal from 'sweetalert2'
 
 export default{
     name: 'AgentWiseStudentList',
@@ -569,8 +589,7 @@ export default{
         return {
             list_id: null,
             intake_id: null,
-            verifiedBulkStudentListData: [],
-            unverifiedBulkStudentListData: [],
+            bulkStudentListData: [],
             activeItem: 'zero',
             pagination: {
                 currentPage: 1,
@@ -580,101 +599,19 @@ export default{
             },
             agentStudentListData: [],
             agentStudentListItem: {},
-            flag:{
+            flag: {
                 show_agent_form:false
             },
-            form:{
-                send_invitation:{
+            sendStudentButtonShow: false,
+            form: {
+                student_approval_status: {
                     checked_all: false,
-                    agent_ids:[]
+                    agent_student_ids: []
                 },
             },
-            dropdownList:{
-                agent_statuses:[{
-                    id: 1,
-                    label: 'Confirmed',
-                    btn_color: 'outline-danger',
-                    text_color: 'text-danger'
-                }, {
-                    id: 2,
-                    label: 'Disput',
-                    btn_color: 'outline-warning',
-                    text_color: 'text-warning'
-                },{
-                    id: 3,
-                    label: 'Not Tagged',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                },{
-                    id: 4,
-                    label: 'Visa Only',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                }],
-                student_statuses:[{
-                    id: 1,
-                    label: 'Enrolled',
-                    btn_color: 'outline-danger',
-                    text_color: 'text-danger'
-                }, {
-                    id: 2,
-                    label: 'Started Online',
-                    btn_color: 'outline-warning',
-                    text_color: 'text-warning'
-                },{
-                    id: 3,
-                    label: 'Withdrawn',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                },{
-                    id: 4,
-                    label: 'Not Arrived',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                },{
-                    id: 5,
-                    label: 'Visa Refused',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                },{
-                    id: 6,
-                    label: 'Not Attending',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                },{
-                    id: 7,
-                    label: 'Waiting for Visa',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                },{
-                    id: 8,
-                    label: 'Others',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                }],
-                 io_statuses:[{
-                    id: 1,
-                    label: 'New',
-                    btn_color: 'outline-danger',
-                    text_color: 'text-danger'
-                }, {
-                    id: 2,
-                    label: 'On Hold',
-                    btn_color: 'outline-warning',
-                    text_color: 'text-warning'
-                },{
-                    id: 3,
-                    label: 'Completed',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                },{
-                    id: 4,
-                    label: 'Working',
-                    btn_color: 'outline-success',
-                    text_color: 'text-success'
-                }]
-            },
-            editItem: {}
+            selected: [],
+            editItem: {},
+            approvalStudentIds: [],
         };
     },
     methods:{
@@ -690,6 +627,94 @@ export default{
         },
         isActive: function (menuItem) {
             return this.activeItem === menuItem
+        },
+        check_all_student_approval_status: function(check_all=false) {
+
+            var ref=this;
+            var send_form = ref.form.student_approval_status;
+
+            // ref.sendStudentButtonShow = !ref.sendStudentButtonShow
+            console.log('check_all', check_all)
+
+            if (check_all) {
+                if (send_form.checked_all) {
+                   ref.agentStudentListData.forEach(row => {
+                        if (row.verified_at != null) {
+                            send_form.agent_student_ids.push(row.id);
+                        }
+                   });
+                } else send_form.agent_student_ids = [];
+
+                send_form.agent_student_ids.length == this.agentStudentListData
+
+            } else {
+                var data = ref.agentStudentListData.filter(item => { item.verified_at != null })
+
+                if (send_form.agent_student_ids.length == data.length) {
+                    send_form.checked_all = true;
+                } else send_form.checked_all = false;
+            }
+            
+            if (send_form.agent_student_ids.length) {
+                ref.sendStudentButtonShow = true
+            } else {
+                ref.sendStudentButtonShow = false
+                send_form.checked_all = false
+            }
+            console.log('send_form.agent_student_ids', send_form.agent_student_ids)
+        },
+        submit_to_finance_office: function(){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Student Submit',
+                html: "Do you want to submit to Finance Office?",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.submit_to_finance_office_confirm()
+                }
+            })
+        },
+        submit_to_finance_office_confirm: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                console.log('ref.form.student_approval_status', ref.form.student_approval_status)
+
+                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), ref.form.student_approval_status);
+
+                ref.form.student_approval_status.checked_all = false;
+                ref.form.student_approval_status.agent_student_ids = [];
+                this.getInternationListData();
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
         },
         agent_status: function(row){
 
@@ -751,7 +776,7 @@ export default{
                         )
 
                         var ref=this;
-                        var invitation_from=ref.form.send_invitation;
+                        var invitation_from=ref.form.student_approval_status;
 
                         if(check_all){
 
@@ -821,7 +846,11 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_agent_wise_student_list'), params);
-                this.agentStudentListData = res.data
+                this.agentStudentListData = res.data.map(item => {
+                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                    return Object.assign({}, item)
+                });
+                console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res)
                 // console.log('listData', this.listData)
 
@@ -858,39 +887,11 @@ export default{
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
-        },
-        uni_course_level_email: async function(){
-
-            this.$refs.invitation_confirmation.hide();
-
-            var ref=this;
-            var jq=this.jq();
-            var url=ref.url('api/v1/university/ajax/uni_course_level_emails');
-
-            try{
-
-                ref.wait_me('.wait_me_list_data');
-                var res=await jq.post(url, ref.form.uni_course_level);
-
-                ref.form.uni_course_level.checked_all=false;
-                ref.form.uni_course_level.agent_ids=[];
-                ref.alert(res.msg);
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error')
-            }finally{
-                ref.wait_me('.wait_me_list_data', 'hide');
-            }
-
-        },
-        
+        },        
         async searcVerifiedBulkStudenthData () {
-            this.getVerifiedBulkStudentListData()
+            this.getbulkStudentListData()
         },
-        async searchUnverifiedBulkStudentData () {
-            this.getUnverifiedBulkStudentListData()
-        },
-        getVerifiedBulkStudentListData: async function(){
+        getbulkStudentListData: async function(){
 
             var ref=this;
             var jq=ref.jq();
@@ -908,8 +909,8 @@ export default{
                 const params = Object.assign({}, { list_id: this.list_id, page: this.paginationVerified.currentPage, per_page: this.paginationVerified.perPage })
                 ref.wait_me('.wait_me_verified_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
-                // console.log('this.verifiedBulkStudentListData', res.data)
-                this.verifiedBulkStudentListData = res.data
+                // console.log('this.bulkStudentListData', res.data)
+                this.bulkStudentListData = res.data
                 this.paginationVerifiedData(res)
 
             } catch (err) {
@@ -917,37 +918,6 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_verified_list_data', 'hide');
-            }
-        },
-        getUnverifiedBulkStudentListData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'AgentWiseStudentList' })
-            } else {
-                this.list_id = this.hash_id(ref.$route.params.id, false)[0]
-                if (!this.list_id) {
-                    this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.list_id } })
-                }
-            }
-
-            try {
-                const params = Object.assign({}, { list_id: this.list_id, page: this.paginationUnverified.currentPage, per_page: this.paginationUnverified.perPage })
-                ref.wait_me('.wait_me_unverified_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_unverified_bulk_agent_student_list'), params);
-                this.unverifiedBulkStudentListData = res.data.map(item => {
-                    const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
-                    return Object.assign({}, item, { submission_status: StatusData })
-                });
-                this.paginationUnverifiedData(res)
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_unverified_list_data', 'hide');
             }
         },
         bulkAgentStudentVerify: async function(item){
@@ -960,8 +930,8 @@ export default{
             try {
                 var res = await jq.post(ref.url('api/v1/university/ajax/verify_unverified_agent_student'), item);
                 ref.alert(res.msg)
-                this.getVerifiedBulkStudentListData();
-                this.getUnverifiedBulkStudentListData();
+                this.getbulkStudentListData();
+                this.getUnbulkStudentListData();
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -984,6 +954,22 @@ export default{
                     label: each.name
                 }
             });
+        },
+        selectAll: {
+            get: function () {
+                return this.agentStudentListData ? this.selected.length == this.agentStudentListData.length : false;
+            },
+            set: function (value) {
+                var selected = [];
+
+                if (value) {
+                    this.agentStudentListData.forEach(function (item) {
+                        selected.push(item.id);
+                    });
+                }
+
+                this.selected = selected;
+            }
         }
     },
     created: function(){
@@ -991,8 +977,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getVerifiedBulkStudentListData()
-        this.getUnverifiedBulkStudentListData()
+        this.getbulkStudentListData()
         this.getAgentStudentListCodeByListId()
         this.getInternationListData()
     }

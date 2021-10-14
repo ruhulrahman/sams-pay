@@ -50,6 +50,9 @@
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
                     </div>
                     <div class="col-md-4">
+                        <input type="text" v-model="search.agent_name" class="form-control" id="agent_name" placeholder="Agency name">
+                    </div>
+                    <div class="col-md-4">
                         <div class="form-row">
                             <div class="col">
                                 <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
@@ -272,7 +275,8 @@ export default{
             },
             activityItem: {},
             search: {
-                agent_code: ''
+                agent_code: '',
+                agent_name: ''
             },
             listData: [],
             flag:{
