@@ -90,7 +90,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Verified Student List</h3>
+                        <h3>Enrolled List by Uni List</h3>
                     </div>
                 </div>
             </div>
@@ -99,112 +99,33 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <!-- <th width="2%">#</th> -->
-                                <th width="5%">Name</th>
-                                <th>Uni Ref</th>
-                                <th>DOB</th>
-                                <th>Course Info</th>
-                                <!-- <th>Start Date</th> -->
-                                <!-- <th>Course Title</th> -->
-                                <th>Tuition fee</th>
-                                <th>Commission</th>
-                                <th class="text-center">Status</th>
-                                <th>Actions</th>
-                                <th></th>
+                                <th width="75px">#</th>
+                                <th>Agent Ref.</th>
+                                <th>Student Name</th>
+                                <th>Intake</th>
+                                <th>University</th>
+                                <th>University Ref.</th>
+                                <th>Start Date</th>
+                                <th>Added By</th>
                             </tr>
                         </thead>
                         <tbody v-if="verifiedBulkStudentListData.length > 0">
                             <tr v-for="(item, index) in verifiedBulkStudentListData" :key="index">
-                                <!-- <td>
-                                    <span v-html="index + pagination.slOffset"></span>
-                                </td> -->
-                                <td class="sorting_1">
-                                    <div class="d-flex justify-content-left align-items-center">
-                                        <!-- <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="form-check-input" value="">
-                                        </div> -->
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1">
-                                                <img :src="item.flag_url" alt="Avatar" height="32" width="32">
-                                            </div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <a href="#/student-list" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
-                                                <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
-                                                    <span title="Possible conflict with other agents">
-                                                        <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
-                                                    </span>
-                                                </span>
-                                            </a>
-                                        <small class="emp_post text-muted" v-html="item.country.name"></small></div>
-                                    </div>
+                                <td v-html="index + pagination.slOffset"></td>
+                                <td v-html="item.agent_ref_no"></td>
+                                <td v-html="item.first_name + ' ' + item.last_name"></td>
+                                <td v-html="item.intake.name">
+                                    <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
                                 </td>
-                                <td>
-                                    <span v-if="item.dob" v-html="item.uni_ref_no"></span>
-                                </td>                                <td>
-                                    <span v-if="item.dob" v-html="dDate(item.dob)"></span>
-                                </td>
-                                <td>
-                                    <span  class="text-truncate align-middle" v-html="item.subject"></span><br>
-                                    <small class="emp_post text-muted">
-                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></span>
-
-                                            <span v-html="dMonth(item.start_date)"></span>
-                                    </small>
-                                </td>
-<!--                                 <td>
-                                    <span v-html="dMonth(item.start_date)"></span>
-                                </td> -->
-<!--                                 <td>
-                                    <span v-html="item.subject"></span>
-                                </td> -->
-                                <td>
-                                    <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
-                                </td>
-                                <!-- <td>
-                                    <span class="d-block">£ 00</span>
-                                </td>
-                                <td class="text-center">£ 00</td> -->
-                                <td>
-                                    <span class="text-truncate align-middle float-right">£ 3,200</span><br>
-                                    <small class="emp_post text-muted float-right">@ 20%</small>
-                                </td>
-                                <td class="text-center">
-                                    <span :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></span>
-                                </td>
-                                <td>
-                                    <!-- <div class="btn-group">
-                                        <a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a>
-
-                                        <div class="dropdown-menu dropdown-menu-right" style="">
-                                            <a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a>
-                                            <a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a>
-                                            <a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a>
-                                        </div>
-                                    </div> -->
-
-                                    <b-dropdown class="edit_dropdown" variant="'outline-primary'">
-                                        <template #button-content class="hide-arrow">
-                                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg> -->
-                                             <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
-                                        </template>
-                                        <!-- <li class="list-group-item">
-                                            <button @click="editData(item)" class="btn btn-outline-primary btn-block" v-if="item.submission_status.color !== 'success'">Edit</button>
-                                        </li> -->
-                                        <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
-                                            Edit
-                                        </b-dropdown-item>
-                                    </b-dropdown>
-                                </td>
-                                <td>
-                                    <!-- <i class="fa fa-check-circle ml-1 text-success" v-tooltip="'Verified'"></i> -->
-                                    <check-circle-icon size="2x" class="text-success" v-tooltip="'Verified'"></check-circle-icon>
-                                </td>
+                                <td v-html="item.university.name"></td>
+                                <td v-html="item.uni_ref_no"></td>
+                                <td v-html="dDate(item.start_date)"></td>
+                                <td v-html="item.added_by.name"></td>
                             </tr>
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="9" class="text-center">
+                                <th colspan="7" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
                                     Found no student data.
                                 </th>
@@ -219,140 +140,6 @@
                         :per-page="paginationVerified.perPage"
                         :total-rows="paginationVerified.totalRows"
                         @input="searcVerifiedBulkStudenthData"
-                        >
-                    </b-pagination>
-                </div>
-            </div>
-        </div>
-
-        <div class="card wait_me_unverified_list_data">
-            <div class="card-header d-block">
-                <div class="row">
-                    <div class="col-6 col-md-6">
-                        <h3>Unverified Student List</h3>
-                    </div>
-                </div>
-            </div>
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead>
-                            <tr>
-                                <!-- <th width="2%">#</th> -->
-                                <th width="5%">Name</th>
-                                <th>Uni Ref</th>
-                                <th>DOB</th>
-                                <th>Course Info</th>
-                                <!-- <th>Start Date</th> -->
-                                <!-- <th>Course Title</th> -->
-                                <th>Tuition fee</th>
-                                <th>Commission</th>
-                                <th class="text-center">Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody v-if="unverifiedBulkStudentListData.length > 0">
-                            <tr v-for="(item, index) in unverifiedBulkStudentListData" :key="index">
-                                <!-- <td>
-                                    <span v-html="index + pagination.slOffset"></span>
-                                </td> -->
-                                <td class="sorting_1">
-                                    <div class="d-flex justify-content-left align-items-center">
-                                        <!-- <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="form-check-input" value="">
-                                        </div> -->
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1">
-                                                <img :src="item.flag_url" alt="Avatar" height="32" width="32">
-                                            </div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <a href="#/student-list" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
-                                                <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
-                                                    <span title="Possible conflict with other agents">
-                                                        <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
-                                                    </span>
-                                                </span>
-                                            </a>
-                                        <small class="emp_post text-muted" v-html="item.country.name"></small></div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <span v-if="item.dob" v-html="item.uni_ref_no"></span>
-                                </td>                                <td>
-                                    <span v-if="item.dob" v-html="dDate(item.dob)"></span>
-                                </td>
-                                <td>
-                                    <span  class="text-truncate align-middle" v-html="item.subject"></span><br>
-                                    <small class="emp_post text-muted">
-                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></span>
-
-                                            <span v-html="dMonth(item.start_date)"></span>
-                                    </small>
-                                </td>
-<!--                                 <td>
-                                    <span v-html="dMonth(item.start_date)"></span>
-                                </td> -->
-<!--                                 <td>
-                                    <span v-html="item.subject"></span>
-                                </td> -->
-                                <td>
-                                    <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
-                                </td>
-                                <!-- <td>
-                                    <span class="d-block">£ 00</span>
-                                </td>
-                                <td class="text-center">£ 00</td> -->
-                                <td>
-                                    <span class="text-truncate align-middle float-right">£ 3,200</span><br>
-                                    <small class="emp_post text-muted float-right">@ 20%</small>
-                                </td>
-                                <td class="text-center">
-                                    <span :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></span>
-                                </td>
-                                <td>
-                                    <!-- <div class="btn-group">
-                                        <a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a>
-
-                                        <div class="dropdown-menu dropdown-menu-right" style="">
-                                            <a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a>
-                                            <a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a>
-                                            <a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a>
-                                        </div>
-                                    </div> -->
-
-                                    <b-dropdown class="edit_dropdown" variant="'outline-primary'">
-                                        <template #button-content class="hide-arrow">
-                                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg> -->
-                                             <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
-                                        </template>
-                                        <!-- <li class="list-group-item">
-                                            <button @click="editData(item)" class="btn btn-outline-primary btn-block" v-if="item.submission_status.color !== 'success'">Edit</button>
-                                        </li> -->
-                                        <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
-                                            Edit
-                                        </b-dropdown-item>
-                                    </b-dropdown>
-                                </td>
-                            </tr>
-                        </tbody>
-                        <tbody v-else>
-                            <tr>
-                                <th colspan="9" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no student data.
-                                </th>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <b-pagination
-                        class="mt-1 mr-1"
-                        align="right"
-                        v-model="paginationUnverified.currentPage"
-                        pills
-                        :per-page="paginationUnverified.perPage"
-                        :total-rows="paginationUnverified.totalRows"
-                        @input="searchUnverifiedBulkStudentData"
                         >
                     </b-pagination>
                 </div>
@@ -434,9 +221,10 @@
                                                     <th class="text-right">Fees/Comm</th>  
                                                     <th>Agent</th>
                                                     <th>Student</th> 
-                                                    <th>V.Status</th> 
+                                                    <!-- <th>V.Status</th>  -->
                                                     <th>IO.Status</th> 
                                                     <th>Actions</th>
+                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody v-if="agentStudentListData.length > 0">
@@ -502,10 +290,10 @@
                                                     <td>
                                                         
                                                     </td>
-                                                    <td>
+                                                    <!-- <td>
                                                         <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
                                                         <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
-                                                    </td>
+                                                    </td> -->
                                                     <td>
                                                         
                                                     </td>
@@ -517,6 +305,9 @@
                                                         <span title="Send message" style="margin-right: 5px;"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
 
                                                         <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span>
+                                                    </td>
+                                                    <td>
+                                                        <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -760,18 +551,19 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-// import { BPagination, BDropdownItem } from 'bootstrap-vue'
-import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+// import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BAvatar } from 'bootstrap-vue'
 
-import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon } from 'vue-feather-icons'
+// import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon } from 'vue-feather-icons'
+import { MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon } from 'vue-feather-icons'
 
 export default{
     name: 'AgentWiseStudentList',
     components:{
         MainLayout,
-        // BPagination, BDropdownItem,
-        BPagination, BAvatar, BDropdown, BDropdownItem,
-        MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon
+        // BPagination, BAvatar, BDropdown, BDropdownItem,
+        BPagination, BAvatar,
+        MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon
     },
     data:()=>{
         return {
@@ -1115,11 +907,9 @@ export default{
             try {
                 const params = Object.assign({}, { list_id: this.list_id, page: this.paginationVerified.currentPage, per_page: this.paginationVerified.perPage })
                 ref.wait_me('.wait_me_verified_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_verified_bulk_agent_student_list'), params);
-                this.verifiedBulkStudentListData = res.data.map(item => {
-                    const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
-                    return Object.assign({}, item, { submission_status: StatusData })
-                });
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
+                // console.log('this.verifiedBulkStudentListData', res.data)
+                this.verifiedBulkStudentListData = res.data
                 this.paginationVerifiedData(res)
 
             } catch (err) {
