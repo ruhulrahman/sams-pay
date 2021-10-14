@@ -21,7 +21,7 @@ class DownloadController extends Controller{
 			$query=model('AgentStudent')::with(
 				'country','course_level_data', 'submission_status'
 			)->where(
-				'agent_company_id', $agent_company->id
+				'agent_company_id', $args[0]
 			);
 
 			if ($req->country_id) {
