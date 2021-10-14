@@ -17,12 +17,18 @@ class DownloadController extends Controller{
             if(empty($args[0])){
                 abort(404);
             }
-			
 			$query=model('AgentStudent')::with(
 				'country','course_level_data', 'submission_status'
 			)->where(
 				'agent_company_id', $args[0]
 			);
+            
+            
+            foreach($req->all() as $key=> $value){
+                if($value == "null"){
+                    $req->$key= NULL;
+                }
+            }
 
 			if ($req->country_id) {
 				$query->where('country_id', $req->country_id);
@@ -62,8 +68,6 @@ class DownloadController extends Controller{
 			}
 
 			$studentList=$query->get();
-            dd($studentList);
-
             return Excel::download(new AgentStudentExport($studentList), 'students.xlsx');
         }
         
