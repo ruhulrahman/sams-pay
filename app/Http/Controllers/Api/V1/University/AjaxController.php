@@ -367,6 +367,12 @@ class AjaxController extends Controller
 
 				$qb->whereIn('agent_company_id', $agent_company_ids);
 			}
+			
+			if ($req->agent_name) {
+				$agent_company_ids = model('AgentCompany')::where('name', 'like', '%'.$req->agent_name.'%')->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
 
 
 	        $total_row=(clone $qb)->count();
