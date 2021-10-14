@@ -11,7 +11,7 @@
                     <div class="col-md-6 text-right" v-show="inDeadline">
 
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
-                            <b-dropdown-item  @click="download_student_in_excel()">
+                            <b-dropdown-item download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown>                        
@@ -286,8 +286,9 @@ import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
-import Swal from 'sweetalert2'
-import { MoreVerticalIcon } from 'vue-feather-icons'
+import Swal from 'sweetalert2';
+import { MoreVerticalIcon } from 'vue-feather-icons';
+import Hashids from 'hashids';
 
 export default{
     name: 'AllStudentList',
@@ -366,6 +367,9 @@ export default{
             },
             courseLevelList: [],
             courseTitleList: [],
+            info: {
+                download_url:'#',
+            },
         };
     },
     watch: {
@@ -413,7 +417,8 @@ export default{
             this.search.intake_id = null
         },
         async searchData () {
-            this.getListData()
+            this.getListData();
+            this.gen_download_url();
         },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
@@ -663,19 +668,12 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        download_student_in_excel:async function () {
+        gen_download_url: function () {
             var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.agency-list-card');
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search);
-                await jq.post(ref.url('api/v1/agent/ajax/download_student_in_excel'), params);
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.agency-list-card', 'hide');
-            }
+            var qstr = new URLSearchParams(this.search).toString()
+            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
+
         },
     },
     computed: {
@@ -691,6 +689,9 @@ export default{
                     label: each.name
                 }
             });
+        },
+        store_auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
         }
     },
     created: async function(){
@@ -701,7 +702,9 @@ export default{
                 id: item.id,
                 label: item.name
             }
-        })
+        });
+        this.gen_download_url();
+
     },
     mounted: function(){
         // this.checkIntakeInDeadline();

@@ -32,4 +32,4 @@ Route::get(
 )->name('test-emails');
 
 
-Route::get('/download/{name}', 'DownloadController@index');
+Route::get('/download/{name}/{hash_args}', 'DownloadController@index');

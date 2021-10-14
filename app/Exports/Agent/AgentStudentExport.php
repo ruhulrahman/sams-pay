@@ -5,13 +5,20 @@ use App\Models\AgentStudent;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
 
+
 class AgentStudentExport implements FromView
 {
+    protected $student_list=[];
+
+    public function __construct($studentList){
+       $this->student_list=$studentList;
+    }
+
 
     public function view(): View
     {
         return view('exports.agent.student', [
-            'students' => AgentStudent::all()
+            'students' => $this->student_list
         ]);
     }
 }
