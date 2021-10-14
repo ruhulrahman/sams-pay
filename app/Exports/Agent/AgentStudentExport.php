@@ -20,7 +20,7 @@ class AgentStudentExport implements FromView
     public function view(): View
     {
         return view('exports.agent.student', [
-            'students' => model('AgentStudent')::where('agent_company_id',$agent_company_id)->get()
+            'students' => model('AgentStudent')::where('agent_company_id',$this->agent_company_id)->get()
         ]);
     }
 }
