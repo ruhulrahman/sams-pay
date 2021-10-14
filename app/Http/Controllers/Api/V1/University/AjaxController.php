@@ -451,7 +451,7 @@ class AjaxController extends Controller
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudent')::where(
+	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where(
 	            'agent_company_id', $list_code_info->agent_company_id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -465,12 +465,12 @@ class AjaxController extends Controller
 	        foreach($qbd as $row){
 
 				$student=[];
+				$student['id']= $row->id;
 				$student['student_name']= $row->first_name.' '.$row->last_name;
 				$student['student_dob']=now()->parse($row->dob)->format('d M Y');
 				$student['student_code']=$row->student_no;
 				$student['student_funding_source']=$row->funding_source;
-				$student['course_name']=$row->funding_source;
-				$student['course_level']=$row->funding_source;
+				$student['subject']=$row->subject;
 				$student['fees']=$row->funding_source;
 				$student['commission']=$row->funding_source;
 				$student['commission_percentage']=$row->funding_source;
@@ -478,6 +478,9 @@ class AjaxController extends Controller
 				$student['student_status_id']=$row->funding_source;
 				$student['io_status_id']=$row->funding_source;
 				$student['verified_at']=$row->verified_at;
+				$student['approval_status']=$row->approval_status;
+				$student['course_level']=$row->course_level_data;
+				$student['agent_company']=$row->agent_company;
 	            array_push($result, $student);
 
 	        }
@@ -2802,6 +2805,36 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Role permit updated successfully!');
+		} elseif($name=="agent_student_submit_to_finance_office"){
+
+			$validator= Validator::make($req->all(), [
+				'checked_all'=>'required',
+				'agent_student_ids'=>'required|array'
+			],[
+				'agent_student_ids.required'=>'Please select at least one student.'
+			]);
+	  
+			if($validator->fails()){
+				
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			//info($req->all());
+
+			$status = model('Status')::where('code', 'student_approve_by_international_office')->first();
+
+			$count = model('AgentStudent')::whereIn('id', $req->agent_student_ids)->whereNull('uni_approval_status_id')->count();
+
+			$qb = model('AgentStudent')::whereIn('id', $req->agent_student_ids)->whereNull('uni_approval_status_id');
+
+			(clone $qb)->update([
+				'uni_approval_status_id' => $status->id
+			]);
+
+			return res_msg($count .' Agent student submitted to finance office successfully.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

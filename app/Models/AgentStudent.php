@@ -23,9 +23,19 @@ class AgentStudent extends Model{
         return $this->belongsTo(User::class, 'added_by');
     }
             
+    public function agent_company()
+    {
+        return $this->belongsTo(AgentCompany::class, 'agent_company_id');
+    }
+            
     public function submission_status()
     {
         return $this->belongsTo(Status::class, 'submission_status_id');
+    }
+            
+    public function approval_status()
+    {
+        return $this->belongsTo(Status::class, 'uni_approval_status_id');
     }
          
     public function intake()
