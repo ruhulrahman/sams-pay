@@ -11,7 +11,7 @@
                     <div class="col-md-6 text-right" v-show="inDeadline">
 
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
-                            <b-dropdown-item  @click="download_student_in_excel()">
+                            <b-dropdown-item download :href="url('download/agent_students_export_excel/abcd')">
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown>                        
