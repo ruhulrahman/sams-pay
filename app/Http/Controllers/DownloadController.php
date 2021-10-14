@@ -14,7 +14,10 @@ class DownloadController extends Controller{
         $args = $hashids->decode($hash_args);
 
         if($name == 'agent_students_export_excel'){
-            return Excel::download(new AgentStudentExport, 'students.xlsx');
+            if(empty($args[0])){
+                abort(404);
+            }
+            return Excel::download(new AgentStudentExport($args[0]), 'students.xlsx');
         }
         
     }
