@@ -62,7 +62,7 @@ class DownloadController extends Controller{
 			}
 
 			$studentList=$query->get();
-
+            dd($studentList);
 
             return Excel::download(new AgentStudentExport($studentList), 'students.xlsx');
         }
