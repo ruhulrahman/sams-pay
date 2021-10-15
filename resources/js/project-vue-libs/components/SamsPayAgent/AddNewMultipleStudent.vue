@@ -19,6 +19,78 @@
                 </div>
             </div>
         </div>
+        
+                
+        <div class="row" v-if="this.editItem">
+            <div class="col-md-6"></div>
+            <div class="col-md-6">
+                <sidebar-form 
+                    :show_sidebar="show_modal_form"
+                    v-on:toggle-sidebar="toggle_modal_form()"
+                    title="Edit Student"
+                    >
+                    <div class="mb-1">
+                        <h5 class="">
+                            <span class="align-middle">Edit Student</span>
+                        </h5>
+                    </div>
+                    <div class="flex-grow-1 wait_me_edit_form">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_intake_name">Last/Family Name <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_end_date">Date of Birth</label>
+                                        <flat-pickr
+                                            id="edit_end_date"
+                                            v-model="editItem.dob"
+                                            :config="configs.flatpickr"
+                                            class="form-control"
+                                            placeholder="Select end date"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="intake_id">Intake</label>
+                                    <treeselect v-model="editItem.intake_id" :options="intakeList" placeholder="Select Intake" id="intake_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="course_level_id">Course Level</label>
+                                    <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="course_title">Course Title</label>
+                                    <input type="text" v-model="editItem.subject" class="form-control" id="course_title" placeholder="Enter course title">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="country_id">Country</label>
+                                    <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </sidebar-form>
+            </div>
+        </div>
 
             <div class="content-header row">
                 <div class="content-header-left col-md-9 col-12 mb-2">
@@ -110,8 +182,11 @@
                                                     <td v-html="item.course_level"></td>
                                                     <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td>
                                                     <td>
+                                                        <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
+                                                            <i v-tooltip="'Edit'" class="fa fa-pencil" aria-hidden="true"></i>
+                                                        </button>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
-                                                            <i title="Delete" class="fa fa-trash" aria-hidden="true"></i>
+                                                            <i v-tooltip="'Delete'" class="fa fa-trash" aria-hidden="true"></i>
                                                         </button>
                                                     </td>
                                                 </tr>
@@ -137,12 +212,20 @@ import 'vue2-dropzone/dist/vue2Dropzone.min.css'
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 import swal from 'bootstrap-sweetalert';
+import SidebarForm from '../SidebarForm';
+import flatPickr from 'vue-flatpickr-component';
+import Treeselect from '@riophae/vue-treeselect';
+import Swal from 'sweetalert2';
+import moment from 'moment';
 
 export default{
     name: 'AddNewMultipleStudent',
     components:{
         MainLayout,
-        vueDropzone: vue2Dropzone
+        vueDropzone: vue2Dropzone,
+        SidebarForm,
+        flatPickr,
+        Treeselect
     },
     data:()=>{
         return {
@@ -151,7 +234,22 @@ export default{
             success: false,
             importedList: [],
             dropzone_configs: {},
-            intake_id: ''
+            intake_id: '',
+            show_modal_form: false,
+            editItem: {},
+            configs: {
+                flatpickr: {
+                    dateFormat: 'd M Y',
+                    maxDate: new Date()
+                },        
+                flatpickr2: {
+                    dateFormat: 'd M Y',
+                    mode: "range"
+                }        
+            },
+            courseLevelList: [],
+            intakeList:[],
+            intakeDataList:[],
         };
     },
     created () {
@@ -175,6 +273,64 @@ export default{
                 }
             }
         },
+        vsuccess: function (file, response) {
+            // swal(response.msg, "", "success")
+            this.importedList = response.data.imported_list.map((item, index) => {
+                const mapData = {
+                    index: index
+                }
+                return Object.assign({}, item, mapData)
+            });
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
+            this.excelFileImported = true
+        },
+        verror: function (file, response) {
+            swal(response.msg, "", "danger")
+        },
+        clearDropzone: function () {
+            this.$refs.agent_list_upload_dropzone.removeAllFiles();
+        },
+        getCourseLevelList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_uni_course_level_list'));
+                this.courseLevelList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                });
+                this.courseTitleList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                });
+                // console.log('this.courseLevelList', res.data.list)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getIntakeList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_company_university_intake_list'));
+                this.intakeList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+                this.intakeDataList = res.data.list
+                console.log('this.intakeDataList', this.intakeDataList)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         deleteItem: function (index) {
             swal({
                 title: "Are you sure?",
@@ -193,17 +349,35 @@ export default{
 
             });
         },
-        vsuccess: function (file, response) {
-            // swal(response.msg, "", "success")
-            this.importedList = response.data.imported_list;
-            this.$refs.agent_list_upload_dropzone.removeAllFiles();
-            this.excelFileImported = true
+        toggle_modal_form: function(){
+            this.show_modal_form = !this.show_modal_form;
         },
-        verror: function (file, response) {
-            swal(response.msg, "", "danger")
+        editData: function (item) {
+            this.editItem = JSON.parse(JSON.stringify(item))
+            this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
+            this.show_modal_form = !this.show_modal_form;
         },
-        clearDropzone: function () {
-            this.$refs.agent_list_upload_dropzone.removeAllFiles();
+        updateFormData: async function () {
+
+            const importedListCopy = this.importedList.map(item => item.index === this.editItem.index ? {...this.importedList, ...this.editItem} : item );
+            this.importedList = importedListCopy
+            
+            console.log('this.editItem.intake_id', this.editItem.intake_id)
+            console.log('this.intakeDataList', this.intakeDataList)
+            const intakeObj = this.intakeDataList.find(data => data.id == this.editItem.intake_id)
+            console.log('intakeObj', intakeObj)
+            const objIndex = this.importedList.findIndex((item => item.index === this.editItem.index))
+            console.log('this.importedList[objIndex]', this.importedList[objIndex])
+            this.importedList[objIndex].intake_month = intakeObj.intake_month
+
+            this.show_modal_form = !this.show_modal_form;
+            Swal.fire({
+                position: 'top-center',
+                icon: 'success',
+                title: 'Data updated successfully!',
+                showConfirmButton: false,
+                timer: 1500
+            })
         },
         processToUploadData: async function (data) {
 
@@ -227,8 +401,17 @@ export default{
             }
         },
     },
-    mounted: function(){
+    mounted: async function(){
         feather.replace();
+        this.getCourseLevelList()
+        this.getIntakeList()
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        });
     }
 }
 </script>

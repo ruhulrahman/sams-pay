@@ -87,11 +87,9 @@ class AjaxController extends Controller
 	            $qbd->toArray()
 	        ); */
 
-			$query=model('AgentStudent')::with(
-				'country','course_level_data', 'submission_status'
-			)->where(
-				'agent_company_id', $agent_company->id
-			);
+			$query=model('AgentStudent')::with('country','course_level_data', 'submission_status')
+										->where('agent_company_id', $agent_company->id)
+										->orderBy('id', 'desc');
 
 			if ($req->country_id) {
 				$query->where('country_id', $req->country_id);
@@ -782,7 +780,7 @@ class AjaxController extends Controller
 				'imported_list' => $imported_list,
 			]);
 
-		} else if ($name == "mulitiple_agent_student_store_by_intake_id") {
+		} else if ($name == "mulitiple_agent_student_store") {
 
 	        $validator = Validator::make($req->all(), [
 	            'agent_students'=> 'required|array',
@@ -834,7 +832,7 @@ class AjaxController extends Controller
 					'uni_ref_no' => $item['uni_ref_no'],
 					'first_name' => $item['first_name'],
 					'last_name' => $item['last_name'],
-					'dob' => $item['dob'],
+					'dob' => new Carbon($item['dob']),
 					'country_id' => $item['country_id'],
 					'subject' => $item['subject'],
 					'course_level_id' => $item['course_level_id'],

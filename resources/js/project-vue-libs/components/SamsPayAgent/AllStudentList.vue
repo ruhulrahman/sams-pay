@@ -311,6 +311,7 @@ import flatPickr from 'vue-flatpickr-component';
 import Swal from 'sweetalert2';
 import { MoreVerticalIcon } from 'vue-feather-icons';
 import Hashids from 'hashids';
+import moment from 'moment';
 
 export default{
     name: 'AllStudentList',
@@ -641,7 +642,8 @@ export default{
             this.flag.show_modal_form = !this.flag.show_modal_form;
         },
         editData: function (item) {
-            this.editItem = item
+            this.editItem = JSON.parse(JSON.stringify(item))
+            this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
             this.flag.show_modal_form = !this.flag.show_modal_form;
             // console.log('edit data', item)
         },

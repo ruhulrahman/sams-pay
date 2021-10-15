@@ -347,7 +347,7 @@ export default{
                 ref.wait_me('.add-student-form-section', 'hide');
             }
         },
-        getStatusList: async function () {
+        getIntakeList: async function () {
             var ref=this;
             var jq=ref.jq();
             try {
@@ -406,7 +406,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getStatusList();
+        this.getIntakeList();
         this.getCourseLevelList();
     }
 }
