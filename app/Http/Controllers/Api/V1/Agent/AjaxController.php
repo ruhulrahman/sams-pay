@@ -5,11 +5,12 @@ namespace App\Http\Controllers\Api\V1\Agent;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Imports\AgentStudentImport;
 use App\Http\Controllers\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
-use App\Imports\AgentStudentImport;
 use Illuminate\Support\Facades\Response;
+use App\Exports\Agent\AgentStudentExport;
 use Illuminate\Support\Facades\Validator;
 
 class AjaxController extends Controller
@@ -110,6 +111,10 @@ class AjaxController extends Controller
 
 			if ($req->uni_ref_no) {
 				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->added_to_intake_at) {
+				$query->whereNotNull('added_to_intake_at');
 			}
 
 			if ($req->name) {
@@ -730,12 +735,54 @@ class AjaxController extends Controller
 
 			$agent_student_import->import($file);
 
+			$imported_list = $agent_student_import->getImportedRows();
+
 			return res_msg('Agent student Excel file imported successfully!', 201, [
 				'success' => true,
-				'imported_list' => $agent_student_import->getImportedRows(),
+				'imported_list' => $imported_list,
 			]);
 
-		} else if ($name == "mulitiple_agent_student_store") {
+		} else if ($name == "mulitiple_agent_student_excel_file_import_by_intake_id") {
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+				'intake_id' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			$agent_student_import = new AgentStudentImport;
+
+			$agent_student_import->import($file);
+
+			$imported_list = $agent_student_import->getImportedRows();
+
+			foreach ($imported_list as $item) {
+				info($item['intake_id']);
+				
+				if (!$item['intake_id']) {
+					$item['match'] = 0;
+				} else {
+					if ($item['intake_id'] == $req->intake_id) {
+						$item['match'] = 1;
+					} else {
+						$item['match'] = 0;
+					}
+				}
+			}
+
+			return res_msg('Agent student Excel file imported successfully!', 201, [
+				'success' => true,
+				'imported_list' => $imported_list,
+			]);
+
+		} else if ($name == "mulitiple_agent_student_store_by_intake_id") {
 
 	        $validator = Validator::make($req->all(), [
 	            'agent_students'=> 'required|array',
@@ -958,8 +1005,10 @@ class AjaxController extends Controller
 			try {
 				DB::table('agent_students')->where([
 					'agent_company_id' => $agent_company->id,
+					'intake_id' => $req->intake_id,
 					'submission_status_id' => $agentStudentCurrentStatus->id,
-				])->update([
+				])->WhereNotNull('added_to_intake_at')
+				->update([
 						'submission_status_id' => $agentStudentSubmissionStatus->id,
 						'added_by' => $auth_user->id,
 						'updated_at' => $carbon->now()
@@ -1069,7 +1118,7 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
-		}elseif($name == 'download_student_in_excel'){
+		} elseif($name == 'download_student_in_excel'){
 			
 			
 			$query=model('AgentStudent')::with(
@@ -1118,6 +1167,34 @@ class AjaxController extends Controller
 			$studentList=$query->get();
 
 			return Excel::download(new AgentStudentExport, 'students.xlsx');
+
+		} else if ($name == "add_to_intake_agent_student") {
+			
+			$AgentStudent = model('AgentStudent')::find($req->id);
+			$AgentStudent->update([
+				'added_to_intake_at' => $carbon->now()
+			]);
+
+			return res_msg('Student added to intake successfully!');
+
+		} else if ($name == "delete_from_intake_agent_student") {
+			
+			$AgentStudent = model('AgentStudent')::find($req->id);
+			$AgentStudent->update([
+				'added_to_intake_at' => NULL
+			]);
+
+			return res_msg('Student deleted from intake successfully!');
+
+		} else if ($name == "add_to_intake_agent_all_students") {
+			
+			$AgentStudent = model('AgentStudent')::whereNull('added_to_intake_at');
+
+			$AgentStudent->update([
+				'added_to_intake_at' => $carbon->now()
+			]);
+
+			return res_msg('All students added to intake successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

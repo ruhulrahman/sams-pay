@@ -1,6 +1,21 @@
 <template>
 <section class="dashboard">
     <main-layout>
+        <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Manage Students</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item active">Student List</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="card agency-list-card">
             <div class="card-body p-0">
@@ -20,6 +35,10 @@
                             <i data-feather="plus-square"></i>
                             Add New Student
                         </router-link>
+
+                        <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            Add To Intake All Students
+                        </button>
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
@@ -247,6 +266,9 @@
                                         <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
                                             Edit
                                         </b-dropdown-item>
+                                        <b-dropdown-item style="" @click="addToIntake(item)" v-if="item.added_to_intake_at == null">
+                                            Add to Intake
+                                        </b-dropdown-item>
                                     </b-dropdown>
                                 </td>
                             </tr>
@@ -423,8 +445,7 @@ export default{
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
         },
-        submitAllStudent: function(){
-            // this.$refs.invitation_confirmation.show();
+        addToIntakeAllStudent: function(){
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',
@@ -434,8 +455,8 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Agent Student Submission',
-                html: "Are you sure do you want to submit all students?",
+                title: 'Add To Intake',
+                html: "Are you sure do you want to add to intake all students?",
                 icon: 'info',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
@@ -443,18 +464,18 @@ export default{
                 reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.submitAllStudentConfirm()
+                    this.addToIntakeAllStudentConfirm()
                 }
             })
         },
-        submitAllStudentConfirm: async function(){
+        addToIntakeAllStudentConfirm: async function(){
 
             var ref=this;
             var jq=ref.jq();
 
             try {
                 ref.wait_me('.agency-list-card');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'));
+                var res = await jq.post(ref.url('api/v1/agent/ajax/add_to_intake_agent_all_students'));
                 this.getListData()
                 Swal.fire({
                     position: 'top-center',
@@ -623,6 +644,50 @@ export default{
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
             // console.log('edit data', item)
+        },
+        addToIntake: function (item) {
+            this.editItem = item
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Add To Intake',
+                html: "Are you sure do you want to add to intake?",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.addToIntakeConfirm(item)
+                }
+            })
+        },
+        addToIntakeConfirm: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                var res = await jq.post(ref.url('api/v1/agent/ajax/add_to_intake_agent_student'), item);
+                this.getListData()
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            } catch (err) {
+                // ref.alert(ref.err_msg(err), 'error');
+            }
         },
         updateFormData: async function () {
 

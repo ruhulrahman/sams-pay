@@ -1,6 +1,22 @@
 <template>
 <section class="dashboard">
     <main-layout>
+        <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
+                                <li class="breadcrumb-item active">Student List By Intake</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="card agency-list-card">
             <div class="card-body p-0">
@@ -8,7 +24,7 @@
                     <div class="col-md-6">
                         <h3>Student List</h3>
                     </div>
-                    <div class="col-md-6 text-right" v-show="inDeadline">
+                    <div class="col-md-6 text-right" v-show="inDeadline" >
 
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
                             <b-dropdown-item download :href="info.download_url">
@@ -16,10 +32,14 @@
                             </b-dropdown-item>
                         </b-dropdown>                        
 
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
+                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" :to="`/add-student/${hash_id(this.search.intake_id)}`">
                             <i data-feather="plus-square"></i>
                             Add New Student
-                        </router-link>
+                        </router-link> -->
+
+                        <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            Submit List
+                        </button>
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
@@ -247,6 +267,9 @@
                                         <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
                                             Edit
                                         </b-dropdown-item>
+                                        <b-dropdown-item style="" @click="deleteFromIntake(item)">
+                                            Delete From Intake
+                                        </b-dropdown-item>
                                     </b-dropdown>
                                 </td>
                             </tr>
@@ -464,7 +487,7 @@ export default{
 
             try {
                 ref.wait_me('.agency-list-card');
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, added_to_intake_at: 1 },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
                 this.studentList = res.data.studentList.data.map(item => {
                     const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
@@ -479,7 +502,6 @@ export default{
                 ref.wait_me('.agency-list-card', 'hide');
             }
         },
-        
         submitAllStudent: function(){
             // this.$refs.invitation_confirmation.show();
             const swalWithBootstrapButtons = Swal.mixin({
@@ -511,7 +533,8 @@ export default{
 
             try {
                 ref.wait_me('.agency-list-card');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'));
+                const params = Object.assign({}, { intake_id: this.search.intake_id })
+                var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'), params);
                 this.getListData()
                 Swal.fire({
                     position: 'top-center',
@@ -634,6 +657,50 @@ export default{
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
         },
+        deleteFromIntake: function (item) {
+            this.editItem = item
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Add To Intake',
+                html: "Are you sure do you want to add to intake?",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteFromConfirm(item)
+                }
+            })
+        },
+        deleteFromConfirm: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                var res = await jq.post(ref.url('api/v1/agent/ajax/delete_from_intake_agent_student'), item);
+                this.getListData()
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         updateFormData: async function () {
 
             var ref=this;
@@ -700,10 +767,15 @@ export default{
     created: async function(){
         this.setup_urls();
 
-        if (this.$route.params.id) {
+        if (!this.$route.params.id) {
+            this.$router.push('/submit-to-university')
+        } else {
             this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
+            if (!this.search.intake_id) {
+                this.$router.push('/submit-to-university')
+            }
         }
-
+            
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {
