@@ -3,15 +3,24 @@
     <main-layout>
 
         <div class="card agency-list-card">
-            <div class="card-body">
-                <div class="row  mb-2">
+            <div class="card-body p-0">
+                <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Student List</h3>
                     </div>
-                    <div class="col-md-6  text-right" v-show="inDeadline">
-                        <button  @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
-                            Submit List
-                        </button>
+                    <div class="col-md-6 text-right" v-show="inDeadline">
+
+                        <b-dropdown class="mr-2" text="Download" variant="outline-primary">
+                            <b-dropdown-item download :href="info.download_url">
+                                Excel                                            
+                            </b-dropdown-item>
+                        </b-dropdown>                        
+
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
+                            <i data-feather="plus-square"></i>
+                            Add New Student
+                        </router-link>
+
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
@@ -26,23 +35,34 @@
                 </div>
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
-                    <div class="col-md-1">
+                    <div class="col-md-3">
                         <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
                     </div>
-                    <div class="col-md-1">
+                    <div class="col-md-3">
                         <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
                     </div>
-                    <div class="col-md-1">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="first name">
+                </div>
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                    <div class="col-md-3">
+                        <flat-pickr
+                        id="edit_end_date"
+                        v-model="search.start_date"
+                        :config="configs.flatpickr2"
+                        class="form-control"
+                        placeholder="Select start date"/>
                     </div>
-                    <div class="col-md-1">
-                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="last name">
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
                     </div>
                     <div class="col-md-3">
                         <div class="form-row">
@@ -50,7 +70,8 @@
                                 <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
                             </div>                            
                             <div class="col">
-                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
+                                <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
                         </div>
                     </div>
@@ -110,12 +131,12 @@
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label for="country_id">Country</label>
-                                            <treeselect v-model="editItem.country_id" :options="treeselect_countries" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                            <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
-                                        <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
+                                        <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
                                 </div>
                             </div>
@@ -129,12 +150,13 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="2%">#</th>
-                                <th width="8%">Name</th>
-                                <th>DOB</th>
-                                <th>Course Level</th>
-                                <th>Start Date</th>
-                                <th>Course Title</th>
+                                <!-- <th width="2%">#</th> -->
+                                <th class="align-middle" width="5%"><span class="ml-1">Name</span></th>
+                                <th>Uni Ref</th>
+                                <!-- <th>DOB</th> -->
+                                <th>Course Info</th>
+                                <!-- <th>Start Date</th> -->
+                                <!-- <th>Course Title</th> -->
                                 <th>Tuition fee</th>
                                 <th>Commission</th>
                                 <th class="text-center">Status</th>
@@ -143,57 +165,65 @@
                         </thead>
                         <tbody v-if="studentList.length > 0">
                             <tr v-for="(item, index) in studentList" :key="index">
-                                <td>
+                                <!-- <td>
                                     <span v-html="index + pagination.slOffset"></span>
-                                </td>
+                                </td> -->
                                 <td class="sorting_1">
-                                    <div class="d-flex justify-content-left align-items-center">
+                                    <div class="ml-1 d-flex justify-content-left align-items-center">
                                         <!-- <div class="custom-control custom-checkbox">
                                             <input type="checkbox" class="form-check-input" value="">
                                         </div> -->
                                         <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1">
+                                            <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="#/student-list" class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
-                                                <span class="font-weight-bold"><span v-html="item.first_name+' '+item.last_name"></span> 
-                                                    <span title="Possible conflict with other agents">
+                                            <a href="#/student-list" class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
+                                                <small class="font-weight-bold"><small v-html="item.first_name+' '+item.last_name"></small> 
+                                                    <small title="Possible conflict with other agents">
                                                         <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
-                                                    </span>
-                                                </span>
+                                                    </small>
+                                                </small>
                                             </a>
-                                        <small class="emp_post text-muted" v-html="item.country.name"></small></div>
+                                            <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
+                                            <small v-if="item.dob" v-html="dDate(item.dob)"></small>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
+                                    <small v-if="item.dob" v-html="item.uni_ref_no"></small>
+                                </td>
+                                <!-- <td>
                                     <span v-if="item.dob" v-html="dDate(item.dob)"></span>
-                                </td>
+                                </td> -->
                                 <td>
-                                    <span class="text-truncate align-middle">
-                                            <span v-html="cn(item, 'course_level_data.name', 'N/A')"></span>
-                                    </span>
+                                    <small  class="text-truncate align-middle" v-html="item.subject"></small><br>
+                                    <small class="emp_post text-muted">
+                                            <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
+
+                                            <small v-html="dMonth(item.start_date)"></small>
+                                    </small>
                                 </td>
-                                <td>
+<!--                                 <td>
                                     <span v-html="dMonth(item.start_date)"></span>
-                                </td>
-                                <td>
+                                </td> -->
+<!--                                 <td>
                                     <span v-html="item.subject"></span>
-                                </td>
+                                </td> -->
                                 <td>
-                                    <span class="d-block" v-html="'£ '+item.tuition_fee"></span>
+                                    <small class="d-block" v-html="'£ '+item.tuition_fee"></small>
                                 </td>
                                 <!-- <td>
                                     <span class="d-block">£ 00</span>
                                 </td>
                                 <td class="text-center">£ 00</td> -->
                                 <td>
-                                    <span class="text-truncate align-middle float-right">£ 3,200</span><br>
+                                    <small class="text-truncate align-middle float-right">£ 3,200</small><br>
                                     <small class="emp_post text-muted float-right">@ 20%</small>
                                 </td>
                                 <td class="text-center">
-                                    <span :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></span>
+                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">
@@ -206,11 +236,15 @@
                                         </div>
                                     </div> -->
 
-                                    <b-dropdown variant="'outline-primary'">
-                                        <template #button-content>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+                                    <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
+                                        <template #button-content class="hide-arrow">
+                                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg> -->
+                                             <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
                                         </template>
-                                        <b-dropdown-item href="#" class="btn btn-outline-primary btn-block" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
+                                        <!-- <li class="list-group-item">
+                                            <button @click="editData(item)" class="btn btn-outline-primary btn-block" v-if="item.submission_status.color !== 'success'">Edit</button>
+                                        </li> -->
+                                        <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
                                             Edit
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -219,9 +253,9 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="7" class="text-center">
+                                <th colspan="9" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                    Found no student data.
                                 </th>
                             </tr>
                         </tbody>
@@ -248,21 +282,24 @@
 
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, BDropdown } from 'bootstrap-vue';
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
+import { MoreVerticalIcon } from 'vue-feather-icons';
 import Swal from 'sweetalert2'
+import Hashids from 'hashids';
 
 export default{
     name: 'StudentListByIntake',
     components:{
         MainLayout,
         BPagination,
-        BDropdown,
+        BDropdown, BDropdownItem,
         Treeselect,
         SidebarForm,
-        flatPickr
+        flatPickr,
+        MoreVerticalIcon
     },
     data:()=>{
         return {
@@ -322,10 +359,17 @@ export default{
                 flatpickr: {
                     dateFormat: 'd M Y',
                     maxDate: new Date()
+                },        
+                flatpickr2: {
+                    dateFormat: 'd M Y',
+                    mode: "range"
                 }        
             },
             courseLevelList: [],
             courseTitleList: [],
+            info: {
+                download_url:'#',
+            },
         };
     },
     watch: {
@@ -374,6 +418,13 @@ export default{
         },
         async searchData () {
             this.getListData()
+            this.gen_download_url();
+        },
+        gen_download_url: function () {
+            var ref=this;
+            var qstr = new URLSearchParams(this.search).toString()
+            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
         },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
@@ -641,6 +692,9 @@ export default{
                     label: each.name
                 }
             });
+        },
+        store_auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
         }
     },
     created: async function(){
@@ -657,12 +711,14 @@ export default{
                 label: item.name
             }
         })
+        
+        this.gen_download_url();
     },
     mounted: function(){
         this.checkIntakeInDeadline();
         this.getListData();
-        this.getRegionList()
-        this.getRegionCountryList()
+        // this.getRegionList()
+        // this.getRegionCountryList()
         this.getCourseLevelList()
         this.getStatusList()
         feather.replace();

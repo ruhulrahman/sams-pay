@@ -39,6 +39,10 @@ class DownloadController extends Controller{
 				$query->where('course_level_id', $req->course_level_id);
 			}
 
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
 			if ($req->submission_status_id) {
 				$query->where('submission_status_id', $req->submission_status_id);
 			}
@@ -69,7 +73,7 @@ class DownloadController extends Controller{
 			}
 
 			$studentList=$query->get();
-            return Excel::download(new AgentStudentExport($studentList), 'students.xlsx');
+            return Excel::download(new AgentStudentExport($studentList), 'students.xls');
 
         }elseif($name ="intake_wise_agent_list"){
             if(empty($args[0]) && empty($args[1])){
