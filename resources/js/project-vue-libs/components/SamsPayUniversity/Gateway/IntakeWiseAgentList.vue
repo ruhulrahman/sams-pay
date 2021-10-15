@@ -34,7 +34,7 @@
                     </div>
                     <div class="col-md-6  text-right">
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
-                            <b-dropdown-item>
+                            <b-dropdown-item  download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown> 
@@ -252,7 +252,7 @@ import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
 import moment from 'moment'
 import SidebarForm from '../../SidebarForm';
 import { EyeIcon } from 'vue-feather-icons'
-
+import Hashids from 'hashids';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
 export default{
@@ -295,7 +295,8 @@ export default{
                     name: 'Loading...'
                 },
                 total_agents:0,
-                total_students:0
+                total_students:0,
+                download_url:'#',
             }
         };
     },
@@ -325,7 +326,7 @@ export default{
             this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id), intake_id: this.$route.params.id } })
         },
         async searchData () {
-            this.getListData()
+            this.getListData();
         },
         check_all_invitaion: function(check_all=false){
             this.$swal.fire({
@@ -414,7 +415,7 @@ export default{
                         ref.info.intake=server_res.data.intake;
                         ref.info.total_agents=server_res.data.total_agents;
                         ref.info.total_students=server_res.data.total_students;
-
+                        this.gen_download_url();
                     }catch(err){
                         ref.alert(ref.err_msg(err), 'error');
                     }
@@ -429,7 +430,7 @@ export default{
                 this.listData = res.data
                 this.paginationData(res)
                 // console.log('listData', this.listData)
-
+                this.gen_download_url();
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -460,6 +461,13 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
 
+        },
+        gen_download_url: function () {
+            var ref=this;
+            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var institute_id = ref.store_auth_user.institute_id;
+            ref.info.download_url = ref.url('download/intake_wise_agent_list/'+hash_ids.encode(ref.info.intake.id, institute_id));
+
         }
     },
     computed: {
@@ -475,10 +483,14 @@ export default{
                     label: each.name
                 }
             });
+        },
+        store_auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
         }
     },
     created: function(){
         this.setup_urls();
+        this.gen_download_url();
     },
     mounted: function(){
         feather.replace();

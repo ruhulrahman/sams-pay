@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\Agent\AgentStudentExport;
+use App\Exports\University\IntakeWiseAgentExport;
 
 use Illuminate\Http\Request;
 
@@ -69,6 +70,88 @@ class DownloadController extends Controller{
 
 			$studentList=$query->get();
             return Excel::download(new AgentStudentExport($studentList), 'students.xlsx');
+
+        }elseif($name ="intake_wise_agent_list"){
+            if(empty($args[0]) && empty($args[1])){
+                abort(404);
+            }
+
+
+            $intake=model('UniversityIntake')::where([
+				'id'=>$args[0],
+				'uni_id'=>$args[1]
+			])->first();
+
+	        /*Pagination insilization code*/
+
+	        $qb=model('AgentStudentList')::with('agent_company', 'agent_company.account_manager')->where(
+	            'intake_id', $args[0]
+	        )->orderBy(
+	            'id', 'DESC'
+	        );
+			
+			if ($req->agent_code) {
+				$agent_company_ids = model('AgentCompany')::where('agent_code', $req->agent_code)->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+
+	        $qbd=$qb->get();
+
+	        $result=[];
+
+			$as_submitted_status=get_status('as_submission_submitted');
+
+	        foreach($qbd as $row){
+
+	        	$students = model('AgentStudent')::where([
+					'intake_id'=>$args[0],
+					'agent_company_id'=>$row->agent_company_id,
+					'submission_status_id'=>$as_submitted_status->id
+				])->first();
+
+	        	$studentCount = model('AgentStudent')::where([
+					'agent_company_id'=>$row->agent_company_id,
+					'intake_id'=>$args[0],
+					'submission_status_id'=>$as_submitted_status->id
+				])->count();
+
+	        	$verifiedStudents = model('BulkAgentStudent')::where([
+					'agent_company_id' => $row->agent_company_id,
+					'intake_id' => $args[0]
+				])->WhereNotNull('verified_at')->get();
+				
+	        	$verifiedStudentsCount=$verifiedStudents->count();
+
+	        	/* if(empty($students)){
+	        		$students=[];
+	        	} */
+
+				$tmp=$row->toArray();
+				$tmp['student_img']=default_avatar();
+				$tmp['agent_name']=@$row->agent_company->name;
+				$tmp['agent_code']=@$row->agent_company->agent_code;
+				$tmp['list_id']=$row->id;
+				$tmp['list_code']=$row->list_code;
+				$tmp['submission_date']= empty($students->created_at)?NULL:$students->created_at;
+				$tmp['dispute_icon']=1;
+				$tmp['student_total'] = $studentCount;
+				$tmp['verified_students'] = $verifiedStudentsCount;
+				$tmp['unverified_students'] = ($studentCount - $verifiedStudentsCount);
+				$tmp['student_total_confirmed']=1;
+				$tmp['student_total_partially_paid']=1;
+				$tmp['student_total_dispute']=1;
+				$tmp['student_fees']=number_format(1000000);
+				$tmp['student_commission']=number_format(10000);
+				$tmp['accepted_by_name']= 'Not Specified';
+				$tmp['accepted_user_image']=default_avatar();
+				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
+	            array_push($result, $tmp);
+
+	        }
+
+            return Excel::download(new IntakeWiseAgentExport($result), 'agents.xlsx');
+
         }
         
     }
