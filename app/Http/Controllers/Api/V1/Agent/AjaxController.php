@@ -96,6 +96,10 @@ class AjaxController extends Controller
 				$query->where('country_id', $req->country_id);
 			}
 
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
 			if ($req->course_level_id) {
 				$query->where('course_level_id', $req->course_level_id);
 			}
