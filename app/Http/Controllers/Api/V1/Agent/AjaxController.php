@@ -735,6 +735,25 @@ class AjaxController extends Controller
 
 			$imported_list = $agent_student_import->getImportedRows();
 
+			foreach($imported_list as $item) {
+				$agentStudent = model('AgentStudent')::where([
+					'uni_ref_no' => $item['uni_ref_no'],
+					'intake_id' => $item['intake_id'],
+				])->first();
+				
+				$match_item=NULL;
+
+				if ($agentStudent) {
+					$match_item = 1;
+				} else {
+					$match_item = 0;
+				}
+
+				info($match_item);
+
+				$item['duplicate'] = $match_item;
+			}
+
 			return res_msg('Agent student Excel file imported successfully!', 201, [
 				'success' => true,
 				'imported_list' => $imported_list,
