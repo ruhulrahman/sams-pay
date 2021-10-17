@@ -1,6 +1,25 @@
 <template>
 <section class="region-list">
     <main-layout>
+        <!-- <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/student-list">Student List</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/add-student">Add Student</router-link></li>
+                                <li class="breadcrumb-item active">Import Students</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        
         <div class="content-header row">
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
@@ -18,8 +37,12 @@
                     </div>
                 </div>
             </div>
+            <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
+                <div class="form-group breadcrumb-right">
+                    <router-link to="/add-student" class="dt-button btn btn-primary btn-add-record">Add Student Manually</router-link>
+                </div>
+            </div>
         </div>
-        
                 
         <div class="row" v-if="this.editItem">
             <div class="col-md-6"></div>
@@ -92,7 +115,7 @@
             </div>
         </div>
 
-            <div class="content-header row">
+            <!-- <div class="content-header row">
                 <div class="content-header-left col-md-9 col-12 mb-2">
                     <div class="row">
                         <div class="col-12">
@@ -105,7 +128,7 @@
                         <router-link to="/add-student" class="dt-button btn btn-primary btn-add-record mr-1">Add Student Manually</router-link>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="content-body">
                  <!-- Dropzone section start -->
                 <section id="dropzone-examples"> 
