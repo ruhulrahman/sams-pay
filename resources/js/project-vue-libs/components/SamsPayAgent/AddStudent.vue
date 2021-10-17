@@ -1,7 +1,7 @@
 <template>
 <section class="add-student">
     <main-layout>
-        <div class="content-header row">
+        <!-- <div class="content-header row">
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
@@ -19,22 +19,45 @@
         </div>
 
         <div class="content-header row">
-                <div class="content-header-left col-md-9 col-12 mb-2">
-                    <div class="row">
-                        <div class="col-12">
-                            <h2 class="content-header-title">Add Student</h2>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
-                    <div class="form-group breadcrumb-right">
-                        <router-link class="dt-button btn btn-primary btn-add-record ml-2" to="/add-new-multiple-student"><span>Add Multiple Students</span>
-                        </router-link>
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="content-header-title">Add Student</h2>
                     </div>
                 </div>
             </div>
-        
+
+            <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
+                <div class="form-group breadcrumb-right">
+                    <router-link class="dt-button btn btn-primary btn-add-record ml-2" to="/add-new-multiple-student"><span>Add Multiple Students</span>
+                    </router-link>
+                </div>
+            </div>
+        </div> -->
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/student-list">Student List</router-link></li>
+                                <li class="breadcrumb-item active">Add Student</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
+                <div class="form-group breadcrumb-right">
+                    <router-link class="dt-button btn btn-primary btn-add-record ml-2" to="/add-new-multiple-student"><span>Add Multiple Students</span>
+                    </router-link>
+                </div>
+            </div>
+        </div>
+
         <div class="row add-student-form-section">
             <div class="col-12">
                 <div class="card">

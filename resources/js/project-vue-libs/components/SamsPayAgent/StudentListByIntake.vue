@@ -167,20 +167,20 @@
      
 
                 <div class="table-responsive" v-show="inDeadline">
-                    <table class="table table-hover">
+                    <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th class="align-middle" width="5%"><span class="ml-1">Name</span></th>
-                                <th>Uni Ref</th>
+                                <th class="align-middle"  style="width:25%;"><span class="ml-1">Name</span></th>
+                                <th style="width:5%;">Uni Ref</th>
                                 <!-- <th>DOB</th> -->
-                                <th>Course Info</th>
+                                <th style="width:40%;">Course Info</th>
                                 <!-- <th>Start Date</th> -->
                                 <!-- <th>Course Title</th> -->
-                                <th>Tuition fee</th>
-                                <th>Commission</th>
-                                <th class="text-center">Status</th>
-                                <th>Actions</th>
+                                <th style="width:10%;">Tuition fee</th>
+                                <!-- <th>Commission</th> -->
+                                <th class="text-center" style="width:10%;">Status</th>
+                                <th style="width:10%;">Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList.length > 0">
@@ -238,10 +238,10 @@
                                     <span class="d-block">£ 00</span>
                                 </td>
                                 <td class="text-center">£ 00</td> -->
-                                <td>
+                                <!-- <td>
                                     <small class="text-truncate align-middle float-right">£ 3,200</small><br>
                                     <small class="emp_post text-muted float-right">@ 20%</small>
-                                </td>
+                                </td> -->
                                 <td class="text-center">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                 </td>
