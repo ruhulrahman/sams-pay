@@ -169,7 +169,10 @@
                                             <tbody>
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
-                                                    <td v-html="item.uni_ref_no"></td>
+                                                    <td>
+                                                        <span v-html="item.uni_ref_no" class="mr-1"></span>
+                                                        <i v-if="item.duplicate == 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Duplicate entry'"></i>
+                                                    </td>
                                                     <td v-html="item.first_name"></td>
                                                     <td v-html="item.last_name"></td>
                                                     <!-- <td>
@@ -358,46 +361,62 @@ export default{
             this.show_modal_form = !this.show_modal_form;
         },
         updateFormData: async function () {
-
-            const importedListCopy = this.importedList.map(item => item.index === this.editItem.index ? {...this.importedList, ...this.editItem} : item );
-            this.importedList = importedListCopy
-            
-            console.log('this.editItem.intake_id', this.editItem.intake_id)
-            console.log('this.intakeDataList', this.intakeDataList)
-            const intakeObj = this.intakeDataList.find(data => data.id == this.editItem.intake_id)
-            console.log('intakeObj', intakeObj)
-            const objIndex = this.importedList.findIndex((item => item.index === this.editItem.index))
-            console.log('this.importedList[objIndex]', this.importedList[objIndex])
-            this.importedList[objIndex].intake_month = intakeObj.intake_month
-
-            this.show_modal_form = !this.show_modal_form;
-            Swal.fire({
-                position: 'top-center',
-                icon: 'success',
-                title: 'Data updated successfully!',
-                showConfirmButton: false,
-                timer: 1500
-            })
-        },
-        processToUploadData: async function (data) {
-
             var ref=this;
             var jq=ref.jq();
+            
             try{
-                var formData = {
-                    agent_students: data
-                }
                 ref.wait_me('.wait_me_to_process');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/mulitiple_agent_student_store'), formData);
-                ref.alert(res.msg);
-                this.$router.push({ name: 'AllStudentList' })
-                this.excelFileImported = false
+                var res = await jq.get(ref.url('api/v1/agent/ajax/agent_student_duplicate_check'), this.editItem);
+
+                const importedListCopy = this.importedList.map(item => item.index === this.editItem.index ? {...this.importedList, ...this.editItem} : item );
+                this.importedList = importedListCopy
+                
+                const intakeObj = this.intakeDataList.find(data => data.id == this.editItem.intake_id)
+                const objIndex = this.importedList.findIndex((item => item.index === this.editItem.index))
+                this.importedList[objIndex].intake_month = intakeObj.intake_month
+                this.importedList[objIndex].duplicate = res.data.duplicate
+
+                this.show_modal_form = !this.show_modal_form;
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: 'Data updated successfully!',
+                    showConfirmButton: false,
+                    timer: 1500
+                })
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
                 ref.wait_me('.wait_me_to_process', 'hide');
+            }
+        },
+        processToUploadData: async function (data) {
+
+            var ref=this;
+            var jq=ref.jq();
+            
+            const duplicate = data.find(item => item.duplicate == 1)
+            if (duplicate != undefined) {
+                ref.alert('Please remove duplicate entry before proceed', 'error')
+            } else {
+                try{
+                    var formData = {
+                        agent_students: data
+                    }
+                    ref.wait_me('.wait_me_to_process');
+                    var res = await jq.post(ref.url('api/v1/agent/ajax/mulitiple_agent_student_store'), formData);
+                    ref.alert(res.msg);
+                    this.$router.push({ name: 'AllStudentList' })
+                    this.excelFileImported = false
+
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+                finally {
+                    ref.wait_me('.wait_me_to_process', 'hide');
+                }
             }
         },
     },
