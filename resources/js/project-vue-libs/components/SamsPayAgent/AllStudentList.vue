@@ -31,14 +31,14 @@
                             </b-dropdown-item>
                         </b-dropdown>                        
 
+                        <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            Add Students To Intake
+                        </button>
+
                         <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
                             <i data-feather="plus-square"></i>
-                            Add New Student
+                            Add New
                         </router-link>
-
-                        <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
-                            Add To Intake All Students
-                        </button>
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
@@ -243,6 +243,7 @@
                                 </td> -->
                                 <td class="text-center">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
+                                    <small class="d-block text-muted" v-html="dMonth(item.intake.intake_month)"></small>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">
