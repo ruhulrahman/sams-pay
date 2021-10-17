@@ -186,6 +186,7 @@
                                                     <th>Subject Name</th>
                                                     <th>Course Level</th>
                                                     <th>Intake Month</th>
+                                                    <th>Tuition Fee</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -207,6 +208,7 @@
                                                     <td v-html="item.subject"></td>
                                                     <td v-html="item.course_level"></td>
                                                     <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td>
+                                                    <td v-html="item.tuition_fee"></td>
                                                     <td>
                                                         <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
                                                             <i v-tooltip="'Edit'" class="fa fa-pencil" aria-hidden="true"></i>
