@@ -85,8 +85,8 @@
                                                 <th width="6%">Intake</th>
                                                 <th width="7%">Course Level</th>
                                                 <th width="8%">Subject Name</th>
-                                                <!-- <th>Tuition fee</th>
-                                                <th>Progression</th> -->
+                                                <th  width="6%">Tuition fee</th>
+                                                <!-- <th>Progression</th> -->
                                                 <th width="8%">Commission Type</th>
                                                 <th width="3%"></th>
                                             </tr>
@@ -141,16 +141,16 @@
                                                 <td width="8%">
                                                     <input type="text" id="subject_name" class="form-control form-control-sm" v-model="row.subject_name"/>
                                                 </td>                                                    
-                                                <!-- <td>
+                                                <td width="6%">
                                                     <input type="text" id="tuition_fee" class="form-control form-control-sm" v-model="row.tuition_fee"/>
                                                 </td>                                                             
-                                                <td>
+                                                <!-- <td>
                                                     <select class="form-control form-control-sm" id="progression" v-model="row.progression">
                                                         <option hidden=""></option>
                                                         <option value="1">Yes</option>
                                                         <option value="0">No</option>
                                                     </select>
-                                                </td>-->
+                                                </td> -->
                                                 <td width="8%">
                                                     <!-- <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/> -->
                                                     <!-- <treeselect v-model="row.commission_type" :options="commissionTypeList" placeholder="Select" id="commission_type" autocomplete="off"/> -->

@@ -355,6 +355,26 @@ class AjaxController extends Controller
 				'statuses' => $statuses
 			]);
 
+		}  else if ($name == "agent_student_duplicate_check") {
+
+			$agentStudent = model('AgentStudent')::where([
+				'uni_ref_no' => $req->uni_ref_no,
+				'intake_id' => $req->intake_id,
+			])->first();
+			
+			$match_item=NULL;
+
+			if ($agentStudent) {
+				$match_item = 1;
+			} else {
+				$match_item = 0;
+			}
+
+			return res_msg('Agent student duplicate check!', 201, [
+				'success' => true,
+				'duplicate' => $match_item,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -412,6 +432,18 @@ class AjaxController extends Controller
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
+
+			foreach ($req->students as $student) {
+				$AgentStudent = model('AgentStudent')::where([
+					'uni_ref_no' => $student['uni_ref_no'],
+					'intake_id' => $student['intake_id'],
+				])->first();
+
+				if ($AgentStudent) {
+					return res_msg('Please remove uni ref no ' .$student['uni_ref_no'] .' and intake month duplicate entry before submit', 403);
+				}
+			}
+
 			foreach ($req->students as $student) {
 				$student_data = model('AgentStudent')::create([
 					'uni_ref_no' => $student['uni_ref_no'],
@@ -428,9 +460,9 @@ class AjaxController extends Controller
 					'intake_id' => $student['intake_id'],
 					'course_level_id' => $student['course_level_id'],
 					'subject' => $student['subject_name'],
-					//'tuition_fee' => $student['tuition_fee'],
+					'tuition_fee' => $student['tuition_fee'],
 					//'progression' => $student['progression'],
-					//'commission_type' => $student['commission_type'],
+					'commission_type' => $student['commission_type'],
 					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
@@ -735,7 +767,7 @@ class AjaxController extends Controller
 
 			$imported_list = $agent_student_import->getImportedRows();
 
-			foreach($imported_list as $item) {
+			foreach($imported_list as $key => $item) {
 				$agentStudent = model('AgentStudent')::where([
 					'uni_ref_no' => $item['uni_ref_no'],
 					'intake_id' => $item['intake_id'],
@@ -749,9 +781,7 @@ class AjaxController extends Controller
 					$match_item = 0;
 				}
 
-				info($match_item);
-
-				$item['duplicate'] = $match_item;
+				$imported_list[$key]['duplicate'] = $match_item;
 			}
 
 			return res_msg('Agent student Excel file imported successfully!', 201, [
@@ -813,6 +843,7 @@ class AjaxController extends Controller
 	            'agent_students.*.intake_month' => 'required',
 	            'agent_students.*.intake_year' => 'required',
 	            'agent_students.*.intake_id' => 'required',
+	            'agent_students.*.tuition_fee' => 'required',
 	        ], [
 				'agent_students.*.uni_ref_no.required' => 'Please fill the uni_ref_no field.',
 				'agent_students.*.first_name.required' => 'Please fill the first_name field.',
@@ -823,6 +854,7 @@ class AjaxController extends Controller
 				'agent_students.*.course_level.required' => 'Please enter course_level number.',
 				'agent_students.*.intake_month.required' => 'intake_month Not match or empty.',
 				'agent_students.*.intake_year.required' => 'intake_year Not match or empty.',
+				'agent_students.*.tuition_fee.required' => 'Please fill the tuition_fee field.',
 			]);
 
 	        if ($validator->fails()) {
@@ -855,6 +887,7 @@ class AjaxController extends Controller
 					'country_id' => $item['country_id'],
 					'subject' => $item['subject'],
 					'course_level_id' => $item['course_level_id'],
+					'tuition_fee' => $item['tuition_fee'],
 					'intake_id' => $item['intake_id'],
 					'intake_month' => $item['intake_month'],
 					'intake_year' => $item['intake_year'],
@@ -867,7 +900,7 @@ class AjaxController extends Controller
 
 			}
 
-			\DB::table('agent_student_lists')->insert($insert_data);
+			DB::table('agent_student_lists')->insert($insert_data);
 
 			return res_msg('Student Created Successfully!');
 
