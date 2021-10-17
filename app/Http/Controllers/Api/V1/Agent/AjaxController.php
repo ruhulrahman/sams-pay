@@ -87,7 +87,7 @@ class AjaxController extends Controller
 	            $qbd->toArray()
 	        ); */
 
-			$query=model('AgentStudent')::with('country','course_level_data', 'submission_status')
+			$query=model('AgentStudent')::with('country','course_level_data', 'submission_status', 'intake')
 										->where('agent_company_id', $agent_company->id)
 										->orderBy('id', 'desc');
 
@@ -646,7 +646,7 @@ class AjaxController extends Controller
 			//info($req->all());
 			//return res_msg('Working...', 403);
 
-			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+			$batchmail_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
 
 			if(empty($batchmail_api_token)){
 			  return res_msg('Batch email api credential is missing.', 403);

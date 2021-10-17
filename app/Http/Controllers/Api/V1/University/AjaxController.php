@@ -1308,7 +1308,7 @@ class AjaxController extends Controller
 			//info($req->all());
 			//return res_msg('Working...', 403);
 
-			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+			$batchmail_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
 			$message_stream=env('BATCH_MESSAGE_STREAM', NULL);
 
 			if(empty($message_stream)){
@@ -2545,7 +2545,7 @@ class AjaxController extends Controller
 			}
 			
 
-			$batchmail_api_token=env('BATCHMAIL_API_TOKEN', NULL);
+			$batchmail_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
 			$message_stream=env('BATCH_MESSAGE_STREAM', NULL);
 
 			if(empty($message_stream)){

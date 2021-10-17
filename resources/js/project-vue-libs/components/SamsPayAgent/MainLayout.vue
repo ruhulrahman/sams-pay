@@ -141,7 +141,10 @@
                         </div>
                         
                         <span class="avatar">
-                            <img class="round" :src="url('static/vuexy/images/no_avatar.png')" alt="avatar" height="40" width="40"/>
+                            <!-- <img class="round" :src="url('static/vuexy/images/no_avatar.png')" alt="avatar" height="40" width="40"/> -->
+                            
+                                <div class="avatar  bg-light-primary"><span class="avatar-content" v-html="avatarText(cn(store_auth_user, 'name', 'User'))">MA</span></div>
+                            
                             <span class="avatar-status-online"></span>
                         </span>
                     </a>
@@ -485,5 +488,10 @@ export default{
     }    
     .navbar-nav{
         margin-right: 7px;
+    }
+    .avatar .avatar-content {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 1.2rem!important;
     }
 </style>

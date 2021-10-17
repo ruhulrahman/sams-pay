@@ -30,7 +30,7 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="75px">#</th>
+                                <th width="75px"><span class="ml-1">#</span></th>
                                 <th>Intake</th>
                                 <th class="text-center">Student</th>
                                 <th class="text-center">Dispute</th>
@@ -46,7 +46,7 @@
                         </thead>
                         <tbody v-if="list.intakes.length > 0">
                             <tr v-for="(item, index) in list.intakes" :key="index">
-                                <td v-html="index + pagination.slOffset"></td>
+                                <td><span class="ml-1" v-html="index + pagination.slOffset"></span></td>
                                 <td>
                                     <span  @click="gotoIntakeWiseStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
