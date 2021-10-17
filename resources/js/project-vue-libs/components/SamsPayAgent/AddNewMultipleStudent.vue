@@ -61,6 +61,12 @@
                         <div class="row">
                             <div class="col-12">
                                 <div class="form-group">
+                                    <label for="uni_ref_no">Uni Ref No <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Enter uni ref no">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
                                     <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
@@ -73,7 +79,7 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_end_date">Date of Birth</label>
+                                    <label for="edit_end_date">Date of Birth <span class="text-danger">*</span></label>
                                         <flat-pickr
                                             id="edit_end_date"
                                             v-model="editItem.dob"
@@ -84,25 +90,25 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="intake_id">Intake</label>
+                                    <label for="intake_id">Intake <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.intake_id" :options="intakeList" placeholder="Select Intake" id="intake_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="course_level_id">Course Level</label>
+                                    <label for="course_level_id">Course Level <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="course_title">Course Title</label>
+                                    <label for="course_title">Course Title <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.subject" class="form-control" id="course_title" placeholder="Enter course title">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="country_id">Country</label>
+                                    <label for="country_id">Country <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                 </div>
                             </div>
@@ -424,7 +430,7 @@ export default{
             
             const duplicate = data.find(item => item.duplicate == 1)
             if (duplicate != undefined) {
-                ref.alert('Please remove duplicate entry before proceed', 'error')
+                ref.alert('Please remove or edit duplicate entry before process', 'error')
             } else {
                 try{
                     var formData = {
