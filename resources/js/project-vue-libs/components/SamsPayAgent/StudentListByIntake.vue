@@ -670,7 +670,7 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Add To Intake',
+                title: 'Remove From Intake',
                 html: "Are you sure do you want to add to intake?",
                 icon: 'info',
                 showCancelButton: true,
