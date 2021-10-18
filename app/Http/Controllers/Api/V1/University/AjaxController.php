@@ -1039,8 +1039,10 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'agents' => 'required|array',
 				'agents.*.country_id' => 'required',
+				'agents.*.agent_code' => 'required',
 				'agents.*.name' => 'required',
 				'agents.*.email' => 'required|email|unique:users,email',
+				// 'agents.*.email' => 'required|email|unique:agent_companies,email',
 				// 'agents.*.email' => 'required|email',
 				//'agents.*.agent_mobile' => 'required|numeric',
 				'agents.*.contact_person' => 'required',
@@ -1048,6 +1050,7 @@ class AjaxController extends Controller
 				'agents.*.contact_email' => 'required|email',
 			], [
 				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
+				'agents.*.agent_code.required' => 'Please fill the agent banner field.',
 				'agents.*.name.required' => 'Please fill the name field.',
 				'agents.*.email.required' => 'Please fill the email field.',
 				'agents.*.agreement_expiry.required' => 'Please fill the agreement expiry date.',

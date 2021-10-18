@@ -336,7 +336,7 @@ export default{
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
-                reverseButtons: true,
+                // reverseButtons: true,
                 customClass: {
                     confirmButton: 'btn btn-success',
                     cancelButton: 'btn btn-danger'

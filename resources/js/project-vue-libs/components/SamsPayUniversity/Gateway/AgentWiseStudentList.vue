@@ -680,7 +680,7 @@ export default{
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
-                reverseButtons: true
+                // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.submit_to_finance_office_confirm()

@@ -365,7 +365,7 @@
                                         <div class="d-flex flex-column">
                                             <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
                                                 <small class="font-weight-bold" v-html="item.name"></small>
-                                                <i class="fa fa-check ml-1 text-success" v-if="item.signed_up_at != null" v-tooltip="'Sined Up'"></i>
+                                                <i class="fa fa-check ml-1 text-success" v-if="item.signed_up_at != null" v-tooltip="'Signed Up'"></i>
                                                 <!-- <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
                                                 <i class="fa fa-circle ml-1 text-danger" v-if="item.signed_up_at == null" title="Not Signed Up"></i> -->
                                             </small>
@@ -426,7 +426,10 @@
                                         </b-dropdown-item>
                                     </b-dropdown> -->
                                     <b-dropdown size="sm" :text="status_name(item)" :variant="'outline-' + status_color(item)">
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
+                                        <!-- <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
+                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
+                                        </b-dropdown-item> -->
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="item.uni_status.color == 'danger' || item.uni_status.color == 'warning'">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -672,7 +675,6 @@ export default{
 
         },
         check_all_invitaion: function(check_all=false){
-            
 
             var ref=this;
             var invitation_from=ref.form.send_invitation;
@@ -683,7 +685,7 @@ export default{
                    ref.agencyList.forEach(row=>{
                        invitation_from.agent_ids.push(row.id);
                    });
-                }else  invitation_from.agent_ids=[];
+                }else invitation_from.agent_ids=[];
 
             }else{
                 if(invitation_from.agent_ids.length==ref.agencyList.length){
@@ -809,7 +811,7 @@ export default{
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
-                reverseButtons: true
+                // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.send_invitation_email()
@@ -885,7 +887,7 @@ export default{
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
-                reverseButtons: true
+                // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
                     if (dropdown.code == "uni_agent_status_inactive" || dropdown.code == "uni_agent_status_suspended") {
@@ -914,7 +916,7 @@ export default{
                 showCancelButton: true,
                 confirmButtonText: 'Submit',
                 showLoaderOnConfirm: true,
-                reverseButtons: true,
+                // reverseButtons: true,
                 preConfirm: async (reason_value) => {
                     var ref=this;
                     var jq=ref.jq();
@@ -986,13 +988,13 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Invitation email confirmation',
-                html: "Are you sure do you want to send invitation to <b>"+ item.name + "</b>?",
+                title: 'Send Agent Invitation Email',
+                html: "Do you want to send invitation email to <b>"+ item.name + "</b>?",
                 icon: 'info',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
-                reverseButtons: true
+                // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.send_invitation_email()
