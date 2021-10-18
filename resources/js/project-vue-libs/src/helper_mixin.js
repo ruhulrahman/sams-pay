@@ -253,7 +253,7 @@ export default {
 				return;
 			}
 
-			var jq=ref.jq();
+			/* var jq=ref.jq();
 
 			try{
 				await jq.get(ref.url('api/v1/university/auth/check'));
@@ -261,7 +261,7 @@ export default {
 				ref.alert(ref.err_msg(err), 'error');
 				localStorage.clear();
 				await ref.$router.push({ name: 'Login' });
-			}
+			} */
 
 		},
         avatarText: function (value) {

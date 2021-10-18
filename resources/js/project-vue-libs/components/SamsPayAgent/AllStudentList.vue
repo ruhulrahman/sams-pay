@@ -243,7 +243,7 @@
                                 </td> -->
                                 <td class="text-center">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
-                                    <small class="d-block text-muted" v-html="dMonth(item.intake.intake_month)"></small>
+                                    <small class="d-block text-muted" v-html="dMonth(item.intake_month)"></small>
                                 </td>
                                 <td>
                                     <!-- <div class="btn-group">

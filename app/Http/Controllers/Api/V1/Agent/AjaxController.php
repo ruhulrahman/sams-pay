@@ -360,9 +360,9 @@ class AjaxController extends Controller
 		}  else if ($name == "agent_student_duplicate_check") {
 
 			$agentStudent = model('AgentStudent')::where([
-				'uni_ref_no' => $req->uni_ref_no,
-				'intake_id' => $req->intake_id,
-			])->first();
+				'uni_ref_no' => $req->uni_ref_no
+				//'intake_id' => $req->intake_id,
+			])->exists();
 			
 			$match_item=NULL;
 
@@ -375,6 +375,34 @@ class AjaxController extends Controller
 			return res_msg('Agent student duplicate check!', 201, [
 				'success' => true,
 				'duplicate' => $match_item,
+			]);
+
+		}elseif($name=="mulitiple_student_inport_init_data"){
+
+			$months=months('M');
+			$formatted_months=[];
+
+			foreach($months as $key=>$val){
+				array_push($formatted_months, [
+					'id'=>$key,
+					'label'=>$val
+				]);
+			}
+
+			$year_range=range(now()->subYears(1)->year, now()->addYears(1)->year);
+
+			$years=[];
+
+			foreach($year_range as $val){
+				array_push($years, [
+					'id'=>$val,
+					'label'=>$val
+				]);
+			}
+
+			return res_msg('Initial data', 200, [
+				'months'=>$formatted_months,
+				'years'=>$years
 			]);
 
 		}
@@ -771,8 +799,8 @@ class AjaxController extends Controller
 
 			foreach($imported_list as $key => $item) {
 				$agentStudent = model('AgentStudent')::where([
-					'uni_ref_no' => $item['uni_ref_no'],
-					'intake_id' => $item['intake_id'],
+					'uni_ref_no' => $item['uni_ref_no']
+					//'intake_id' => $item['intake_id'],
 				])->first();
 				
 				$match_item=NULL;
@@ -831,9 +859,9 @@ class AjaxController extends Controller
 				'imported_list' => $imported_list,
 			]);
 
-		} else if ($name == "mulitiple_agent_student_store") {
+		}elseif($name == "mulitiple_form_student_store"){
 
-	        $validator = Validator::make($req->all(), [
+			$validator = Validator::make($req->all(), [
 	            'agent_students'=> 'required|array',
 	            'agent_students.*.uni_ref_no' => 'required',
 	            'agent_students.*.first_name' => 'required',
@@ -897,6 +925,86 @@ class AjaxController extends Controller
 					'added_by' => $auth_user->id,
 					'agent_company_id' => $auth_user->institute_id,
 					'list_id'=>$as_list->id,
+					'created_at' =>$now
+				]);
+
+			}
+
+			DB::table('agent_student_lists')->insert($insert_data);
+
+			return res_msg('Student Created Successfully!');
+
+		}elseif($name=="mulitiple_agent_student_store"){
+
+	        $validator = Validator::make($req->all(), [
+	            'agent_students'=> 'required|array',
+	            'agent_students.*.uni_ref_no' => 'required',
+	            'agent_students.*.first_name' => 'required',
+	            'agent_students.*.last_name' => 'required',
+	            'agent_students.*.dob' => 'required|date',
+	            'agent_students.*.country_id' => 'required',
+	            'agent_students.*.subject' => 'required',
+	            'agent_students.*.course_level' => 'required',
+	            'agent_students.*.intake_month' => 'required',
+	            'agent_students.*.intake_year' => 'required',
+	            //'agent_students.*.intake_id' => 'required',
+	            'agent_students.*.tuition_fee' => 'required',
+	        ], [
+				'agent_students.*.uni_ref_no.required' => 'Please fill the uni_ref_no field.',
+				'agent_students.*.first_name.required' => 'Please fill the first_name field.',
+				'agent_students.*.last_name.required' => 'Please fill the last_name field.',
+				'agent_students.*.dob.required' => 'Please fill the dob field.',
+				'agent_students.*.country_id.required' => 'Please fill the country_id field.',
+				'agent_students.*.subject.required' => 'Please fill the subject field.',
+				'agent_students.*.course_level.required' => 'Please enter course_level number.',
+				'agent_students.*.intake_month.required' => 'intake_month Not match or empty.',
+				'agent_students.*.intake_year.required' => 'intake_year Not match or empty.',
+				'agent_students.*.tuition_fee.required' => 'Please fill the tuition_fee field.',
+			]);
+
+	        if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$insert_data = [];
+			$now=$carbon->now()->toDateTimeString();
+
+			$status = model('Status')::where('code', 'as_submission_pending')->first();
+
+			foreach ($req->agent_students as $item) {
+
+				/* $as_list=model('AgentStudentList')::firstOrCreate([
+					'intake_id'=> $item['intake_id'],
+					'agent_company_id'=> $auth_user->institute_id,
+				], [
+					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $item['intake_id']),
+					'added_by'=>$auth_user->id,
+					'created_at'=>$now
+				]); */
+
+				$intake_month=\Carbon\Carbon::createFromFormat(
+					'Y-m-d',
+					$item['intake_year'].'-'.$item['intake_month'].'-01'
+				)->toDateTimeString();
+
+				$student_info = model('AgentStudent')::create([
+					'uni_ref_no' => $item['uni_ref_no'],
+					'first_name' => $item['first_name'],
+					'last_name' => $item['last_name'],
+					'dob' => new Carbon($item['dob']),
+					'country_id' => $item['country_id'],
+					'subject' => $item['subject'],
+					'course_level_id' => $item['course_level_id'],
+					'tuition_fee' => $item['tuition_fee'],
+					//'intake_id' => $item['intake_id'],
+					'intake_month'=>$intake_month,
+					//'intake_year' => $item['intake_year'],
+					'submission_status_id' => $status->id,
+					'added_by' => $auth_user->id,
+					'agent_company_id' => $auth_user->institute_id,
+					//'list_id'=>$as_list->id,
 					'created_at' =>$now
 				]);
 
@@ -1121,9 +1229,12 @@ class AjaxController extends Controller
 
 			$agent_company = model('AgentCompany')::find($req->id);
 
+			$agent_active_status=get_status('uni_agent_status_approved');
+
 			$agent_company->update([
 				'name' => $req->company_name,
 				'email' => $req->admin_email,
+				'uni_status_id'=>$agent_active_status->id,
 				'agent_mobile_country_id' => $req->agent_mobile_country_id,
 				'agent_mobile' => $req->primary_phone,
 				'contact_person' => $req->contact_person,
@@ -1133,7 +1244,8 @@ class AjaxController extends Controller
 				'contact_person_designation' => $req->contact_person_designation,
 				'signup_setup_completed' => 1,
 				'updated_at' => $carbon->now()
-			]);
+			]);		
+
 
 			// $uni=model('University')::first();
 			$uni=$agent_company->agent_universities->first();
@@ -1148,7 +1260,7 @@ class AjaxController extends Controller
 			
 			$html_body=$mail_view->with([
 				'to_email'=>$req->admin_email
-			  ])->render();
+			])->render();
 
 	
 			postmark_tsn_email($mail_from, $req->admin_email, $subject, $html_body);
@@ -1170,6 +1282,7 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('You have successfully setup your account. Now enjoy the journey!');
+
 		} elseif($name == 'download_student_in_excel'){
 			
 			

@@ -87,12 +87,26 @@
                                             placeholder="Select end date"/>
                                 </div>
                             </div>
+
                             <div class="col-12">
+                                <label for="intake_id">Intake Month<span class="text-danger">*</span></label>
+                                <div class="form-row">
+                                    <div class="col-6 form-group">
+                                        <treeselect v-model="editItem.intake_month" :options="list.months" placeholder="Select Month" id="intake_month" autocomplete="off"/>
+                                    </div>
+                                    <div class="col-6 form-group">
+                                        <treeselect v-model="editItem.intake_year" :options="list.years" placeholder="Select Year" id="intake_year" autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="col-12">
                                 <div class="form-group">
                                     <label for="intake_id">Intake <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.intake_id" :options="intakeList" placeholder="Select Intake" id="intake_id" autocomplete="off"/>
                                 </div>
-                            </div>
+                            </div> -->
+
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="course_level_id">Course Level <span class="text-danger">*</span></label>
@@ -190,7 +204,7 @@
                                                     <th>Nationality</th>
                                                     <th>Subject Name</th>
                                                     <th>Course Level</th>
-                                                    <th>Intake Month</th>
+                                                    <th class="text-center">Intake Month</th>
                                                     <th>Tuition Fee</th>
                                                     <th>Action</th>
                                                 </tr>
@@ -212,7 +226,8 @@
                                                     <td v-html="item.nationality"></td>
                                                     <td v-html="item.subject"></td>
                                                     <td v-html="item.course_level"></td>
-                                                    <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td>
+                                                    <!-- <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td> -->
+                                                    <td class="text-center" v-html="dDate(item.intake_month+'/01/'+item.intake_year, 'MMM  YYYY')"></td>
                                                     <td v-html="item.tuition_fee"></td>
                                                     <td>
                                                         <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
@@ -283,14 +298,37 @@ export default{
             courseLevelList: [],
             intakeList:[],
             intakeDataList:[],
+            list:{
+                months:[],
+                years:[]
+            }
         };
     },
     created () {
         this.setup_urls();
-
         this.dropzoneOptions()
+        this.init_data();
     },
     methods:{
+        init_data: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/agent/ajax/mulitiple_student_inport_init_data');
+
+            try{
+
+                var res=await jq.get(url);
+                ref.list.months=res.data.months;
+                ref.list.years=res.data.years;
+
+            }catch(err){
+
+                ref.alert(ref.err_msg(err), 'error');
+
+            }
+
+        },
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
@@ -386,6 +424,7 @@ export default{
             this.show_modal_form = !this.show_modal_form;
         },
         editData: function (item) {
+            console.log(item);
             this.editItem = JSON.parse(JSON.stringify(item))
             this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
             this.show_modal_form = !this.show_modal_form;
@@ -401,9 +440,14 @@ export default{
                 const importedListCopy = this.importedList.map(item => item.index === this.editItem.index ? {...this.importedList, ...this.editItem} : item );
                 this.importedList = importedListCopy
                 
-                const intakeObj = this.intakeDataList.find(data => data.id == this.editItem.intake_id)
+                /* const intakeObj = this.intakeDataList.find(data => data.id == this.editItem.intake_id) */
+
                 const objIndex = this.importedList.findIndex((item => item.index === this.editItem.index))
-                this.importedList[objIndex].intake_month = intakeObj.intake_month
+
+                //this.importedList[objIndex].intake_month = intakeObj.intake_month
+
+                //this.importedList[objIndex].intake_month = intakeObj.intake_month;
+
                 this.importedList[objIndex].duplicate = res.data.duplicate
 
                 this.show_modal_form = !this.show_modal_form;

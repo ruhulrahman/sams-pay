@@ -106,7 +106,7 @@ export default {
 
       try{
 
-        ref.check_uni_auth();
+        //ref.check_uni_auth();
 
         var res=await jq.get(ref.url('api/v1/university/ajax/auth_user_info'));
 
