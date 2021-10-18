@@ -171,11 +171,11 @@
                             <tr>
                                 <!-- <th width="2%">#</th> -->
                                 <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th class="align-middle" style="width:26%;">Name</th>
+                                <th class="align-middle" style="width:17%;">Name</th>
                                 <th style="width:8%;">DOB</th>
                                 <th style="width:20%;">Course Level</th>
                                 <th style="width:7%;">Start Date</th>
-                                <th style="width:8%;">Course Title</th>
+                                <th style="width:17%;">Course Title</th>
                                 <th style="width:7%;">Tuition fee</th>
                                 <!-- <th>Commission</th> -->
                                 <th class="text-center"  style="width:7%;">Status</th>
