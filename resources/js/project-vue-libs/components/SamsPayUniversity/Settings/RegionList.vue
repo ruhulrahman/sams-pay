@@ -40,7 +40,9 @@
                                 </td>
                                 <td>
                                     <!-- {{ region_countries }} -->
-                                    <span class="badge badge-primary mr-1 mt-1" v-for="(country, index2) in regionCountry(region)" :key="index2" v-html="country.name"></span>
+                                    <div v-if="region.region_countries">
+                                        <span  class="badge badge-primary mr-1 mt-1" v-for="(country, index2) in regionCountry(region)" :key="index2" v-html="country.name"></span>
+                                    </div>
                                 </td>
                                 <td>
                                     <!-- <button class="btn btn-info" @click="editData(region)">Edit</button> -->
