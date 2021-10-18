@@ -20,4 +20,9 @@ class AgentStudentList extends Model{
     {
         return $this->belongsTo(User::class, 'added_by');
     }
+    
+    // public function agent_companies()
+    // {
+    //   return $this->hasMany(AgentCompany::class);
+    // }
 }

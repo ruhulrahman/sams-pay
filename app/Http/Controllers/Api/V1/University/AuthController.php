@@ -148,7 +148,12 @@ class AuthController extends Controller{
             'user_type'=> 'university',
         ])->first();
 
-        $uni=model('University')::first();
+        $uni=model('University')::find($user->institute_id);
+
+        if(empty($uni)){
+            return response(['msg' => 'Found no associated university.'], 403);
+        }
+
         $mail_view=new \App\Mail\University\ResetPasswordLink($uni, $user);
 
         $mail_from='newsletter@samsglobal.co.uk';
@@ -197,10 +202,12 @@ class AuthController extends Controller{
 
             \DB::table('password_resets')->where('email', $req->email)->delete();
             
-            $uni=$user->university;
+            $uni=model('University')::find($user->institute_id);
+
             if(empty($uni)){
-				return response(['msg' => 'Found no associated university.'], 403);
-			}
+                return response(['msg' => 'Found no associated university.'], 403);
+            }
+            
             $mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($uni, $user);
     
             $mail_from='newsletter@samsglobal.co.uk';
