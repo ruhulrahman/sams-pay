@@ -1347,6 +1347,15 @@ class AjaxController extends Controller
 			}
 
 			$uni=$auth_user->university;
+
+			$email_setting_empty=model('EmailSetting')::where([
+				'uni_id'=>$uni->id
+			])->doesntExist();
+
+			if($email_setting_empty){
+				return res_msg('Invitation email setting is missing.', 403);
+			}
+
 			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
 
 			$mail_from='newsletter@samsglobal.co.uk';
