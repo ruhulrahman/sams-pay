@@ -83,7 +83,7 @@
                                                     <td v-html="item.name"></td>
                                                     <td>
                                                         <span v-html="item.email"></span>
-                                                        <i v-if="item.duplicate_item == 1" title="This email already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
+                                                        <i v-if="item.duplicate_item == 1" title="This email or banner code already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
                                                     </td>
                                                     <td v-html="'+' + item.calling_code  + item.agent_mobile"></td>
                                                     <td>

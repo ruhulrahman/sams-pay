@@ -1032,6 +1032,7 @@ class AjaxController extends Controller
 				'agents.*.country_id' => 'required',
 				'agents.*.name' => 'required',
 				'agents.*.email' => 'required|email|unique:users,email',
+				// 'agents.*.email' => 'required|email',
 				//'agents.*.agent_mobile' => 'required|numeric',
 				'agents.*.contact_person' => 'required',
 				'agents.*.contact_number' => 'required|numeric',
@@ -1056,6 +1057,16 @@ class AjaxController extends Controller
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
+
+			// info($req->agents);
+
+			// foreach ($req->agents as $agent) {
+			// 	$user = model('User')::where('email', $agent['email'])->first();
+
+			// 	if (!empty($user)) {
+			// 		return res_msg('Found duplicate email address in submitted form.', 403);
+			// 	}
+			// }
 
 			$agent_company_ids = [];
 
@@ -1118,7 +1129,7 @@ class AjaxController extends Controller
 					
 					
 					
-					$agent_company->save();
+					// $agent_company->save();
 					array_push($agent_company_ids, $agent_company->id);
 				//}
 			}

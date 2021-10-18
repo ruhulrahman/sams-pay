@@ -36,11 +36,15 @@
                                 <td v-html="index + 1"></td>
                                 <td v-html="region.title"></td>
                                 <td>
-                                    <span v-if="region.supervisor" v-html="region.supervisor.user.name"></span>
+                                    <div v-if="region.supervisor && region.supervisor.user">
+                                        <span v-html="region.supervisor.user.name"></span>
+                                    </div>
                                 </td>
                                 <td>
                                     <!-- {{ region_countries }} -->
-                                    <span class="badge badge-primary mr-1 mt-1" v-for="(country, index2) in regionCountry(region)" :key="index2" v-html="country.name"></span>
+                                    <div v-if="region.region_countries">
+                                        <span  class="badge badge-primary mr-1 mt-1" v-for="(country, index2) in regionCountry(region)" :key="index2" v-html="country.name"></span>
+                                    </div>
                                 </td>
                                 <td>
                                     <!-- <button class="btn btn-info" @click="editData(region)">Edit</button> -->
