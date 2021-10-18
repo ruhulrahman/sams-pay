@@ -37,7 +37,10 @@ class AjaxController extends Controller
 		} else if ($name == "get_region_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::with('region_countries', 'supervisor.user')->where('uni_id', $auth_uni->id)->get()
+				'regionList' => model('Region')::with('region_countries', 'supervisor.user')
+												->where('uni_id', $auth_uni->id)
+												->where('id', 'desc')
+												->get()
 			]);
 		} else if ($name == "delete_region_data") {
 			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->supervisor['id']);
