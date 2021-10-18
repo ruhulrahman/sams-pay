@@ -26,7 +26,7 @@
                     </div>
                     <div class="col-md-6 text-right" v-show="inDeadline" >
 
-                        <b-dropdown class="mr-2" text="Download" variant="outline-primary">
+                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
                             <b-dropdown-item download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
@@ -670,7 +670,7 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Add To Intake',
+                title: 'Remove From Intake',
                 html: "Are you sure do you want to add to intake?",
                 icon: 'info',
                 showCancelButton: true,
