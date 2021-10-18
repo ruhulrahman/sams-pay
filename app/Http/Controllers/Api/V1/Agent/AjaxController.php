@@ -1141,7 +1141,7 @@ class AjaxController extends Controller
 			$mail_view=new \App\Mail\Agent\WelcomeEmail($uni);
 	
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject="Welcome Email";
+			$subject="Welcome to UCLan";
 	
 			
 			$html_body=$mail_view->with([
