@@ -8,7 +8,7 @@ class HomeController extends Controller{
 
     public function __construct(){
 
-        $this->middleware('auth', ['except'=>'test_emails']);
+        $this->middleware('auth', ['except'=>['test_emails','index']]);
 
     }
 

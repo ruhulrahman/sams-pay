@@ -18,14 +18,14 @@ Auth::routes();
 Route::group([
     'namespace'=>'University'
 ], function(){
-    Route::get('/', 'HomeController@index');
+    Route::get('/uclan', 'HomeController@index');
 });
 
 
-Route::get('/home', 'HomeController@index')->name('home');
+Route::get('/', 'HomeController@index')->name('home');
 
 
-Route::get('/agent', 'Agent\AgentController@index')->name('agent');
+Route::get('/uclan/agent', 'Agent\AgentController@index')->name('agent');
 
 Route::get(
     '/test-emails/{name}', 'HomeController@test_emails'
