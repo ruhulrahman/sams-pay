@@ -170,15 +170,15 @@
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th class="align-middle" style="width:25%;"><span class="ml-1">Name</span></th>
-                                <th style="width:5%;">Uni Ref</th>
-                                <!-- <th>DOB</th> -->
-                                <th style="width:40%;">Course Info</th>
-                                <!-- <th>Start Date</th> -->
-                                <!-- <th>Course Title</th> -->
-                                <th style="width:10%;">Tuition fee</th>
+                                <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
+                                <th class="align-middle" style="width:26%;">Name</th>
+                                <th style="width:8%;">DOB</th>
+                                <th style="width:20%;">Course Level</th>
+                                <th style="width:7%;">Start Date</th>
+                                <th style="width:8%;">Course Title</th>
+                                <th style="width:7%;">Tuition fee</th>
                                 <!-- <th>Commission</th> -->
-                                <th class="text-center"  style="width:10%;">Status</th>
+                                <th class="text-center"  style="width:7%;">Status</th>
                                 <th style="width:10%;">Actions</th>
                             </tr>
                         </thead>
@@ -187,8 +187,11 @@
                                 <!-- <td>
                                     <span v-html="index + pagination.slOffset"></span>
                                 </td> -->
+                                <td>
+                                    <small  class="ml-1" v-html="item.uni_ref_no"></small>
+                                </td>
                                 <td class="sorting_1">
-                                    <div class="ml-1 d-flex justify-content-left align-items-center">
+                                    <div class="d-flex justify-content-left align-items-center">
                                         <!-- <div class="custom-control custom-checkbox">
                                             <input type="checkbox" class="form-check-input" value="">
                                         </div> -->
@@ -199,37 +202,34 @@
                                         </div>
                                         <div class="d-flex flex-column">
                                             <a href="#/student-list" class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
-                                                <small class="font-weight-bold"><small v-html="item.first_name+' '+item.last_name"></small> 
+                                                <small class="font-weight-bold"><small class="text-primary" v-html="item.first_name+' '+item.last_name"></small> 
                                                     <small title="Possible conflict with other agents">
                                                         <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
                                                     </small>
                                                 </small>
                                             </a>
                                             <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
-                                            <small v-if="item.dob" v-html="dDate(item.dob)"></small>
+                                            <!-- <small v-if="item.dob" v-html="dDate(item.dob)"></small> -->
                                         </div>
                                     </div>
                                 </td>
                                 <td>
-                                    <small v-if="item.dob" v-html="item.uni_ref_no"></small>
-                                </td>
-                                <!-- <td>
                                     <span v-if="item.dob" v-html="dDate(item.dob)"></span>
-                                </td> -->
+                                </td>
                                 <td>
-                                    <small  class="text-truncate align-middle" v-html="item.subject"></small><br>
-                                    <small class="emp_post text-muted">
+                                    <!-- <small  class="text-truncate align-middle" v-html="item.subject"></small><br> -->
                                             <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
+                                    <small class="emp_post text-muted">
 
-                                            <small v-html="dMonth(item.start_date)"></small>
+                                            <!-- <small v-html="dMonth(item.start_date)"></small> -->
                                     </small>
                                 </td>
-<!--                                 <td>
+                                <td>
                                     <span v-html="dMonth(item.start_date)"></span>
-                                </td> -->
-<!--                                 <td>
+                                </td>
+                                <td>
                                     <span v-html="item.subject"></span>
-                                </td> -->
+                                </td>
                                 <td>
                                     <small class="d-block" v-html="'£ '+item.tuition_fee"></small>
                                 </td>
@@ -256,21 +256,27 @@
                                         </div>
                                     </div> -->
 
-                                    <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
+                                    <!-- <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
                                         <template #button-content class="hide-arrow">
-                                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg> -->
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
                                              <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
                                         </template>
-                                        <!-- <li class="list-group-item">
+                                        <li class="list-group-item">
                                             <button @click="editData(item)" class="btn btn-outline-primary btn-block" v-if="item.submission_status.color !== 'success'">Edit</button>
-                                        </li> -->
+                                        </li>
                                         <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
                                             Edit
                                         </b-dropdown-item>
                                         <b-dropdown-item style="" @click="addToIntake(item)" v-if="item.added_to_intake_at == null">
                                             Add to Intake
                                         </b-dropdown-item>
-                                    </b-dropdown>
+                                    </b-dropdown> -->
+
+                                    <div v-if="item.submission_status.code != 'as_submission_submitted'">
+                                        <button type="button" class="btn btn-outline-primary btn-sm mr-1" @click="editData(item)" v-if="item.submission_status.color !== 'success'"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
+
+                                        <button type="button" class="btn btn-outline-success btn-sm" @click="addToIntake(item)" v-if="item.added_to_intake_at == null"><plus-square-icon size="1.5x" class="custom-class"></plus-square-icon></button>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>
@@ -310,7 +316,7 @@ import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
 import Swal from 'sweetalert2';
-import { MoreVerticalIcon } from 'vue-feather-icons';
+import { PlusSquareIcon, EditIcon} from 'vue-feather-icons';
 import Hashids from 'hashids';
 import moment from 'moment';
 
@@ -324,7 +330,9 @@ export default{
         Treeselect,
         SidebarForm,
         flatPickr,
-        MoreVerticalIcon
+        // MoreVerticalIcon,
+        PlusSquareIcon,
+        EditIcon
     },
     data:()=>{
         return {
@@ -798,5 +806,7 @@ export default{
          padding: 0.72rem 0.5rem !important; 
         vertical-align: middle;
     }
-
+    .btn-sm, .btn-group-sm > .btn {
+        padding: 0.486rem .7rem !important; 
+    }
 </style>

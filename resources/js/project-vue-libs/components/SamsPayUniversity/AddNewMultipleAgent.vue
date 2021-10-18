@@ -25,31 +25,53 @@
                             <div class="card" v-show="!excelFileImported">
                                 <div class="card-header">
                                     <h4 class="card-title">EXCEL File Upload For Multiple  Agent Add</h4>
-                                    <a :href="url('static/agent_company_upload_file_sample.xlsx')" download>
+                                    <!-- <a :href="url('static/agent_company_upload_file_sample.xlsx')" download>
                                         Download a sample EXCEL format
-                                    </a>
+                                    </a> -->
                                 </div>
                                 <div class="card-body">
-                                    <button @click="clearDropzone()" id="clear-dropzone" class="btn btn-outline-primary mb-1">
-                                        <i data-feather="trash" class="mr-25"></i>
-                                        <span class="align-middle">Clear Dropzone</span>
-                                    </button>
-                                    <vue-dropzone 
-                                        ref="agent_list_upload_dropzone"
-                                        class="dropzone dropzone-area"
-                                        id="dpz-remove-all-thumb"
-                                        @vdropzone-success="vsuccess"
-                                        @vdropzone-error="verror"
-                                        :uploadMultiple=false
-                                        :duplicateCheck=false
-                                        :useCustomSlot=true
-                                        :options="dropzone_configs"
-                                        >
-                                        <div class="dropzone-custom-content">
-                                            <h1 class="dropzone-custom-title text-primary">Click to upload.</h1>
-                                            <h2 class="dropzone-custom-title text-primary">Maximum 100 rows</h2>
+                                    <div class="row">
+
+                                        <div class="col-6">
+                                            <div class="row">
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title m-0">Guidelines:</h4>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <p class="card-text">1.<a :href="url('static/agent_company_upload_file_sample.xlsx')"> Click here to download the sample excel file</a>.</p>
+                                                        <p class="card-text">2. Fill up the file</p>
+                                                        <p class="card-text">3. Reupload the completed file</p>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </vue-dropzone>
+
+                                        <div class="col-6">
+                                            <button @click="clearDropzone()" id="clear-dropzone" class="btn btn-outline-primary mb-1">
+                                                <i data-feather="trash" class="mr-25"></i>
+                                                <span class="align-middle">Clear Dropzone</span>
+                                            </button>
+                                            <vue-dropzone 
+                                                ref="agent_list_upload_dropzone"
+                                                class="dropzone dropzone-area"
+                                                id="dpz-remove-all-thumb"
+                                                @vdropzone-success="vsuccess"
+                                                @vdropzone-error="verror"
+                                                :uploadMultiple=false
+                                                :duplicateCheck=false
+                                                :useCustomSlot=true
+                                                :options="dropzone_configs"
+                                                >
+                                                <div class="dropzone-custom-content">
+                                                    <h1 class="dropzone-custom-title text-primary">Click to upload.</h1>
+                                                    <h2 class="dropzone-custom-title text-primary">Maximum 100 rows</h2>
+                                                </div>
+                                            </vue-dropzone>
+                                        </div>
+
+                                    </div>
+
                                 </div>
                             </div>
                             <div class="card wait_me_to_process" v-show="excelFileImported">
