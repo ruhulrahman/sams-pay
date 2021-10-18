@@ -405,6 +405,103 @@ class AjaxController extends Controller
 				'years'=>$years
 			]);
 
+		}elseif($name=="manage_student_init_data"){
+
+			$status=get_status('intake_status_published');
+			$uni_ids=$agent_company->agent_universities()->pluck('uni_id');
+
+	        $intakes=model('UniversityIntake')::whereIn(
+				'uni_id', $uni_ids
+			)->where(
+	            'status', $status->id
+	        )->orderBy(
+	            'intake_month', 'ASC'
+	        )->pluck('name', 'id');
+
+			return res_msg('Manage students initial data', 200, [
+				'intakes'=>$intakes
+			]);
+
+		}elseif($name=="unassigned_students_init_data"){
+			
+			$intake=model('UniversityIntake')::find($req->intake_id);
+			if(empty($intake)) return res_msg('Invalid intake argument.', 403);
+
+			return res_msg('Initial data.', 200, [
+				'intake'=>$intake
+			]);
+
+		} else if ($name == "get_unassigned_students") {
+
+			$query=model('AgentStudent')::with(
+				'country','course_level_data', 'submission_status'
+			)->where(
+				'agent_company_id', $agent_company->id
+			)->whereNull('intake_id')->orderBy('id', 'desc');
+
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$query->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->added_to_intake_at) {
+				$query->whereNotNull('added_to_intake_at');
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				}
+			}
+
+			$unassigned_students=$query->get();
+
+			foreach($unassigned_students as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				
+			}
+
+			return res_msg('Unassigned Students', 200, [
+				'unassigned_students' => $unassigned_students
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1163,16 +1260,28 @@ class AjaxController extends Controller
 			DB::beginTransaction();
 
 			try {
+
+				$as_list=model('AgentStudentList')::firstOrCreate([
+					'intake_id'=> $req->intake_id,
+					'agent_company_id'=> $auth_user->institute_id,
+				], [
+					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $req->intake_id),
+					'added_by'=>$auth_user->id,
+					'created_at'=>now()->toDateString()
+				]);
+
 				DB::table('agent_students')->where([
 					'agent_company_id' => $agent_company->id,
 					'intake_id' => $req->intake_id,
 					'submission_status_id' => $agentStudentCurrentStatus->id,
 				])->WhereNotNull('added_to_intake_at')
+				->whereNotNull('intake_id')
 				->update([
-						'submission_status_id' => $agentStudentSubmissionStatus->id,
-						'added_by' => $auth_user->id,
-						'updated_at' => $carbon->now()
-					]);
+					'submission_status_id' => $agentStudentSubmissionStatus->id,
+					'added_by' => $auth_user->id,
+					'updated_at' => $carbon->now(),
+					'list_id'=>$as_list->id
+				]);
 
 				DB::commit();
 				// all good
@@ -1334,9 +1443,17 @@ class AjaxController extends Controller
 			return Excel::download(new AgentStudentExport, 'students.xlsx');
 
 		} else if ($name == "add_to_intake_agent_student") {
+
+			$v=validate_ajax([
+				'id'=>'required|exists:agent_students',
+				'intake_id'=>'required|exists:uni_intakes,id'
+			]);
+
+			if($v->error) return $v->msg;
 			
 			$AgentStudent = model('AgentStudent')::find($req->id);
 			$AgentStudent->update([
+				'intake_id'=>$req->intake_id,
 				'added_to_intake_at' => $carbon->now()
 			]);
 
@@ -1346,20 +1463,48 @@ class AjaxController extends Controller
 			
 			$AgentStudent = model('AgentStudent')::find($req->id);
 			$AgentStudent->update([
-				'added_to_intake_at' => NULL
+				'added_to_intake_at' => NULL,
+				'intake_id'=>NULL
 			]);
 
 			return res_msg('Student deleted from intake successfully!');
 
 		} else if ($name == "add_to_intake_agent_all_students") {
-			
-			$AgentStudent = model('AgentStudent')::whereNull('added_to_intake_at');
 
-			$AgentStudent->update([
-				'added_to_intake_at' => $carbon->now()
+			$v=validate_ajax([
+				'intake_id'=>'required|exists:uni_intakes,id',
+				'student_ids'=>'required|array',
+				'checked_all'=>'required'
 			]);
 
-			return res_msg('All students added to intake successfully!');
+			if($v->error) return $v->msg;
+			
+			$AgentStudent = model('AgentStudent')::where([
+				'agent_company_id'=>$agent_company->id
+			])->whereNull(
+				'added_to_intake_at'
+			)->whereNull('intake_id');
+
+			if($req->checked_all=='true'){
+
+				$AgentStudent->update([
+					'added_to_intake_at' => $carbon->now(),
+					'intake_id'=>$req->intake_id
+				]);
+
+			}else{
+
+				$AgentStudent->whereIn(
+					'id', $req->student_ids
+				)->update([
+					'added_to_intake_at' => $carbon->now(),
+					'intake_id'=>$req->intake_id
+				]);
+
+			}
+
+			return res_msg('All unassigned students added to intake successfully!');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

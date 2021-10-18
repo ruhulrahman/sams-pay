@@ -10,7 +10,8 @@
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
-                                <li class="breadcrumb-item active">Student List By Intake</li>
+                                <!-- <li class="breadcrumb-item active">Student List By Intake</li> -->
+                                <li class="breadcrumb-item active" v-html="cn(intakeItem, 'name', 'Loading...')"></li>
                             </ol>
                         </div>
                     </div>
@@ -36,6 +37,8 @@
                             <i data-feather="plus-square"></i>
                             Add New Student
                         </router-link> -->
+
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
 
                         <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Submit List
@@ -222,7 +225,7 @@
                                     <small class="emp_post text-muted">
                                             <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
 
-                                            <small v-html="dMonth(item.start_date)"></small>
+                                            <small v-html="dMonth(item.intake_month)"></small>
                                     </small>
                                 </td>
 <!--                                 <td>
@@ -246,24 +249,13 @@
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                 </td>
                                 <td>
-                                    <!-- <div class="btn-group">
-                                        <a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a>
-
-                                        <div class="dropdown-menu dropdown-menu-right" style="">
-                                            <a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a>
-                                            <a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a>
-                                            <a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a>
-                                        </div>
-                                    </div> -->
 
                                     <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
                                         <template #button-content class="hide-arrow">
-                                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg> -->
+
                                              <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
                                         </template>
-                                        <!-- <li class="list-group-item">
-                                            <button @click="editData(item)" class="btn btn-outline-primary btn-block" v-if="item.submission_status.color !== 'success'">Edit</button>
-                                        </li> -->
+
                                         <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
                                             Edit
                                         </b-dropdown-item>

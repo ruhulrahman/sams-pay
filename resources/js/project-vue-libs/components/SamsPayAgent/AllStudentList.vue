@@ -225,7 +225,7 @@
                                     </small>
                                 </td>
                                 <td>
-                                    <span v-html="dMonth(item.start_date)"></span>
+                                    <span v-html="dMonth(item.intake_month)"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.subject"></span>
@@ -243,37 +243,13 @@
                                 </td> -->
                                 <td class="text-center">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
-                                    <small class="d-block text-muted" v-html="dMonth(item.intake_month)"></small>
+                                    <!-- <small class="d-block text-muted" v-html="dMonth(item.intake_month)"></small> -->
+                                    <small v-if="cn(item, 'intake.intake_month', null)" class="d-block text-muted" v-html="dMonth(item.intake.intake_month)"></small>
                                 </td>
                                 <td>
-                                    <!-- <div class="btn-group">
-                                        <a class="btn btn-sm dropdown-toggle hide-arrow" data-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></a>
-
-                                        <div class="dropdown-menu dropdown-menu-right" style="">
-                                            <a href="#" data-toggle="modal" data-target="#modals-show-student" class="dropdown-item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-small-4 mr-50"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Details</a>
-                                            <a href="#" class="dropdown-item" data-toggle="modal" data-target="#send-invoice-sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-archive font-small-4 mr-50"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>Edit</a>
-                                            <a href="javascript:;" class="dropdown-item delete-record" data-toggle="modal" data-target="#danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 font-small-4 mr-50"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>Delete</a>
-                                        </div>
-                                    </div> -->
-
-                                    <!-- <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
-                                        <template #button-content class="hide-arrow">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-vertical font-small-4"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
-                                             <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
-                                        </template>
-                                        <li class="list-group-item">
-                                            <button @click="editData(item)" class="btn btn-outline-primary btn-block" v-if="item.submission_status.color !== 'success'">Edit</button>
-                                        </li>
-                                        <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
-                                            Edit
-                                        </b-dropdown-item>
-                                        <b-dropdown-item style="" @click="addToIntake(item)" v-if="item.added_to_intake_at == null">
-                                            Add to Intake
-                                        </b-dropdown-item>
-                                    </b-dropdown> -->
 
                                     <div v-if="item.submission_status.code != 'as_submission_submitted'">
-                                        <button type="button" class="btn btn-outline-primary btn-sm mr-1" @click="editData(item)" v-if="item.submission_status.color !== 'success'"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
+                                        <button type="button" class="btn btn-outline-primary btn-sm" @click="editData(item)" v-if="item.submission_status.color !== 'success'" style="margin-right: 5px"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
 
                                         <button type="button" class="btn btn-outline-success btn-sm" @click="addToIntake(item)" v-if="item.added_to_intake_at == null"><plus-square-icon size="1.5x" class="custom-class"></plus-square-icon></button>
                                     </div>
@@ -384,7 +360,8 @@ export default{
                     label: 'Approved',
                     btn_color: 'outline-success',
                     text_color: 'text-success'
-                }]
+                }],
+                intakes:[]
             },
             editItem: {},
             configs: {
@@ -416,7 +393,48 @@ export default{
             // this.getListData()
         }
     },
+    created: async function(){
+
+        this.setup_urls();
+        this.init_data();
+
+        const countries = await this.countries();
+
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        });
+
+        this.gen_download_url();
+
+    },
+    mounted: function(){
+        // this.checkIntakeInDeadline();
+        
+        this.getListData();
+        this.getRegionList()
+        this.getRegionCountryList()
+        this.getCourseLevelList()
+        this.getStatusList()
+        feather.replace();
+    },
     methods:{
+        init_data: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url("api/v1/agent/ajax/manage_student_init_data");
+            
+            try{
+                var res=await jq.get(url);
+                ref.list.intakes=res.data.intakes;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
         check_all_invitaion: function(check_all=false){
 
             var ref=this;
@@ -657,11 +675,12 @@ export default{
             // console.log('edit data', item)
         },
         addToIntake: function (item) {
+            var ref=this;
             this.editItem = item
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
+                    confirmButton: 'btn btn-primary',
+                    cancelButton: 'btn btn-secondary'
                 },
                 buttonsStyling: false
             })
@@ -671,22 +690,36 @@ export default{
                 html: "Are you sure do you want to add to intake?",
                 icon: 'info',
                 showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                reverseButtons: true
+                confirmButtonText: 'Submit',
+                cancelButtonText: 'Cancel',
+                reverseButtons: true,
+                input:'select',
+                inputPlaceholder: 'Select an Intake',
+                inputOptions:ref.list.intakes,
+                inputValidator: (value) => {
+                    return new Promise((resolve) => {
+                        if(value) resolve();
+                        else{
+                            resolve('Please! select an intake form dropdown.');
+                        }
+                    });
+                }
             }).then((result) => {
-                if (result.isConfirmed) {
-                    this.addToIntakeConfirm(item)
+                if(result.isConfirmed && result.value){
+                    this.addToIntakeConfirm(item, result.value);
                 }
             })
         },
-        addToIntakeConfirm: async function(item){
+        addToIntakeConfirm: async function(item, intake_id=null){
 
             var ref=this;
             var jq=ref.jq();
 
+            var form_data=ref.clone(item);
+            form_data.intake_id=intake_id;
+
             try {
-                var res = await jq.post(ref.url('api/v1/agent/ajax/add_to_intake_agent_student'), item);
+                var res = await jq.post(ref.url('api/v1/agent/ajax/add_to_intake_agent_student'), form_data);
                 this.getListData()
                 Swal.fire({
                     position: 'top-center',
@@ -759,7 +792,7 @@ export default{
 
         },
         treeselect_countries: function(){
-            return this.store_countries.map(each=>{
+            return this.$store.state.site.countries.map(each=>{
                 return {
                     id: each.id,
                     label: each.name
@@ -769,27 +802,6 @@ export default{
         store_auth_user:function(){
             return this.cn(this.$store.state, 'site.auth_user', null);
         }
-    },
-    created: async function(){
-        this.setup_urls();
-        const countries = await this.countries()
-        this.countryList = countries.map(item => {
-            return {
-                id: item.id,
-                label: item.name
-            }
-        });
-        this.gen_download_url();
-
-    },
-    mounted: function(){
-        // this.checkIntakeInDeadline();
-        this.getListData();
-        this.getRegionList()
-        this.getRegionCountryList()
-        this.getCourseLevelList()
-        this.getStatusList()
-        feather.replace();
     }
 }
 </script>

@@ -146,7 +146,9 @@ class AuthController extends Controller{
         $user = model('User')::where([
             'email'=>$req->email,
             'user_type'=> 'university',
-        ])->first();
+        ])->whereNotNull('institute_id')->first();
+
+        if(empty($user)) return res_msg("Given email address do not match with our records.", 422);
 
         $uni=model('University')::find($user->institute_id);
 
