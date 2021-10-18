@@ -267,7 +267,7 @@ export default{
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
-                reverseButtons: true
+                // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.deleteDataConfirm(item, index)

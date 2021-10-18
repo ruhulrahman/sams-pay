@@ -92,25 +92,39 @@
                                                     <th>Country</th>
                                                     <th>Name</th>
                                                     <th>Email</th>
-                                                    <th>Mobile</th>
-                                                    <th>Contact Person / Mobile</th>
+                                                    <!-- <th>Mobile</th> -->
+                                                    <th>Contact Person Info</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
-                                                    <td v-html="item.agent_code"></td>
-                                                    <td v-html="item.country_name"></td>
-                                                    <td v-html="item.name"></td>
+                                                    <td>
+                                                        <span v-html="item.agent_code"></span>
+                                                        <i v-if="!item.agent_code" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Banner code missing'"></i>
+                                                    </td>
+                                                    <td>
+                                                        <span v-html="item.country_name"></span>
+                                                        <i v-if="!item.country_name" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Country name missing'"></i>
+                                                    </td>
+                                                    <td>
+                                                        <span v-html="item.name"></span>
+                                                        <i v-if="!item.name" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Name missing'"></i>
+                                                    </td>
                                                     <td>
                                                         <span v-html="item.email"></span>
+                                                        <i v-if="!item.email" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Email missing'"></i>
                                                         <i v-if="item.duplicate_item == 1" title="This email or banner code already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
                                                     </td>
-                                                    <td v-html="'+' + item.calling_code  + item.agent_mobile"></td>
+                                                    <!-- <td v-html="'+' + item.calling_code  + item.agent_mobile"></td> -->
                                                     <td>
-                                                        <span v-html="item.contact_person"></span><br>
-                                                        <span v-html="'+' + item.calling_code + item.contact_number"></span>
+                                                        <span v-html="item.contact_person"></span>
+                                                        <i v-if="!item.contact_person" class="fa fa-exclamation-triangle text-warning" v-tooltip="'contact person missing'"></i><br>
+                                                        <span v-if="item.contact_number" v-html="'+' + item.calling_code + item.contact_number"></span>
+                                                        <i v-if="!item.contact_number" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Contact number missing'"></i><br>
+                                                        <span v-html="item.contact_email"></span>
+                                                        <i v-if="!item.contact_email" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Contact email missing'"></i>
                                                     </td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">

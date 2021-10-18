@@ -37,7 +37,10 @@ class AjaxController extends Controller
 		} else if ($name == "get_region_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::with('region_countries', 'supervisor.user')->get()
+				'regionList' => model('Region')::with('region_countries', 'supervisor.user')
+												->where('uni_id', $auth_uni->id)
+												->where('id', 'desc')
+												->get()
 			]);
 		} else if ($name == "delete_region_data") {
 			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->supervisor['id']);
@@ -887,12 +890,14 @@ class AjaxController extends Controller
 			}
 
 			$region = model('Region')::create([
+				'uni_id' => $auth_uni->id,
 				'title' => $req->title,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
 			$regional_supervisor = model('RegionalSupervisorSetting')::create([
+				'uni_id' => $auth_uni->id,
 				'region_id' => $region->id,
 				'uni_user_id' => $req->uni_user_id,
 				'added_by' => $auth_user->id,
@@ -901,6 +906,7 @@ class AjaxController extends Controller
 
 			foreach ($req->country_ids as $country_id) {
 				model('RegionsCountry')::create([
+					'uni_id' => $auth_uni->id,
 					'region_id' => $region->id,
 					'country_id' => $country_id,
 					'added_by' => $auth_user->id,
@@ -1039,8 +1045,10 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'agents' => 'required|array',
 				'agents.*.country_id' => 'required',
+				'agents.*.agent_code' => 'required',
 				'agents.*.name' => 'required',
 				'agents.*.email' => 'required|email|unique:users,email',
+				'agents.*.email' => 'required|email|unique:agent_companies,email',
 				// 'agents.*.email' => 'required|email',
 				//'agents.*.agent_mobile' => 'required|numeric',
 				'agents.*.contact_person' => 'required',
@@ -1048,6 +1056,7 @@ class AjaxController extends Controller
 				'agents.*.contact_email' => 'required|email',
 			], [
 				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
+				'agents.*.agent_code.required' => 'Please fill the agent banner field.',
 				'agents.*.name.required' => 'Please fill the name field.',
 				'agents.*.email.required' => 'Please fill the email field.',
 				'agents.*.agreement_expiry.required' => 'Please fill the agreement expiry date.',
@@ -1067,18 +1076,6 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 			
-			// info ($req->all());
-			// return res_msg('ok', 403);
-
-
-			// foreach ($req->agents as $agent) {
-			// 	$user = model('User')::where('email', $agent['email'])->first();
-
-			// 	if (!empty($user)) {
-			// 		return res_msg('Found duplicate email address in submitted form.', 403);
-			// 	}
-			// }
-
 			$agent_company_ids = [];
 
 			$total_rows_save = 0;
