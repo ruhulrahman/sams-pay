@@ -190,7 +190,9 @@ class AjaxController extends Controller
 			]);
 		}elseif($name=="get_university_intake_list"){
 
-			$list=model('UniversityIntake')::with([
+			$list=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->with([
 				'university', 'related_agent_list', 'verification_status'
 			])->orderBy(
 				'intake_month', 'DESC'
@@ -704,7 +706,10 @@ class AjaxController extends Controller
 		}  else if ($name == "get_agency_inactive_list_count") {
 
 			$status = model('Status')::where('code', 'uni_agent_status_inactive')->first();
-			$count = model('AgentCompany')::where('uni_status_id', $status->id)->count();
+
+			$count=$auth_uni->agent_companies()->where(
+				'uni_status_id', $status->id
+			)->count();
 
 	        return res_msg('Agency inactive list count', 200, [
 				'list_count' => $count
