@@ -144,7 +144,7 @@
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <label class="form-label" for="country_id">Country</label>
-                                                <treeselect disabled v-model="form.headquarter.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                                <treeselect disabled v-model="form.headquarter.country_id" :options="countrySelectList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                             </div>
                                             <div class="col-12">
                                                 <button type="button" v-on:click="agent_headquarter_data()" class="btn btn-primary mt-2 mr-1">Next</button>
@@ -317,6 +317,7 @@ export default {
                 }
             },
             countryList: [],
+            countrySelectList: [],
             active_tab:'general'
         };
     },
@@ -483,6 +484,12 @@ export default {
                 ref.wait_me('.wait_me_loader');
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_country_list'),);
                 ref.countryList = res.data.country
+                ref.countrySelectList = res.data.country.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name,
+                    }
+                })
                 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
