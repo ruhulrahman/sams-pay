@@ -232,7 +232,17 @@ class AuthController extends Controller{
         ])->first();
 
 
-        $uni=model('University')::first();
+        $agent_company=model('AgentCompany')::find($user->institute_id);
+        if(empty($agent_company)){
+            return response(['msg' => 'Found no associated agent.'], 403);
+        }
+
+        $uni=$agent_company->agent_universities()->first();
+
+        if(empty($uni)){
+            return response(['msg' => 'Found no associated university.'], 403);
+        }
+
         $mail_view=new \App\Mail\Agent\ResetPasswordLink($uni, $user);
 
         $mail_from='newsletter@samsglobal.co.uk';
@@ -282,10 +292,17 @@ class AuthController extends Controller{
             \DB::table('password_resets')->where('email', $req->email)->delete();
             
 
-            $uni=$user->agent->agent_universities->first();
+            $agent_company=model('AgentCompany')::find($user->institute_id);
+            if(empty($agent_company)){
+                return response(['msg' => 'Found no associated agent.'], 403);
+            }
+
+            $uni=$agent_company->agent_universities()->first();
+
             if(empty($uni)){
-				return response(['msg' => 'Found no associated university.'], 403);
-			}
+                return response(['msg' => 'Found no associated university.'], 403);
+            }
+
             $mail_view=new \App\Mail\Agent\AfterPasswordUpdateEmail($uni, $user);
     
             $mail_from='newsletter@samsglobal.co.uk';
