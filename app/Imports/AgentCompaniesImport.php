@@ -42,6 +42,8 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
             $banner_code_exists=AgentCompany::where('agent_code', $row['banner_code'])->exists();
         }
 
+        $user = model('User')::where('email', $row['email'])->first();
+
         $insertArray = [
             'country_id' => $country->id,
             'supervisor_id' => $supervisor ? $supervisor->id : 0,
@@ -54,7 +56,7 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
             'contact_email' => $row['contact_email'],
             'contact_number' => $row['contact_number'],
             'created_at' => $now,
-            'duplicate_item' => ($matchEmailRows || $banner_code_exists) ? 1 : 0,
+            'duplicate_item' => ($matchEmailRows || $banner_code_exists || $user) ? 1 : 0,
             'country_name' => $country->name,
             'calling_code' => $country->calling_code,
             'agent_code'=>empty($row['banner_code'])?NULL:$row['banner_code'],

@@ -1057,8 +1057,10 @@ class AjaxController extends Controller
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
+			
+			// info ($req->all());
+			// return res_msg('ok', 403);
 
-			// info($req->agents);
 
 			// foreach ($req->agents as $agent) {
 			// 	$user = model('User')::where('email', $agent['email'])->first();
@@ -1126,8 +1128,6 @@ class AjaxController extends Controller
 						}else $agent_company->agent_code=$agent['agent_code'];
 
 					}
-					
-					
 					
 					$agent_company->save();
 					array_push($agent_company_ids, $agent_company->id);
