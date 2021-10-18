@@ -238,7 +238,9 @@ class AjaxController extends Controller
 
 			$status = model('Status')::where('code', 'intake_status_published')->first();
 
-	        $qb = model('UniversityIntake')::where(
+			$uni_ids=$agent_company->agent_universities()->pluck('uni_id');
+
+	        $qb = model('UniversityIntake')::whereIn('uni_id', $uni_ids)->where(
 	            'status', $status->id
 	        )->orderBy(
 	            'intake_month', 'ASC'
