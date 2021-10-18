@@ -685,10 +685,19 @@ class AjaxController extends Controller
 			]);
 		}  else if ($name == "get_agency_list_count") {
 
+			$status = model('Status')::where('code', 'uni_agent_status_inactive')->first();
 	        $total_row = $auth_uni->agent_companies()->count();
+			$signed_up_count = $auth_uni->agent_companies()->whereNotNull('signed_up_at')->count();
+			$inactive_count = $auth_uni->agent_companies()->where('uni_status_id', $status->id)->count();
+			$newly_signed_up_count = $auth_uni->agent_companies()->where([
+				['signed_up_at', '>=', Carbon::now()->subDays(30)],
+			])->count();
 
 	        return res_msg('Agency list count', 200, [
-				'list_count' => $total_row
+				'list_count' => $total_row,
+				'signed_up_count' => $signed_up_count,
+				'inactive_count' => $inactive_count,
+				'newly_signed_up_count' => $newly_signed_up_count,
 			]);
 
 		}  else if ($name == "get_agency_signup_list_count") {
