@@ -685,10 +685,19 @@ class AjaxController extends Controller
 			]);
 		}  else if ($name == "get_agency_list_count") {
 
+			$status = model('Status')::where('code', 'uni_agent_status_inactive')->first();
 	        $total_row = $auth_uni->agent_companies()->count();
+			$signed_up_count = $auth_uni->agent_companies()->whereNotNull('signed_up_at')->count();
+			$inactive_count = $auth_uni->agent_companies()->where('uni_status_id', $status->id)->count();
+			$newly_signed_up_count = $auth_uni->agent_companies()->where([
+				['signed_up_at', '>=', Carbon::now()->subDays(30)],
+			])->count();
 
 	        return res_msg('Agency list count', 200, [
-				'list_count' => $total_row
+				'list_count' => $total_row,
+				'signed_up_count' => $signed_up_count,
+				'inactive_count' => $inactive_count,
+				'newly_signed_up_count' => $newly_signed_up_count,
 			]);
 
 		}  else if ($name == "get_agency_signup_list_count") {
@@ -1338,6 +1347,15 @@ class AjaxController extends Controller
 			}
 
 			$uni=$auth_user->university;
+
+			$email_setting_empty=model('EmailSetting')::where([
+				'uni_id'=>$uni->id
+			])->doesntExist();
+
+			if($email_setting_empty){
+				return res_msg('Invitation email setting is missing.', 403);
+			}
+
 			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
 
 			$mail_from='newsletter@samsglobal.co.uk';

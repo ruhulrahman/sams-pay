@@ -736,47 +736,50 @@ export default{
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list_count'));
                 this.agencyListCount = res.data.list_count
+                this.agencySingUpListCount = res.data.signed_up_count
+                this.agencyInactiveListCount = res.data.inactive_count
+                this.agencyNewlySignedUpCount = res.data.newly_signed_up_count
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getListSignUpCount: async function(){
+        // getListSignUpCount: async function(){
 
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_signup_list_count'));
-                this.agencySingUpListCount = res.data.list_count
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     try {
+        //         var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_signup_list_count'));
+        //         this.agencySingUpListCount = res.data.list_count
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getInactiveListCountCount: async function(){
+        //     } catch (err) {
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }
+        // },
+        // getInactiveListCountCount: async function(){
 
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_inactive_list_count'));
-                this.agencyInactiveListCount = res.data.list_count
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     try {
+        //         var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_inactive_list_count'));
+        //         this.agencyInactiveListCount = res.data.list_count
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getNewlySignedUpCountCount: async function(){
+        //     } catch (err) {
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }
+        // },
+        // getNewlySignedUpCountCount: async function(){
 
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_newly_signed_up_count'));
-                this.agencyNewlySignedUpCount = res.data.list_count
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     try {
+        //         var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_newly_signed_up_count'));
+        //         this.agencyNewlySignedUpCount = res.data.list_count
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
+        //     } catch (err) {
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }
+        // },
         getRegionList: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -1094,9 +1097,9 @@ export default{
     },
     mounted: function(){
         this.getListCount();
-        this.getListSignUpCount();
-        this.getInactiveListCountCount();
-        this.getNewlySignedUpCountCount();
+        // this.getListSignUpCount();
+        // this.getInactiveListCountCount();
+        // this.getNewlySignedUpCountCount();
         this.getListData();
         this.getRegionList()
         feather.replace();
