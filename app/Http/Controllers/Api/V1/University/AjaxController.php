@@ -1129,7 +1129,7 @@ class AjaxController extends Controller
 					
 					
 					
-					$agent_company->save();
+					// $agent_company->save();
 					array_push($agent_company_ids, $agent_company->id);
 				//}
 			}
