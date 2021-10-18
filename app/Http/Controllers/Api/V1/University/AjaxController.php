@@ -37,7 +37,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_region_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::with('region_countries', 'supervisor.user')->get()
+				'regionList' => model('Region')::with('region_countries', 'supervisor.user')->where('uni_id', $auth_uni->id)->get()
 			]);
 		} else if ($name == "delete_region_data") {
 			$RegionalSupervisorSetting = model('RegionalSupervisorSetting')::find($req->supervisor['id']);
@@ -887,12 +887,14 @@ class AjaxController extends Controller
 			}
 
 			$region = model('Region')::create([
+				'uni_id' => $auth_uni->id,
 				'title' => $req->title,
 				'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
 			$regional_supervisor = model('RegionalSupervisorSetting')::create([
+				'uni_id' => $auth_uni->id,
 				'region_id' => $region->id,
 				'uni_user_id' => $req->uni_user_id,
 				'added_by' => $auth_user->id,
@@ -901,6 +903,7 @@ class AjaxController extends Controller
 
 			foreach ($req->country_ids as $country_id) {
 				model('RegionsCountry')::create([
+					'uni_id' => $auth_uni->id,
 					'region_id' => $region->id,
 					'country_id' => $country_id,
 					'added_by' => $auth_user->id,
