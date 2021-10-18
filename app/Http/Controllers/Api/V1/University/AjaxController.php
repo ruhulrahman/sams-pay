@@ -1058,7 +1058,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			info($req->agents);
+			// info($req->agents);
 
 			// foreach ($req->agents as $agent) {
 			// 	$user = model('User')::where('email', $agent['email'])->first();
