@@ -36,7 +36,9 @@
                                 <td v-html="index + 1"></td>
                                 <td v-html="region.title"></td>
                                 <td>
-                                    <span v-if="region.supervisor" v-html="region.supervisor.user.name"></span>
+                                    <div v-if="region.supervisor && region.supervisor.user">
+                                        <span v-html="region.supervisor.user.name"></span>
+                                    </div>
                                 </td>
                                 <td>
                                     <!-- {{ region_countries }} -->
