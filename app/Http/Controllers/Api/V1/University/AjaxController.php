@@ -1031,8 +1031,8 @@ class AjaxController extends Controller
 				'agents' => 'required|array',
 				'agents.*.country_id' => 'required',
 				'agents.*.name' => 'required',
-				// 'agents.*.email' => 'required|email|unique:users,email',
-				'agents.*.email' => 'required|email',
+				'agents.*.email' => 'required|email|unique:users,email',
+				// 'agents.*.email' => 'required|email',
 				//'agents.*.agent_mobile' => 'required|numeric',
 				'agents.*.contact_person' => 'required',
 				'agents.*.contact_number' => 'required|numeric',
@@ -1049,7 +1049,7 @@ class AjaxController extends Controller
 				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
 				'agents.*.contact_email.required' => 'Please enter key contact email address.',
 				'agents.*.contact_email.email' => 'Please enter key a valid contact email address.',
-				// 'agents.*.email.unique'=>'Found duplicate email address in submitted form.'
+				'agents.*.email.unique'=>'Found duplicate email address in submitted form.'
 			]);
 
 			if ($validator->fails()) {
@@ -1058,13 +1058,15 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			foreach ($req->agents as $agent) {
-				$user = model('User')::where('email', $agent['email'])->first();
+			info($req->agents);
 
-				if (!empty($user)) {
-					return res_msg('Found duplicate email address in submitted form.', 403);
-				}
-			}
+			// foreach ($req->agents as $agent) {
+			// 	$user = model('User')::where('email', $agent['email'])->first();
+
+			// 	if (!empty($user)) {
+			// 		return res_msg('Found duplicate email address in submitted form.', 403);
+			// 	}
+			// }
 
 			$agent_company_ids = [];
 
