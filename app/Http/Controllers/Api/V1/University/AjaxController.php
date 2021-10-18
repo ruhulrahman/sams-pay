@@ -707,11 +707,9 @@ class AjaxController extends Controller
 
 			$status = model('Status')::where('code', 'uni_agent_status_inactive')->first();
 
-			$agent_ids=$auth_uni->agent_companies()->pluck('id');
-
-			$count = model('AgentCompany')::whereIn(
-				'id', $agent_ids
-			)->where('uni_status_id', $status->id)->count();
+			$count=$auth_uni->agent_companies()->where(
+				'uni_status_id', $status->id
+			)->count();
 
 	        return res_msg('Agency inactive list count', 200, [
 				'list_count' => $count
