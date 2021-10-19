@@ -171,8 +171,8 @@
                             <tr>
                                 <th class="text-center align-middle">
                                     <div>
-                                        <input style="margin-right:5px;" type="checkbox" name="checked_all" id="checked_all" v-model="form.add_to_intake.checked_all" v-on:change="check_all_students(true)"/>
-                                        <label for="checked_all">All</label>
+                                        <input type="checkbox" name="checked_all" id="checked_all" v-model="form.add_to_intake.checked_all" v-on:change="check_all_students(true)"/>
+                                        <!-- <label for="checked_all">All</label> -->
                                     </div>
                                 </th>
                                 <th class="align-middle" style="width:7%;"><span class="ml-1">Uni Ref</span></th>
@@ -462,7 +462,7 @@ export default{
                 }else{
                     form.student_ids=[];
                 }
-            }else if(ref.list.unassigned_students.length==form.student_ids.length){
+            }else if(ref.list.unassigned_students.length > 0 && ref.list.unassigned_students.length==form.student_ids.length){
 
                 form.checked_all=true;
 
@@ -524,7 +524,8 @@ export default{
             try {
                 ref.wait_me('.agency-list-card');
                 var res = await jq.post(url, form_data);
-                this.get_unassigned_students()
+                ref.get_unassigned_students();
+                ref.reset_add_to_intake();
                 Swal.fire({
                     position: 'top-center',
                     icon: 'success',
@@ -742,7 +743,8 @@ export default{
 
             try {
                 var res = await jq.post(ref.url('api/v1/agent/ajax/add_to_intake_agent_student'), form_data);
-                this.get_unassigned_students()
+                ref.get_unassigned_students();
+                ref.reset_add_to_intake();
                 Swal.fire({
                     position: 'top-center',
                     icon: 'success',
@@ -806,6 +808,12 @@ export default{
             ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
 
         },
+        reset_add_to_intake: function(){
+            var form=this.form.add_to_intake;
+            form.student_ids=[],
+            form.checked_all=false;
+            form.intake_id=0;
+        }
     },
     computed: {
         store_countries: function(){

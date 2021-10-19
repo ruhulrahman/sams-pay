@@ -170,18 +170,22 @@ class AuthController extends Controller{
   
         }
 
-        $active_status = get_status('uni_agent_status_inactive');
-
         $user=model('User')::where([
             'email'=>$req->email,
             'user_type'=>'agent',
             'active'=>1
-        ])->whereIn('uni_status_id', [1,2])->first();
+        ])->first();
 
         $err_txt='Given credentials do not match with our records';
 
         if(empty($user)) return res_msg($err_txt, 422); //unauthorised http status code 422;
         if(empty($user->agent)) return res_msg($err_txt, 422);
+
+        $agent=$user->agent;
+
+        if(!in_array($agent->uni_status_id, [1,2])){
+            return res_msg('This user is terminated/suspended. Please contact with university.', 403);
+        }
 
         if(\Hash::check($req->password, $user->password)){
 
