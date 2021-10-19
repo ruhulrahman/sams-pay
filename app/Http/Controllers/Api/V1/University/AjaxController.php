@@ -978,6 +978,7 @@ class AjaxController extends Controller
 
 			foreach ($req->country_ids as $country_id) {
 				model('RegionsCountry')::create([
+					'uni_id' => $auth_uni->id,
 					'region_id' => $region->id,
 					'country_id' => $country_id,
 					'added_by' => $auth_user->id,
