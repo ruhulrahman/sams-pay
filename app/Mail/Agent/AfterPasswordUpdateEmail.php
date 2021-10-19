@@ -20,10 +20,10 @@ class AfterPasswordUpdateEmail extends Mailable{
         $this->uni=$uni;
         $this->user=$user;
         $this->info=$info;
-        $this->template = EmailSetting::where('uni_id', $uni->id)->first();
-        if (empty($this->template)) {
-            throw new \Exception('Invitation email template is missing.');
-        }
+        // $this->template = EmailSetting::where('uni_id', $uni->id)->first();
+        // if (empty($this->template)) {
+        //     throw new \Exception('Invitation email template is missing.');
+        // }
     }
 
     public function build(){

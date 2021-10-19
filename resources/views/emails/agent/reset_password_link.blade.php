@@ -181,10 +181,12 @@
                 <td
                 align="center" bgcolor="#7367f0" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#7367f0;" valign="middle"
                 >
-                <a href="{{ url('agent#/reset-password/'.$info['token']) }}" style="display:inline-block;background:rgb(189, 23, 33);color:#ffffff;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:24px;font-weight:bold;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:18px 24px;mso-padding-alt:0px;border-radius:3px;" target="_blank"
-                >
-                Reset Password 
-              </a>
+                <a href="{{ $uni->samspay_url_for_agent.'/#/reset-password/'.$info['token'] }}" style="display:inline-block;background:rgb(189, 23, 33);color:#ffffff;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:24px;font-weight:bold;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:18px 24px;mso-padding-alt:0px;border-radius:3px;" target="_blank">
+                  Reset Password 
+                </a>
+                <!-- <a href="{{ url('agent#/reset-password/'.$info['token']) }}" style="display:inline-block;background:rgb(189, 23, 33);color:#ffffff;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:24px;font-weight:bold;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:18px 24px;mso-padding-alt:0px;border-radius:3px;" target="_blank">
+                  Reset Password 
+                </a> -->
             </td>
           </tr>
         </table>
