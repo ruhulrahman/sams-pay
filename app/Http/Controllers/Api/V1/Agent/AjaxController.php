@@ -243,7 +243,7 @@ class AjaxController extends Controller
 	        $qb = model('UniversityIntake')::whereIn('uni_id', $uni_ids)->where(
 	            'status', $status->id
 	        )->orderBy(
-	            'intake_month', 'ASC'
+	            'intake_month', 'DESC'
 	        );
 	        $intake_count=(clone $qb)->count();
 	        $intakes=$qb->skip($skip)->take($per_page)->get();
