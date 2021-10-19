@@ -170,11 +170,13 @@ class AuthController extends Controller{
   
         }
 
+        $active_status = get_status('uni_agent_status_inactive');
+
         $user=model('User')::where([
             'email'=>$req->email,
             'user_type'=>'agent',
             'active'=>1
-        ])->first();
+        ])->whereIn('uni_status_id', [1,2])->first();
 
         $err_txt='Given credentials do not match with our records';
 
