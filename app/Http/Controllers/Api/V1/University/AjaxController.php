@@ -172,10 +172,12 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_course_level_with_uni_course_list") {
-			$list = model('CourseLevel')::with('uni_course')->where('status', 1)->get();
+			$list = model('CourseLevel')::where('status', 1)->get();
+
+			$mapped_course_level = model('UniversityCourseLevel')::where('university_id', $auth_uni->id)->pluck('course_level_id');
 			
 			foreach ($list as $row) {
-				if ($row->uni_course) {
+				if ($mapped_course_level->contains($row->id)) {
 					$row->mapped_with_uni = TRUE;
 				} else {
 					$row->mapped_with_uni = FALSE;
