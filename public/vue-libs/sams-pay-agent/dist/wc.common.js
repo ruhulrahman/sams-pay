@@ -13634,6 +13634,17 @@ module.exports = hashDelete;
 
 /***/ }),
 
+/***/ "1faa":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("617b");
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* unused harmony reexport * */
+
+
+/***/ }),
+
 /***/ "1fc1":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -36100,6 +36111,13 @@ module.exports = isPlainObject;
 
 })));
 
+
+/***/ }),
+
+/***/ "617b":
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
 
 /***/ }),
 
@@ -72746,19 +72764,19 @@ var component = normalizeComponent(
 )
 
 /* harmony default export */ var Login = (component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/Dashboard.vue?vue&type=template&id=65354ae6&
-var Dashboardvue_type_template_id_65354ae6_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"dashboard"},[_c('main-layout')],1)}
-var Dashboardvue_type_template_id_65354ae6_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/Dashboard.vue?vue&type=template&id=7f46dc8f&
+var Dashboardvue_type_template_id_7f46dc8f_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"dashboard"},[_c('main-layout',[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"},[_c('div',{staticClass:"card card card-congratulations text-center congratulations_card_height"},[_c('div',{staticClass:"card-body"},[_c('img',{staticClass:"congratulations-img-left",attrs:{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAAB0CAMAAABExqW4AAAB/lBMVEUAAABiVu5iVu5Hi9L/vAFiVu5iVu7/vAFiVu5iVu5iVu5iVu5iVu5iVu5iVu5iVu78syv/vAFiVu5iVu5iVu7/vAFiVu5iVu7/vAFiVu5iVu7/vAFiVu7tj51iVu5iVu5iVu7/vAH/vAFiVu5iVu5iVu5iVu5iVu7/vAFiVu5iVu5iVu5iVu5iVu5iVu78tCn/vAFiVu7/vAFiVu5iVu5iVu5iVu7/vAH/vAHtj53/vAHtj51iVu5iVu7/vAFiVu4b0af/vAH/vAFiVu5iVu5iVu4b0aftj53/vAH/vAHtj51iVu7/vAEb0acb0adiVu7/vAH/vAHtj53/vAFiVu5iVu7/vAFiVu5iVu5iVu7/vAH/vAFiVu5iVu7tj53tj51iVu4b0adiVu5iVu7/vAH/vAH/vAFiVu7/vAH/vAH/vAEb0acb0af/vAH/vAH/vAH/vAH/vAH/vAFiVu7/vAH/vAH/vAFiVu4b0acb0af/vAFiVu7/vAEb0acb0acb0af/vAEb0af/vAH/vAH/vAH/vAEb0aftj53tj53/vAEb0af/vAH/vAEb0aftj53/vAEb0aftj53tj50b0aftj53tj50b0acb0af/vAEb0acb0acb0acb0aftj53tj53tj50b0aftj53tj53tj53tj53tj51iVu7/vAHtj50b0ae3TuNqAAAApnRSTlMABvYD4f0L8RTpiPLhtTglBP76zEz37L6YGwL0pZmRg0L85uWuoXcvIx4Pl41vXgfruaacZlM8Hw/17+Pb1NLIsa+OamFWS0g+OCMhE/3s19bPwb6yqaF+c1lZSUYYFvzdyMN7e2tONCgXDfvjy7i0m4N0Tzs0LSsiFtzQxcKhlIqHcWVDMZp7b25gXlMzHQoH79fWzru3p5N8d3A/27OhVVE9L6mPdPsNfAAAChJJREFUeNrE2utTElEYBvDHQCgzg5LEyEysJLtgVELYja5iZjo0VlBTlpqa10q7WVnqhybLmma6TH0+R/7LVjda2N1z9pC76++rMw7PvMt73vMusMFghOpww1KNZbCLpy9O7U/oOr2uBPaYH6HU/oSuKkJ2wQ5DZ+voGiQs2UQIqYUN+p2UyQnLOHYTyWlYLjpG6VokdOwgy0obYS3PowBdk4TbjxDZY1gqlvBSkxK21bTcaalpg6Cd5K/9sNDkeICOvj9lSsJLx5eWHb8EIWUk5yqsEuvropIJYPJH06oTtkkB5YhCVbxOFNWwRFIq34oFSMILKe/qEtYs5dTA2A2S5xBk5pdPFoIs2vtiNQlblnJaYOgcybcHZkt257XPOBSt3b7/TnhnKecOjBwiBerNLl9hY0kV/nV22voaXiglhZ7CPE80VToLlYGZgrZzyvTvYeUWonIOJmnXOxc+QMPTn6grOmHbF8FeeksTkFwD1883Z3qGvwuWT2sKegbfdSoJTT0Pm9cRjY0O8HRkJa+Myid/Yi2fBwxJv7uohPhU03K8peYTuCo2Eh0V4PmalXwFT2vERxlGwLaYTnmlhGZq2Eb03AdPT1bSwS8f2zi4QhNjMNHTDURXFXjODH/99vot9ExOjMnlY5uFjTaXE33rXCiep/Wsk9IuaiAJ+1SXE5ZbKFI445cPtXS/k/LULaKA48xFWOX2CcJUhmIsLkTiVOZtl1cwTJ0o9Db78Bessf4kYdsKYbEPiYBqIJkcoUwRFLh4Reparz/DCrUvNxCm0vUQMjg76tMZyTzvA5ThEfI968gu63kOa5Rsbr55Y+fu0/WlRO0CjEXfpTTPY7/RsmkO+V5lZcMfYbYbDcjjqK44drBsx72764RXGQO9I16dPjKEnIUg1dOOfB+Hs7JXMNf2MtY1d31D5dHaPYdPvgTP/ATjTJ+GIvbDa3y9fd6TXdbxDKZyHOF2Sz7PE+nYY5lAvqT2cExA5fNrKeCVizBVyW7O/YHPM+cPUo5Wo9XoBDR+Pcy+hakaq4jkLoqX6Y5TLl8YKqFRdSfSunjGATPd3iqfBy4IG5rqf3820ZVKvqB8o9BKFxQ9Cstdzk0yD2AoPJDpm4mMNP07yobGKVcvdMT8SsdpguUa6kV3hpHpoOokGATQ30Q5JqHrSaeyhbJa8zbh0ZOqjclTzChlinugL9zrU0YeS1XmrSw2FZswDVmfjzIkwBRKKf/DQoe2EEV5kQndYfw1wLoD9oHjw/LzPQBLHSQFXODibB/CM16qZwo87d3egAcW2l5b1LoJ3MO81Um1gjAw1w0rKJOayvmiEr5AgViEcfWznzKpqR0Al9FRl45zltn2c1URjU3FJPSGoBZN0UJRrJ31W4lWObjY1yJlrvZpnmP7KZOaViN4RLac851U4ceaeVpPdFWIJ/TFoGsx75abxlqp2EYU4s1UsE1mgsoe0W7KpMawUzxhBkztCbqiC6aK+p0+pz8KYze3EJbDwgmDHnDMBswfqufc8qg4ByN7CVu9cMIZcIWm5TKbJ+SmMncIfJUbyIFNzM1vo2jCKfB5euvqhsCytALF8At26MYjcox9j2t1YzYLJuwS+T0JzEzoFPtlxq1yItkHWbU25lFwBJWE7yDA1IR1yjkFJtd+suIy8lRXXr9WL9ZMB5ry1hcCbK9h810ia4Da7VzMKvBM5SKOQYi938OSA6WEsVNTYu7eCq75vxHT9icMBagsEIKuByc57UTcfJxK4mH1W9vflidERo7ozugXsHYL94W1uEm3/Jxo3tpanhCh8aA36NevYMNLkq8Sq5D8082d9SYRRXEA/8+QQeiwKDQgiJRoaUMLGFKo0dhUU7VqTTRE0pLY1rQmdYk+qHGNy1Pb9MGosRob9+WI31KYUrY7dzoVZgB/r0xCDsy95957zkwxxHsqVdvlV2gby6KHqXU24d6ux1Cr2j59hDZxj1ODPJpy5g74VVvzBRMiNUqjFdiq7Tu0gXuBWBNoErdqa7rghEgqBtAkXtXWdLEUqVpEy20oVVuzJWVue1PrnX5ngclmLxFPHP+DvI+4htH9bDnSMIKud9dOWkLoeq6QSBr60e3cOXKMhu3E40RV9u2XlW/noMuJs+gIgREPkRewREZ82/dsH2GeoeHb9fvENbSdrUesHu0KvVGZWAuoeFkoyUKXPcUDmr3X0VbWRV/DZCJkcsyYHEPFJPOUkGaERfuuon2EiYNqZ2bWfL/Ii3C1ULKq9y4tOnoGoeHMENogmL9CFdOoM5R0eqjC0fi013f9ER64D6SJpPG+iABz9T7R3iDZ0n6JrU5kCyVzuiO8eBiAVaYSMTUzGIRZXAs6DipmE5tXyah4XSh6Db0R3jqPkmHaYs+lp2CCB8wqOwJ1sRkvkYiKc99Wvrxdhz4Hbt+AYpBqXRnO2GCoqahEjQbB5V4cw795cQhl41RP8vYYNyxtYQ+xAjDUSWKJqYGlIFpuqE8mNQIMZfWRKl8u7UYrCQnON4kwWJi4roycsqE1LCcd3G+BwR6QFikcOraQC88kI24rmjDgIR4vjLZAGvqFmEhl4gV/KJ44NaozVuuUq/fkQDzq9DqcQCwscnsqjJYkvmELsEgM31gq2pPIuGICPyqxsX3J1udr0y5e8BFPn/L5MeKzjzmjfckIE5XqPt06c5BYYRguTuqkNBSXaRun7kqkQXqALUKa/bmmYTg3qRIzKOsnTXFggjREUSOY8TKVCYNY3p9GmZ9U+EaxJSaSBr8FQA9xeaZQL+JnFt6GeP7n5ho25Yl1cFBn85XDhqJgaCdnukv9ElVEYIyNUgXmAxSCnRpdiKGGcIF4PC4oBD+pE2ehwj3iYRbeLf8LS55Dwdxj4zZUaE82aZQNPdlZaSUQlw1eeH8olew3oHBLVMfJ5PTc9ofuNtWsItvAY5v2GbvwXrup/IWKFNWKWtAoJpMar4Aqt32n9T9rwkEyjHP6fSWSDNXoCert9LTHUMslsldYoUlIXoIpLNXFhpQAgzPZSJdRj838CXSKPirz8NJTREeNncn8DgGdIiaRQo6AJ8csN4Ng9DT203cOJ5XYl8AVkBtS5hBYweG6SyzoHL1UdGxKf1u57IYayyWqyqCDWBxE3lkwuJNNhvu24mouCaKTTJPfCm0RzaUKm/kvo6MEogK2E6ItKWaEsZnfj+4TkKsbCgaT+V3oQjOkEJd0vMvQiW4kjOlLc3kiaRCqJrNz6GQRtT3tw+XjbGYJQdXqfOFtZ4cYIhoXUOvj8eI+bA0Nwm6o2K3Ucd+YGOKP9ckdTzb2AGp8LXekPoIOc9mC4jNMcu5nofDpEHYmMYpaz/5sWoYO6wWFaSPx13yhaAVNeVR+ZdlX6PDyjdIvshsmWSkUze9Hc9aKJ1q6H0OZe1OYX4VpDn0qjogfaNbx5YfQbS47CRNNZr/jP/UXWwY/uvmwUHIAAAAASUVORK5CYII="}}),_c('img',{staticClass:"congratulations-img-right",attrs:{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMUAAABTCAMAAAAY2TOcAAABAlBMVEUAAADtj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj50b0aftj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj53tj50b0acb0acb0aftj53tj53tj53tj53/vAEb0af/vAEb0aftj50b0acb0acb0af/vAEb0af/vAEb0af/vAEb0acb0af/vAH/vAH/vAH/vAH/vAH/vAEb0af/vAEb0af4qz7/vAHtj50b0af/vAFW6jjPAAAAU3RSTlMAAvcI/RXta/IF3tfCWUnStU8sIOF86L2ml4LNuHE3EAySU5wpKCQbsY5hRfnIq6Iy5NaxnYiFdz708uBkQQtbTph5IBT56MXw4puXSEY9IpIxHhHzkVEAAAVwSURBVHja7dtpV9pAGAXgmz00gOyL7CKyKWC12s1q7b4vL/3/f6U0CBPizICVWNLj88GPntzhvZkJJ4DsSgShR0SlKsKOJvRiDeGm0x+5GELNpqn8HkLMpitqVkNo2TTn9BFWNnkUDISTTV6mpSCMbFp0MEIIZchHb9QROhm65nAHYZMhjkQa4ZIhHvV0Q4+Ir14+e/Ps0095CsZ5jA30+cmvP558WZKCGRoIELlwM98mIVzvX2GBQ0JmT8HMZqT4+GvmJTzi2CIxPYuZzUjxYZ7iGWaUZIkkKTLZ8s78w9iMFL/m3swyxCYBhCnUQl/BAT2wNExtRAr/ZxHpOUTCFCWrhokhEZnb05JvRIrFXmhWhkiUwmyMMJWdfizFFrAZKbz3qHolR1dyKPkKnY+xGYrRlN5ZunlcHr+4gxRsv6hlTZpLILpQ6O00PEY0dyAv+sV4/HA36BRs7/5xYpPHtieFOoj7rrROzKTodYjsPh2Px0/PcTfaXZsWJOcptio1XHO4WJgTQdFfPxy72FQFKF1Uyac9TWEXR+CJ0iK1mQLH0djFpio4reE++eXcC42yQvs06ZrEGWegHs5ivEOgUgWdrksAhe09CJ0SRykWgc+L47Hr7WsEqNohrm3I7RBXpnKt6Oduv4McqMdlEtiBXIoEzEdtzlRdIDDxKAmlIafpJLI/TPmn6hIB0OKNApIlEjNXeJ6VKPcRsFalrBJZOHsguwwskyepUgyBqe00p2uo1gCtq5PICZYpkpTZHCEISvU0Or/swvQGtSUrt1yFJB7sFCd/ulUFa2XECjnyOIMrklXF5ZaLk5BZiVwdeg8bZ+sKEnl8UtJ9a6XMW3IgLLdciwT0ogHAYKMVj+C20r2BTddkMadYtqDcchFBqcopuDzDag6TGv6a1u86xKO3F4ImyO8RluPe4pw4rnTJyx7E6n93Q02oJJDAopjJLbdcmTOIFhueJPmonV4NN1FPFv0rJb9Io8Art1yDfPa7NTB1nbOrly0DK3tEUjlO3ZKHnHJLWbRo4DsBHxCPHrXakDFS8d5poxB1CrB0Ylab+lqR5vJgVrzVls7gc0IiB6dpf4PT1aS13eyUDvfnA7gHJG0SawkOuA6LuYI0MTnO97Z9kjhxFy7Vj1W6hbxjih4NqjkSiUJAe6SvXm4obNlO6rz/ppKIainAUJXu/tp0qRwS6EFoND3n7mEVDk0V0jc8L26l3ALkSCI5G/Q8cdl1iEVOVSJTwSo60yGvQiBLfA3taoIl5U2wKxoSTxNSe9Hl5Wb7WiYmTlwlnlxc9uzOqj2nbBNHFXKKlcVKLLKlL4hEbN4iG5hTOiSwDa/e/vWhxLqcNduQSvBrzdQeyKrN9G3yqeDOVDi1XjRSZdVmUoe+Q4CBOzPi1NrHklabaW+R1wB3RzF9teYoSKvN1MvkEccdGizWmqfuSKvNRJo0l1Fwh6yFWvOlbHm1mawnZ3CeH73Aopan1kKxJdVmYiq59DQC85zz9f4huboaJIpLqs08Nv3P0+sPMfH0AguGrNZiWmlJtZmWu8HEEJjLsesSXj0i6hhYIm3SqiNvHBCZGoJz8XQ88RxebVZrmeSyajNahxoI0u7DWQhmkLrZI3YSyyiNFAL14ug5/k4kOqt2qLVzbrVD/S74RF93qx122Um1Q/w6+xWlTEmEn1HEvXv37v2P+vmw/lLHw9LJ2cgYu8dHWFGkSBNOG5vm659X3M6xEiNPrjzWp5qP47bO393kvbAEuaLrG6nWYB1HuuPx1DFWYTg00YxgXRo6TWRxS6/fTl80vFhxpLZIr6z1cD2hF28/UpMMR1+xKoNN8TpoDlEnhds7+r6Lfyce3bhftf8GxgHAIi+xyUgAAAAASUVORK5CYII="}}),_c('span',{staticClass:"b-avatar shadow mb-2 badge-primary rounded-circle",staticStyle:{"width":"70px","height":"70px"}},[_c('span',{staticClass:"b-avatar-custom"},[_c('svg',{staticClass:"feather feather-award",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"28px","height":"28px","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('circle',{attrs:{"cx":"12","cy":"8","r":"7"}}),_c('polyline',{attrs:{"points":"8.21 13.89 7 23 12 20 17 23 15.79 13.88"}})])])]),_c('h1',{staticClass:"mb-1 mt-50 text-white"},[_vm._v(" Congratulations "+_vm._s(_vm.auth_user.name)+", ")]),_c('p',{staticClass:"card-text m-auto w-75"},[_vm._v(" You have completed your profile. ")])])])]),_c('div',{staticClass:"col-md-6"},[_c('b-alert',{attrs:{"show":"","variant":"primary"}},[_c('div',{staticClass:"alert-body"},[_c('star-icon',{staticClass:"custom-class mr-1",attrs:{"size":"1.5x"}}),_c('span',{staticClass:"ml-25"},[_vm._v("If you want to change your password, you can do that through "),_c('router-link',{attrs:{"to":"/dashboard"}},[_vm._v("Change Password")]),_vm._v(".")],1)],1),_c('div',{staticClass:"alert-body"},[_c('star-icon',{staticClass:"custom-class mr-1",attrs:{"size":"1.5x"}}),_c('span',{staticClass:"ml-25"},[_vm._v("As the first step, you can now upload your student data under "),_c('router-link',{attrs:{"to":"/student-list"}},[_vm._v("Manage Students.")])],1)],1),_c('div',{staticClass:"alert-body"},[_c('star-icon',{staticClass:"custom-class mr-1",attrs:{"size":"1.5x"}}),_c('span',{staticClass:"ml-25"},[_vm._v("Once the submission window opens by the University, you’ll be notified by email through the University. Then you’ll be able to submit your list to the University from the "),_c('router-link',{attrs:{"to":"/submit-to-university"}},[_vm._v("Submit List.")]),_vm._v(" ")],1)],1),_c('div',{staticClass:"alert-body"},[_c('star-icon',{staticClass:"custom-class mr-1",attrs:{"size":"1.5x"}}),_c('span',{staticClass:"ml-25"},[_vm._v("You should submit your list before the submission deadline. Once a list is submitted, you can’t make further changes to the list. The University can assess your list as per their policy.")])],1),_c('div',{staticClass:"alert-body"},[_c('star-icon',{staticClass:"custom-class mr-1",attrs:{"size":"1.5x"}}),_c('span',{staticClass:"ml-25"},[_vm._v("Once the University approves your list, you’ll be notified within the system to find your "),_c('router-link',{attrs:{"to":"/dashboard"}},[_vm._v("Confirmed List")]),_vm._v(" and start claiming your commission through "),_c('router-link',{attrs:{"to":"/dashboard"}},[_vm._v("Send Invoice")]),_vm._v(".")],1)],1)])],1)])])],1)}
+var Dashboardvue_type_template_id_7f46dc8f_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayAgent/Dashboard.vue?vue&type=template&id=65354ae6&
+// CONCATENATED MODULE: ./components/SamsPayAgent/Dashboard.vue?vue&type=template&id=7f46dc8f&
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/MainLayout.vue?vue&type=template&id=fe3231c4&
-var MainLayoutvue_type_template_id_fe3231c4_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"main-header"},[_c('nav',{staticClass:"header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center",attrs:{"data-nav":"brand-center"}},[_vm._m(0),_c('div',{staticClass:"navbar-container d-flex content"},[_c('div',{staticClass:"bookmark-wrapper d-flex align-items-center"},[_c('ul',{staticClass:"nav navbar-nav"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[_c('img',{attrs:{"src":_vm.url('static/vuexy/images/logo.png'),"height":"50"}})])])])]),_c('ul',{staticClass:"nav navbar-nav align-items-center ml-auto"},[_c('li',{staticClass:"nav-item dropdown dropdown-user",class:_vm.flag.acc_dropdown?'show':''},[_c('a',{staticClass:"nav-link dropdown-toggle dropdown-user-link",attrs:{"id":"dropdown-user","href":"javascript:void(0);","data-toggle":"dropdown","aria-haspopup":"true","aria-expanded":"true"},on:{"click":function($event){return _vm.acc_dropdown()}}},[_c('div',{staticClass:"user-nav d-sm-flex d-none"},[_c('span',{staticClass:"user-name font-weight-bolder",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.store_auth_user, 'name', 'User'))}}),_c('span',{staticClass:"user-status"},[_vm._v("Admin")])]),_c('span',{staticClass:"avatar"},[_c('div',{staticClass:"avatar  bg-light-primary"},[_c('span',{staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(_vm.cn(_vm.store_auth_user, 'name', 'User')))}},[_vm._v("MA")])]),_c('span',{staticClass:"avatar-status-online"})])]),_c('div',{staticClass:"dropdown-menu dropdown-menu-right",class:_vm.flag.acc_dropdown?'show':'',attrs:{"aria-labelledby":"dropdown-user"}},[_c('a',{staticClass:"dropdown-item",attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.logout()}}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"power"}}),_vm._v(" Logout")])])])])])]),_vm._m(1),_vm._m(2),_c('div',{staticClass:"horizontal-menu-wrapper"},[_c('div',{staticClass:"header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl",attrs:{"role":"navigation"}},[_vm._m(3),_c('div',{staticClass:"shadow-bottom"}),_c('div',{staticClass:"navbar-container main-menu-content",attrs:{"data-menu":"menu-container"}},[_c('ul',{staticClass:"nav navbar-nav",attrs:{"id":"main-menu-navigation","data-menu":"menu-navigation"}},_vm._l((_vm.list.nav_menu),function(row){return _c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),attrs:{"data-menu":"dropdown"},on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"to":row.url}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu"},_vm._l((row.children),function(inner_row){return _c('li',{key:inner_row.id},[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)}),0):_vm._e()],1)}),0)])])]),_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper container-xxl p-0"},[_c('div',{staticClass:"content-body",staticStyle:{"min-height":"70vh"}},[_vm._t("default")],2)])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"}),_vm._m(4),_vm._m(5)])}
-var MainLayoutvue_type_template_id_fe3231c4_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header d-xl-block d-none"},[_c('ul',{staticClass:"nav navbar-nav"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}})])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist d-none"},[_c('li',{staticClass:"d-flex align-items-center"},[_c('a',{attrs:{"href":"javascript:void(0);"}},[_c('h6',{staticClass:"section-label mt-75 mb-0"},[_vm._v("Files")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/xls.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Two new item submitted")]),_c('small',{staticClass:"text-muted"},[_vm._v("Marketing Manager")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'17kb")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/jpg.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("52 JPG file Generated")]),_c('small',{staticClass:"text-muted"},[_vm._v("FontEnd Developer")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'11kb")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/pdf.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("25 PDF File Uploaded")]),_c('small',{staticClass:"text-muted"},[_vm._v("Digital Marketing Manager")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'150kb")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/doc.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Anna_Strong.doc")]),_c('small',{staticClass:"text-muted"},[_vm._v("Web Designer")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'256kb")])])]),_c('li',{staticClass:"d-flex align-items-center"},[_c('a',{attrs:{"href":"javascript:void(0);"}},[_c('h6',{staticClass:"section-label mt-75 mb-0"},[_vm._v("Members")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-8.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("John Doe")]),_c('small',{staticClass:"text-muted"},[_vm._v("UI designer")])])])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-1.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Michal Clark")]),_c('small',{staticClass:"text-muted"},[_vm._v("FontEnd Developer")])])])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-14.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Milena Gibson")]),_c('small',{staticClass:"text-muted"},[_vm._v("Digital Marketing Manager")])])])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-6.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Anna Strong")]),_c('small',{staticClass:"text-muted"},[_vm._v("Web Designer")])])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist-other-list d-none"},[_c('li',{staticClass:"auto-suggestion justify-content-between"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100 py-50"},[_c('div',{staticClass:"d-flex justify-content-start"},[_c('span',{staticClass:"mr-75",attrs:{"data-feather":"alert-circle"}}),_c('span',[_vm._v("No results found.")])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header"},[_c('ul',{staticClass:"nav navbar-nav flex-row"},[_c('li',{staticClass:"nav-item mr-auto"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[_c('img',{attrs:{"src":"images/logo.png","width":"70"}})])]),_c('li',{staticClass:"nav-item nav-toggle"},[_c('a',{staticClass:"nav-link modern-nav-toggle pr-0",attrs:{"data-toggle":"collapse"}},[_c('i',{staticClass:"d-block d-xl-none text-primary toggle-icon font-medium-4",attrs:{"data-feather":"x"}})])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('footer',{staticClass:"footer footer-static footer-light"},[_c('p',{staticClass:"clearfix mb-0"},[_c('span',{staticClass:"float-md-left d-block d-md-inline-block mt-25"},[_vm._v("COPYRIGHT ©"),_c('a',{staticClass:"ml-25",attrs:{"href":"#","target":"_blank"}},[_vm._v("University of Central Lancashire")]),_vm._v(" 2021")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"btn btn-primary btn-icon scroll-top",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"arrow-up"}})])}]
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/MainLayout.vue?vue&type=template&id=e9d8072e&
+var MainLayoutvue_type_template_id_e9d8072e_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"main-header"},[_c('nav',{staticClass:"header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center",attrs:{"data-nav":"brand-center"}},[_vm._m(0),_c('div',{staticClass:"navbar-container d-flex content"},[_c('div',{staticClass:"bookmark-wrapper d-flex align-items-center"},[_c('ul',{staticClass:"nav navbar-nav"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[_c('img',{attrs:{"src":_vm.url('static/vuexy/images/logo.png'),"height":"50"}})])])])]),_c('ul',{staticClass:"nav navbar-nav align-items-center ml-auto"},[_c('li',{staticClass:"nav-item dropdown dropdown-user",class:_vm.flag.acc_dropdown?'show':''},[_c('a',{staticClass:"nav-link dropdown-toggle dropdown-user-link",attrs:{"id":"dropdown-user","href":"javascript:void(0);","data-toggle":"dropdown","aria-haspopup":"true","aria-expanded":"true"},on:{"click":function($event){return _vm.acc_dropdown()}}},[_c('div',{staticClass:"user-nav d-sm-flex d-none"},[_c('span',{staticClass:"user-name font-weight-bolder",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.store_auth_user, 'name', 'User'))}}),_c('span',{staticClass:"user-status"},[_vm._v("Admin")])]),_c('span',{staticClass:"avatar"},[_c('div',{staticClass:"avatar  bg-light-primary"},[_c('span',{staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(_vm.cn(_vm.store_auth_user, 'name', 'User')))}},[_vm._v("MA")])]),_c('span',{staticClass:"avatar-status-online"})])]),_c('div',{staticClass:"dropdown-menu dropdown-menu-right",class:_vm.flag.acc_dropdown?'show':'',attrs:{"aria-labelledby":"dropdown-user"}},[_c('a',{staticClass:"dropdown-item",attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.logout()}}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"power"}}),_vm._v(" Logout")])])])])])]),_vm._m(1),_vm._m(2),_c('div',{staticClass:"horizontal-menu-wrapper"},[_c('div',{staticClass:"header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl",attrs:{"role":"navigation"}},[_vm._m(3),_c('div',{staticClass:"shadow-bottom"}),_c('div',{staticClass:"navbar-container main-menu-content",attrs:{"data-menu":"menu-container"}},[_c('ul',{staticClass:"nav navbar-nav",attrs:{"id":"main-menu-navigation","data-menu":"menu-navigation"}},_vm._l((_vm.list.nav_menu),function(row){return _c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),attrs:{"data-menu":"dropdown"},on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"to":row.url}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu"},_vm._l((row.children),function(inner_row){return _c('li',{key:inner_row.id},[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)}),0):_vm._e()],1)}),0)])])]),_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper container-xxl p-0"},[_c('div',{staticClass:"content-body",staticStyle:{"min-height":"70vh"}},[_vm._t("default")],2)])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"}),_vm._m(4),_vm._m(5)])}
+var MainLayoutvue_type_template_id_e9d8072e_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header d-xl-block d-none"},[_c('ul',{staticClass:"nav navbar-nav"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}})])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist d-none"},[_c('li',{staticClass:"d-flex align-items-center"},[_c('a',{attrs:{"href":"javascript:void(0);"}},[_c('h6',{staticClass:"section-label mt-75 mb-0"},[_vm._v("Files")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/xls.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Two new item submitted")]),_c('small',{staticClass:"text-muted"},[_vm._v("Marketing Manager")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'17kb")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/jpg.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("52 JPG file Generated")]),_c('small',{staticClass:"text-muted"},[_vm._v("FontEnd Developer")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'11kb")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/pdf.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("25 PDF File Uploaded")]),_c('small',{staticClass:"text-muted"},[_vm._v("Digital Marketing Manager")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'150kb")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100",attrs:{"href":"app-file-manager.html"}},[_c('div',{staticClass:"d-flex"},[_c('div',{staticClass:"mr-75"},[_c('img',{attrs:{"src":"app-assets/images/icons/doc.png","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Anna_Strong.doc")]),_c('small',{staticClass:"text-muted"},[_vm._v("Web Designer")])])]),_c('small',{staticClass:"search-data-size mr-50 text-muted"},[_vm._v("'256kb")])])]),_c('li',{staticClass:"d-flex align-items-center"},[_c('a',{attrs:{"href":"javascript:void(0);"}},[_c('h6',{staticClass:"section-label mt-75 mb-0"},[_vm._v("Members")])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-8.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("John Doe")]),_c('small',{staticClass:"text-muted"},[_vm._v("UI designer")])])])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-1.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Michal Clark")]),_c('small',{staticClass:"text-muted"},[_vm._v("FontEnd Developer")])])])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-14.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Milena Gibson")]),_c('small',{staticClass:"text-muted"},[_vm._v("Digital Marketing Manager")])])])])]),_c('li',{staticClass:"auto-suggestion"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between py-50 w-100",attrs:{"href":"app-user-view.html"}},[_c('div',{staticClass:"d-flex align-items-center"},[_c('div',{staticClass:"avatar mr-75"},[_c('img',{attrs:{"src":"app-assets/images/portrait/small/avatar-s-6.jpg","alt":"png","height":"32"}})]),_c('div',{staticClass:"search-data"},[_c('p',{staticClass:"search-data-title mb-0"},[_vm._v("Anna Strong")]),_c('small',{staticClass:"text-muted"},[_vm._v("Web Designer")])])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist-other-list d-none"},[_c('li',{staticClass:"auto-suggestion justify-content-between"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100 py-50"},[_c('div',{staticClass:"d-flex justify-content-start"},[_c('span',{staticClass:"mr-75",attrs:{"data-feather":"alert-circle"}}),_c('span',[_vm._v("No results found.")])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header"},[_c('ul',{staticClass:"nav navbar-nav flex-row"},[_c('li',{staticClass:"nav-item mr-auto"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[_c('img',{attrs:{"src":"images/logo.png","width":"70"}})])]),_c('li',{staticClass:"nav-item nav-toggle"},[_c('a',{staticClass:"nav-link modern-nav-toggle pr-0",attrs:{"data-toggle":"collapse"}},[_c('i',{staticClass:"d-block d-xl-none text-primary toggle-icon font-medium-4",attrs:{"data-feather":"x"}})])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('footer',{staticClass:"footer footer-static footer-light"},[_c('p',{staticClass:"clearfix mb-0"},[_c('span',{staticClass:"float-md-left d-block d-md-inline-block mt-25"},[_vm._v("COPYRIGHT © University of Central Lancashire 2021")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"btn btn-primary btn-icon scroll-top",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"arrow-up"}})])}]
 
 
-// CONCATENATED MODULE: ./components/SamsPayAgent/MainLayout.vue?vue&type=template&id=fe3231c4&
+// CONCATENATED MODULE: ./components/SamsPayAgent/MainLayout.vue?vue&type=template&id=e9d8072e&
 
 // EXTERNAL MODULE: ./node_modules/feather-icons/dist/feather.js
 var feather = __webpack_require__("77c6");
@@ -73265,8 +73283,8 @@ var MainLayoutvue_type_style_index_0_lang_css_ = __webpack_require__("31aa");
 
 var MainLayout_component = normalizeComponent(
   SamsPayAgent_MainLayoutvue_type_script_lang_js_,
-  MainLayoutvue_type_template_id_fe3231c4_render,
-  MainLayoutvue_type_template_id_fe3231c4_staticRenderFns,
+  MainLayoutvue_type_template_id_e9d8072e_render,
+  MainLayoutvue_type_template_id_e9d8072e_staticRenderFns,
   false,
   null,
   null,
@@ -73275,63 +73293,6 @@ var MainLayout_component = normalizeComponent(
 )
 
 /* harmony default export */ var MainLayout = (MainLayout_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/Dashboard.vue?vue&type=script&lang=js&
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-
-
-
-/* harmony default export */ var Dashboardvue_type_script_lang_js_ = ({
-    name: 'Dashbaord',
-    components:{
-        MainLayout: MainLayout
-    },
-    data:()=>{
-        return {};
-    },
-    methods:{},
-    mounted: function(){
-        feather_default.a.replace();
-    }
-});
-
-// CONCATENATED MODULE: ./components/SamsPayAgent/Dashboard.vue?vue&type=script&lang=js&
- /* harmony default export */ var SamsPayAgent_Dashboardvue_type_script_lang_js_ = (Dashboardvue_type_script_lang_js_); 
-// CONCATENATED MODULE: ./components/SamsPayAgent/Dashboard.vue
-
-
-
-
-
-/* normalize component */
-
-var Dashboard_component = normalizeComponent(
-  SamsPayAgent_Dashboardvue_type_script_lang_js_,
-  Dashboardvue_type_template_id_65354ae6_render,
-  Dashboardvue_type_template_id_65354ae6_staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* harmony default export */ var Dashboard = (Dashboard_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AgentSignup.vue?vue&type=template&id=cd4087f0&
-var AgentSignupvue_type_template_id_cd4087f0_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"login"},[_c('div',{staticClass:"app-content content wait_me"},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-header row"}),_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"auth-wrapper auth-v2"},[_c('div',{staticClass:"auth-inner row m-0"},[_c('a',{staticClass:"brand-logo",attrs:{"href":"javascript:void(0);"}},[_c('img',{attrs:{"src":_vm.url('static/agent/agent_uni_logo.png'),"width":"300"}})]),_c('div',{staticClass:"d-none d-lg-flex col-lg-8 align-items-center p-5 signup_cover_image"},[_c('img',{staticClass:"img-fluid",attrs:{"src":_vm.url('static/agent/login.jpg'),"alt":"Agent Logo"}})]),_c('div',{staticClass:"d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5"},[_c('div',{staticClass:"col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto"},[_c('button',{staticClass:"btn btn-outline-primary toast-basic-toggler mt-2",staticStyle:{"display":"none"}},[_vm._v("Toast")]),_c('h2',{staticClass:"card-title font-weight-bold p-0"},[_vm._v("Welcome!")]),_c('h5',{staticClass:"card-title font-weight-bold mb-1 mt-m"},[_vm._v("UCLan Commission Management System.")]),_c('p',{staticClass:"card-text mb-2"},[_vm._v("Please activate your account to get start.")]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.invalid_token),expression:"invalid_token"}],staticClass:"alert alert-danger",attrs:{"role":"alert"}},[_c('div',{staticClass:"alert-body text-center",domProps:{"innerHTML":_vm._s(_vm.invalid_token)}})]),_c('div',{staticClass:"add_region_form mt-2"},[_c('div',{staticClass:"form-group"},[_vm._m(0),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.email),expression:"form.agent.email"}],staticClass:"form-control",attrs:{"readonly":"","type":"text","placeholder":"Email Address","aria-describedby":"login-email","autofocus":"","tabindex":"1"},domProps:{"value":(_vm.form.agent.email)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.agent, "email", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_vm._m(1),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.password),expression:"form.agent.password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.agent.password)},on:{"keyup":function($event){return _vm.password_validation_check()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.agent, "password", $event.target.value)}}})])]),_c('div',{staticClass:"form-group"},[_vm._m(2),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.confirm_password),expression:"form.agent.confirm_password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.agent.confirm_password)},on:{"keyup":function($event){return _vm.password_validation_check()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.agent, "confirm_password", $event.target.value)}}})]),_c('div',{staticClass:"mt-1"},[_c('span',[(_vm.errorMessages.character)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.character)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" At least 8 character long. ")],1),_c('br'),_c('span',[(_vm.errorMessages.lowercase)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.lowercase)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One lowercase character ")],1),_c('br'),_c('span',[(_vm.errorMessages.uppercase)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.uppercase)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One uppercase character ")],1),_c('br'),_c('span',[(_vm.errorMessages.number)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.number)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One Number ")],1),_c('br'),_c('span',[(_vm.errorMessages.symbol)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.symbol)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One special character ")],1),_c('br'),_c('span',[(_vm.errorMessages.confirm_password)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.confirm_password)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" Confirm password not match. ")],1),_c('br')])]),_c('div',{staticClass:"form-group"},[_c('div',{staticClass:"custom-control custom-checkbox"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.agree_check),expression:"form.agent.agree_check"}],staticClass:"custom-control-input",attrs:{"id":"register-privacy-policy","type":"checkbox","tabindex":"4"},domProps:{"checked":Array.isArray(_vm.form.agent.agree_check)?_vm._i(_vm.form.agent.agree_check,null)>-1:(_vm.form.agent.agree_check)},on:{"change":function($event){var $$a=_vm.form.agent.agree_check,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=null,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.agent, "agree_check", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.agent, "agree_check", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.agent, "agree_check", $$c)}}}}),_vm._m(3)])]),_c('div',{staticClass:"col-md-12"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12 text-right"},[_c('button',{staticClass:"btn btn-primary",attrs:{"type":"button","tabindex":"4"},on:{"click":function($event){return _vm.agent_signup()}}},[_vm._v("Sign up")])])])])])])])])])])])])])}
-var AgentSignupvue_type_template_id_cd4087f0_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('label',{staticClass:"form-label"},[_vm._v("Email "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Password "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Confirm Password "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('label',{staticClass:"custom-control-label",attrs:{"for":"register-privacy-policy"}},[_vm._v("I agree to"),_c('a',{attrs:{"href":"https://www.uclan.ac.uk/legal/privacy-notices","target":"_blank"}},[_vm._v(" privacy policy & terms")])])}]
-
-
-// CONCATENATED MODULE: ./components/SamsPayAgent/AgentSignup.vue?vue&type=template&id=cd4087f0&
-
 // EXTERNAL MODULE: ./node_modules/babel-helper-vue-jsx-merge-props/index.js
 var babel_helper_vue_jsx_merge_props = __webpack_require__("92fa");
 var babel_helper_vue_jsx_merge_props_default = /*#__PURE__*/__webpack_require__.n(babel_helper_vue_jsx_merge_props);
@@ -87778,6 +87739,1993 @@ var ZoomOutIcon = {
 
 
 
+// CONCATENATED MODULE: ./node_modules/vue-functional-data-merge/dist/lib.esm.js
+var e=function(){return(e=Object.assign||function(e){for(var t,r=1,s=arguments.length;r<s;r++)for(var a in t=arguments[r])Object.prototype.hasOwnProperty.call(t,a)&&(e[a]=t[a]);return e}).apply(this,arguments)},t={kebab:/-(\w)/g,styleProp:/:(.*)/,styleList:/;(?![^(]*\))/g};function r(e,t){return t?t.toUpperCase():""}function s(e){for(var s,a={},c=0,o=e.split(t.styleList);c<o.length;c++){var n=o[c].split(t.styleProp),i=n[0],l=n[1];(i=i.trim())&&("string"==typeof l&&(l=l.trim()),a[(s=i,s.replace(t.kebab,r))]=l)}return a}function lib_esm_a(){for(var t,r,a={},c=arguments.length;c--;)for(var o=0,n=Object.keys(arguments[c]);o<n.length;o++)switch(t=n[o]){case"class":case"style":case"directives":if(Array.isArray(a[t])||(a[t]=[]),"style"===t){var i=void 0;i=Array.isArray(arguments[c].style)?arguments[c].style:[arguments[c].style];for(var l=0;l<i.length;l++){var y=i[l];"string"==typeof y&&(i[l]=s(y))}arguments[c].style=i}a[t]=a[t].concat(arguments[c][t]);break;case"staticClass":if(!arguments[c][t])break;void 0===a[t]&&(a[t]=""),a[t]&&(a[t]+=" "),a[t]+=arguments[c][t].trim();break;case"on":case"nativeOn":a[t]||(a[t]={});for(var p=0,f=Object.keys(arguments[c][t]||{});p<f.length;p++)r=f[p],a[t][r]?a[t][r]=[].concat(a[t][r],arguments[c][t][r]):a[t][r]=arguments[c][t][r];break;case"attrs":case"props":case"domProps":case"scopedSlots":case"staticStyle":case"hook":case"transition":a[t]||(a[t]={}),a[t]=e({},arguments[c][t],a[t]);break;case"slot":case"key":case"ref":case"tag":case"show":case"keepAlive":default:a[t]||(a[t]=arguments[c][t])}return a}
+//# sourceMappingURL=lib.esm.js.map
+
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/vue.js
+
+ // --- Constants ---
+
+var COMPONENT_UID_KEY = '_uid';
+
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/components.js
+// Component names
+var NAME_ALERT = 'BAlert';
+var NAME_ASPECT = 'BAspect';
+var NAME_AVATAR = 'BAvatar';
+var NAME_AVATAR_GROUP = 'BAvatarGroup';
+var NAME_BADGE = 'BBadge';
+var NAME_BREADCRUMB = 'BBreadcrumb';
+var NAME_BREADCRUMB_ITEM = 'BBreadcrumbItem';
+var NAME_BREADCRUMB_LINK = 'BBreadcrumbLink';
+var NAME_BUTTON = 'BButton';
+var NAME_BUTTON_CLOSE = 'BButtonClose';
+var NAME_BUTTON_GROUP = 'BButtonGroup';
+var NAME_BUTTON_TOOLBAR = 'BButtonToolbar';
+var NAME_CALENDAR = 'BCalendar';
+var NAME_CARD = 'BCard';
+var NAME_CARD_BODY = 'BCardBody';
+var NAME_CARD_FOOTER = 'BCardFooter';
+var NAME_CARD_GROUP = 'BCardGroup';
+var NAME_CARD_HEADER = 'BCardHeader';
+var NAME_CARD_IMG = 'BCardImg';
+var NAME_CARD_IMG_LAZY = 'BCardImgLazy';
+var NAME_CARD_SUB_TITLE = 'BCardSubTitle';
+var NAME_CARD_TEXT = 'BCardText';
+var NAME_CARD_TITLE = 'BCardTitle';
+var NAME_CAROUSEL = 'BCarousel';
+var NAME_CAROUSEL_SLIDE = 'BCarouselSlide';
+var NAME_COL = 'BCol';
+var NAME_COLLAPSE = 'BCollapse';
+var NAME_CONTAINER = 'BContainer';
+var NAME_DROPDOWN = 'BDropdown';
+var NAME_DROPDOWN_DIVIDER = 'BDropdownDivider';
+var NAME_DROPDOWN_FORM = 'BDropdownForm';
+var NAME_DROPDOWN_GROUP = 'BDropdownGroup';
+var NAME_DROPDOWN_HEADER = 'BDropdownHeader';
+var NAME_DROPDOWN_ITEM = 'BDropdownItem';
+var NAME_DROPDOWN_ITEM_BUTTON = 'BDropdownItemButton';
+var NAME_DROPDOWN_TEXT = 'BDropdownText';
+var NAME_EMBED = 'BEmbed';
+var NAME_FORM = 'BForm';
+var NAME_FORM_CHECKBOX = 'BFormCheckbox';
+var NAME_FORM_CHECKBOX_GROUP = 'BFormCheckboxGroup';
+var NAME_FORM_DATALIST = 'BFormDatalist';
+var NAME_FORM_DATEPICKER = 'BFormDatepicker';
+var NAME_FORM_FILE = 'BFormFile';
+var NAME_FORM_GROUP = 'BFormGroup';
+var NAME_FORM_INPUT = 'BFormInput';
+var NAME_FORM_INVALID_FEEDBACK = 'BFormInvalidFeedback';
+var NAME_FORM_RADIO = 'BFormRadio';
+var NAME_FORM_RADIO_GROUP = 'BFormRadioGroup';
+var NAME_FORM_RATING = 'BFormRating';
+var NAME_FORM_ROW = 'BFormRow';
+var NAME_FORM_SELECT = 'BFormSelect';
+var NAME_FORM_SELECT_OPTION = 'BFormSelectOption';
+var NAME_FORM_SELECT_OPTION_GROUP = 'BFormSelectOptionGroup';
+var NAME_FORM_SPINBUTTON = 'BFormSpinbutton';
+var NAME_FORM_TAG = 'BFormTag';
+var NAME_FORM_TAGS = 'BFormTags';
+var NAME_FORM_TEXT = 'BFormText';
+var NAME_FORM_TEXTAREA = 'BFormTextarea';
+var NAME_FORM_TIMEPICKER = 'BFormTimepicker';
+var NAME_FORM_VALID_FEEDBACK = 'BFormValidFeedback';
+var NAME_ICON = 'BIcon';
+var NAME_ICONSTACK = 'BIconstack';
+var NAME_ICON_BASE = 'BIconBase';
+var NAME_IMG = 'BImg';
+var NAME_IMG_LAZY = 'BImgLazy';
+var NAME_INPUT_GROUP = 'BInputGroup';
+var NAME_INPUT_GROUP_ADDON = 'BInputGroupAddon';
+var NAME_INPUT_GROUP_APPEND = 'BInputGroupAppend';
+var NAME_INPUT_GROUP_PREPEND = 'BInputGroupPrepend';
+var NAME_INPUT_GROUP_TEXT = 'BInputGroupText';
+var NAME_JUMBOTRON = 'BJumbotron';
+var NAME_LINK = 'BLink';
+var NAME_LIST_GROUP = 'BListGroup';
+var NAME_LIST_GROUP_ITEM = 'BListGroupItem';
+var NAME_MEDIA = 'BMedia';
+var NAME_MEDIA_ASIDE = 'BMediaAside';
+var NAME_MEDIA_BODY = 'BMediaBody';
+var NAME_MODAL = 'BModal';
+var NAME_MSG_BOX = 'BMsgBox';
+var NAME_NAV = 'BNav';
+var NAME_NAVBAR = 'BNavbar';
+var NAME_NAVBAR_BRAND = 'BNavbarBrand';
+var NAME_NAVBAR_NAV = 'BNavbarNav';
+var NAME_NAVBAR_TOGGLE = 'BNavbarToggle';
+var NAME_NAV_FORM = 'BNavForm';
+var NAME_NAV_ITEM = 'BNavItem';
+var NAME_NAV_ITEM_DROPDOWN = 'BNavItemDropdown';
+var NAME_NAV_TEXT = 'BNavText';
+var NAME_OVERLAY = 'BOverlay';
+var NAME_PAGINATION = 'BPagination';
+var NAME_PAGINATION_NAV = 'BPaginationNav';
+var NAME_POPOVER = 'BPopover';
+var NAME_PROGRESS = 'BProgress';
+var NAME_PROGRESS_BAR = 'BProgressBar';
+var NAME_ROW = 'BRow';
+var NAME_SIDEBAR = 'BSidebar';
+var NAME_SKELETON = 'BSkeleton';
+var NAME_SKELETON_ICON = 'BSkeletonIcon';
+var NAME_SKELETON_IMG = 'BSkeletonImg';
+var NAME_SKELETON_TABLE = 'BSkeletonTable';
+var NAME_SKELETON_WRAPPER = 'BSkeletonWrapper';
+var NAME_SPINNER = 'BSpinner';
+var NAME_TAB = 'BTab';
+var NAME_TABLE = 'BTable';
+var NAME_TABLE_CELL = 'BTableCell';
+var NAME_TABLE_LITE = 'BTableLite';
+var NAME_TABLE_SIMPLE = 'BTableSimple';
+var NAME_TABS = 'BTabs';
+var NAME_TBODY = 'BTbody';
+var NAME_TFOOT = 'BTfoot';
+var NAME_TH = 'BTh';
+var NAME_THEAD = 'BThead';
+var NAME_TIME = 'BTime';
+var NAME_TOAST = 'BToast';
+var NAME_TOASTER = 'BToaster';
+var NAME_TOOLTIP = 'BTooltip';
+var NAME_TR = 'BTr'; // Helper component names
+
+var NAME_COLLAPSE_HELPER = 'BVCollapse';
+var NAME_FORM_BUTTON_LABEL_CONTROL = 'BVFormBtnLabelControl';
+var NAME_FORM_RATING_STAR = 'BVFormRatingStar';
+var NAME_POPOVER_HELPER = 'BVPopover';
+var NAME_POPOVER_TEMPLATE = 'BVPopoverTemplate';
+var NAME_POPPER = 'BVPopper';
+var NAME_TAB_BUTTON_HELPER = 'BVTabButton';
+var NAME_TOAST_POP = 'BVToastPop';
+var NAME_TOOLTIP_HELPER = 'BVTooltip';
+var NAME_TOOLTIP_TEMPLATE = 'BVTooltipTemplate';
+var NAME_TRANSITION = 'BVTransition';
+var NAME_TRANSPORTER = 'BVTransporter';
+var NAME_TRANSPORTER_TARGET = 'BVTransporterTarget';
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/events.js
+var EVENT_NAME_ACTIVATE_TAB = 'activate-tab';
+var EVENT_NAME_BLUR = 'blur';
+var EVENT_NAME_CANCEL = 'cancel';
+var EVENT_NAME_CHANGE = 'change';
+var EVENT_NAME_CHANGED = 'changed';
+var EVENT_NAME_CLICK = 'click';
+var EVENT_NAME_CLOSE = 'close';
+var EVENT_NAME_CONTEXT = 'context';
+var EVENT_NAME_CONTEXT_CHANGED = 'context-changed';
+var EVENT_NAME_DESTROYED = 'destroyed';
+var EVENT_NAME_DISABLE = 'disable';
+var EVENT_NAME_DISABLED = 'disabled';
+var EVENT_NAME_DISMISSED = 'dismissed';
+var EVENT_NAME_DISMISS_COUNT_DOWN = 'dismiss-count-down';
+var EVENT_NAME_ENABLE = 'enable';
+var EVENT_NAME_ENABLED = 'enabled';
+var EVENT_NAME_FILTERED = 'filtered';
+var EVENT_NAME_FIRST = 'first';
+var EVENT_NAME_FOCUSIN = 'focusin';
+var EVENT_NAME_FOCUSOUT = 'focusout';
+var EVENT_NAME_HEAD_CLICKED = 'head-clicked';
+var EVENT_NAME_HIDDEN = 'hidden';
+var EVENT_NAME_HIDE = 'hide';
+var EVENT_NAME_IMG_ERROR = 'img-error';
+var EVENT_NAME_INPUT = 'input';
+var EVENT_NAME_LAST = 'last';
+var EVENT_NAME_MOUSEENTER = 'mouseenter';
+var EVENT_NAME_MOUSELEAVE = 'mouseleave';
+var EVENT_NAME_NEXT = 'next';
+var EVENT_NAME_OK = 'ok';
+var EVENT_NAME_OPEN = 'open';
+var EVENT_NAME_PAGE_CLICK = 'page-click';
+var EVENT_NAME_PAUSED = 'paused';
+var EVENT_NAME_PREV = 'prev';
+var EVENT_NAME_REFRESH = 'refresh';
+var EVENT_NAME_REFRESHED = 'refreshed';
+var EVENT_NAME_REMOVE = 'remove';
+var EVENT_NAME_ROW_CLICKED = 'row-clicked';
+var EVENT_NAME_ROW_CONTEXTMENU = 'row-contextmenu';
+var EVENT_NAME_ROW_DBLCLICKED = 'row-dblclicked';
+var EVENT_NAME_ROW_HOVERED = 'row-hovered';
+var EVENT_NAME_ROW_MIDDLE_CLICKED = 'row-middle-clicked';
+var EVENT_NAME_ROW_SELECTED = 'row-selected';
+var EVENT_NAME_ROW_UNHOVERED = 'row-unhovered';
+var EVENT_NAME_SELECTED = 'selected';
+var EVENT_NAME_SHOW = 'show';
+var EVENT_NAME_SHOWN = 'shown';
+var EVENT_NAME_SLIDING_END = 'sliding-end';
+var EVENT_NAME_SLIDING_START = 'sliding-start';
+var EVENT_NAME_SORT_CHANGED = 'sort-changed';
+var EVENT_NAME_TAG_STATE = 'tag-state';
+var EVENT_NAME_TOGGLE = 'toggle';
+var EVENT_NAME_UNPAUSED = 'unpaused';
+var EVENT_NAME_UPDATE = 'update';
+var HOOK_EVENT_NAME_BEFORE_DESTROY = 'hook:beforeDestroy';
+var HOOK_EVENT_NAME_DESTROYED = 'hook:destroyed';
+var MODEL_EVENT_NAME_PREFIX = 'update:';
+var ROOT_EVENT_NAME_PREFIX = 'bv';
+var ROOT_EVENT_NAME_SEPARATOR = '::';
+var EVENT_OPTIONS_PASSIVE = {
+  passive: true
+};
+var EVENT_OPTIONS_NO_CAPTURE = {
+  passive: true,
+  capture: false
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/props.js
+// General types
+var PROP_TYPE_ANY = undefined;
+var PROP_TYPE_ARRAY = Array;
+var PROP_TYPE_BOOLEAN = Boolean;
+var PROP_TYPE_DATE = Date;
+var PROP_TYPE_FUNCTION = Function;
+var PROP_TYPE_NUMBER = Number;
+var PROP_TYPE_OBJECT = Object;
+var PROP_TYPE_REG_EXP = RegExp;
+var PROP_TYPE_STRING = String; // Multiple types
+
+var PROP_TYPE_ARRAY_FUNCTION = [PROP_TYPE_ARRAY, PROP_TYPE_FUNCTION];
+var PROP_TYPE_ARRAY_OBJECT = [PROP_TYPE_ARRAY, PROP_TYPE_OBJECT];
+var PROP_TYPE_ARRAY_OBJECT_STRING = [PROP_TYPE_ARRAY, PROP_TYPE_OBJECT, PROP_TYPE_STRING];
+var PROP_TYPE_ARRAY_STRING = [PROP_TYPE_ARRAY, PROP_TYPE_STRING];
+var PROP_TYPE_BOOLEAN_NUMBER = [PROP_TYPE_BOOLEAN, PROP_TYPE_NUMBER];
+var PROP_TYPE_BOOLEAN_NUMBER_STRING = [PROP_TYPE_BOOLEAN, PROP_TYPE_NUMBER, PROP_TYPE_STRING];
+var PROP_TYPE_BOOLEAN_STRING = [PROP_TYPE_BOOLEAN, PROP_TYPE_STRING];
+var PROP_TYPE_DATE_STRING = [PROP_TYPE_DATE, PROP_TYPE_STRING];
+var PROP_TYPE_FUNCTION_STRING = [PROP_TYPE_FUNCTION, PROP_TYPE_STRING];
+var PROP_TYPE_NUMBER_STRING = [PROP_TYPE_NUMBER, PROP_TYPE_STRING];
+var PROP_TYPE_NUMBER_OBJECT_STRING = [PROP_TYPE_NUMBER, PROP_TYPE_OBJECT, PROP_TYPE_STRING];
+var PROP_TYPE_OBJECT_FUNCTION = [PROP_TYPE_OBJECT, PROP_TYPE_FUNCTION];
+var PROP_TYPE_OBJECT_STRING = [PROP_TYPE_OBJECT, PROP_TYPE_STRING];
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/slots.js
+var SLOT_NAME_ADD_BUTTON_TEXT = 'add-button-text';
+var SLOT_NAME_APPEND = 'append';
+var SLOT_NAME_ASIDE = 'aside';
+var SLOT_NAME_BADGE = 'badge';
+var SLOT_NAME_BOTTOM_ROW = 'bottom-row';
+var SLOT_NAME_BUTTON_CONTENT = 'button-content';
+var SLOT_NAME_CUSTOM_FOOT = 'custom-foot';
+var SLOT_NAME_DECREMENT = 'decrement';
+var SLOT_NAME_DEFAULT = 'default';
+var SLOT_NAME_DESCRIPTION = 'description';
+var SLOT_NAME_DISMISS = 'dismiss';
+var SLOT_NAME_DROP_PLACEHOLDER = 'drop-placeholder';
+var SLOT_NAME_ELLIPSIS_TEXT = 'ellipsis-text';
+var SLOT_NAME_EMPTY = 'empty';
+var SLOT_NAME_EMPTYFILTERED = 'emptyfiltered';
+var SLOT_NAME_FILE_NAME = 'file-name';
+var SLOT_NAME_FIRST = 'first';
+var SLOT_NAME_FIRST_TEXT = 'first-text';
+var SLOT_NAME_FOOTER = 'footer';
+var SLOT_NAME_HEADER = 'header';
+var SLOT_NAME_HEADER_CLOSE = 'header-close';
+var SLOT_NAME_ICON_CLEAR = 'icon-clear';
+var SLOT_NAME_ICON_EMPTY = 'icon-empty';
+var SLOT_NAME_ICON_FULL = 'icon-full';
+var SLOT_NAME_ICON_HALF = 'icon-half';
+var SLOT_NAME_IMG = 'img';
+var SLOT_NAME_INCREMENT = 'increment';
+var SLOT_NAME_INVALID_FEEDBACK = 'invalid-feedback';
+var SLOT_NAME_LABEL = 'label';
+var SLOT_NAME_LAST_TEXT = 'last-text';
+var SLOT_NAME_LEAD = 'lead';
+var SLOT_NAME_LOADING = 'loading';
+var SLOT_NAME_MODAL_BACKDROP = 'modal-backdrop';
+var SLOT_NAME_MODAL_CANCEL = 'modal-cancel';
+var SLOT_NAME_MODAL_FOOTER = 'modal-footer';
+var SLOT_NAME_MODAL_HEADER = 'modal-header';
+var SLOT_NAME_MODAL_HEADER_CLOSE = 'modal-header-close';
+var SLOT_NAME_MODAL_OK = 'modal-ok';
+var SLOT_NAME_MODAL_TITLE = 'modal-title';
+var SLOT_NAME_NAV_NEXT_DECADE = 'nav-next-decade';
+var SLOT_NAME_NAV_NEXT_MONTH = 'nav-next-month';
+var SLOT_NAME_NAV_NEXT_YEAR = 'nav-next-year';
+var SLOT_NAME_NAV_PEV_DECADE = 'nav-prev-decade';
+var SLOT_NAME_NAV_PEV_MONTH = 'nav-prev-month';
+var SLOT_NAME_NAV_PEV_YEAR = 'nav-prev-year';
+var SLOT_NAME_NAV_THIS_MONTH = 'nav-this-month';
+var SLOT_NAME_NEXT_TEXT = 'next-text';
+var SLOT_NAME_OVERLAY = 'overlay';
+var SLOT_NAME_PAGE = 'page';
+var SLOT_NAME_PLACEHOLDER = 'placeholder';
+var SLOT_NAME_PREPEND = 'prepend';
+var SLOT_NAME_PREV_TEXT = 'prev-text';
+var SLOT_NAME_ROW_DETAILS = 'row-details';
+var SLOT_NAME_TABLE_BUSY = 'table-busy';
+var SLOT_NAME_TABLE_CAPTION = 'table-caption';
+var SLOT_NAME_TABLE_COLGROUP = 'table-colgroup';
+var SLOT_NAME_TABS_END = 'tabs-end';
+var SLOT_NAME_TABS_START = 'tabs-start';
+var SLOT_NAME_TEXT = 'text';
+var SLOT_NAME_THEAD_TOP = 'thead-top';
+var SLOT_NAME_TITLE = 'title';
+var SLOT_NAME_TOAST_TITLE = 'toast-title';
+var SLOT_NAME_TOP_ROW = 'top-row';
+var SLOT_NAME_VALID_FEEDBACK = 'valid-feedback';
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/env.js
+var HAS_WINDOW_SUPPORT = typeof window !== 'undefined';
+var HAS_DOCUMENT_SUPPORT = typeof document !== 'undefined';
+var HAS_NAVIGATOR_SUPPORT = typeof navigator !== 'undefined';
+var HAS_PROMISE_SUPPORT = typeof Promise !== 'undefined';
+/* istanbul ignore next: JSDOM always returns false */
+
+var HAS_MUTATION_OBSERVER_SUPPORT = typeof MutationObserver !== 'undefined' || typeof WebKitMutationObserver !== 'undefined' || typeof MozMutationObserver !== 'undefined';
+var IS_BROWSER = HAS_WINDOW_SUPPORT && HAS_DOCUMENT_SUPPORT && HAS_NAVIGATOR_SUPPORT;
+var WINDOW = HAS_WINDOW_SUPPORT ? window : {};
+var DOCUMENT = HAS_DOCUMENT_SUPPORT ? document : {};
+var NAVIGATOR = HAS_NAVIGATOR_SUPPORT ? navigator : {};
+var USER_AGENT = (NAVIGATOR.userAgent || '').toLowerCase();
+var IS_JSDOM = USER_AGENT.indexOf('jsdom') > 0;
+var IS_IE = /msie|trident/.test(USER_AGENT); // Determine if the browser supports the option passive for events
+
+var HAS_PASSIVE_EVENT_SUPPORT = function () {
+  var passiveEventSupported = false;
+
+  if (IS_BROWSER) {
+    try {
+      var options = {
+        // This function will be called when the browser
+        // attempts to access the passive property
+        get passive() {
+          /* istanbul ignore next: will never be called in JSDOM */
+          passiveEventSupported = true;
+        }
+
+      };
+      WINDOW.addEventListener('test', options, options);
+      WINDOW.removeEventListener('test', options, options);
+    } catch (_unused) {
+      /* istanbul ignore next: will never be called in JSDOM */
+      passiveEventSupported = false;
+    }
+  }
+
+  return passiveEventSupported;
+}();
+var HAS_TOUCH_SUPPORT = IS_BROWSER && ('ontouchstart' in DOCUMENT.documentElement || NAVIGATOR.maxTouchPoints > 0);
+var HAS_POINTER_EVENT_SUPPORT = IS_BROWSER && Boolean(WINDOW.PointerEvent || WINDOW.MSPointerEvent);
+/* istanbul ignore next: JSDOM only checks for 'IntersectionObserver' */
+
+var HAS_INTERACTION_OBSERVER_SUPPORT = IS_BROWSER && 'IntersectionObserver' in WINDOW && 'IntersectionObserverEntry' in WINDOW && // Edge 15 and UC Browser lack support for `isIntersecting`
+// but we an use `intersectionRatio > 0` instead
+// 'isIntersecting' in window.IntersectionObserverEntry.prototype &&
+'intersectionRatio' in WINDOW.IntersectionObserverEntry.prototype;
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/safe-types.js
+function safe_types_typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { safe_types_typeof = function _typeof(obj) { return typeof obj; }; } else { safe_types_typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return safe_types_typeof(obj); }
+
+function safe_types_classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function safe_types_inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); if (superClass) _setPrototypeOf(subClass, superClass); }
+
+function _createSuper(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct(); return function _createSuperInternal() { var Super = _getPrototypeOf(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return safe_types_possibleConstructorReturn(this, result); }; }
+
+function safe_types_possibleConstructorReturn(self, call) { if (call && (safe_types_typeof(call) === "object" || typeof call === "function")) { return call; } return _assertThisInitialized(self); }
+
+function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
+
+function _wrapNativeSuper(Class) { var _cache = typeof Map === "function" ? new Map() : undefined; _wrapNativeSuper = function _wrapNativeSuper(Class) { if (Class === null || !_isNativeFunction(Class)) return Class; if (typeof Class !== "function") { throw new TypeError("Super expression must either be null or a function"); } if (typeof _cache !== "undefined") { if (_cache.has(Class)) return _cache.get(Class); _cache.set(Class, Wrapper); } function Wrapper() { return _construct(Class, arguments, _getPrototypeOf(this).constructor); } Wrapper.prototype = Object.create(Class.prototype, { constructor: { value: Wrapper, enumerable: false, writable: true, configurable: true } }); return _setPrototypeOf(Wrapper, Class); }; return _wrapNativeSuper(Class); }
+
+function _construct(Parent, args, Class) { if (_isNativeReflectConstruct()) { _construct = Reflect.construct; } else { _construct = function _construct(Parent, args, Class) { var a = [null]; a.push.apply(a, args); var Constructor = Function.bind.apply(Parent, a); var instance = new Constructor(); if (Class) _setPrototypeOf(instance, Class.prototype); return instance; }; } return _construct.apply(null, arguments); }
+
+function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Date.prototype.toString.call(Reflect.construct(Date, [], function () {})); return true; } catch (e) { return false; } }
+
+function _isNativeFunction(fn) { return Function.toString.call(fn).indexOf("[native code]") !== -1; }
+
+function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
+
+function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
+
+
+/* istanbul ignore next */
+
+var Element = HAS_WINDOW_SUPPORT ? WINDOW.Element : /*#__PURE__*/function (_Object) {
+  safe_types_inherits(Element, _Object);
+
+  var _super = _createSuper(Element);
+
+  function Element() {
+    safe_types_classCallCheck(this, Element);
+
+    return _super.apply(this, arguments);
+  }
+
+  return Element;
+}( /*#__PURE__*/_wrapNativeSuper(Object));
+/* istanbul ignore next */
+
+var safe_types_HTMLElement = HAS_WINDOW_SUPPORT ? WINDOW.HTMLElement : /*#__PURE__*/function (_Element) {
+  safe_types_inherits(HTMLElement, _Element);
+
+  var _super2 = _createSuper(HTMLElement);
+
+  function HTMLElement() {
+    safe_types_classCallCheck(this, HTMLElement);
+
+    return _super2.apply(this, arguments);
+  }
+
+  return HTMLElement;
+}(Element);
+/* istanbul ignore next */
+
+var SVGElement = HAS_WINDOW_SUPPORT ? WINDOW.SVGElement : /*#__PURE__*/function (_Element2) {
+  safe_types_inherits(SVGElement, _Element2);
+
+  var _super3 = _createSuper(SVGElement);
+
+  function SVGElement() {
+    safe_types_classCallCheck(this, SVGElement);
+
+    return _super3.apply(this, arguments);
+  }
+
+  return SVGElement;
+}(Element);
+/* istanbul ignore next */
+
+var File = HAS_WINDOW_SUPPORT ? WINDOW.File : /*#__PURE__*/function (_Object2) {
+  safe_types_inherits(File, _Object2);
+
+  var _super4 = _createSuper(File);
+
+  function File() {
+    safe_types_classCallCheck(this, File);
+
+    return _super4.apply(this, arguments);
+  }
+
+  return File;
+}( /*#__PURE__*/_wrapNativeSuper(Object));
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/regex.js
+// --- General ---
+var RX_ARRAY_NOTATION = /\[(\d+)]/g;
+var RX_BV_PREFIX = /^(BV?)/;
+var RX_DIGITS = /^\d+$/;
+var RX_EXTENSION = /^\..+/;
+var RX_HASH = /^#/;
+var RX_HASH_ID = /^#[A-Za-z]+[\w\-:.]*$/;
+var RX_HTML_TAGS = /(<([^>]+)>)/gi;
+var RX_HYPHENATE = /\B([A-Z])/g;
+var RX_LOWER_UPPER = /([a-z])([A-Z])/g;
+var RX_NUMBER = /^[0-9]*\.?[0-9]+$/;
+var RX_PLUS = /\+/g;
+var RX_REGEXP_REPLACE = /[-/\\^$*+?.()|[\]{}]/g;
+var RX_SPACES = /[\s\uFEFF\xA0]+/g;
+var RX_SPACE_SPLIT = /\s+/;
+var RX_STAR = /\/\*$/;
+var RX_START_SPACE_WORD = /(\s|^)(\w)/g;
+var RX_TRIM_LEFT = /^\s+/;
+var RX_TRIM_RIGHT = /\s+$/;
+var RX_UNDERSCORE = /_/g;
+var RX_UN_KEBAB = /-(\w)/g; // --- Date ---
+// Loose YYYY-MM-DD matching, ignores any appended time inforation
+// Matches '1999-12-20', '1999-1-1', '1999-01-20T22:51:49.118Z', '1999-01-02 13:00:00'
+
+var RX_DATE = /^\d+-\d\d?-\d\d?(?:\s|T|$)/; // Used to split off the date parts of the YYYY-MM-DD string
+
+var RX_DATE_SPLIT = /-|\s|T/; // Time string RegEx (optional seconds)
+
+var RX_TIME = /^([0-1]?[0-9]|2[0-3]):[0-5]?[0-9](:[0-5]?[0-9])?$/; // --- URL ---
+// HREFs must end with a hash followed by at least one non-hash character
+
+var RX_HREF = /^.*(#[^#]+)$/;
+var RX_ENCODED_COMMA = /%2C/g;
+var RX_ENCODE_REVERSE = /[!'()*]/g;
+var RX_QUERY_START = /^(\?|#|&)/; // --- Aspect ---
+
+var RX_ASPECT = /^\d+(\.\d*)?[/:]\d+(\.\d*)?$/;
+var RX_ASPECT_SEPARATOR = /[/:]/; // --- Grid ---
+
+var RX_COL_CLASS = /^col-/; // --- Icon ---
+
+var RX_ICON_PREFIX = /^BIcon/; // --- Locale ---
+
+var RX_STRIP_LOCALE_MODS = /-u-.+/;
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/inspect.js
+function inspect_typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { inspect_typeof = function _typeof(obj) { return typeof obj; }; } else { inspect_typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return inspect_typeof(obj); }
+
+
+ // --- Convenience inspection utilities ---
+
+var toType = function toType(value) {
+  return inspect_typeof(value);
+};
+var toRawType = function toRawType(value) {
+  return Object.prototype.toString.call(value).slice(8, -1);
+};
+var toRawTypeLC = function toRawTypeLC(value) {
+  return toRawType(value).toLowerCase();
+};
+var isUndefined = function isUndefined(value) {
+  return value === undefined;
+};
+var isNull = function isNull(value) {
+  return value === null;
+};
+var isEmptyString = function isEmptyString(value) {
+  return value === '';
+};
+var isUndefinedOrNull = function isUndefinedOrNull(value) {
+  return isUndefined(value) || isNull(value);
+};
+var isUndefinedOrNullOrEmpty = function isUndefinedOrNullOrEmpty(value) {
+  return isUndefinedOrNull(value) || isEmptyString(value);
+};
+var isFunction = function isFunction(value) {
+  return toType(value) === 'function';
+};
+var isBoolean = function isBoolean(value) {
+  return toType(value) === 'boolean';
+};
+var isString = function isString(value) {
+  return toType(value) === 'string';
+};
+var inspect_isNumber = function isNumber(value) {
+  return toType(value) === 'number';
+};
+var inspect_isNumeric = function isNumeric(value) {
+  return RX_NUMBER.test(String(value));
+};
+var isPrimitive = function isPrimitive(value) {
+  return isBoolean(value) || isString(value) || inspect_isNumber(value);
+};
+var isArray = function isArray(value) {
+  return Array.isArray(value);
+}; // Quick object check
+// This is primarily used to tell Objects from primitive values
+// when we know the value is a JSON-compliant type
+// Note object could be a complex type like array, Date, etc.
+
+var isObject = function isObject(obj) {
+  return obj !== null && inspect_typeof(obj) === 'object';
+}; // Strict object type check
+// Only returns true for plain JavaScript objects
+
+var isPlainObject = function isPlainObject(obj) {
+  return Object.prototype.toString.call(obj) === '[object Object]';
+};
+var isDate = function isDate(value) {
+  return value instanceof Date;
+};
+var isEvent = function isEvent(value) {
+  return value instanceof Event;
+};
+var inspect_isFile = function isFile(value) {
+  return value instanceof File;
+};
+var isRegExp = function isRegExp(value) {
+  return toRawType(value) === 'RegExp';
+};
+var isPromise = function isPromise(value) {
+  return !isUndefinedOrNull(value) && isFunction(value.then) && isFunction(value.catch);
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/array.js
+ // --- Static ---
+
+var from = function from() {
+  return Array.from.apply(Array, arguments);
+}; // --- Instance ---
+
+var arrayIncludes = function arrayIncludes(array, value) {
+  return array.indexOf(value) !== -1;
+};
+var concat = function concat() {
+  for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+    args[_key] = arguments[_key];
+  }
+
+  return Array.prototype.concat.apply([], args);
+}; // --- Utilities ---
+
+var array_createArray = function createArray(length, fillFn) {
+  var mapFn = isFunction(fillFn) ? fillFn : function () {
+    return fillFn;
+  };
+  return Array.apply(null, {
+    length: length
+  }).map(mapFn);
+};
+var array_flatten = function flatten(array) {
+  return array.reduce(function (result, item) {
+    return concat(result, item);
+  }, []);
+};
+var flattenDeep = function flattenDeep(array) {
+  return array.reduce(function (result, item) {
+    return concat(result, Array.isArray(item) ? flattenDeep(item) : item);
+  }, []);
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/number.js
+// Number utilities
+// Converts a value (string, number, etc.) to an integer number
+// Assumes radix base 10
+var toInteger = function toInteger(value) {
+  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : NaN;
+  var integer = parseInt(value, 10);
+  return isNaN(integer) ? defaultValue : integer;
+}; // Converts a value (string, number, etc.) to a number
+
+var toFloat = function toFloat(value) {
+  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : NaN;
+  var float = parseFloat(value);
+  return isNaN(float) ? defaultValue : float;
+}; // Converts a value (string, number, etc.) to a string
+// representation with `precision` digits after the decimal
+// Returns the string 'NaN' if the value cannot be converted
+
+var toFixed = function toFixed(val, precision) {
+  return toFloat(val).toFixed(toInteger(precision, 0));
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/string.js
+// String utilities
+
+ // --- Utilities ---
+// Converts PascalCase or camelCase to kebab-case
+
+var string_kebabCase = function kebabCase(str) {
+  return str.replace(RX_HYPHENATE, '-$1').toLowerCase();
+}; // Converts a kebab-case or camelCase string to PascalCase
+
+var string_pascalCase = function pascalCase(str) {
+  str = string_kebabCase(str).replace(RX_UN_KEBAB, function (_, c) {
+    return c ? c.toUpperCase() : '';
+  });
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}; // Converts a string, including strings in camelCase or snake_case, into Start Case
+// It keeps original single quote and hyphen in the word
+// https://github.com/UrbanCompass/to-start-case
+
+var string_startCase = function startCase(str) {
+  return str.replace(RX_UNDERSCORE, ' ').replace(RX_LOWER_UPPER, function (str, $1, $2) {
+    return $1 + ' ' + $2;
+  }).replace(RX_START_SPACE_WORD, function (str, $1, $2) {
+    return $1 + $2.toUpperCase();
+  });
+}; // Lowercases the first letter of a string and returns a new string
+
+var string_lowerFirst = function lowerFirst(str) {
+  str = isString(str) ? str.trim() : String(str);
+  return str.charAt(0).toLowerCase() + str.slice(1);
+}; // Uppercases the first letter of a string and returns a new string
+
+var string_upperFirst = function upperFirst(str) {
+  str = isString(str) ? str.trim() : String(str);
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}; // Escape characters to be used in building a regular expression
+
+var string_escapeRegExp = function escapeRegExp(str) {
+  return str.replace(RX_REGEXP_REPLACE, '\\$&');
+}; // Convert a value to a string that can be rendered
+// `undefined`/`null` will be converted to `''`
+// Plain objects and arrays will be JSON stringified
+
+var string_toString = function toString(val) {
+  var spaces = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2;
+  return isUndefinedOrNull(val) ? '' : isArray(val) || isPlainObject(val) && val.toString === Object.prototype.toString ? JSON.stringify(val, null, spaces) : String(val);
+}; // Remove leading white space from a string
+
+var string_trimLeft = function trimLeft(str) {
+  return string_toString(str).replace(RX_TRIM_LEFT, '');
+}; // Remove Trailing white space from a string
+
+var string_trimRight = function trimRight(str) {
+  return string_toString(str).replace(RX_TRIM_RIGHT, '');
+}; // Remove leading and trailing white space from a string
+
+var trim = function trim(str) {
+  return string_toString(str).trim();
+}; // Lower case a string
+
+var lowerCase = function lowerCase(str) {
+  return string_toString(str).toLowerCase();
+}; // Upper case a string
+
+var upperCase = function upperCase(str) {
+  return string_toString(str).toUpperCase();
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/dom.js
+
+
+
+
+
+ // --- Constants ---
+
+var ELEMENT_PROTO = Element.prototype;
+var TABABLE_SELECTOR = ['button', '[href]:not(.disabled)', 'input', 'select', 'textarea', '[tabindex]', '[contenteditable]'].map(function (s) {
+  return "".concat(s, ":not(:disabled):not([disabled])");
+}).join(', '); // --- Normalization utils ---
+// See: https://developer.mozilla.org/en-US/docs/Web/API/Element/matches#Polyfill
+
+/* istanbul ignore next */
+
+var matchesEl = ELEMENT_PROTO.matches || ELEMENT_PROTO.msMatchesSelector || ELEMENT_PROTO.webkitMatchesSelector; // See: https://developer.mozilla.org/en-US/docs/Web/API/Element/closest
+
+/* istanbul ignore next */
+
+var closestEl = ELEMENT_PROTO.closest || function (sel) {
+  var el = this;
+
+  do {
+    // Use our "patched" matches function
+    if (matches(el, sel)) {
+      return el;
+    }
+
+    el = el.parentElement || el.parentNode;
+  } while (!isNull(el) && el.nodeType === Node.ELEMENT_NODE);
+
+  return null;
+}; // `requestAnimationFrame()` convenience method
+
+/* istanbul ignore next: JSDOM always returns the first option */
+
+var requestAF = WINDOW.requestAnimationFrame || WINDOW.webkitRequestAnimationFrame || WINDOW.mozRequestAnimationFrame || WINDOW.msRequestAnimationFrame || WINDOW.oRequestAnimationFrame || // Fallback, but not a true polyfill
+// Only needed for Opera Mini
+
+/* istanbul ignore next */
+function (cb) {
+  return setTimeout(cb, 16);
+};
+var MutationObs = WINDOW.MutationObserver || WINDOW.WebKitMutationObserver || WINDOW.MozMutationObserver || null; // --- Utils ---
+// Remove a node from DOM
+
+var removeNode = function removeNode(el) {
+  return el && el.parentNode && el.parentNode.removeChild(el);
+}; // Determine if an element is an HTML element
+
+var isElement = function isElement(el) {
+  return !!(el && el.nodeType === Node.ELEMENT_NODE);
+}; // Get the currently active HTML element
+
+var dom_getActiveElement = function getActiveElement() {
+  var excludes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var activeElement = DOCUMENT.activeElement;
+  return activeElement && !excludes.some(function (el) {
+    return el === activeElement;
+  }) ? activeElement : null;
+}; // Returns `true` if a tag's name equals `name`
+
+var dom_isTag = function isTag(tag, name) {
+  return string_toString(tag).toLowerCase() === string_toString(name).toLowerCase();
+}; // Determine if an HTML element is the currently active element
+
+var isActiveElement = function isActiveElement(el) {
+  return isElement(el) && el === dom_getActiveElement();
+}; // Determine if an HTML element is visible - Faster than CSS check
+
+var dom_isVisible = function isVisible(el) {
+  if (!isElement(el) || !el.parentNode || !dom_contains(DOCUMENT.body, el)) {
+    // Note this can fail for shadow dom elements since they
+    // are not a direct descendant of document.body
+    return false;
+  }
+
+  if (getStyle(el, 'display') === 'none') {
+    // We do this check to help with vue-test-utils when using v-show
+
+    /* istanbul ignore next */
+    return false;
+  } // All browsers support getBoundingClientRect(), except JSDOM as it returns all 0's for values :(
+  // So any tests that need isVisible will fail in JSDOM
+  // Except when we override the getBCR prototype in some tests
+
+
+  var bcr = getBCR(el);
+  return !!(bcr && bcr.height > 0 && bcr.width > 0);
+}; // Determine if an element is disabled
+
+var dom_isDisabled = function isDisabled(el) {
+  return !isElement(el) || el.disabled || hasAttr(el, 'disabled') || hasClass(el, 'disabled');
+}; // Cause/wait-for an element to reflow its content (adjusting its height/width)
+
+var reflow = function reflow(el) {
+  // Requesting an elements offsetHight will trigger a reflow of the element content
+
+  /* istanbul ignore next: reflow doesn't happen in JSDOM */
+  return isElement(el) && el.offsetHeight;
+}; // Select all elements matching selector. Returns `[]` if none found
+
+var dom_selectAll = function selectAll(selector, root) {
+  return from((isElement(root) ? root : DOCUMENT).querySelectorAll(selector));
+}; // Select a single element, returns `null` if not found
+
+var dom_select = function select(selector, root) {
+  return (isElement(root) ? root : DOCUMENT).querySelector(selector) || null;
+}; // Determine if an element matches a selector
+
+var matches = function matches(el, selector) {
+  return isElement(el) ? matchesEl.call(el, selector) : false;
+}; // Finds closest element matching selector. Returns `null` if not found
+
+var closest = function closest(selector, root) {
+  var includeRoot = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+
+  if (!isElement(root)) {
+    return null;
+  }
+
+  var el = closestEl.call(root, selector); // Native closest behaviour when `includeRoot` is truthy,
+  // else emulate jQuery closest and return `null` if match is
+  // the passed in root element when `includeRoot` is falsey
+
+  return includeRoot ? el : el === root ? null : el;
+}; // Returns true if the parent element contains the child element
+
+var dom_contains = function contains(parent, child) {
+  return parent && isFunction(parent.contains) ? parent.contains(child) : false;
+}; // Get an element given an ID
+
+var dom_getById = function getById(id) {
+  return DOCUMENT.getElementById(/^#/.test(id) ? id.slice(1) : id) || null;
+}; // Add a class to an element
+
+var addClass = function addClass(el, className) {
+  // We are checking for `el.classList` existence here since IE 11
+  // returns `undefined` for some elements (e.g. SVG elements)
+  // See https://github.com/bootstrap-vue/bootstrap-vue/issues/2713
+  if (className && isElement(el) && el.classList) {
+    el.classList.add(className);
+  }
+}; // Remove a class from an element
+
+var removeClass = function removeClass(el, className) {
+  // We are checking for `el.classList` existence here since IE 11
+  // returns `undefined` for some elements (e.g. SVG elements)
+  // See https://github.com/bootstrap-vue/bootstrap-vue/issues/2713
+  if (className && isElement(el) && el.classList) {
+    el.classList.remove(className);
+  }
+}; // Test if an element has a class
+
+var hasClass = function hasClass(el, className) {
+  // We are checking for `el.classList` existence here since IE 11
+  // returns `undefined` for some elements (e.g. SVG elements)
+  // See https://github.com/bootstrap-vue/bootstrap-vue/issues/2713
+  if (className && isElement(el) && el.classList) {
+    return el.classList.contains(className);
+  }
+
+  return false;
+}; // Set an attribute on an element
+
+var setAttr = function setAttr(el, attr, value) {
+  if (attr && isElement(el)) {
+    el.setAttribute(attr, value);
+  }
+}; // Remove an attribute from an element
+
+var removeAttr = function removeAttr(el, attr) {
+  if (attr && isElement(el)) {
+    el.removeAttribute(attr);
+  }
+}; // Get an attribute value from an element
+// Returns `null` if not found
+
+var getAttr = function getAttr(el, attr) {
+  return attr && isElement(el) ? el.getAttribute(attr) : null;
+}; // Determine if an attribute exists on an element
+// Returns `true` or `false`, or `null` if element not found
+
+var hasAttr = function hasAttr(el, attr) {
+  return attr && isElement(el) ? el.hasAttribute(attr) : null;
+}; // Set an style property on an element
+
+var setStyle = function setStyle(el, prop, value) {
+  if (prop && isElement(el)) {
+    el.style[prop] = value;
+  }
+}; // Remove an style property from an element
+
+var removeStyle = function removeStyle(el, prop) {
+  if (prop && isElement(el)) {
+    el.style[prop] = '';
+  }
+}; // Get an style property value from an element
+// Returns `null` if not found
+
+var getStyle = function getStyle(el, prop) {
+  return prop && isElement(el) ? el.style[prop] || null : null;
+}; // Return the Bounding Client Rect of an element
+// Returns `null` if not an element
+
+/* istanbul ignore next: getBoundingClientRect() doesn't work in JSDOM */
+
+var getBCR = function getBCR(el) {
+  return isElement(el) ? el.getBoundingClientRect() : null;
+}; // Get computed style object for an element
+
+/* istanbul ignore next: getComputedStyle() doesn't work in JSDOM */
+
+var dom_getCS = function getCS(el) {
+  var getComputedStyle = WINDOW.getComputedStyle;
+  return getComputedStyle && isElement(el) ? getComputedStyle(el) : {};
+}; // Returns a `Selection` object representing the range of text selected
+// Returns `null` if no window support is given
+
+/* istanbul ignore next: getSelection() doesn't work in JSDOM */
+
+var dom_getSel = function getSel() {
+  var getSelection = WINDOW.getSelection;
+  return getSelection ? WINDOW.getSelection() : null;
+}; // Return an element's offset with respect to document element
+// https://j11y.io/jquery/#v=git&fn=jQuery.fn.offset
+
+var offset = function offset(el)
+/* istanbul ignore next: getBoundingClientRect(), getClientRects() doesn't work in JSDOM */
+{
+  var _offset = {
+    top: 0,
+    left: 0
+  };
+
+  if (!isElement(el) || el.getClientRects().length === 0) {
+    return _offset;
+  }
+
+  var bcr = getBCR(el);
+
+  if (bcr) {
+    var win = el.ownerDocument.defaultView;
+    _offset.top = bcr.top + win.pageYOffset;
+    _offset.left = bcr.left + win.pageXOffset;
+  }
+
+  return _offset;
+}; // Return an element's offset with respect to to its offsetParent
+// https://j11y.io/jquery/#v=git&fn=jQuery.fn.position
+
+var dom_position = function position(el)
+/* istanbul ignore next: getBoundingClientRect() doesn't work in JSDOM */
+{
+  var _offset = {
+    top: 0,
+    left: 0
+  };
+
+  if (!isElement(el)) {
+    return _offset;
+  }
+
+  var parentOffset = {
+    top: 0,
+    left: 0
+  };
+  var elStyles = dom_getCS(el);
+
+  if (elStyles.position === 'fixed') {
+    _offset = getBCR(el) || _offset;
+  } else {
+    _offset = offset(el);
+    var doc = el.ownerDocument;
+    var offsetParent = el.offsetParent || doc.documentElement;
+
+    while (offsetParent && (offsetParent === doc.body || offsetParent === doc.documentElement) && dom_getCS(offsetParent).position === 'static') {
+      offsetParent = offsetParent.parentNode;
+    }
+
+    if (offsetParent && offsetParent !== el && offsetParent.nodeType === Node.ELEMENT_NODE) {
+      parentOffset = offset(offsetParent);
+      var offsetParentStyles = dom_getCS(offsetParent);
+      parentOffset.top += toFloat(offsetParentStyles.borderTopWidth, 0);
+      parentOffset.left += toFloat(offsetParentStyles.borderLeftWidth, 0);
+    }
+  }
+
+  return {
+    top: _offset.top - parentOffset.top - toFloat(elStyles.marginTop, 0),
+    left: _offset.left - parentOffset.left - toFloat(elStyles.marginLeft, 0)
+  };
+}; // Find all tabable elements in the given element
+// Assumes users have not used `tabindex` > `0` on elements
+
+var getTabables = function getTabables() {
+  var rootEl = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : document;
+  return dom_selectAll(TABABLE_SELECTOR, rootEl).filter(dom_isVisible).filter(function (el) {
+    return el.tabIndex > -1 && !el.disabled;
+  });
+}; // Attempt to focus an element, and return `true` if successful
+
+var attemptFocus = function attemptFocus(el) {
+  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+  try {
+    el.focus(options);
+  } catch (_unused) {}
+
+  return isActiveElement(el);
+}; // Attempt to blur an element, and return `true` if successful
+
+var attemptBlur = function attemptBlur(el) {
+  try {
+    el.blur();
+  } catch (_unused2) {}
+
+  return !isActiveElement(el);
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/object.js
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+ // --- Static ---
+
+var object_assign = function assign() {
+  return Object.assign.apply(Object, arguments);
+};
+var create = function create(proto, optionalProps) {
+  return Object.create(proto, optionalProps);
+};
+var defineProperties = function defineProperties(obj, props) {
+  return Object.defineProperties(obj, props);
+};
+var defineProperty = function defineProperty(obj, prop, descriptor) {
+  return Object.defineProperty(obj, prop, descriptor);
+};
+var freeze = function freeze(obj) {
+  return Object.freeze(obj);
+};
+var getOwnPropertyNames = function getOwnPropertyNames(obj) {
+  return Object.getOwnPropertyNames(obj);
+};
+var getOwnPropertyDescriptor = function getOwnPropertyDescriptor(obj, prop) {
+  return Object.getOwnPropertyDescriptor(obj, prop);
+};
+var getOwnPropertySymbols = function getOwnPropertySymbols(obj) {
+  return Object.getOwnPropertySymbols(obj);
+};
+var getPrototypeOf = function getPrototypeOf(obj) {
+  return Object.getPrototypeOf(obj);
+};
+var is = function is(value1, value2) {
+  return Object.is(value1, value2);
+};
+var isFrozen = function isFrozen(obj) {
+  return Object.isFrozen(obj);
+};
+var keys = function keys(obj) {
+  return Object.keys(obj);
+}; // --- "Instance" ---
+
+var object_hasOwnProperty = function hasOwnProperty(obj, prop) {
+  return Object.prototype.hasOwnProperty.call(obj, prop);
+};
+var object_toString = function toString(obj) {
+  return Object.prototype.toString.call(obj);
+}; // --- Utilities ---
+// Shallow copy an object
+
+var object_clone = function clone(obj) {
+  return _objectSpread({}, obj);
+}; // Return a shallow copy of object with the specified properties only
+// See: https://gist.github.com/bisubus/2da8af7e801ffd813fab7ac221aa7afc
+
+var pick = function pick(obj, props) {
+  return keys(obj).filter(function (key) {
+    return props.indexOf(key) !== -1;
+  }).reduce(function (result, key) {
+    return _objectSpread(_objectSpread({}, result), {}, _defineProperty({}, key, obj[key]));
+  }, {});
+}; // Return a shallow copy of object with the specified properties omitted
+// See: https://gist.github.com/bisubus/2da8af7e801ffd813fab7ac221aa7afc
+
+var omit = function omit(obj, props) {
+  return keys(obj).filter(function (key) {
+    return props.indexOf(key) === -1;
+  }).reduce(function (result, key) {
+    return _objectSpread(_objectSpread({}, result), {}, _defineProperty({}, key, obj[key]));
+  }, {});
+}; // Merges two object deeply together
+// See: https://gist.github.com/Salakar/1d7137de9cb8b704e48a
+
+var object_mergeDeep = function mergeDeep(target, source) {
+  if (isObject(target) && isObject(source)) {
+    keys(source).forEach(function (key) {
+      if (isObject(source[key])) {
+        if (!target[key] || !isObject(target[key])) {
+          target[key] = source[key];
+        }
+
+        mergeDeep(target[key], source[key]);
+      } else {
+        object_assign(target, _defineProperty({}, key, source[key]));
+      }
+    });
+  }
+
+  return target;
+}; // Returns a shallow copy of the object with keys in sorted order
+
+var sortKeys = function sortKeys(obj) {
+  return keys(obj).sort().reduce(function (result, key) {
+    return _objectSpread(_objectSpread({}, result), {}, _defineProperty({}, key, obj[key]));
+  }, {});
+}; // Convenience method to create a read-only descriptor
+
+var readonlyDescriptor = function readonlyDescriptor() {
+  return {
+    enumerable: true,
+    configurable: false,
+    writable: false
+  };
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/clone-deep.js
+function clone_deep_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function clone_deep_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { clone_deep_ownKeys(Object(source), true).forEach(function (key) { clone_deep_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { clone_deep_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function clone_deep_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function clone_deep_toConsumableArray(arr) { return clone_deep_arrayWithoutHoles(arr) || clone_deep_iterableToArray(arr) || clone_deep_unsupportedIterableToArray(arr) || clone_deep_nonIterableSpread(); }
+
+function clone_deep_nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function clone_deep_unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return clone_deep_arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return clone_deep_arrayLikeToArray(o, minLen); }
+
+function clone_deep_iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function clone_deep_arrayWithoutHoles(arr) { if (Array.isArray(arr)) return clone_deep_arrayLikeToArray(arr); }
+
+function clone_deep_arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+
+
+var clone_deep_cloneDeep = function cloneDeep(obj) {
+  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : obj;
+
+  if (isArray(obj)) {
+    return obj.reduce(function (result, val) {
+      return [].concat(clone_deep_toConsumableArray(result), [cloneDeep(val, val)]);
+    }, []);
+  }
+
+  if (isPlainObject(obj)) {
+    return keys(obj).reduce(function (result, key) {
+      return clone_deep_objectSpread(clone_deep_objectSpread({}, result), {}, clone_deep_defineProperty({}, key, cloneDeep(obj[key], obj[key])));
+    }, {});
+  }
+
+  return defaultValue;
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/config.js
+var NAME = 'BvConfig';
+var PROP_NAME = '$bvConfig';
+var DEFAULT_BREAKPOINT = ['xs', 'sm', 'md', 'lg', 'xl'];
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/memoize.js
+
+var memoize_memoize = function memoize(fn) {
+  var cache = create(null);
+  return function () {
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+
+    var argsKey = JSON.stringify(args);
+    return cache[argsKey] = cache[argsKey] || fn.apply(null, args);
+  };
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/config.js
+
+
+
+ // --- Constants ---
+
+var VueProto = vue_runtime_esm["default"].prototype; // --- Getter methods ---
+// All methods return a deep clone (immutable) copy of the config value,
+// to prevent mutation of the user config object
+// Get the current config
+
+var config_getConfig = function getConfig() {
+  var bvConfig = VueProto[PROP_NAME];
+  return bvConfig ? bvConfig.getConfig() : {};
+}; // Method to grab a config value based on a dotted/array notation key
+
+var config_getConfigValue = function getConfigValue(key) {
+  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+  var bvConfig = VueProto[PROP_NAME];
+  return bvConfig ? bvConfig.getConfigValue(key, defaultValue) : clone_deep_cloneDeep(defaultValue);
+}; // Method to grab a config value for a particular component
+
+var getComponentConfig = function getComponentConfig(key) {
+  var propKey = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+  var defaultValue = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
+  // Return the particular config value for key if specified,
+  // otherwise we return the full config (or an empty object if not found)
+  return propKey ? config_getConfigValue("".concat(key, ".").concat(propKey), defaultValue) : config_getConfigValue(key, {});
+}; // Get all breakpoint names
+
+var config_getBreakpoints = function getBreakpoints() {
+  return config_getConfigValue('breakpoints', DEFAULT_BREAKPOINT);
+}; // Private method for caching breakpoint names
+
+var _getBreakpointsCached = memoize_memoize(function () {
+  return config_getBreakpoints();
+}); // Get all breakpoint names (cached)
+
+
+var config_getBreakpointsCached = function getBreakpointsCached() {
+  return clone_deep_cloneDeep(_getBreakpointsCached());
+}; // Get breakpoints with the smallest breakpoint set as ''
+// Useful for components that create breakpoint specific props
+
+var getBreakpointsUp = function getBreakpointsUp() {
+  var breakpoints = config_getBreakpoints();
+  breakpoints[0] = '';
+  return breakpoints;
+}; // Get breakpoints with the smallest breakpoint set as '' (cached)
+// Useful for components that create breakpoint specific props
+
+var getBreakpointsUpCached = memoize_memoize(function () {
+  var breakpoints = config_getBreakpointsCached();
+  breakpoints[0] = '';
+  return breakpoints;
+}); // Get breakpoints with the largest breakpoint set as ''
+
+var getBreakpointsDown = function getBreakpointsDown() {
+  var breakpoints = config_getBreakpoints();
+  breakpoints[breakpoints.length - 1] = '';
+  return breakpoints;
+}; // Get breakpoints with the largest breakpoint set as '' (cached)
+// Useful for components that create breakpoint specific props
+
+/* istanbul ignore next: we don't use this method anywhere, yet */
+
+var getBreakpointsDownCached = function getBreakpointsDownCached() {
+  var breakpoints = config_getBreakpointsCached();
+  breakpoints[breakpoints.length - 1] = '';
+  return breakpoints;
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/identity.js
+var identity = function identity(x) {
+  return x;
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/props.js
+function props_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function props_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { props_ownKeys(Object(source), true).forEach(function (key) { props_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { props_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function props_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+
+
+ // Prefix a property
+
+var props_prefixPropName = function prefixPropName(prefix, value) {
+  return prefix + string_upperFirst(value);
+}; // Remove a prefix from a property
+
+var props_unprefixPropName = function unprefixPropName(prefix, value) {
+  return string_lowerFirst(value.replace(prefix, ''));
+}; // Suffix can be a falsey value so nothing is appended to string
+// (helps when looping over props & some shouldn't change)
+// Use data last parameters to allow for currying
+
+var props_suffixPropName = function suffixPropName(suffix, value) {
+  return value + (suffix ? string_upperFirst(suffix) : '');
+}; // Generates a prop object
+
+var props_makeProp = function makeProp() {
+  var type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : PROP_TYPE_ANY;
+  var value = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+  var requiredOrValidator = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
+  var validator = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : undefined;
+  var required = requiredOrValidator === true;
+  validator = required ? validator : requiredOrValidator;
+  return props_objectSpread(props_objectSpread(props_objectSpread({}, type ? {
+    type: type
+  } : {}), required ? {
+    required: required
+  } : isUndefined(value) ? {} : {
+    default: isObject(value) ? function () {
+      return value;
+    } : value
+  }), isUndefined(validator) ? {} : {
+    validator: validator
+  });
+}; // Copies props from one array/object to a new array/object
+// Prop values are also cloned as new references to prevent possible
+// mutation of original prop object values
+// Optionally accepts a function to transform the prop name
+
+var props_copyProps = function copyProps(props) {
+  var transformFn = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : identity;
+
+  if (isArray(props)) {
+    return props.map(transformFn);
+  }
+
+  var copied = {};
+
+  for (var prop in props) {
+    /* istanbul ignore else */
+    if (object_hasOwnProperty(props, prop)) {
+      // If the prop value is an object, do a shallow clone
+      // to prevent potential mutations to the original object
+      copied[transformFn(prop)] = isObject(props[prop]) ? object_clone(props[prop]) : props[prop];
+    }
+  }
+
+  return copied;
+}; // Given an array of properties or an object of property keys,
+// plucks all the values off the target object, returning a new object
+// that has props that reference the original prop values
+
+var props_pluckProps = function pluckProps(keysToPluck, objToPluck) {
+  var transformFn = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : identity;
+  return (isArray(keysToPluck) ? keysToPluck.slice() : keys(keysToPluck)).reduce(function (memo, prop) {
+    memo[transformFn(prop)] = objToPluck[prop];
+    return memo;
+  }, {});
+}; // Make a prop object configurable by global configuration
+// Replaces the current `default` key of each prop with a `getComponentConfig()`
+// call that falls back to the current default value of the prop
+
+var props_makePropConfigurable = function makePropConfigurable(prop, key, componentKey) {
+  return props_objectSpread(props_objectSpread({}, clone_deep_cloneDeep(prop)), {}, {
+    default: function bvConfigurablePropDefault() {
+      var value = getComponentConfig(componentKey, key, prop.default);
+      return isFunction(value) ? value() : value;
+    }
+  });
+}; // Make a props object configurable by global configuration
+// Replaces the current `default` key of each prop with a `getComponentConfig()`
+// call that falls back to the current default value of the prop
+
+var props_makePropsConfigurable = function makePropsConfigurable(props, componentKey) {
+  return keys(props).reduce(function (result, key) {
+    return props_objectSpread(props_objectSpread({}, result), {}, props_defineProperty({}, key, props_makePropConfigurable(props[key], key, componentKey)));
+  }, {});
+}; // Get function name we use in `makePropConfigurable()`
+// for the prop default value override to compare
+// against in `hasPropFunction()`
+
+var configurablePropDefaultFnName = props_makePropConfigurable({}, '', '').default.name; // Detect wether the given value is currently a function
+// and isn't the props default function
+
+var props_hasPropFunction = function hasPropFunction(fn) {
+  return isFunction(fn) && fn.name !== configurablePropDefaultFnName;
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/model.js
+function model_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+var model_makeModelMixin = function makeModelMixin(prop) {
+  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+      _ref$type = _ref.type,
+      type = _ref$type === void 0 ? PROP_TYPE_ANY : _ref$type,
+      _ref$defaultValue = _ref.defaultValue,
+      defaultValue = _ref$defaultValue === void 0 ? undefined : _ref$defaultValue,
+      _ref$validator = _ref.validator,
+      validator = _ref$validator === void 0 ? undefined : _ref$validator,
+      _ref$event = _ref.event,
+      event = _ref$event === void 0 ? EVENT_NAME_INPUT : _ref$event;
+
+  var props = model_defineProperty({}, prop, props_makeProp(type, defaultValue, validator)); // @vue/component
+
+
+  var mixin = vue_runtime_esm["default"].extend({
+    model: {
+      prop: prop,
+      event: event
+    },
+    props: props
+  });
+  return {
+    mixin: mixin,
+    props: props,
+    prop: prop,
+    event: event
+  };
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/normalize-slot.js
+
+
+ // Note for functional components:
+// In functional components, `slots` is a function so it must be called
+// first before passing to the below methods. `scopedSlots` is always an
+// object and may be undefined (for Vue < 2.6.x)
+
+/**
+ * Returns true if either scoped or unscoped named slot exists
+ *
+ * @param {String, Array} name or name[]
+ * @param {Object} scopedSlots
+ * @param {Object} slots
+ * @returns {Array|undefined} VNodes
+ */
+
+var normalize_slot_hasNormalizedSlot = function hasNormalizedSlot(names) {
+  var $scopedSlots = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var $slots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+  // Ensure names is an array
+  names = concat(names).filter(identity); // Returns true if the either a $scopedSlot or $slot exists with the specified name
+
+  return names.some(function (name) {
+    return $scopedSlots[name] || $slots[name];
+  });
+};
+/**
+ * Returns VNodes for named slot either scoped or unscoped
+ *
+ * @param {String, Array} name or name[]
+ * @param {String} scope
+ * @param {Object} scopedSlots
+ * @param {Object} slots
+ * @returns {Array|undefined} VNodes
+ */
+
+var normalize_slot_normalizeSlot = function normalizeSlot(names) {
+  var scope = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var $scopedSlots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+  var $slots = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+  // Ensure names is an array
+  names = concat(names).filter(identity);
+  var slot;
+
+  for (var i = 0; i < names.length && !slot; i++) {
+    var name = names[i];
+    slot = $scopedSlots[name] || $slots[name];
+  } // Note: in Vue 2.6.x, all named slots are also scoped slots
+
+
+  return isFunction(slot) ? slot(scope) : slot;
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/normalize-slot.js
+
+
+
+ // @vue/component
+
+var normalizeSlotMixin = vue_runtime_esm["default"].extend({
+  methods: {
+    // Returns `true` if the either a `$scopedSlot` or `$slot` exists with the specified name
+    // `name` can be a string name or an array of names
+    hasNormalizedSlot: function hasNormalizedSlot() {
+      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : SLOT_NAME_DEFAULT;
+      var scopedSlots = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : this.$scopedSlots;
+      var slots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : this.$slots;
+      return normalize_slot_hasNormalizedSlot(name, scopedSlots, slots);
+    },
+    // Returns an array of rendered VNodes if slot found, otherwise `undefined`
+    // `name` can be a string name or an array of names
+    normalizeSlot: function normalizeSlot() {
+      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : SLOT_NAME_DEFAULT;
+      var scope = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      var scopedSlots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : this.$scopedSlots;
+      var slots = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : this.$slots;
+
+      var vNodes = normalize_slot_normalizeSlot(name, scope, scopedSlots, slots);
+
+      return vNodes ? concat(vNodes) : vNodes;
+    }
+  }
+});
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/events.js
+
+
+
+
+ // --- Utils ---
+// Normalize event options based on support of passive option
+// Exported only for testing purposes
+
+var events_parseEventOptions = function parseEventOptions(options) {
+  /* istanbul ignore else: can't test in JSDOM, as it supports passive */
+  if (HAS_PASSIVE_EVENT_SUPPORT) {
+    return isObject(options) ? options : {
+      capture: !!options || false
+    };
+  } else {
+    // Need to translate to actual Boolean value
+    return !!(isObject(options) ? options.capture : options);
+  }
+}; // Attach an event listener to an element
+
+var eventOn = function eventOn(el, eventName, handler, options) {
+  if (el && el.addEventListener) {
+    el.addEventListener(eventName, handler, events_parseEventOptions(options));
+  }
+}; // Remove an event listener from an element
+
+var eventOff = function eventOff(el, eventName, handler, options) {
+  if (el && el.removeEventListener) {
+    el.removeEventListener(eventName, handler, events_parseEventOptions(options));
+  }
+}; // Utility method to add/remove a event listener based on first argument (boolean)
+// It passes all other arguments to the `eventOn()` or `eventOff` method
+
+var eventOnOff = function eventOnOff(on) {
+  var method = on ? eventOn : eventOff;
+
+  for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+    args[_key - 1] = arguments[_key];
+  }
+
+  method.apply(void 0, args);
+}; // Utility method to prevent the default event handling and propagation
+
+var stopEvent = function stopEvent(event) {
+  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+      _ref$preventDefault = _ref.preventDefault,
+      preventDefault = _ref$preventDefault === void 0 ? true : _ref$preventDefault,
+      _ref$propagation = _ref.propagation,
+      propagation = _ref$propagation === void 0 ? true : _ref$propagation,
+      _ref$immediatePropaga = _ref.immediatePropagation,
+      immediatePropagation = _ref$immediatePropaga === void 0 ? false : _ref$immediatePropaga;
+
+  if (preventDefault) {
+    event.preventDefault();
+  }
+
+  if (propagation) {
+    event.stopPropagation();
+  }
+
+  if (immediatePropagation) {
+    event.stopImmediatePropagation();
+  }
+}; // Helper method to convert a component/directive name to a base event name
+// `getBaseEventName('BNavigationItem')` => 'navigation-item'
+// `getBaseEventName('BVToggle')` => 'toggle'
+
+var events_getBaseEventName = function getBaseEventName(value) {
+  return string_kebabCase(value.replace(RX_BV_PREFIX, ''));
+}; // Get a root event name by component/directive and event name
+// `getBaseEventName('BModal', 'show')` => 'bv::modal::show'
+
+
+var events_getRootEventName = function getRootEventName(name, eventName) {
+  return [ROOT_EVENT_NAME_PREFIX, events_getBaseEventName(name), eventName].join(ROOT_EVENT_NAME_SEPARATOR);
+}; // Get a root action event name by component/directive and action name
+// `getRootActionEventName('BModal', 'show')` => 'bv::show::modal'
+
+var events_getRootActionEventName = function getRootActionEventName(name, actionName) {
+  return [ROOT_EVENT_NAME_PREFIX, actionName, events_getBaseEventName(name)].join(ROOT_EVENT_NAME_SEPARATOR);
+};
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/button/button-close.js
+function button_close_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+
+
+
+ // --- Props ---
+
+var button_close_props = props_makePropsConfigurable({
+  ariaLabel: props_makeProp(PROP_TYPE_STRING, 'Close'),
+  content: props_makeProp(PROP_TYPE_STRING, '&times;'),
+  disabled: props_makeProp(PROP_TYPE_BOOLEAN, false),
+  textVariant: props_makeProp(PROP_TYPE_STRING)
+}, NAME_BUTTON_CLOSE); // --- Main component ---
+// @vue/component
+
+var BButtonClose = /*#__PURE__*/vue_runtime_esm["default"].extend({
+  name: NAME_BUTTON_CLOSE,
+  functional: true,
+  props: button_close_props,
+  render: function render(h, _ref) {
+    var props = _ref.props,
+        data = _ref.data,
+        slots = _ref.slots,
+        scopedSlots = _ref.scopedSlots;
+    var $slots = slots();
+    var $scopedSlots = scopedSlots || {};
+    var componentData = {
+      staticClass: 'close',
+      class: button_close_defineProperty({}, "text-".concat(props.textVariant), props.textVariant),
+      attrs: {
+        type: 'button',
+        disabled: props.disabled,
+        'aria-label': props.ariaLabel ? String(props.ariaLabel) : null
+      },
+      on: {
+        click: function click(event) {
+          // Ensure click on button HTML content is also disabled
+
+          /* istanbul ignore if: bug in JSDOM still emits click on inner element */
+          if (props.disabled && isEvent(event)) {
+            stopEvent(event);
+          }
+        }
+      }
+    }; // Careful not to override the default slot with innerHTML
+
+    if (!normalize_slot_hasNormalizedSlot(SLOT_NAME_DEFAULT, $scopedSlots, $slots)) {
+      componentData.domProps = {
+        innerHTML: props.content
+      };
+    }
+
+    return h('button', lib_esm_a(data, componentData), normalize_slot_normalizeSlot(SLOT_NAME_DEFAULT, {}, $scopedSlots, $slots));
+  }
+});
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/transition/bv-transition.js
+function bv_transition_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function bv_transition_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { bv_transition_ownKeys(Object(source), true).forEach(function (key) { bv_transition_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { bv_transition_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function bv_transition_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+// Generic Bootstrap v4 fade (no-fade) transition component
+//
+// Assumes that `show` class is not required when
+// the transition has finished the enter transition
+// (show and fade classes are only applied during transition)
+
+
+
+
+ // --- Constants ---
+
+var NO_FADE_PROPS = {
+  name: '',
+  enterClass: '',
+  enterActiveClass: '',
+  enterToClass: 'show',
+  leaveClass: 'show',
+  leaveActiveClass: '',
+  leaveToClass: ''
+};
+
+var FADE_PROPS = bv_transition_objectSpread(bv_transition_objectSpread({}, NO_FADE_PROPS), {}, {
+  enterActiveClass: 'fade',
+  leaveActiveClass: 'fade'
+}); // --- Props ---
+
+
+var bv_transition_props = {
+  // Has no effect if `trans-props` provided
+  appear: props_makeProp(PROP_TYPE_BOOLEAN, false),
+  // Can be overridden by user supplied `trans-props`
+  mode: props_makeProp(PROP_TYPE_STRING),
+  // Only applicable to the built in transition
+  // Has no effect if `trans-props` provided
+  noFade: props_makeProp(PROP_TYPE_BOOLEAN, false),
+  // For user supplied transitions (if needed)
+  transProps: props_makeProp(PROP_TYPE_OBJECT)
+}; // --- Main component ---
+// @vue/component
+
+var BVTransition = /*#__PURE__*/vue_runtime_esm["default"].extend({
+  name: NAME_TRANSITION,
+  functional: true,
+  props: bv_transition_props,
+  render: function render(h, _ref) {
+    var children = _ref.children,
+        data = _ref.data,
+        props = _ref.props;
+    var transProps = props.transProps;
+
+    if (!isPlainObject(transProps)) {
+      transProps = props.noFade ? NO_FADE_PROPS : FADE_PROPS;
+
+      if (props.appear) {
+        // Default the appear classes to equal the enter classes
+        transProps = bv_transition_objectSpread(bv_transition_objectSpread({}, transProps), {}, {
+          appear: true,
+          appearClass: transProps.enterClass,
+          appearActiveClass: transProps.enterActiveClass,
+          appearToClass: transProps.enterToClass
+        });
+      }
+    }
+
+    transProps = bv_transition_objectSpread(bv_transition_objectSpread({
+      mode: props.mode
+    }, transProps), {}, {
+      // We always need `css` true
+      css: true
+    });
+    return h('transition', // Any transition event listeners will get merged here
+    lib_esm_a(data, {
+      props: transProps
+    }), children);
+  }
+});
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/alert/alert.js
+var _watch;
+
+function alert_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function alert_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { alert_ownKeys(Object(source), true).forEach(function (key) { alert_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { alert_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function alert_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ // --- Constants ---
+
+var _makeModelMixin = model_makeModelMixin('show', {
+  type: PROP_TYPE_BOOLEAN_NUMBER_STRING,
+  defaultValue: false
+}),
+    modelMixin = _makeModelMixin.mixin,
+    modelProps = _makeModelMixin.props,
+    MODEL_PROP_NAME = _makeModelMixin.prop,
+    MODEL_EVENT_NAME = _makeModelMixin.event; // --- Helper methods ---
+// Convert `show` value to a number
+
+
+var alert_parseCountDown = function parseCountDown(show) {
+  if (show === '' || isBoolean(show)) {
+    return 0;
+  }
+
+  show = toInteger(show, 0);
+  return show > 0 ? show : 0;
+}; // Convert `show` value to a boolean
+
+
+var alert_parseShow = function parseShow(show) {
+  if (show === '' || show === true) {
+    return true;
+  }
+
+  if (toInteger(show, 0) < 1) {
+    // Boolean will always return false for the above comparison
+    return false;
+  }
+
+  return !!show;
+}; // --- Props ---
+
+
+var alert_props = props_makePropsConfigurable(sortKeys(alert_objectSpread(alert_objectSpread({}, modelProps), {}, {
+  dismissLabel: props_makeProp(PROP_TYPE_STRING, 'Close'),
+  dismissible: props_makeProp(PROP_TYPE_BOOLEAN, false),
+  fade: props_makeProp(PROP_TYPE_BOOLEAN, false),
+  variant: props_makeProp(PROP_TYPE_STRING, 'info')
+})), NAME_ALERT); // --- Main component ---
+// @vue/component
+
+var BAlert = /*#__PURE__*/vue_runtime_esm["default"].extend({
+  name: NAME_ALERT,
+  mixins: [modelMixin, normalizeSlotMixin],
+  props: alert_props,
+  data: function data() {
+    return {
+      countDown: 0,
+      // If initially shown, we need to set these for SSR
+      localShow: alert_parseShow(this[MODEL_PROP_NAME])
+    };
+  },
+  watch: (_watch = {}, alert_defineProperty(_watch, MODEL_PROP_NAME, function (newValue) {
+    this.countDown = alert_parseCountDown(newValue);
+    this.localShow = alert_parseShow(newValue);
+  }), alert_defineProperty(_watch, "countDown", function countDown(newValue) {
+    var _this = this;
+
+    this.clearCountDownInterval();
+    var show = this[MODEL_PROP_NAME]; // Ignore if `show` transitions to a boolean value
+
+    if (inspect_isNumeric(show)) {
+      this.$emit(EVENT_NAME_DISMISS_COUNT_DOWN, newValue); // Update the v-model if needed
+
+      if (show !== newValue) {
+        this.$emit(MODEL_EVENT_NAME, newValue);
+      }
+
+      if (newValue > 0) {
+        this.localShow = true;
+        this.$_countDownTimeout = setTimeout(function () {
+          _this.countDown--;
+        }, 1000);
+      } else {
+        // Slightly delay the hide to allow any UI updates
+        this.$nextTick(function () {
+          requestAF(function () {
+            _this.localShow = false;
+          });
+        });
+      }
+    }
+  }), alert_defineProperty(_watch, "localShow", function localShow(newValue) {
+    var show = this[MODEL_PROP_NAME]; // Only emit dismissed events for dismissible or auto-dismissing alerts
+
+    if (!newValue && (this.dismissible || inspect_isNumeric(show))) {
+      this.$emit(EVENT_NAME_DISMISSED);
+    } // Only emit booleans if we weren't passed a number via v-model
+
+
+    if (!inspect_isNumeric(show) && show !== newValue) {
+      this.$emit(MODEL_EVENT_NAME, newValue);
+    }
+  }), _watch),
+  created: function created() {
+    // Create private non-reactive props
+    this.$_filterTimer = null;
+    var show = this[MODEL_PROP_NAME];
+    this.countDown = alert_parseCountDown(show);
+    this.localShow = alert_parseShow(show);
+  },
+  beforeDestroy: function beforeDestroy() {
+    this.clearCountDownInterval();
+  },
+  methods: {
+    dismiss: function dismiss() {
+      this.clearCountDownInterval();
+      this.countDown = 0;
+      this.localShow = false;
+    },
+    clearCountDownInterval: function clearCountDownInterval() {
+      clearTimeout(this.$_countDownTimeout);
+      this.$_countDownTimeout = null;
+    }
+  },
+  render: function render(h) {
+    var $alert = h();
+
+    if (this.localShow) {
+      var dismissible = this.dismissible,
+          variant = this.variant;
+      var $dismissButton = h();
+
+      if (dismissible) {
+        // Add dismiss button
+        $dismissButton = h(BButtonClose, {
+          attrs: {
+            'aria-label': this.dismissLabel
+          },
+          on: {
+            click: this.dismiss
+          }
+        }, [this.normalizeSlot(SLOT_NAME_DISMISS)]);
+      }
+
+      $alert = h('div', {
+        staticClass: 'alert',
+        class: alert_defineProperty({
+          'alert-dismissible': dismissible
+        }, "alert-".concat(variant), variant),
+        attrs: {
+          role: 'alert',
+          'aria-live': 'polite',
+          'aria-atomic': true
+        },
+        key: this[COMPONENT_UID_KEY]
+      }, [$dismissButton, this.normalizeSlot()]);
+    }
+
+    return h(BVTransition, {
+      props: {
+        noFade: !this.fade
+      }
+    }, [$alert]);
+  }
+});
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/Dashboard.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+// import feather from 'feather-icons';
+
+
+
+/* harmony default export */ var Dashboardvue_type_script_lang_js_ = ({
+    name: 'Dashbaord',
+    components:{
+        MainLayout: MainLayout,
+        BAlert: BAlert, StarIcon: StarIcon
+    },
+    data:()=>{
+        return {
+            auth_user: {}
+        };
+    },
+    created () {
+        this.auth_user = this.$store.state.site.auth_user
+    },
+    methods:{},
+    mounted: function(){
+        // feather.replace();
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayAgent/Dashboard.vue?vue&type=script&lang=js&
+ /* harmony default export */ var SamsPayAgent_Dashboardvue_type_script_lang_js_ = (Dashboardvue_type_script_lang_js_); 
+// EXTERNAL MODULE: ./components/SamsPayAgent/Dashboard.vue?vue&type=style&index=0&lang=css&
+var Dashboardvue_type_style_index_0_lang_css_ = __webpack_require__("1faa");
+
+// CONCATENATED MODULE: ./components/SamsPayAgent/Dashboard.vue
+
+
+
+
+
+
+/* normalize component */
+
+var Dashboard_component = normalizeComponent(
+  SamsPayAgent_Dashboardvue_type_script_lang_js_,
+  Dashboardvue_type_template_id_7f46dc8f_render,
+  Dashboardvue_type_template_id_7f46dc8f_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var Dashboard = (Dashboard_component.exports);
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AgentSignup.vue?vue&type=template&id=cd4087f0&
+var AgentSignupvue_type_template_id_cd4087f0_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"login"},[_c('div',{staticClass:"app-content content wait_me"},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-header row"}),_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"auth-wrapper auth-v2"},[_c('div',{staticClass:"auth-inner row m-0"},[_c('a',{staticClass:"brand-logo",attrs:{"href":"javascript:void(0);"}},[_c('img',{attrs:{"src":_vm.url('static/agent/agent_uni_logo.png'),"width":"300"}})]),_c('div',{staticClass:"d-none d-lg-flex col-lg-8 align-items-center p-5 signup_cover_image"},[_c('img',{staticClass:"img-fluid",attrs:{"src":_vm.url('static/agent/login.jpg'),"alt":"Agent Logo"}})]),_c('div',{staticClass:"d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5"},[_c('div',{staticClass:"col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto"},[_c('button',{staticClass:"btn btn-outline-primary toast-basic-toggler mt-2",staticStyle:{"display":"none"}},[_vm._v("Toast")]),_c('h2',{staticClass:"card-title font-weight-bold p-0"},[_vm._v("Welcome!")]),_c('h5',{staticClass:"card-title font-weight-bold mb-1 mt-m"},[_vm._v("UCLan Commission Management System.")]),_c('p',{staticClass:"card-text mb-2"},[_vm._v("Please activate your account to get start.")]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.invalid_token),expression:"invalid_token"}],staticClass:"alert alert-danger",attrs:{"role":"alert"}},[_c('div',{staticClass:"alert-body text-center",domProps:{"innerHTML":_vm._s(_vm.invalid_token)}})]),_c('div',{staticClass:"add_region_form mt-2"},[_c('div',{staticClass:"form-group"},[_vm._m(0),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.email),expression:"form.agent.email"}],staticClass:"form-control",attrs:{"readonly":"","type":"text","placeholder":"Email Address","aria-describedby":"login-email","autofocus":"","tabindex":"1"},domProps:{"value":(_vm.form.agent.email)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.agent, "email", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_vm._m(1),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.password),expression:"form.agent.password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.agent.password)},on:{"keyup":function($event){return _vm.password_validation_check()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.agent, "password", $event.target.value)}}})])]),_c('div',{staticClass:"form-group"},[_vm._m(2),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.confirm_password),expression:"form.agent.confirm_password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.agent.confirm_password)},on:{"keyup":function($event){return _vm.password_validation_check()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.agent, "confirm_password", $event.target.value)}}})]),_c('div',{staticClass:"mt-1"},[_c('span',[(_vm.errorMessages.character)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.character)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" At least 8 character long. ")],1),_c('br'),_c('span',[(_vm.errorMessages.lowercase)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.lowercase)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One lowercase character ")],1),_c('br'),_c('span',[(_vm.errorMessages.uppercase)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.uppercase)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One uppercase character ")],1),_c('br'),_c('span',[(_vm.errorMessages.number)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.number)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One Number ")],1),_c('br'),_c('span',[(_vm.errorMessages.symbol)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.symbol)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One special character ")],1),_c('br'),_c('span',[(_vm.errorMessages.confirm_password)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.confirm_password)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" Confirm password not match. ")],1),_c('br')])]),_c('div',{staticClass:"form-group"},[_c('div',{staticClass:"custom-control custom-checkbox"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.agent.agree_check),expression:"form.agent.agree_check"}],staticClass:"custom-control-input",attrs:{"id":"register-privacy-policy","type":"checkbox","tabindex":"4"},domProps:{"checked":Array.isArray(_vm.form.agent.agree_check)?_vm._i(_vm.form.agent.agree_check,null)>-1:(_vm.form.agent.agree_check)},on:{"change":function($event){var $$a=_vm.form.agent.agree_check,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=null,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.agent, "agree_check", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.agent, "agree_check", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.agent, "agree_check", $$c)}}}}),_vm._m(3)])]),_c('div',{staticClass:"col-md-12"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12 text-right"},[_c('button',{staticClass:"btn btn-primary",attrs:{"type":"button","tabindex":"4"},on:{"click":function($event){return _vm.agent_signup()}}},[_vm._v("Sign up")])])])])])])])])])])])])])}
+var AgentSignupvue_type_template_id_cd4087f0_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('label',{staticClass:"form-label"},[_vm._v("Email "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Password "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Confirm Password "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('label',{staticClass:"custom-control-label",attrs:{"for":"register-privacy-policy"}},[_vm._v("I agree to"),_c('a',{attrs:{"href":"https://www.uclan.ac.uk/legal/privacy-notices","target":"_blank"}},[_vm._v(" privacy policy & terms")])])}]
+
+
+// CONCATENATED MODULE: ./components/SamsPayAgent/AgentSignup.vue?vue&type=template&id=cd4087f0&
+
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AgentSignup.vue?vue&type=script&lang=js&
 //
 //
@@ -88624,18 +90572,30 @@ var AccountSettings_component = normalizeComponent(
 )
 
 /* harmony default export */ var AccountSettings = (AccountSettings_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AddStudent.vue?vue&type=template&id=6dda1816&
-var AddStudentvue_type_template_id_6dda1816_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"add-student"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Manage Students")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/student-list"}},[_vm._v("Student List")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Add Student")])])])])])]),_c('div',{staticClass:"content-header-right text-md-right col-md-3 col-12 d-md-block d-none"},[_c('div',{staticClass:"form-group breadcrumb-right"},[_c('router-link',{staticClass:"dt-button btn btn-primary btn-add-record ml-2",attrs:{"to":"/add-new-multiple-student"}},[_c('span',[_vm._v("Import Students")])])],1)])]),_c('div',{staticClass:"row add-student-form-section"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header"},[_c('h4',{staticClass:"card-title"},[_vm._v("Multiple Column")])]),_c('div',{staticClass:"card-body card-body-add-student"},[_c('form',{staticClass:"form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"gridtable"},[_c('table',{staticClass:"table table-striped table-bordered",attrs:{"id":"dynamicTable"}},[_c('thead',{staticClass:"bg-primary"},[_c('tr',[_c('th',{attrs:{"width":"6%"}},[_vm._v("Uni Ref No")]),_c('th',{attrs:{"width":"7%"}},[_vm._v("Given Name")]),_c('th',{attrs:{"width":"7%"}},[_vm._v("Family Name")]),_c('th',{attrs:{"width":"5%"}},[_vm._v("DOB")]),_c('th',{attrs:{"width":"8%"}},[_vm._v("Nationality")]),_c('th',{attrs:{"width":"6%"}},[_vm._v("Intake")]),_c('th',{attrs:{"width":"7%"}},[_vm._v("Course Level")]),_c('th',{attrs:{"width":"8%"}},[_vm._v("Subject Name")]),_c('th',{attrs:{"width":"6%"}},[_vm._v("Tuition fee")]),_c('th',{attrs:{"width":"8%"}},[_vm._v("Commission Type")]),_c('th',{attrs:{"width":"3%"}})])]),_c('tbody',_vm._l((_vm.form.students),function(row,index){return _c('tr',{key:index},[_c('td',{attrs:{"width":"6%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.uni_ref_no),expression:"row.uni_ref_no"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"uni_ref_no"},domProps:{"value":(row.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "uni_ref_no", $event.target.value)}}})]),_c('td',{attrs:{"width":"7%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.first_name),expression:"row.first_name"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"first_name"},domProps:{"value":(row.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "first_name", $event.target.value)}}})]),_c('td',{attrs:{"width":"7%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.last_name),expression:"row.last_name"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"last_name"},domProps:{"value":(row.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "last_name", $event.target.value)}}})]),_c('td',{attrs:{"width":"5%"}},[_c('flat-pickr',{staticClass:"form-control form-control-sm",attrs:{"id":"dob","config":_vm.configs.flatpickr},model:{value:(row.dob),callback:function ($$v) {_vm.$set(row, "dob", $$v)},expression:"row.dob"}})],1),_c('td',{attrs:{"width":"8%"}},[_c('v-select',{attrs:{"options":_vm.treeselect_countries,"reduce":function (item) { return item.id; }},model:{value:(row.nationality_id),callback:function ($$v) {_vm.$set(row, "nationality_id", $$v)},expression:"row.nationality_id"}})],1),_c('td',{attrs:{"width":"6%"}},[_c('flat-pickr',{staticClass:"form-control form-control-sm",attrs:{"id":"dob","config":_vm.configs.flatpickr},model:{value:(row.intake_month),callback:function ($$v) {_vm.$set(row, "intake_month", $$v)},expression:"row.intake_month"}})],1),_c('td',{attrs:{"width":"7%"}},[_c('v-select',{attrs:{"options":_vm.courseLevelList,"reduce":function (item) { return item.id; }},model:{value:(row.course_level_id),callback:function ($$v) {_vm.$set(row, "course_level_id", $$v)},expression:"row.course_level_id"}})],1),_c('td',{attrs:{"width":"8%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.subject_name),expression:"row.subject_name"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"subject_name"},domProps:{"value":(row.subject_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "subject_name", $event.target.value)}}})]),_c('td',{attrs:{"width":"6%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.tuition_fee),expression:"row.tuition_fee"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"tuition_fee"},domProps:{"value":(row.tuition_fee)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "tuition_fee", $event.target.value)}}})]),_c('td',{attrs:{"width":"8%"}},[_c('v-select',{attrs:{"options":_vm.commissionTypeList,"reduce":function (item) { return item.id; }},model:{value:(row.commission_type),callback:function ($$v) {_vm.$set(row, "commission_type", $$v)},expression:"row.commission_type"}})],1),_c('td',{staticClass:"text-center",attrs:{"width":"3%"}},[(index==0)?_c('button',{staticClass:"btn btn-primary btn-sm btn-block",attrs:{"type":"button"},on:{"click":function($event){return _vm.add_student_form_row(index)}}},[_c('plus-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_c('button',{staticClass:"btn btn-danger btn-sm btn-block",attrs:{"type":"button"},on:{"click":function($event){return _vm.remove_student_form_row(index)}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])}),0)])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"col-12 mt-2  mb-2"},[_c('button',{staticClass:"btn btn-primary float-right",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")])])])])])])],1)}
-var AddStudentvue_type_template_id_6dda1816_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AddStudent.vue?vue&type=template&id=7a64ffbd&
+var AddStudentvue_type_template_id_7a64ffbd_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"add-student"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Manage Students")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/student-list"}},[_vm._v("Student List")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Add Student")])])])])])]),_c('div',{staticClass:"content-header-right text-md-right col-md-3 col-12 d-md-block d-none"},[_c('div',{staticClass:"form-group breadcrumb-right"},[_c('router-link',{staticClass:"dt-button btn btn-primary btn-add-record ml-2",attrs:{"to":"/add-new-multiple-student"}},[_c('span',[_vm._v("Import Students")])])],1)])]),_c('div',{staticClass:"row add-student-form-section"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header"},[_c('h4',{staticClass:"card-title"},[_vm._v("Multiple Column")])]),_c('div',{staticClass:"card-body card-body-add-student"},[_c('form',{staticClass:"form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"gridtable"},[_c('table',{staticClass:"table table-striped table-bordered",attrs:{"id":"dynamicTable"}},[_c('thead',{staticClass:"bg-primary"},[_c('tr',[_c('th',{attrs:{"width":"6%"}},[_vm._v("Uni Ref No")]),_c('th',{attrs:{"width":"7%"}},[_vm._v("Given Name")]),_c('th',{attrs:{"width":"7%"}},[_vm._v("Family Name")]),_c('th',{attrs:{"width":"5%"}},[_vm._v("DOB")]),_c('th',{attrs:{"width":"8%"}},[_vm._v("Nationality")]),_c('th',{attrs:{"width":"6%"}},[_vm._v("Intake")]),_c('th',{attrs:{"width":"7%"}},[_vm._v("Course Level")]),_c('th',{attrs:{"width":"8%"}},[_vm._v("Subject Name")]),_c('th',{attrs:{"width":"6%"}},[_vm._v("Tuition fee")]),_c('th',{attrs:{"width":"8%"}},[_vm._v("Commission Type")]),_c('th',{attrs:{"width":"3%"}})])]),_c('tbody',_vm._l((_vm.form.students),function(row,index){return _c('tr',{key:index},[_c('td',{attrs:{"width":"6%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.uni_ref_no),expression:"row.uni_ref_no"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"uni_ref_no"},domProps:{"value":(row.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "uni_ref_no", $event.target.value)}}})]),_c('td',{attrs:{"width":"7%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.first_name),expression:"row.first_name"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"first_name"},domProps:{"value":(row.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "first_name", $event.target.value)}}})]),_c('td',{attrs:{"width":"7%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.last_name),expression:"row.last_name"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"last_name"},domProps:{"value":(row.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "last_name", $event.target.value)}}})]),_c('td',{attrs:{"width":"5%"}},[_c('flat-pickr',{staticClass:"form-control form-control-sm",attrs:{"id":"dob","config":_vm.configs.flatpickr},model:{value:(row.dob),callback:function ($$v) {_vm.$set(row, "dob", $$v)},expression:"row.dob"}})],1),_c('td',{attrs:{"width":"8%"}},[_c('v-select',{attrs:{"options":_vm.treeselect_countries,"reduce":function (item) { return item.id; }},model:{value:(row.nationality_id),callback:function ($$v) {_vm.$set(row, "nationality_id", $$v)},expression:"row.nationality_id"}})],1),_c('td',{attrs:{"width":"6%"}},[_c('flat-pickr',{staticClass:"form-control form-control-sm",attrs:{"id":"dob","config":_vm.configs.flatpickr},model:{value:(row.intake_month),callback:function ($$v) {_vm.$set(row, "intake_month", $$v)},expression:"row.intake_month"}})],1),_c('td',{attrs:{"width":"7%"}},[_c('v-select',{attrs:{"options":_vm.courseLevelList,"reduce":function (item) { return item.id; }},model:{value:(row.course_level_id),callback:function ($$v) {_vm.$set(row, "course_level_id", $$v)},expression:"row.course_level_id"}})],1),_c('td',{attrs:{"width":"8%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.subject_name),expression:"row.subject_name"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"subject_name"},domProps:{"value":(row.subject_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "subject_name", $event.target.value)}}})]),_c('td',{attrs:{"width":"6%"}},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(row.tuition_fee),expression:"row.tuition_fee"}],staticClass:"form-control form-control-sm",attrs:{"type":"text","id":"tuition_fee"},domProps:{"value":(row.tuition_fee)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(row, "tuition_fee", $event.target.value)}}})]),_c('td',{attrs:{"width":"8%"}},[_c('v-select',{attrs:{"options":_vm.commissionTypeList,"reduce":function (item) { return item.id; }},model:{value:(row.commission_type),callback:function ($$v) {_vm.$set(row, "commission_type", $$v)},expression:"row.commission_type"}})],1),_c('td',{staticClass:"text-center",attrs:{"width":"3%"}},[(index==0)?_c('button',{staticClass:"btn btn-primary btn-sm btn-block",attrs:{"type":"button"},on:{"click":function($event){return _vm.add_student_form_row(index)}}},[_c('plus-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_c('button',{staticClass:"btn btn-danger btn-sm btn-block",attrs:{"type":"button"},on:{"click":function($event){return _vm.remove_student_form_row(index)}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])}),0)])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"col-12 mt-2  mb-2"},[_c('button',{staticClass:"btn btn-primary float-right",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")])])])])])])],1)}
+var AddStudentvue_type_template_id_7a64ffbd_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayAgent/AddStudent.vue?vue&type=template&id=6dda1816&
+// CONCATENATED MODULE: ./components/SamsPayAgent/AddStudent.vue?vue&type=template&id=7a64ffbd&
 
 // EXTERNAL MODULE: ./node_modules/bootstrap-sweetalert/dist/sweetalert.js
 var sweetalert = __webpack_require__("33fb");
 var sweetalert_default = /*#__PURE__*/__webpack_require__.n(sweetalert);
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AddStudent.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -88839,6 +90799,7 @@ var sweetalert_default = /*#__PURE__*/__webpack_require__.n(sweetalert);
 
 
 
+// import { BAlert } from 'bootstrap-vue';
 
 /* harmony default export */ var AddStudentvue_type_script_lang_js_ = ({
     name: 'AddStudent',
@@ -88846,10 +90807,12 @@ var sweetalert_default = /*#__PURE__*/__webpack_require__.n(sweetalert);
         MainLayout: MainLayout,
         // Treeselect,
         flatPickr: vue_flatpickr_min_default.a,
-        PlusIcon: PlusIcon, XIcon: XIcon
+        PlusIcon: PlusIcon, XIcon: XIcon,
+        // BAlert
     },
     data:()=>{
         return {
+            visible: true,
             list:{
                 countries:[],
                 course_levels:[]
@@ -89098,8 +91061,8 @@ var AddStudentvue_type_style_index_0_lang_css_ = __webpack_require__("c7d6");
 
 var AddStudent_component = normalizeComponent(
   SamsPayAgent_AddStudentvue_type_script_lang_js_,
-  AddStudentvue_type_template_id_6dda1816_render,
-  AddStudentvue_type_template_id_6dda1816_staticRenderFns,
+  AddStudentvue_type_template_id_7a64ffbd_render,
+  AddStudentvue_type_template_id_7a64ffbd_staticRenderFns,
   false,
   null,
   null,
@@ -89108,603 +91071,13 @@ var AddStudent_component = normalizeComponent(
 )
 
 /* harmony default export */ var AddStudent = (AddStudent_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AllStudentList.vue?vue&type=template&id=7efab3f9&
-var AllStudentListvue_type_template_id_7efab3f9_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"dashboard"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Manage Students")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Student List")])])])])])])]),_c('div',{staticClass:"card agency-list-card"},[_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"row p-2"},[_c('div',{staticClass:"col-md-6"},[_c('h3',[_vm._v("Student List")])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"col-md-6 text-right"},[_c('b-dropdown',{staticClass:"mr-2",attrs:{"text":"Export As","variant":"outline-primary"}},[_c('b-dropdown-item',{attrs:{"download":"","href":_vm.info.download_url}},[_vm._v(" Excel ")])],1),_c('router-link',{staticClass:"btn btn-primary waves-effect waves-float waves-light mr-2",attrs:{"to":"/add-student"}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New ")]),_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])],1)]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12"},[_c('div',{directives:[{name:"show",rawName:"v-show",value:(!_vm.inDeadline),expression:"!inDeadline"}],staticClass:"alert alert-warning mt-1 alert-validation-msg",attrs:{"role":"alert"}},[_c('div',{staticClass:"alert-body"},[_c('p',{staticClass:"text-center"},[_vm._v("You shall be allowed to submit your list for commission between "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.start_date)))]),_vm._v(" - "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.end_date)))]),_vm._v(".")])])])])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.courseLevelList,"id":"course_level_id","placeholder":"Select Course Level","autocomplete":"off"},model:{value:(_vm.search.course_level_id),callback:function ($$v) {_vm.$set(_vm.search, "course_level_id", $$v)},expression:"search.course_level_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.countryList,"id":"country_id","placeholder":"Select Country","autocomplete":"off"},model:{value:(_vm.search.country_id),callback:function ($$v) {_vm.$set(_vm.search, "country_id", $$v)},expression:"search.country_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.statusTreeSlectList,"id":"submission_status_id","placeholder":"Select status","autocomplete":"off"},model:{value:(_vm.search.submission_status_id),callback:function ($$v) {_vm.$set(_vm.search, "submission_status_id", $$v)},expression:"search.submission_status_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.uni_ref_no),expression:"search.uni_ref_no"}],staticClass:"form-control",attrs:{"type":"text","id":"uni_ref_no","placeholder":"Reference"},domProps:{"value":(_vm.search.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "uni_ref_no", $event.target.value)}}})])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr2,"placeholder":"Select start date"},model:{value:(_vm.search.start_date),callback:function ($$v) {_vm.$set(_vm.search, "start_date", $$v)},expression:"search.start_date"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.name),expression:"search.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"First name"},domProps:{"value":(_vm.search.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.last_name),expression:"search.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"last_name","placeholder":"Last name"},domProps:{"value":(_vm.search.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "last_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])]),_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_vm._v("Search")])])])])]),(this.editItem)?_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_modal_form,"title":"Edit Student"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Edit Student")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("First/Given Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.first_name),expression:"editItem.first_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "first_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("Last/Family Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.last_name),expression:"editItem.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "last_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_vm._v("Date of Birth")]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select end date"},model:{value:(_vm.editItem.dob),callback:function ($$v) {_vm.$set(_vm.editItem, "dob", $$v)},expression:"editItem.dob"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_vm._v("Course Level")]),_c('treeselect',{attrs:{"options":_vm.courseLevelList,"placeholder":"Select Course level","id":"course_level_id","autocomplete":"off"},model:{value:(_vm.editItem.course_level_id),callback:function ($$v) {_vm.$set(_vm.editItem, "course_level_id", $$v)},expression:"editItem.course_level_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_title"}},[_vm._v("Course Title")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.subject),expression:"editItem.subject"}],staticClass:"form-control",attrs:{"type":"text","id":"course_title","placeholder":"Enter course title"},domProps:{"value":(_vm.editItem.subject)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "subject", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"country_id"}},[_vm._v("Country")]),_c('treeselect',{attrs:{"options":_vm.countryList,"placeholder":"Select Country","id":"country_id","autocomplete":"off"},model:{value:(_vm.editItem.country_id),callback:function ($$v) {_vm.$set(_vm.editItem, "country_id", $$v)},expression:"editItem.country_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('button',{staticClass:"btn btn-success mr-1",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")])])])])])],1)]):_vm._e(),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover",staticStyle:{"width":"100%"}},[_c('thead',[_c('tr',[_c('th',{staticStyle:{"width":"7%"}},[_c('span',{staticClass:"ml-1"},[_vm._v("Uni Ref")])]),_c('th',{staticClass:"align-middle",staticStyle:{"width":"20%"}},[_vm._v("Name")]),_c('th',{staticStyle:{"width":"8%"}},[_vm._v("DOB")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Level")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Start Date")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Title")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Tuition fee")]),_c('th',{staticClass:"text-center",staticStyle:{"width":"7%"}},[_vm._v("Status")]),_c('th',{staticStyle:{"width":"10%"}},[_vm._v("Actions")])])]),(_vm.studentList.length > 0)?_c('tbody',_vm._l((_vm.studentList),function(item,index){return _c('tr',{key:index},[_c('td',[_c('small',{staticClass:"ml-1",domProps:{"innerHTML":_vm._s(item.uni_ref_no)}})]),_c('td',{staticClass:"sorting_1"},[_c('div',{staticClass:"d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.country.name),expression:"item.country.name"}],staticClass:"avatar  mr-1"},[_c('img',{attrs:{"src":item.flag_url,"alt":"Avatar","height":"32","width":"32"}})])]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate text-dark",attrs:{"href":"#/student-list","data-toggle":"modal","data-target":"#modals-show-student"}},[_c('small',{staticClass:"font-weight-bold"},[_c('small',{staticClass:"text-primary",domProps:{"innerHTML":_vm._s(item.first_name+' '+item.last_name)}}),_c('small',{attrs:{"title":"Possible conflict with other agents"}},[_c('i',{staticStyle:{"color":"#FF9F43"},attrs:{"data-feather":"alert-triangle"}})])])])])])]),_c('td',[(item.dob)?_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.dob))}}):_vm._e()]),_c('td',[_c('small',{staticClass:"mr-1",domProps:{"innerHTML":_vm._s(_vm.cn(item, 'course_level_data.name', 'N/A'))}}),_c('small',{staticClass:"emp_post text-muted"})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dMonth(item.intake_month))}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('td',[_c('small',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('£ '+item.tuition_fee)}})]),_c('td',{staticClass:"text-center"},[_c('small',{class:'badge badge-pill badge-light-' + item.submission_status.color,domProps:{"innerHTML":_vm._s(item.submission_status.name)}}),(_vm.cn(item, 'intake.intake_month', null))?_c('small',{staticClass:"d-block text-muted",domProps:{"innerHTML":_vm._s(_vm.dMonth(item.intake.intake_month))}}):_vm._e()]),_c('td',[(item.submission_status.code != 'as_submission_submitted')?_c('div',[(item.submission_status.color !== 'success')?_c('button',{staticClass:"btn btn-outline-primary btn-sm",staticStyle:{"margin-right":"5px"},attrs:{"type":"button"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_vm._e(),(item.added_to_intake_at == null)?_c('button',{staticClass:"btn btn-outline-success btn-sm",attrs:{"type":"button"},on:{"click":function($event){return _vm.addToIntake(item)}}},[_c('plus-square-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_vm._e()]):_vm._e()])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
-var AllStudentListvue_type_template_id_7efab3f9_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/AllStudentList.vue?vue&type=template&id=1ccd8c42&
+var AllStudentListvue_type_template_id_1ccd8c42_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"dashboard"},[_c('main-layout',[(_vm.visible)?_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12"},[_c('b-alert',{attrs:{"show":"","variant":"primary"}},[_c('div',{staticClass:"alert-body"},[_c('x-icon',{staticClass:"pull-right close_button text-danger",attrs:{"size":"1.5x"},on:{"click":function($event){_vm.visible = !_vm.visible}}}),_c('span',[_vm._v("Here you can add, edit all your students' details from this area. You can either add your students’ data one by one or you can upload/import a list of students in Microsoft Excel format. The list of all your existing students’ database will be displayed below and later you can add students into the respective intake list for the University submission.")])],1)])],1)]):_vm._e(),_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h3',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Student List")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Manage Students")])])])])])])]),_c('div',{staticClass:"card agency-list-card"},[_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"row p-2"},[_c('div',{staticClass:"col-md-8"}),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"col-md-4 text-right"},[_c('b-dropdown',{staticClass:"mr-2",attrs:{"text":"Export As","variant":"outline-primary"}},[_c('b-dropdown-item',{attrs:{"download":"","href":_vm.info.download_url}},[_vm._v(" Excel ")])],1),_c('router-link',{staticClass:"btn btn-primary waves-effect waves-float waves-light mr-2",attrs:{"to":"/add-student"}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New ")]),_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])],1)]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12"},[_c('div',{directives:[{name:"show",rawName:"v-show",value:(!_vm.inDeadline),expression:"!inDeadline"}],staticClass:"alert alert-warning mt-1 alert-validation-msg",attrs:{"role":"alert"}},[_c('div',{staticClass:"alert-body"},[_c('p',{staticClass:"text-center"},[_vm._v("You shall be allowed to submit your list for commission between "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.start_date)))]),_vm._v(" - "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.end_date)))]),_vm._v(".")])])])])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.courseLevelList,"id":"course_level_id","placeholder":"Select Course Level","autocomplete":"off"},model:{value:(_vm.search.course_level_id),callback:function ($$v) {_vm.$set(_vm.search, "course_level_id", $$v)},expression:"search.course_level_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.countryList,"id":"country_id","placeholder":"Select Country","autocomplete":"off"},model:{value:(_vm.search.country_id),callback:function ($$v) {_vm.$set(_vm.search, "country_id", $$v)},expression:"search.country_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.statusTreeSlectList,"id":"submission_status_id","placeholder":"Select status","autocomplete":"off"},model:{value:(_vm.search.submission_status_id),callback:function ($$v) {_vm.$set(_vm.search, "submission_status_id", $$v)},expression:"search.submission_status_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.uni_ref_no),expression:"search.uni_ref_no"}],staticClass:"form-control",attrs:{"type":"text","id":"uni_ref_no","placeholder":"Reference"},domProps:{"value":(_vm.search.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "uni_ref_no", $event.target.value)}}})])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr2,"placeholder":"Select start date"},model:{value:(_vm.search.start_date),callback:function ($$v) {_vm.$set(_vm.search, "start_date", $$v)},expression:"search.start_date"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.name),expression:"search.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"First name"},domProps:{"value":(_vm.search.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.last_name),expression:"search.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"last_name","placeholder":"Last name"},domProps:{"value":(_vm.search.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "last_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])]),_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_vm._v("Search")])])])])]),(this.editItem)?_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_modal_form,"title":"Edit Student"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Edit Student")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("First/Given Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.first_name),expression:"editItem.first_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "first_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("Last/Family Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.last_name),expression:"editItem.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "last_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_vm._v("Date of Birth")]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select end date"},model:{value:(_vm.editItem.dob),callback:function ($$v) {_vm.$set(_vm.editItem, "dob", $$v)},expression:"editItem.dob"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_vm._v("Course Level")]),_c('treeselect',{attrs:{"options":_vm.courseLevelList,"placeholder":"Select Course level","id":"course_level_id","autocomplete":"off"},model:{value:(_vm.editItem.course_level_id),callback:function ($$v) {_vm.$set(_vm.editItem, "course_level_id", $$v)},expression:"editItem.course_level_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_title"}},[_vm._v("Course Title")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.subject),expression:"editItem.subject"}],staticClass:"form-control",attrs:{"type":"text","id":"course_title","placeholder":"Enter course title"},domProps:{"value":(_vm.editItem.subject)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "subject", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"country_id"}},[_vm._v("Country")]),_c('treeselect',{attrs:{"options":_vm.countryList,"placeholder":"Select Country","id":"country_id","autocomplete":"off"},model:{value:(_vm.editItem.country_id),callback:function ($$v) {_vm.$set(_vm.editItem, "country_id", $$v)},expression:"editItem.country_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('button',{staticClass:"btn btn-success mr-1",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")])])])])])],1)]):_vm._e(),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover",staticStyle:{"width":"100%"}},[_c('thead',[_c('tr',[_c('th',{staticStyle:{"width":"7%"}},[_c('span',{staticClass:"ml-1"},[_vm._v("Uni Ref")])]),_c('th',{staticClass:"align-middle",staticStyle:{"width":"20%"}},[_vm._v("Name")]),_c('th',{staticStyle:{"width":"8%"}},[_vm._v("DOB")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Level")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Start Date")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Title")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Tuition fee")]),_c('th',{staticClass:"text-center",staticStyle:{"width":"7%"}},[_vm._v("Status")]),_c('th',{staticStyle:{"width":"10%"}},[_vm._v("Actions")])])]),(_vm.studentList.length > 0)?_c('tbody',_vm._l((_vm.studentList),function(item,index){return _c('tr',{key:index},[_c('td',[_c('small',{staticClass:"ml-1",domProps:{"innerHTML":_vm._s(item.uni_ref_no)}})]),_c('td',{staticClass:"sorting_1"},[_c('div',{staticClass:"d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.country.name),expression:"item.country.name"}],staticClass:"avatar  mr-1"},[_c('img',{attrs:{"src":item.flag_url,"alt":"Avatar","height":"32","width":"32"}})])]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate text-dark",attrs:{"href":"#/student-list","data-toggle":"modal","data-target":"#modals-show-student"}},[_c('small',{staticClass:"font-weight-bold"},[_c('small',{staticClass:"text-primary",domProps:{"innerHTML":_vm._s(item.first_name+' '+item.last_name)}}),_c('small',{attrs:{"title":"Possible conflict with other agents"}},[_c('i',{staticStyle:{"color":"#FF9F43"},attrs:{"data-feather":"alert-triangle"}})])])])])])]),_c('td',[(item.dob)?_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.dob))}}):_vm._e()]),_c('td',[_c('small',{staticClass:"mr-1",domProps:{"innerHTML":_vm._s(_vm.cn(item, 'course_level_data.name', 'N/A'))}}),_c('small',{staticClass:"emp_post text-muted"})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dMonth(item.intake_month))}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('td',[_c('small',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('£ '+item.tuition_fee)}})]),_c('td',{staticClass:"text-center"},[_c('small',{class:'badge badge-pill badge-light-' + item.submission_status.color,domProps:{"innerHTML":_vm._s(item.submission_status.name)}}),(_vm.cn(item, 'intake.intake_month', null))?_c('small',{staticClass:"d-block text-muted",domProps:{"innerHTML":_vm._s(_vm.dMonth(item.intake.intake_month))}}):_vm._e()]),_c('td',[(item.submission_status.code != 'as_submission_submitted')?_c('div',[(item.submission_status.color !== 'success')?_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit'),expression:"'Edit'"}],staticClass:"btn btn-outline-primary btn-sm",staticStyle:{"margin-right":"5px"},attrs:{"type":"button"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_vm._e(),(item.added_to_intake_at == null)?_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Add to intake'),expression:"'Add to intake'"}],staticClass:"btn btn-outline-success btn-sm",attrs:{"type":"button"},on:{"click":function($event){return _vm.addToIntake(item)}}},[_c('plus-square-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_vm._e()]):_vm._e()])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
+var AllStudentListvue_type_template_id_1ccd8c42_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayAgent/AllStudentList.vue?vue&type=template&id=7efab3f9&
+// CONCATENATED MODULE: ./components/SamsPayAgent/AllStudentList.vue?vue&type=template&id=1ccd8c42&
 
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/components.js
-// Component names
-var NAME_ALERT = 'BAlert';
-var NAME_ASPECT = 'BAspect';
-var NAME_AVATAR = 'BAvatar';
-var NAME_AVATAR_GROUP = 'BAvatarGroup';
-var NAME_BADGE = 'BBadge';
-var NAME_BREADCRUMB = 'BBreadcrumb';
-var NAME_BREADCRUMB_ITEM = 'BBreadcrumbItem';
-var NAME_BREADCRUMB_LINK = 'BBreadcrumbLink';
-var NAME_BUTTON = 'BButton';
-var NAME_BUTTON_CLOSE = 'BButtonClose';
-var NAME_BUTTON_GROUP = 'BButtonGroup';
-var NAME_BUTTON_TOOLBAR = 'BButtonToolbar';
-var NAME_CALENDAR = 'BCalendar';
-var NAME_CARD = 'BCard';
-var NAME_CARD_BODY = 'BCardBody';
-var NAME_CARD_FOOTER = 'BCardFooter';
-var NAME_CARD_GROUP = 'BCardGroup';
-var NAME_CARD_HEADER = 'BCardHeader';
-var NAME_CARD_IMG = 'BCardImg';
-var NAME_CARD_IMG_LAZY = 'BCardImgLazy';
-var NAME_CARD_SUB_TITLE = 'BCardSubTitle';
-var NAME_CARD_TEXT = 'BCardText';
-var NAME_CARD_TITLE = 'BCardTitle';
-var NAME_CAROUSEL = 'BCarousel';
-var NAME_CAROUSEL_SLIDE = 'BCarouselSlide';
-var NAME_COL = 'BCol';
-var NAME_COLLAPSE = 'BCollapse';
-var NAME_CONTAINER = 'BContainer';
-var NAME_DROPDOWN = 'BDropdown';
-var NAME_DROPDOWN_DIVIDER = 'BDropdownDivider';
-var NAME_DROPDOWN_FORM = 'BDropdownForm';
-var NAME_DROPDOWN_GROUP = 'BDropdownGroup';
-var NAME_DROPDOWN_HEADER = 'BDropdownHeader';
-var NAME_DROPDOWN_ITEM = 'BDropdownItem';
-var NAME_DROPDOWN_ITEM_BUTTON = 'BDropdownItemButton';
-var NAME_DROPDOWN_TEXT = 'BDropdownText';
-var NAME_EMBED = 'BEmbed';
-var NAME_FORM = 'BForm';
-var NAME_FORM_CHECKBOX = 'BFormCheckbox';
-var NAME_FORM_CHECKBOX_GROUP = 'BFormCheckboxGroup';
-var NAME_FORM_DATALIST = 'BFormDatalist';
-var NAME_FORM_DATEPICKER = 'BFormDatepicker';
-var NAME_FORM_FILE = 'BFormFile';
-var NAME_FORM_GROUP = 'BFormGroup';
-var NAME_FORM_INPUT = 'BFormInput';
-var NAME_FORM_INVALID_FEEDBACK = 'BFormInvalidFeedback';
-var NAME_FORM_RADIO = 'BFormRadio';
-var NAME_FORM_RADIO_GROUP = 'BFormRadioGroup';
-var NAME_FORM_RATING = 'BFormRating';
-var NAME_FORM_ROW = 'BFormRow';
-var NAME_FORM_SELECT = 'BFormSelect';
-var NAME_FORM_SELECT_OPTION = 'BFormSelectOption';
-var NAME_FORM_SELECT_OPTION_GROUP = 'BFormSelectOptionGroup';
-var NAME_FORM_SPINBUTTON = 'BFormSpinbutton';
-var NAME_FORM_TAG = 'BFormTag';
-var NAME_FORM_TAGS = 'BFormTags';
-var NAME_FORM_TEXT = 'BFormText';
-var NAME_FORM_TEXTAREA = 'BFormTextarea';
-var NAME_FORM_TIMEPICKER = 'BFormTimepicker';
-var NAME_FORM_VALID_FEEDBACK = 'BFormValidFeedback';
-var NAME_ICON = 'BIcon';
-var NAME_ICONSTACK = 'BIconstack';
-var NAME_ICON_BASE = 'BIconBase';
-var NAME_IMG = 'BImg';
-var NAME_IMG_LAZY = 'BImgLazy';
-var NAME_INPUT_GROUP = 'BInputGroup';
-var NAME_INPUT_GROUP_ADDON = 'BInputGroupAddon';
-var NAME_INPUT_GROUP_APPEND = 'BInputGroupAppend';
-var NAME_INPUT_GROUP_PREPEND = 'BInputGroupPrepend';
-var NAME_INPUT_GROUP_TEXT = 'BInputGroupText';
-var NAME_JUMBOTRON = 'BJumbotron';
-var NAME_LINK = 'BLink';
-var NAME_LIST_GROUP = 'BListGroup';
-var NAME_LIST_GROUP_ITEM = 'BListGroupItem';
-var NAME_MEDIA = 'BMedia';
-var NAME_MEDIA_ASIDE = 'BMediaAside';
-var NAME_MEDIA_BODY = 'BMediaBody';
-var NAME_MODAL = 'BModal';
-var NAME_MSG_BOX = 'BMsgBox';
-var NAME_NAV = 'BNav';
-var NAME_NAVBAR = 'BNavbar';
-var NAME_NAVBAR_BRAND = 'BNavbarBrand';
-var NAME_NAVBAR_NAV = 'BNavbarNav';
-var NAME_NAVBAR_TOGGLE = 'BNavbarToggle';
-var NAME_NAV_FORM = 'BNavForm';
-var NAME_NAV_ITEM = 'BNavItem';
-var NAME_NAV_ITEM_DROPDOWN = 'BNavItemDropdown';
-var NAME_NAV_TEXT = 'BNavText';
-var NAME_OVERLAY = 'BOverlay';
-var NAME_PAGINATION = 'BPagination';
-var NAME_PAGINATION_NAV = 'BPaginationNav';
-var NAME_POPOVER = 'BPopover';
-var NAME_PROGRESS = 'BProgress';
-var NAME_PROGRESS_BAR = 'BProgressBar';
-var NAME_ROW = 'BRow';
-var NAME_SIDEBAR = 'BSidebar';
-var NAME_SKELETON = 'BSkeleton';
-var NAME_SKELETON_ICON = 'BSkeletonIcon';
-var NAME_SKELETON_IMG = 'BSkeletonImg';
-var NAME_SKELETON_TABLE = 'BSkeletonTable';
-var NAME_SKELETON_WRAPPER = 'BSkeletonWrapper';
-var NAME_SPINNER = 'BSpinner';
-var NAME_TAB = 'BTab';
-var NAME_TABLE = 'BTable';
-var NAME_TABLE_CELL = 'BTableCell';
-var NAME_TABLE_LITE = 'BTableLite';
-var NAME_TABLE_SIMPLE = 'BTableSimple';
-var NAME_TABS = 'BTabs';
-var NAME_TBODY = 'BTbody';
-var NAME_TFOOT = 'BTfoot';
-var NAME_TH = 'BTh';
-var NAME_THEAD = 'BThead';
-var NAME_TIME = 'BTime';
-var NAME_TOAST = 'BToast';
-var NAME_TOASTER = 'BToaster';
-var NAME_TOOLTIP = 'BTooltip';
-var NAME_TR = 'BTr'; // Helper component names
-
-var NAME_COLLAPSE_HELPER = 'BVCollapse';
-var NAME_FORM_BUTTON_LABEL_CONTROL = 'BVFormBtnLabelControl';
-var NAME_FORM_RATING_STAR = 'BVFormRatingStar';
-var NAME_POPOVER_HELPER = 'BVPopover';
-var NAME_POPOVER_TEMPLATE = 'BVPopoverTemplate';
-var NAME_POPPER = 'BVPopper';
-var NAME_TAB_BUTTON_HELPER = 'BVTabButton';
-var NAME_TOAST_POP = 'BVToastPop';
-var NAME_TOOLTIP_HELPER = 'BVTooltip';
-var NAME_TOOLTIP_TEMPLATE = 'BVTooltipTemplate';
-var NAME_TRANSITION = 'BVTransition';
-var NAME_TRANSPORTER = 'BVTransporter';
-var NAME_TRANSPORTER_TARGET = 'BVTransporterTarget';
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/events.js
-var EVENT_NAME_ACTIVATE_TAB = 'activate-tab';
-var EVENT_NAME_BLUR = 'blur';
-var EVENT_NAME_CANCEL = 'cancel';
-var EVENT_NAME_CHANGE = 'change';
-var EVENT_NAME_CHANGED = 'changed';
-var EVENT_NAME_CLICK = 'click';
-var EVENT_NAME_CLOSE = 'close';
-var EVENT_NAME_CONTEXT = 'context';
-var EVENT_NAME_CONTEXT_CHANGED = 'context-changed';
-var EVENT_NAME_DESTROYED = 'destroyed';
-var EVENT_NAME_DISABLE = 'disable';
-var EVENT_NAME_DISABLED = 'disabled';
-var EVENT_NAME_DISMISSED = 'dismissed';
-var EVENT_NAME_DISMISS_COUNT_DOWN = 'dismiss-count-down';
-var EVENT_NAME_ENABLE = 'enable';
-var EVENT_NAME_ENABLED = 'enabled';
-var EVENT_NAME_FILTERED = 'filtered';
-var EVENT_NAME_FIRST = 'first';
-var EVENT_NAME_FOCUSIN = 'focusin';
-var EVENT_NAME_FOCUSOUT = 'focusout';
-var EVENT_NAME_HEAD_CLICKED = 'head-clicked';
-var EVENT_NAME_HIDDEN = 'hidden';
-var EVENT_NAME_HIDE = 'hide';
-var EVENT_NAME_IMG_ERROR = 'img-error';
-var EVENT_NAME_INPUT = 'input';
-var EVENT_NAME_LAST = 'last';
-var EVENT_NAME_MOUSEENTER = 'mouseenter';
-var EVENT_NAME_MOUSELEAVE = 'mouseleave';
-var EVENT_NAME_NEXT = 'next';
-var EVENT_NAME_OK = 'ok';
-var EVENT_NAME_OPEN = 'open';
-var EVENT_NAME_PAGE_CLICK = 'page-click';
-var EVENT_NAME_PAUSED = 'paused';
-var EVENT_NAME_PREV = 'prev';
-var EVENT_NAME_REFRESH = 'refresh';
-var EVENT_NAME_REFRESHED = 'refreshed';
-var EVENT_NAME_REMOVE = 'remove';
-var EVENT_NAME_ROW_CLICKED = 'row-clicked';
-var EVENT_NAME_ROW_CONTEXTMENU = 'row-contextmenu';
-var EVENT_NAME_ROW_DBLCLICKED = 'row-dblclicked';
-var EVENT_NAME_ROW_HOVERED = 'row-hovered';
-var EVENT_NAME_ROW_MIDDLE_CLICKED = 'row-middle-clicked';
-var EVENT_NAME_ROW_SELECTED = 'row-selected';
-var EVENT_NAME_ROW_UNHOVERED = 'row-unhovered';
-var EVENT_NAME_SELECTED = 'selected';
-var EVENT_NAME_SHOW = 'show';
-var EVENT_NAME_SHOWN = 'shown';
-var EVENT_NAME_SLIDING_END = 'sliding-end';
-var EVENT_NAME_SLIDING_START = 'sliding-start';
-var EVENT_NAME_SORT_CHANGED = 'sort-changed';
-var EVENT_NAME_TAG_STATE = 'tag-state';
-var EVENT_NAME_TOGGLE = 'toggle';
-var EVENT_NAME_UNPAUSED = 'unpaused';
-var EVENT_NAME_UPDATE = 'update';
-var HOOK_EVENT_NAME_BEFORE_DESTROY = 'hook:beforeDestroy';
-var HOOK_EVENT_NAME_DESTROYED = 'hook:destroyed';
-var MODEL_EVENT_NAME_PREFIX = 'update:';
-var ROOT_EVENT_NAME_PREFIX = 'bv';
-var ROOT_EVENT_NAME_SEPARATOR = '::';
-var EVENT_OPTIONS_PASSIVE = {
-  passive: true
-};
-var EVENT_OPTIONS_NO_CAPTURE = {
-  passive: true,
-  capture: false
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/props.js
-// General types
-var PROP_TYPE_ANY = undefined;
-var PROP_TYPE_ARRAY = Array;
-var PROP_TYPE_BOOLEAN = Boolean;
-var PROP_TYPE_DATE = Date;
-var PROP_TYPE_FUNCTION = Function;
-var PROP_TYPE_NUMBER = Number;
-var PROP_TYPE_OBJECT = Object;
-var PROP_TYPE_REG_EXP = RegExp;
-var PROP_TYPE_STRING = String; // Multiple types
-
-var PROP_TYPE_ARRAY_FUNCTION = [PROP_TYPE_ARRAY, PROP_TYPE_FUNCTION];
-var PROP_TYPE_ARRAY_OBJECT = [PROP_TYPE_ARRAY, PROP_TYPE_OBJECT];
-var PROP_TYPE_ARRAY_OBJECT_STRING = [PROP_TYPE_ARRAY, PROP_TYPE_OBJECT, PROP_TYPE_STRING];
-var PROP_TYPE_ARRAY_STRING = [PROP_TYPE_ARRAY, PROP_TYPE_STRING];
-var PROP_TYPE_BOOLEAN_NUMBER = [PROP_TYPE_BOOLEAN, PROP_TYPE_NUMBER];
-var PROP_TYPE_BOOLEAN_NUMBER_STRING = [PROP_TYPE_BOOLEAN, PROP_TYPE_NUMBER, PROP_TYPE_STRING];
-var PROP_TYPE_BOOLEAN_STRING = [PROP_TYPE_BOOLEAN, PROP_TYPE_STRING];
-var PROP_TYPE_DATE_STRING = [PROP_TYPE_DATE, PROP_TYPE_STRING];
-var PROP_TYPE_FUNCTION_STRING = [PROP_TYPE_FUNCTION, PROP_TYPE_STRING];
-var PROP_TYPE_NUMBER_STRING = [PROP_TYPE_NUMBER, PROP_TYPE_STRING];
-var PROP_TYPE_NUMBER_OBJECT_STRING = [PROP_TYPE_NUMBER, PROP_TYPE_OBJECT, PROP_TYPE_STRING];
-var PROP_TYPE_OBJECT_FUNCTION = [PROP_TYPE_OBJECT, PROP_TYPE_FUNCTION];
-var PROP_TYPE_OBJECT_STRING = [PROP_TYPE_OBJECT, PROP_TYPE_STRING];
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/regex.js
-// --- General ---
-var RX_ARRAY_NOTATION = /\[(\d+)]/g;
-var RX_BV_PREFIX = /^(BV?)/;
-var RX_DIGITS = /^\d+$/;
-var RX_EXTENSION = /^\..+/;
-var RX_HASH = /^#/;
-var RX_HASH_ID = /^#[A-Za-z]+[\w\-:.]*$/;
-var RX_HTML_TAGS = /(<([^>]+)>)/gi;
-var RX_HYPHENATE = /\B([A-Z])/g;
-var RX_LOWER_UPPER = /([a-z])([A-Z])/g;
-var RX_NUMBER = /^[0-9]*\.?[0-9]+$/;
-var RX_PLUS = /\+/g;
-var RX_REGEXP_REPLACE = /[-/\\^$*+?.()|[\]{}]/g;
-var RX_SPACES = /[\s\uFEFF\xA0]+/g;
-var RX_SPACE_SPLIT = /\s+/;
-var RX_STAR = /\/\*$/;
-var RX_START_SPACE_WORD = /(\s|^)(\w)/g;
-var RX_TRIM_LEFT = /^\s+/;
-var RX_TRIM_RIGHT = /\s+$/;
-var RX_UNDERSCORE = /_/g;
-var RX_UN_KEBAB = /-(\w)/g; // --- Date ---
-// Loose YYYY-MM-DD matching, ignores any appended time inforation
-// Matches '1999-12-20', '1999-1-1', '1999-01-20T22:51:49.118Z', '1999-01-02 13:00:00'
-
-var RX_DATE = /^\d+-\d\d?-\d\d?(?:\s|T|$)/; // Used to split off the date parts of the YYYY-MM-DD string
-
-var RX_DATE_SPLIT = /-|\s|T/; // Time string RegEx (optional seconds)
-
-var RX_TIME = /^([0-1]?[0-9]|2[0-3]):[0-5]?[0-9](:[0-5]?[0-9])?$/; // --- URL ---
-// HREFs must end with a hash followed by at least one non-hash character
-
-var RX_HREF = /^.*(#[^#]+)$/;
-var RX_ENCODED_COMMA = /%2C/g;
-var RX_ENCODE_REVERSE = /[!'()*]/g;
-var RX_QUERY_START = /^(\?|#|&)/; // --- Aspect ---
-
-var RX_ASPECT = /^\d+(\.\d*)?[/:]\d+(\.\d*)?$/;
-var RX_ASPECT_SEPARATOR = /[/:]/; // --- Grid ---
-
-var RX_COL_CLASS = /^col-/; // --- Icon ---
-
-var RX_ICON_PREFIX = /^BIcon/; // --- Locale ---
-
-var RX_STRIP_LOCALE_MODS = /-u-.+/;
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/env.js
-var HAS_WINDOW_SUPPORT = typeof window !== 'undefined';
-var HAS_DOCUMENT_SUPPORT = typeof document !== 'undefined';
-var HAS_NAVIGATOR_SUPPORT = typeof navigator !== 'undefined';
-var HAS_PROMISE_SUPPORT = typeof Promise !== 'undefined';
-/* istanbul ignore next: JSDOM always returns false */
-
-var HAS_MUTATION_OBSERVER_SUPPORT = typeof MutationObserver !== 'undefined' || typeof WebKitMutationObserver !== 'undefined' || typeof MozMutationObserver !== 'undefined';
-var IS_BROWSER = HAS_WINDOW_SUPPORT && HAS_DOCUMENT_SUPPORT && HAS_NAVIGATOR_SUPPORT;
-var WINDOW = HAS_WINDOW_SUPPORT ? window : {};
-var DOCUMENT = HAS_DOCUMENT_SUPPORT ? document : {};
-var NAVIGATOR = HAS_NAVIGATOR_SUPPORT ? navigator : {};
-var USER_AGENT = (NAVIGATOR.userAgent || '').toLowerCase();
-var IS_JSDOM = USER_AGENT.indexOf('jsdom') > 0;
-var IS_IE = /msie|trident/.test(USER_AGENT); // Determine if the browser supports the option passive for events
-
-var HAS_PASSIVE_EVENT_SUPPORT = function () {
-  var passiveEventSupported = false;
-
-  if (IS_BROWSER) {
-    try {
-      var options = {
-        // This function will be called when the browser
-        // attempts to access the passive property
-        get passive() {
-          /* istanbul ignore next: will never be called in JSDOM */
-          passiveEventSupported = true;
-        }
-
-      };
-      WINDOW.addEventListener('test', options, options);
-      WINDOW.removeEventListener('test', options, options);
-    } catch (_unused) {
-      /* istanbul ignore next: will never be called in JSDOM */
-      passiveEventSupported = false;
-    }
-  }
-
-  return passiveEventSupported;
-}();
-var HAS_TOUCH_SUPPORT = IS_BROWSER && ('ontouchstart' in DOCUMENT.documentElement || NAVIGATOR.maxTouchPoints > 0);
-var HAS_POINTER_EVENT_SUPPORT = IS_BROWSER && Boolean(WINDOW.PointerEvent || WINDOW.MSPointerEvent);
-/* istanbul ignore next: JSDOM only checks for 'IntersectionObserver' */
-
-var HAS_INTERACTION_OBSERVER_SUPPORT = IS_BROWSER && 'IntersectionObserver' in WINDOW && 'IntersectionObserverEntry' in WINDOW && // Edge 15 and UC Browser lack support for `isIntersecting`
-// but we an use `intersectionRatio > 0` instead
-// 'isIntersecting' in window.IntersectionObserverEntry.prototype &&
-'intersectionRatio' in WINDOW.IntersectionObserverEntry.prototype;
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/safe-types.js
-function safe_types_typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { safe_types_typeof = function _typeof(obj) { return typeof obj; }; } else { safe_types_typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return safe_types_typeof(obj); }
-
-function safe_types_classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-
-function safe_types_inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function"); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, writable: true, configurable: true } }); if (superClass) _setPrototypeOf(subClass, superClass); }
-
-function _createSuper(Derived) { var hasNativeReflectConstruct = _isNativeReflectConstruct(); return function _createSuperInternal() { var Super = _getPrototypeOf(Derived), result; if (hasNativeReflectConstruct) { var NewTarget = _getPrototypeOf(this).constructor; result = Reflect.construct(Super, arguments, NewTarget); } else { result = Super.apply(this, arguments); } return safe_types_possibleConstructorReturn(this, result); }; }
-
-function safe_types_possibleConstructorReturn(self, call) { if (call && (safe_types_typeof(call) === "object" || typeof call === "function")) { return call; } return _assertThisInitialized(self); }
-
-function _assertThisInitialized(self) { if (self === void 0) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return self; }
-
-function _wrapNativeSuper(Class) { var _cache = typeof Map === "function" ? new Map() : undefined; _wrapNativeSuper = function _wrapNativeSuper(Class) { if (Class === null || !_isNativeFunction(Class)) return Class; if (typeof Class !== "function") { throw new TypeError("Super expression must either be null or a function"); } if (typeof _cache !== "undefined") { if (_cache.has(Class)) return _cache.get(Class); _cache.set(Class, Wrapper); } function Wrapper() { return _construct(Class, arguments, _getPrototypeOf(this).constructor); } Wrapper.prototype = Object.create(Class.prototype, { constructor: { value: Wrapper, enumerable: false, writable: true, configurable: true } }); return _setPrototypeOf(Wrapper, Class); }; return _wrapNativeSuper(Class); }
-
-function _construct(Parent, args, Class) { if (_isNativeReflectConstruct()) { _construct = Reflect.construct; } else { _construct = function _construct(Parent, args, Class) { var a = [null]; a.push.apply(a, args); var Constructor = Function.bind.apply(Parent, a); var instance = new Constructor(); if (Class) _setPrototypeOf(instance, Class.prototype); return instance; }; } return _construct.apply(null, arguments); }
-
-function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Reflect.construct) return false; if (Reflect.construct.sham) return false; if (typeof Proxy === "function") return true; try { Date.prototype.toString.call(Reflect.construct(Date, [], function () {})); return true; } catch (e) { return false; } }
-
-function _isNativeFunction(fn) { return Function.toString.call(fn).indexOf("[native code]") !== -1; }
-
-function _setPrototypeOf(o, p) { _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) { o.__proto__ = p; return o; }; return _setPrototypeOf(o, p); }
-
-function _getPrototypeOf(o) { _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function _getPrototypeOf(o) { return o.__proto__ || Object.getPrototypeOf(o); }; return _getPrototypeOf(o); }
-
-
-/* istanbul ignore next */
-
-var Element = HAS_WINDOW_SUPPORT ? WINDOW.Element : /*#__PURE__*/function (_Object) {
-  safe_types_inherits(Element, _Object);
-
-  var _super = _createSuper(Element);
-
-  function Element() {
-    safe_types_classCallCheck(this, Element);
-
-    return _super.apply(this, arguments);
-  }
-
-  return Element;
-}( /*#__PURE__*/_wrapNativeSuper(Object));
-/* istanbul ignore next */
-
-var safe_types_HTMLElement = HAS_WINDOW_SUPPORT ? WINDOW.HTMLElement : /*#__PURE__*/function (_Element) {
-  safe_types_inherits(HTMLElement, _Element);
-
-  var _super2 = _createSuper(HTMLElement);
-
-  function HTMLElement() {
-    safe_types_classCallCheck(this, HTMLElement);
-
-    return _super2.apply(this, arguments);
-  }
-
-  return HTMLElement;
-}(Element);
-/* istanbul ignore next */
-
-var SVGElement = HAS_WINDOW_SUPPORT ? WINDOW.SVGElement : /*#__PURE__*/function (_Element2) {
-  safe_types_inherits(SVGElement, _Element2);
-
-  var _super3 = _createSuper(SVGElement);
-
-  function SVGElement() {
-    safe_types_classCallCheck(this, SVGElement);
-
-    return _super3.apply(this, arguments);
-  }
-
-  return SVGElement;
-}(Element);
-/* istanbul ignore next */
-
-var File = HAS_WINDOW_SUPPORT ? WINDOW.File : /*#__PURE__*/function (_Object2) {
-  safe_types_inherits(File, _Object2);
-
-  var _super4 = _createSuper(File);
-
-  function File() {
-    safe_types_classCallCheck(this, File);
-
-    return _super4.apply(this, arguments);
-  }
-
-  return File;
-}( /*#__PURE__*/_wrapNativeSuper(Object));
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/inspect.js
-function inspect_typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") { inspect_typeof = function _typeof(obj) { return typeof obj; }; } else { inspect_typeof = function _typeof(obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }; } return inspect_typeof(obj); }
-
-
- // --- Convenience inspection utilities ---
-
-var toType = function toType(value) {
-  return inspect_typeof(value);
-};
-var toRawType = function toRawType(value) {
-  return Object.prototype.toString.call(value).slice(8, -1);
-};
-var toRawTypeLC = function toRawTypeLC(value) {
-  return toRawType(value).toLowerCase();
-};
-var isUndefined = function isUndefined(value) {
-  return value === undefined;
-};
-var isNull = function isNull(value) {
-  return value === null;
-};
-var isEmptyString = function isEmptyString(value) {
-  return value === '';
-};
-var isUndefinedOrNull = function isUndefinedOrNull(value) {
-  return isUndefined(value) || isNull(value);
-};
-var isUndefinedOrNullOrEmpty = function isUndefinedOrNullOrEmpty(value) {
-  return isUndefinedOrNull(value) || isEmptyString(value);
-};
-var isFunction = function isFunction(value) {
-  return toType(value) === 'function';
-};
-var isBoolean = function isBoolean(value) {
-  return toType(value) === 'boolean';
-};
-var isString = function isString(value) {
-  return toType(value) === 'string';
-};
-var inspect_isNumber = function isNumber(value) {
-  return toType(value) === 'number';
-};
-var inspect_isNumeric = function isNumeric(value) {
-  return RX_NUMBER.test(String(value));
-};
-var isPrimitive = function isPrimitive(value) {
-  return isBoolean(value) || isString(value) || inspect_isNumber(value);
-};
-var isArray = function isArray(value) {
-  return Array.isArray(value);
-}; // Quick object check
-// This is primarily used to tell Objects from primitive values
-// when we know the value is a JSON-compliant type
-// Note object could be a complex type like array, Date, etc.
-
-var isObject = function isObject(obj) {
-  return obj !== null && inspect_typeof(obj) === 'object';
-}; // Strict object type check
-// Only returns true for plain JavaScript objects
-
-var isPlainObject = function isPlainObject(obj) {
-  return Object.prototype.toString.call(obj) === '[object Object]';
-};
-var isDate = function isDate(value) {
-  return value instanceof Date;
-};
-var isEvent = function isEvent(value) {
-  return value instanceof Event;
-};
-var inspect_isFile = function isFile(value) {
-  return value instanceof File;
-};
-var isRegExp = function isRegExp(value) {
-  return toRawType(value) === 'RegExp';
-};
-var isPromise = function isPromise(value) {
-  return !isUndefinedOrNull(value) && isFunction(value.then) && isFunction(value.catch);
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/object.js
-function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
- // --- Static ---
-
-var object_assign = function assign() {
-  return Object.assign.apply(Object, arguments);
-};
-var create = function create(proto, optionalProps) {
-  return Object.create(proto, optionalProps);
-};
-var defineProperties = function defineProperties(obj, props) {
-  return Object.defineProperties(obj, props);
-};
-var defineProperty = function defineProperty(obj, prop, descriptor) {
-  return Object.defineProperty(obj, prop, descriptor);
-};
-var freeze = function freeze(obj) {
-  return Object.freeze(obj);
-};
-var getOwnPropertyNames = function getOwnPropertyNames(obj) {
-  return Object.getOwnPropertyNames(obj);
-};
-var getOwnPropertyDescriptor = function getOwnPropertyDescriptor(obj, prop) {
-  return Object.getOwnPropertyDescriptor(obj, prop);
-};
-var getOwnPropertySymbols = function getOwnPropertySymbols(obj) {
-  return Object.getOwnPropertySymbols(obj);
-};
-var getPrototypeOf = function getPrototypeOf(obj) {
-  return Object.getPrototypeOf(obj);
-};
-var is = function is(value1, value2) {
-  return Object.is(value1, value2);
-};
-var isFrozen = function isFrozen(obj) {
-  return Object.isFrozen(obj);
-};
-var keys = function keys(obj) {
-  return Object.keys(obj);
-}; // --- "Instance" ---
-
-var object_hasOwnProperty = function hasOwnProperty(obj, prop) {
-  return Object.prototype.hasOwnProperty.call(obj, prop);
-};
-var object_toString = function toString(obj) {
-  return Object.prototype.toString.call(obj);
-}; // --- Utilities ---
-// Shallow copy an object
-
-var object_clone = function clone(obj) {
-  return _objectSpread({}, obj);
-}; // Return a shallow copy of object with the specified properties only
-// See: https://gist.github.com/bisubus/2da8af7e801ffd813fab7ac221aa7afc
-
-var pick = function pick(obj, props) {
-  return keys(obj).filter(function (key) {
-    return props.indexOf(key) !== -1;
-  }).reduce(function (result, key) {
-    return _objectSpread(_objectSpread({}, result), {}, _defineProperty({}, key, obj[key]));
-  }, {});
-}; // Return a shallow copy of object with the specified properties omitted
-// See: https://gist.github.com/bisubus/2da8af7e801ffd813fab7ac221aa7afc
-
-var omit = function omit(obj, props) {
-  return keys(obj).filter(function (key) {
-    return props.indexOf(key) === -1;
-  }).reduce(function (result, key) {
-    return _objectSpread(_objectSpread({}, result), {}, _defineProperty({}, key, obj[key]));
-  }, {});
-}; // Merges two object deeply together
-// See: https://gist.github.com/Salakar/1d7137de9cb8b704e48a
-
-var object_mergeDeep = function mergeDeep(target, source) {
-  if (isObject(target) && isObject(source)) {
-    keys(source).forEach(function (key) {
-      if (isObject(source[key])) {
-        if (!target[key] || !isObject(target[key])) {
-          target[key] = source[key];
-        }
-
-        mergeDeep(target[key], source[key]);
-      } else {
-        object_assign(target, _defineProperty({}, key, source[key]));
-      }
-    });
-  }
-
-  return target;
-}; // Returns a shallow copy of the object with keys in sorted order
-
-var sortKeys = function sortKeys(obj) {
-  return keys(obj).sort().reduce(function (result, key) {
-    return _objectSpread(_objectSpread({}, result), {}, _defineProperty({}, key, obj[key]));
-  }, {});
-}; // Convenience method to create a read-only descriptor
-
-var readonlyDescriptor = function readonlyDescriptor() {
-  return {
-    enumerable: true,
-    configurable: false,
-    writable: false
-  };
-};
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/bv-event.class.js
 function bv_event_class_classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
@@ -89776,450 +91149,6 @@ var bv_event_class_BvEvent = /*#__PURE__*/function () {
 
   return BvEvent;
 }();
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/array.js
- // --- Static ---
-
-var from = function from() {
-  return Array.from.apply(Array, arguments);
-}; // --- Instance ---
-
-var arrayIncludes = function arrayIncludes(array, value) {
-  return array.indexOf(value) !== -1;
-};
-var concat = function concat() {
-  for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-    args[_key] = arguments[_key];
-  }
-
-  return Array.prototype.concat.apply([], args);
-}; // --- Utilities ---
-
-var array_createArray = function createArray(length, fillFn) {
-  var mapFn = isFunction(fillFn) ? fillFn : function () {
-    return fillFn;
-  };
-  return Array.apply(null, {
-    length: length
-  }).map(mapFn);
-};
-var array_flatten = function flatten(array) {
-  return array.reduce(function (result, item) {
-    return concat(result, item);
-  }, []);
-};
-var flattenDeep = function flattenDeep(array) {
-  return array.reduce(function (result, item) {
-    return concat(result, Array.isArray(item) ? flattenDeep(item) : item);
-  }, []);
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/number.js
-// Number utilities
-// Converts a value (string, number, etc.) to an integer number
-// Assumes radix base 10
-var toInteger = function toInteger(value) {
-  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : NaN;
-  var integer = parseInt(value, 10);
-  return isNaN(integer) ? defaultValue : integer;
-}; // Converts a value (string, number, etc.) to a number
-
-var toFloat = function toFloat(value) {
-  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : NaN;
-  var float = parseFloat(value);
-  return isNaN(float) ? defaultValue : float;
-}; // Converts a value (string, number, etc.) to a string
-// representation with `precision` digits after the decimal
-// Returns the string 'NaN' if the value cannot be converted
-
-var toFixed = function toFixed(val, precision) {
-  return toFloat(val).toFixed(toInteger(precision, 0));
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/string.js
-// String utilities
-
- // --- Utilities ---
-// Converts PascalCase or camelCase to kebab-case
-
-var string_kebabCase = function kebabCase(str) {
-  return str.replace(RX_HYPHENATE, '-$1').toLowerCase();
-}; // Converts a kebab-case or camelCase string to PascalCase
-
-var string_pascalCase = function pascalCase(str) {
-  str = string_kebabCase(str).replace(RX_UN_KEBAB, function (_, c) {
-    return c ? c.toUpperCase() : '';
-  });
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}; // Converts a string, including strings in camelCase or snake_case, into Start Case
-// It keeps original single quote and hyphen in the word
-// https://github.com/UrbanCompass/to-start-case
-
-var string_startCase = function startCase(str) {
-  return str.replace(RX_UNDERSCORE, ' ').replace(RX_LOWER_UPPER, function (str, $1, $2) {
-    return $1 + ' ' + $2;
-  }).replace(RX_START_SPACE_WORD, function (str, $1, $2) {
-    return $1 + $2.toUpperCase();
-  });
-}; // Lowercases the first letter of a string and returns a new string
-
-var string_lowerFirst = function lowerFirst(str) {
-  str = isString(str) ? str.trim() : String(str);
-  return str.charAt(0).toLowerCase() + str.slice(1);
-}; // Uppercases the first letter of a string and returns a new string
-
-var string_upperFirst = function upperFirst(str) {
-  str = isString(str) ? str.trim() : String(str);
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}; // Escape characters to be used in building a regular expression
-
-var string_escapeRegExp = function escapeRegExp(str) {
-  return str.replace(RX_REGEXP_REPLACE, '\\$&');
-}; // Convert a value to a string that can be rendered
-// `undefined`/`null` will be converted to `''`
-// Plain objects and arrays will be JSON stringified
-
-var string_toString = function toString(val) {
-  var spaces = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2;
-  return isUndefinedOrNull(val) ? '' : isArray(val) || isPlainObject(val) && val.toString === Object.prototype.toString ? JSON.stringify(val, null, spaces) : String(val);
-}; // Remove leading white space from a string
-
-var string_trimLeft = function trimLeft(str) {
-  return string_toString(str).replace(RX_TRIM_LEFT, '');
-}; // Remove Trailing white space from a string
-
-var string_trimRight = function trimRight(str) {
-  return string_toString(str).replace(RX_TRIM_RIGHT, '');
-}; // Remove leading and trailing white space from a string
-
-var trim = function trim(str) {
-  return string_toString(str).trim();
-}; // Lower case a string
-
-var lowerCase = function lowerCase(str) {
-  return string_toString(str).toLowerCase();
-}; // Upper case a string
-
-var upperCase = function upperCase(str) {
-  return string_toString(str).toUpperCase();
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/dom.js
-
-
-
-
-
- // --- Constants ---
-
-var ELEMENT_PROTO = Element.prototype;
-var TABABLE_SELECTOR = ['button', '[href]:not(.disabled)', 'input', 'select', 'textarea', '[tabindex]', '[contenteditable]'].map(function (s) {
-  return "".concat(s, ":not(:disabled):not([disabled])");
-}).join(', '); // --- Normalization utils ---
-// See: https://developer.mozilla.org/en-US/docs/Web/API/Element/matches#Polyfill
-
-/* istanbul ignore next */
-
-var matchesEl = ELEMENT_PROTO.matches || ELEMENT_PROTO.msMatchesSelector || ELEMENT_PROTO.webkitMatchesSelector; // See: https://developer.mozilla.org/en-US/docs/Web/API/Element/closest
-
-/* istanbul ignore next */
-
-var closestEl = ELEMENT_PROTO.closest || function (sel) {
-  var el = this;
-
-  do {
-    // Use our "patched" matches function
-    if (matches(el, sel)) {
-      return el;
-    }
-
-    el = el.parentElement || el.parentNode;
-  } while (!isNull(el) && el.nodeType === Node.ELEMENT_NODE);
-
-  return null;
-}; // `requestAnimationFrame()` convenience method
-
-/* istanbul ignore next: JSDOM always returns the first option */
-
-var requestAF = WINDOW.requestAnimationFrame || WINDOW.webkitRequestAnimationFrame || WINDOW.mozRequestAnimationFrame || WINDOW.msRequestAnimationFrame || WINDOW.oRequestAnimationFrame || // Fallback, but not a true polyfill
-// Only needed for Opera Mini
-
-/* istanbul ignore next */
-function (cb) {
-  return setTimeout(cb, 16);
-};
-var MutationObs = WINDOW.MutationObserver || WINDOW.WebKitMutationObserver || WINDOW.MozMutationObserver || null; // --- Utils ---
-// Remove a node from DOM
-
-var removeNode = function removeNode(el) {
-  return el && el.parentNode && el.parentNode.removeChild(el);
-}; // Determine if an element is an HTML element
-
-var isElement = function isElement(el) {
-  return !!(el && el.nodeType === Node.ELEMENT_NODE);
-}; // Get the currently active HTML element
-
-var dom_getActiveElement = function getActiveElement() {
-  var excludes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
-  var activeElement = DOCUMENT.activeElement;
-  return activeElement && !excludes.some(function (el) {
-    return el === activeElement;
-  }) ? activeElement : null;
-}; // Returns `true` if a tag's name equals `name`
-
-var dom_isTag = function isTag(tag, name) {
-  return string_toString(tag).toLowerCase() === string_toString(name).toLowerCase();
-}; // Determine if an HTML element is the currently active element
-
-var isActiveElement = function isActiveElement(el) {
-  return isElement(el) && el === dom_getActiveElement();
-}; // Determine if an HTML element is visible - Faster than CSS check
-
-var dom_isVisible = function isVisible(el) {
-  if (!isElement(el) || !el.parentNode || !dom_contains(DOCUMENT.body, el)) {
-    // Note this can fail for shadow dom elements since they
-    // are not a direct descendant of document.body
-    return false;
-  }
-
-  if (getStyle(el, 'display') === 'none') {
-    // We do this check to help with vue-test-utils when using v-show
-
-    /* istanbul ignore next */
-    return false;
-  } // All browsers support getBoundingClientRect(), except JSDOM as it returns all 0's for values :(
-  // So any tests that need isVisible will fail in JSDOM
-  // Except when we override the getBCR prototype in some tests
-
-
-  var bcr = getBCR(el);
-  return !!(bcr && bcr.height > 0 && bcr.width > 0);
-}; // Determine if an element is disabled
-
-var dom_isDisabled = function isDisabled(el) {
-  return !isElement(el) || el.disabled || hasAttr(el, 'disabled') || hasClass(el, 'disabled');
-}; // Cause/wait-for an element to reflow its content (adjusting its height/width)
-
-var reflow = function reflow(el) {
-  // Requesting an elements offsetHight will trigger a reflow of the element content
-
-  /* istanbul ignore next: reflow doesn't happen in JSDOM */
-  return isElement(el) && el.offsetHeight;
-}; // Select all elements matching selector. Returns `[]` if none found
-
-var dom_selectAll = function selectAll(selector, root) {
-  return from((isElement(root) ? root : DOCUMENT).querySelectorAll(selector));
-}; // Select a single element, returns `null` if not found
-
-var dom_select = function select(selector, root) {
-  return (isElement(root) ? root : DOCUMENT).querySelector(selector) || null;
-}; // Determine if an element matches a selector
-
-var matches = function matches(el, selector) {
-  return isElement(el) ? matchesEl.call(el, selector) : false;
-}; // Finds closest element matching selector. Returns `null` if not found
-
-var closest = function closest(selector, root) {
-  var includeRoot = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
-
-  if (!isElement(root)) {
-    return null;
-  }
-
-  var el = closestEl.call(root, selector); // Native closest behaviour when `includeRoot` is truthy,
-  // else emulate jQuery closest and return `null` if match is
-  // the passed in root element when `includeRoot` is falsey
-
-  return includeRoot ? el : el === root ? null : el;
-}; // Returns true if the parent element contains the child element
-
-var dom_contains = function contains(parent, child) {
-  return parent && isFunction(parent.contains) ? parent.contains(child) : false;
-}; // Get an element given an ID
-
-var dom_getById = function getById(id) {
-  return DOCUMENT.getElementById(/^#/.test(id) ? id.slice(1) : id) || null;
-}; // Add a class to an element
-
-var addClass = function addClass(el, className) {
-  // We are checking for `el.classList` existence here since IE 11
-  // returns `undefined` for some elements (e.g. SVG elements)
-  // See https://github.com/bootstrap-vue/bootstrap-vue/issues/2713
-  if (className && isElement(el) && el.classList) {
-    el.classList.add(className);
-  }
-}; // Remove a class from an element
-
-var removeClass = function removeClass(el, className) {
-  // We are checking for `el.classList` existence here since IE 11
-  // returns `undefined` for some elements (e.g. SVG elements)
-  // See https://github.com/bootstrap-vue/bootstrap-vue/issues/2713
-  if (className && isElement(el) && el.classList) {
-    el.classList.remove(className);
-  }
-}; // Test if an element has a class
-
-var hasClass = function hasClass(el, className) {
-  // We are checking for `el.classList` existence here since IE 11
-  // returns `undefined` for some elements (e.g. SVG elements)
-  // See https://github.com/bootstrap-vue/bootstrap-vue/issues/2713
-  if (className && isElement(el) && el.classList) {
-    return el.classList.contains(className);
-  }
-
-  return false;
-}; // Set an attribute on an element
-
-var setAttr = function setAttr(el, attr, value) {
-  if (attr && isElement(el)) {
-    el.setAttribute(attr, value);
-  }
-}; // Remove an attribute from an element
-
-var removeAttr = function removeAttr(el, attr) {
-  if (attr && isElement(el)) {
-    el.removeAttribute(attr);
-  }
-}; // Get an attribute value from an element
-// Returns `null` if not found
-
-var getAttr = function getAttr(el, attr) {
-  return attr && isElement(el) ? el.getAttribute(attr) : null;
-}; // Determine if an attribute exists on an element
-// Returns `true` or `false`, or `null` if element not found
-
-var hasAttr = function hasAttr(el, attr) {
-  return attr && isElement(el) ? el.hasAttribute(attr) : null;
-}; // Set an style property on an element
-
-var setStyle = function setStyle(el, prop, value) {
-  if (prop && isElement(el)) {
-    el.style[prop] = value;
-  }
-}; // Remove an style property from an element
-
-var removeStyle = function removeStyle(el, prop) {
-  if (prop && isElement(el)) {
-    el.style[prop] = '';
-  }
-}; // Get an style property value from an element
-// Returns `null` if not found
-
-var getStyle = function getStyle(el, prop) {
-  return prop && isElement(el) ? el.style[prop] || null : null;
-}; // Return the Bounding Client Rect of an element
-// Returns `null` if not an element
-
-/* istanbul ignore next: getBoundingClientRect() doesn't work in JSDOM */
-
-var getBCR = function getBCR(el) {
-  return isElement(el) ? el.getBoundingClientRect() : null;
-}; // Get computed style object for an element
-
-/* istanbul ignore next: getComputedStyle() doesn't work in JSDOM */
-
-var dom_getCS = function getCS(el) {
-  var getComputedStyle = WINDOW.getComputedStyle;
-  return getComputedStyle && isElement(el) ? getComputedStyle(el) : {};
-}; // Returns a `Selection` object representing the range of text selected
-// Returns `null` if no window support is given
-
-/* istanbul ignore next: getSelection() doesn't work in JSDOM */
-
-var dom_getSel = function getSel() {
-  var getSelection = WINDOW.getSelection;
-  return getSelection ? WINDOW.getSelection() : null;
-}; // Return an element's offset with respect to document element
-// https://j11y.io/jquery/#v=git&fn=jQuery.fn.offset
-
-var offset = function offset(el)
-/* istanbul ignore next: getBoundingClientRect(), getClientRects() doesn't work in JSDOM */
-{
-  var _offset = {
-    top: 0,
-    left: 0
-  };
-
-  if (!isElement(el) || el.getClientRects().length === 0) {
-    return _offset;
-  }
-
-  var bcr = getBCR(el);
-
-  if (bcr) {
-    var win = el.ownerDocument.defaultView;
-    _offset.top = bcr.top + win.pageYOffset;
-    _offset.left = bcr.left + win.pageXOffset;
-  }
-
-  return _offset;
-}; // Return an element's offset with respect to to its offsetParent
-// https://j11y.io/jquery/#v=git&fn=jQuery.fn.position
-
-var dom_position = function position(el)
-/* istanbul ignore next: getBoundingClientRect() doesn't work in JSDOM */
-{
-  var _offset = {
-    top: 0,
-    left: 0
-  };
-
-  if (!isElement(el)) {
-    return _offset;
-  }
-
-  var parentOffset = {
-    top: 0,
-    left: 0
-  };
-  var elStyles = dom_getCS(el);
-
-  if (elStyles.position === 'fixed') {
-    _offset = getBCR(el) || _offset;
-  } else {
-    _offset = offset(el);
-    var doc = el.ownerDocument;
-    var offsetParent = el.offsetParent || doc.documentElement;
-
-    while (offsetParent && (offsetParent === doc.body || offsetParent === doc.documentElement) && dom_getCS(offsetParent).position === 'static') {
-      offsetParent = offsetParent.parentNode;
-    }
-
-    if (offsetParent && offsetParent !== el && offsetParent.nodeType === Node.ELEMENT_NODE) {
-      parentOffset = offset(offsetParent);
-      var offsetParentStyles = dom_getCS(offsetParent);
-      parentOffset.top += toFloat(offsetParentStyles.borderTopWidth, 0);
-      parentOffset.left += toFloat(offsetParentStyles.borderLeftWidth, 0);
-    }
-  }
-
-  return {
-    top: _offset.top - parentOffset.top - toFloat(elStyles.marginTop, 0),
-    left: _offset.left - parentOffset.left - toFloat(elStyles.marginLeft, 0)
-  };
-}; // Find all tabable elements in the given element
-// Assumes users have not used `tabindex` > `0` on elements
-
-var getTabables = function getTabables() {
-  var rootEl = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : document;
-  return dom_selectAll(TABABLE_SELECTOR, rootEl).filter(dom_isVisible).filter(function (el) {
-    return el.tabIndex > -1 && !el.disabled;
-  });
-}; // Attempt to focus an element, and return `true` if successful
-
-var attemptFocus = function attemptFocus(el) {
-  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-
-  try {
-    el.focus(options);
-  } catch (_unused) {}
-
-  return isActiveElement(el);
-}; // Attempt to blur an element, and return `true` if successful
-
-var attemptBlur = function attemptBlur(el) {
-  try {
-    el.blur();
-  } catch (_unused2) {}
-
-  return !isActiveElement(el);
-};
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/math.js
 // Math utilty functions
 var mathMin = Math.min;
@@ -90229,246 +91158,6 @@ var mathCeil = Math.ceil;
 var mathFloor = Math.floor;
 var mathPow = Math.pow;
 var mathRound = Math.round;
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/clone-deep.js
-function clone_deep_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function clone_deep_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { clone_deep_ownKeys(Object(source), true).forEach(function (key) { clone_deep_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { clone_deep_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function clone_deep_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-function clone_deep_toConsumableArray(arr) { return clone_deep_arrayWithoutHoles(arr) || clone_deep_iterableToArray(arr) || clone_deep_unsupportedIterableToArray(arr) || clone_deep_nonIterableSpread(); }
-
-function clone_deep_nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-
-function clone_deep_unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return clone_deep_arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return clone_deep_arrayLikeToArray(o, minLen); }
-
-function clone_deep_iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
-
-function clone_deep_arrayWithoutHoles(arr) { if (Array.isArray(arr)) return clone_deep_arrayLikeToArray(arr); }
-
-function clone_deep_arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
-
-
-
-var clone_deep_cloneDeep = function cloneDeep(obj) {
-  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : obj;
-
-  if (isArray(obj)) {
-    return obj.reduce(function (result, val) {
-      return [].concat(clone_deep_toConsumableArray(result), [cloneDeep(val, val)]);
-    }, []);
-  }
-
-  if (isPlainObject(obj)) {
-    return keys(obj).reduce(function (result, key) {
-      return clone_deep_objectSpread(clone_deep_objectSpread({}, result), {}, clone_deep_defineProperty({}, key, cloneDeep(obj[key], obj[key])));
-    }, {});
-  }
-
-  return defaultValue;
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/config.js
-var NAME = 'BvConfig';
-var PROP_NAME = '$bvConfig';
-var DEFAULT_BREAKPOINT = ['xs', 'sm', 'md', 'lg', 'xl'];
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/memoize.js
-
-var memoize_memoize = function memoize(fn) {
-  var cache = create(null);
-  return function () {
-    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-      args[_key] = arguments[_key];
-    }
-
-    var argsKey = JSON.stringify(args);
-    return cache[argsKey] = cache[argsKey] || fn.apply(null, args);
-  };
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/config.js
-
-
-
- // --- Constants ---
-
-var VueProto = vue_runtime_esm["default"].prototype; // --- Getter methods ---
-// All methods return a deep clone (immutable) copy of the config value,
-// to prevent mutation of the user config object
-// Get the current config
-
-var config_getConfig = function getConfig() {
-  var bvConfig = VueProto[PROP_NAME];
-  return bvConfig ? bvConfig.getConfig() : {};
-}; // Method to grab a config value based on a dotted/array notation key
-
-var config_getConfigValue = function getConfigValue(key) {
-  var defaultValue = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
-  var bvConfig = VueProto[PROP_NAME];
-  return bvConfig ? bvConfig.getConfigValue(key, defaultValue) : clone_deep_cloneDeep(defaultValue);
-}; // Method to grab a config value for a particular component
-
-var getComponentConfig = function getComponentConfig(key) {
-  var propKey = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-  var defaultValue = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
-  // Return the particular config value for key if specified,
-  // otherwise we return the full config (or an empty object if not found)
-  return propKey ? config_getConfigValue("".concat(key, ".").concat(propKey), defaultValue) : config_getConfigValue(key, {});
-}; // Get all breakpoint names
-
-var config_getBreakpoints = function getBreakpoints() {
-  return config_getConfigValue('breakpoints', DEFAULT_BREAKPOINT);
-}; // Private method for caching breakpoint names
-
-var _getBreakpointsCached = memoize_memoize(function () {
-  return config_getBreakpoints();
-}); // Get all breakpoint names (cached)
-
-
-var config_getBreakpointsCached = function getBreakpointsCached() {
-  return clone_deep_cloneDeep(_getBreakpointsCached());
-}; // Get breakpoints with the smallest breakpoint set as ''
-// Useful for components that create breakpoint specific props
-
-var getBreakpointsUp = function getBreakpointsUp() {
-  var breakpoints = config_getBreakpoints();
-  breakpoints[0] = '';
-  return breakpoints;
-}; // Get breakpoints with the smallest breakpoint set as '' (cached)
-// Useful for components that create breakpoint specific props
-
-var getBreakpointsUpCached = memoize_memoize(function () {
-  var breakpoints = config_getBreakpointsCached();
-  breakpoints[0] = '';
-  return breakpoints;
-}); // Get breakpoints with the largest breakpoint set as ''
-
-var getBreakpointsDown = function getBreakpointsDown() {
-  var breakpoints = config_getBreakpoints();
-  breakpoints[breakpoints.length - 1] = '';
-  return breakpoints;
-}; // Get breakpoints with the largest breakpoint set as '' (cached)
-// Useful for components that create breakpoint specific props
-
-/* istanbul ignore next: we don't use this method anywhere, yet */
-
-var getBreakpointsDownCached = function getBreakpointsDownCached() {
-  var breakpoints = config_getBreakpointsCached();
-  breakpoints[breakpoints.length - 1] = '';
-  return breakpoints;
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/identity.js
-var identity = function identity(x) {
-  return x;
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/props.js
-function props_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function props_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { props_ownKeys(Object(source), true).forEach(function (key) { props_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { props_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function props_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-
-
-
-
-
-
- // Prefix a property
-
-var props_prefixPropName = function prefixPropName(prefix, value) {
-  return prefix + string_upperFirst(value);
-}; // Remove a prefix from a property
-
-var props_unprefixPropName = function unprefixPropName(prefix, value) {
-  return string_lowerFirst(value.replace(prefix, ''));
-}; // Suffix can be a falsey value so nothing is appended to string
-// (helps when looping over props & some shouldn't change)
-// Use data last parameters to allow for currying
-
-var props_suffixPropName = function suffixPropName(suffix, value) {
-  return value + (suffix ? string_upperFirst(suffix) : '');
-}; // Generates a prop object
-
-var props_makeProp = function makeProp() {
-  var type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : PROP_TYPE_ANY;
-  var value = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
-  var requiredOrValidator = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
-  var validator = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : undefined;
-  var required = requiredOrValidator === true;
-  validator = required ? validator : requiredOrValidator;
-  return props_objectSpread(props_objectSpread(props_objectSpread({}, type ? {
-    type: type
-  } : {}), required ? {
-    required: required
-  } : isUndefined(value) ? {} : {
-    default: isObject(value) ? function () {
-      return value;
-    } : value
-  }), isUndefined(validator) ? {} : {
-    validator: validator
-  });
-}; // Copies props from one array/object to a new array/object
-// Prop values are also cloned as new references to prevent possible
-// mutation of original prop object values
-// Optionally accepts a function to transform the prop name
-
-var props_copyProps = function copyProps(props) {
-  var transformFn = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : identity;
-
-  if (isArray(props)) {
-    return props.map(transformFn);
-  }
-
-  var copied = {};
-
-  for (var prop in props) {
-    /* istanbul ignore else */
-    if (object_hasOwnProperty(props, prop)) {
-      // If the prop value is an object, do a shallow clone
-      // to prevent potential mutations to the original object
-      copied[transformFn(prop)] = isObject(props[prop]) ? object_clone(props[prop]) : props[prop];
-    }
-  }
-
-  return copied;
-}; // Given an array of properties or an object of property keys,
-// plucks all the values off the target object, returning a new object
-// that has props that reference the original prop values
-
-var props_pluckProps = function pluckProps(keysToPluck, objToPluck) {
-  var transformFn = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : identity;
-  return (isArray(keysToPluck) ? keysToPluck.slice() : keys(keysToPluck)).reduce(function (memo, prop) {
-    memo[transformFn(prop)] = objToPluck[prop];
-    return memo;
-  }, {});
-}; // Make a prop object configurable by global configuration
-// Replaces the current `default` key of each prop with a `getComponentConfig()`
-// call that falls back to the current default value of the prop
-
-var props_makePropConfigurable = function makePropConfigurable(prop, key, componentKey) {
-  return props_objectSpread(props_objectSpread({}, clone_deep_cloneDeep(prop)), {}, {
-    default: function bvConfigurablePropDefault() {
-      var value = getComponentConfig(componentKey, key, prop.default);
-      return isFunction(value) ? value() : value;
-    }
-  });
-}; // Make a props object configurable by global configuration
-// Replaces the current `default` key of each prop with a `getComponentConfig()`
-// call that falls back to the current default value of the prop
-
-var props_makePropsConfigurable = function makePropsConfigurable(props, componentKey) {
-  return keys(props).reduce(function (result, key) {
-    return props_objectSpread(props_objectSpread({}, result), {}, props_defineProperty({}, key, props_makePropConfigurable(props[key], key, componentKey)));
-  }, {});
-}; // Get function name we use in `makePropConfigurable()`
-// for the prop default value override to compare
-// against in `hasPropFunction()`
-
-var configurablePropDefaultFnName = props_makePropConfigurable({}, '', '').default.name; // Detect wether the given value is currently a function
-// and isn't the props default function
-
-var props_hasPropFunction = function hasPropFunction(fn) {
-  return isFunction(fn) && fn.name !== configurablePropDefaultFnName;
-};
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/key-codes.js
 var CODE_BACKSPACE = 8;
 var CODE_BREAK = 19;
@@ -90484,188 +91173,6 @@ var CODE_PAGEUP = 33;
 var CODE_RIGHT = 39;
 var CODE_SPACE = 32;
 var CODE_UP = 38;
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/slots.js
-var SLOT_NAME_ADD_BUTTON_TEXT = 'add-button-text';
-var SLOT_NAME_APPEND = 'append';
-var SLOT_NAME_ASIDE = 'aside';
-var SLOT_NAME_BADGE = 'badge';
-var SLOT_NAME_BOTTOM_ROW = 'bottom-row';
-var SLOT_NAME_BUTTON_CONTENT = 'button-content';
-var SLOT_NAME_CUSTOM_FOOT = 'custom-foot';
-var SLOT_NAME_DECREMENT = 'decrement';
-var SLOT_NAME_DEFAULT = 'default';
-var SLOT_NAME_DESCRIPTION = 'description';
-var SLOT_NAME_DISMISS = 'dismiss';
-var SLOT_NAME_DROP_PLACEHOLDER = 'drop-placeholder';
-var SLOT_NAME_ELLIPSIS_TEXT = 'ellipsis-text';
-var SLOT_NAME_EMPTY = 'empty';
-var SLOT_NAME_EMPTYFILTERED = 'emptyfiltered';
-var SLOT_NAME_FILE_NAME = 'file-name';
-var SLOT_NAME_FIRST = 'first';
-var SLOT_NAME_FIRST_TEXT = 'first-text';
-var SLOT_NAME_FOOTER = 'footer';
-var SLOT_NAME_HEADER = 'header';
-var SLOT_NAME_HEADER_CLOSE = 'header-close';
-var SLOT_NAME_ICON_CLEAR = 'icon-clear';
-var SLOT_NAME_ICON_EMPTY = 'icon-empty';
-var SLOT_NAME_ICON_FULL = 'icon-full';
-var SLOT_NAME_ICON_HALF = 'icon-half';
-var SLOT_NAME_IMG = 'img';
-var SLOT_NAME_INCREMENT = 'increment';
-var SLOT_NAME_INVALID_FEEDBACK = 'invalid-feedback';
-var SLOT_NAME_LABEL = 'label';
-var SLOT_NAME_LAST_TEXT = 'last-text';
-var SLOT_NAME_LEAD = 'lead';
-var SLOT_NAME_LOADING = 'loading';
-var SLOT_NAME_MODAL_BACKDROP = 'modal-backdrop';
-var SLOT_NAME_MODAL_CANCEL = 'modal-cancel';
-var SLOT_NAME_MODAL_FOOTER = 'modal-footer';
-var SLOT_NAME_MODAL_HEADER = 'modal-header';
-var SLOT_NAME_MODAL_HEADER_CLOSE = 'modal-header-close';
-var SLOT_NAME_MODAL_OK = 'modal-ok';
-var SLOT_NAME_MODAL_TITLE = 'modal-title';
-var SLOT_NAME_NAV_NEXT_DECADE = 'nav-next-decade';
-var SLOT_NAME_NAV_NEXT_MONTH = 'nav-next-month';
-var SLOT_NAME_NAV_NEXT_YEAR = 'nav-next-year';
-var SLOT_NAME_NAV_PEV_DECADE = 'nav-prev-decade';
-var SLOT_NAME_NAV_PEV_MONTH = 'nav-prev-month';
-var SLOT_NAME_NAV_PEV_YEAR = 'nav-prev-year';
-var SLOT_NAME_NAV_THIS_MONTH = 'nav-this-month';
-var SLOT_NAME_NEXT_TEXT = 'next-text';
-var SLOT_NAME_OVERLAY = 'overlay';
-var SLOT_NAME_PAGE = 'page';
-var SLOT_NAME_PLACEHOLDER = 'placeholder';
-var SLOT_NAME_PREPEND = 'prepend';
-var SLOT_NAME_PREV_TEXT = 'prev-text';
-var SLOT_NAME_ROW_DETAILS = 'row-details';
-var SLOT_NAME_TABLE_BUSY = 'table-busy';
-var SLOT_NAME_TABLE_CAPTION = 'table-caption';
-var SLOT_NAME_TABLE_COLGROUP = 'table-colgroup';
-var SLOT_NAME_TABS_END = 'tabs-end';
-var SLOT_NAME_TABS_START = 'tabs-start';
-var SLOT_NAME_TEXT = 'text';
-var SLOT_NAME_THEAD_TOP = 'thead-top';
-var SLOT_NAME_TITLE = 'title';
-var SLOT_NAME_TOAST_TITLE = 'toast-title';
-var SLOT_NAME_TOP_ROW = 'top-row';
-var SLOT_NAME_VALID_FEEDBACK = 'valid-feedback';
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/events.js
-
-
-
-
- // --- Utils ---
-// Normalize event options based on support of passive option
-// Exported only for testing purposes
-
-var events_parseEventOptions = function parseEventOptions(options) {
-  /* istanbul ignore else: can't test in JSDOM, as it supports passive */
-  if (HAS_PASSIVE_EVENT_SUPPORT) {
-    return isObject(options) ? options : {
-      capture: !!options || false
-    };
-  } else {
-    // Need to translate to actual Boolean value
-    return !!(isObject(options) ? options.capture : options);
-  }
-}; // Attach an event listener to an element
-
-var eventOn = function eventOn(el, eventName, handler, options) {
-  if (el && el.addEventListener) {
-    el.addEventListener(eventName, handler, events_parseEventOptions(options));
-  }
-}; // Remove an event listener from an element
-
-var eventOff = function eventOff(el, eventName, handler, options) {
-  if (el && el.removeEventListener) {
-    el.removeEventListener(eventName, handler, events_parseEventOptions(options));
-  }
-}; // Utility method to add/remove a event listener based on first argument (boolean)
-// It passes all other arguments to the `eventOn()` or `eventOff` method
-
-var eventOnOff = function eventOnOff(on) {
-  var method = on ? eventOn : eventOff;
-
-  for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-    args[_key - 1] = arguments[_key];
-  }
-
-  method.apply(void 0, args);
-}; // Utility method to prevent the default event handling and propagation
-
-var stopEvent = function stopEvent(event) {
-  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
-      _ref$preventDefault = _ref.preventDefault,
-      preventDefault = _ref$preventDefault === void 0 ? true : _ref$preventDefault,
-      _ref$propagation = _ref.propagation,
-      propagation = _ref$propagation === void 0 ? true : _ref$propagation,
-      _ref$immediatePropaga = _ref.immediatePropagation,
-      immediatePropagation = _ref$immediatePropaga === void 0 ? false : _ref$immediatePropaga;
-
-  if (preventDefault) {
-    event.preventDefault();
-  }
-
-  if (propagation) {
-    event.stopPropagation();
-  }
-
-  if (immediatePropagation) {
-    event.stopImmediatePropagation();
-  }
-}; // Helper method to convert a component/directive name to a base event name
-// `getBaseEventName('BNavigationItem')` => 'navigation-item'
-// `getBaseEventName('BVToggle')` => 'toggle'
-
-var events_getBaseEventName = function getBaseEventName(value) {
-  return string_kebabCase(value.replace(RX_BV_PREFIX, ''));
-}; // Get a root event name by component/directive and event name
-// `getBaseEventName('BModal', 'show')` => 'bv::modal::show'
-
-
-var events_getRootEventName = function getRootEventName(name, eventName) {
-  return [ROOT_EVENT_NAME_PREFIX, events_getBaseEventName(name), eventName].join(ROOT_EVENT_NAME_SEPARATOR);
-}; // Get a root action event name by component/directive and action name
-// `getRootActionEventName('BModal', 'show')` => 'bv::show::modal'
-
-var events_getRootActionEventName = function getRootActionEventName(name, actionName) {
-  return [ROOT_EVENT_NAME_PREFIX, actionName, events_getBaseEventName(name)].join(ROOT_EVENT_NAME_SEPARATOR);
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/model.js
-function model_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-
-
-
-
-var model_makeModelMixin = function makeModelMixin(prop) {
-  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
-      _ref$type = _ref.type,
-      type = _ref$type === void 0 ? PROP_TYPE_ANY : _ref$type,
-      _ref$defaultValue = _ref.defaultValue,
-      defaultValue = _ref$defaultValue === void 0 ? undefined : _ref$defaultValue,
-      _ref$validator = _ref.validator,
-      validator = _ref$validator === void 0 ? undefined : _ref$validator,
-      _ref$event = _ref.event,
-      event = _ref$event === void 0 ? EVENT_NAME_INPUT : _ref$event;
-
-  var props = model_defineProperty({}, prop, props_makeProp(type, defaultValue, validator)); // @vue/component
-
-
-  var mixin = vue_runtime_esm["default"].extend({
-    model: {
-      prop: prop,
-      event: event
-    },
-    props: props
-  });
-  return {
-    mixin: mixin,
-    props: props,
-    prop: prop,
-    event: event
-  };
-};
 // EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/env.js
 var env = __webpack_require__("938d");
 
@@ -90731,89 +91238,6 @@ var warn_warnNoMutationObserverSupport = function warnNoMutationObserverSupport(
     return true;
   }
 };
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/normalize-slot.js
-
-
- // Note for functional components:
-// In functional components, `slots` is a function so it must be called
-// first before passing to the below methods. `scopedSlots` is always an
-// object and may be undefined (for Vue < 2.6.x)
-
-/**
- * Returns true if either scoped or unscoped named slot exists
- *
- * @param {String, Array} name or name[]
- * @param {Object} scopedSlots
- * @param {Object} slots
- * @returns {Array|undefined} VNodes
- */
-
-var normalize_slot_hasNormalizedSlot = function hasNormalizedSlot(names) {
-  var $scopedSlots = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-  var $slots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-  // Ensure names is an array
-  names = concat(names).filter(identity); // Returns true if the either a $scopedSlot or $slot exists with the specified name
-
-  return names.some(function (name) {
-    return $scopedSlots[name] || $slots[name];
-  });
-};
-/**
- * Returns VNodes for named slot either scoped or unscoped
- *
- * @param {String, Array} name or name[]
- * @param {String} scope
- * @param {Object} scopedSlots
- * @param {Object} slots
- * @returns {Array|undefined} VNodes
- */
-
-var normalize_slot_normalizeSlot = function normalizeSlot(names) {
-  var scope = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-  var $scopedSlots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-  var $slots = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
-  // Ensure names is an array
-  names = concat(names).filter(identity);
-  var slot;
-
-  for (var i = 0; i < names.length && !slot; i++) {
-    var name = names[i];
-    slot = $scopedSlots[name] || $slots[name];
-  } // Note: in Vue 2.6.x, all named slots are also scoped slots
-
-
-  return isFunction(slot) ? slot(scope) : slot;
-};
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/normalize-slot.js
-
-
-
- // @vue/component
-
-var normalizeSlotMixin = vue_runtime_esm["default"].extend({
-  methods: {
-    // Returns `true` if the either a `$scopedSlot` or `$slot` exists with the specified name
-    // `name` can be a string name or an array of names
-    hasNormalizedSlot: function hasNormalizedSlot() {
-      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : SLOT_NAME_DEFAULT;
-      var scopedSlots = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : this.$scopedSlots;
-      var slots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : this.$slots;
-      return normalize_slot_hasNormalizedSlot(name, scopedSlots, slots);
-    },
-    // Returns an array of rendered VNodes if slot found, otherwise `undefined`
-    // `name` can be a string name or an array of names
-    normalizeSlot: function normalizeSlot() {
-      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : SLOT_NAME_DEFAULT;
-      var scope = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-      var scopedSlots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : this.$scopedSlots;
-      var slots = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : this.$slots;
-
-      var vNodes = normalize_slot_normalizeSlot(name, scope, scopedSlots, slots);
-
-      return vNodes ? concat(vNodes) : vNodes;
-    }
-  }
-});
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/router.js
 
 
@@ -91367,7 +91791,7 @@ var BLink = /*#__PURE__*/vue_runtime_esm["default"].extend({
   }
 });
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/pagination.js
-var _watch;
+var pagination_watch;
 
 function pagination_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
 
@@ -91396,7 +91820,7 @@ function pagination_defineProperty(obj, key, value) { if (key in obj) { Object.d
 // for `<b-pagination>` and `<b-pagination-nav>`
 // --- Constants ---
 
-var _makeModelMixin = model_makeModelMixin('value', {
+var pagination_makeModelMixin = model_makeModelMixin('value', {
   type: PROP_TYPE_BOOLEAN_NUMBER_STRING,
   defaultValue: null,
 
@@ -91410,10 +91834,10 @@ var _makeModelMixin = model_makeModelMixin('value', {
     return true;
   }
 }),
-    modelMixin = _makeModelMixin.mixin,
-    modelProps = _makeModelMixin.props,
-    MODEL_PROP_NAME = _makeModelMixin.prop,
-    MODEL_EVENT_NAME = _makeModelMixin.event;
+    pagination_modelMixin = pagination_makeModelMixin.mixin,
+    pagination_modelProps = pagination_makeModelMixin.props,
+    pagination_MODEL_PROP_NAME = pagination_makeModelMixin.prop,
+    pagination_MODEL_EVENT_NAME = pagination_makeModelMixin.event;
 
  // Threshold of limit size when we start/stop showing ellipsis
 
@@ -91458,7 +91882,7 @@ var pagination_onSpaceKey = function onSpaceKey(event) {
 }; // --- Props ---
 
 
-var pagination_props = props_makePropsConfigurable(sortKeys(pagination_objectSpread(pagination_objectSpread({}, modelProps), {}, {
+var pagination_props = props_makePropsConfigurable(sortKeys(pagination_objectSpread(pagination_objectSpread({}, pagination_modelProps), {}, {
   align: props_makeProp(PROP_TYPE_STRING, 'left'),
   ariaLabel: props_makeProp(PROP_TYPE_STRING, 'Pagination'),
   disabled: props_makeProp(PROP_TYPE_BOOLEAN, false),
@@ -91503,11 +91927,11 @@ var pagination_props = props_makePropsConfigurable(sortKeys(pagination_objectSpr
 // @vue/component
 
 var paginationMixin = vue_runtime_esm["default"].extend({
-  mixins: [modelMixin, normalizeSlotMixin],
+  mixins: [pagination_modelMixin, normalizeSlotMixin],
   props: pagination_props,
   data: function data() {
     // `-1` signifies no page initially selected
-    var currentPage = toInteger(this[MODEL_PROP_NAME], 0);
+    var currentPage = toInteger(this[pagination_MODEL_PROP_NAME], 0);
     currentPage = currentPage > 0 ? currentPage : -1;
     return {
       currentPage: currentPage,
@@ -91668,20 +92092,20 @@ var paginationMixin = vue_runtime_esm["default"].extend({
       return pages;
     }
   },
-  watch: (_watch = {}, pagination_defineProperty(_watch, MODEL_PROP_NAME, function (newValue, oldValue) {
+  watch: (pagination_watch = {}, pagination_defineProperty(pagination_watch, pagination_MODEL_PROP_NAME, function (newValue, oldValue) {
     if (newValue !== oldValue) {
       this.currentPage = pagination_sanitizeCurrentPage(newValue, this.localNumberOfPages);
     }
-  }), pagination_defineProperty(_watch, "currentPage", function currentPage(newValue, oldValue) {
+  }), pagination_defineProperty(pagination_watch, "currentPage", function currentPage(newValue, oldValue) {
     if (newValue !== oldValue) {
       // Emit `null` if no page selected
-      this.$emit(MODEL_EVENT_NAME, newValue > 0 ? newValue : null);
+      this.$emit(pagination_MODEL_EVENT_NAME, newValue > 0 ? newValue : null);
     }
-  }), pagination_defineProperty(_watch, "limit", function limit(newValue, oldValue) {
+  }), pagination_defineProperty(pagination_watch, "limit", function limit(newValue, oldValue) {
     if (newValue !== oldValue) {
       this.localLimit = pagination_sanitizeLimit(newValue);
     }
-  }), _watch),
+  }), pagination_watch),
   created: function created() {
     var _this = this;
 
@@ -92080,7 +92504,7 @@ var BPagination = /*#__PURE__*/vue_runtime_esm["default"].extend({
     // Set the initial page count
     this.localNumberOfPages = this.numberOfPages; // Set the initial page value
 
-    var currentPage = toInteger(this[MODEL_PROP_NAME], 0);
+    var currentPage = toInteger(this[pagination_MODEL_PROP_NAME], 0);
 
     if (currentPage > 0) {
       this.currentPage = currentPage;
@@ -92267,16 +92691,6 @@ var focusInMixin = vue_runtime_esm["default"].extend({
     }
   }
 });
-// CONCATENATED MODULE: ./node_modules/vue-functional-data-merge/dist/lib.esm.js
-var e=function(){return(e=Object.assign||function(e){for(var t,r=1,s=arguments.length;r<s;r++)for(var a in t=arguments[r])Object.prototype.hasOwnProperty.call(t,a)&&(e[a]=t[a]);return e}).apply(this,arguments)},t={kebab:/-(\w)/g,styleProp:/:(.*)/,styleList:/;(?![^(]*\))/g};function r(e,t){return t?t.toUpperCase():""}function s(e){for(var s,a={},c=0,o=e.split(t.styleList);c<o.length;c++){var n=o[c].split(t.styleProp),i=n[0],l=n[1];(i=i.trim())&&("string"==typeof l&&(l=l.trim()),a[(s=i,s.replace(t.kebab,r))]=l)}return a}function lib_esm_a(){for(var t,r,a={},c=arguments.length;c--;)for(var o=0,n=Object.keys(arguments[c]);o<n.length;o++)switch(t=n[o]){case"class":case"style":case"directives":if(Array.isArray(a[t])||(a[t]=[]),"style"===t){var i=void 0;i=Array.isArray(arguments[c].style)?arguments[c].style:[arguments[c].style];for(var l=0;l<i.length;l++){var y=i[l];"string"==typeof y&&(i[l]=s(y))}arguments[c].style=i}a[t]=a[t].concat(arguments[c][t]);break;case"staticClass":if(!arguments[c][t])break;void 0===a[t]&&(a[t]=""),a[t]&&(a[t]+=" "),a[t]+=arguments[c][t].trim();break;case"on":case"nativeOn":a[t]||(a[t]={});for(var p=0,f=Object.keys(arguments[c][t]||{});p<f.length;p++)r=f[p],a[t][r]?a[t][r]=[].concat(a[t][r],arguments[c][t][r]):a[t][r]=arguments[c][t][r];break;case"attrs":case"props":case"domProps":case"scopedSlots":case"staticStyle":case"hook":case"transition":a[t]||(a[t]={}),a[t]=e({},arguments[c][t],a[t]);break;case"slot":case"key":case"ref":case"tag":case"show":case"keepAlive":default:a[t]||(a[t]=arguments[c][t])}return a}
-//# sourceMappingURL=lib.esm.js.map
-
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/vue.js
-
- // --- Constants ---
-
-var COMPONENT_UID_KEY = '_uid';
-
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/id.js
 // SSR safe client-side ID attribute generation
 // ID's can only be generated client-side, after mount
@@ -93625,6 +94039,16 @@ var sweetalert2_all_default = /*#__PURE__*/__webpack_require__.n(sweetalert2_all
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -93645,6 +94069,10 @@ var sweetalert2_all_default = /*#__PURE__*/__webpack_require__.n(sweetalert2_all
         BPagination: BPagination,
         BDropdown: BDropdown,
         BDropdownItem: BDropdownItem,
+        BAlert: BAlert,
+        XIcon: XIcon,
+        // InfoIcon,
+        // BToast,
         Treeselect: vue_treeselect_cjs_default.a,
         SidebarForm: SidebarForm,
         flatPickr: vue_flatpickr_min_default.a,
@@ -93654,6 +94082,7 @@ var sweetalert2_all_default = /*#__PURE__*/__webpack_require__.n(sweetalert2_all
     },
     data:()=>{
         return {
+            visible: true,
             studentList: [],
             regionList: [],
             regionCountryList: [],
@@ -94163,8 +94592,8 @@ var AllStudentListvue_type_style_index_0_lang_css_ = __webpack_require__("33af")
 
 var AllStudentList_component = normalizeComponent(
   SamsPayAgent_AllStudentListvue_type_script_lang_js_,
-  AllStudentListvue_type_template_id_7efab3f9_render,
-  AllStudentListvue_type_template_id_7efab3f9_staticRenderFns,
+  AllStudentListvue_type_template_id_1ccd8c42_render,
+  AllStudentListvue_type_template_id_1ccd8c42_staticRenderFns,
   false,
   null,
   null,
@@ -94173,12 +94602,12 @@ var AllStudentList_component = normalizeComponent(
 )
 
 /* harmony default export */ var AllStudentList = (AllStudentList_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/StudentListByIntake.vue?vue&type=template&id=8e29bd6c&
-var StudentListByIntakevue_type_template_id_8e29bd6c_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"dashboard"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-12 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-6"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Submit List")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/submit-to-university"}},[_vm._v("Intake List")])],1),_c('li',{staticClass:"breadcrumb-item active",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.intakeItem, 'name', 'Loading...'))}})])])]),_c('div',{staticClass:"col-6 text-right"},[(_vm.cn(_vm.intakeItem, 'end_date', _vm.NULL))?_c('span',{domProps:{"innerHTML":_vm._s('Deadline: '+ _vm.dDate(_vm.intakeItem.end_date))}}):_vm._e()])])])]),_c('div',{staticClass:"card agency-list-card"},[_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"row p-2"},[_c('div',{staticClass:"col-md-6"},[_c('h3',[_vm._v("Student List")])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"col-md-6 text-right"},[_c('b-dropdown',{staticClass:"mr-2",attrs:{"text":"Export As","variant":"outline-primary"}},[_c('b-dropdown-item',{attrs:{"download":"","href":_vm.info.download_url}},[_vm._v(" Excel ")])],1),_c('router-link',{staticClass:"btn btn-primary waves-effect waves-float waves-light mr-1",attrs:{"to":'/unassigned-students/'+_vm.$route.params.id}},[_vm._v("Add Students")]),_c('button',{staticClass:"btn btn-success waves-effect waves-float waves-light mr-1",attrs:{"disabled":""},on:{"click":function($event){return _vm.submitAllStudent()}}},[_vm._v(" Submit List ")]),_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])],1)]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12"},[_c('div',{directives:[{name:"show",rawName:"v-show",value:(!_vm.inDeadline),expression:"!inDeadline"}],staticClass:"alert alert-warning mt-1 alert-validation-msg",attrs:{"role":"alert"}},[_c('div',{staticClass:"alert-body"},[_c('p',{staticClass:"text-center"},[_vm._v("You shall be allowed to submit your list for commission between "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.start_date)))]),_vm._v(" - "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.end_date)))]),_vm._v(".")])])])])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.courseLevelList,"id":"course_level_id","placeholder":"Select Course Level","autocomplete":"off"},model:{value:(_vm.search.course_level_id),callback:function ($$v) {_vm.$set(_vm.search, "course_level_id", $$v)},expression:"search.course_level_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.countryList,"id":"country_id","placeholder":"Select Country","autocomplete":"off"},model:{value:(_vm.search.country_id),callback:function ($$v) {_vm.$set(_vm.search, "country_id", $$v)},expression:"search.country_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.statusTreeSlectList,"id":"submission_status_id","placeholder":"Select status","autocomplete":"off"},model:{value:(_vm.search.submission_status_id),callback:function ($$v) {_vm.$set(_vm.search, "submission_status_id", $$v)},expression:"search.submission_status_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.uni_ref_no),expression:"search.uni_ref_no"}],staticClass:"form-control",attrs:{"type":"text","id":"uni_ref_no","placeholder":"Reference"},domProps:{"value":(_vm.search.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "uni_ref_no", $event.target.value)}}})])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr2,"placeholder":"Select start date"},model:{value:(_vm.search.start_date),callback:function ($$v) {_vm.$set(_vm.search, "start_date", $$v)},expression:"search.start_date"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.name),expression:"search.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"First name"},domProps:{"value":(_vm.search.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.last_name),expression:"search.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"last_name","placeholder":"Last name"},domProps:{"value":(_vm.search.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "last_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])]),_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_vm._v("Search")])])])])]),(this.editItem)?_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_modal_form,"title":"Edit Student"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Edit Student")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("First/Given Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.first_name),expression:"editItem.first_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "first_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("Last/Family Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.last_name),expression:"editItem.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "last_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_vm._v("Date of Birth")]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select end date"},model:{value:(_vm.editItem.dob),callback:function ($$v) {_vm.$set(_vm.editItem, "dob", $$v)},expression:"editItem.dob"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_vm._v("Course Level")]),_c('treeselect',{attrs:{"options":_vm.courseLevelList,"placeholder":"Select Course level","id":"course_level_id","autocomplete":"off"},model:{value:(_vm.editItem.course_level_id),callback:function ($$v) {_vm.$set(_vm.editItem, "course_level_id", $$v)},expression:"editItem.course_level_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_title"}},[_vm._v("Course Title")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.subject),expression:"editItem.subject"}],staticClass:"form-control",attrs:{"type":"text","id":"course_title","placeholder":"Enter course title"},domProps:{"value":(_vm.editItem.subject)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "subject", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"country_id"}},[_vm._v("Country")]),_c('treeselect',{attrs:{"options":_vm.countryList,"placeholder":"Select Country","id":"country_id","autocomplete":"off"},model:{value:(_vm.editItem.country_id),callback:function ($$v) {_vm.$set(_vm.editItem, "country_id", $$v)},expression:"editItem.country_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('button',{staticClass:"btn btn-success mr-1",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")])])])])])],1)]):_vm._e(),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover",staticStyle:{"width":"100%"}},[_c('thead',[_c('tr',[_c('th',{staticStyle:{"width":"7%"}},[_c('span',{staticClass:"ml-1"},[_vm._v("Uni Ref")])]),_c('th',{staticClass:"align-middle",staticStyle:{"width":"20%"}},[_vm._v("Name")]),_c('th',{staticStyle:{"width":"8%"}},[_vm._v("DOB")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Info")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Start Date")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Title")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Tuition fee")]),_c('th',{staticClass:"text-center",staticStyle:{"width":"7%"}},[_vm._v("Status")]),_c('th',{staticStyle:{"width":"10%"}},[_vm._v("Actions")])])]),(_vm.studentList.length > 0)?_c('tbody',_vm._l((_vm.studentList),function(item,index){return _c('tr',{key:index},[_c('td',[_c('small',{staticClass:"ml-1",domProps:{"innerHTML":_vm._s(item.uni_ref_no)}})]),_c('td',{staticClass:"sorting_1"},[_c('div',{staticClass:" d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.country.name),expression:"item.country.name"}],staticClass:"avatar  mr-1"},[_c('img',{attrs:{"src":item.flag_url,"alt":"Avatar","height":"32","width":"32"}})])]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate text-dark",attrs:{"href":"#/student-list","data-toggle":"modal","data-target":"#modals-show-student"}},[_c('small',{staticClass:"font-weight-bold"},[_c('small',{staticClass:"text-primary",domProps:{"innerHTML":_vm._s(item.first_name+' '+item.last_name)}}),_c('small',{attrs:{"title":"Possible conflict with other agents"}},[_c('i',{staticStyle:{"color":"#FF9F43"},attrs:{"data-feather":"alert-triangle"}})])])])])])]),_c('td',[(item.dob)?_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.dob))}}):_vm._e()]),_c('td',[_c('small',{staticClass:"mr-1",domProps:{"innerHTML":_vm._s(_vm.cn(item, 'course_level_data.name', 'N/A'))}}),_c('small',{staticClass:"emp_post text-muted"})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dMonth(item.start_date))}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('td',[_c('small',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('£ '+item.tuition_fee)}})]),_c('td',{staticClass:"text-center"},[_c('small',{class:'badge badge-pill badge-light-' + item.submission_status.color,domProps:{"innerHTML":_vm._s(item.submission_status.name)}}),(_vm.cn(item, 'intake.intake_month', null))?_c('span',{staticClass:"text-secondary",domProps:{"innerHTML":_vm._s(_vm.dMonth(item.intake.intake_month))}}):_vm._e()]),_c('td',[(item.submission_status.code != 'as_submission_submitted')?_c('div',[(item.submission_status.color !== 'success')?_c('button',{staticClass:"btn btn-outline-primary btn-sm",staticStyle:{"margin-right":"5px"},attrs:{"type":"button"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_vm._e(),_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Remove from List'),expression:"'Remove from List'"}],staticClass:"btn btn-outline-danger btn-sm",attrs:{"type":"button"},on:{"click":function($event){return _vm.deleteFromIntake(item)}}},[_c('minus-square-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)]):_vm._e()])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
-var StudentListByIntakevue_type_template_id_8e29bd6c_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/StudentListByIntake.vue?vue&type=template&id=0cdec7f3&
+var StudentListByIntakevue_type_template_id_0cdec7f3_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"dashboard"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-12 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-6"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Submit List")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/submit-to-university"}},[_vm._v("Intake List")])],1),_c('li',{staticClass:"breadcrumb-item active",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.intakeItem, 'name', 'Loading...'))}})])])]),_c('div',{staticClass:"col-6 text-right"},[(_vm.cn(_vm.intakeItem, 'end_date', _vm.NULL))?_c('span',{domProps:{"innerHTML":_vm._s('Deadline: '+ _vm.dDate(_vm.intakeItem.end_date))}}):_vm._e()])])])]),_c('div',{staticClass:"card agency-list-card"},[_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"row p-2"},[_c('div',{staticClass:"col-md-6"},[_c('h3',[_vm._v("Student List")])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"col-md-6 text-right"},[_c('b-dropdown',{staticClass:"mr-2",attrs:{"text":"Export As","variant":"outline-primary"}},[_c('b-dropdown-item',{attrs:{"download":"","href":_vm.info.download_url}},[_vm._v(" Excel ")])],1),_c('router-link',{staticClass:"btn btn-primary waves-effect waves-float waves-light mr-1",attrs:{"to":'/unassigned-students/'+_vm.$route.params.id}},[_vm._v("Add Students")]),_c('button',{staticClass:"btn btn-success waves-effect waves-float waves-light mr-1",attrs:{"disabled":""},on:{"click":function($event){return _vm.submitAllStudent()}}},[_vm._v(" Submit List ")]),_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])],1)]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12"},[_c('div',{directives:[{name:"show",rawName:"v-show",value:(!_vm.inDeadline),expression:"!inDeadline"}],staticClass:"alert alert-warning mt-1 alert-validation-msg",attrs:{"role":"alert"}},[_c('div',{staticClass:"alert-body"},[_c('p',{staticClass:"text-center"},[_vm._v("You shall be allowed to submit your list for commission between "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.start_date)))]),_vm._v(" - "),_c('strong',[_vm._v(_vm._s(_vm.dDate(_vm.intakeItem.end_date)))]),_vm._v(".")])])])])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.courseLevelList,"id":"course_level_id","placeholder":"Select Course Level","autocomplete":"off"},model:{value:(_vm.search.course_level_id),callback:function ($$v) {_vm.$set(_vm.search, "course_level_id", $$v)},expression:"search.course_level_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.countryList,"id":"country_id","placeholder":"Select Country","autocomplete":"off"},model:{value:(_vm.search.country_id),callback:function ($$v) {_vm.$set(_vm.search, "country_id", $$v)},expression:"search.country_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.statusTreeSlectList,"id":"submission_status_id","placeholder":"Select status","autocomplete":"off"},model:{value:(_vm.search.submission_status_id),callback:function ($$v) {_vm.$set(_vm.search, "submission_status_id", $$v)},expression:"search.submission_status_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.uni_ref_no),expression:"search.uni_ref_no"}],staticClass:"form-control",attrs:{"type":"text","id":"uni_ref_no","placeholder":"Reference"},domProps:{"value":(_vm.search.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "uni_ref_no", $event.target.value)}}})])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-3"},[_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr2,"placeholder":"Select start date"},model:{value:(_vm.search.start_date),callback:function ($$v) {_vm.$set(_vm.search, "start_date", $$v)},expression:"search.start_date"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.name),expression:"search.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"First name"},domProps:{"value":(_vm.search.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.last_name),expression:"search.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"last_name","placeholder":"Last name"},domProps:{"value":(_vm.search.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "last_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])]),_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_vm._v("Search")])])])])]),(this.editItem)?_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_modal_form,"title":"Edit Student"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Edit Student")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("First/Given Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.first_name),expression:"editItem.first_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "first_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_vm._v("Last/Family Name "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.last_name),expression:"editItem.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "last_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_vm._v("Date of Birth")]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select end date"},model:{value:(_vm.editItem.dob),callback:function ($$v) {_vm.$set(_vm.editItem, "dob", $$v)},expression:"editItem.dob"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_vm._v("Course Level")]),_c('treeselect',{attrs:{"options":_vm.courseLevelList,"placeholder":"Select Course level","id":"course_level_id","autocomplete":"off"},model:{value:(_vm.editItem.course_level_id),callback:function ($$v) {_vm.$set(_vm.editItem, "course_level_id", $$v)},expression:"editItem.course_level_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_title"}},[_vm._v("Course Title")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.subject),expression:"editItem.subject"}],staticClass:"form-control",attrs:{"type":"text","id":"course_title","placeholder":"Enter course title"},domProps:{"value":(_vm.editItem.subject)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "subject", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"country_id"}},[_vm._v("Country")]),_c('treeselect',{attrs:{"options":_vm.countryList,"placeholder":"Select Country","id":"country_id","autocomplete":"off"},model:{value:(_vm.editItem.country_id),callback:function ($$v) {_vm.$set(_vm.editItem, "country_id", $$v)},expression:"editItem.country_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('button',{staticClass:"btn btn-success mr-1",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")])])])])])],1)]):_vm._e(),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.inDeadline),expression:"inDeadline"}],staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover",staticStyle:{"width":"100%"}},[_c('thead',[_c('tr',[_c('th',{staticStyle:{"width":"7%"}},[_c('span',{staticClass:"ml-1"},[_vm._v("Uni Ref")])]),_c('th',{staticClass:"align-middle",staticStyle:{"width":"20%"}},[_vm._v("Name")]),_c('th',{staticStyle:{"width":"8%"}},[_vm._v("DOB")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Info")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Start Date")]),_c('th',{staticStyle:{"width":"17%"}},[_vm._v("Course Title")]),_c('th',{staticStyle:{"width":"7%"}},[_vm._v("Tuition fee")]),_c('th',{staticClass:"text-center",staticStyle:{"width":"7%"}},[_vm._v("Status")]),_c('th',{staticStyle:{"width":"10%"}},[_vm._v("Actions")])])]),(_vm.studentList.length > 0)?_c('tbody',_vm._l((_vm.studentList),function(item,index){return _c('tr',{key:index},[_c('td',[_c('small',{staticClass:"ml-1",domProps:{"innerHTML":_vm._s(item.uni_ref_no)}})]),_c('td',{staticClass:"sorting_1"},[_c('div',{staticClass:" d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.country.name),expression:"item.country.name"}],staticClass:"avatar  mr-1"},[_c('img',{attrs:{"src":item.flag_url,"alt":"Avatar","height":"32","width":"32"}})])]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate text-dark",attrs:{"href":"#/student-list","data-toggle":"modal","data-target":"#modals-show-student"}},[_c('small',{staticClass:"font-weight-bold"},[_c('small',{staticClass:"text-primary",domProps:{"innerHTML":_vm._s(item.first_name+' '+item.last_name)}}),_c('small',{attrs:{"title":"Possible conflict with other agents"}},[_c('i',{staticStyle:{"color":"#FF9F43"},attrs:{"data-feather":"alert-triangle"}})])])])])])]),_c('td',[(item.dob)?_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.dob))}}):_vm._e()]),_c('td',[_c('small',{staticClass:"mr-1",domProps:{"innerHTML":_vm._s(_vm.cn(item, 'course_level_data.name', 'N/A'))}}),_c('small',{staticClass:"emp_post text-muted"})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dMonth(item.start_date))}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('td',[_c('small',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('£ '+item.tuition_fee)}})]),_c('td',{staticClass:"text-center"},[_c('small',{class:'badge badge-pill badge-light-' + item.submission_status.color,domProps:{"innerHTML":_vm._s(item.submission_status.name)}}),(_vm.cn(item, 'intake.intake_month', null))?_c('span',{staticClass:"text-secondary",domProps:{"innerHTML":_vm._s(_vm.dMonth(item.intake.intake_month))}}):_vm._e()]),_c('td',[(item.submission_status.code != 'as_submission_submitted')?_c('div',[(item.submission_status.color !== 'success')?_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit'),expression:"'Edit'"}],staticClass:"btn btn-outline-primary btn-sm",staticStyle:{"margin-right":"5px"},attrs:{"type":"button"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1):_vm._e(),_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Remove from List'),expression:"'Remove from List'"}],staticClass:"btn btn-outline-danger btn-sm",attrs:{"type":"button"},on:{"click":function($event){return _vm.deleteFromIntake(item)}}},[_c('minus-square-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)]):_vm._e()])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
+var StudentListByIntakevue_type_template_id_0cdec7f3_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayAgent/StudentListByIntake.vue?vue&type=template&id=8e29bd6c&
+// CONCATENATED MODULE: ./components/SamsPayAgent/StudentListByIntake.vue?vue&type=template&id=0cdec7f3&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/StudentListByIntake.vue?vue&type=script&lang=js&
 //
@@ -95003,8 +95432,8 @@ var StudentListByIntakevue_type_style_index_0_lang_css_ = __webpack_require__("0
 
 var StudentListByIntake_component = normalizeComponent(
   SamsPayAgent_StudentListByIntakevue_type_script_lang_js_,
-  StudentListByIntakevue_type_template_id_8e29bd6c_render,
-  StudentListByIntakevue_type_template_id_8e29bd6c_staticRenderFns,
+  StudentListByIntakevue_type_template_id_0cdec7f3_render,
+  StudentListByIntakevue_type_template_id_0cdec7f3_staticRenderFns,
   false,
   null,
   null,
@@ -95584,12 +96013,12 @@ var AddNewMultipleStudent_component = normalizeComponent(
 )
 
 /* harmony default export */ var AddNewMultipleStudent = (AddNewMultipleStudent_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/SubmitToUniversity.vue?vue&type=template&id=0fe63c8e&
-var SubmitToUniversityvue_type_template_id_0fe63c8e_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"submit-to-student"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Submit List")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("University Intake List")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("University Intake List")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',{attrs:{"width":"75px"}},[_c('span',{staticClass:"ml-1"},[_vm._v("#")])]),_c('th',[_vm._v("Intake")]),_c('th',{staticClass:"text-center"},[_vm._v("Student")]),_c('th',{staticClass:"text-center"},[_vm._v("Dispute")]),_c('th',[_vm._v("Submission Deadline")]),_c('th',{staticClass:"text-center"},[_vm._v("Projected Commission")])])]),(_vm.list.intakes.length > 0)?_c('tbody',_vm._l((_vm.list.intakes),function(item,index){return _c('tr',{key:index},[_c('td',[_c('span',{staticClass:"ml-1",domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}})]),_c('td',[_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(item.intake_name)},on:{"click":function($event){return _vm.gotoIntakeWiseStudentListPage(item)}}})]),_c('td',{staticClass:"text-center",domProps:{"innerHTML":_vm._s(item.student)}}),_c('td',{staticClass:"text-center"},[_vm._v("-")]),_c('td',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.deadline))}}),_c('td',{staticClass:"text-center"},[_vm._v("-")])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no intake data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
-var SubmitToUniversityvue_type_template_id_0fe63c8e_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/SubmitToUniversity.vue?vue&type=template&id=153b17e2&
+var SubmitToUniversityvue_type_template_id_153b17e2_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"submit-to-student"},[_c('main-layout',[(_vm.visible)?_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12"},[_c('b-alert',{attrs:{"show":"","variant":"primary"}},[_c('div',{staticClass:"alert-body"},[_c('x-icon',{staticClass:"pull-right close_button text-danger",attrs:{"size":"1.5x"},on:{"click":function($event){_vm.visible = !_vm.visible}}}),_c('span',[_vm._v("Here you can see your existing students data and add them accordingly to the respective intake list. You should submit the list within the submission timeline shared by the university through email. Once the list is submitted to the university, you cannot edit, modify your list of student data. Once your list is confirmed, you’ll be notified and find your accepted list in the system.")])],1)])],1)]):_vm._e(),_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Submit List")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("University Intake List")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("University Intake List")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',{attrs:{"width":"75px"}},[_c('span',{staticClass:"ml-1"},[_vm._v("#")])]),_c('th',[_vm._v("Intake")]),_c('th',{staticClass:"text-center"},[_vm._v("Student")]),_c('th',{staticClass:"text-center"},[_vm._v("Dispute")]),_c('th',[_vm._v("Submission Deadline")]),_c('th',{staticClass:"text-center"},[_vm._v("Projected Commission")]),_c('th',{staticClass:"text-center"},[_vm._v("University Status")])])]),(_vm.list.intakes.length > 0)?_c('tbody',_vm._l((_vm.list.intakes),function(item,index){return _c('tr',{key:index},[_c('td',[_c('span',{staticClass:"ml-1",domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}})]),_c('td',[_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(item.intake_name)},on:{"click":function($event){return _vm.gotoIntakeWiseStudentListPage(item)}}})]),_c('td',{staticClass:"text-center",domProps:{"innerHTML":_vm._s(item.student)}}),_c('td',{staticClass:"text-center"},[_vm._v("-")]),_c('td',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.deadline))}}),_c('td',{staticClass:"text-center"},[_vm._v("-")]),_c('td',{staticClass:"text-center"},[_vm._v("-")])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no intake data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
+var SubmitToUniversityvue_type_template_id_153b17e2_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayAgent/SubmitToUniversity.vue?vue&type=template&id=0fe63c8e&
+// CONCATENATED MODULE: ./components/SamsPayAgent/SubmitToUniversity.vue?vue&type=template&id=153b17e2&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayAgent/SubmitToUniversity.vue?vue&type=script&lang=js&
 //
@@ -95681,6 +96110,20 @@ var SubmitToUniversityvue_type_template_id_0fe63c8e_staticRenderFns = []
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -95689,10 +96132,13 @@ var SubmitToUniversityvue_type_template_id_0fe63c8e_staticRenderFns = []
     name: 'SubmitToUniversity',
     components:{
         MainLayout: MainLayout,
-        BPagination: BPagination
+        BPagination: BPagination,
+        BAlert: BAlert,
+        XIcon: XIcon,
     },
     data:()=>{
         return {
+            visible: true,
             list: {
                 intakes:[]
             },
@@ -95747,8 +96193,8 @@ var SubmitToUniversityvue_type_template_id_0fe63c8e_staticRenderFns = []
 
 var SubmitToUniversity_component = normalizeComponent(
   SamsPayAgent_SubmitToUniversityvue_type_script_lang_js_,
-  SubmitToUniversityvue_type_template_id_0fe63c8e_render,
-  SubmitToUniversityvue_type_template_id_0fe63c8e_staticRenderFns,
+  SubmitToUniversityvue_type_template_id_153b17e2_render,
+  SubmitToUniversityvue_type_template_id_153b17e2_staticRenderFns,
   false,
   null,
   null,
