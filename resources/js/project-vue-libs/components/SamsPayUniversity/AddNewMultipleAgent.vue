@@ -5,7 +5,7 @@
                 <div class="content-header-left col-md-6 col-12 mb-2">
                     <div class="row">
                         <div class="col-12">
-                            <h2 class="content-header-title">All Agency</h2>
+                            <h2 class="content-header-title">Add Agency</h2>
                         </div>
                     </div>
                 </div>

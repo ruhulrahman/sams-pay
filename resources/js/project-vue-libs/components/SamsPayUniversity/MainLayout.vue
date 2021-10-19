@@ -455,24 +455,24 @@ export default{
                                 icon: 'users',
                                 url:'/settings/agent-account-managers'
                             },
-                            {
-                                id: 'user_role',
-                                label: 'User Role',
-                                icon: 'square',
-                                url:'/settings/user-role'
-                            },
-                            {
-                                id: 'permit',
-                                label: 'Permit',
-                                icon: 'key',
-                                url:'/settings/permit'
-                            },
-                            {
-                                id: 'role_permit',
-                                label: 'Role Permit',
-                                icon: 'lock',
-                                url:'/settings/role-permit'
-                            },
+                            // {
+                            //     id: 'user_role',
+                            //     label: 'User Role',
+                            //     icon: 'square',
+                            //     url:'/settings/user-role'
+                            // },
+                            // {
+                            //     id: 'permit',
+                            //     label: 'Permit',
+                            //     icon: 'key',
+                            //     url:'/settings/permit'
+                            // },
+                            // {
+                            //     id: 'role_permit',
+                            //     label: 'Role Permit',
+                            //     icon: 'lock',
+                            //     url:'/settings/role-permit'
+                            // },
                             // },{
                             //     id:'intake_status',
                             //     label:'Intake Status',
