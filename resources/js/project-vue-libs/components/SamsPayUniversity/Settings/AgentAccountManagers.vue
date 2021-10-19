@@ -280,11 +280,11 @@ export default {
                 return each.id
             });
 
-            console.log(country_ids);
+            // console.log(country_ids);
 
             this.form.manager.countries=country_ids;
 
-            console.log(form.countries);
+            // console.log(form.countries);
 
             form.password='';
             form.password_confirmation='';

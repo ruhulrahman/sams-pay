@@ -149,7 +149,7 @@ export default{
             try{
                 var res = await jq.post(ref.url('api/v1/agent/auth/password_validation_check'), ref.form.agent);
                 ref.errorMessages = res
-                console.log('errorMessages', ref.errorMessages)
+                // console.log('errorMessages', ref.errorMessages)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

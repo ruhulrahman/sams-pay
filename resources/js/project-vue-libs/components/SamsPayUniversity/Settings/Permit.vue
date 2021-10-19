@@ -200,7 +200,7 @@ export default{
                         label: item.permit_name
                     }
                 })
-                console.log('this.listData', this.listData)
+                // console.log('this.listData', this.listData)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -214,7 +214,7 @@ export default{
             try {
                 const params = { group_code: 'role_user_types' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                console.log('res.data.statuses', res.data.statuses)
+                // console.log('res.data.statuses', res.data.statuses)
 
                 this.roleList = res.data.statuses.map(item => {
                     return {

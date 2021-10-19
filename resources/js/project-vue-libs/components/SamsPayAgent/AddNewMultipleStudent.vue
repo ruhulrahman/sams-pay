@@ -417,7 +417,7 @@ export default{
                     }
                 })
                 this.intakeDataList = res.data.list
-                console.log('this.intakeDataList', this.intakeDataList)
+                // console.log('this.intakeDataList', this.intakeDataList)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -444,7 +444,7 @@ export default{
             this.show_modal_form = !this.show_modal_form;
         },
         editData: function (item) {
-            console.log(item);
+            // console.log(item);
             this.editItem = JSON.parse(JSON.stringify(item))
             this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
             this.show_modal_form = !this.show_modal_form;

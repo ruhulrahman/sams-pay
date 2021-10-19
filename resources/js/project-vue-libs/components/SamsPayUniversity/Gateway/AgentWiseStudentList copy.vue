@@ -887,7 +887,7 @@ export default{
     methods:{
         editData: function (item) {
             this.editItem = item
-            console.log('edit data', item)
+            // console.log('edit data', item)
         },
         async searchData () {
             this.getInternationListData()

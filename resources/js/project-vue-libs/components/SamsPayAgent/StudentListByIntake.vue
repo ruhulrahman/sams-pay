@@ -646,7 +646,7 @@ export default{
                         label: item.name
                     }
                 });
-                console.log('this.courseLevelList', res.data.list)
+                // console.log('this.courseLevelList', res.data.list)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
