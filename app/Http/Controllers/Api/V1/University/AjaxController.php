@@ -39,7 +39,7 @@ class AjaxController extends Controller
 			return res_msg('Region data list', 200, [
 				'regionList' => model('Region')::with('region_countries', 'supervisor.user')
 												->where('uni_id', $auth_uni->id)
-												->where('id', 'desc')
+												->orderBy('id', 'desc')
 												->get()
 			]);
 		} else if ($name == "delete_region_data") {
