@@ -617,7 +617,7 @@ export default{
     methods:{
         editData: function (item) {
             this.editItem = item
-            console.log('edit data', item)
+            // console.log('edit data', item)
         },
         async searchData () {
             this.getInternationListData()
@@ -634,7 +634,7 @@ export default{
             var send_form = ref.form.student_approval_status;
 
             // ref.sendStudentButtonShow = !ref.sendStudentButtonShow
-            console.log('check_all', check_all)
+            // console.log('check_all', check_all)
 
             if (check_all) {
                 if (send_form.checked_all) {
@@ -661,7 +661,7 @@ export default{
                 ref.sendStudentButtonShow = false
                 send_form.checked_all = false
             }
-            console.log('send_form.agent_student_ids', send_form.agent_student_ids)
+            // console.log('send_form.agent_student_ids', send_form.agent_student_ids)
         },
         submit_to_finance_office: function(){
 
@@ -693,7 +693,7 @@ export default{
             var jq=this.jq();
 
             try{
-                console.log('ref.form.student_approval_status', ref.form.student_approval_status)
+                // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
 
                 var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), ref.form.student_approval_status);
 
@@ -850,7 +850,7 @@ export default{
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
                 });
-                console.log('this.agentStudentListData', this.agentStudentListData)
+                // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res)
                 // console.log('listData', this.listData)
 

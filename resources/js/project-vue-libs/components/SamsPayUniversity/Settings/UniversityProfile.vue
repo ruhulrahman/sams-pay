@@ -213,7 +213,7 @@ export default{
             type: 'POST',
             success: res=>{
 
-                console.log('res.data.uni.logo_url', res.data.uni.logo_url)
+                // console.log('res.data.uni.logo_url', res.data.uni.logo_url)
 
                 ref.form.university_profile.logo_url=res.data.uni.logo_url;
 

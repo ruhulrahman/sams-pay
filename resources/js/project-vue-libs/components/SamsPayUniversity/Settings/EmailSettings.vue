@@ -179,7 +179,7 @@ export default{
             success: res=>{
               ref.form.email_settings.image_url=res.data.image_url;
               ref.alert(res.msg);
-                console.log('ref.form.email_settings.image_url', ref.form.email_settings.image_url);
+                // console.log('ref.form.email_settings.image_url', ref.form.email_settings.image_url);
             }
           }).fail(
             err=>ref.alert(ref.err_msg(err), 'error')

@@ -311,7 +311,7 @@ export default{
                     }
                     return Object.assign({}, item, data, statusData)
                 })
-                console.log('this.listData', this.listData)
+                // console.log('this.listData', this.listData)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

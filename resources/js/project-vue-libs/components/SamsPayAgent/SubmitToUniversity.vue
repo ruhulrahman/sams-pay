@@ -121,7 +121,7 @@ export default {
 
                 ref.wait_me('.submit-to-student');
                 var res= await jq.get(url);
-                console.log(res);
+                // console.log(res);
                 ref.list.intakes=res.data;
 
             }catch(err){

@@ -316,8 +316,7 @@ export default{
         },
         isValidDate: function (value) {
             if (value) {
-                const dateValue = moment(value).isValid();
-                console.log('dateValue', dateValue)
+               moment(value).isValid();
             } else {
                 return null
             }

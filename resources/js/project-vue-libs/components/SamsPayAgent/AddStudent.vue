@@ -344,7 +344,7 @@ export default{
         },
         insertFormData: async function () {
             var ref=this;
-            console.log(ref.url('api/v1/agent/ajax/add_student'));
+            // console.log(ref.url('api/v1/agent/ajax/add_student'));
             var jq=ref.jq();
             
             try {

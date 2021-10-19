@@ -171,7 +171,7 @@ export default{
                 ref.wait_me('.role-permit-table');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_role_permit_list'));
                 this.listData = res.data.list
-                console.log('this.listData', this.listData)
+                // console.log('this.listData', this.listData)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
