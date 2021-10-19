@@ -150,6 +150,7 @@
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" :class="flag.acc_dropdown?'show':''" aria-labelledby="dropdown-user">
                         <!-- <a class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="user"></i> Profile</a> -->
+                        <a v-on:click="changePasword()" class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="key"></i> Change Password</a>
                         <a v-on:click="logout()" class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="power"></i> Logout</a>
                     </div>
                 </li>
@@ -426,6 +427,9 @@ export default{
         acc_dropdown: function(){
             this.flag.acc_dropdown=!this.flag.acc_dropdown;
         },
+		changePasword: function(){
+			this.$router.push('/change-password');
+		},
 		logout: function(){
 
 			let ref=this;

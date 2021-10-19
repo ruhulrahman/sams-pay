@@ -11,6 +11,7 @@ import SubmitToUniversity from './SubmitToUniversity.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 import UnassignedStudents from './UnassignedStudents.vue';
+import ChangePassword from './ChangePassword.vue';
 
 export default [
     {
@@ -66,5 +67,10 @@ export default [
       path: '/unassigned-students/:intake_hashed_id',
       component: UnassignedStudents,
       name: 'UnassignedStudents'
+    },
+    {
+      path: '/change-password',
+      component: ChangePassword,
+      name: 'ChangePassword'
     }
 ]

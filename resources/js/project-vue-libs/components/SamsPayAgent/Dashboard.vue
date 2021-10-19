@@ -25,7 +25,7 @@
                     </div> -->
                     <div class="alert-body">
                         <star-icon size="1.5x" class="custom-class mr-1"></star-icon>
-                        <span class="ml-25">If you want to change your password, you can do that through <router-link to="/dashboard">Change Password</router-link>.</span>
+                        <span class="ml-25">If you want to change your password, you can do that through <router-link to="/change-password">Change Password</router-link>.</span>
                     </div>
                     <div class="alert-body">
                         <star-icon size="1.5x" class="custom-class mr-1"></star-icon>

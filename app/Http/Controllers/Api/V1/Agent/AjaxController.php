@@ -11,6 +11,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
 use Illuminate\Support\Facades\Response;
 use App\Exports\Agent\AgentStudentExport;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class AjaxController extends Controller
@@ -1515,6 +1516,47 @@ class AjaxController extends Controller
 
 			return res_msg('Selected students added to intake successfully!.');
 
+		} elseif($name=="reset_user_password"){
+
+			$validator = Validator::make($req->all(), [
+				'old_password'=>'required',
+				'password'=>'required|string|min:8|max:30|required_with:confirm_password|same:confirm_password',
+				'confirm_password'=>'required|string|min:8|max:30',
+			]);
+
+			if($validator->fails()){
+            
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			if (!\Hash::check($req->old_password, $auth_user->password)) {
+				return res_msg('Old password not match', 403);
+			}
+
+			$user = model('User')::find($auth_user->id);
+
+			$user->password = Hash::make($req->password);
+			$user->update();
+			
+            $uni=$agent_company->agent_universities->first();
+            if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+
+            $mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($uni, $user);
+    
+            $mail_from='newsletter@samsglobal.co.uk';
+            $subject="Your password has been changed";
+
+            $html_body=$mail_view->with([
+                'time'=>now()->toDateTimeString()
+            ])->render();
+
+            postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+
+			return res_msg('Password has been changed successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
