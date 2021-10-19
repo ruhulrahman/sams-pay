@@ -526,7 +526,8 @@ class AjaxController extends Controller
 				//'students.*.gender' => 'required',
 				//'students.*.passport_no' => 'required',
 				'students.*.nationality_id' => 'required',
-				'students.*.intake_id' => 'required',
+				//'students.*.intake_id' => 'required',
+				'students.*.intake_month' => 'required',
 				'students.*.course_level_id' => 'required',
 				'students.*.subject_name' => 'required',
 				//'students.*.tuition_fee' => 'required',
@@ -545,7 +546,8 @@ class AjaxController extends Controller
 				//'students.*.gender.required' => 'The gender field is required.',
 				//'students.*.passport_no.required' => 'Please fill the passport no field.',
 				'students.*.nationality_id' => 'Please select nationality.',
-				'students.*.intake_id' => 'Please select intake.',
+				//'students.*.intake_id' => 'Please select intake.',
+				'students.*.intake_month' => 'Please select intake month.',
 				'students.*.course_level_id' => 'Please select course level.',
 				'students.*.subject_name' => 'Please fill the subject name field.',
 				//'students.*.tuition_fee' => 'Please fill the tuition fee field.',
@@ -571,6 +573,8 @@ class AjaxController extends Controller
 				}
 			}
 
+			$status = model('Status')::where('code', 'as_submission_pending')->first();
+
 			foreach ($req->students as $student) {
 				$student_data = model('AgentStudent')::create([
 					'uni_ref_no' => $student['uni_ref_no'],
@@ -584,7 +588,9 @@ class AjaxController extends Controller
 					//'mobile' => $student['mobile'],
 					//'gender' => $student['gender'],
 					//'passport_no' => $student['passport_no'],
-					'intake_id' => $student['intake_id'],
+					//'intake_id' => $student['intake_id'],
+					'submission_status_id' => $status?$status->id:NULL,
+					'intake_month' => now()->parse($student['intake_month'])->toDateString(),
 					'course_level_id' => $student['course_level_id'],
 					'subject' => $student['subject_name'],
 					'tuition_fee' => $student['tuition_fee'],
@@ -593,7 +599,9 @@ class AjaxController extends Controller
 					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
-				$list_data = model('AgentStudentList')::where('intake_id',$student['intake_id'])->where('agent_company_id',$auth_user->institute_id)->first();
+
+				/* $list_data = model('AgentStudentList')::where('intake_id',$student['intake_id'])->where('agent_company_id',$auth_user->institute_id)->first();
+
 				if (empty($list_data)) {
 					$agent_list = model('AgentStudentList')::create([
 						'intake_id'=>$student['intake_id'],
@@ -606,12 +614,14 @@ class AjaxController extends Controller
 					$student_data->list_id = $agent_list->id;
 				}else{
 					$student_data->list_id = $list_data->id;
-				}
+				} */
+
 				$student_data->student_no='S'.str_pad($student_data->id, 4, '0', STR_PAD_LEFT);
 				$student_data->update();
 			}
 
 			return res_msg('Student created successfully!');
+
 		} else if ($name == "update_agency_general_data") {
 			$validator = Validator::make($req->all(), [
 				'company_name' => 'required',
