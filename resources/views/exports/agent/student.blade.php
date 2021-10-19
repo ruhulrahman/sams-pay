@@ -22,8 +22,20 @@
             <td>{{ $row->uni_ref_no }}</td>
             <td>{{ $row->subject }}</td>
             <td>{{ $row->course_level_data->name ?? 'N/A' }}</td>
-            <td>{{ date('n',strtotime($row->intake->intake_month)) ?? 'N/A' }}</td>
-            <td>{{ date('Y',strtotime($row->intake->intake_month)) ?? 'N/A' }}</td>
+            <td>
+                @if($row->intake)
+                    {{ date('n',strtotime($row->intake->intake_month)) }}
+                @else
+                    N/A
+                @endif
+            </td>
+            <td>
+                @if($row->intake)
+                    {{ date('Y',strtotime($row->intake->intake_month))}}
+                @else
+                    N/A
+                @endif
+            </td>
             <td>{{ $row->tuition_fee }}</td>
             <td>20.00</td>
         </tr>
