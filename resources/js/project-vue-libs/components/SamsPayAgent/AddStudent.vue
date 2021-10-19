@@ -35,6 +35,18 @@
             </div>
         </div> -->
 
+        
+        <!-- <div class="row" v-if="visible">
+            <div class="col-md-12">
+                 <b-alert show variant="primary" >
+                    <div class="alert-body">
+                        <x-icon size="1.5x" class="pull-right close_button text-danger" @click="visible = !visible"></x-icon>
+                        <span>Here you can add, edit all your students' details from this area. You can either add your students’ data one by one or you can upload/import a list of students in Microsoft Excel format. The list of all your existing students’ database will be displayed below and later you can add students into the respective intake list for the University submission.</span>
+                    </div>
+                </b-alert>
+            </div>
+        </div> -->
+
         <div class="content-header row">
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
@@ -193,6 +205,7 @@ import feather from 'feather-icons';
 import swal from 'bootstrap-sweetalert';
 import flatPickr from 'vue-flatpickr-component';
 import { PlusIcon, XIcon } from 'vue-feather-icons'
+// import { BAlert } from 'bootstrap-vue';
 
 export default{
     name: 'AddStudent',
@@ -200,10 +213,12 @@ export default{
         MainLayout,
         // Treeselect,
         flatPickr,
-        PlusIcon, XIcon
+        PlusIcon, XIcon,
+        // BAlert
     },
     data:()=>{
         return {
+            visible: true,
             list:{
                 countries:[],
                 course_levels:[]

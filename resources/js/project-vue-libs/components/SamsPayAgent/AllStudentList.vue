@@ -1,15 +1,26 @@
 <template>
 <section class="dashboard">
     <main-layout>
+        <div class="row" v-if="visible">
+            <div class="col-md-12">
+                 <b-alert show variant="primary" >
+                    <div class="alert-body">
+                        <x-icon size="1.5x" class="pull-right close_button text-danger" @click="visible = !visible"></x-icon>
+                        <span>Here you can add, edit all your students' details from this area. You can either add your students’ data one by one or you can upload/import a list of students in Microsoft Excel format. The list of all your existing students’ database will be displayed below and later you can add students into the respective intake list for the University submission.</span>
+                    </div>
+                </b-alert>
+            </div>
+        </div>
+
         <div class="content-header row">
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Manage Students</h2>
+                        <h3 class="content-header-title float-left mb-0">Student List</h3>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Student List</li>
+                                <li class="breadcrumb-item active">Manage Students</li>
                             </ol>
                         </div>
                     </div>
@@ -20,10 +31,9 @@
         <div class="card agency-list-card">
             <div class="card-body p-0">
                 <div class="row p-2">
-                    <div class="col-md-6">
-                        <h3>Student List</h3>
+                    <div class="col-md-8">
                     </div>
-                    <div class="col-md-6 text-right" v-show="inDeadline">
+                    <div class="col-md-4 text-right" v-show="inDeadline">
 
                         <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
                             <b-dropdown-item download :href="info.download_url">
@@ -287,12 +297,12 @@
 
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+import { BPagination, BDropdown, BDropdownItem, BAlert } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
 import Swal from 'sweetalert2';
-import { PlusSquareIcon, EditIcon} from 'vue-feather-icons';
+import { PlusSquareIcon, EditIcon, XIcon } from 'vue-feather-icons';
 import Hashids from 'hashids';
 import moment from 'moment';
 
@@ -303,6 +313,10 @@ export default{
         BPagination,
         BDropdown,
         BDropdownItem,
+        BAlert,
+        XIcon,
+        // InfoIcon,
+        // BToast,
         Treeselect,
         SidebarForm,
         flatPickr,
@@ -312,6 +326,7 @@ export default{
     },
     data:()=>{
         return {
+            visible: true,
             studentList: [],
             regionList: [],
             regionCountryList: [],
@@ -820,5 +835,20 @@ export default{
     }
     .btn-sm, .btn-group-sm > .btn {
         padding: 0.486rem .7rem !important; 
+    }
+    .banner {
+        margin-top: -20px;
+        margin-left: -20px;
+        margin-bottom: -20px;
+        /* padding: 15px; */
+        height: 80px;
+        line-height: 80px;
+        color: #FFF;
+        text-align: left;
+        padding: 10px 10px;
+    }
+
+    .close_button {
+        cursor: pointer;
     }
 </style>

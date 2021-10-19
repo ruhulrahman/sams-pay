@@ -1,6 +1,17 @@
 <template>
 <section class="submit-to-student">
     <main-layout>
+        <div class="row" v-if="visible">
+            <div class="col-md-12">
+                 <b-alert show variant="primary" >
+                    <div class="alert-body">
+                        <x-icon size="1.5x" class="pull-right close_button text-danger" @click="visible = !visible"></x-icon>
+                        <span>Here you can see your existing students data and add them accordingly to the respective intake list. You should submit the list within the submission timeline shared by the university through email. Once the list is submitted to the university, you cannot edit, modify your list of student data. Once your list is confirmed, you’ll be notified and find your accepted list in the system.</span>
+                    </div>
+                </b-alert>
+            </div>
+        </div>
+
         <div class="content-header row">
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
@@ -89,16 +100,20 @@
 
 <script>
 import MainLayout from './MainLayout.vue';
-import { BPagination } from 'bootstrap-vue';
+import { BPagination, BAlert } from 'bootstrap-vue';
+import { XIcon } from 'vue-feather-icons';
 
 export default {
     name: 'SubmitToUniversity',
     components:{
         MainLayout,
-        BPagination
+        BPagination,
+        BAlert,
+        XIcon,
     },
     data:()=>{
         return {
+            visible: true,
             list: {
                 intakes:[]
             },
