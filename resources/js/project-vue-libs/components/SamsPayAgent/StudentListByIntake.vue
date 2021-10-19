@@ -269,7 +269,7 @@
                                     </b-dropdown> -->
 
                                     <div v-if="item.submission_status.code != 'as_submission_submitted'">
-                                        <button type="button" class="btn btn-outline-primary btn-sm" @click="editData(item)" v-if="item.submission_status.color !== 'success'" style="margin-right: 5px"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
+                                        <button type="button" class="btn btn-outline-primary btn-sm" v-tooltip="'Edit'" @click="editData(item)" v-if="item.submission_status.color !== 'success'" style="margin-right: 5px"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
 
                                         <button type="button" class="btn btn-outline-danger btn-sm" v-tooltip="'Remove from List'" @click="deleteFromIntake(item)"><minus-square-icon size="1.5x" class="custom-class"></minus-square-icon></button>
                                     </div>

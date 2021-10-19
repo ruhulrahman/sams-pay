@@ -52,6 +52,7 @@
                                 <th>Commission</th> -->
                                 <th>Submission Deadline</th>
                                 <th class="text-center">Projected Commission</th>
+                                <th class="text-center">University Status</th>
                                 <!-- <th>Status</th> -->
                             </tr>
                         </thead>
@@ -69,6 +70,7 @@
                                 <!-- <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td> -->
                                 <td v-html="dDate(item.deadline)"></td>
+                                <td class="text-center">-</td>
                                 <td class="text-center">-</td>
                                 <!-- <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td> -->
                             </tr>
