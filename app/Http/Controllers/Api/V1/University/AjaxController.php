@@ -39,7 +39,7 @@ class AjaxController extends Controller
 			return res_msg('Region data list', 200, [
 				'regionList' => model('Region')::with('region_countries', 'supervisor.user')
 												->where('uni_id', $auth_uni->id)
-												->where('id', 'desc')
+												->orderBy('id', 'desc')
 												->get()
 			]);
 		} else if ($name == "delete_region_data") {
@@ -875,7 +875,7 @@ class AjaxController extends Controller
 			$validator = \Validator::make(
 				$req->all(),
 				[
-					'title' => 'required|unique:regions',
+					'title' => 'required',
 					'country_ids' => 'required|array',
 					'uni_user_id' => 'required',
 				],
@@ -889,6 +889,12 @@ class AjaxController extends Controller
 
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
+			}
+
+			$region_exist = model('Region')::where(['title' => $req->title, 'uni_id' => $auth_uni->id])->first();
+
+			if ($region_exist) {
+				return res_msg('Region title already exists', 403);
 			}
 
 			$region = model('Region')::create([
@@ -928,7 +934,7 @@ class AjaxController extends Controller
 			$validator = \Validator::make(
 				$req->all(),
 				[
-					'title' => 'required|unique:regions,title,'.$req->id,
+					'title' => 'required',
 					'country_ids' => 'required|array',
 					'uni_user_id' => 'required',
 				],
@@ -942,6 +948,15 @@ class AjaxController extends Controller
 
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
+			}
+
+			$region_exist = model('Region')::where([
+				'title' => $req->title,
+				'uni_id' => $auth_uni->id
+			])->where('id', '!=', $req->id)->first();
+
+			if ($region_exist) {
+				return res_msg('Region title already exists', 403);
 			}
 
 			$region = model('Region')::find($req->id);
@@ -963,6 +978,7 @@ class AjaxController extends Controller
 
 			foreach ($req->country_ids as $country_id) {
 				model('RegionsCountry')::create([
+					'uni_id' => $auth_uni->id,
 					'region_id' => $region->id,
 					'country_id' => $country_id,
 					'added_by' => $auth_user->id,
