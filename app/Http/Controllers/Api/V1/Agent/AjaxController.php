@@ -1513,7 +1513,7 @@ class AjaxController extends Controller
 
 			}
 
-			return res_msg('All unassigned students added to intake successfully!');
+			return res_msg('Selected students added to intake successfully!.');
 
 		}
 
