@@ -142,10 +142,18 @@
                                                 <!-- <td>
                                                     <input type="text" id="passport_no" class="form-control form-control-sm" v-model="row.passport_no"/>
                                                 </td>-->
-                                                <td width="6%">
-                                                    <!-- <treeselect v-model="row.intake_id" :options="intake_lists" placeholder="Select Status" id="intake_id" autocomplete="off"/> -->
+                                                <!-- <td width="6%">
                                                     <v-select v-model="row.intake_id" :options="intake_lists" :reduce="item => item.id"></v-select>
-                                                </td>                                                             
+                                                </td> -->
+
+                                                <td width="6%">
+                                                    <flat-pickr
+                                                        id="dob"
+                                                        v-model="row.intake_month"
+                                                        :config="configs.flatpickr"
+                                                        class="form-control form-control-sm"/>
+                                                </td>
+
                                                 <td width="7%">
                                                     <!-- <treeselect v-model="row.course_level_id" :options="treeselect_course_levels" placeholder="Select Course" autocomplete="off"/> -->
                                                     <v-select v-model="row.course_level_id" :options="courseLevelList" :reduce="item => item.id"></v-select>
@@ -243,6 +251,7 @@ export default{
                     passport_no:'',
                     nationality_id: null,
                     intake_id: null,
+                    intake_month:'',
                     course_level_id: null,
                     subject_name:'',
                     tuition_fee:'',
@@ -261,6 +270,7 @@ export default{
                 passport_no:'',
                 nationality_id: null,
                 intake_id: null,
+                intake_month:'',
                 course_level_id: null,
                 subject_name:'',
                 tuition_fee:'',

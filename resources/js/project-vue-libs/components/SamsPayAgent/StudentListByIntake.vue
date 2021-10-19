@@ -2,9 +2,9 @@
 <section class="dashboard">
     <main-layout>
         <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
+            <div class="content-header-left col-md-12 col-12 mb-2">
                 <div class="row breadcrumbs-top">
-                    <div class="col-12">
+                    <div class="col-6">
                         <h2 class="content-header-title float-left mb-0">Submit List</h2>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
@@ -14,6 +14,9 @@
                                 <li class="breadcrumb-item active" v-html="cn(intakeItem, 'name', 'Loading...')"></li>
                             </ol>
                         </div>
+                    </div>
+                    <div class="col-6 text-right">
+                        <span v-if="cn(intakeItem, 'end_date', NULL)" v-html="'Deadline: '+ dDate(intakeItem.end_date)"></span>
                     </div>
                 </div>
             </div>
@@ -40,7 +43,7 @@
 
                         <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
 
-                        <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                        <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1" disabled>
                             Submit List
                         </button>
 
@@ -247,6 +250,7 @@
                                 </td> -->
                                 <td class="text-center">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
+                                    <span v-if="cn(item, 'intake.intake_month', null)" class="text-secondary" v-html="dMonth(item.intake.intake_month)"></span>
                                 </td>
                                 <td>
 
@@ -267,7 +271,7 @@
                                     <div v-if="item.submission_status.code != 'as_submission_submitted'">
                                         <button type="button" class="btn btn-outline-primary btn-sm" @click="editData(item)" v-if="item.submission_status.color !== 'success'" style="margin-right: 5px"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
 
-                                        <button type="button" class="btn btn-outline-danger btn-sm" @click="deleteFromIntake(item)"><minus-square-icon size="1.5x" class="custom-class"></minus-square-icon></button>
+                                        <button type="button" class="btn btn-outline-danger btn-sm" v-tooltip="'Remove from List'" @click="deleteFromIntake(item)"><minus-square-icon size="1.5x" class="custom-class"></minus-square-icon></button>
                                     </div>
 
                                 </td>
