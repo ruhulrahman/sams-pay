@@ -300,4 +300,9 @@ export default {
   opacity: 1;
   transition: opacity .15s;
 }
+
+.header-navbar .navbar-container ul.navbar-nav li.dropdown-user .dropdown-menu {
+    width: 14rem !important;
+    /* margin-top: 10px; */
+}
 </style>

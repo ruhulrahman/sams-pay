@@ -43,7 +43,7 @@
 
                         <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
 
-                        <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1" disabled>
+                        <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Submit List
                         </button>
 
