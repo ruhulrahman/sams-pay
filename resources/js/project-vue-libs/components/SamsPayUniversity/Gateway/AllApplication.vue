@@ -55,24 +55,43 @@
                                     </h4>
                                 </td>
 
-                                <td class="text-center agent">                                  
-                                    <strong class="d-block" v-show="item.related_agents" v-html="item.related_agents"></strong>
-                                    <span class="text-danger" v-html="random_number()"></span>
+                                <td class="text-center agent">
+                                    <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
+                                        <div v-if="index!=1">
+                                            <strong class="d-block" v-show="item.related_agents" v-html="item.related_agents"></strong>
+                                            <span class="text-danger" v-html="random_number()"></span>
+                                        </div>
+                                        <div v-else>
+                                            <strong class="d-block">10</strong>  
+                                            <span class="text-danger">2</span>
+                                        </div>
+                                    </div>
+                                    <span v-else>-</span>
                                 </td>
 
                                 <td class="text-center students">
-                                    <strong class="d-block" v-show="item.related_students" v-html="item.related_students"></strong>  
-                                    <span class="text-danger" v-html="random_number()"></span>             
+                                    <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
+                                        <div v-if="index!=1">
+                                            <strong class="d-block" v-show="item.related_students" v-html="item.related_students"></strong>  
+                                            <span class="text-danger" v-html="random_number()"></span>
+                                        </div>
+                                        <div v-else>
+                                            <strong class="d-block">50</strong>  
+                                            <span class="text-danger">10</span>
+                                        </div>
+                                    </div>
+                                    <span v-else>-</span>           
                                 </td>
 
                                 <td class="text-center auto-verified">
-                                    <!-- <span v-html="item.verified_bulk_student"></span>/<span v-html="item.unverified_bulk_student"></span> -->
-                                    <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
-                                    <span class="text-danger" v-html="item.unverified_bulk_student" v-tooltip="'Unverified'"></span> 
+                                    <!-- <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
+                                    <span class="text-danger" v-html="item.unverified_bulk_student" v-tooltip="'Unverified'"></span>  -->
+                                    -
                                 </td>
-                                <td class="text-center" v-html="random_number()">
+                                <!-- <td class="text-center" v-html="random_number()">
                                     
-                                </td>
+                                </td> -->
+                                <td class="text-center">-</td>
                                 <td class="timeline">
                                     <div v-if="item.intake_status.color != 'danger'">
                                         <div :class="beforeStartCheck(new Date(), new Date(item.start)) == true ? 'font-weight-bolder text-dark' : ''">

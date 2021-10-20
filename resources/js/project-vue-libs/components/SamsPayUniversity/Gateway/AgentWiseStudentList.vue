@@ -103,7 +103,7 @@
                                 <th>Agent Ref.</th>
                                 <th>Student Name</th>
                                 <th>Intake</th>
-                                <th>University</th>
+                                <!-- <th>University</th> -->
                                 <th>University Ref.</th>
                                 <th>Start Date</th>
                                 <th>Added By</th>
@@ -114,13 +114,13 @@
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td v-html="item.agent_ref_no"></td>
                                 <td v-html="item.first_name + ' ' + item.last_name"></td>
-                                <td v-html="item.intake.name">
+                                <td v-html="cn(item, 'intake.name', '-')">
                                     <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
                                 </td>
-                                <td v-html="item.university.name"></td>
+                                <!-- <td v-html="item.university.name"></td> -->
                                 <td v-html="item.uni_ref_no"></td>
                                 <td v-html="dDate(item.start_date)"></td>
-                                <td v-html="item.added_by.name"></td>
+                                <td v-html="cn(item, 'added_by.name', '-')"></td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -150,7 +150,11 @@
                                 <div class="col-md-12 d-flex content-header">
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
-                                            <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
+                                            <h5 class="float-left mb-0" style="display: block;">
+                                                Deadline: 
+                                                <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
+                                                <span v-else>Loading...</span>
+                                            </h5>
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
@@ -283,7 +287,7 @@
                                                             <span v-tooltip="item.subject" v-html="item.subject"></span>
                                                         </span>
                                                         <br />
-                                                        <small class="emp_post text-muted" v-html="item.course_level.name"> ★
+                                                        <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
                                                             <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                                         </small>
                                                     </td>
@@ -292,7 +296,7 @@
                                                         <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + item.student_commission"></small><br>
                                                     </td>
                                                     <td>
-                                                        <span v-html="item.agent_company.name"></span>
+                                                        <span v-html="cn(item, 'agent_company.name', '-')"></span>
                                                     </td>
                                                     <td>
                                                         
@@ -376,7 +380,11 @@
                                 <div class="col-md-12 d-flex content-header">  
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
-                                            <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
+                                            <h5 class="float-left mb-0" style="display: block;">
+                                                Deadline: 
+                                                <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
+                                                <span v-else>Loading...</span>
+                                            </h5>  
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
@@ -471,7 +479,11 @@
                                 <div class="col-md-12 d-flex content-header">   
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
-                                            <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
+                                            <h5 class="float-left mb-0" style="display: block;">
+                                                Deadline: 
+                                                <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
+                                                <span v-else>Loading...</span>
+                                            </h5>  
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
@@ -612,6 +624,11 @@ export default{
             selected: [],
             editItem: {},
             approvalStudentIds: [],
+            info:{
+                intake:{
+                    name: ''
+                }
+            }
         };
     },
     methods:{
@@ -838,6 +855,17 @@ export default{
                 this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
                 if (!this.intake_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }else{
+
+                    var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
+
+                    try{
+                        var intake_res= await jq.get(url, {intake_id: this.intake_id});
+                        ref.info.intake=intake_res.data.intake;
+                    }catch(err){
+                        console.log(err);
+                    }
+
                 }
             }
 
