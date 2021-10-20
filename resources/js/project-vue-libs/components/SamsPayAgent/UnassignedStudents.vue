@@ -5,15 +5,15 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">
-                            Unassigned Students
-                        </h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Unassigned Students</h2> -->
+                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">Assign Student</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item"><router-link to="/">Submit List</router-link></li>
-                                <li class="breadcrumb-item"><router-link :to="'/student-list/'+$route.params.intake_hashed_id">Intake: <span v-html="cn(info, 'intake.name', 'Loading...')"></span></router-link></li>
-                                <li class="breadcrumb-item active">Add Students</li>
+                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
+                                <!-- <li class="breadcrumb-item"><router-link to="/">Submit List</router-link></li> -->
+                                <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
+                                <li class="breadcrumb-item"><router-link :to="'/student-list/'+$route.params.intake_hashed_id"><span v-html="cn(info, 'intake.name', 'Loading...')"></span></router-link></li>
+                                <li class="breadcrumb-item active">Add Student to List</li>
                             </ol>
                         </div>
                     </div>

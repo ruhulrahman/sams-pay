@@ -307,5 +307,30 @@ export default {
   opacity: 1;
   transition: opacity .15s;
 }
-
+.text-uclan {
+    color: rgb(4, 126, 175) !important;
+    font-weight: 500;
+}
+.text-primary{
+    color: rgb(4, 126, 175) !important;
+}
+.header-navbar .navbar-container ul.navbar-nav li.dropdown-user .dropdown-menu {
+    width: 14rem !important;
+    /* margin-top: 10px; */
+}
+.breadcrumb-item a {
+    color: rgb(4, 126, 175) !important;
+}
+.bs-stepper .bs-stepper-header .step.active .step-trigger .bs-stepper-label .bs-stepper-title {
+    color: rgb(4, 126, 175) !important;
+}
+.bs-stepper .bs-stepper-header .step.active .step-trigger .bs-stepper-box {
+    background-color: rgb(4, 126, 175) !important;
+}
+.badge-primary {
+    background-color: rgb(4, 126, 175) !important;
+}
+.dropdown-item.active, .dropdown-item:active {
+    background-color: rgb(4, 126, 175) !important;
+}
 </style>

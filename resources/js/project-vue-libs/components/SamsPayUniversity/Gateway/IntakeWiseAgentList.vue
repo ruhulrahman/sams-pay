@@ -102,6 +102,7 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
+                                <th><span v-tooltip="'Account Manager'">AM</span></th>
                                 <th>SL</th>
                                 <th>List Ref</th>
                                 <th>Business Name &#38; Banner ID</th>
@@ -110,7 +111,6 @@
                                 <th>Dispute</th>
                                 <th>Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
-                                <th><span v-tooltip="'Account Manager'">AM</span></th>
                                 <th></th>
                                 <!-- <th>Accepted</th>
                                 <th>
@@ -124,10 +124,35 @@
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
+                                <td class="account-manager">
+                                    <div v-if="item.agent_company">
+                                        <div v-if="item.agent_company.account_manager">
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex" v-if="item.agent_company">
+                                        <div class="avatar-wrapper align-center"  v-if="item.agent_company.account_manager">
+                                            <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
+                                            <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
+                                            <div class="avatar bg-light-primary mr-1">
+                                                <small class="avatar-content" v-html="avatarText(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name)" v-tooltip="item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name"></small>
+                                            </div>
+                                        </div>
+                                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                                            <div class="avatar-wrapper align-center">
+                                                <div class="avatar bg-light-warning mr-1">
+                                                    <small class="avatar-content">
+                                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </router-link>
+                                    </div>
+                                </td>
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td class="list-ref">
-                                    <span class="d-block badge badge-light-info"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
-                                    <span class="">12, 8, 1</span>
+                                    <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
+                                    <!-- <span class="">12, 8, 1</span> -->
                                 </td>
                                 <td class="business-name-and-banner-id">
 
@@ -164,34 +189,9 @@
                                     <small class="text-info" v-html="item.student_total_partially_paid + ' Partially Paid'"></small>, 
                                     <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
                                 </td> -->
-                                <td class="text-center dispute" v-html="random_number()"></td>
+                                <td class="text-center dispute">-</td>
                                 <td class="projected-comm">
                                     &#163;<span v-html="random_number(15000)"></span>
-                                </td>
-                                <td class="account-manager">
-                                    <div v-if="item.agent_company">
-                                        <div v-if="item.agent_company.account_manager">
-                                            <span></span>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex" v-if="item.agent_company">
-                                        <div class="avatar-wrapper align-center"  v-if="item.agent_company.account_manager">
-                                            <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
-                                            <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
-                                            <div class="avatar bg-light-primary mr-1">
-                                                <small class="avatar-content" v-html="avatarText(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name)" v-tooltip="item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name"></small>
-                                            </div>
-                                        </div>
-                                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
-                                            <div class="avatar-wrapper align-center">
-                                                <div class="avatar bg-light-warning mr-1">
-                                                    <small class="avatar-content">
-                                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
-                                                    </small>
-                                                </div>
-                                            </div>
-                                        </router-link>
-                                    </div>
                                 </td>
                                 <td>
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->

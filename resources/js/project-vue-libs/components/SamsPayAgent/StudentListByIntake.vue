@@ -5,10 +5,11 @@
             <div class="content-header-left col-md-12 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-6">
-                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Submit List</h2> -->
+                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">Submit List</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
                                 <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
                                 <!-- <li class="breadcrumb-item active">Student List By Intake</li> -->
                                 <li class="breadcrumb-item active" v-html="cn(intakeItem, 'name', 'Loading...')"></li>
@@ -16,7 +17,7 @@
                         </div>
                     </div>
                     <div class="col-6 text-right">
-                        <span v-if="cn(intakeItem, 'end_date', NULL)" v-html="'Deadline: '+ dDate(intakeItem.end_date)"></span>
+                        <span v-if="cn(intakeItem, 'end_date', null)" v-html="'Deadline: '+ dDate(intakeItem.end_date)"></span>
                     </div>
                 </div>
             </div>
@@ -209,7 +210,7 @@
                                         </div>
                                         <div class="d-flex flex-column">
                                             <a href="#/student-list" class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
-                                                <small class="font-weight-bold"><small class="text-primary" v-html="item.first_name+' '+item.last_name"></small> 
+                                                <small class="font-weight-bold"><small class="text-uclan" v-html="item.first_name+' '+item.last_name"></small> 
                                                     <small title="Possible conflict with other agents">
                                                         <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
                                                     </small>
@@ -237,8 +238,8 @@
                                 <td>
                                     <span v-html="item.subject"></span>
                                 </td>
-                                <td>
-                                    <small class="d-block" v-html="'£ '+item.tuition_fee"></small>
+                                <td class="text-right">
+                                    <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
                                 </td>
                                 <!-- <td>
                                     <span class="d-block">£ 00</span>
@@ -519,8 +520,9 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Agent Student Submission',
-                html: "Are you sure do you want to submit all students?",
+                // title: 'Agent Student Submission',
+                title: 'Student Submission To ' + this.intakeItem.name + ' List',
+                html: "Do you want to submit the students to this list?",
                 icon: 'info',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',

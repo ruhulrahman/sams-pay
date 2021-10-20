@@ -16,11 +16,12 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Submit List</h2> -->
+                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">All Lists by Intake</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">University Intake List</li>
+                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
+                                <li class="breadcrumb-item active">Intake Lists</li>
                             </ol>
                         </div>
                     </div>
@@ -69,7 +70,10 @@
                                 <td class="text-center" v-html="item.unverified_students"></td> -->
                                 <!-- <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td> -->
-                                <td v-html="dDate(item.deadline)"></td>
+                                <td>
+                                    <span v-html="dDate(item.start)"></span><br>
+                                    <span v-html="dDate(item.deadline)"></span>
+                                </td>
                                 <td class="text-center">-</td>
                                 <td class="text-center">-</td>
                                 <!-- <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td> -->
