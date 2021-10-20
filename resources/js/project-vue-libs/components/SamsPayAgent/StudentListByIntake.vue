@@ -17,7 +17,7 @@
                         </div>
                     </div>
                     <div class="col-6 text-right">
-                        <span v-if="cn(intakeItem, 'end_date', NULL)" v-html="'Deadline: '+ dDate(intakeItem.end_date)"></span>
+                        <span v-if="cn(intakeItem, 'end_date', null)" v-html="'Deadline: '+ dDate(intakeItem.end_date)"></span>
                     </div>
                 </div>
             </div>
@@ -238,7 +238,7 @@
                                 <td>
                                     <span v-html="item.subject"></span>
                                 </td>
-                                <td>
+                                <td class="text-right">
                                     <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
                                 </td>
                                 <!-- <td>
@@ -520,8 +520,9 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Agent Student Submission',
-                html: "Are you sure do you want to submit all students?",
+                // title: 'Agent Student Submission',
+                title: 'Student Submission To ' + this.intakeItem.name + ' List',
+                html: "Do you want to submit the students to this list?",
                 icon: 'info',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',

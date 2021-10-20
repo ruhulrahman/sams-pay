@@ -240,7 +240,7 @@
                                 <td>
                                     <span v-html="item.subject"></span>
                                 </td>
-                                <td>
+                                <td class="text-right">
                                     <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
                                 </td>
                                 <!-- <td>
