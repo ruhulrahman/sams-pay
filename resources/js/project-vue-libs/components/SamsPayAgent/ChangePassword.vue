@@ -16,15 +16,47 @@
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     <label for="old_password">Old password <span class="text-danger">*</span></label>
-                                                    <input type="password" v-model="form.user.old_password" class="form-control" id="old_password" placeholder="Enter old password" @keyup.enter="resetPassword()"/>
+                                                    <input type="password" v-model="form.user.old_password" class="form-control" id="old_password" placeholder="Enter old password" @keyup.enter="resetPassword()" autocomplete="off"/>
                                                 </div>
                                                 <div class="form-group">
                                                     <label for="password">New password <span class="text-danger">*</span></label>
-                                                    <input type="password" v-model="form.user.password" class="form-control" id="password" placeholder="Enter new password" @keyup.enter="resetPassword()"/>
+                                                    <input type="password" v-model="form.user.password" class="form-control" id="password" placeholder="Enter new password" v-on:keyup="password_validation_check()" @keyup.enter="resetPassword()" autocomplete="off"/>
                                                 </div>
                                                 <div class="form-group">
                                                     <label for="confirm_password">Confirm password <span class="text-danger">*</span></label>
-                                                    <input type="password" v-model="form.user.confirm_password" class="form-control" id="confirm_password" placeholder="Enter confirm password" @keyup.enter="resetPassword()"/>
+                                                    <input type="password" v-model="form.user.confirm_password" class="form-control" id="confirm_password" placeholder="Enter confirm password" v-on:keyup="password_validation_check()" @keyup.enter="resetPassword()" autocomplete="off"/>
+                                                </div>
+                                                <div class="form-group">
+                                                    <span>
+                                                        <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.character"></check-icon>
+                                                        <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.character"></x-icon>
+                                                        At least 8 character long.
+                                                    </span><br>
+                                                    <span>
+                                                        <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.lowercase"></check-icon>
+                                                        <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.lowercase"></x-icon>
+                                                        One lowercase character
+                                                    </span><br>
+                                                    <span>
+                                                        <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.uppercase"></check-icon>
+                                                        <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.uppercase"></x-icon>
+                                                        One uppercase character
+                                                    </span><br>
+                                                    <span>
+                                                        <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.number"></check-icon>
+                                                        <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.number"></x-icon>
+                                                        One Number
+                                                    </span><br>
+                                                    <span>
+                                                        <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.symbol"></check-icon>
+                                                        <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.symbol"></x-icon>
+                                                        One special character
+                                                    </span><br>
+                                                    <span>
+                                                        <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.confirm_password"></check-icon>
+                                                        <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.confirm_password"></x-icon>
+                                                        Confirm password not match.
+                                                    </span>
                                                 </div>
                                                 <div class="form-row">
                                                     <div class="col text-right">
@@ -55,11 +87,13 @@ import feather from 'feather-icons';
 // import swal from 'bootstrap-sweetalert';
 // import { EditIcon } from 'vue-feather-icons'
 // import { AlertTriangleIcon } from 'vue-feather-icons'
+import { CheckIcon, XIcon } from 'vue-feather-icons'
 
 export default{
     name: 'ChangePassword',
     components:{
         MainLayout,
+        CheckIcon, XIcon
         // EditIcon,
     },
     data:()=>{
@@ -79,6 +113,7 @@ export default{
                     confirm_password: '',
                 }
             },
+            errorMessages: {}
         };
     },
     computed: {
@@ -87,6 +122,18 @@ export default{
         this.setup_urls();
     },
     methods:{
+        password_validation_check: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                var res = await jq.post(ref.url('api/v1/agent/auth/password_validation_check'), ref.form.user);
+                ref.errorMessages = res
+                // console.log('errorMessages', ref.errorMessages)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         resetPassword: async function () {
 
             var ref=this;

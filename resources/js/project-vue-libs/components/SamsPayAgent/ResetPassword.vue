@@ -33,11 +33,43 @@
                                     </div>                                    
                                     <div class="form-group">
                                         <label class="form-label" for="forgot-password-email">Password</label>
-                                        <input class="form-control"  type="password" name="email" aria-describedby="forgot-password-email" v-model="form.new_password.password" autofocus="" tabindex="2"/>
+                                        <input class="form-control" type="password" name="email" aria-describedby="forgot-password-email" v-model="form.new_password.password" autofocus="" tabindex="2" v-on:keyup="password_validation_check()" @keyup.enter="set_new_password()"/>
                                     </div>                                    
                                     <div class="form-group">
                                         <label class="form-label" for="forgot-password-email">Confirm Password</label>
-                                        <input class="form-control"  type="password" name="email" aria-describedby="forgot-password-email" v-model="form.new_password.confirm_password" autofocus="" tabindex="3" v-on:keyup.enter="set_new_password()"/>
+                                        <input class="form-control"  type="password" name="email" aria-describedby="forgot-password-email" v-model="form.new_password.confirm_password" autofocus="" tabindex="3" v-on:keyup="password_validation_check()" @keyup.enter="set_new_password()"/>
+                                    </div>
+                                    <div class="form-group">
+                                        <span>
+                                            <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.character"></check-icon>
+                                            <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.character"></x-icon>
+                                            At least 8 character long.
+                                        </span><br>
+                                        <span>
+                                            <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.lowercase"></check-icon>
+                                            <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.lowercase"></x-icon>
+                                            One lowercase character
+                                        </span><br>
+                                        <span>
+                                            <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.uppercase"></check-icon>
+                                            <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.uppercase"></x-icon>
+                                            One uppercase character
+                                        </span><br>
+                                        <span>
+                                            <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.number"></check-icon>
+                                            <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.number"></x-icon>
+                                            One Number
+                                        </span><br>
+                                        <span>
+                                            <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.symbol"></check-icon>
+                                            <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.symbol"></x-icon>
+                                            One special character
+                                        </span><br>
+                                        <span>
+                                            <check-icon size="1.5x" class="custom-class text-success" v-if="errorMessages.confirm_password"></check-icon>
+                                            <x-icon size="1.5x" class="custom-class text-warning" v-if="!errorMessages.confirm_password"></x-icon>
+                                            Confirm password not match.
+                                        </span>
                                     </div>
                                     <button class="btn btn-primary btn-block" type="button" tabindex="4" v-on:click="set_new_password()">Update Password</button>
                                 </div>
@@ -58,9 +90,13 @@
 </template>
 
 <script>
+import { CheckIcon, XIcon } from 'vue-feather-icons'
 
 export default {
     name: 'forgotPassword',
+    components:{
+        CheckIcon, XIcon
+    },
     data: function(){
         return {
             form:{
@@ -69,10 +105,22 @@ export default {
                     password:'',
                     confirm_password:''
                 }
-            }
+            },
+            errorMessages: {}
         };
     },
     methods: {
+        password_validation_check: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                var res = await jq.post(ref.url('api/v1/agent/auth/password_validation_check'), ref.form.new_password);
+                ref.errorMessages = res
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         reset_forms: function(){
             var ref=this;
             ref.form.new_password.email='';
