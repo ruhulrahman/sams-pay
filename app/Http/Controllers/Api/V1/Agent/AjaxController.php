@@ -1156,7 +1156,7 @@ class AjaxController extends Controller
 			
 			$validator = Validator::make($req->all(), [
 				'address_one' => 'required',
-				'state' => 'required',
+				// 'state' => 'required',
 			]);
 
 			if ($validator->fails()) {
