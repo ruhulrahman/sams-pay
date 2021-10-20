@@ -158,9 +158,10 @@
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
                                             <h5 class="float-left mb-0" style="display: block;">
-                                                Deadline: 
+                                                <!-- Deadline: 
                                                 <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
-                                                <span v-else>Loading...</span>
+                                                <span v-else>Loading...</span> -->
+                                                Agent Name: SAMS Pay
                                             </h5>
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
@@ -443,9 +444,10 @@
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
                                             <h5 class="float-left mb-0" style="display: block;">
-                                                Deadline: 
+                                                <!-- Deadline: 
                                                 <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
-                                                <span v-else>Loading...</span>
+                                                <span v-else>Loading...</span> -->
+                                                Agent Name: SAMS Pay
                                             </h5>  
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
@@ -698,9 +700,10 @@
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
                                             <h5 class="float-left mb-0" style="display: block;">
-                                                Deadline: 
+                                                <!-- Deadline: 
                                                 <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
-                                                <span v-else>Loading...</span>
+                                                <span v-else>Loading...</span> -->
+                                                Agent Name: SAMS Pay
                                             </h5>  
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
