@@ -16,10 +16,10 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h3 class="content-header-title float-left mb-0">Student List</h3>
+                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">All Students</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
                                 <li class="breadcrumb-item active">Manage Students</li>
                             </ol>
                         </div>
@@ -240,8 +240,8 @@
                                 <td>
                                     <span v-html="item.subject"></span>
                                 </td>
-                                <td>
-                                    <small class="d-block" v-html="'£ '+item.tuition_fee"></small>
+                                <td class="text-right">
+                                    <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
                                 </td>
                                 <!-- <td>
                                     <span class="d-block">£ 00</span>
@@ -847,8 +847,10 @@ export default{
         text-align: left;
         padding: 10px 10px;
     }
-
     .close_button {
         cursor: pointer;
+    }
+    .text-primary {
+        color: #047eaf !important;
     }
 </style>

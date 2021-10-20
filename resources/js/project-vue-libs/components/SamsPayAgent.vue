@@ -300,4 +300,15 @@ export default {
   opacity: 1;
   transition: opacity .15s;
 }
+.text-uclan {
+    color: rgb(4, 126, 175) !important;
+    font-weight: 500;
+}
+.text-primary {
+    color: #047eaf !important;
+}
+.header-navbar .navbar-container ul.navbar-nav li.dropdown-user .dropdown-menu {
+    width: 14rem !important;
+    /* margin-top: 10px; */
+}
 </style>

@@ -12,7 +12,7 @@
                             <h2>Account Setup</h2>
                         </div>
                         <div class="col-md-8">
-                            <h4 class="text-warning">You have successfully signed up in the system. Please complete your profile</h4>
+                            <h4 class="text-warning">Thanks you for sign up! Please fill up the details to complete your profile</h4>
                         </div>
                     </div>
                 </div>
@@ -114,19 +114,19 @@
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="address_one">Address 1 <span class="text-danger">*</span></label>
-                                                    <input type="text" v-model="form.headquarter.address_one" class="form-control" id="address_one" placeholder="Address 1" />
+                                                    <label for="address_one">Address line 1 <span class="text-danger">*</span></label>
+                                                    <input type="text" v-model="form.headquarter.address_one" class="form-control" id="address_one" placeholder="Address line 1" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="address_two">Address 2 [Optional]</label>
-                                                    <input type="text" v-model="form.headquarter.address_two" class="form-control" id="address_two" placeholder="Address 2" />
+                                                    <label for="address_two">Address line 2 </label>
+                                                    <input type="text" v-model="form.headquarter.address_two" class="form-control" id="address_two" placeholder="Address line 2" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="state">State <span class="text-danger">*</span></label>
+                                                    <label for="state">State <span class="text-danger"></span></label>
                                                     <input type="text" v-model="form.headquarter.state" class="form-control" id="state" placeholder="State" />
                                                 </div>
                                             </div>
@@ -138,8 +138,8 @@
                                             </div>
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="zipcode">Zipcode</label>
-                                                    <input type="text" v-model="form.headquarter.zipcode" class="form-control" id="zipcode" placeholder="Zipcode" />
+                                                    <label for="zipcode">Post Code</label>
+                                                    <input type="text" v-model="form.headquarter.zipcode" class="form-control" id="zipcode" placeholder="Post Code" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">
@@ -158,8 +158,8 @@
                                         <div class="row">
                                             <div class="col-12 col-sm-6">
                                                 <div class="form-group">
-                                                    <label for="account-birth-date">Name</label>
-                                                    <input type="text" v-model="form.general.contact_person" class="form-control" placeholder="Name" id="account-birth-date" />
+                                                    <label for="account-birth-date">Contact Person Name</label>
+                                                    <input type="text" v-model="form.general.contact_person" class="form-control" placeholder="Contact Person Name" id="account-birth-date" />
                                                 </div>
                                             </div>
                                             <div class="col-12 col-sm-6">

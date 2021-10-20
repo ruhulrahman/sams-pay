@@ -47,15 +47,17 @@
             </div>
         </div> -->
 
-        <div class="content-header row">
+        <div class="content-header row content_header_breadcrumb">
+            <!-- <button type="button" class="btn btn-primary save_button" @click.prevent="insertFormData()">Save</button> -->
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Manage Students</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Manage Students</h2> -->
+                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">Add Individual Student</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item"><router-link to="/student-list">Student List</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/student-list">Manage Students</router-link></li>
                                 <li class="breadcrumb-item active">Add Student</li>
                             </ol>
                         </div>
@@ -64,7 +66,7 @@
             </div>
             <div class="content-header-right text-md-right col-md-3 col-12 d-md-block d-none">
                 <div class="form-group breadcrumb-right">
-                    <router-link class="dt-button btn btn-primary btn-add-record ml-2" to="/add-new-multiple-student"><span>Import Students</span>
+                    <router-link class="dt-button btn btn-primary btn-add-record ml-2" to="/add-new-multiple-student"><span>Import Excel</span>
                     </router-link>
                 </div>
             </div>
@@ -77,6 +79,7 @@
                     <div class="card-header">
                         <h4 class="card-title">Multiple Column</h4>
                     </div>
+                    <button type="button" class="btn btn-primary save_button_top" @click.prevent="insertFormData()">Save</button>
 
                     <div class="card-body card-body-add-student">
                         <form class="form">
@@ -193,11 +196,11 @@
                     </div>
 
                 </div>
-                <div class="card">
+                <!-- <div class="card">
                     <div class="col-12 mt-2  mb-2">
                         <button type="button" class="btn btn-primary float-right" @click.prevent="insertFormData()">Save</button>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
 
@@ -463,9 +466,9 @@ export default{
 <style>
 
     .gridtable tbody{
-      display: block;
+      /* display: block;
       height: 300px;
-      overflow-y: scroll;
+      overflow-y: scroll; */
     }
     .gridtable thead, .gridtable tbody tr{
       display: table;
@@ -550,5 +553,20 @@ export default{
     .vue-treeselect--focused, .vue-treeselect--open {
         z-index: 9999999 !important;
         max-height: 150px !important;
+    }
+    .content_header_breadcrumb {
+        position: relative;
+    }
+    .save_button {
+        /* position: absolute; */
+        position: fixed;
+        top: 235px;
+        right: 50px;
+        z-index: 9999;
+    }
+    .save_button_top {
+        position: absolute;
+        top: 20px;
+        right: 10px;
     }
 </style>

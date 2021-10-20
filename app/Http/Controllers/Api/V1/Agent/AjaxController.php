@@ -134,6 +134,8 @@ class AjaxController extends Controller
 
 				if ($intake) {
 					$query->where('intake_id', $intake->id);
+				} else {
+					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
 				}
 			}
 
@@ -1156,7 +1158,7 @@ class AjaxController extends Controller
 			
 			$validator = Validator::make($req->all(), [
 				'address_one' => 'required',
-				'state' => 'required',
+				// 'state' => 'required',
 			]);
 
 			if ($validator->fails()) {

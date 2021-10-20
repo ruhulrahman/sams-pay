@@ -148,7 +148,7 @@
                             <span class="avatar-status-online"></span>
                         </span>
                     </a>
-                    <div class="dropdown-menu dropdown-menu-right" :class="flag.acc_dropdown?'show':''" aria-labelledby="dropdown-user">
+                    <div style="width: 200px;" class="dropdown-menu dropdown-menu-right" :class="flag.acc_dropdown?'show':''" aria-labelledby="dropdown-user">
                         <!-- <a class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="user"></i> Profile</a> -->
                         <a v-on:click="changePasword()" class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="key"></i> Change Password</a>
                         <a v-on:click="logout()" class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="power"></i> Logout</a>
@@ -314,7 +314,7 @@
 
     <!-- BEGIN: Footer-->
     <footer class="footer footer-static footer-light">
-        <p class="clearfix mb-0"><span class="float-md-left d-block d-md-inline-block mt-25">COPYRIGHT &copy; University of Central Lancashire 2021</span></p>
+        <p class="clearfix mb-0 text-center"><span class=" d-block d-md-inline-block mt-25">Copyright &copy; University of Central Lancashire {{ dYear(new Date()) }}</span></p>
     </footer>
     <button class="btn btn-primary btn-icon scroll-top" type="button"><i data-feather="arrow-up"></i></button>
     <!-- END: Footer-->
@@ -498,4 +498,11 @@ export default{
         height: 40px !important;
         font-size: 1.2rem!important;
     }
+    .text-uclan {
+    color: rgb(4, 126, 175) !important;
+    font-weight: 500;
+}
+.text-primary {
+    color: #047eaf !important;
+}
 </style>

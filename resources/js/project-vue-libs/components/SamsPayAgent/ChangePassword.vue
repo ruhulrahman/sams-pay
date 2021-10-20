@@ -26,11 +26,11 @@
                                                     <label for="confirm_password">Confirm password <span class="text-danger">*</span></label>
                                                     <input type="password" v-model="form.user.confirm_password" class="form-control" id="confirm_password" placeholder="Enter confirm password" @keyup.enter="resetPassword()"/>
                                                 </div>
-                                                <dib class="form-row">
+                                                <div class="form-row">
                                                     <div class="col text-right">
                                                         <button type="button" class="btn btn-success" @click.prevent="resetPassword()">Update Password</button>
                                                     </div>
-                                                </dib>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -57,7 +57,7 @@ import feather from 'feather-icons';
 // import { AlertTriangleIcon } from 'vue-feather-icons'
 
 export default{
-    name: 'PasswordResetAfterLogin',
+    name: 'ChangePassword',
     components:{
         MainLayout,
         // EditIcon,
