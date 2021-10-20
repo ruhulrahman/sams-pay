@@ -286,7 +286,7 @@ class AjaxController extends Controller
 	        $past_date = now()->subDays(30)->toDateTimeString();
 	        $cur_date = now()->toDateTimeString();
 
-	        $qb = model('UniversityIntake')::with('intake_status', 'verification_status', 'university.agent_companies')->where(
+	        $qb = model('UniversityIntake')::with('intake_status', 'verification_status', 'university.agent_companies', 'intake_status')->where(
 	            'uni_id', $auth_user->institute_id
 	        )->orderBy(
 	            'intake_month', 'DESC'
@@ -325,6 +325,7 @@ class AjaxController extends Controller
 	                'verified_bulk_student'=>$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count(),
 	                'unverified_bulk_student'=>$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count(),
 	                // 'related_agents'=> cn($row, 'university.agent_companies', NULL),
+					'intake_status'=>$row->intake_status,
 					'verification_status'=>$row->verification_status,
 	                'related_agents'=> $related_agents,
 	                'related_students'=> $related_students,

@@ -86,6 +86,7 @@
                         </div>
                         <div class="bs-stepper-content">
                             <div id="bulk-student" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
+
                                 <div class="card wait_me_verified_list_data">
                                     <div class="card-header d-block">
                                         <div class="row">
@@ -103,7 +104,7 @@
                                                         <th>Agent Ref.</th>
                                                         <th>Student Name</th>
                                                         <th>Intake</th>
-                                                        <th>University</th>
+                                                        <!-- <th>University</th> -->
                                                         <th>University Ref.</th>
                                                         <th>Start Date</th>
                                                         <th>Added By</th>
@@ -118,9 +119,9 @@
                                                             <span v-if="item.intake"  v-html="item.intake.name"></span>
                                                             <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
                                                         </td>
-                                                        <td>
+                                                        <!-- <td>
                                                             <span v-if="item.university"  v-html="item.university.name"></span>
-                                                        </td>
+                                                        </td> -->
                                                         <td v-html="item.uni_ref_no"></td>
                                                         <td v-html="dDate(item.start_date)"></td>
                                                         <td>
@@ -150,12 +151,18 @@
                                         </div>
                                     </div>
                                 </div>
+
                             </div>
                             <div id="international-office" class="content wait_me_list_data" :class="{ active: isActive('one') }">
                                 <div class="col-md-12 d-flex content-header pt-2 pb-1">
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
-                                            <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
+                                            <h5 class="float-left mb-0" style="display: block;">
+                                                <!-- Deadline: 
+                                                <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
+                                                <span v-else>Loading...</span> -->
+                                                Agent Name: SAMS Pay
+                                            </h5>
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
@@ -288,7 +295,9 @@
                                                             <span v-tooltip="item.subject" v-html="item.subject"></span>
                                                         </span>
                                                         <br />
-                                                        <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
+
+                                                        <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
+
                                                             <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                                         </small>
                                                     </td>
@@ -297,6 +306,7 @@
                                                         <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
                                                     </td>
                                                     <td>
+
                                                         <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
                                                         <b-dropdown size="sm" text="Confirmed" variant="outline-success">
                                                             <b-dropdown-item href="javascript:void(0)">
@@ -433,7 +443,12 @@
                                 <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
-                                            <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
+                                            <h5 class="float-left mb-0" style="display: block;">
+                                                <!-- Deadline: 
+                                                <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
+                                                <span v-else>Loading...</span> -->
+                                                Agent Name: SAMS Pay
+                                            </h5>  
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
@@ -684,7 +699,12 @@
                                 <div class="col-md-12 d-flex content-header  pt-2 pb-1">   
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
-                                            <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
+                                            <h5 class="float-left mb-0" style="display: block;">
+                                                <!-- Deadline: 
+                                                <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
+                                                <span v-else>Loading...</span> -->
+                                                Agent Name: SAMS Pay
+                                            </h5>  
                                         </div>
                                         <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                                         <div class="col-md-2">
@@ -924,6 +944,11 @@ export default{
             selected: [],
             editItem: {},
             approvalStudentIds: [],
+            info:{
+                intake:{
+                    name: ''
+                }
+            }
         };
     },
     methods:{
@@ -1150,6 +1175,17 @@ export default{
                 this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
                 if (!this.intake_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }else{
+
+                    var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
+
+                    try{
+                        var intake_res= await jq.get(url, {intake_id: this.intake_id});
+                        ref.info.intake=intake_res.data.intake;
+                    }catch(err){
+                        console.log(err);
+                    }
+
                 }
             }
 

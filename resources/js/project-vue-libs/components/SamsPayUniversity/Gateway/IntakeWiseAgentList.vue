@@ -20,7 +20,7 @@
             </div>
         </div>
 
-        <div class="card wait_me_list_data">
+        <div v-if="is_intake_within_deadline()" class="card wait_me_list_data">
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
@@ -29,7 +29,8 @@
                                 <span v-html="info.intake.name" class="h3"></span>
                                 <!-- (<span v-html="info.total_agents"></span>/<span v-html="info.total_students"></span>) -->
                             </strong>
-                            <span v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span>
+
+                            <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span>
                         </p>
                     </div>
                     <div class="col-md-6  text-right">
@@ -234,6 +235,14 @@
                         @input="searchData"
                         >
                     </b-pagination>
+                </div>
+            </div>
+        </div>
+
+        <div v-else class="card wait_me_list_data">
+            <div class="card-body p-0">
+                <div class="alert alert-warning text-center m-1 p-1" role="alert">
+                    Agents will be able to submit students from <span v-html="dDate(info.intake.start_date)"></span>.
                 </div>
             </div>
         </div>
@@ -466,6 +475,23 @@ export default{
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/intake_wise_agent_list/'+hash_ids.encode(ref.info.intake.id, institute_id));
+
+        },
+        is_intake_within_deadline: function(){
+
+            var intake=this.info.intake;
+            var today=moment();
+
+            if(intake.start_date && intake.end_date){
+
+                var start_date=moment(intake.start_date);
+                var end_date=moment(intake.end_date);
+
+                if(today.isBefore(end_date) && today.isAfter(start_date)){
+                    return true;
+                }else return false;
+
+            }else return true;
 
         }
     },

@@ -32229,6 +32229,17 @@ module.exports = baseMergeDeep;
 
 /***/ }),
 
+/***/ "504a":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AgentWiseStudentList_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("7c7b");
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AgentWiseStudentList_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AgentWiseStudentList_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* unused harmony reexport * */
+
+
+/***/ }),
+
 /***/ "50d8":
 /***/ (function(module, exports) {
 
@@ -45103,6 +45114,13 @@ function mapCacheClear() {
 
 module.exports = mapCacheClear;
 
+
+/***/ }),
+
+/***/ "7c7b":
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
 
 /***/ }),
 
@@ -84054,6 +84072,13 @@ var base_url=process.env.VUE_APP_API_URL;
 		dMonth: function (value, format='MMM  YYYY') {
 			return moment_default()(value).format(format)
 		},
+		dYear: function (value, format='YYYY') {
+			return moment_default()(value).format(format)
+		},
+		integer: function (value) {
+			const integerValue = value | 0
+			return Number(integerValue).toLocaleString()
+		},
 		hash_id: function (value, encode = true) {
 			var hashids = new Hashids('hashids_for_passing_url_id', 32);
 			if (encode) {
@@ -84132,12 +84157,12 @@ var vue_select_default = /*#__PURE__*/__webpack_require__.n(vue_select);
 // EXTERNAL MODULE: ./node_modules/vue-select/dist/vue-select.css
 var dist_vue_select = __webpack_require__("6dfc");
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity.vue?vue&type=template&id=8afc2ec2&
-var SamsPayUniversityvue_type_template_id_8afc2ec2_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"sams-pay-university"},[_c('router-view')],1)}
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity.vue?vue&type=template&id=334474d8&
+var SamsPayUniversityvue_type_template_id_334474d8_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"sams-pay-university"},[_c('router-view')],1)}
 var staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity.vue?vue&type=template&id=8afc2ec2&
+// CONCATENATED MODULE: ./components/SamsPayUniversity.vue?vue&type=template&id=334474d8&
 
 // CONCATENATED MODULE: ./node_modules/vue-router/dist/vue-router.esm.js
 /*!
@@ -87457,12 +87482,12 @@ var Dashboardvue_type_template_id_10b6ca9e_staticRenderFns = []
 
 // CONCATENATED MODULE: ./components/SamsPayUniversity/Dashboard.vue?vue&type=template&id=10b6ca9e&
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/MainLayout.vue?vue&type=template&id=f9d53cd2&
-var MainLayoutvue_type_template_id_f9d53cd2_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"main-header"},[_c('nav',{staticClass:"header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center",attrs:{"data-nav":"brand-center"}},[_c('div',{staticClass:"navbar-container d-flex content"},[_c('div',{staticClass:"bookmark-wrapper d-flex align-items-center"},[_c('ul',{staticClass:"nav navbar-nav"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[(_vm.cn(_vm.store_uni, 'logo_url', null))?_c('img',{attrs:{"src":_vm.store_uni.logo_url,"height":"50"}}):_vm._e()])])])]),_c('ul',{staticClass:"nav navbar-nav align-items-center ml-auto"},[_c('li',{staticClass:"nav-item dropdown dropdown-user",class:_vm.flag.acc_dropdown?'show':''},[_c('a',{staticClass:"nav-link dropdown-toggle dropdown-user-link",attrs:{"id":"dropdown-user","href":"javascript:void(0);","data-toggle":"dropdown","aria-haspopup":"true","aria-expanded":"true"},on:{"click":function($event){return _vm.acc_dropdown()}}},[_c('div',{staticClass:"user-nav d-sm-flex d-none"},[_c('span',{staticClass:"user-name font-weight-bolder",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.store_auth_user, 'name', 'User'))}}),_c('span',{staticClass:"user-status"},[_vm._v("Admin")])]),_c('span',{staticClass:"avatar"},[_c('img',{staticClass:"round",attrs:{"src":_vm.url('static/vuexy/images/no_avatar.png'),"alt":"avatar","height":"40","width":"40"}}),_c('span',{staticClass:"avatar-status-online"})])]),_c('div',{staticClass:"dropdown-menu dropdown-menu-right",class:_vm.flag.acc_dropdown?'show':'',attrs:{"aria-labelledby":"dropdown-user"}},[_c('a',{staticClass:"dropdown-item",attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.logout()}}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"power"}}),_vm._v(" Logout")])])])])])]),_vm._m(0),_c('div',{staticClass:"horizontal-menu-wrapper"},[_c('div',{staticClass:"header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl",attrs:{"role":"navigation"}},[_vm._m(1),_c('div',{staticClass:"shadow-bottom"}),_c('div',{staticClass:"navbar-container main-menu-content",attrs:{"data-menu":"menu-container"}},[_c('ul',{staticClass:"nav navbar-nav",attrs:{"id":"main-menu-navigation","data-menu":"menu-navigation"}},_vm._l((_vm.list.nav_menu),function(row){return _c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),attrs:{"data-menu":"dropdown"},on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"to":row.url}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu"},_vm._l((row.children),function(inner_row){return _c('li',{key:inner_row.id},[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)}),0):_vm._e()],1)}),0)])])]),_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper container-xxl p-0"},[_c('div',{staticClass:"content-body",staticStyle:{"min-height":"70vh"}},[_vm._t("default")],2)])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"}),_vm._m(2),_vm._m(3)])}
-var MainLayoutvue_type_template_id_f9d53cd2_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist-other-list d-none"},[_c('li',{staticClass:"auto-suggestion justify-content-between"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100 py-50"},[_c('div',{staticClass:"d-flex justify-content-start"},[_c('span',{staticClass:"mr-75",attrs:{"data-feather":"alert-circle"}}),_c('span',[_vm._v("No results found.")])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header"},[_c('ul',{staticClass:"nav navbar-nav flex-row"},[_c('li',{staticClass:"nav-item mr-auto"}),_c('li',{staticClass:"nav-item nav-toggle"},[_c('a',{staticClass:"nav-link modern-nav-toggle pr-0",attrs:{"data-toggle":"collapse"}},[_c('i',{staticClass:"d-block d-xl-none text-primary toggle-icon font-medium-4",attrs:{"data-feather":"x"}})])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('footer',{staticClass:"footer footer-static footer-light"},[_c('p',{staticClass:"clearfix mb-0"},[_c('span',{staticClass:"float-md-left d-block d-md-inline-block mt-25"},[_vm._v("COPYRIGHT © University of Central Lancashire 2021")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"btn btn-primary btn-icon scroll-top",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"arrow-up"}})])}]
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/MainLayout.vue?vue&type=template&id=74c3bca7&
+var MainLayoutvue_type_template_id_74c3bca7_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"main-header"},[_c('nav',{staticClass:"header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center",attrs:{"data-nav":"brand-center"}},[_c('div',{staticClass:"navbar-container d-flex content"},[_c('div',{staticClass:"bookmark-wrapper d-flex align-items-center"},[_c('ul',{staticClass:"nav navbar-nav"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[(_vm.cn(_vm.store_uni, 'logo_url', null))?_c('img',{attrs:{"src":_vm.store_uni.logo_url,"height":"50"}}):_vm._e()])])])]),_c('ul',{staticClass:"nav navbar-nav align-items-center ml-auto"},[_c('li',{staticClass:"nav-item dropdown dropdown-user",class:_vm.flag.acc_dropdown?'show':''},[_c('a',{staticClass:"nav-link dropdown-toggle dropdown-user-link",attrs:{"id":"dropdown-user","href":"javascript:void(0);","data-toggle":"dropdown","aria-haspopup":"true","aria-expanded":"true"},on:{"click":function($event){return _vm.acc_dropdown()}}},[_c('div',{staticClass:"user-nav d-sm-flex d-none"},[_c('span',{staticClass:"user-name font-weight-bolder",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.store_auth_user, 'name', 'User'))}}),_c('span',{staticClass:"user-status"},[_vm._v("Admin")])]),_c('span',{staticClass:"avatar"},[_c('img',{staticClass:"round",attrs:{"src":_vm.url('static/vuexy/images/no_avatar.png'),"alt":"avatar","height":"40","width":"40"}}),_c('span',{staticClass:"avatar-status-online"})])]),_c('div',{staticClass:"dropdown-menu dropdown-menu-right",class:_vm.flag.acc_dropdown?'show':'',attrs:{"aria-labelledby":"dropdown-user"}},[_c('a',{staticClass:"dropdown-item",attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.logout()}}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"power"}}),_vm._v(" Logout")])])])])])]),_vm._m(0),_c('div',{staticClass:"horizontal-menu-wrapper"},[_c('div',{staticClass:"header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl",attrs:{"role":"navigation"}},[_vm._m(1),_c('div',{staticClass:"shadow-bottom"}),_c('div',{staticClass:"navbar-container main-menu-content",attrs:{"data-menu":"menu-container"}},[_c('ul',{staticClass:"nav navbar-nav",attrs:{"id":"main-menu-navigation","data-menu":"menu-navigation"}},_vm._l((_vm.list.nav_menu),function(row){return _c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),attrs:{"data-menu":"dropdown"},on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"to":row.url}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu"},_vm._l((row.children),function(inner_row){return _c('li',{key:inner_row.id},[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)}),0):_vm._e()],1)}),0)])])]),_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper container-xxl p-0"},[_c('div',{staticClass:"content-body",staticStyle:{"min-height":"70vh"}},[_vm._t("default")],2)])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"}),_vm._m(2),_vm._m(3)])}
+var MainLayoutvue_type_template_id_74c3bca7_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist-other-list d-none"},[_c('li',{staticClass:"auto-suggestion justify-content-between"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100 py-50"},[_c('div',{staticClass:"d-flex justify-content-start"},[_c('span',{staticClass:"mr-75",attrs:{"data-feather":"alert-circle"}}),_c('span',[_vm._v("No results found.")])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header"},[_c('ul',{staticClass:"nav navbar-nav flex-row"},[_c('li',{staticClass:"nav-item mr-auto"}),_c('li',{staticClass:"nav-item nav-toggle"},[_c('a',{staticClass:"nav-link modern-nav-toggle pr-0",attrs:{"data-toggle":"collapse"}},[_c('i',{staticClass:"d-block d-xl-none text-primary toggle-icon font-medium-4",attrs:{"data-feather":"x"}})])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('footer',{staticClass:"footer footer-static footer-light"},[_c('p',{staticClass:"clearfix mb-0"},[_c('span',{staticClass:"float-md-left d-block d-md-inline-block mt-25"},[_vm._v("COPYRIGHT © University of Central Lancashire 2021")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"btn btn-primary btn-icon scroll-top",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"arrow-up"}})])}]
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity/MainLayout.vue?vue&type=template&id=f9d53cd2&
+// CONCATENATED MODULE: ./components/SamsPayUniversity/MainLayout.vue?vue&type=template&id=74c3bca7&
 
 // EXTERNAL MODULE: ./node_modules/feather-icons/dist/feather.js
 var feather = __webpack_require__("77c6");
@@ -87840,7 +87865,7 @@ var feather_default = /*#__PURE__*/__webpack_require__.n(feather);
                                 label:'All Applications',
                                 url:'/gateway/all-application',
                                 icon:'file-text'
-                            },{
+                            },/* {
                                 id:'missed_deadline',
                                 label:'Missed Deadline',
                                 url:'',
@@ -87855,7 +87880,7 @@ var feather_default = /*#__PURE__*/__webpack_require__.n(feather);
                                 label:'Finance Office',
                                 url:'',
                                 icon:'file-text'
-                            },{
+                            }, */{
                                 id:'dispute_list',
                                 label:'Dispute List',
                                 url:'',
@@ -87926,24 +87951,24 @@ var feather_default = /*#__PURE__*/__webpack_require__.n(feather);
                                 icon: 'users',
                                 url:'/settings/agent-account-managers'
                             },
-                            // {
-                            //     id: 'user_role',
-                            //     label: 'User Role',
-                            //     icon: 'square',
-                            //     url:'/settings/user-role'
-                            // },
-                            // {
-                            //     id: 'permit',
-                            //     label: 'Permit',
-                            //     icon: 'key',
-                            //     url:'/settings/permit'
-                            // },
-                            // {
-                            //     id: 'role_permit',
-                            //     label: 'Role Permit',
-                            //     icon: 'lock',
-                            //     url:'/settings/role-permit'
-                            // },
+                            {
+                                id: 'user_role',
+                                label: 'User Role',
+                                icon: 'square',
+                                url:'/settings/user-role'
+                            },
+                            {
+                                id: 'permit',
+                                label: 'Permit',
+                                icon: 'key',
+                                url:'/settings/permit'
+                            },
+                            {
+                                id: 'role_permit',
+                                label: 'Role Permit',
+                                icon: 'lock',
+                                url:'/settings/role-permit'
+                            }
                             // },{
                             //     id:'intake_status',
                             //     label:'Intake Status',
@@ -88057,8 +88082,8 @@ var MainLayoutvue_type_style_index_0_lang_css_ = __webpack_require__("9865");
 
 var MainLayout_component = normalizeComponent(
   SamsPayUniversity_MainLayoutvue_type_script_lang_js_,
-  MainLayoutvue_type_template_id_f9d53cd2_render,
-  MainLayoutvue_type_template_id_f9d53cd2_staticRenderFns,
+  MainLayoutvue_type_template_id_74c3bca7_render,
+  MainLayoutvue_type_template_id_74c3bca7_staticRenderFns,
   false,
   null,
   null,
@@ -115794,14 +115819,33 @@ var UniversitySignup_component = normalizeComponent(
 )
 
 /* harmony default export */ var UniversitySignup = (UniversitySignup_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/AllApplication.vue?vue&type=template&id=e2a5b4c6&
-var AllApplicationvue_type_template_id_e2a5b4c6_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Gateway")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("All Applications")])])])])])])]),_c('div',{staticClass:"card wait_me_list_data"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("All Applications")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("Intake Name")]),_c('th',{staticClass:"text-center"},[_vm._v("Agent")]),_c('th',[_vm._v("Student")]),_c('th',{staticClass:"text-center"},[_vm._v(" Auto Verified ")]),_c('th',[_vm._v("Dispute Req")]),_c('th',[_vm._v("Timeline")]),_c('th',[_vm._v("Status")]),_c('th',[_vm._v("Auto-Verify")])])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',{staticClass:"intake",on:{"click":function($event){return _vm.gotoIntakeWiseAgentListPage(item)}}},[_c('h4',[_c('span',{staticClass:"badge badge-pill badge-info",domProps:{"innerHTML":_vm._s(item.intake_name)}})])]),_c('td',{staticClass:"text-center agent"},[_c('strong',{directives:[{name:"show",rawName:"v-show",value:(item.related_agents),expression:"item.related_agents"}],staticClass:"d-block",domProps:{"innerHTML":_vm._s(item.related_agents)}}),_c('span',{staticClass:"text-danger",domProps:{"innerHTML":_vm._s(_vm.random_number())}})]),_c('td',{staticClass:"text-center students"},[_c('strong',{directives:[{name:"show",rawName:"v-show",value:(item.related_students),expression:"item.related_students"}],staticClass:"d-block",domProps:{"innerHTML":_vm._s(item.related_students)}}),_c('span',{staticClass:"text-danger",domProps:{"innerHTML":_vm._s(_vm.random_number())}})]),_c('td',{staticClass:"text-center auto-verified"},[_c('strong',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Verified'),expression:"'Verified'"}],staticClass:"d-block",domProps:{"innerHTML":_vm._s(item.verified_bulk_student)}}),_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Unverified'),expression:"'Unverified'"}],staticClass:"text-danger",domProps:{"innerHTML":_vm._s(item.unverified_bulk_student)}})]),_c('td',{staticClass:"text-center",domProps:{"innerHTML":_vm._s(_vm.random_number())}}),_c('td',{staticClass:"timeline"},[(item.intake_status.color != 'danger')?_c('div',[_c('div',{class:_vm.beforeStartCheck(new Date(), new Date(item.start)) == true ? 'font-weight-bolder text-dark' : ''},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s(_vm.dDate(item.start))}})]),_c('div',{class:_vm.withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s(_vm.dDate(item.deadline))}})])]):_c('div',{staticClass:"ml-3"},[_c('span',{staticClass:"d-block"},[_vm._v("-")])])]),_c('td',{staticClass:"status"},[_c('span',{class:'badge badge-pill badge-light-' + item.intake_status.color,domProps:{"innerHTML":_vm._s(item.intake_status.name)}})]),_c('td',[_c('span',{directives:[{name:"show",rawName:"v-show",value:(_vm.cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'),expression:"cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'"}],staticClass:"badge badge-info mr-1",on:{"click":function($event){return _vm.goto_bulk_import(item)}}},[_c('upload-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Import ")],1),_c('span',{directives:[{name:"show",rawName:"v-show",value:(_vm.cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'),expression:"cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'"}],staticClass:"badge badge-warning mr-1",on:{"click":function($event){return _vm.verify_bulk_students(item)}}},[_c('user-check-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Verify ")],1),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'),expression:"cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'"}]},[_c('span',{staticClass:"d-block"},[_vm._v("Auto Verified")]),(item.verified_at)?_c('span',{staticClass:"d-block text-secondary",domProps:{"innerHTML":_vm._s(_vm.dDate(item.verified_at.created_at))}}):_vm._e()])])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no agent data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
-var AllApplicationvue_type_template_id_e2a5b4c6_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/AllApplication.vue?vue&type=template&id=ed8edb90&
+var AllApplicationvue_type_template_id_ed8edb90_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Gateway")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("All Applications")])])])])])])]),_c('div',{staticClass:"card wait_me_list_data"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("All Applications")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("Intake Name")]),_c('th',{staticClass:"text-center"},[_vm._v("Agent")]),_c('th',[_vm._v("Student")]),_c('th',{staticClass:"text-center"},[_vm._v(" Auto Verified ")]),_c('th',[_vm._v("Dispute Req")]),_c('th',[_vm._v("Timeline")]),_c('th',[_vm._v("Status")]),_c('th',[_vm._v("Auto-Verify")])])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',{staticClass:"intake",on:{"click":function($event){return _vm.gotoIntakeWiseAgentListPage(item)}}},[_c('h4',[_c('span',{staticClass:"badge badge-pill badge-info",domProps:{"innerHTML":_vm._s(item.intake_name)}})])]),_c('td',{staticClass:"text-center agent"},[(_vm.cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published')?_c('div',[(index!=1)?_c('div',[_c('strong',{directives:[{name:"show",rawName:"v-show",value:(item.related_agents),expression:"item.related_agents"}],staticClass:"d-block",domProps:{"innerHTML":_vm._s(item.related_agents)}}),_c('span',{staticClass:"text-danger",domProps:{"innerHTML":_vm._s(_vm.random_number())}})]):_c('div',[_c('strong',{staticClass:"d-block"},[_vm._v("10")]),_c('span',{staticClass:"text-danger"},[_vm._v("2")])])]):_c('span',[_vm._v("-")])]),_c('td',{staticClass:"text-center students"},[(_vm.cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published')?_c('div',[(index!=1)?_c('div',[_c('strong',{directives:[{name:"show",rawName:"v-show",value:(item.related_students),expression:"item.related_students"}],staticClass:"d-block",domProps:{"innerHTML":_vm._s(item.related_students)}}),_c('span',{staticClass:"text-danger",domProps:{"innerHTML":_vm._s(_vm.random_number())}})]):_c('div',[_c('strong',{staticClass:"d-block"},[_vm._v("50")]),_c('span',{staticClass:"text-danger"},[_vm._v("10")])])]):_c('span',[_vm._v("-")])]),_c('td',{staticClass:"text-center auto-verified"},[_vm._v(" - ")]),_c('td',{staticClass:"text-center"},[_vm._v("-")]),_c('td',{staticClass:"timeline"},[(item.intake_status.color != 'danger')?_c('div',[_c('div',{class:_vm.beforeStartCheck(new Date(), new Date(item.start)) == true ? 'font-weight-bolder text-dark' : ''},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s(_vm.dDate(item.start))}})]),_c('div',{class:_vm.withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s(_vm.dDate(item.deadline))}})])]):_c('div',{staticClass:"ml-3"},[_c('span',{staticClass:"d-block"},[_vm._v("-")])])]),_c('td',{staticClass:"status"},[_c('span',{class:'badge badge-pill badge-light-' + item.intake_status.color,domProps:{"innerHTML":_vm._s(item.intake_status.name)}})]),_c('td',[_c('span',{directives:[{name:"show",rawName:"v-show",value:(_vm.cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'),expression:"cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'"}],staticClass:"badge badge-info mr-1",on:{"click":function($event){return _vm.goto_bulk_import(item)}}},[_c('upload-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Import ")],1),_c('span',{directives:[{name:"show",rawName:"v-show",value:(_vm.cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'),expression:"cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'"}],staticClass:"badge badge-warning mr-1",on:{"click":function($event){return _vm.verify_bulk_students(item)}}},[_c('user-check-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Verify ")],1),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'),expression:"cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'"}]},[_c('span',{staticClass:"d-block"},[_vm._v("Auto Verified")]),(item.verified_at)?_c('span',{staticClass:"d-block text-secondary",domProps:{"innerHTML":_vm._s(_vm.dDate(item.verified_at.created_at))}}):_vm._e()])])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no agent data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
+var AllApplicationvue_type_template_id_ed8edb90_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/AllApplication.vue?vue&type=template&id=e2a5b4c6&
+// CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/AllApplication.vue?vue&type=template&id=ed8edb90&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/AllApplication.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -116217,8 +116261,8 @@ var AllApplicationvue_type_template_id_e2a5b4c6_staticRenderFns = []
 
 var AllApplication_component = normalizeComponent(
   Gateway_AllApplicationvue_type_script_lang_js_,
-  AllApplicationvue_type_template_id_e2a5b4c6_render,
-  AllApplicationvue_type_template_id_e2a5b4c6_staticRenderFns,
+  AllApplicationvue_type_template_id_ed8edb90_render,
+  AllApplicationvue_type_template_id_ed8edb90_staticRenderFns,
   false,
   null,
   null,
@@ -116227,14 +116271,23 @@ var AllApplication_component = normalizeComponent(
 )
 
 /* harmony default export */ var AllApplication = (AllApplication_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/IntakeWiseAgentList.vue?vue&type=template&id=b3a9053e&
-var IntakeWiseAgentListvue_type_template_id_b3a9053e_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Gateway")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":"/gateway/all-application"}},[_vm._v("All Applications")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":("/gateway/intake-wise-agent-list/" + (_vm.$route.params.id))}},[_vm._v(_vm._s(_vm.info.intake.name))])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Intake wise Agents")])])])])])])]),_c('div',{staticClass:"card wait_me_list_data"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('p',[_c('strong',[_c('span',{staticClass:"h3",domProps:{"innerHTML":_vm._s(_vm.info.intake.name)}})]),_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(_vm.info.total_agents)}})])]),_c('div',{staticClass:"col-md-6  text-right"},[_c('b-dropdown',{staticClass:"mr-2",attrs:{"text":"Download","variant":"outline-primary"}},[_c('b-dropdown-item',{attrs:{"download":"","href":_vm.info.download_url}},[_vm._v(" Excel ")])],1),_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])],1)])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-4"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.agent_code),expression:"search.agent_code"}],staticClass:"form-control",attrs:{"type":"text","id":"agent_code","placeholder":"Banner code"},domProps:{"value":(_vm.search.agent_code)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "agent_code", $event.target.value)}}})]),_c('div',{staticClass:"col-md-4"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.agent_name),expression:"search.agent_name"}],staticClass:"form-control",attrs:{"type":"text","id":"agent_name","placeholder":"Agency name"},domProps:{"value":(_vm.search.agent_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "agent_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-4"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])]),_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_c('i',{attrs:{"data-feather":"search"}}),_vm._v(" Search")])])])])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_modal_activity_log},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_activity_log()}}},[_c('div',{staticClass:"card overflow-auto"},[_c('div',{staticClass:"card-header"},[_c('h4',{staticClass:"card-title"},[_vm._v("Active Log")])]),_c('div',{staticClass:"card-body"},[_c('ul',{staticClass:"timeline"},[_c('li',{staticClass:"timeline-item"},[_c('span',{staticClass:"timeline-point timeline-point-indicator"}),_c('div',{staticClass:"timeline-event"},[_c('div',{staticClass:"d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1"},[_c('h6',[_vm._v("Submission & Accepted Date")])]),_c('p',[_c('span',[_vm._v("5 Oct 2021")]),_vm._v(" / "),(_vm.activityItem.accepted_date)?_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(_vm.activityItem.accepted_date))}}):_vm._e()])])])])])])])],1)]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("List Ref")]),_c('th',[_vm._v("Business Name & Banner ID")]),_c('th',[_vm._v("Total Students")]),_c('th',{staticClass:"text-center"},[_vm._v("Auto Verified")]),_c('th',[_vm._v("Dispute")]),_c('th',[_vm._v("Projected Comm")]),_c('th',[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Account Manager'),expression:"'Account Manager'"}]},[_vm._v("AM")])]),_c('th')])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',{staticClass:"list-ref"},[_c('span',{staticClass:"d-block badge badge-light-info",domProps:{"innerHTML":_vm._s(item.list_code)},on:{"click":function($event){return _vm.gotoAgentWiseStudentListPage(item)}}}),_c('span',{},[_vm._v("12, 8, 1")])]),_c('td',{staticClass:"business-name-and-banner-id"},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s(item.agent_name)}}),_c('span',{domProps:{"innerHTML":_vm._s(item.agent_code)}})]),_c('td',{staticClass:"text-center total-students",domProps:{"innerHTML":_vm._s(item.student_total)}}),_c('td',{staticClass:"text-center auto-verified"},[_c('span',{domProps:{"innerHTML":_vm._s(item.verified_students)}}),_vm._v("/"),_c('span',{domProps:{"innerHTML":_vm._s(item.unverified_students)}})]),_c('td',{staticClass:"text-center dispute",domProps:{"innerHTML":_vm._s(_vm.random_number())}}),_c('td',{staticClass:"projected-comm"},[_vm._v(" £"),_c('span',{domProps:{"innerHTML":_vm._s(_vm.random_number(15000))}})]),_c('td',{staticClass:"account-manager"},[(item.agent_company)?_c('div',[(item.agent_company.account_manager)?_c('div',[_c('span')]):_vm._e()]):_vm._e(),(item.agent_company)?_c('div',{staticClass:"d-flex"},[(item.agent_company.account_manager)?_c('div',{staticClass:"avatar-wrapper align-center"},[_c('div',{staticClass:"avatar bg-light-primary mr-1"},[_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name),expression:"item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name"}],staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name))}})])]):_c('router-link',{staticClass:"d-flex",attrs:{"to":"/settings/agent-account-managers"}},[_c('div',{staticClass:"avatar-wrapper align-center"},[_c('div',{staticClass:"avatar bg-light-warning mr-1"},[_c('small',{staticClass:"avatar-content"},[_c('user-plus-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])])],1):_vm._e()]),_c('td',[_c('eye-icon',{staticClass:"custom-class ml-1 text-info",attrs:{"size":"2x"},on:{"click":function($event){return _vm.showActiviyLog(item)}}})],1)])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"10"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no agent data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
-var IntakeWiseAgentListvue_type_template_id_b3a9053e_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/IntakeWiseAgentList.vue?vue&type=template&id=692d89e4&
+var IntakeWiseAgentListvue_type_template_id_692d89e4_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Gateway")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":"/gateway/all-application"}},[_vm._v("All Applications")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":("/gateway/intake-wise-agent-list/" + (_vm.$route.params.id))}},[_vm._v(_vm._s(_vm.info.intake.name))])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Intake wise Agents")])])])])])])]),(_vm.is_intake_within_deadline())?_c('div',{staticClass:"card wait_me_list_data"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('p',[_c('strong',[_c('span',{staticClass:"h3",domProps:{"innerHTML":_vm._s(_vm.info.intake.name)}})]),(_vm.cn(_vm.info, 'total_agents', null))?_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(_vm.info.total_agents)}}):_vm._e()])]),_c('div',{staticClass:"col-md-6  text-right"},[_c('b-dropdown',{staticClass:"mr-2",attrs:{"text":"Download","variant":"outline-primary"}},[_c('b-dropdown-item',{attrs:{"download":"","href":_vm.info.download_url}},[_vm._v(" Excel ")])],1),_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])],1)])]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"form-row mt-1 mb-2  pl-2 pr-2"},[_c('div',{staticClass:"col-md-4"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.agent_code),expression:"search.agent_code"}],staticClass:"form-control",attrs:{"type":"text","id":"agent_code","placeholder":"Banner code"},domProps:{"value":(_vm.search.agent_code)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "agent_code", $event.target.value)}}})]),_c('div',{staticClass:"col-md-4"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.agent_name),expression:"search.agent_name"}],staticClass:"form-control",attrs:{"type":"text","id":"agent_name","placeholder":"Agency name"},domProps:{"value":(_vm.search.agent_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "agent_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-4"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])]),_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_c('i',{attrs:{"data-feather":"search"}}),_vm._v(" Search")])])])])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_modal_activity_log},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_activity_log()}}},[_c('div',{staticClass:"card overflow-auto"},[_c('div',{staticClass:"card-header"},[_c('h4',{staticClass:"card-title"},[_vm._v("Active Log")])]),_c('div',{staticClass:"card-body"},[_c('ul',{staticClass:"timeline"},[_c('li',{staticClass:"timeline-item"},[_c('span',{staticClass:"timeline-point timeline-point-indicator"}),_c('div',{staticClass:"timeline-event"},[_c('div',{staticClass:"d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1"},[_c('h6',[_vm._v("Submission & Accepted Date")])]),_c('p',[_c('span',[_vm._v("5 Oct 2021")]),_vm._v(" / "),(_vm.activityItem.accepted_date)?_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(_vm.activityItem.accepted_date))}}):_vm._e()])])])])])])])],1)]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Account Manager'),expression:"'Account Manager'"}]},[_vm._v("AM")])]),_c('th',[_vm._v("SL")]),_c('th',[_vm._v("List Ref")]),_c('th',[_vm._v("Business Name & Banner ID")]),_c('th',[_vm._v("Total Students")]),_c('th',{staticClass:"text-center"},[_vm._v("Auto Verified")]),_c('th',[_vm._v("Dispute")]),_c('th',[_vm._v("Projected Comm")]),_c('th')])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{staticClass:"account-manager"},[(item.agent_company)?_c('div',[(item.agent_company.account_manager)?_c('div',[_c('span')]):_vm._e()]):_vm._e(),(item.agent_company)?_c('div',{staticClass:"d-flex"},[(item.agent_company.account_manager)?_c('div',{staticClass:"avatar-wrapper align-center"},[_c('div',{staticClass:"avatar bg-light-primary mr-1"},[_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name),expression:"item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name"}],staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name))}})])]):_c('router-link',{staticClass:"d-flex",attrs:{"to":"/settings/agent-account-managers"}},[_c('div',{staticClass:"avatar-wrapper align-center"},[_c('div',{staticClass:"avatar bg-light-warning mr-1"},[_c('small',{staticClass:"avatar-content"},[_c('user-plus-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])])],1):_vm._e()]),_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',{staticClass:"list-ref"},[_c('span',{staticClass:"d-block text-uclan",domProps:{"innerHTML":_vm._s(item.list_code)},on:{"click":function($event){return _vm.gotoAgentWiseStudentListPage(item)}}})]),_c('td',{staticClass:"business-name-and-banner-id"},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s(item.agent_name)}}),_c('span',{domProps:{"innerHTML":_vm._s(item.agent_code)}})]),_c('td',{staticClass:"text-center total-students",domProps:{"innerHTML":_vm._s(item.student_total)}}),_c('td',{staticClass:"text-center auto-verified"},[_c('span',{domProps:{"innerHTML":_vm._s(item.verified_students)}}),_vm._v("/"),_c('span',{domProps:{"innerHTML":_vm._s(item.unverified_students)}})]),_c('td',{staticClass:"text-center dispute"},[_vm._v("-")]),_c('td',{staticClass:"projected-comm"},[_vm._v(" £"),_c('span',{domProps:{"innerHTML":_vm._s(_vm.random_number(15000))}})]),_c('td',[_c('eye-icon',{staticClass:"custom-class ml-1 text-info",attrs:{"size":"2x"},on:{"click":function($event){return _vm.showActiviyLog(item)}}})],1)])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"10"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no agent data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])]):_c('div',{staticClass:"card wait_me_list_data"},[_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"alert alert-warning text-center m-1 p-1",attrs:{"role":"alert"}},[_vm._v(" Agents will be able to submit students from "),_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(_vm.info.intake.start_date))}}),_vm._v(". ")])])])])],1)}
+var IntakeWiseAgentListvue_type_template_id_692d89e4_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/IntakeWiseAgentList.vue?vue&type=template&id=b3a9053e&
+// CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/IntakeWiseAgentList.vue?vue&type=template&id=692d89e4&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/IntakeWiseAgentList.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -116704,6 +116757,23 @@ var IntakeWiseAgentListvue_type_template_id_b3a9053e_staticRenderFns = []
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/intake_wise_agent_list/'+hash_ids.encode(ref.info.intake.id, institute_id));
 
+        },
+        is_intake_within_deadline: function(){
+
+            var intake=this.info.intake;
+            var today=moment_default()();
+
+            if(intake.start_date && intake.end_date){
+
+                var start_date=moment_default()(intake.start_date);
+                var end_date=moment_default()(intake.end_date);
+
+                if(today.isBefore(end_date) && today.isAfter(start_date)){
+                    return true;
+                }else return false;
+
+            }else return true;
+
         }
     },
     computed: {
@@ -116746,8 +116816,8 @@ var IntakeWiseAgentListvue_type_template_id_b3a9053e_staticRenderFns = []
 
 var IntakeWiseAgentList_component = normalizeComponent(
   Gateway_IntakeWiseAgentListvue_type_script_lang_js_,
-  IntakeWiseAgentListvue_type_template_id_b3a9053e_render,
-  IntakeWiseAgentListvue_type_template_id_b3a9053e_staticRenderFns,
+  IntakeWiseAgentListvue_type_template_id_692d89e4_render,
+  IntakeWiseAgentListvue_type_template_id_692d89e4_staticRenderFns,
   false,
   null,
   null,
@@ -116756,12 +116826,12 @@ var IntakeWiseAgentList_component = normalizeComponent(
 )
 
 /* harmony default export */ var IntakeWiseAgentList = (IntakeWiseAgentList_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/AgentWiseStudentList.vue?vue&type=template&id=1d3057db&
-var AgentWiseStudentListvue_type_template_id_1d3057db_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Gateway")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":"/gateway/all-application"}},[_vm._v("All Applications")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":("/gateway/intake-wise-agent-list/" + (_vm.$route.params.id))}},[_vm._v(_vm._s(_vm.agentStudentListItem.list_code))])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Agent wise students")])])])])])])]),_c('div',{staticClass:"content-body"},[_c('section',{staticClass:"app-user-list"},[_c('section',{staticClass:"modern-horizontal-wizard"},[_c('div',{staticClass:"bs-stepper wizard-modern modern-wizard-example"},[_c('div',{staticClass:"bs-stepper-header"},[_c('div',{staticClass:"step",class:{ active: _vm.isActive('zero') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"true"},on:{"click":function($event){return _vm.setActive('zero')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("0")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("Enrolled List by Uni")])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('one') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"true"},on:{"click":function($event){return _vm.setActive('one')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("1")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("International Office "),_c('span',{staticClass:"badge badge-primary badge-pill"},[_vm._v("8 / 16")])])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('two') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"false"},on:{"click":function($event){return _vm.setActive('two')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("2")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("Finance Office "),_c('span',{staticClass:"badge badge-primary badge-pill"},[_vm._v("4 / 8")])])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('three') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"false"},on:{"click":function($event){return _vm.setActive('three')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("3")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v(" Confirmed List "),_c('span',{staticClass:"badge badge-primary badge-pill"},[_vm._v("3 / 4")])])])])])]),_c('div',{staticClass:"bs-stepper-content"},[_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('zero') },attrs:{"id":"bulk-student"}},[_c('div',{staticClass:"card wait_me_verified_list_data"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Enrolled List by Uni List")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',{attrs:{"width":"75px"}},[_vm._v("#")]),_c('th',[_vm._v("Agent Ref.")]),_c('th',[_vm._v("Student Name")]),_c('th',[_vm._v("Intake")]),_c('th',[_vm._v("University")]),_c('th',[_vm._v("University Ref.")]),_c('th',[_vm._v("Start Date")]),_c('th',[_vm._v("Added By")])])]),(_vm.bulkStudentListData.length > 0)?_c('tbody',_vm._l((_vm.bulkStudentListData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',{domProps:{"innerHTML":_vm._s(item.agent_ref_no)}}),_c('td',{domProps:{"innerHTML":_vm._s(item.first_name + ' ' + item.last_name)}}),_c('td',{domProps:{"innerHTML":_vm._s(item.intake.name)}}),_c('td',{domProps:{"innerHTML":_vm._s(item.university.name)}}),_c('td',{domProps:{"innerHTML":_vm._s(item.uni_ref_no)}}),_c('td',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.start_date))}}),_c('td',{domProps:{"innerHTML":_vm._s(item.added_by.name)}})])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.paginationVerified.perPage,"total-rows":_vm.paginationVerified.totalRows},on:{"input":_vm.searcVerifiedBulkStudenthData},model:{value:(_vm.paginationVerified.currentPage),callback:function ($$v) {_vm.$set(_vm.paginationVerified, "currentPage", $$v)},expression:"paginationVerified.currentPage"}})],1)])])]),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('one') },attrs:{"id":"international-office"}},[_c('div',{staticClass:"col-md-12 d-flex content-header"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-5"},[_c('h6',{staticClass:"float-left mb-0",staticStyle:{"display":"block"}},[_vm._v("International Education Counseling Center ")])]),_c('span',{staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-2"},[_c('span',{staticClass:"badge badge-pill badge-light-secondary",staticStyle:{"color":"#615a5a","font-size":"15px"}},[_vm._v(" "+_vm._s(_vm.agentStudentListItem.list_code)+" ")])]),_c('span',{staticClass:"ml-2",staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-6",staticStyle:{"margin-top":"-24px"}},[_c('span',{staticClass:"ml-1"},[_c('select',{staticClass:"select2 form-control task-assigned",attrs:{"id":"task-assigned12","name":"task-assigned"}},[_c('option',{attrs:{"value":"Phill Buffer","selected":""}},[_vm._v(" Phill Buffer ")]),_c('option',{attrs:{"value":"Chandler Bing"}},[_vm._v(" Chandler Bing ")]),_c('option',{attrs:{"value":"Ross Geller"}},[_vm._v(" Ross Geller ")]),_c('option',{attrs:{"value":"Monica Geller"}},[_vm._v(" Monica Geller ")]),_c('option',{attrs:{"value":"Joey Tribbiani"}},[_vm._v(" Joey Tribbiani ")]),_c('option',{attrs:{"value":"Rachel Green"}},[_vm._v(" Rachel Green ")])])])])]),_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-2"}),_c('div',{staticClass:"col-md-10"},[_c('button',{staticClass:"btn btn-primary waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-outline-success waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_vm._v("Save ")]),_c('button',{staticClass:"btn btn-success float-right waves-effect confirm-approved",staticStyle:{"margin-right":"-42px"},attrs:{"type":"button"}},[_vm._v(" Send list to finance office")])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"d-flex align-items-center col-actions float-right mb-1",staticStyle:{"margin-top":"35px"}},[_c('button',{directives:[{name:"show",rawName:"v-show",value:(_vm.sendStudentButtonShow),expression:"sendStudentButtonShow"}],staticClass:"btn btn-info waves-effect waves-float waves-light mr-1",on:{"click":function($event){return _vm.submit_to_finance_office()}}},[_c('i',{attrs:{"data-feather":"send"}}),_vm._v(" Send to Finance Office ")]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":" Add a remarks"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"message-square"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":"Send an email"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"mail"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"href":"","title":"Assign a task"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"check-square"}})])]),_c('table',{staticClass:"user-list-table table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',[_vm._v("#")]),_c('th',[_vm._v("Student Details")]),_c('th',{staticStyle:{"width":"5px"}},[_vm._v("COURSE Details")]),_c('th',{staticClass:"text-right"},[_vm._v("Fees/Comm")]),_c('th',[_vm._v("Agent")]),_c('th',[_vm._v("Student")]),_c('th',[_vm._v("IO.Status")]),_c('th',[_c('div',{staticClass:"custom-control custom-checkbox"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.student_approval_status.checked_all),expression:"form.student_approval_status.checked_all"}],staticClass:"custom-control-input",attrs:{"type":"checkbox","id":"check-all-bulk-student"},domProps:{"checked":Array.isArray(_vm.form.student_approval_status.checked_all)?_vm._i(_vm.form.student_approval_status.checked_all,null)>-1:(_vm.form.student_approval_status.checked_all)},on:{"change":[function($event){var $$a=_vm.form.student_approval_status.checked_all,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=null,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.student_approval_status, "checked_all", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.student_approval_status, "checked_all", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.student_approval_status, "checked_all", $$c)}},function($event){return _vm.check_all_student_approval_status(true)}]}}),_c('label',{staticClass:"custom-control-label",attrs:{"for":"check-all-bulk-student"}})])]),_c('th',[_vm._v("Actions")]),_c('th')])]),(_vm.agentStudentListData.length > 0)?_c('tbody',_vm._l((_vm.agentStudentListData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',[_c('div',{staticClass:"d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{staticClass:"avatar mr-1"},[_c('b-avatar',{attrs:{"variant":"primary","text":_vm.avatarText(item.student_name)}})],1)]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate",attrs:{"href":""}},[_c('span',{staticClass:"font-weight-bold",staticStyle:{"font-size":"12px"},domProps:{"innerHTML":_vm._s(item.student_name)}},[_c('svg',{staticClass:"feather feather-check",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"20 6 9 17 4 12"}})])])]),_c('small',{staticClass:"emp_post text-info",domProps:{"innerHTML":_vm._s(_vm.dDate(item.student_dob))}}),_c('span',{staticClass:"text-truncate align-middle cursor-pointer"},[_c('small',{staticClass:"emp_post text-muted"},[_c('span',{staticClass:"badge badge-pill badge-light-success",staticStyle:{"font-size":"10px"}},[_vm._v(_vm._s(_vm.agentStudentListItem.list_code))])]),_vm._v("★ "),_c('small',{staticClass:"emp_post text-muted",staticStyle:{"font-size":"11px"}},[_c('span',{},[_vm._v("Sponsored")])])])])])]),_c('td',[_c('span',{staticClass:"text-truncate align-middle cursor-pointer",staticStyle:{"font-size":"13px"}},[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.subject),expression:"item.subject"}],domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('br'),_c('small',{staticClass:"emp_post text-muted",domProps:{"innerHTML":_vm._s(item.course_level.name)}},[_vm._v(" ★ "),_c('span',{staticClass:"badge badge-pill badge-light-primary mr-1"},[_vm._v("July 2022")])])]),_c('td',[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + item.student_fees)}}),_c('br'),_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + item.student_commission)}}),_c('br')]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.agent_company.name)}})]),_c('td'),_c('td'),_c('td',[(item.verified_at !== null)?_c('div',{staticClass:"custom-control custom-checkbox"},[(item.approval_status)?_c('div',[_c('span',{class:'badge badge-pill badge-light-' + item.approval_status.color,domProps:{"innerHTML":_vm._s(item.approval_status.name)}})]):_c('div',[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.student_approval_status.agent_student_ids),expression:"form.student_approval_status.agent_student_ids"}],staticClass:"custom-control-input",attrs:{"type":"checkbox","name":"approval_student_ids","id":'agent-student-checkbox-' + item.id},domProps:{"value":item.id,"checked":Array.isArray(_vm.form.student_approval_status.agent_student_ids)?_vm._i(_vm.form.student_approval_status.agent_student_ids,item.id)>-1:(_vm.form.student_approval_status.agent_student_ids)},on:{"change":[function($event){var $$a=_vm.form.student_approval_status.agent_student_ids,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=item.id,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$c)}},function($event){return _vm.check_all_student_approval_status()}]}}),_c('label',{staticClass:"custom-control-label",attrs:{"for":'agent-student-checkbox-' + item.id}})])]):_vm._e()]),_c('td',[_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Write message"}},[_c('message-square-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Send message"}},[_c('send-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Send message"}},[_c('check-square-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Activity log"}},[_c('svg',{staticClass:"feather feather-file-text font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('path',{attrs:{"d":"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}}),_c('polyline',{attrs:{"points":"14 2 14 8 20 8"}}),_c('line',{attrs:{"x1":"16","y1":"13","x2":"8","y2":"13"}}),_c('line',{attrs:{"x1":"16","y1":"17","x2":"8","y2":"17"}}),_c('polyline',{attrs:{"points":"10 9 9 9 8 9"}})])])]),_c('td',[(item.verified_at !== null)?_c('check-circle-icon',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Verified'),expression:"'Verified'"}],staticClass:"text-success",attrs:{"size":"2x"}}):_vm._e()],1)])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])]),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('two') },attrs:{"id":"finance-office"}},[_c('div',{staticClass:"col-md-12 d-flex content-header"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-5"},[_c('h6',{staticClass:"float-left mb-0",staticStyle:{"display":"block"}},[_vm._v("International Education Counseling Center ")])]),_c('span',{staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-2"},[_c('span',{staticClass:"badge badge-pill badge-light-secondary",staticStyle:{"color":"#615a5a","font-size":"15px"}},[_vm._v(" "+_vm._s(_vm.agentStudentListItem.list_code)+" ")])]),_c('span',{staticClass:"ml-2",staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-6",staticStyle:{"margin-top":"-24px"}},[_c('span',{staticClass:"ml-1"},[_c('select',{staticClass:"select2 form-control task-assigned",attrs:{"id":"task-assigned2","name":"task-assigned"}},[_c('option',{attrs:{"value":"Phill Buffer","selected":""}},[_vm._v(" Shah Rakibur Rahman ")]),_c('option',{attrs:{"value":"Chandler Bing"}},[_vm._v(" Chandler Bing ")]),_c('option',{attrs:{"value":"Ross Geller"}},[_vm._v(" Ross Geller ")]),_c('option',{attrs:{"value":"Monica Geller"}},[_vm._v(" Monica Geller ")]),_c('option',{attrs:{"value":"Joey Tribbiani"}},[_vm._v(" Joey Tribbiani ")]),_c('option',{attrs:{"value":"Rachel Green"}},[_vm._v(" Rachel Green ")])])])])]),_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-2"}),_c('div',{staticClass:"col-md-10"},[_c('button',{staticClass:"btn btn-primary waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-outline-success waves-effect",staticStyle:{"margin-left":"2%"},attrs:{"type":"button"}},[_vm._v(" Save")]),_c('button',{staticClass:"btn btn-success float-right waves-effect confirm-approved",staticStyle:{"margin-right":"15px"},attrs:{"type":"button"}},[_vm._v(" Send list for Review")])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"d-flex align-items-center col-actions float-right",staticStyle:{"margin-top":"35px"}},[_c('button',{staticClass:"mr-1 btn btn-outline-primary waves-effect",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"upload","title":" Upload Payment Data"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":" Add a remarks"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"message-square"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":"Send an email"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"mail"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"href":"","title":"Assign a task"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"check-square"}})])]),_c('table',{staticClass:"finance-ofice-list-table table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',[_vm._v("#")]),_c('th',[_vm._v("Student Details")]),_c('th',[_vm._v("COURSE Details")]),_c('th',[_vm._v("Fund")]),_c('th',[_vm._v(" Paid/Fees ")]),_c('th',[_vm._v("Payment")]),_c('th',[_vm._v("IO. Status")]),_c('th',[_vm._v("Actions")]),_c('th')])])])])])]),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('three') },attrs:{"id":"admin-step"}},[_c('div',{staticClass:"col-md-12 d-flex content-header"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-5"},[_c('h6',{staticClass:"float-left mb-0",staticStyle:{"display":"block"}},[_vm._v("International Education Counseling Center ")])]),_c('span',{staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-2"},[_c('span',{staticClass:"badge badge-pill badge-light-secondary",staticStyle:{"color":"#615a5a","font-size":"15px"}},[_vm._v(" "+_vm._s(_vm.agentStudentListItem.list_code)+" ")])]),_c('span',{staticClass:"ml-2",staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-6",staticStyle:{"margin-top":"-24px"}},[_c('span',{staticClass:"ml-1"},[_c('select',{staticClass:"select2 form-control task-assigned",attrs:{"id":"task-assigned3","name":"task-assigned"}},[_c('option',{attrs:{"value":"Phill Buffer","selected":""}},[_vm._v(" Anisur Rahman ")]),_c('option',{attrs:{"value":"Chandler Bing"}},[_vm._v(" Chandler Bing ")]),_c('option',{attrs:{"value":"Ross Geller"}},[_vm._v(" Ross Geller ")]),_c('option',{attrs:{"value":"Monica Geller"}},[_vm._v(" Monica Geller ")]),_c('option',{attrs:{"value":"Joey Tribbiani"}},[_vm._v(" Joey Tribbiani ")]),_c('option',{attrs:{"value":"Rachel Green"}},[_vm._v(" Rachel Green ")])])])])]),_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-2"}),_c('div',{staticClass:"col-md-10"},[_c('button',{staticClass:"btn btn-primary waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-outline-success waves-effect",staticStyle:{"margin-left":"3%"},attrs:{"type":"button"}},[_vm._v("Save ")]),_c('a',{staticClass:"btn btn-success float-right waves-effect",staticStyle:{"margin-right":"-58px"},attrs:{"href":"#"}},[_vm._v(" Send confirmed list to Agent")])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"d-flex align-items-center col-actions float-right",staticStyle:{"margin-top":"35px"}},[_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":" Add a remarks"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"message-square"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":"Send an email"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"mail"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"href":"","title":"Assign a task"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"check-square"}})])]),_c('table',{staticClass:"approved-review-list-table table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',[_vm._v("#")]),_c('th',[_vm._v("Student Details")]),_c('th',[_vm._v("COURSE Details")]),_c('th',[_vm._v("Status")]),_c('th',[_vm._v("Fees/Comm ")]),_c('th',[_vm._v("Approved")]),_c('th')])])])])])])])])])])])])],1)}
-var AgentWiseStudentListvue_type_template_id_1d3057db_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Gateway/AgentWiseStudentList.vue?vue&type=template&id=0276e3fa&
+var AgentWiseStudentListvue_type_template_id_0276e3fa_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Gateway")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":"/gateway/all-application"}},[_vm._v("All Applications")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_c('router-link',{attrs:{"to":("/gateway/intake-wise-agent-list/" + (_vm.$route.params.id))}},[_vm._v(_vm._s(_vm.agentStudentListItem.list_code))])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Agent wise students")])])])])])])]),_c('div',{staticClass:"content-body"},[_c('section',{staticClass:"app-user-list"},[_c('section',{staticClass:"modern-horizontal-wizard"},[_c('div',{staticClass:"bs-stepper wizard-modern modern-wizard-example"},[_c('div',{staticClass:"bs-stepper-header"},[_c('div',{staticClass:"step",class:{ active: _vm.isActive('zero') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"true"},on:{"click":function($event){return _vm.setActive('zero')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("0")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("Enrolled List by Uni")])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('one') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"true"},on:{"click":function($event){return _vm.setActive('one')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("1")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("International Office "),_c('span',{staticClass:"badge badge-primary badge-pill"},[_vm._v("8 / 16")])])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('two') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"false"},on:{"click":function($event){return _vm.setActive('two')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("2")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("Finance Office "),_c('span',{staticClass:"badge badge-primary badge-pill"},[_vm._v("4 / 8")])])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('three') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"false"},on:{"click":function($event){return _vm.setActive('three')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("3")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v(" Confirmed List "),_c('span',{staticClass:"badge badge-primary badge-pill"},[_vm._v("3 / 4")])])])])])]),_c('div',{staticClass:"bs-stepper-content"},[_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('zero') },attrs:{"id":"bulk-student"}},[_c('div',{staticClass:"card wait_me_verified_list_data"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Enrolled List by Uni List")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',{attrs:{"width":"75px"}},[_vm._v("#")]),_c('th',[_vm._v("Agent Ref.")]),_c('th',[_vm._v("Student Name")]),_c('th',[_vm._v("Intake")]),_c('th',[_vm._v("University Ref.")]),_c('th',[_vm._v("Start Date")]),_c('th',[_vm._v("Added By")])])]),(_vm.bulkStudentListData.length > 0)?_c('tbody',_vm._l((_vm.bulkStudentListData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',{domProps:{"innerHTML":_vm._s(item.agent_ref_no)}}),_c('td',{domProps:{"innerHTML":_vm._s(item.first_name + ' ' + item.last_name)}}),_c('td',[(item.intake)?_c('span',{domProps:{"innerHTML":_vm._s(item.intake.name)}}):_vm._e()]),_c('td',{domProps:{"innerHTML":_vm._s(item.uni_ref_no)}}),_c('td',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.start_date))}}),_c('td',[(item.added_by)?_c('span',{domProps:{"innerHTML":_vm._s(item.added_by.name)}}):_vm._e()])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.paginationVerified.perPage,"total-rows":_vm.paginationVerified.totalRows},on:{"input":_vm.searcVerifiedBulkStudenthData},model:{value:(_vm.paginationVerified.currentPage),callback:function ($$v) {_vm.$set(_vm.paginationVerified, "currentPage", $$v)},expression:"paginationVerified.currentPage"}})],1)])])]),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('one') },attrs:{"id":"international-office"}},[_c('div',{staticClass:"col-md-12 d-flex content-header pt-2 pb-1"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-5"},[_c('h5',{staticClass:"float-left mb-0",staticStyle:{"display":"block"}},[_vm._v(" Agent Name: SAMS Pay ")])]),_c('span',{staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-2"},[_c('span',{staticClass:"badge badge-pill badge-light-secondary",staticStyle:{"color":"#615a5a","font-size":"15px"}},[_vm._v(" "+_vm._s(_vm.agentStudentListItem.list_code)+" ")])]),_c('span',{staticClass:"ml-2",staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-6",staticStyle:{"margin-top":"-24px"}},[_c('span',{staticClass:"ml-1"},[_c('select',{staticClass:"select2 form-control task-assigned",attrs:{"id":"task-assigned12","name":"task-assigned"}},[_c('option',{attrs:{"value":"Phill Buffer","selected":""}},[_vm._v(" Phill Buffer ")]),_c('option',{attrs:{"value":"Chandler Bing"}},[_vm._v(" Chandler Bing ")]),_c('option',{attrs:{"value":"Ross Geller"}},[_vm._v(" Ross Geller ")]),_c('option',{attrs:{"value":"Monica Geller"}},[_vm._v(" Monica Geller ")]),_c('option',{attrs:{"value":"Joey Tribbiani"}},[_vm._v(" Joey Tribbiani ")]),_c('option',{attrs:{"value":"Rachel Green"}},[_vm._v(" Rachel Green ")])])])])]),_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-2"}),_c('div',{staticClass:"col-md-10"},[_c('button',{staticClass:"btn btn-primary waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-outline-success waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_vm._v("Save ")]),_c('button',{staticClass:"btn btn-success float-right waves-effect confirm-approved",staticStyle:{"margin-right":"-42px"},attrs:{"type":"button"}},[_vm._v(" Send list to finance office")])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"d-flex align-items-center col-actions float-right mb-1",staticStyle:{"margin-top":"15px"}},[_c('button',{directives:[{name:"show",rawName:"v-show",value:(_vm.sendStudentButtonShow),expression:"sendStudentButtonShow"}],staticClass:"btn btn-info waves-effect waves-float waves-light mr-1",on:{"click":function($event){return _vm.submit_to_finance_office()}}},[_c('i',{attrs:{"data-feather":"send"}}),_vm._v(" Send to Finance Office ")]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":" Add a remarks"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"message-square"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":"Send an email"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"mail"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"href":"","title":"Assign a task"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"check-square"}})])]),_c('table',{staticClass:"user-list-table table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',[_vm._v("#")]),_c('th',[_vm._v("Student Details")]),_c('th',{staticStyle:{"width":"5px"}},[_vm._v("COURSE Details")]),_c('th',{staticClass:"text-right"},[_vm._v("Fees/Comm")]),_c('th',[_vm._v("Agent")]),_c('th',[_vm._v("Student")]),_c('th',[_vm._v("IO.Status")]),_c('th',[_c('div',{staticClass:"custom-control custom-checkbox"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.student_approval_status.checked_all),expression:"form.student_approval_status.checked_all"}],staticClass:"custom-control-input",attrs:{"type":"checkbox","id":"check-all-bulk-student"},domProps:{"checked":Array.isArray(_vm.form.student_approval_status.checked_all)?_vm._i(_vm.form.student_approval_status.checked_all,null)>-1:(_vm.form.student_approval_status.checked_all)},on:{"change":[function($event){var $$a=_vm.form.student_approval_status.checked_all,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=null,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.student_approval_status, "checked_all", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.student_approval_status, "checked_all", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.student_approval_status, "checked_all", $$c)}},function($event){return _vm.check_all_student_approval_status(true)}]}}),_c('label',{staticClass:"custom-control-label",attrs:{"for":"check-all-bulk-student"}})])]),_c('th',[_vm._v("Actions")]),_c('th')])]),(_vm.agentStudentListData.length > 0)?_c('tbody',_vm._l((_vm.agentStudentListData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',[_c('div',{staticClass:"d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{staticClass:"avatar mr-1"},[_c('b-avatar',{attrs:{"variant":"primary","text":_vm.avatarText(item.student_name)}})],1)]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate",attrs:{"href":""}},[_c('span',{staticClass:"font-weight-bold",staticStyle:{"font-size":"12px"},domProps:{"innerHTML":_vm._s(item.student_name)}},[_c('svg',{staticClass:"feather feather-check",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"20 6 9 17 4 12"}})])])]),_c('small',{staticClass:"emp_post text-info",domProps:{"innerHTML":_vm._s(_vm.dDate(item.student_dob))}}),_c('span',{staticClass:"text-truncate align-middle cursor-pointer"},[_c('small',{staticClass:"emp_post text-muted"},[_c('span',{staticClass:"badge badge-pill badge-light-success",staticStyle:{"font-size":"10px"}},[_vm._v(_vm._s(_vm.agentStudentListItem.list_code))])]),_vm._v("★ "),_c('small',{staticClass:"emp_post text-muted",staticStyle:{"font-size":"11px"}},[_c('span',{},[_vm._v("Sponsored")])])])])])]),_c('td',[_c('span',{staticClass:"text-truncate align-middle cursor-pointer",staticStyle:{"font-size":"13px"}},[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.subject),expression:"item.subject"}],domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('br'),_c('small',{staticClass:"emp_post text-muted",domProps:{"innerHTML":_vm._s(_vm.cn(item, 'course_level.name', '-'))}},[_vm._v(" ★ "),_c('span',{staticClass:"badge badge-pill badge-light-primary mr-1"},[_vm._v("July 2022")])])]),_c('td',[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + item.tuition_fee)}}),_c('br'),_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + _vm.random_number(1000)+' &#9733; ' + _vm.random_number())}}),_c('br')]),_c('td',[_c('b-dropdown',{attrs:{"size":"sm","text":"Confirmed","variant":"outline-success"}},[_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Confirmed")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Dispute")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Not Tagged")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Visa Only")])])],1)],1),_c('td',[_c('b-dropdown',{attrs:{"size":"sm","text":"Enrolled","variant":"outline-warning"}},[_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Enrolled")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Started Online")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Withdrawn")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Not Arrived")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Visa refused")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Not Attending")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Waiting for Visa")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Others")])])],1)],1),_c('td',[_c('b-dropdown',{attrs:{"size":"sm","text":"New","variant":"outline-secondary "}},[_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("New")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("On Hold")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Completed")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Working")])])],1)],1),_c('td',[(item.verified_at !== null)?_c('div',{staticClass:"custom-control custom-checkbox"},[(item.approval_status)?_c('div',[_c('span',{class:'badge badge-pill badge-light-' + item.approval_status.color,domProps:{"innerHTML":_vm._s(item.approval_status.name)}})]):_c('div',[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.student_approval_status.agent_student_ids),expression:"form.student_approval_status.agent_student_ids"}],staticClass:"custom-control-input",attrs:{"type":"checkbox","name":"approval_student_ids","id":'agent-student-checkbox-' + item.id},domProps:{"value":item.id,"checked":Array.isArray(_vm.form.student_approval_status.agent_student_ids)?_vm._i(_vm.form.student_approval_status.agent_student_ids,item.id)>-1:(_vm.form.student_approval_status.agent_student_ids)},on:{"change":[function($event){var $$a=_vm.form.student_approval_status.agent_student_ids,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=item.id,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$c)}},function($event){return _vm.check_all_student_approval_status()}]}}),_c('label',{staticClass:"custom-control-label",attrs:{"for":'agent-student-checkbox-' + item.id}})])]):_vm._e()]),_c('td',[_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Write message"}},[_c('message-square-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Send message"}},[_c('send-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Send message"}},[_c('check-square-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Activity log"}},[_c('svg',{staticClass:"feather feather-file-text font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('path',{attrs:{"d":"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}}),_c('polyline',{attrs:{"points":"14 2 14 8 20 8"}}),_c('line',{attrs:{"x1":"16","y1":"13","x2":"8","y2":"13"}}),_c('line',{attrs:{"x1":"16","y1":"17","x2":"8","y2":"17"}}),_c('polyline',{attrs:{"points":"10 9 9 9 8 9"}})])])]),_c('td',[(item.verified_at !== null)?_c('check-circle-icon',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Verified'),expression:"'Verified'"}],staticClass:"text-success",attrs:{"size":"2x"}}):_vm._e()],1)])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])]),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('two') },attrs:{"id":"finance-office"}},[_c('div',{staticClass:"col-md-12 d-flex content-header  pt-2 pb-1"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-5"},[_c('h5',{staticClass:"float-left mb-0",staticStyle:{"display":"block"}},[_vm._v(" Agent Name: SAMS Pay ")])]),_c('span',{staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-2"},[_c('span',{staticClass:"badge badge-pill badge-light-secondary",staticStyle:{"color":"#615a5a","font-size":"15px"}},[_vm._v(" "+_vm._s(_vm.agentStudentListItem.list_code)+" ")])]),_c('span',{staticClass:"ml-2",staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-6",staticStyle:{"margin-top":"-24px"}},[_c('span',{staticClass:"ml-1"},[_c('select',{staticClass:"select2 form-control task-assigned",attrs:{"id":"task-assigned2","name":"task-assigned"}},[_c('option',{attrs:{"value":"Phill Buffer","selected":""}},[_vm._v(" Shah Rakibur Rahman ")]),_c('option',{attrs:{"value":"Chandler Bing"}},[_vm._v(" Chandler Bing ")]),_c('option',{attrs:{"value":"Ross Geller"}},[_vm._v(" Ross Geller ")]),_c('option',{attrs:{"value":"Monica Geller"}},[_vm._v(" Monica Geller ")]),_c('option',{attrs:{"value":"Joey Tribbiani"}},[_vm._v(" Joey Tribbiani ")]),_c('option',{attrs:{"value":"Rachel Green"}},[_vm._v(" Rachel Green ")])])])])]),_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-2"}),_c('div',{staticClass:"col-md-10"},[_c('button',{staticClass:"btn btn-primary waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-outline-success waves-effect",staticStyle:{"margin-left":"2%"},attrs:{"type":"button"}},[_vm._v(" Save")]),_c('button',{staticClass:"btn btn-success float-right waves-effect confirm-approved",staticStyle:{"margin-right":"15px"},attrs:{"type":"button"}},[_vm._v(" Send list for Review")])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"d-flex align-items-center col-actions float-right  mb-1",staticStyle:{"margin-top":"15px"}},[_c('button',{staticClass:"mr-1 btn btn-outline-primary waves-effect",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"upload","title":" Upload Payment Data"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":" Add a remarks"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"message-square"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":"Send an email"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"mail"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"href":"","title":"Assign a task"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"check-square"}})])]),_c('table',{staticClass:"user-list-table table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',[_vm._v("#")]),_c('th',[_vm._v("Student Details")]),_c('th',[_vm._v("COURSE Details")]),_c('th',[_vm._v("Paid/Fees ")]),_c('th',[_vm._v("Payment")]),_c('th',[_vm._v("IO. Status")]),_c('th',[_vm._v("Actions")]),_c('th'),_c('th'),_c('th')])]),(_vm.agentStudentListData.length > 0)?_c('tbody',_vm._l((_vm.agentStudentListData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',[_c('div',{staticClass:"d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{staticClass:"avatar mr-1"},[_c('b-avatar',{attrs:{"variant":"primary","text":_vm.avatarText(item.student_name)}})],1)]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate",attrs:{"href":""}},[_c('span',{staticClass:"font-weight-bold",staticStyle:{"font-size":"12px"},domProps:{"innerHTML":_vm._s(item.student_name)}},[_c('svg',{staticClass:"feather feather-check",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"20 6 9 17 4 12"}})])])]),_c('small',{staticClass:"emp_post text-info",domProps:{"innerHTML":_vm._s(_vm.dDate(item.student_dob))}}),_c('span',{staticClass:"text-truncate align-middle cursor-pointer"},[_c('small',{staticClass:"emp_post text-muted"},[_c('span',{staticClass:"badge badge-pill badge-light-success",staticStyle:{"font-size":"10px"}},[_vm._v(_vm._s(_vm.agentStudentListItem.list_code))])]),_vm._v("★ "),_c('small',{staticClass:"emp_post text-muted",staticStyle:{"font-size":"11px"}},[_c('span',{},[_vm._v("Sponsored")])])])])])]),_c('td',[_c('span',{staticClass:"text-truncate align-middle cursor-pointer",staticStyle:{"font-size":"13px"}},[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.subject),expression:"item.subject"}],domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('br'),(item.course_level)?_c('small',{staticClass:"emp_post text-muted",domProps:{"innerHTML":_vm._s(item.course_level.name)}},[_vm._v(" ★ "),_c('span',{staticClass:"badge badge-pill badge-light-primary mr-1"},[_vm._v("July 2022")])]):_vm._e()]),_c('td',[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + item.tuition_fee)}}),_c('br'),_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + _vm.random_number(1000)+' &#9733; ' + _vm.random_number())}}),_c('br')]),_c('td',[_c('b-dropdown',{attrs:{"size":"sm","text":"Partially Paid","variant":"outline-info"}},[_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Partially Paid")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Waiting for payment")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Full Paid")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Due")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Waiting for confirmation")])])],1)],1),_c('td',[_c('b-dropdown',{attrs:{"size":"sm","text":"New","variant":"outline-secondary"}},[_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("New")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("On Hold")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Completed")])]),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"}},[_c('span',[_vm._v("Working")])])],1)],1),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('span',{staticClass:"badge badge-light-success",staticStyle:{"font-size":"11px"}},[_vm._v("Approved")])])]),_c('td',[(item.verified_at !== null)?_c('div',{staticClass:"custom-control custom-checkbox"},[(item.approval_status)?_c('div',[_c('span',{class:'badge badge-pill badge-light-' + item.approval_status.color,domProps:{"innerHTML":_vm._s(item.approval_status.name)}})]):_c('div',[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.student_approval_status.agent_student_ids),expression:"form.student_approval_status.agent_student_ids"}],staticClass:"custom-control-input",attrs:{"type":"checkbox","name":"approval_student_ids","id":'agent-student-checkbox-' + item.id},domProps:{"value":item.id,"checked":Array.isArray(_vm.form.student_approval_status.agent_student_ids)?_vm._i(_vm.form.student_approval_status.agent_student_ids,item.id)>-1:(_vm.form.student_approval_status.agent_student_ids)},on:{"change":[function($event){var $$a=_vm.form.student_approval_status.agent_student_ids,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=item.id,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.student_approval_status, "agent_student_ids", $$c)}},function($event){return _vm.check_all_student_approval_status()}]}}),_c('label',{staticClass:"custom-control-label",attrs:{"for":'agent-student-checkbox-' + item.id}})])]):_vm._e()]),_c('td',[_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Write message"}},[_c('message-square-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Send message"}},[_c('send-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Send message"}},[_c('check-square-icon',{staticClass:"custom-class",attrs:{"size":"3x"}})],1),_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Activity log"}},[_c('svg',{staticClass:"feather feather-file-text font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('path',{attrs:{"d":"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}}),_c('polyline',{attrs:{"points":"14 2 14 8 20 8"}}),_c('line',{attrs:{"x1":"16","y1":"13","x2":"8","y2":"13"}}),_c('line',{attrs:{"x1":"16","y1":"17","x2":"8","y2":"17"}}),_c('polyline',{attrs:{"points":"10 9 9 9 8 9"}})])])]),_c('td',[(item.verified_at !== null)?_c('check-circle-icon',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Verified'),expression:"'Verified'"}],staticClass:"text-success",attrs:{"size":"2x"}}):_vm._e()],1)])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])]),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('three') },attrs:{"id":"admin-step"}},[_c('div',{staticClass:"col-md-12 d-flex content-header  pt-2 pb-1"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-5"},[_c('h5',{staticClass:"float-left mb-0",staticStyle:{"display":"block"}},[_vm._v(" Agent Name: SAMS Pay ")])]),_c('span',{staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-2"},[_c('span',{staticClass:"badge badge-pill badge-light-secondary",staticStyle:{"color":"#615a5a","font-size":"15px"}},[_vm._v(" "+_vm._s(_vm.agentStudentListItem.list_code)+" ")])]),_c('span',{staticClass:"ml-2",staticStyle:{"border-left":"1px solid rgba(0,0,0,.2)","height":"25px"}}),_c('div',{staticClass:"col-md-6",staticStyle:{"margin-top":"-24px"}},[_c('span',{staticClass:"ml-1"},[_c('select',{staticClass:"select2 form-control task-assigned",attrs:{"id":"task-assigned3","name":"task-assigned"}},[_c('option',{attrs:{"value":"Phill Buffer","selected":""}},[_vm._v(" Anisur Rahman ")]),_c('option',{attrs:{"value":"Chandler Bing"}},[_vm._v(" Chandler Bing ")]),_c('option',{attrs:{"value":"Ross Geller"}},[_vm._v(" Ross Geller ")]),_c('option',{attrs:{"value":"Monica Geller"}},[_vm._v(" Monica Geller ")]),_c('option',{attrs:{"value":"Joey Tribbiani"}},[_vm._v(" Joey Tribbiani ")]),_c('option',{attrs:{"value":"Rachel Green"}},[_vm._v(" Rachel Green ")])])])])]),_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-2"}),_c('div',{staticClass:"col-md-10"},[_c('button',{staticClass:"btn btn-primary waves-effect",staticStyle:{"margin-left":"4%"},attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-outline-success waves-effect",staticStyle:{"margin-left":"3%"},attrs:{"type":"button"}},[_vm._v("Save ")]),_c('a',{staticClass:"btn btn-success float-right waves-effect",staticStyle:{"margin-right":"-21px"},attrs:{"href":"#"}},[_vm._v(" Send confirmed list to Agent")])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"d-flex align-items-center col-actions float-right  mb-1",staticStyle:{"margin-top":"15px"}},[_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":" Add a remarks"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"message-square"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"title":"Send an email"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"mail"}})]),_c('span',{staticClass:"mr-1 font-medium-2",attrs:{"href":"","title":"Assign a task"}},[_c('span',{staticStyle:{"height":"18px","width":"18px"},attrs:{"data-feather":"check-square"}})])]),_c('table',{staticClass:"user-list-table table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',[_vm._v("#")]),_c('th',[_vm._v("Student Details")]),_c('th',[_vm._v("COURSE Details")]),_c('th',[_vm._v("Status")]),_c('th',[_vm._v("Fees/Comm ")]),_c('th',[_c('div',{staticClass:"custom-control custom-checkbox"},[_c('input',{staticClass:"custom-control-input",attrs:{"type":"checkbox","value":"","id":"checkboxSelectAll"}}),_c('label',{staticClass:"custom-control-label",attrs:{"for":"checkboxSelectAll"}})])]),_c('th')])]),(_vm.agentStudentListData.length > 0)?_c('tbody',_vm._l((_vm.agentStudentListData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',[_c('div',{staticClass:"d-flex justify-content-left align-items-center"},[_c('div',{staticClass:"avatar-wrapper"},[_c('div',{staticClass:"avatar mr-1"},[_c('b-avatar',{attrs:{"variant":"primary","text":_vm.avatarText(item.student_name)}})],1)]),_c('div',{staticClass:"d-flex flex-column"},[_c('a',{staticClass:"user_name text-truncate",attrs:{"href":""}},[_c('span',{staticClass:"font-weight-bold",staticStyle:{"font-size":"12px"},domProps:{"innerHTML":_vm._s(item.student_name)}},[_c('svg',{staticClass:"feather feather-check",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"20 6 9 17 4 12"}})])])]),_c('small',{staticClass:"emp_post text-info",domProps:{"innerHTML":_vm._s(_vm.dDate(item.student_dob))}}),_c('span',{staticClass:"text-truncate align-middle cursor-pointer"},[_c('small',{staticClass:"emp_post text-muted"},[_c('span',{staticClass:"badge badge-pill badge-light-success",staticStyle:{"font-size":"10px"}},[_vm._v(_vm._s(_vm.agentStudentListItem.list_code))])]),_vm._v("★ "),_c('small',{staticClass:"emp_post text-muted",staticStyle:{"font-size":"11px"}},[_c('span',{},[_vm._v("Sponsored")])])])])])]),_c('td',[_c('span',{staticClass:"text-truncate align-middle cursor-pointer",staticStyle:{"font-size":"13px"}},[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.subject),expression:"item.subject"}],domProps:{"innerHTML":_vm._s(item.subject)}})]),_c('br'),(item.course_level)?_c('small',{staticClass:"emp_post text-muted",domProps:{"innerHTML":_vm._s(item.course_level.name)}},[_vm._v(" ★ "),_c('span',{staticClass:"badge badge-pill badge-light-primary mr-1"},[_vm._v("July 2022")])]):_vm._e()]),_c('td',[_c('div',{staticClass:"d-flex justify-content-left align-items-center"},[_c('span',{staticClass:"badge badge-light-success",attrs:{"data-toggle":"tooltip","data-html":"true","title":"","data-original-title":"<span>Confirmed<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>"}},[_vm._v("Confirmed")]),_c('span',{staticClass:"badge  badge-light-warning ml-1",attrs:{"data-toggle":"tooltip","data-html":"true","title":"","data-original-title":"<span>Not Arrived<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>"}},[_vm._v("Not Arrived")]),_c('span',{staticClass:"badge badge-light-success ml-1",attrs:{"data-toggle":"tooltip","data-html":"true","title":"","data-original-title":"<span>Full Paid<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>"}},[_vm._v("Full Paid")])])]),_c('td',[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + item.tuition_fee)}}),_c('br'),_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + _vm.random_number(1000)+' &#9733; ' + _vm.random_number())}}),_c('br')]),_c('td',[_c('div',{staticClass:"custom-control custom-checkbox"},[_c('input',{staticClass:"custom-control-input",attrs:{"type":"checkbox","value":"","id":"checkboxSelectAll"}}),_c('label',{staticClass:"custom-control-label",attrs:{"for":"checkboxSelectAll"}})])]),_c('td',[_c('span',{staticStyle:{"margin-right":"5px"},attrs:{"title":"Activity log"}},[_c('svg',{staticClass:"feather feather-file-text font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"24","height":"24","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('path',{attrs:{"d":"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}}),_c('polyline',{attrs:{"points":"14 2 14 8 20 8"}}),_c('line',{attrs:{"x1":"16","y1":"13","x2":"8","y2":"13"}}),_c('line',{attrs:{"x1":"16","y1":"17","x2":"8","y2":"17"}}),_c('polyline',{attrs:{"points":"10 9 9 9 8 9"}})])])])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no student data. ")])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])])])])])])],1)}
+var AgentWiseStudentListvue_type_template_id_0276e3fa_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/AgentWiseStudentList.vue?vue&type=template&id=1d3057db&
+// CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/AgentWiseStudentList.vue?vue&type=template&id=0276e3fa&
 
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/icons/helpers/icon-base.js
 function icon_base_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
@@ -119017,6 +119087,336 @@ var BAvatar = /*#__PURE__*/vue_runtime_esm["default"].extend({
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -119034,7 +119434,9 @@ var BAvatar = /*#__PURE__*/vue_runtime_esm["default"].extend({
         MainLayout: MainLayout,
         // BPagination, BAvatar, BDropdown, BDropdownItem,
         BPagination: BPagination, BAvatar: BAvatar,
-        MessageSquareIcon: MessageSquareIcon, SendIcon: SendIcon, CheckSquareIcon: CheckSquareIcon, CheckCircleIcon: CheckCircleIcon
+        MessageSquareIcon: MessageSquareIcon, SendIcon: SendIcon, CheckSquareIcon: CheckSquareIcon, CheckCircleIcon: CheckCircleIcon,
+        BDropdown: BDropdown,
+        BDropdownItem: BDropdownItem
     },
     data:()=>{
         return {
@@ -119063,6 +119465,11 @@ var BAvatar = /*#__PURE__*/vue_runtime_esm["default"].extend({
             selected: [],
             editItem: {},
             approvalStudentIds: [],
+            info:{
+                intake:{
+                    name: ''
+                }
+            }
         };
     },
     methods:{
@@ -119289,6 +119696,17 @@ var BAvatar = /*#__PURE__*/vue_runtime_esm["default"].extend({
                 this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
                 if (!this.intake_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }else{
+
+                    var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
+
+                    try{
+                        var intake_res= await jq.get(url, {intake_id: this.intake_id});
+                        ref.info.intake=intake_res.data.intake;
+                    }catch(err){
+                        console.log(err);
+                    }
+
                 }
             }
 
@@ -119436,7 +119854,11 @@ var BAvatar = /*#__PURE__*/vue_runtime_esm["default"].extend({
 
 // CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/AgentWiseStudentList.vue?vue&type=script&lang=js&
  /* harmony default export */ var Gateway_AgentWiseStudentListvue_type_script_lang_js_ = (AgentWiseStudentListvue_type_script_lang_js_); 
+// EXTERNAL MODULE: ./components/SamsPayUniversity/Gateway/AgentWiseStudentList.vue?vue&type=style&index=0&lang=css&
+var AgentWiseStudentListvue_type_style_index_0_lang_css_ = __webpack_require__("504a");
+
 // CONCATENATED MODULE: ./components/SamsPayUniversity/Gateway/AgentWiseStudentList.vue
+
 
 
 
@@ -119446,8 +119868,8 @@ var BAvatar = /*#__PURE__*/vue_runtime_esm["default"].extend({
 
 var AgentWiseStudentList_component = normalizeComponent(
   Gateway_AgentWiseStudentListvue_type_script_lang_js_,
-  AgentWiseStudentListvue_type_template_id_1d3057db_render,
-  AgentWiseStudentListvue_type_template_id_1d3057db_staticRenderFns,
+  AgentWiseStudentListvue_type_template_id_0276e3fa_render,
+  AgentWiseStudentListvue_type_template_id_0276e3fa_staticRenderFns,
   false,
   null,
   null,
@@ -120669,12 +121091,12 @@ var PasswordResetAfterLogin_component = normalizeComponent(
 )
 
 /* harmony default export */ var PasswordResetAfterLogin = (PasswordResetAfterLogin_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Settings/UserRole.vue?vue&type=template&id=560ad40c&
-var UserRolevue_type_template_id_560ad40c_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"user-role"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Settings")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("User Role")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("User Role")])]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New User Role ")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive user-role-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("User")]),_c('th',[_vm._v("Role")]),_c('th',{staticClass:"text-center",attrs:{"width":"205"}},[_vm._v("Action")])])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',[(item.user)?_c('span',{domProps:{"innerHTML":_vm._s(item.user.name)}}):_vm._e()]),_c('td',[(item.role)?_c('span',{domProps:{"innerHTML":_vm._s(item.role.role_name)}}):_vm._e()]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('td',{staticClass:"text-danger text-center",attrs:{"colspan":"8"}},[_vm._v("Data not found!")])])])])])])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_right_sidebar_form,"title":"Add New User Role"},on:{"toggle-sidebar":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('div',{staticClass:"card-body"},[(!_vm.form.user_role.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add User Role")]):_vm._e(),(_vm.form.user_role.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit User Role")]):_vm._e(),_c('div',{staticClass:"add_user_role_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"user_id"}},[_vm._v("User")]),_c('treeselect',{attrs:{"options":_vm.usersList,"placeholder":"Select user","id":"user_id","autocomplete":"off"},model:{value:(_vm.form.user_role.user_id),callback:function ($$v) {_vm.$set(_vm.form.user_role, "user_id", $$v)},expression:"form.user_role.user_id"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"role_id"}},[_vm._v("Role")]),_c('treeselect',{attrs:{"options":_vm.roleList,"placeholder":"Select role","id":"role_id","autocomplete":"off"},model:{value:(_vm.form.user_role.role_id),callback:function ($$v) {_vm.$set(_vm.form.user_role, "role_id", $$v)},expression:"form.user_role.role_id"}})],1),(!_vm.form.user_role.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.user_role.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e(),_c('button',{staticClass:"btn btn-outline-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.formClose()}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Close")],1)])])])],1)],1)}
-var UserRolevue_type_template_id_560ad40c_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Settings/UserRole.vue?vue&type=template&id=405407f4&
+var UserRolevue_type_template_id_405407f4_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"user-role"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Settings")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("User Role")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("User Role")])]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New User Role ")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive user-role-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("User")]),_c('th',[_vm._v("Role")]),_c('th',{staticClass:"text-center",attrs:{"width":"205"}},[_vm._v("Action")])])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',[(item.user)?_c('span',{domProps:{"innerHTML":_vm._s(item.user.name)}}):_vm._e()]),_c('td',[(item.role)?_c('span',{domProps:{"innerHTML":_vm._s(item.role.role_name)}}):_vm._e()]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('td',{staticClass:"text-danger text-center",attrs:{"colspan":"8"}},[_vm._v("Data not found!")])])])])])])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_right_sidebar_form,"title":"Add New User Role"},on:{"toggle-sidebar":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('div',{staticClass:"card-body"},[(!_vm.form.user_role.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add User Role")]):_vm._e(),(_vm.form.user_role.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit User Role")]):_vm._e(),_c('div',{staticClass:"add_user_role_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"user_id"}},[_vm._v("User")]),_c('treeselect',{attrs:{"options":_vm.usersList,"placeholder":"Select user","id":"user_id","autocomplete":"off"},model:{value:(_vm.form.user_role.user_id),callback:function ($$v) {_vm.$set(_vm.form.user_role, "user_id", $$v)},expression:"form.user_role.user_id"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"role_id"}},[_vm._v("Role")]),_c('treeselect',{attrs:{"options":_vm.roleList,"placeholder":"Select role","id":"role_id","autocomplete":"off"},model:{value:(_vm.form.user_role.role_id),callback:function ($$v) {_vm.$set(_vm.form.user_role, "role_id", $$v)},expression:"form.user_role.role_id"}})],1),(!_vm.form.user_role.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.user_role.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e(),_c('button',{staticClass:"btn btn-outline-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.formClose()}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Close")],1)])])])],1)],1)}
+var UserRolevue_type_template_id_405407f4_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity/Settings/UserRole.vue?vue&type=template&id=560ad40c&
+// CONCATENATED MODULE: ./components/SamsPayUniversity/Settings/UserRole.vue?vue&type=template&id=405407f4&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Settings/UserRole.vue?vue&type=script&lang=js&
 //
@@ -120864,14 +121286,19 @@ var UserRolevue_type_template_id_560ad40c_staticRenderFns = []
             try {
                 const params = { group_code: 'role_user_types' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                const userTypeList = res.data.statuses.filter(item => item.code == 'role_user_type_university')
+                const userTypeList = res.data.statuses.filter(item => item.code == 'role_user_type_university');
 
-                this.roleList = userTypeList[0].roles.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.role_name,
-                    }
-                })
+                if(userTypeList[0] && userTypeList[0].roles){
+                    this.roleList = userTypeList[0].roles.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.role_name,
+                        }
+                    });
+                }else{
+                    this.roleList = [];
+                }
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -120985,8 +121412,8 @@ var UserRolevue_type_template_id_560ad40c_staticRenderFns = []
 
 var UserRole_component = normalizeComponent(
   Settings_UserRolevue_type_script_lang_js_,
-  UserRolevue_type_template_id_560ad40c_render,
-  UserRolevue_type_template_id_560ad40c_staticRenderFns,
+  UserRolevue_type_template_id_405407f4_render,
+  UserRolevue_type_template_id_405407f4_staticRenderFns,
   false,
   null,
   null,
@@ -121338,12 +121765,12 @@ var Permit_component = normalizeComponent(
 )
 
 /* harmony default export */ var Permit = (Permit_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Settings/RolePermit.vue?vue&type=template&id=15bd61ec&
-var RolePermitvue_type_template_id_15bd61ec_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"role-permit"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Settings")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Role Permit")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Role Permit")])]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New Role Permit ")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive role-permit-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("Role")]),_c('th',[_vm._v("Permit")]),_c('th',{staticClass:"text-center",attrs:{"width":"205"}},[_vm._v("Action")])])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',[(item.role)?_c('span',{domProps:{"innerHTML":_vm._s(item.role.role_name)}}):_vm._e()]),_c('td',[(item.permit)?_c('span',{domProps:{"innerHTML":_vm._s(item.permit.permit_name)}}):_vm._e()]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('td',{staticClass:"text-danger text-center",attrs:{"colspan":"8"}},[_vm._v("Data not found!")])])])])])])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_right_sidebar_form,"title":"Add New Role Permit"},on:{"toggle-sidebar":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('div',{staticClass:"card-body"},[(!_vm.form.role_permit.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add Role Permit")]):_vm._e(),(_vm.form.role_permit.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit Role Permit")]):_vm._e(),_c('div',{staticClass:"add_role_permit_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"role_id"}},[_vm._v("Role")]),_c('treeselect',{attrs:{"options":_vm.roleList,"placeholder":"Select role","id":"role_id","autocomplete":"off"},model:{value:(_vm.form.role_permit.role_id),callback:function ($$v) {_vm.$set(_vm.form.role_permit, "role_id", $$v)},expression:"form.role_permit.role_id"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"permit_id"}},[_vm._v("Permit")]),_c('treeselect',{attrs:{"options":_vm.permitList,"placeholder":"Select permit","id":"permit_id","autocomplete":"off"},model:{value:(_vm.form.role_permit.permit_id),callback:function ($$v) {_vm.$set(_vm.form.role_permit, "permit_id", $$v)},expression:"form.role_permit.permit_id"}})],1),(!_vm.form.role_permit.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.role_permit.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e(),_c('button',{staticClass:"btn btn-outline-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.formClose()}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Close")],1)])])])],1)],1)}
-var RolePermitvue_type_template_id_15bd61ec_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"63135624-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Settings/RolePermit.vue?vue&type=template&id=7a1091c8&
+var RolePermitvue_type_template_id_7a1091c8_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"role-permit"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h2',{staticClass:"content-header-title float-left mb-0"},[_vm._v("Settings")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Role Permit")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Role Permit")])]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New Role Permit ")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive role-permit-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("Role")]),_c('th',[_vm._v("Permit")]),_c('th',{staticClass:"text-center",attrs:{"width":"205"}},[_vm._v("Action")])])]),(_vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',[(item.role)?_c('span',{domProps:{"innerHTML":_vm._s(item.role.role_name)}}):_vm._e()]),_c('td',[(item.permit)?_c('span',{domProps:{"innerHTML":_vm._s(item.permit.permit_name)}}):_vm._e()]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('td',{staticClass:"text-danger text-center",attrs:{"colspan":"8"}},[_vm._v("Data not found!")])])])])])])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_right_sidebar_form,"title":"Add New Role Permit"},on:{"toggle-sidebar":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('div',{staticClass:"card-body"},[(!_vm.form.role_permit.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add Role Permit")]):_vm._e(),(_vm.form.role_permit.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit Role Permit")]):_vm._e(),_c('div',{staticClass:"add_role_permit_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"role_id"}},[_vm._v("Role")]),_c('treeselect',{attrs:{"options":_vm.roleList,"placeholder":"Select role","id":"role_id","autocomplete":"off"},model:{value:(_vm.form.role_permit.role_id),callback:function ($$v) {_vm.$set(_vm.form.role_permit, "role_id", $$v)},expression:"form.role_permit.role_id"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"permit_id"}},[_vm._v("Permit")]),_c('treeselect',{attrs:{"options":_vm.permitList,"placeholder":"Select permit","id":"permit_id","autocomplete":"off"},model:{value:(_vm.form.role_permit.permit_id),callback:function ($$v) {_vm.$set(_vm.form.role_permit, "permit_id", $$v)},expression:"form.role_permit.permit_id"}})],1),(!_vm.form.role_permit.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.role_permit.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e(),_c('button',{staticClass:"btn btn-outline-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.formClose()}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Close")],1)])])])],1)],1)}
+var RolePermitvue_type_template_id_7a1091c8_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity/Settings/RolePermit.vue?vue&type=template&id=15bd61ec&
+// CONCATENATED MODULE: ./components/SamsPayUniversity/Settings/RolePermit.vue?vue&type=template&id=7a1091c8&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Settings/RolePermit.vue?vue&type=script&lang=js&
 //
@@ -121535,13 +121962,21 @@ var RolePermitvue_type_template_id_15bd61ec_staticRenderFns = []
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
                 const userTypeList = res.data.statuses.filter(item => item.code == 'role_user_type_university')
 
-                this.roleList = userTypeList[0].roles.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.role_name,
-                    }
-                })
+                if(userTypeList[0] && userTypeList[0].roles){
+
+                    this.roleList = userTypeList[0].roles.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.role_name
+                        }
+                    });
+
+                }else{
+                    this.roleList=[];
+                }
+
             } catch (err) {
+                console.log('here...');
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
@@ -121654,8 +122089,8 @@ var RolePermitvue_type_template_id_15bd61ec_staticRenderFns = []
 
 var RolePermit_component = normalizeComponent(
   Settings_RolePermitvue_type_script_lang_js_,
-  RolePermitvue_type_template_id_15bd61ec_render,
-  RolePermitvue_type_template_id_15bd61ec_staticRenderFns,
+  RolePermitvue_type_template_id_7a1091c8_render,
+  RolePermitvue_type_template_id_7a1091c8_staticRenderFns,
   false,
   null,
   null,
@@ -122004,7 +122439,7 @@ var SamsPayUniversityvue_type_style_index_0_lang_css_ = __webpack_require__("613
 
 var SamsPayUniversity_component = normalizeComponent(
   components_SamsPayUniversityvue_type_script_lang_js_,
-  SamsPayUniversityvue_type_template_id_8afc2ec2_render,
+  SamsPayUniversityvue_type_template_id_334474d8_render,
   staticRenderFns,
   false,
   null,

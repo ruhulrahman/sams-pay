@@ -185,14 +185,19 @@ export default{
             try {
                 const params = { group_code: 'role_user_types' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                const userTypeList = res.data.statuses.filter(item => item.code == 'role_user_type_university')
+                const userTypeList = res.data.statuses.filter(item => item.code == 'role_user_type_university');
 
-                this.roleList = userTypeList[0].roles.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.role_name,
-                    }
-                })
+                if(userTypeList[0] && userTypeList[0].roles){
+                    this.roleList = userTypeList[0].roles.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.role_name,
+                        }
+                    });
+                }else{
+                    this.roleList = [];
+                }
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
