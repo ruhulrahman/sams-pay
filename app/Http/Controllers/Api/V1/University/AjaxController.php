@@ -494,6 +494,7 @@ class AjaxController extends Controller
 				$student['approval_status']=$row->approval_status;
 				$student['course_level']=$row->course_level_data;
 				$student['agent_company']=$row->agent_company;
+				$student['tuition_fee']=$row->tuition_fee;
 	            array_push($result, $student);
 
 	        }
@@ -2608,6 +2609,9 @@ class AjaxController extends Controller
 			}
 
 			$uni=$auth_user->university;
+			if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
 			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info);
 
 			$mail_from='newsletter@samsglobal.co.uk';
@@ -2665,7 +2669,7 @@ class AjaxController extends Controller
 				'user'=>$auth_user,
 			]);
 
-			return res_msg('Intake Email Send!');
+			return res_msg("Intake invitation sent to " .count($mail_array)." agents.");
 		} elseif($name=="reset_user_password"){
 
 			$validator = Validator::make($req->all(), [

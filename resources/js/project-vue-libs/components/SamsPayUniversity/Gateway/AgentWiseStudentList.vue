@@ -86,68 +86,73 @@
                         </div>
                         <div class="bs-stepper-content">
                             <div id="bulk-student" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
-                                        <div class="card wait_me_verified_list_data">
-            <div class="card-header d-block">
-                <div class="row">
-                    <div class="col-6 col-md-6">
-                        <h3>Enrolled List by Uni List</h3>
-                    </div>
-                </div>
-            </div>
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead>
-                            <tr>
-                                <th width="75px">#</th>
-                                <th>Agent Ref.</th>
-                                <th>Student Name</th>
-                                <th>Intake</th>
-                                <th>University</th>
-                                <th>University Ref.</th>
-                                <th>Start Date</th>
-                                <th>Added By</th>
-                            </tr>
-                        </thead>
-                        <tbody v-if="bulkStudentListData.length > 0">
-                            <tr v-for="(item, index) in bulkStudentListData" :key="index">
-                                <td v-html="index + pagination.slOffset"></td>
-                                <td v-html="item.agent_ref_no"></td>
-                                <td v-html="item.first_name + ' ' + item.last_name"></td>
-                                <td v-html="item.intake.name">
-                                    <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
-                                </td>
-                                <td v-html="item.university.name"></td>
-                                <td v-html="item.uni_ref_no"></td>
-                                <td v-html="dDate(item.start_date)"></td>
-                                <td v-html="item.added_by.name"></td>
-                            </tr>
-                        </tbody>
-                        <tbody v-else>
-                            <tr>
-                                <th colspan="7" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no student data.
-                                </th>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <b-pagination
-                        class="mt-1 mr-1"
-                        align="right"
-                        v-model="paginationVerified.currentPage"
-                        pills
-                        :per-page="paginationVerified.perPage"
-                        :total-rows="paginationVerified.totalRows"
-                        @input="searcVerifiedBulkStudenthData"
-                        >
-                    </b-pagination>
-                </div>
-            </div>
-        </div>
+                                <div class="card wait_me_verified_list_data">
+                                    <div class="card-header d-block">
+                                        <div class="row">
+                                            <div class="col-6 col-md-6">
+                                                <h3>Enrolled List by Uni List</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th width="75px">#</th>
+                                                        <th>Agent Ref.</th>
+                                                        <th>Student Name</th>
+                                                        <th>Intake</th>
+                                                        <th>University</th>
+                                                        <th>University Ref.</th>
+                                                        <th>Start Date</th>
+                                                        <th>Added By</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody v-if="bulkStudentListData.length > 0">
+                                                    <tr v-for="(item, index) in bulkStudentListData" :key="index">
+                                                        <td v-html="index + pagination.slOffset"></td>
+                                                        <td v-html="item.agent_ref_no"></td>
+                                                        <td v-html="item.first_name + ' ' + item.last_name"></td>
+                                                        <td>
+                                                            <span v-if="item.intake"  v-html="item.intake.name"></span>
+                                                            <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
+                                                        </td>
+                                                        <td>
+                                                            <span v-if="item.university"  v-html="item.university.name"></span>
+                                                        </td>
+                                                        <td v-html="item.uni_ref_no"></td>
+                                                        <td v-html="dDate(item.start_date)"></td>
+                                                        <td>
+                                                            <span v-if="item.added_by"  v-html="item.added_by.name"></span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                                <tbody v-else>
+                                                    <tr>
+                                                        <th colspan="7" class="text-center">
+                                                            <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                                            Found no student data.
+                                                        </th>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <b-pagination
+                                                class="mt-1 mr-1"
+                                                align="right"
+                                                v-model="paginationVerified.currentPage"
+                                                pills
+                                                :per-page="paginationVerified.perPage"
+                                                :total-rows="paginationVerified.totalRows"
+                                                @input="searcVerifiedBulkStudenthData"
+                                                >
+                                            </b-pagination>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <div id="international-office" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <div class="col-md-12 d-flex content-header">
+                                <div class="col-md-12 d-flex content-header pt-2 pb-1">
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
                                             <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
@@ -199,7 +204,7 @@
 
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
-                                        <div class="d-flex align-items-center col-actions float-right mb-1" style="margin-top: 35px;">
+                                        <div class="d-flex align-items-center col-actions float-right mb-1" style="margin-top: 15px;">
                                             <button v-show="sendStudentButtonShow" class="btn btn-info waves-effect waves-float waves-light mr-1" v-on:click="submit_to_finance_office()">
                                                 <i data-feather="send"></i>
                                                 Send to Finance Office
@@ -283,26 +288,78 @@
                                                             <span v-tooltip="item.subject" v-html="item.subject"></span>
                                                         </span>
                                                         <br />
-                                                        <small class="emp_post text-muted" v-html="item.course_level.name"> ★
+                                                        <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
                                                             <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                                         </small>
                                                     </td>
                                                     <td>
-                                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + item.student_fees"></small><br>
-                                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + item.student_commission"></small><br>
+                                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
+                                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
                                                     </td>
                                                     <td>
-                                                        <span v-html="item.agent_company.name"></span>
+                                                        <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
+                                                        <b-dropdown size="sm" text="Confirmed" variant="outline-success">
+                                                            <b-dropdown-item href="javascript:void(0)">
+                                                                <span>Confirmed</span>                                                                                     
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                          
+                                                                <span>Dispute</span>                                                                                    
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                         
+                                                                <span>Not Tagged</span>                                                                                      
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Visa Only</span>                                            
+                                                            </b-dropdown-item>
+                                                        </b-dropdown>
                                                     </td>
                                                     <td>
-                                                        
+                                                        <b-dropdown size="sm" text="Enrolled" variant="outline-warning">
+                                                            <b-dropdown-item href="javascript:void(0)">
+                                                                <span>Enrolled</span>                                                                                     
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                          
+                                                                <span>Started Online</span>                                                                                    
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                         
+                                                                <span>Withdrawn</span>                                                                                      
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Not Arrived</span>                                            
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Visa refused</span>                                            
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Not Attending</span>                                            
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Waiting for Visa</span>                                            
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Others</span>                                            
+                                                            </b-dropdown-item>
+                                                        </b-dropdown>
                                                     </td>
                                                     <!-- <td>
                                                         <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
                                                         <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
                                                     </td> -->
                                                     <td>
-                                                        
+                                                        <b-dropdown size="sm" text="New" variant="outline-secondary ">
+                                                            <b-dropdown-item href="javascript:void(0)">
+                                                                <span>New</span>                                                                                     
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                          
+                                                                <span>On Hold</span>                                                                                    
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                         
+                                                                <span>Completed</span>                                                                                      
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Working</span>                                            
+                                                            </b-dropdown-item>
+                                                        </b-dropdown>
                                                     </td>
                                                     <td>
                                                         <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
@@ -373,7 +430,7 @@
                             </div>
 
                             <div id="finance-office" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <div class="col-md-12 d-flex content-header">  
+                                <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
                                             <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
@@ -422,7 +479,7 @@
                                 </div>
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
-                                        <div class="d-flex align-items-center col-actions float-right" style="margin-top: 35px;">
+                                        <div class="d-flex align-items-center col-actions float-right  mb-1" style="margin-top: 15px;">
                                                  <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i>
                                                 
                                                  </button>
@@ -437,7 +494,7 @@
                                                  </span>  
                                         </div>
                                     
-                                        <table class="finance-ofice-list-table table">
+                                        <!-- <table class="finance-ofice-list-table table">
                                             <thead class="thead-light">
                                                 <tr>
                                                     <th>#</th> 
@@ -451,8 +508,164 @@
                                                     <th></th>
                                                 </tr>
                                             </thead>
+                                        </table> -->
+                                        <table class="user-list-table table"> 
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>#</th> 
+                                                    <th>Student Details</th>
+                                                    <th>COURSE Details</th>
+                                                    <th>Paid/Fees  </th>
+                                                    <th>Payment</th>  
+                                                    <th>IO. Status</th>
+                                                    <th>Actions</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody v-if="agentStudentListData.length > 0">
+                                                <tr v-for="(item, index) in agentStudentListData" :key="index">
+                                                    <td v-html="index + pagination.slOffset"></td>
+                                                    <td>
+                                                          <div class="d-flex justify-content-left align-items-center">
+                                                            <div class="avatar-wrapper">
+                                                            <div class="avatar mr-1">
+                                                                <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
+                                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                                            </div>
+                                                            </div>
+                                                            <div class="d-flex flex-column">
+                                                                <a href="" class="user_name text-truncate">
+                                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
+                                                                <svg
+                                                                    xmlns="http://www.w3.org/2000/svg"
+                                                                    width="14"
+                                                                    height="14"
+                                                                    viewBox="0 0 24 24"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    stroke-width="2"
+                                                                    stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    class="feather feather-check"
+                                                                >
+                                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                                </a>
+                                                                <small class="emp_post text-info" v-html="dDate(item.student_dob)"></small>
+                                                                <span class="text-truncate align-middle cursor-pointer">
+                                                                    <small class="emp_post text-muted">
+                                                                    <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
+                                                                    </small>★
+                                                                    <small class="emp_post text-muted" style="font-size: 11px">
+                                                                        <span class="">Sponsored</span>
+                                                                    </small>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                                            <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                                        </span>
+                                                        <br />
+                                                        <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
+                                                            <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
+                                                        </small>
+                                                    </td>
+                                                    <td>
+                                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
+                                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
+                                                    </td>
+                                                    <td>
+                                                        <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
+                                                        <b-dropdown size="sm" text="Partially Paid" variant="outline-info">
+                                                            <b-dropdown-item href="javascript:void(0)">
+                                                                <span>Partially Paid</span>                                                                                     
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                          
+                                                                <span>Waiting for payment</span>                                                                                    
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                         
+                                                                <span>Full Paid</span>                                                                                      
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Due</span>                                            
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Waiting for confirmation</span>                                            
+                                                            </b-dropdown-item>
+                                                        </b-dropdown>
+                                                    </td>
+                                                    <td>
+                                                        <b-dropdown size="sm" text="New" variant="outline-secondary">
+                                                            <b-dropdown-item href="javascript:void(0)">
+                                                                <span>New</span>                                                                                     
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                          
+                                                                <span>On Hold</span>                                                                                    
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                         
+                                                                <span>Completed</span>                                                                                      
+                                                            </b-dropdown-item>
+                                                            <b-dropdown-item href="javascript:void(0)">                                           
+                                                                <span>Working</span>                                            
+                                                            </b-dropdown-item>
+                                                        </b-dropdown>
+                                                    </td>
+                                                    <!-- <td>
+                                                        <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
+                                                        <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
+                                                    </td> -->
+                                                    <td>
+                                                        <span class="text-truncate align-middle"><span class="badge badge-light-success" style="font-size:11px;">Approved</span></span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
+                                                            <div v-if="item.approval_status">
+                                                                <span v-html="item.approval_status.name" :class="'badge badge-pill badge-light-' + item.approval_status.color"></span>
+                                                            </div>
+                                                            <div v-else>
+                                                                <input class="custom-control-input" type="checkbox" name="approval_student_ids" :id="'agent-student-checkbox-' + item.id" :value="item.id" v-model="form.student_approval_status.agent_student_ids" v-on:change="check_all_student_approval_status()">
+                                                                <label class="custom-control-label" :for="'agent-student-checkbox-' + item.id"></label>
+                                                            </div>
+                                                        </div>
+                                                        <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
+                                                    </td>
+                                                    <td>
+                                                        <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
+
+                                                        <span title="Send message" style="margin-right: 5px;"><send-icon size="3x" class="custom-class"></send-icon></span>
+
+                                                        <span title="Send message" style="margin-right: 5px;"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
+
+                                                        <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span>
+                                                    </td>
+                                                    <td>
+                                                        <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                            <tbody v-else>
+                                                <tr>
+                                                    <th colspan="9" class="text-center">
+                                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                                        Found no student data.
+                                                    </th>
+                                                </tr>
+                                            </tbody>
                                         </table>
 
+                                        <b-pagination
+                                            class="mt-1 mr-1"
+                                            align="right"
+                                            v-model="pagination.currentPage"
+                                            pills
+                                            :per-page="pagination.perPage"
+                                            :total-rows="pagination.totalRows"
+                                            @input="searchData"
+                                            >
+                                        </b-pagination>
                                         <!-- <b-pagination
                                             class="mt-1 mr-1"
                                             align="right"
@@ -468,7 +681,7 @@
                             </div>
 
                             <div id="admin-step" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <div class="col-md-12 d-flex content-header">   
+                                <div class="col-md-12 d-flex content-header  pt-2 pb-1">   
                                     <div class="col-md-6 d-flex">
                                         <div class="col-md-5">
                                             <h6 class="float-left mb-0" style="display: block;">International Education Counseling Center </h6>  
@@ -511,13 +724,13 @@
                                         <div class="col-md-10">
                                             <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                                             <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button> 
-                                            <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -58px;"> Send confirmed list to Agent</a>
+                                            <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a>
                                         </div> 
                                     </div> 
                                 </div>
                                 <div class="card">
                                     <div class="card-datatable table-responsive pt-0"> 
-                                        <div class="d-flex align-items-center col-actions float-right" style="margin-top: 35px;">
+                                        <div class="d-flex align-items-center col-actions float-right  mb-1" style="margin-top: 15px;">
                                                  <span class="mr-1 font-medium-2" title=" Add a remarks">
                                                  <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
                                                  </span>
@@ -528,7 +741,7 @@
                                                     <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                                                  </span> 
                                         </div>
-                                        <table class="approved-review-list-table table">
+                                        <!-- <table class="approved-review-list-table table">
                                             <thead class="thead-light">
                                                 <tr>
                                                     <th>#</th>
@@ -540,8 +753,105 @@
                                                     <th></th>
                                                 </tr>
                                             </thead>
+                                        </table> -->
+                                        <table class="user-list-table table"> 
+                                            <thead class="thead-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Student Details</th>
+                                                    <th>COURSE Details</th>
+                                                    <th>Status</th>
+                                                    <th>Fees/Comm </th> 
+                                                    <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody v-if="agentStudentListData.length > 0">
+                                                <tr v-for="(item, index) in agentStudentListData" :key="index">
+                                                    <td v-html="index + pagination.slOffset"></td>
+                                                    <td>
+                                                          <div class="d-flex justify-content-left align-items-center">
+                                                            <div class="avatar-wrapper">
+                                                            <div class="avatar mr-1">
+                                                                <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
+                                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                                            </div>
+                                                            </div>
+                                                            <div class="d-flex flex-column">
+                                                                <a href="" class="user_name text-truncate">
+                                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
+                                                                <svg
+                                                                    xmlns="http://www.w3.org/2000/svg"
+                                                                    width="14"
+                                                                    height="14"
+                                                                    viewBox="0 0 24 24"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    stroke-width="2"
+                                                                    stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    class="feather feather-check"
+                                                                >
+                                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                                </a>
+                                                                <small class="emp_post text-info" v-html="dDate(item.student_dob)"></small>
+                                                                <span class="text-truncate align-middle cursor-pointer">
+                                                                    <small class="emp_post text-muted">
+                                                                    <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
+                                                                    </small>★
+                                                                    <small class="emp_post text-muted" style="font-size: 11px">
+                                                                        <span class="">Sponsored</span>
+                                                                    </small>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                                            <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                                        </span>
+                                                        <br />
+                                                        <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
+                                                            <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
+                                                        </small>
+                                                    </td>
+
+
+                                                    <td>
+                                                       <div class="d-flex justify-content-left align-items-center"><span data-toggle="tooltip" data-html="true" class="badge badge-light-success" title="" data-original-title="<span>Confirmed<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Confirmed</span><span data-toggle="tooltip" data-html="true" class="badge  badge-light-warning ml-1" title="" data-original-title="<span>Not Arrived<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Not Arrived</span><span data-toggle="tooltip" data-html="true" class="badge badge-light-success ml-1" title="" data-original-title="<span>Full Paid<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Full Paid</span></div>
+                                                    </td>
+                                                    <td>
+                                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
+                                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
+                                                    </td>
+                                                    <td>
+                                                        <div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div>
+                                                    </td>
+                                                    <td>
+                                                        <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                            <tbody v-else>
+                                                <tr>
+                                                    <th colspan="7" class="text-center">
+                                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                                        Found no student data.
+                                                    </th>
+                                                </tr>
+                                            </tbody>
                                         </table>
 
+                                        <b-pagination
+                                            class="mt-1 mr-1"
+                                            align="right"
+                                            v-model="pagination.currentPage"
+                                            pills
+                                            :per-page="pagination.perPage"
+                                            :total-rows="pagination.totalRows"
+                                            @input="searchData"
+                                            >
+                                        </b-pagination>
                                         <!-- <b-pagination
                                             class="mt-1 mr-1"
                                             align="right"
@@ -571,7 +881,7 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-import { BPagination, BAvatar } from 'bootstrap-vue'
+import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
 
 // import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon } from 'vue-feather-icons'
 import { MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon } from 'vue-feather-icons'
@@ -583,7 +893,9 @@ export default{
         MainLayout,
         // BPagination, BAvatar, BDropdown, BDropdownItem,
         BPagination, BAvatar,
-        MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon
+        MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon,
+        BDropdown,
+        BDropdownItem
     },
     data:()=>{
         return {
@@ -983,3 +1295,11 @@ export default{
     }
 }
 </script>
+<style>
+.bs-stepper .bs-stepper-content {
+    padding: 0rem 0rem !important;
+}
+.card {
+    margin-bottom: 0rem!important;
+}
+</style>

@@ -70,8 +70,8 @@
                                     <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
                                     <span class="text-danger" v-html="item.unverified_bulk_student" v-tooltip="'Unverified'"></span> 
                                 </td>
-                                <td class="text-center" v-html="random_number()">
-                                    
+                                <td class="text-center">
+                                    -
                                 </td>
                                 <td class="timeline">
                                     <div v-if="item.intake_status.color != 'danger'">
