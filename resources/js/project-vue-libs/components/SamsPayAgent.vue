@@ -307,4 +307,8 @@ export default {
 .text-primary {
     color: #047eaf !important;
 }
+.header-navbar .navbar-container ul.navbar-nav li.dropdown-user .dropdown-menu {
+    width: 14rem !important;
+    /* margin-top: 10px; */
+}
 </style>

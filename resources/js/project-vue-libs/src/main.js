@@ -17,9 +17,9 @@ import 'vue-select/dist/vue-select.css';
 Vue.component('v-select', vSelect)
 
 
-//import SamsPayAgent from '../components/SamsPayAgent.vue';
+import SamsPayAgent from '../components/SamsPayAgent.vue';
 
-import SamsPayUniversity from '../components/SamsPayUniversity.vue';
+//import SamsPayUniversity from '../components/SamsPayUniversity.vue';
 
 
 
@@ -42,6 +42,6 @@ Vue.mixin(helperMixin);
 // Register your component
 
 
-//Vue.customElement('sams-pay-agent', SamsPayAgent, {});
+Vue.customElement('sams-pay-agent', SamsPayAgent, {});
 
-Vue.customElement('sams-pay-university', SamsPayUniversity, {});
+//Vue.customElement('sams-pay-university', SamsPayUniversity, {});
