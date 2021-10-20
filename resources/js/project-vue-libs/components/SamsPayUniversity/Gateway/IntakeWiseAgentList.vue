@@ -242,7 +242,7 @@
         <div v-else class="card wait_me_list_data">
             <div class="card-body p-0">
                 <div class="alert alert-warning text-center m-1 p-1" role="alert">
-                    Sorry! this intake's student submission deadline is expired
+                    Agents will be able to submit students from <span v-html="dDate(info.intake.start_date)"></span>.
                 </div>
             </div>
         </div>
