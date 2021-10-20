@@ -5,10 +5,11 @@
             <div class="content-header-left col-md-12 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-6">
-                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Submit List</h2> -->
+                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">Submit List</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
                                 <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
                                 <!-- <li class="breadcrumb-item active">Student List By Intake</li> -->
                                 <li class="breadcrumb-item active" v-html="cn(intakeItem, 'name', 'Loading...')"></li>
@@ -238,7 +239,7 @@
                                     <span v-html="item.subject"></span>
                                 </td>
                                 <td>
-                                    <small class="d-block" v-html="'£ '+item.tuition_fee"></small>
+                                    <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
                                 </td>
                                 <!-- <td>
                                     <span class="d-block">£ 00</span>

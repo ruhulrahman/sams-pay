@@ -24,13 +24,14 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Manage Students</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Manage Students</h2> -->
+                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">Add Group of Students</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
                                 <li class="breadcrumb-item"><router-link to="/student-list">Student List</router-link></li>
                                 <li class="breadcrumb-item"><router-link to="/add-student">Add Student</router-link></li>
-                                <li class="breadcrumb-item active">Import Students</li>
+                                <li class="breadcrumb-item active">Import Excel</li>
                             </ol>
                         </div>
                     </div>
@@ -169,8 +170,11 @@
                                                     </div>
                                                     <div class="card-body">
                                                         <p class="card-text">1.<a :href="url('static/agent_student_upload_file_sample.xlsx')"> Click here to download the sample excel file</a>.</p>
-                                                        <p class="card-text">2. Fill up the file</p>
-                                                        <p class="card-text">3. Reupload the completed file</p>
+                                                        <p class="card-text">2. Please don't remove the header section in the excel.</p>
+                                                        <p class="card-text">3. The example data is dummy for your understanding. This is just to guide you how to fill up the form. Please remove that example data.</p>
+                                                        <p class="card-text">4. Please keep the date format as it is in the sample data.</p>
+                                                        <p class="card-text">5. Fill up the file</p>
+                                                        <p class="card-text">6. Reupload the completed file</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -194,7 +198,7 @@
                                                 >
                                                 <div class="dropzone-custom-content">
                                                     <h1 class="dropzone-custom-title text-primary">Click to upload.</h1>
-                                                    <h2 class="dropzone-custom-title text-primary">Maximum 100 rows</h2>
+                                                    <h2 class="dropzone-custom-title text-primary">Maximum 50 rows</h2>
                                                 </div>
                                             </vue-dropzone>
                                         </div>
