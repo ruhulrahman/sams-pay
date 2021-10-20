@@ -314,6 +314,10 @@ export default {
 .text-primary{
     color: rgb(4, 126, 175) !important;
 }
+.header-navbar .navbar-container ul.navbar-nav li.dropdown-user .dropdown-menu {
+    width: 14rem !important;
+    /* margin-top: 10px; */
+}
 .breadcrumb-item a {
     color: rgb(4, 126, 175) !important;
 }
@@ -329,7 +333,4 @@ export default {
 .dropdown-item.active, .dropdown-item:active {
     background-color: rgb(4, 126, 175) !important;
 }
-/* .dropdown-item.active, .dropdown-item:hover {
-    color: #fff !important;
-} */
 </style>

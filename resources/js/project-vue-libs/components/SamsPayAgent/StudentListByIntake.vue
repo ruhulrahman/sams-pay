@@ -210,7 +210,7 @@
                                         </div>
                                         <div class="d-flex flex-column">
                                             <a href="#/student-list" class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
-                                                <small class="font-weight-bold"><small class="text-primary" v-html="item.first_name+' '+item.last_name"></small> 
+                                                <small class="font-weight-bold"><small class="text-uclan" v-html="item.first_name+' '+item.last_name"></small> 
                                                     <small title="Possible conflict with other agents">
                                                         <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
                                                     </small>

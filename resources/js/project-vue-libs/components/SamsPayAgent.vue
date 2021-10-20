@@ -311,4 +311,19 @@ export default {
     width: 14rem !important;
     /* margin-top: 10px; */
 }
+.breadcrumb-item a {
+    color: rgb(4, 126, 175) !important;
+}
+.bs-stepper .bs-stepper-header .step.active .step-trigger .bs-stepper-label .bs-stepper-title {
+    color: rgb(4, 126, 175) !important;
+}
+.bs-stepper .bs-stepper-header .step.active .step-trigger .bs-stepper-box {
+    background-color: rgb(4, 126, 175) !important;
+}
+.badge-primary {
+    background-color: rgb(4, 126, 175) !important;
+}
+.dropdown-item.active, .dropdown-item:active {
+    background-color: rgb(4, 126, 175) !important;
+}
 </style>
