@@ -1,0 +1,1 @@
+xcopy "E:\laragon\www\sams-pay\resources\js\project-vue-libs\dist" "E:\laragon\www\sams-pay\public\vue-libs\sams-pay-agent\dist" /E /H /C /I
