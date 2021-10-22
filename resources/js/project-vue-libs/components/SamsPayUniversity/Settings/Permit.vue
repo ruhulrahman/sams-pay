@@ -57,17 +57,25 @@
                                     <span v-if="item.user_type" v-html="item.user_type.name"></span>
                                 </td>
                                 <td>
-                                    <span v-html="item.permit_name"></span>
+                                    <span v-html="item.permit_title"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.permit_code"></span>
                                 </td>
                                 <td>
-                                    <span v-if="item.parent" v-html="item.parent.permit_name"></span>
+                                    <span v-if="item.parent" v-html="item.parent.permit_title"></span>
                                 </td>
                                 <td>
-                                    <span v-if="item.active == 1" class="badge badge-pill badge-light-success">Active</span>
-                                    <span v-else class="badge badge-pill badge-light-danger">Deactive</span>
+                                    <!-- <span v-if="item.active == 1" class="badge badge-pill badge-light-success">Active</span>
+                                    <span v-else class="badge badge-pill badge-light-danger">Deactive</span> -->
+                                    <b-form-checkbox
+                                        v-model="item.active"
+                                        v-on:change="updateActiveStatus(item)"
+                                        :id="'active'+item.id"
+                                        class="custom-control-success"
+                                        name="check-button"
+                                        switch
+                                    />
                                 </td>
                                 <td class="text-center">
 
@@ -101,8 +109,8 @@
                 <h5 class="card-title text-primary" v-if="form.permits.id">Edit Permit</h5>
                 <div class="add_permits_form">
                     <div class="form-group">
-                        <label for="permit_name">Permit Name <span class="text-danger">*</span></label>
-                        <input type="text" v-model="form.permits.permit_name" class="form-control" id="permit_name" placeholder="Enter permit name">
+                        <label for="permit_title">Permit Title <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.permits.permit_title" class="form-control" id="permit_title" placeholder="Enter permit title">
                     </div>
                     <div class="form-group">
                         <label for="permit_code">Permit Code <span class="text-danger">*</span></label>
@@ -110,12 +118,22 @@
                     </div>
                     <div class="form-group">
                         <label for="user_type_id">User Type <span class="text-danger">*</span></label>
-                        <treeselect v-model="form.permits.user_type_id" :options="roleList" placeholder="Select user type" id="user_type_id" autocomplete="off"/>
+                        <treeselect v-model="form.permits.user_type_id" :options="userTypes" placeholder="Select user type" id="user_type_id" autocomplete="off"/>
                     </div>
                     <div class="form-group">
                         <label for="parent_id">Permit Parent</label>
-                        <treeselect v-model="form.permits.parent_id" :options="parentList" placeholder="Select parent" id="parent_id" autocomplete="off"/>
+                        <treeselect v-model="form.permits.parent_id" :options="parentList.filter(item => item.id != form.permits.id)" placeholder="Select parent" id="parent_id" autocomplete="off"/>
                     </div>
+                    <!-- <div class="form-group">
+                        <label for="active">Active</label>
+                        <b-form-checkbox
+                            v-model="form.permits.active"
+                            id="active"
+                            class="custom-control-success"
+                            name="check-button"
+                            switch
+                        />
+                    </div> -->
                     
                     <button type="submit" class="btn btn-success pull-right" v-if="!form.permits.id" @click.prevent="insertFormData()">Save</button>
 
@@ -137,6 +155,7 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+import { BFormCheckbox } from 'bootstrap-vue'
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 
@@ -149,6 +168,7 @@ export default{
         EditIcon,
         Trash2Icon,
         XIcon,
+        BFormCheckbox
     },
     data:()=>{
         return {
@@ -161,12 +181,13 @@ export default{
                     id: '',
                     user_type_id: null,
                     parent_id: null,
-                    permit_name: '',
+                    permit_title: '',
                     permit_code: '',
+                    active: '',
                 }
             },
             listData: [],
-            roleList:[],
+            userTypes:[],
             parentList:[]
         };
     },
@@ -193,11 +214,15 @@ export default{
             try {
                 ref.wait_me('.user-role-table');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list'));
-                this.listData = res.data.list
+                this.listData = res.data.list.map(item => {
+                    const objData = { active : item.active == 1 ? true : false }
+                    return Object.assign({}, item, objData)
+                })
+                // console.log('res.data.list', this.listData)
                 this.parentList = res.data.list.map(item => {
                     return {
                         id: item.id,
-                        label: item.permit_name
+                        label: item.permit_title
                     }
                 })
                 // console.log('this.listData', this.listData)
@@ -208,20 +233,20 @@ export default{
                 ref.wait_me('.user-role-table', 'hide');
             }
         },
-        getRoleList: async function () {
+        getUserTypeList: async function () {
             var ref=this;
             var jq=ref.jq();
             try {
                 const params = { group_code: 'role_user_types' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                // console.log('res.data.statuses', res.data.statuses)
 
-                this.roleList = res.data.statuses.map(item => {
+                this.userTypes = res.data.statuses.map(item => {
                     return {
                         id: item.id,
                         label: item.name,
                     }
                 })
+                this.userTypes.shift()
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -254,6 +279,22 @@ export default{
                 this.getListData()
                 ref.alert(res.msg);
                 this.update_reset()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
+            }
+        },
+        updateActiveStatus: async function (item) {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_permits'), item);
+                ref.alert(res.msg);
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -306,7 +347,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getRoleList();
+        this.getUserTypeList();
         this.getListData();
     }
 }

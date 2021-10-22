@@ -7,4 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Role extends Model
 {
     protected $guarded = ['id'];
+        
+    public function permits()
+    {
+        return $this->hasMany(RolePermit::class);
+    }
 }

@@ -834,7 +834,7 @@ class AjaxController extends Controller
 
 		} elseif($name=="get_permits_list"){
 
-			$permit = model('Permit')::with('user_type', 'parent')->get();
+			$permit = model('Permit')::with('user_type', 'parent')->orderBy('id', 'desc')->get();
 
 	        return res_msg('Permit list', 200, [
 				'list' => $permit
@@ -847,20 +847,35 @@ class AjaxController extends Controller
 
 	        return res_msg('Permit deleted successfully!');
 
-		} elseif($name=="get_role_permit_list"){
+		} elseif($name=="get_role_list"){
 
-			$rolePermit = model('RolePermit')::with('role', 'permit')->get();
+			// $rolePermit = model('RolePermit')::with('role', 'permit')->get();
+			$role = model('Role')::with('permits.permit')->get();
 
 	        return res_msg('Permit list', 200, [
-				'list' => $rolePermit
+				'list' => $role
 			]);
 
 		} elseif($name=="delete_role_permit"){
 
-			$rolePermit = model('RolePermit')::find($req->id);
+			$role = model('Role')::find($req->id);
+			$role->delete();
+			
+			$rolePermit = model('RolePermit')::where('role_id', $req->id);
 			$rolePermit->delete();
 
 	        return res_msg('Role permit deleted successfully!');
+
+		} elseif($name=="get_role_item_by_id"){
+
+			$role = model('Role')::with('permits.permit')->where('id', $req->id)->first();
+			// $rolePermit = model('RolePermit')::where('role_id', $req->id)->get();
+			$rolePermit = model('RolePermit')::where('role_id', $req->id)->pluck('permit_id');
+
+	        return res_msg('Permit list', 200, [
+				'role' => $role,
+				'rolePermit' => $rolePermit,
+			]);
 
 		}
 
@@ -2761,11 +2776,11 @@ class AjaxController extends Controller
 
 			$validator = Validator::make($req->all(), [
 				'user_type_id' => 'required',
-				'permit_name' => 'required',
+				'permit_title' => 'required',
 				'permit_code' => 'required',
 			], [
 				'user_type_id.required' => 'Please select user type from user type dropdown',
-				'permit_name.required' => 'Please fill the permit name field',
+				'permit_title.required' => 'Please fill the permit title field',
 				'permit_code.required' => 'Please fill the permit code field',
 			]);
 
@@ -2778,8 +2793,9 @@ class AjaxController extends Controller
 			model('Permit')::create([
 				'user_type_id' => $req->user_type_id,
 				'parent_id' => $req->parent_id,
-				'permit_name' => $req->permit_name,
+				'permit_title' => $req->permit_title,
 				'permit_code' => $req->permit_code,
+				// 'active' => $req->active,
 				// 'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -2789,11 +2805,11 @@ class AjaxController extends Controller
 
 			$validator = Validator::make($req->all(), [
 				'user_type_id' => 'required',
-				'permit_name' => 'required',
+				'permit_title' => 'required',
 				'permit_code' => 'required',
 			], [
 				'user_type_id.required' => 'Please select user type from user type dropdown',
-				'permit_name.required' => 'Please fill the permit name field',
+				'permit_title.required' => 'Please fill the permit title field',
 				'permit_code.required' => 'Please fill the permit code field',
 			]);
 
@@ -2808,8 +2824,9 @@ class AjaxController extends Controller
 			$permit->update([
 				'user_type_id' => $req->user_type_id,
 				'parent_id' => $req->parent_id,
-				'permit_name' => $req->permit_name,
+				'permit_title' => $req->permit_title,
 				'permit_code' => $req->permit_code,
+				'active' => $req->active == 'true' ? 1 : 0,
 				// 'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
@@ -2818,11 +2835,17 @@ class AjaxController extends Controller
 		} else if ($name == "add_role_permit") {
 
 			$validator = Validator::make($req->all(), [
-				'permit_id' => 'required',
-				'role_id' => 'required',
+				// 'permit_id' => 'required',
+				// 'role_id' => 'required',
+				'role_name' => 'required',
+				'role_code' => 'required',
+				'user_type_id' => 'required',
+				'permit_ids' => 'required|array',
 			], [
-				'permit_id.required' => 'Please select permit from permit dropdown',
-				'role_id.required' => 'Please select role from role dropdown',
+				'role_name.required' => 'Please fill the role name field',
+				'role_code.required' => 'Please fill the role code field',
+				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'permit_ids.required' => 'Please select permit from permit dropdown',
 			]);
 
 			if ($validator->fails()) {
@@ -2831,22 +2854,48 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('RolePermit')::create([
-				'permit_id' => $req->permit_id,
-				'role_id' => $req->role_id,
-				// 'added_by' => $auth_user->id,
-				'created_at' => $carbon->now()
-			]);
+			DB::beginTransaction();
+
+			try {
+				$role = model('Role')::create([
+					'user_type_id' => $req->user_type_id,
+					'role_name' => $req->role_name,
+					'role_code' => $req->role_code,
+					// 'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+	
+				foreach ($req->permit_ids as $permit_id) {
+					model('RolePermit')::create([
+						'permit_id' => $permit_id,
+						'role_id' => $role->id,
+						// 'added_by' => $auth_user->id,
+						'created_at' => $carbon->now()
+					]);
+				}
+
+				DB::commit();
+
+			} catch (\Throwable $th) {
+				DB::rollback();
+				throw $th;
+			}
+			
 
 			return res_msg('Role permit created successfully!');
+
 		} else if ($name == "update_role_permit") {
 
 			$validator = Validator::make($req->all(), [
-				'permit_id' => 'required',
-				'role_id' => 'required',
+				'role_name' => 'required',
+				'role_code' => 'required',
+				'user_type_id' => 'required',
+				'permit_ids' => 'required|array',
 			], [
-				'permit_id.required' => 'Please select permit from permit dropdown',
-				'role_id.required' => 'Please select role from role dropdown',
+				'role_name.required' => 'Please fill the role name field',
+				'role_code.required' => 'Please fill the role code field',
+				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'permit_ids.required' => 'Please select permit from permit dropdown',
 			]);
 
 			if ($validator->fails()) {
@@ -2855,16 +2904,39 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$rolePermit = model('RolePermit')::find($req->id);
+			DB::beginTransaction();
 
-			$rolePermit->update([
-				'permit_id' => $req->permit_id,
-				'role_id' => $req->role_id,
-				// 'added_by' => $auth_user->id,
-				'updated_at' => $carbon->now()
-			]);
+			try {
+				$role = model('Role')::find($req->id);
+				$role->update([
+					'user_type_id' => $req->user_type_id,
+					'role_name' => $req->role_name,
+					'role_code' => $req->role_code,
+					'active' => $req->active == 'true' ? 1 : 0,
+					// 'added_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+	
+				model('RolePermit')::where('role_id', $req->id)->delete();
+
+				foreach ($req->permit_ids as $permit_id) {
+					model('RolePermit')::create([
+						'permit_id' => $permit_id,
+						'role_id' => $role->id,
+						// 'added_by' => $auth_user->id,
+						'created_at' => $carbon->now()
+					]);
+				}
+
+				DB::commit();
+
+			} catch (\Throwable $th) {
+				DB::rollback();
+				throw $th;
+			}
 
 			return res_msg('Role permit updated successfully!');
+
 		} elseif($name=="agent_student_submit_to_finance_office"){
 
 			$validator= Validator::make($req->all(), [
@@ -2894,6 +2966,16 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg($count .' Agent student submitted to finance office successfully.');
+
+		} else if ($name == "update_role_active_status") {
+
+			$role = model('Role')::find($req->id);
+			$role->update([
+				'active' => $req->active == 'true' ? 1 : 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Role active status updated successfully!');
 
 		}
 
