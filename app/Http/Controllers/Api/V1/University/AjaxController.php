@@ -847,7 +847,7 @@ class AjaxController extends Controller
 
 	        return res_msg('Permit deleted successfully!');
 
-		} elseif($name=="get_role_list"){
+		} elseif($name=="get_role_permit_list"){
 
 			// $rolePermit = model('RolePermit')::with('role', 'permit')->get();
 			$role = model('Role')::with('permits.permit')->get();
@@ -875,6 +875,16 @@ class AjaxController extends Controller
 	        return res_msg('Permit list', 200, [
 				'role' => $role,
 				'rolePermit' => $rolePermit,
+			]);
+
+		} elseif($name=="get_permits_list_by_parent_group"){
+
+			$permit = model('Permit')::with('user_type', 'parent', 'child')
+									// ->orderBy('id', 'desc')
+									->get();
+
+	        return res_msg('Permit list', 200, [
+				'list' => $permit
 			]);
 
 		}
@@ -2912,7 +2922,7 @@ class AjaxController extends Controller
 					'user_type_id' => $req->user_type_id,
 					'role_name' => $req->role_name,
 					'role_code' => $req->role_code,
-					'active' => $req->active == 'true' ? 1 : 0,
+					// 'active' => $req->active == 'true' ? 1 : 0,
 					// 'added_by' => $auth_user->id,
 					'updated_at' => $carbon->now()
 				]);

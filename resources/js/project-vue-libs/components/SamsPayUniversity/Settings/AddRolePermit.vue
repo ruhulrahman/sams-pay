@@ -50,11 +50,44 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-4" v-if="form.role_permit.user_type_id">
+                    <!-- <div class="col-4" v-if="form.role_permit.user_type_id">
                         <div class="form-group">
                             <label for="permit_ids">Permit</label>
                             <treeselect v-model="form.role_permit.permit_ids" :options="permitSelectList" multiple placeholder="Select permit" id="permit_ids" autocomplete="off"/>
                         </div>
+                    </div> -->
+                    <!-- <div class="col-4">
+                        <div v-for="(permit, index) in permitList" :key="index">
+                            <h4 v-if="permit.child" v-html="permit.permit_title"></h4>
+                            <div v-if="permit.child">
+                                <div v-for="(child, index2) in permit.child" :key="index2">
+                                    <div class="demo-inline-spacing">
+                                    </div>
+                                </div>
+                            </div>
+                            <h4 v-if="!permit.child" v-html="permit.permit_title"></h4>
+                        </div>
+                    </div> -->
+                    <div class="col-4" v-for="(permit, index) in parentPermitSelectList" :key="index">
+                        <h4 v-html="permit.text"></h4>
+                        <!-- <p>{{ permit.parent }}</p> -->
+                        <b-form-checkbox-group
+                            v-model="form.role_permit.permit_ids"
+                            :options="parentPermitSelectList"
+                            class="custom-control-success"
+                        >
+                        </b-form-checkbox-group>
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col-4">
+                        <h4>All Permits</h4>
+                        <b-form-checkbox-group
+                            v-model="form.role_permit.permit_ids"
+                            :options="permitSelectList"
+                            class="custom-control-success"
+                        >
+                        </b-form-checkbox-group>
                     </div>
                 </div>
                 <div class="row">
@@ -78,6 +111,7 @@ import Treeselect from '@riophae/vue-treeselect';
 // import SidebarForm from '../../SidebarForm.vue';
 // import { XIcon } from 'vue-feather-icons'
 // import swal from 'bootstrap-sweetalert';
+import { BFormCheckboxGroup } from 'bootstrap-vue'
 import Swal from 'sweetalert2'
 
 export default{
@@ -85,6 +119,7 @@ export default{
     components:{
         MainLayout,
         Treeselect,
+        BFormCheckboxGroup
         // SidebarForm,
         // EditIcon,
         // Trash2Icon,
@@ -93,6 +128,7 @@ export default{
     data:()=>{
         return {
             roleId: '',
+            selected: ['A', 'C', 'CC', 'B', 'D', 'E', 'F', 'G'],
             saveData: true,
             flag:{
                 show_right_sidebar_form:false
@@ -109,6 +145,8 @@ export default{
             listData: [],
             roleList:[],
             permitList:[],
+            parentPermitList:[],
+            withoutParentPermitList:[],
             userTypes:[],
         };
     },
@@ -117,8 +155,20 @@ export default{
             const permitList = this.permitList.filter(item => item.user_type_id == this.form.role_permit.user_type_id)
             return permitList.map(item => {
                 return {
-                    id: item.id,
-                    label: item.permit_title,
+                    value: item.id,
+                    text: item.permit_title,
+                }
+            })
+        },
+        parentPermitSelectList: function () {
+            const parentPermitList = this.parentPermitList.filter(item => item.user_type_id == this.form.role_permit.user_type_id)
+            return parentPermitList.map(item => {
+                return {
+                    value: item.id,
+                    text: item.permit_title,
+                    parent_id: item.parent_id,
+                    permit_code: item.permit_code,
+                    active: item.active,
                 }
             })
         }
@@ -156,6 +206,7 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_role_item_by_id'), params);
                 this.form.role_permit = res.data.role
                 this.form.role_permit.permit_ids = res.data.rolePermit
+                console.log('this.form.role_permit', this.form.role_permit)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -222,8 +273,10 @@ export default{
         getPermitList: async function () {
             var ref=this;
             var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list'));
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list_by_parent_group'));
             this.permitList = res.data.list
+            this.parentPermitList = res.data.list.filter(item => item.parent_id != null)
+            this.withoutParentPermitList = res.data.list.filter(item => item.parent_id == null)
         },
         insertFormData: async function () {
 
@@ -232,7 +285,7 @@ export default{
             try {
                 ref.wait_me('.wait_me_insert_form');
                 var res = await jq.post(ref.url('api/v1/university/ajax/add_role_permit'), ref.form.role_permit);
-                this.$router.push('/settings/role-list')
+                this.$router.push('/settings/role-permit-list')
                 ref.alert(res.msg);
                 this.update_reset()
 
@@ -250,7 +303,7 @@ export default{
             try{
                 ref.wait_me('.wait_me_edit_form');
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_role_permit'), ref.form.role_permit);
-                this.$router.push('/settings/role-list')
+                this.$router.push('/settings/role-permit-list')
                 ref.alert(res.msg);
                 this.update_reset()
 

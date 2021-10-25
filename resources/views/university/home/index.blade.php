@@ -7,7 +7,7 @@
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{{ asset("vue-libs/sams-pay-university/dist/wc.css") }}" crossorigin="anonymous">
-
+    
     <title>University of Central Lancashire | SAMS Pay</title>
 
   </head>

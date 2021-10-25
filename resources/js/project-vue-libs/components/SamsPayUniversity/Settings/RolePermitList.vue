@@ -170,7 +170,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.role-permit-table');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_role_list'));
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_role_permit_list'));
                 this.listData = res.data.list.map(item => {
                     const objData = { active : item.active == 1 ? true : false }
                     return Object.assign({}, item, objData)
