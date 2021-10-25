@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item"><router-link to="/settings/role-list">Role</router-link></li>
+                                <li class="breadcrumb-item"><router-link to="/settings/role-permit-list">Role Permit</router-link></li>
                                 <li class="breadcrumb-item active">Add Role Permit</li>
                             </ol>
                         </div>
