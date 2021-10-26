@@ -2953,60 +2953,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Role permit created successfully!');
 
-		} else if ($name == "update_role_permit") {
-
-			$validator = Validator::make($req->all(), [
-				'role_name' => 'required',
-				'role_code' => 'required',
-				'user_type_id' => 'required',
-				'permit_ids' => 'required|array',
-			], [
-				'role_name.required' => 'Please fill the role name field',
-				'role_code.required' => 'Please fill the role code field',
-				'user_type_id.required' => 'Please select user type from user type dropdown',
-				'permit_ids.required' => 'Please select permit from permit dropdown',
-			]);
-
-			if ($validator->fails()) {
-
-				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-
-			DB::beginTransaction();
-
-			try {
-				$role = model('Role')::find($req->id);
-				$role->update([
-					'user_type_id' => $req->user_type_id,
-					'role_name' => $req->role_name,
-					'role_code' => $req->role_code,
-					// 'active' => $req->active == 'true' ? 1 : 0,
-					// 'added_by' => $auth_user->id,
-					'updated_at' => $carbon->now()
-				]);
-	
-				model('RolePermit')::where('role_id', $req->id)->delete();
-
-				foreach ($req->permit_ids as $permit_id) {
-					model('RolePermit')::create([
-						'permit_id' => $permit_id,
-						'role_id' => $role->id,
-						// 'added_by' => $auth_user->id,
-						'created_at' => $carbon->now()
-					]);
-				}
-
-				DB::commit();
-
-			} catch (\Throwable $th) {
-				DB::rollback();
-				throw $th;
-			}
-
-			return res_msg('Role permit updated successfully!');
-
-		} elseif($name=="agent_student_submit_to_finance_office"){
+		}elseif($name=="agent_student_submit_to_finance_office"){
 
 			$validator= Validator::make($req->all(), [
 				'checked_all'=>'required',
@@ -3046,7 +2993,83 @@ class AjaxController extends Controller{
 
 			return res_msg('Role active status updated successfully!');
 
-		}
+		}elseif($name=="add_edit_role"){
+
+			$validator = Validator::make($req->all(), [
+				'role_name' => 'required',
+				'role_code' => 'required',
+				'user_type_id' => 'required',
+				'permit_ids' => 'required|array',
+			], [
+				'role_name.required' => 'Please fill the role name field',
+				'role_code.required' => 'Please fill the role code field',
+				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'permit_ids.required' => 'Please select permit from permit dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			if($req->id){
+
+				$role_code_exists=model('Role')::where([
+					'user_type_id'=>$req->user_type_id,
+					'role_code'=>$req->role_code
+				])->where('id', '!=', $req->id)->exists();
+
+			}else{
+
+				$role_code_exists=model('Role')::where([
+					'user_type_id'=>$req->user_type_id,
+					'role_code'=>$req->role_code
+				])->exists();
+
+			}
+
+			if($role_code_exists){
+				return res_msg('Sorry, given role code already exists.', 403);
+			}
+
+
+			if($req->id){
+				$role=model('Role')::find($req->id);
+				$role->created_at=$carbon->now();
+				model('RolePermit')::where('role_id', $req->id)->delete();
+				$msg="Access role updated successfully!.";
+			}else{
+				$role=new \App\Models\Role;
+				//$role->added_by=$auth_user->id;
+				$role->updated_at=$carbon->now();
+				$msg="Access role created successfully!.";
+			}
+
+			$role->fill($req->only(
+				'user_type_id',
+				'role_name',
+				'role_code'
+			));
+
+			$role->save();
+
+			$role_permit_data=[];
+
+			foreach($req->permit_ids as $permit_id){
+
+				array_push($role_permit_data, [
+					'permit_id' => $permit_id,
+					'role_id' => $role->id,
+					'created_at' => $carbon->now()
+				]);
+
+			}
+
+			model('RolePermit')::insert($role_permit_data);
+			return res_msg($msg);
+
+		} 
 
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}
