@@ -121,8 +121,7 @@ export default [
       path: '/settings/commission',
       component: Commission,
       name: 'Commission'
-    },
-    {
+    },{
       path: '/settings/email-settings',
       component: EmailSettings,
       name: 'EmailSettings'

@@ -19,89 +19,93 @@
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title text-primary" v-if="!form.role.id">Add Role</h5>
-                <h5 class="card-title text-primary" v-if="form.role.id">Edit Role</h5>
-                <div class="form-row add_role_form">
+        <section class="form-section">
 
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="role_name">
-                                Role Name
-                                <span class="text-danger">*</span>
-                            </label>
-                            <input type="text" v-model="form.role.role_name" class="form-control" id="role_name" placeholder="Enter role name">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-primary" v-if="!form.role.id">Add Role</h5>
+                    <h5 class="card-title text-primary" v-if="form.role.id">Edit Role</h5>
+                    <div class="form-row add_role_form">
+
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="role_name">
+                                    Role Name
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" v-model="form.role.role_name" class="form-control" id="role_name" placeholder="Enter role name">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="role_code">
+                                    Role Code
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" v-model="form.role.role_code" class="form-control" id="role_code" placeholder="Enter role code">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="user_type_id">
+                                    User Type<span class="text-danger">*</span>
+                                </label>
+                                <treeselect v-model="form.role.user_type_id" :options="userTypes" placeholder="Select user type" id="user_type_id" autocomplete="off" v-on:input="get_permits()"/>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+
+                            <button type="submit" class="btn btn-primary btn-block mt-2" v-if="!form.role.id" @click.prevent="save_role()">Submit</button>
+
+                            <button type="submit" class="btn btn-primary btn-block mt-2" v-if="form.role.id" @click.prevent="save_role()">Update</button>
+
                         </div>
                     </div>
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="role_code">
-                                Role Code
-                                <span class="text-danger">*</span>
-                            </label>
-                            <input type="text" v-model="form.role.role_code" class="form-control" id="role_code" placeholder="Enter role code">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="user_type_id">
-                                User Type<span class="text-danger">*</span>
-                            </label>
-                            <treeselect v-model="form.role.user_type_id" :options="userTypes" placeholder="Select user type" id="user_type_id" autocomplete="off" v-on:input="get_permits()"/>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-
-                        <button type="submit" class="btn btn-primary btn-block mt-2" v-if="!form.role.id" @click.prevent="save_role()">Submit</button>
-
-                        <button type="submit" class="btn btn-primary btn-block mt-2" v-if="form.role.id" @click.prevent="save_role()">Update</button>
-
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-
-        <div class="permits-cards" v-if="form.role.user_type_id">
-            <div v-for="(permit, index) in list.permits" class="card mt-1" :key="index">
-                <div class="card-header border-bottom p-1">
-                    <b-form-checkbox class="custom-control-primary"
-                        :value="permit.id"
-                        v-model="form.role.permit_ids"
-                    >
-                        <strong class="text-primary" v-html="permit.permit_title"></strong>
-                    </b-form-checkbox>
-                    <b-form-checkbox
-                        class="custom-control-success"
-                        v-on:change="select_all_with_childs(permit)"
-                        v-model="permit.select_all"
-                    >
-                        All
-                    </b-form-checkbox>
-                </div>
-                <div v-if="permit.childs.length" class="card-body p-1">
-                    <div class="row">
-                        <div class="col-md-3" v-for="child_permit in permit.childs" :key="child_permit.id">
-                            <b-form-checkbox class="custom-control-primary"
-                                :value="child_permit.id"
-                                v-model="form.role.permit_ids"
-                            >
-                                <span v-html="child_permit.permit_title"></span>
-                            </b-form-checkbox>
-                        </div>
-                    </div>
+                    
                 </div>
             </div>
-        </div>
 
-        <div v-else class="card mt-1">
-            <div class="card-body p-1">
-                <div class="alert alert-warning text-center p-1 mb-0" role="alert">
-                    Please select an user type to assign role permissions.
+            <div class="permits-cards" v-if="form.role.user_type_id">
+                <div v-for="(permit, index) in list.permits" class="card mt-1" :key="index">
+                    <div class="card-header border-bottom p-1">
+                        <b-form-checkbox class="custom-control-primary"
+                            :value="permit.id"
+                            v-model="form.role.permit_ids"
+                        >
+                            <strong class="text-primary" v-html="permit.permit_title"></strong>
+                        </b-form-checkbox>
+                        <b-form-checkbox
+                            class="custom-control-success"
+                            v-on:change="select_all_with_childs(permit)"
+                            v-model="permit.select_all"
+                        >
+                            All
+                        </b-form-checkbox>
+                    </div>
+                    <div v-if="permit.childs.length" class="card-body p-1">
+                        <div class="row">
+                            <div class="col-md-3" v-for="child_permit in permit.childs" :key="child_permit.id">
+                                <b-form-checkbox class="custom-control-primary"
+                                    :value="child_permit.id"
+                                    v-model="form.role.permit_ids"
+                                >
+                                    <span v-html="child_permit.permit_title"></span>
+                                </b-form-checkbox>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+
+            <div v-else class="card mt-1">
+                <div class="card-body p-1">
+                    <div class="alert alert-warning text-center p-1 mb-0" role="alert">
+                        Please select an user type to assign role permissions.
+                    </div>
+                </div>
+            </div>
+
+        </section>
 
     </main-layout>
 </section>
@@ -229,7 +233,7 @@ export default{
             var url=ref.url('api/v1/university/ajax/add_edit_role');
 
             try{
-                ref.wait_me('.wait_me_edit_form');
+                ref.wait_me('.form-section');
                 var res = await jq.post(url, ref.form.role);
                 this.$router.push('/settings/access-roles')
                 ref.alert(res.msg);
@@ -238,7 +242,7 @@ export default{
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
             }finally{
-                ref.wait_me('.wait_me_edit_form', 'hide');
+                ref.wait_me('.form-section', 'hide');
             }
 
         },
@@ -269,18 +273,20 @@ export default{
 
             if(this.$route.params.id){
                 var role_id=this.hash_id(this.$route.params.id, false)[0];
-                console.log(role_id);
                 
                 var jq=ref.jq();
                 var url=ref.url('api/v1/university/ajax/get_role_item_by_id');
 
                 try {
+
                     var res = await jq.get(url, { role_id: role_id });
-                    console.log(res);
-                    ref.form.role.role_name = res.data.role.name;
-                    ref.form.role.role_code = res.data.role.code;
+
+                    ref.form.role.id = res.data.role.id;
+                    ref.form.role.role_name = res.data.role.role_name;
+                    ref.form.role.role_code = res.data.role.role_code;
                     ref.form.role.user_type_id = res.data.role.user_type_id;
                     ref.form.role.permit_ids = res.data.permit_ids
+
                 } catch (err) {
                     ref.alert(ref.err_msg(err), 'error');
                 }

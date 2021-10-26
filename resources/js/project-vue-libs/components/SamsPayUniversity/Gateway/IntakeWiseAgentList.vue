@@ -115,7 +115,7 @@
                                 <th>Dispute</th>
                                 <th>Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
-                                <th></th>
+                                <th>Actions</th>
                                 <!-- <th>Accepted</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -197,10 +197,13 @@
                                 <td class="projected-comm">
                                     &#163;<span v-html="random_number(15000)"></span>
                                 </td>
-                                <td>
+                                <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <list-icon v-on:click="showActiviyLog()" class="ml-1 text-info"></list-icon>
+                                    <message-square-icon style="margin-right: 5px;"  v-on:click="toggle_list_comment_form()"></message-square-icon>
+
+                                    <list-icon v-on:click="showActiviyLog()"></list-icon>
+
                                 </td>
                                 <!-- <td>
                                     <span class="text-truncate align-middle" v-html="'£ ' + item.student_fees"></span><br>
@@ -254,6 +257,38 @@
 
         <!-- Compose Email Modal -->
 
+        <sidebar-form 
+            :show_sidebar="flag.show_list_comment_form"
+            v-on:toggle-sidebar="toggle_list_comment_form()"
+        >
+            <div class="mb-1">
+                <h5>
+                    <span class="align-middle">Add a Comment</span>
+                </h5>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <label class="form-label">Comment For</label>
+                    <div class="row">
+                        <div class="col">
+                            <b-form-radio name="comment_for">Unversity</b-form-radio>
+                        </div>
+                        <div class="col">
+                            <b-form-radio name="comment_for">Agent</b-form-radio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col">
+                    <textarea class="form-control" rows="4" placeholder="Enter your message"></textarea>
+                </div>
+            </div>
+
+        </sidebar-form>
+
     </main-layout>
 </section>
 </template>
@@ -262,10 +297,10 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem, BFormRadio } from 'bootstrap-vue'
 import moment from 'moment'
 import SidebarForm from '../../SidebarForm';
-import { ListIcon } from 'vue-feather-icons'
+import { ListIcon, MessageSquareIcon  } from 'vue-feather-icons'
 import Hashids from 'hashids';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
@@ -275,7 +310,9 @@ export default{
         MainLayout,
         BPagination, BDropdown, BDropdownItem,
         SidebarForm,
-        ListIcon
+        ListIcon,
+        MessageSquareIcon,
+        BFormRadio 
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
@@ -297,12 +334,18 @@ export default{
                 show_agent_form: false,
                 show_filter: false,
                 show_modal_activity_log: false,
+                show_list_comment_form: false
             },
             form:{
                 send_invitation:{
                     checked_all: false,
                     agent_ids:[]
                 },
+                list_comment:{
+                    visible_type_id:'',
+                    message:'',
+                    list_id:''
+                }
             },
             info:{
                 intake:{
@@ -311,10 +354,25 @@ export default{
                 total_agents:0,
                 total_students:0,
                 download_url:'#',
+            },
+            list:{
+                user_types:[]
             }
         };
     },
     methods:{
+        init_data: async function(){
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/intake_agent_list_init_data');
+
+            try{
+                var res=await jq.get(url);
+                ref.list.user_types=res.data.user_types;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         ClearSearchData () {
             this.search.agent_code = ''
         },
@@ -501,6 +559,10 @@ export default{
 
             }else return true;
 
+        },
+        toggle_list_comment_form: async function(){
+            var ref=this;
+            ref.flag.show_list_comment_form=!ref.flag.show_list_comment_form;
         }
     },
     computed: {
@@ -527,7 +589,15 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getListData()
+        this.getListData();
+        this.init_data();
     }
 }
 </script>
+
+<style scoped>
+.form-label{
+    font-size: 14px;
+    font-weight: 500;
+}
+</style>

@@ -78,7 +78,7 @@ export default{
     .scrollbar_design {
         width: 100%;
         height: auto;
-        overflow-y: scroll;
+        overflow-y: auto;
         /* overflow-x: hidden; */
     }
 
