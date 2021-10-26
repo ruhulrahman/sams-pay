@@ -34,11 +34,15 @@
                         </p>
                     </div>
                     <div class="col-md-6  text-right">
+                        <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
+                            <i data-feather="plus-square"></i>
+                            Import Agent student
+                        </button>
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
                             <b-dropdown-item  download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
-                        </b-dropdown> 
+                        </b-dropdown>
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
@@ -401,6 +405,9 @@ export default{
         },
         gotoAgentWiseStudentListPage: function (item) {
             this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id), intake_id: this.$route.params.id } })
+        },
+        gotoImportAgentMultipleStudentPage: function () {
+            this.$router.push({ name: 'AddAgentMultipleStudent', params: { intake_id: this.$route.params.id } })
         },
         async searchData () {
             this.getListData();

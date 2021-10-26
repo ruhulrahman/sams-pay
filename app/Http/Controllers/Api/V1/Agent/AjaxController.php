@@ -360,7 +360,7 @@ class AjaxController extends Controller
 				'statuses' => $statuses
 			]);
 
-		}  else if ($name == "agent_student_duplicate_check") {
+		} else if ($name == "agent_student_duplicate_check") {
 
 			$agentStudent = model('AgentStudent')::where([
 				'uni_ref_no' => $req->uni_ref_no

@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AgentCompaniesImport;
+use App\Imports\UniAgentStudentImport;
 use App\Imports\BulkAgentStudentImport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
@@ -193,7 +194,7 @@ class AjaxController extends Controller{
 			return res_msg('University course level data list', 200, [
 				'list' => $list
 			]);
-		}elseif($name=="get_university_intake_list"){
+		} else if($name=="get_university_intake_list"){
 
 			$list=model('UniversityIntake')::where([
 				'uni_id'=>$auth_uni->id
@@ -211,6 +212,18 @@ class AjaxController extends Controller{
 				$row->total_submitted_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->count();
 				$row->unverified_bulk_students=$row->bulk_agent_student()->whereNull('verified_at')->count();
 			}
+
+			return res_msg('University intake data list', 200, [
+				'list' => $list
+			]);
+
+		} else if($name=="get_intake_list"){
+
+			$list=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->orderBy(
+				'intake_month', 'DESC'
+			)->get();
 
 			return res_msg('University intake data list', 200, [
 				'list' => $list
@@ -945,6 +958,64 @@ class AjaxController extends Controller{
 				'list' => $agentAgreementHistory
 			]);
 
+		} else if($name=="mulitiple_uni_agent_student_import_init_data"){
+
+			$months=months('M');
+			$formatted_months=[];
+
+			foreach($months as $key=>$val){
+				array_push($formatted_months, [
+					'id'=>$key,
+					'label'=>$val
+				]);
+			}
+
+			$year_range=range(now()->subYears(1)->year, now()->addYears(1)->year);
+
+			$years=[];
+
+			foreach($year_range as $val){
+				array_push($years, [
+					'id'=>$val,
+					'label'=>$val
+				]);
+			}
+
+			return res_msg('Initial data', 200, [
+				'months'=>$formatted_months,
+				'years'=>$years
+			]);
+
+		} else if ($name == "agent_student_duplicate_check") {
+
+			$agentStudent = model('AgentStudent')::where([
+				'uni_ref_no' => $req->uni_ref_no
+				//'intake_id' => $req->intake_id,
+			])->exists();
+
+			$agentCompany = model('AgentCompany')::where('agent_code', $req->banner_code)->first();
+			
+			$match_item=NULL;
+			$match_agent_code=NULL;
+
+			if ($agentStudent) {
+				$match_item = 1;
+			} else {
+				$match_item = 0;
+			}
+
+			if ($agentCompany) {
+				$match_banner_code = 1;
+			} else {
+				$match_banner_code = 0;
+			}
+
+			return res_msg('Agent student duplicate check!', 201, [
+				'success' => true,
+				'duplicate_uni_ref_no' => $match_item,
+				'match_banner_code' => $match_banner_code,
+			]);
+			
 		}elseif($name=="intake_agent_list_init_data"){
 
 			$user_types=model('Status')::whereIn('code', [
@@ -3097,7 +3168,7 @@ class AjaxController extends Controller{
 				'message' => 'required|string',
 				'list_id' => 'required'
 			], [
-				'visible_type_id.required' => 'Please comment to type.'
+				'visible_type_id.required' => 'Please select comment to type.'
 			]);
 
 			if ($validator->fails()) {
@@ -3116,7 +3187,116 @@ class AjaxController extends Controller{
 				'message'=>$req->message
 			]);
 
-			return res_msg('Comment submitted successfully.')
+			return res_msg('Comment submitted successfully.');
+
+		} else if ($name == "multiple_uni_agent_student_excel_file_import") {
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+
+			$file = $req->file('file');
+
+			$uni_agent_student_import = new UniAgentStudentImport;
+
+			$uni_agent_student_import->import($file);
+
+			$imported_list = $uni_agent_student_import->getImportedRows();
+
+			return res_msg('Agent student Excel file imported successfully!', 201, [
+				'success' => true,
+				'imported_list' => $imported_list,
+			]);
+
+		}elseif($name=="mulitiple_uni_agent_student_store"){
+
+	        $validator = Validator::make($req->all(), [
+	            'agent_students'=> 'required|array',
+	            'agent_students.*.banner_code' => 'required',
+	            'agent_students.*.uni_ref_no' => 'required',
+	            'agent_students.*.first_name' => 'required',
+	            'agent_students.*.last_name' => 'required',
+	            'agent_students.*.dob' => 'required|date',
+	            'agent_students.*.country_id' => 'required',
+	            'agent_students.*.subject' => 'required',
+	            'agent_students.*.course_level' => 'required',
+	            'agent_students.*.intake_month' => 'required',
+	            'agent_students.*.intake_year' => 'required',
+	            //'agent_students.*.intake_id' => 'required',
+	            'agent_students.*.tuition_fee' => 'required',
+	        ], [
+				'agent_students.*.banner_code.required' => 'Please fill the banner code field.',
+				'agent_students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
+				'agent_students.*.first_name.required' => 'Please fill the first name field.',
+				'agent_students.*.last_name.required' => 'Please fill the last name field.',
+				'agent_students.*.dob.required' => 'Please fill the dob field.',
+				'agent_students.*.country_id.required' => 'Please fill the country_id field.',
+				'agent_students.*.subject.required' => 'Please fill the subject field.',
+				'agent_students.*.course_level.required' => 'Please enter course_level number.',
+				'agent_students.*.intake_month.required' => 'intake month Not match or empty.',
+				'agent_students.*.intake_year.required' => 'intake year Not match or empty.',
+				'agent_students.*.tuition_fee.required' => 'Please fill the tuition_fee field.',
+			]);
+
+	        if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$insert_data = [];
+			$now=$carbon->now()->toDateTimeString();
+
+			$status = model('Status')::where('code', 'as_submission_pending')->first();
+
+			foreach ($req->agent_students as $item) {
+
+				/* $as_list=model('AgentStudentList')::firstOrCreate([
+					'intake_id'=> $item['intake_id'],
+					'agent_company_id'=> $auth_user->institute_id,
+				], [
+					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $item['intake_id']),
+					'added_by'=>$auth_user->id,
+					'created_at'=>$now
+				]); */
+
+				$intake_month=\Carbon\Carbon::createFromFormat(
+					'Y-m-d',
+					$item['intake_year'].'-'.$item['intake_month'].'-01'
+				)->toDateTimeString();
+
+				$student_info = model('AgentStudent')::create([
+					'agent_code' => $item['banner_code'],
+					'uni_ref_no' => $item['uni_ref_no'],
+					'first_name' => $item['first_name'],
+					'last_name' => $item['last_name'],
+					'dob' => new Carbon($item['dob']),
+					'country_id' => $item['country_id'],
+					'subject' => $item['subject'],
+					'course_level_id' => $item['course_level_id'],
+					'tuition_fee' => $item['tuition_fee'],
+					//'intake_id' => $item['intake_id'],
+					'intake_month'=>$intake_month,
+					//'intake_year' => $item['intake_year'],
+					'submission_status_id' => $status->id,
+					'added_by' => $auth_user->id,
+					'agent_company_id' => $auth_user->institute_id,
+					//'list_id'=>$as_list->id,
+					'created_at' =>$now
+				]);
+
+			}
+
+			DB::table('agent_student_lists')->insert($insert_data);
+
+			return res_msg('Student Created Successfully!');
 
 		}
 

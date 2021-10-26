@@ -25,6 +25,7 @@ import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
+import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
 // import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
@@ -179,5 +180,10 @@ export default [
       path: '/settings/access-roles',
       component: AccessRoles,
       name: 'AccessRoles'
+    },
+    {
+      path: '/gateway/import-agent-multiple-student/:intake_id',
+      component: AddAgentMultipleStudent,
+      name: 'AddAgentMultipleStudent'
     }
 ]
