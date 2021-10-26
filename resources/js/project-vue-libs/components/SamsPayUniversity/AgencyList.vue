@@ -171,7 +171,7 @@
                             >
                             <div class="mb-1">
                                 <h5 class="">
-                                    <span class="align-middle">Edit Agent</span>
+                                    <span class="align-middle">Edit Agent Agreement</span>
                                 </h5>
                             </div>
                             <div class="flex-grow-1 wait_me_edit_form">
@@ -443,13 +443,14 @@
                                     </div>
                                 </td>
                                 <td class="text-center">
-                                    <small @click="editAgreementData(item)" v-if="item.agreement_expiry">
-                                        {{ dDate(item.agreement_expiry) }}
-                                        <i class="fa fa-calendar" aria-hidden="true"></i>
-                                    </small>
-                                    <button @click="editAgreementData(item)" class="btn btn-sm btn-primary" v-if="!item.agreement_expiry">
-                                        <i class="fa fa-plus-circle" ></i>
-                                    </button>                                   
+                                    <div v-if="item.agreement_expiry" @click="editAgreementData(item)">
+                                        <small>
+                                            {{ dDate(item.agreement_expiry) }}
+                                            <!-- <i class="fa fa-calendar"></i> -->
+                                        </small><br>
+                                        <small class="badge badge-light-primary" v-if="item.agreement_renewable == 1">Renewable</small>
+                                    </div>
+                                    <i v-else @click="editAgreementData(item)" class="fa fa-calendar"></i>                                 
                                 </td>
                                 <!-- <td class="text-center">
                                     <small v-if="item.signed_up_at" v-html="dDate(item.signed_up_at)"></small>
