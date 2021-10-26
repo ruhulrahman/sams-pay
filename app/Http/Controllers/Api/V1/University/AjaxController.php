@@ -694,8 +694,15 @@ class AjaxController extends Controller{
 
 			$status_inactive = model('Status')::where('code', 'uni_agent_status_inactive')->first();
 			$status_suspended = model('Status')::where('code', 'uni_agent_status_suspended')->first();
+			$status_active = get_status('uni_agent_status_approved');
+			
 	        $total_row = $auth_uni->agent_companies()->count();
-			$signed_up_count = $auth_uni->agent_companies()->whereNotNull('signed_up_at')->count();
+
+			$signed_up_count = $auth_uni->agent_companies()
+										->whereNotNull('signed_up_at')
+										->where('uni_status_id', $status_active->id)
+										->count();
+
 			$inactive_count = $auth_uni->agent_companies()
 										->where('uni_status_id', $status_inactive->id)
 										->orwhere('uni_status_id', $status_suspended->id)

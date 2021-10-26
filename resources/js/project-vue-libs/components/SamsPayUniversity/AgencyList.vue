@@ -70,9 +70,9 @@
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3> Agent List</h3>
-                        <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
-                        <small class="badge badge-pill badge-light-success mr-1" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
-                        <small class="badge badge-pill badge-light-danger mr-1" v-html="'Inactive - ' + agencyInactiveListCount"></small>
+                        <small  v-show="agencyListCount" class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
+                        <small  v-show="agencySingUpListCount" class="badge badge-pill badge-light-success mr-1" v-html="'Active - ' + agencySingUpListCount"></small>
+                        <small v-show="agencyInactiveListCount" class="badge badge-pill badge-light-danger mr-1" v-html="'Inactive - ' + agencyInactiveListCount"></small>
                         <!-- <small class="badge badge-pill badge-light-secondary" v-html="'Newly Joined - ' + agencyNewlySignedUpCount"></small> -->
                     </div>
                     <div class="col-6 text-right">
