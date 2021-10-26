@@ -958,7 +958,6 @@ class AjaxController extends Controller{
 				'list' => $agentAgreementHistory
 			]);
 
-<<<<<<< HEAD
 		} else if($name=="mulitiple_uni_agent_student_import_init_data"){
 
 			$months=months('M');
@@ -1015,7 +1014,6 @@ class AjaxController extends Controller{
 				'success' => true,
 				'duplicate_uni_ref_no' => $match_item,
 				'match_banner_code' => $match_banner_code,
-=======
 		}elseif($name=="intake_agent_list_init_data"){
 
 			$user_types=model('Status')::whereIn('code', [
@@ -1026,7 +1024,6 @@ class AjaxController extends Controller{
 
 			return res_msg('Intake agent list Initial data', 200, [
 				'user_types'=>$user_types
->>>>>>> 72f22eaef619b04701610f2b257cca4b31fb0247
 			]);
 
 		}
