@@ -238,6 +238,9 @@ export default {
 		dYear: function (value, format='YYYY') {
 			return moment(value).format(format)
 		},
+		dNow: function (value) {
+			return moment(value).fromNow()
+		},
 		integer: function (value) {
 			const integerValue = value | 0
 			return Number(integerValue).toLocaleString()

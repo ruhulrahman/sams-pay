@@ -220,6 +220,19 @@
                                 </div>
                                 <div class="card-body">
                                     <ul class="timeline">
+                                        <li class="timeline-item" v-for="(logItem, logIndex) in activityLogList" :key="logIndex">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Agreement Expiry</h6>
+                                                    <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
+                                                </div>
+                                                <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
+                                                <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
+                                                <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
+                                                <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
+                                            </div>
+                                        </li>                                        
                                         <li class="timeline-item">
                                             <span class="timeline-point timeline-point-indicator"></span>
                                             <div class="timeline-event">
@@ -605,6 +618,7 @@ export default{
             treeselectStatusList: [],
             supervisorList: [],
             regionList: [],
+            activityLogList: [],
             regionCountryList: [],
             countryList: [],
             regionData: [],
@@ -865,6 +879,12 @@ export default{
                 }
             })
             this.regionData = res.data.regionList
+        },
+        getActivityLogData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_activity_log_data'));
+            this.activityLogList = res.data.list
         },
         invitation_confirmation: function(){
             // this.$refs.invitation_confirmation.show();
@@ -1176,6 +1196,7 @@ export default{
         // this.getNewlySignedUpCountCount();
         this.getListData();
         this.getRegionList()
+        this.getActivityLogData()
         feather.replace();
     }
 }
