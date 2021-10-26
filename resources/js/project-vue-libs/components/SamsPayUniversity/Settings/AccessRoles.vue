@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Role Permit</li>
+                                <li class="breadcrumb-item active">Access Roles</li>
                             </ol>
                         </div>
                     </div>
@@ -22,12 +22,12 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Role Permit</h3>
+                        <h3>Access Roles</h3>
                     </div>
                     <div class="col-6 text-right">
-                        <router-link to="/settings/add-role-permit" type="button" class="btn btn-primary waves-effect waves-float waves-light">
+                        <router-link to="/settings/add-role" type="button" class="btn btn-primary waves-effect waves-float waves-light">
                             <i data-feather="plus-square"></i>
-                            Add New Role Permit
+                            Add New Role
                         </router-link>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
                                 <th>SL</th>
                                 <th>Role</th>
                                 <th>Role Code</th>
-                                <th>Permit</th>
+                                <th>Related Permits</th>
                                 <th>Active</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
@@ -56,7 +56,7 @@
                                 </td>
                                 <td>
                                     <div v-if="item.permits">
-                                        <span  class="badge badge-primary mr-1 mt-1" v-for="(item2, index2) in item.permits" :key="index2">
+                                        <span  class="badge badge-light-primary mr-1 mt-1" v-for="(item2, index2) in item.permits" :key="index2">
                                             <span v-if="item2.permit" v-html="item2.permit.permit_title"></span>
                                         </span>
                                     </div>

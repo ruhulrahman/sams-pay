@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 use phpDocumentor\Reflection\Types\Null_;
 
-class AjaxController extends Controller
-{
-	public function get(Request $req, $name)
-	{
+class AjaxController extends Controller{
+	
+	public function get(Request $req, $name){
+
 		$auth_user = $req->user();
 		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
@@ -887,58 +887,39 @@ class AjaxController extends Controller
 				'list' => $permit
 			]);
 
-		} elseif($name=="get_permits_list_by_parent"){
+		}elseif($name=="get_permits_by_user_type"){
 
-			$permit = model('Permit')::with('user_type', 'parent', 'childs')
-									->whereNull('parent_id')
-									->get();
+			$permits=model('Permit')::with(
+				'childs'
+			)->whereNull(
+				'parent_id'
+			)->where([
+				'user_type_id'=>$req->user_type_id
+			])->get();
 
 			function format_nasted_permit($permit) {
-				// $data = [];
+
 				$temp = $permit->toArray();
 				$temp['childs'] = [];
+				$temp['select_all']=false;
 
 				if ($permit->childs->isNotEmpty()) {
 					foreach ($permit->childs as $child) {
 						array_push($temp['childs'], format_nasted_permit($child));
 					}
 				}
-				
-				// array_push($data, $temp);
-				// return $data;
+
 				return $temp;
 			}
-
-			// $data = [];
-
-			// foreach($permit as $item) {
-			// 	$childs = [];
-			// 	foreach($item->childs as $child) {
-			// 		$childs[] = array(
-			// 			'id' => $child->id,
-			// 			'user_type_id' => $child->user_type_id,
-			// 			'parent_id' => $child->parent_id,
-			// 			'permit_title' => $child->permit_title,
-			// 		);
-			// 	}
-
-			// 	$data[] = array(
-			// 		'id' => $item->id,
-			// 		'user_type_id' => $item->user_type_id,
-			// 		'parent_id' => $item->parent_id,
-			// 		'permit_title' => $item->permit_title,
-			// 		'childs' => $childs,
-			// 	);
-			// }
 			
-			$data = [];
+			$list = [];
 
-			foreach ($permit as $item) {
-				array_push($data, format_nasted_permit($item));
+			foreach ($permits as $permit) {
+				array_push($list, format_nasted_permit($permit));
 			}
 
 	        return res_msg('Permit list', 200, [
-				'list' => $data
+				'permits' => $list
 			]);
 
 		} elseif($name=="get_activity_log_data"){

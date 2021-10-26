@@ -456,22 +456,20 @@ export default{
                                 url:'/settings/agent-account-managers'
                             },
                             {
+                                id: 'permits',
+                                label: 'Permits',
+                                icon: 'key',
+                                url:'/settings/permits'
+                            }, {
+                                id: 'access_roles',
+                                label: 'Access Roles',
+                                icon: 'lock',
+                                url:'/settings/access-roles'
+                            }, {
                                 id: 'user_role',
                                 label: 'User Role',
                                 icon: 'square',
                                 url:'/settings/user-role'
-                            },
-                            {
-                                id: 'permit',
-                                label: 'Permit',
-                                icon: 'key',
-                                url:'/settings/permit'
-                            },
-                            {
-                                id: 'role_list',
-                                label: 'Role permit',
-                                icon: 'lock',
-                                url:'/settings/role-permit-list'
                             },
                             // {
                             //     id: 'role_permit',

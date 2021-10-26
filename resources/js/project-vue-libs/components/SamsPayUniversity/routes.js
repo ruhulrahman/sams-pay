@@ -32,9 +32,9 @@ import ResetPassword from './ResetPassword.vue';
 import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
 import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
 import UserRole from './Settings/UserRole.vue';
-import Permit from './Settings/Permit.vue';
-import AddRolePermit from './Settings/AddRolePermit.vue';
-import RolePermitList from './Settings/RolePermitList.vue';
+import Permits from './Settings/Permits.vue';
+import AddRole from './Settings/AddRole.vue';
+import AccessRoles from './Settings/AccessRoles.vue';
 
 export default [
     { 
@@ -167,18 +167,18 @@ export default [
       name: 'UserRole'
     },
     {
-      path: '/settings/permit',
-      component: Permit,
-      name: 'Permit'
+      path: '/settings/permits',
+      component: Permits,
+      name: 'Permits'
     },
     {
-      path: '/settings/add-role-permit/:id?',
-      component: AddRolePermit,
-      name: 'AddRolePermit'
+      path: '/settings/add-role/:id?',
+      component: AddRole,
+      name: 'AddRole'
     },
     {
-      path: '/settings/role-permit-list',
-      component: RolePermitList,
-      name: 'RolePermitList'
-    },
+      path: '/settings/access-roles',
+      component: AccessRoles,
+      name: 'AccessRoles'
+    }
 ]
