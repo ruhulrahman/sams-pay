@@ -2,12 +2,7 @@
     <div class="sidebar-div row" v-show="show_sidebar">
             <div class="container">
                 <div class="overlay col-lg-9 col-md-7" v-on:click="toggle_sidebar()"></div>
-                <div class="sidebar-form col-lg-3 col-md-5">
-                    <!-- <h4 class="card-title" v-if="title">{{ title }}
-                        <button type="button" v-on:click="toggle_sidebar()" class="close">
-                            <x-icon size="1.5x" class="custom-class"></x-icon>
-                        </button>
-                    </h4> -->
+                <div class="sidebar-form col-lg-3 col-md-5 scrollbar_design">
                     <button type="button" v-on:click="toggle_sidebar()" class="close">
                         <x-icon size="1.5x" class="custom-class"></x-icon>
                     </button>
@@ -78,5 +73,32 @@ export default{
         box-shadow: 5px 5px 20px -5px #000;
         /* transition: transform 2s;
          */
+    }
+
+    .scrollbar_design {
+        width: 100%;
+        height: auto;
+        overflow-y: scroll;
+        /* overflow-x: hidden; */
+    }
+
+    .scrollbar_design::-webkit-scrollbar-track
+    {
+        -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+        background-color: #F5F5F5;
+        border-radius: 10px;
+    }
+
+    .scrollbar_design::-webkit-scrollbar
+    {
+        width: 10px;
+        background-color: #F5F5F5;
+    }
+
+    .scrollbar_design::-webkit-scrollbar-thumb
+    {
+        background-color: #3366FF;
+        border-radius: 10px;
+        background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
     }
 </style>

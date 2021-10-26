@@ -692,10 +692,14 @@ class AjaxController extends Controller{
 			]);
 		}  else if ($name == "get_agency_list_count") {
 
-			$status = model('Status')::where('code', 'uni_agent_status_inactive')->first();
+			$status_inactive = model('Status')::where('code', 'uni_agent_status_inactive')->first();
+			$status_suspended = model('Status')::where('code', 'uni_agent_status_suspended')->first();
 	        $total_row = $auth_uni->agent_companies()->count();
 			$signed_up_count = $auth_uni->agent_companies()->whereNotNull('signed_up_at')->count();
-			$inactive_count = $auth_uni->agent_companies()->where('uni_status_id', $status->id)->count();
+			$inactive_count = $auth_uni->agent_companies()
+										->where('uni_status_id', $status_inactive->id)
+										->orwhere('uni_status_id', $status_suspended->id)
+										->count();
 			$newly_signed_up_count = $auth_uni->agent_companies()->where([
 				['signed_up_at', '>=', Carbon::now()->subDays(30)],
 			])->count();
@@ -922,7 +926,7 @@ class AjaxController extends Controller{
 				'permits' => $list
 			]);
 
-		} elseif($name=="get_activity_log_data"){
+		} elseif($name=="get_agent_agreement_hisotry_list"){
 
 			$agentAgreementHistory = model('AgentAgreementHistory')::with('user', 'agent', 'university')
 									->orderBy('id', 'desc')
@@ -2587,7 +2591,7 @@ class AjaxController extends Controller{
 				'created_at' => $carbon->now()
 			]);
 
-			return res_msg('Data updated successfully!');
+			return res_msg('Agent data updated successfully!');
 		} elseif($name=="save_agent_account_managers"){
 
 			$v_rules=[
