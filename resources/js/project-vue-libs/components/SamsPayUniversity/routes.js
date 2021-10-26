@@ -33,7 +33,7 @@ import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
 import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
 import UserRole from './Settings/UserRole.vue';
 import Permits from './Settings/Permits.vue';
-import AddRole from './Settings/AddRole.vue';
+import AddEditRole from './Settings/AddEditRole.vue';
 import AccessRoles from './Settings/AccessRoles.vue';
 
 export default [
@@ -172,9 +172,9 @@ export default [
       name: 'Permits'
     },
     {
-      path: '/settings/add-role/:id?',
-      component: AddRole,
-      name: 'AddRole'
+      path: '/settings/add-edit-role/:id?',
+      component: AddEditRole,
+      name: 'AddEditRole'
     },
     {
       path: '/settings/access-roles',

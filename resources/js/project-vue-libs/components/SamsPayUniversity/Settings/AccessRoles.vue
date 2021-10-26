@@ -25,7 +25,7 @@
                         <h3>Access Roles</h3>
                     </div>
                     <div class="col-6 text-right">
-                        <router-link to="/settings/add-role" type="button" class="btn btn-primary waves-effect waves-float waves-light">
+                        <router-link to="/settings/add-edit-role" type="button" class="btn btn-primary waves-effect waves-float waves-light">
                             <i data-feather="plus-square"></i>
                             Add New Role
                         </router-link>
@@ -257,7 +257,7 @@ export default{
             }
         },
         editData: function (item) {
-            this.$router.push({ name: 'AddRolePermit', params: { id: this.hash_id(item.id) } })
+            this.$router.push({ name: 'AddEditRole', params: { id: this.hash_id(item.id) } })
             // this.toggle_right_sidebar_form()
             // this.saveData = false
 

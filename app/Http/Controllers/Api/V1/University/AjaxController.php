@@ -879,13 +879,15 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_role_item_by_id"){
 
-			$role = model('Role')::with('permits.permit')->where('id', $req->id)->first();
-			// $rolePermit = model('RolePermit')::where('role_id', $req->id)->get();
-			$rolePermit = model('RolePermit')::where('role_id', $req->id)->pluck('permit_id');
+			$role = model('Role')::find($req->role_id);
+	
+			$permit_ids = model('RolePermit')::where(
+				'role_id', $req->role_id
+			)->pluck('permit_id');
 
-	        return res_msg('Permit list', 200, [
-				'role' => $role,
-				'rolePermit' => $rolePermit,
+			return res_msg('Permit list', 200, [
+				'role'=>$role,
+				'permit_ids' => $permit_ids,
 			]);
 
 		} elseif($name=="get_permits_list_by_parent_group"){

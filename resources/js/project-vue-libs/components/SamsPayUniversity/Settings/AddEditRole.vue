@@ -11,7 +11,7 @@
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item"><router-link to="/settings/access-roles">Access Roles</router-link></li>
-                                <li class="breadcrumb-item active">Add Role</li>
+                                <li class="breadcrumb-item active">Add/Edit Role</li>
                             </ol>
                         </div>
                     </div>
@@ -231,7 +231,7 @@ export default{
             try{
                 ref.wait_me('.wait_me_edit_form');
                 var res = await jq.post(url, ref.form.role);
-                this.$router.push('/settings/role-permit-list')
+                this.$router.push('/settings/access-roles')
                 ref.alert(res.msg);
                 //this.update_reset()
 
@@ -262,11 +262,37 @@ export default{
             }
 
 
+        },
+        check_for_edit: async function(){
+
+            var ref=this;
+
+            if(this.$route.params.id){
+                var role_id=this.hash_id(this.$route.params.id, false)[0];
+                console.log(role_id);
+                
+                var jq=ref.jq();
+                var url=ref.url('api/v1/university/ajax/get_role_item_by_id');
+
+                try {
+                    var res = await jq.get(url, { role_id: role_id });
+                    console.log(res);
+                    ref.form.role.role_name = res.data.role.name;
+                    ref.form.role.role_code = res.data.role.code;
+                    ref.form.role.user_type_id = res.data.role.user_type_id;
+                    ref.form.role.permit_ids = res.data.permit_ids
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+
+            }            
+
         }
     },
     mounted: function(){
         feather.replace();
         this.getUserTypeList();
+        this.check_for_edit();
         //this.getParentPermitList();
     }
 }
