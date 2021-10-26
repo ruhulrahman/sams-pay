@@ -941,6 +941,16 @@ class AjaxController extends Controller
 				'list' => $data
 			]);
 
+		} elseif($name=="get_activity_log_data"){
+
+			$agentAgreementHistory = model('AgentAgreementHistory')::with('user', 'agent', 'university')
+									->orderBy('id', 'desc')
+									->get();
+
+	        return res_msg('activity log list', 200, [
+				'list' => $agentAgreementHistory
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2586,6 +2596,14 @@ class AjaxController extends Controller
 				'agreement_expiry' => new Carbon($req->agreement_expiry),
 				'agreement_renewable' => $req->agreement_renewable,
 				'updated_at' => $carbon->now()
+			]);
+
+			model('AgentAgreementHistory')::create([
+				'uni_id' => $auth_user->institute_id,
+				'agent_id' => $AgentCompany->id,
+				'expiry_date' => new Carbon($req->agreement_expiry),
+				'updated_by' => $auth_user->id,
+				'created_at' => $carbon->now()
 			]);
 
 			return res_msg('Data updated successfully!');
