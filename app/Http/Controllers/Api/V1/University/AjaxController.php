@@ -3090,7 +3090,35 @@ class AjaxController extends Controller{
 			model('RolePermit')::insert($role_permit_data);
 			return res_msg($msg);
 
-		} 
+		}elseif($name=="save_student_list_comment"){
+
+			$validator = Validator::make($req->all(), [
+				'visible_type_id' => 'required',
+				'message' => 'required|string',
+				'list_id' => 'required'
+			], [
+				'visible_type_id.required' => 'Please comment to type.'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$creator_type=get_status('user_type_university');
+
+			model('StudentListComment')::create([
+				'list_id'=>$req->list_id,
+				'creator_type_id'=>$creator_type->id,
+				'creator_id'=>$auth_user->id,
+				'visible_type_id'=>$req->visible_type_id,
+				'message'=>$req->message
+			]);
+
+			return res_msg('Comment submitted successfully.')
+
+		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
 	}

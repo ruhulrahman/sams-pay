@@ -196,7 +196,7 @@
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <message-square-icon style="margin-right: 5px;"  v-on:click="toggle_list_comment_form()"></message-square-icon>
+                                    <message-square-icon style="margin-right: 5px;"  v-on:click="open_list_comment_form(item)"></message-square-icon>
 
                                     <list-icon v-on:click="showActiviyLog()"></list-icon>
 
@@ -267,19 +267,29 @@
                 <div class="col form-group">
                     <label class="form-label">Comment For</label>
                     <div class="row">
-                        <div class="col">
-                            <b-form-radio name="comment_for">Unversity</b-form-radio>
+                        <div class="col" v-for="row in list.user_types" :key="row.id">
+                            <b-form-radio name="comment_for" :value="row.id" v-model="form.list_comment.visible_type_id">
+                                <span v-html="row.name"></span>
+                            </b-form-radio>
                         </div>
-                        <div class="col">
+                        <!-- <div class="col">
                             <b-form-radio name="comment_for">Agent</b-form-radio>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
 
-            <div class="row mt-2">
-                <div class="col">
+            <div class="row">
+                <div class="col form-group">
                     <textarea class="form-control" rows="4" placeholder="Enter your message"></textarea>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="save_list_comment()">
+                        Save
+                    </button>
                 </div>
             </div>
 
@@ -554,8 +564,43 @@ export default{
 
         },
         toggle_list_comment_form: async function(){
+
             var ref=this;
+            var form=ref.form.list_comment;
             ref.flag.show_list_comment_form=!ref.flag.show_list_comment_form;
+
+            if(!ref.flag.show_list_comment_form){
+                form.visible_type_id='';
+                form.message='';
+                form.list_id='';
+            }
+
+        },
+        open_list_comment_form: function(agent_student_list){
+
+            var ref=this;
+            var form=ref.form.list_comment;
+            form.list_id=agent_student_list.id;
+            this.toggle_list_comment_form();
+
+        },
+        save_list_comment: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/save_student_list_comment');
+
+            try{
+                ref.wait_me('.sidebar-form');
+                var res=await jq.post(url, ref.form.list_comment);
+                ref.toggle_list_comment_form();
+                ref.alert(res.msg);
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.sidebar-form', 'hide');
+            }
+
         }
     },
     computed: {
