@@ -890,7 +890,7 @@ class AjaxController extends Controller{
 		}elseif($name=="get_permits_by_user_type"){
 
 			$permits=model('Permit')::with(
-				'user_type', 'childs'
+				'childs'
 			)->whereNull(
 				'parent_id'
 			)->where([
