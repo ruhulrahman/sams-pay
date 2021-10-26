@@ -162,7 +162,7 @@
                 </div>
             
                 <div class="row" v-if="this.editItem">
-                    <div class="col-md-6"></div>
+                    <!-- <div class="col-md-6"></div> -->
                     <div class="col-md-6">
                         <sidebar-form 
                             :show_sidebar="flag.show_agreement_modal_form"
@@ -174,7 +174,7 @@
                                     <span class="align-middle">Edit Agent Agreement</span>
                                 </h5>
                             </div>
-                            <div class="flex-grow-1 wait_me_edit_form">
+                            <div class="flex-grow-1 wait_me_edit_form" >
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="form-group">
@@ -202,6 +202,26 @@
                                         <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
                                 </div>
+                                <div class="row mt-2">
+                                    <div class="col-md-12">
+                                        <h5><span class="align-middle">Agreement History</span></h5>
+                                        <ul class="timeline agent_agreement_history mt-2">
+                                            <li class="timeline-item" v-for="(logItem, logIndex) in agentAgreementHisotryList" :key="logIndex">
+                                                <span class="timeline-point timeline-point-indicator"></span>
+                                                <div class="timeline-event">
+                                                    <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                        <h6>Agreement Expiry</h6>
+                                                        <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
+                                                    </div>
+                                                    <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
+                                                    <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
+                                                    <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
+                                                    <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </sidebar-form>
                     </div>
@@ -219,20 +239,7 @@
                                     <h4 class="card-title">Active Log</h4>
                                 </div>
                                 <div class="card-body">
-                                    <ul class="timeline">
-                                        <li class="timeline-item" v-for="(logItem, logIndex) in activityLogList" :key="logIndex">
-                                            <span class="timeline-point timeline-point-indicator"></span>
-                                            <div class="timeline-event">
-                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
-                                                    <h6>Agreement Expiry</h6>
-                                                    <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
-                                                </div>
-                                                <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
-                                                <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
-                                                <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
-                                                <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
-                                            </div>
-                                        </li>                                        
+                                    <ul class="timeline">                                        
                                         <li class="timeline-item">
                                             <span class="timeline-point timeline-point-indicator"></span>
                                             <div class="timeline-event">
@@ -618,7 +625,7 @@ export default{
             treeselectStatusList: [],
             supervisorList: [],
             regionList: [],
-            activityLogList: [],
+            agentAgreementHisotryList: [],
             regionCountryList: [],
             countryList: [],
             regionData: [],
@@ -712,14 +719,15 @@ export default{
                 // this.toggle_modal_form()
                 this.flag.show_modal_form = false
                 this.flag.show_agreement_modal_form = false
-                // ref.alert(res.msg);
-                Swal.fire({
-                    position: 'top-center',
-                    icon: 'success',
-                    title: res.msg,
-                    showConfirmButton: false,
-                    timer: 1500
-                })
+                this.getAgentAgreementHistoryData()
+                ref.alert(res.msg);
+                // Swal.fire({
+                //     position: 'top-center',
+                //     icon: 'success',
+                //     title: res.msg,
+                //     showConfirmButton: false,
+                //     timer: 1500
+                // })
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -880,11 +888,11 @@ export default{
             })
             this.regionData = res.data.regionList
         },
-        getActivityLogData: async function () {
+        getAgentAgreementHistoryData: async function () {
             var ref=this;
             var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_activity_log_data'));
-            this.activityLogList = res.data.list
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'));
+            this.agentAgreementHisotryList = res.data.list
         },
         invitation_confirmation: function(){
             // this.$refs.invitation_confirmation.show();
@@ -1017,6 +1025,7 @@ export default{
                         const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id, uni_agent_status_reason: reason_value })
                         var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_uni_status'), params);
                         this.getListData();
+                        this.getListCount();
                         swal("Status Update", res.msg, "success")
 
                     } catch (err) {
@@ -1034,6 +1043,7 @@ export default{
                 const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id })
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_uni_status'), params);
                 this.getListData();
+                this.getListCount();
                 swal("Status Update", res.msg, "success")
 
             } catch (err) {
@@ -1196,8 +1206,34 @@ export default{
         // this.getNewlySignedUpCountCount();
         this.getListData();
         this.getRegionList()
-        this.getActivityLogData()
+        this.getAgentAgreementHistoryData()
         feather.replace();
     }
 }
 </script>
+
+<style>
+.modal-slide-in .modal-dialog.sidebar-lg {
+    width: 35rem;
+}
+
+.scrollbar_design::-webkit-scrollbar-track
+{
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+	background-color: #F5F5F5;
+	border-radius: 10px;
+}
+
+.scrollbar_design::-webkit-scrollbar
+{
+	width: 10px;
+	background-color: #F5F5F5;
+}
+
+.scrollbar_design::-webkit-scrollbar-thumb
+{
+	background-color: #3366FF;
+	border-radius: 10px;
+	background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
+}
+</style>
