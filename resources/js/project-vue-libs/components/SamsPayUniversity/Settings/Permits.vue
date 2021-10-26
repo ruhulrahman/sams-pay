@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Permit</li>
+                                <li class="breadcrumb-item active">Permission List</li>
                             </ol>
                         </div>
                     </div>
@@ -22,7 +22,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Permit</h3>
+                        <h3>Permission List</h3>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
@@ -63,7 +63,7 @@
                                     <span v-html="item.permit_code"></span>
                                 </td>
                                 <td>
-                                    <span v-if="item.parent" v-html="item.parent.permit_title"></span>
+                                    <span class="badge badge-pill badge-light-primary" v-if="item.parent" v-html="item.parent.permit_title"></span>
                                 </td>
                                 <td>
                                     <!-- <span v-if="item.active == 1" class="badge badge-pill badge-light-success">Active</span>
