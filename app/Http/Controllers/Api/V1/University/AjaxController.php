@@ -894,7 +894,7 @@ class AjaxController extends Controller{
 			)->whereNull(
 				'parent_id'
 			)->where([
-				'user_type_id', $req->user_type_id
+				'user_type_id'=>$req->user_type_id
 			])->get();
 
 			function format_nasted_permit($permit) {
