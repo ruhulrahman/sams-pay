@@ -161,6 +161,52 @@
                     </div>
                 </div>
             
+                <div class="row" v-if="this.editItem">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <sidebar-form 
+                            :show_sidebar="flag.show_agreement_modal_form"
+                            v-on:toggle-sidebar="toggle_modal_agreement()"
+                            title="Edit Student"
+                            >
+                            <div class="mb-1">
+                                <h5 class="">
+                                    <span class="align-middle">Edit Agent Agreement</span>
+                                </h5>
+                            </div>
+                            <div class="flex-grow-1 wait_me_edit_form">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="agreement_expiry">Agreement Expire Date</label>
+                                            <flat-pickr
+                                                id="agreement_expiry"
+                                                v-model="editItem.agreement_expiry"
+                                                :config="configs.flatpickr"
+                                                class="form-control"
+                                                placeholder="Select date"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="agreement_renewable">Agreement Renewable</label>
+                                             <b-form-radio-group
+                                                id="agreement_renewable"
+                                                v-model="editItem.agreement_renewable"
+                                                :options="agreementRenewableOption"
+                                            ></b-form-radio-group>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                                        <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </sidebar-form>
+                    </div>
+                </div>
+            
                 <div class="row">
                     <div class="col-md-6"></div>
                     <div class="col-md-6">
@@ -397,10 +443,14 @@
                                     </div>
                                 </td>
                                 <td class="text-center">
-                                    <small class="emp_post text-muted agreement_expiry">
-                                        <small v-if="item.agreement_expiry" v-html="dDate(item.agreement_expiry)"></small>
-                                        <small v-else>-</small>
-                                    </small>                                       
+                                    <div v-if="item.agreement_expiry" @click="editAgreementData(item)">
+                                        <small>
+                                            {{ dDate(item.agreement_expiry) }}
+                                            <!-- <i class="fa fa-calendar"></i> -->
+                                        </small><br>
+                                        <small class="badge badge-light-primary" v-if="item.agreement_renewable == 1">Renewable</small>
+                                    </div>
+                                    <i v-else @click="editAgreementData(item)" class="fa fa-calendar"></i>                                 
                                 </td>
                                 <!-- <td class="text-center">
                                     <small v-if="item.signed_up_at" v-html="dDate(item.signed_up_at)"></small>
@@ -511,14 +561,16 @@ import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
 // import { BModal, BDropdown, BDropdownItem, BPagination, BAvatar } from 'bootstrap-vue';
-import { BModal, BDropdown, BDropdownItem, BPagination } from 'bootstrap-vue';
+import { BModal, BDropdown, BDropdownItem, BPagination, BFormRadioGroup } from 'bootstrap-vue';
 // import { BModal, BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
-// import flatPickr from 'vue-flatpickr-component';
-import { UserPlusIcon, ListIcon, MailIcon } from 'vue-feather-icons'
+
+import flatPickr from 'vue-flatpickr-component';
+import { UserPlusIcon, MailIcon, ListIcon } from 'vue-feather-icons'
+import moment from 'moment';
 
 export default{
     name: 'AgencyList',
@@ -528,16 +580,15 @@ export default{
         BDropdown,
         BDropdownItem,
         BPagination,
+        BFormRadioGroup,
         MailIcon,
         Treeselect,
         SidebarForm,
-        //EyeIcon,
         UserPlusIcon,
+        flatPickr,
         ListIcon
+        // EyeIcon
         // ClockIcon
-        // flatPickr
-        
-        //SidebarForm
     },
     data:()=>{
         return {
@@ -564,6 +615,7 @@ export default{
             flag:{
                 show_agent_form:false,
                 show_modal_form:false,
+                show_agreement_modal_form:false,
                 show_modal_activity_log:false,
             },
             form:{
@@ -597,7 +649,17 @@ export default{
                     id: 2,
                     label: 'Not Signed Up',
                 }
-            ]
+            ],
+            agreementRenewableOption:[
+                {
+                    value: 1,
+                    text: 'Yes',
+                },
+                {
+                    value: 0,
+                    text: 'No',
+                }
+            ],
         };
     },
     watch: {
@@ -609,6 +671,9 @@ export default{
         toggle_modal_activity_log: function(){
             this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
+        toggle_modal_agreement: function(){
+            this.flag.show_agreement_modal_form = !this.flag.show_agreement_modal_form;
+        },
         showActiviyLog: function () {
             this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
@@ -616,6 +681,11 @@ export default{
             this.editItem = item
             this.flag.show_modal_form = !this.flag.show_modal_form;
             // console.log('edit data', item)
+        },
+        editAgreementData: function (item) {
+            this.editItem = JSON.parse(JSON.stringify(item))
+            this.editItem.agreement_expiry = moment(this.editItem.agreement_expiry).format("DD MMM YYYY");
+            this.flag.show_agreement_modal_form = !this.flag.show_agreement_modal_form;
         },
         updateFormData: async function () {
 
@@ -625,7 +695,9 @@ export default{
                 ref.wait_me('.wait_me_edit_form');
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_info'), ref.editItem);
                 this.getListData()
-                this.toggle_modal_form()
+                // this.toggle_modal_form()
+                this.flag.show_modal_form = false
+                this.flag.show_agreement_modal_form = false
                 // ref.alert(res.msg);
                 Swal.fire({
                     position: 'top-center',
