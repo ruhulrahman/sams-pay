@@ -2583,6 +2583,8 @@ class AjaxController extends Controller
 				'contact_person' => $req->contact_person,
 				'contact_email' => $req->contact_email,
 				'contact_number' => $req->contact_number,
+				'agreement_expiry' => new Carbon($req->agreement_expiry),
+				'agreement_renewable' => $req->agreement_renewable,
 				'updated_at' => $carbon->now()
 			]);
 
