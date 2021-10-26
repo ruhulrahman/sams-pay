@@ -73,7 +73,7 @@
                         <small class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
                         <small class="badge badge-pill badge-light-success mr-1" v-html="'Signed  Up - ' + agencySingUpListCount"></small>
                         <small class="badge badge-pill badge-light-danger mr-1" v-html="'Inactive - ' + agencyInactiveListCount"></small>
-                        <small class="badge badge-pill badge-light-secondary" v-html="'Newly Joined - ' + agencyNewlySignedUpCount"></small>
+                        <!-- <small class="badge badge-pill badge-light-secondary" v-html="'Newly Joined - ' + agencyNewlySignedUpCount"></small> -->
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
@@ -451,7 +451,7 @@
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     <!-- <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon> -->
-                                    <eye-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1 text-info"></eye-icon>
+                                    <list-icon v-on:click="showActiviyLog()" class="ml-1 text-info"></list-icon>
                                 </td>
                             </tr>
                         </tbody>
@@ -518,9 +518,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 // import flatPickr from 'vue-flatpickr-component';
-import { EyeIcon, UserPlusIcon } from 'vue-feather-icons'
-
-import {MailIcon} from 'vue-feather-icons';
+import { UserPlusIcon, ListIcon, MailIcon } from 'vue-feather-icons'
 
 export default{
     name: 'AgencyList',
@@ -533,7 +531,9 @@ export default{
         MailIcon,
         Treeselect,
         SidebarForm,
-        EyeIcon, UserPlusIcon
+        //EyeIcon,
+        UserPlusIcon,
+        ListIcon
         // ClockIcon
         // flatPickr
         

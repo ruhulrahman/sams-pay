@@ -384,13 +384,13 @@
                                                         <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
                                                     </td>
                                                     <td>
-                                                        <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
+                                                        <!-- <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
 
                                                         <span title="Send message" style="margin-right: 5px;"><send-icon size="3x" class="custom-class"></send-icon></span>
 
                                                         <span title="Send message" style="margin-right: 5px;"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
 
-                                                        <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span>
+                                                        <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> -->
                                                     </td>
                                                     <td>
                                                         <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -648,13 +648,13 @@
                                                         <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
                                                     </td>
                                                     <td>
-                                                        <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
+                                                        <!-- <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
 
                                                         <span title="Send message" style="margin-right: 5px;"><send-icon size="3x" class="custom-class"></send-icon></span>
 
                                                         <span title="Send message" style="margin-right: 5px;"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
 
-                                                        <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span>
+                                                        <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> -->
                                                     </td>
                                                     <td>
                                                         <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -904,7 +904,7 @@ import feather from 'feather-icons';
 import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
 
 // import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon } from 'vue-feather-icons'
-import { MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon } from 'vue-feather-icons'
+//import { MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon } from 'vue-feather-icons'
 import Swal from 'sweetalert2'
 
 export default{
@@ -913,7 +913,7 @@ export default{
         MainLayout,
         // BPagination, BAvatar, BDropdown, BDropdownItem,
         BPagination, BAvatar,
-        MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon,
+        //MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon,
         BDropdown,
         BDropdownItem
     },

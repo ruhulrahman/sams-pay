@@ -195,7 +195,8 @@
                                 </td>
                                 <td>
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
-                                    <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon>
+                                    <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
+                                    <list-icon v-on:click="showActiviyLog()" class="ml-1 text-info"></list-icon>
                                 </td>
                                 <!-- <td>
                                     <span class="text-truncate align-middle" v-html="'£ ' + item.student_fees"></span><br>
@@ -260,7 +261,7 @@ import feather from 'feather-icons';
 import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
 import moment from 'moment'
 import SidebarForm from '../../SidebarForm';
-import { EyeIcon } from 'vue-feather-icons'
+import { ListIcon } from 'vue-feather-icons'
 import Hashids from 'hashids';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
@@ -270,7 +271,7 @@ export default{
         MainLayout,
         BPagination, BDropdown, BDropdownItem,
         SidebarForm,
-        EyeIcon
+        ListIcon
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
