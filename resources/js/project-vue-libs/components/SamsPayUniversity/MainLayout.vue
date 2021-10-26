@@ -468,11 +468,17 @@ export default{
                                 url:'/settings/permit'
                             },
                             {
-                                id: 'role_permit',
-                                label: 'Role Permit',
+                                id: 'role_list',
+                                label: 'Role permit',
                                 icon: 'lock',
-                                url:'/settings/role-permit'
-                            }
+                                url:'/settings/role-permit-list'
+                            },
+                            // {
+                            //     id: 'role_permit',
+                            //     label: 'Role Permit',
+                            //     icon: 'lock',
+                            //     url:'/settings/role-permit'
+                            // }
                             // },{
                             //     id:'intake_status',
                             //     label:'Intake Status',

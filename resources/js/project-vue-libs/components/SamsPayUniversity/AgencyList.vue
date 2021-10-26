@@ -675,7 +675,7 @@ export default{
 
         },
         check_all_invitaion: function(check_all=false){
-
+            console.log('check_all', check_all)
             var ref=this;
             var invitation_from=ref.form.send_invitation;
 
