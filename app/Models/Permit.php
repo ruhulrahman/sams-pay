@@ -18,7 +18,11 @@ class Permit extends Model
         return $this->belongsTo(Permit::class, 'parent_id');
     }
 
-    public function child()
+    public function parents() {
+        return $this->belongsToOne(Permit::class, 'parent_id');
+    }
+
+    public function childs()
     {
         return $this->hasMany(Permit::class, 'parent_id');
     }

@@ -49,28 +49,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <!-- <div class="col-4" v-if="form.role_permit.user_type_id">
-                        <div class="form-group">
-                            <label for="permit_ids">Permit</label>
-                            <treeselect v-model="form.role_permit.permit_ids" :options="permitSelectList" multiple placeholder="Select permit" id="permit_ids" autocomplete="off"/>
-                        </div>
-                    </div> -->
-                    <!-- <div class="col-4">
-                        <div v-for="(permit, index) in permitList" :key="index">
-                            <h4 v-if="permit.child" v-html="permit.permit_title"></h4>
-                            <div v-if="permit.child">
-                                <div v-for="(child, index2) in permit.child" :key="index2">
-                                    <div class="demo-inline-spacing">
-                                    </div>
-                                </div>
-                            </div>
-                            <h4 v-if="!permit.child" v-html="permit.permit_title"></h4>
-                        </div>
-                    </div> -->
+                <!-- <div class="row">
                     <div class="col-4" v-for="(permit, index) in parentPermitSelectList" :key="index">
                         <h4 v-html="permit.text"></h4>
-                        <!-- <p>{{ permit.parent }}</p> -->
                         <b-form-checkbox-group
                             v-model="form.role_permit.permit_ids"
                             :options="parentPermitSelectList"
@@ -78,8 +59,8 @@
                         >
                         </b-form-checkbox-group>
                     </div>
-                </div>
-                <div class="row mt-1">
+                </div> -->
+                <!-- <div class="row mt-1">
                     <div class="col-4">
                         <h4>All Permits</h4>
                         <b-form-checkbox-group
@@ -94,11 +75,76 @@
                     <div class="col">
                         <button type="submit" class="btn btn-success pull-right" v-if="!form.role_permit.id" @click.prevent="insertFormData()">Save</button>
                         <button type="submit" class="btn btn-success pull-right" v-if="form.role_permit.id" @click.prevent="updateFormData()">Update</button>
-                    <!-- <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <div class="row mt-1" v-if="form.role_permit.user_type_id">
+            <div class="col-md-12 mt-2" v-for="(permit, index) in parentPermitList" :key="index">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="card-title">
+                            <span v-html="permit.text"></span>
+                            <span class="pull-right">
+                                <b-form-checkbox
+                                    v-model="form.role_permit.permit_ids"
+                                    class="custom-control-success"
+                                >
+                                Select All
+                                </b-form-checkbox>
+                            </span>
+                        </div>
+                        <b-form-checkbox-group
+                            v-model="form.role_permit.permit_ids"
+                            :options="permit.childs"
+                            class="custom-control-success"
+                        >
+                        </b-form-checkbox-group>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="row mt-1">
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="card-title">
+                            <span>All Permits</span>
+                            <span class="pull-right">
+                                <b-form-checkbox
+                                    v-show="!form.role_permit.checked_all"
+                                    v-model="form.role_permit.checked_all"
+                                    @change="selectAllPermissions(true)"
+                                    class="custom-control-success"
+                                >
+                                All
+                                </b-form-checkbox>
+                                <b-form-checkbox
+                                    v-show="form.role_permit.checked_all"
+                                    v-model="form.role_permit.checked_all"
+                                    @change="selectAllPermissions(false)"
+                                    class="custom-control-success"
+                                >
+                                All
+                                </b-form-checkbox>
+                            </span>
+                        </div>
+                        <b-form-checkbox-group
+                            v-model="form.role_permit.permit_ids"
+                            :options="permitSelectList"
+                            class="custom-control-success"
+                        >
+                        </b-form-checkbox-group>
+                        
+                        <button type="submit" class="btn btn-success pull-right" v-if="!form.role_permit.id" @click.prevent="insertFormData()">Save</button>
+                        <button type="submit" class="btn btn-success pull-right" v-if="form.role_permit.id" @click.prevent="updateFormData()">Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </main-layout>
 </section>
 </template>
@@ -111,7 +157,7 @@ import Treeselect from '@riophae/vue-treeselect';
 // import SidebarForm from '../../SidebarForm.vue';
 // import { XIcon } from 'vue-feather-icons'
 // import swal from 'bootstrap-sweetalert';
-import { BFormCheckboxGroup } from 'bootstrap-vue'
+import { BFormCheckbox, BFormCheckboxGroup } from 'bootstrap-vue'
 import Swal from 'sweetalert2'
 
 export default{
@@ -119,6 +165,7 @@ export default{
     components:{
         MainLayout,
         Treeselect,
+        BFormCheckbox,
         BFormCheckboxGroup
         // SidebarForm,
         // EditIcon,
@@ -140,6 +187,7 @@ export default{
                     role_code: '',
                     user_type_id: null,
                     permit_ids: [],
+                    checked_all: true,
                 }
             },
             listData: [],
@@ -160,18 +208,36 @@ export default{
                 }
             })
         },
-        parentPermitSelectList: function () {
-            const parentPermitList = this.parentPermitList.filter(item => item.user_type_id == this.form.role_permit.user_type_id)
-            return parentPermitList.map(item => {
+        parentSelectPermitList: function () {
+            let parentPermitData = []
+            if (this.form.role_permit.user_type_id) {
+                parentPermitData = this.parentPermitList.filter(item => item.user_type_id == this.form.role_permit.user_type_id)
+            } else {
+                parentPermitData = this.parentPermitList
+            }
+            // console.log('parentPermitList', parentPermitList)
+            return parentPermitData.map(item => {
+                let childs = []
+                if (item.childs) {
+                    childs = item.childs.map(child => {
+                        return {
+                            value: child.id,
+                            text: child.permit_title,
+                            parent_id: child.parent_id,
+                            user_type_id: child.user_type_id,
+                        }
+                    })
+                }
+                
                 return {
                     value: item.id,
                     text: item.permit_title,
                     parent_id: item.parent_id,
-                    permit_code: item.permit_code,
-                    active: item.active,
+                    user_type_id: item.user_type_id,
+                    childs: childs
                 }
             })
-        }
+        },
     },
     created: async function(){
         this.setup_urls();
@@ -181,12 +247,73 @@ export default{
         }
     },
     watch: {
-        // 'form.role_permit.user_type_id': function (value) {
-        //     console.log('value', value)
-        //     this.permitSelectList = this.getPermitSelectList(value)
-        // },
+        'form.role_permit.user_type_id': function (user_type_id) {
+            this.filterpermitListByUserType(user_type_id)
+        },
     },
     methods:{
+        // check_all_permits: function(check_all=false){
+            
+        //     if(check_all){
+        //         if(this.form.role_permit.checked_all){
+        //             this.permitList.forEach(row => {
+        //                 this.form.role_permit.permit_ids.push(row.id);
+        //             });
+
+        //             if(this.form.role_permit.permit_ids.length == this.permitList.length){
+        //                 this.form.role_permit.checked_all = true;
+        //             } else this.form.role_permit.checked_all = false;
+        //         }
+
+        //     }else{
+        //         if(this.form.role_permit.permit_ids.length ==this.permitList.length){
+        //             this.form.role_permit.checked_all = true;
+        //         }else this.form.role_permit.checked_all = false;
+        //     }
+        // },
+        filterpermitListByUserType: function (user_type_id) {
+            console.log('user_type_id', user_type_id)
+            const parentFilterData = this.parentPermitList.filter(item => item.user_type_id == user_type_id)
+            console.log('parentFilterData', parentFilterData)
+            this.parentPermitList = parentFilterData.map(item => {
+                let childs = []
+                if (item.childs) {
+                    childs = item.childs.map(child => {
+                        return {
+                            value: child.id,
+                            text: child.permit_title,
+                            parent_id: child.parent_id,
+                            user_type_id: child.user_type_id,
+                        }
+                    })
+                }
+                
+                return {
+                    value: item.id,
+                    text: item.permit_title,
+                    parent_id: item.parent_id,
+                    user_type_id: item.user_type_id,
+                    childs: childs
+                }
+            })
+        },
+        selectAllPermissions: function(checked_all) {
+            // console.log('check_all', this.form.role_permit.checked_all)
+            if(checked_all){
+                this.form.role_permit.checked_all = true;
+                if(this.form.role_permit.checked_all){
+                   this.permitSelectList.forEach(row=>{
+                       this.form.role_permit.permit_ids.push(row.value);
+                   });
+                } else {
+                    this.form.role_permit.permit_ids = []
+                }
+            } else{
+                this.form.role_permit.permit_ids = []
+                this.form.role_permit.checked_all = false;
+            }
+            // console.log('this.form.role_permit.permit_ids', this.form.role_permit.permit_ids)
+        },
         toggle_right_sidebar_form: function() {
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
             this.form.role_permit = {}
@@ -206,7 +333,7 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_role_item_by_id'), params);
                 this.form.role_permit = res.data.role
                 this.form.role_permit.permit_ids = res.data.rolePermit
-                console.log('this.form.role_permit', this.form.role_permit)
+                // console.log('this.form.role_permit', this.form.role_permit)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -275,8 +402,24 @@ export default{
             var jq=ref.jq();
             var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list_by_parent_group'));
             this.permitList = res.data.list
-            this.parentPermitList = res.data.list.filter(item => item.parent_id != null)
-            this.withoutParentPermitList = res.data.list.filter(item => item.parent_id == null)
+            const parentPermits = res.data.list.filter(item => item.parent_id != null)
+            let parentIds = []
+            parentPermits.map(item => {
+                parentIds.push(item.parent_id)
+            })
+            const uniqueParentIds = [...new Set(parentIds)]
+            this.parentPermitList = uniqueParentIds.map(parent => {
+                const parentItem = res.data.list.find(data => data.id == parent)
+                return Object.assign({}, parentItem)
+            })
+            console.log('parentItemObj', this.parentPermitList)
+            // this.withoutParentPermitList = res.data.list.filter(item => item.parent_id == null)
+        },
+        getParentPermitList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list_by_parent'));
+            this.parentPermitList = res.data.list
         },
         insertFormData: async function () {
 
@@ -360,6 +503,11 @@ export default{
         feather.replace();
         this.getUserTypeList();
         this.getPermitList();
+        this.getParentPermitList();
+        
+        // if (this.form.role_permit.user_type_id) {
+        //     this.filterpermitListByUserType()
+        // }
         // this.getListData();
         // this.getRoleList();
     }

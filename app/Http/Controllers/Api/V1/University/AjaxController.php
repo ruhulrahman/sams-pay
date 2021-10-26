@@ -879,12 +879,66 @@ class AjaxController extends Controller
 
 		} elseif($name=="get_permits_list_by_parent_group"){
 
-			$permit = model('Permit')::with('user_type', 'parent', 'child')
+			$permit = model('Permit')::with('user_type', 'parent', 'childs')
 									// ->orderBy('id', 'desc')
 									->get();
 
 	        return res_msg('Permit list', 200, [
 				'list' => $permit
+			]);
+
+		} elseif($name=="get_permits_list_by_parent"){
+
+			$permit = model('Permit')::with('user_type', 'parent', 'childs')
+									->whereNull('parent_id')
+									->get();
+
+			function format_nasted_permit($permit) {
+				// $data = [];
+				$temp = $permit->toArray();
+				$temp['childs'] = [];
+
+				if ($permit->childs->isNotEmpty()) {
+					foreach ($permit->childs as $child) {
+						array_push($temp['childs'], format_nasted_permit($child));
+					}
+				}
+				
+				// array_push($data, $temp);
+				// return $data;
+				return $temp;
+			}
+
+			// $data = [];
+
+			// foreach($permit as $item) {
+			// 	$childs = [];
+			// 	foreach($item->childs as $child) {
+			// 		$childs[] = array(
+			// 			'id' => $child->id,
+			// 			'user_type_id' => $child->user_type_id,
+			// 			'parent_id' => $child->parent_id,
+			// 			'permit_title' => $child->permit_title,
+			// 		);
+			// 	}
+
+			// 	$data[] = array(
+			// 		'id' => $item->id,
+			// 		'user_type_id' => $item->user_type_id,
+			// 		'parent_id' => $item->parent_id,
+			// 		'permit_title' => $item->permit_title,
+			// 		'childs' => $childs,
+			// 	);
+			// }
+			
+			$data = [];
+
+			foreach ($permit as $item) {
+				array_push($data, format_nasted_permit($item));
+			}
+
+	        return res_msg('Permit list', 200, [
+				'list' => $data
 			]);
 
 		}
