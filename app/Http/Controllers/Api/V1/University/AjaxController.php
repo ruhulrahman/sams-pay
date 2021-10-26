@@ -3059,10 +3059,10 @@ class AjaxController extends Controller{
 					'role_id' => $role->id,
 					'created_at' => $carbon->now()
 				]);
-				
+
 			}
 
-			model('RolePermit')::createMany($role_permit_data);
+			model('RolePermit')::insert($role_permit_data);
 			return res_msg($msg);
 
 		} 

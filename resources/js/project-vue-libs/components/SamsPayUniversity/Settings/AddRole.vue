@@ -226,7 +226,7 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/university/ajax/update_role');
+            var url=ref.url('api/v1/university/ajax/add_edit_role');
 
             try{
                 ref.wait_me('.wait_me_edit_form');
