@@ -938,6 +938,18 @@ class AjaxController extends Controller{
 				'list' => $agentAgreementHistory
 			]);
 
+		}elseif($name=="intake_agent_list_init_data"){
+
+			$user_types=model('Status')::whereIn('code', [
+				'user_type_agent', 'user_type_university'
+			])->select(
+				'id', 'name'
+			)->get();
+
+			return res_msg('Intake agent list Initial data', 200, [
+				'user_types'=>$user_types
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
