@@ -64,12 +64,32 @@
         </div>
 
         <div class="permits-cards" v-if="form.role.user_type_id">
-            <div class="card mt-1">
-                <div class="card-header">
-
+            <div v-for="(permit, index) in list.permits" class="card mt-1" :key="index">
+                <div class="card-header border-bottom p-1">
+                    <b-form-checkbox class="custom-control-primary"
+                        :value="permit.id"
+                        v-model="form.role.permit_ids"
+                    >
+                        <strong class="text-primary" v-html="permit.permit_title"></strong>
+                    </b-form-checkbox>
+                    <b-form-checkbox
+                        class="custom-control-success"
+                        v-on:change="select_all_childs(permit)"
+                    >
+                        All
+                    </b-form-checkbox>
                 </div>
-                <div class="card-body">
-
+                <div v-if="permit.childs.length" class="card-body p-1">
+                    <div class="row">
+                        <div class="col-md-3" v-for="child_permit in permit.childs" :key="child_permit.id">
+                            <b-form-checkbox class="custom-control-primary"
+                                :value="child_permit.id"
+                                v-model="form.role.permit_ids"
+                            >
+                                <span v-html="child_permit.permit_title"></span>
+                            </b-form-checkbox>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

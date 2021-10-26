@@ -901,6 +901,7 @@ class AjaxController extends Controller{
 
 				$temp = $permit->toArray();
 				$temp['childs'] = [];
+				$temp['select_all']=false;
 
 				if ($permit->childs->isNotEmpty()) {
 					foreach ($permit->childs as $child) {
