@@ -1014,6 +1014,8 @@ class AjaxController extends Controller{
 				'success' => true,
 				'duplicate_uni_ref_no' => $match_item,
 				'match_banner_code' => $match_banner_code,
+			]);
+			
 		}elseif($name=="intake_agent_list_init_data"){
 
 			$user_types=model('Status')::whereIn('code', [
