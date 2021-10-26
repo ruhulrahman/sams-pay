@@ -269,14 +269,18 @@ export default{
 
             if(this.$route.params.id){
                 var role_id=this.hash_id(this.$route.params.id, false)[0];
+                console.log(role_id);
                 
                 var jq=ref.jq();
                 var url=ref.url('api/v1/university/ajax/get_role_item_by_id');
 
                 try {
                     var res = await jq.get(url, { role_id: role_id });
-                    this.form.role = res.data.role
-                    this.form.role.permit_ids = res.data.permit_ids
+                    console.log(res);
+                    ref.form.role.role_name = res.data.role.name;
+                    ref.form.role.role_code = res.data.role.code;
+                    ref.form.role.user_type_id = res.data.role.user_type_id;
+                    ref.form.role.permit_ids = res.data.permit_ids
                 } catch (err) {
                     ref.alert(ref.err_msg(err), 'error');
                 }
