@@ -138,7 +138,7 @@
                         <div class="col-12">
                             <div class="card" v-show="!excelFileImported">
                                 <div class="card-header">
-                                    <h4 class="card-title">EXCEL File Upload For Multiple Student Add</h4>
+                                    <h4 class="card-title">EXCEL File Upload For Multiple Agent Student Add</h4>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">
@@ -219,11 +219,11 @@
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
                                                     <td>
-                                                        <span v-html="item.banner_code" class="mr-1"></span>
+                                                        <span @click="editData(item)" v-html="item.banner_code" class="mr-1"></span>
                                                         <i v-if="item.match_banner_code != 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Banner code not match'"></i>
                                                     </td>
                                                     <td>
-                                                        <span v-html="item.uni_ref_no" class="mr-1"></span>
+                                                        <span @click="editData(item)" v-html="item.uni_ref_no" class="mr-1"></span>
                                                         <i v-if="item.duplicate_uni_ref_no == 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Duplicate entry'"></i>
                                                     </td>
                                                     <td v-html="item.first_name"></td>
@@ -243,7 +243,7 @@
                                                         <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
                                                             <i v-tooltip="'Edit'" class="fa fa-pencil" aria-hidden="true"></i>
                                                         </button>
-                                                        <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
+                                                        <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm mt-1">
                                                             <i v-tooltip="'Delete'" class="fa fa-trash" aria-hidden="true"></i>
                                                         </button>
                                                     </td>
@@ -514,19 +514,23 @@ export default{
             var jq=ref.jq();
             
             const duplicate_uni_ref_no = data.find(item => item.duplicate_uni_ref_no == 1)
-            console.log('match_banner_code', match_banner_code)
             const match_banner_code = data.find(item => item.match_banner_code == 0)
+            // console.log('duplicate_uni_ref_no', duplicate_uni_ref_no)
+            console.log('match_banner_code', match_banner_code)
             if (duplicate_uni_ref_no != undefined) {
-                ref.alert('Please remove or edit duplicate entry and not match banner code before process', 'error')
+                ref.alert('Please remove or edit duplicate entry before process', 'error')
+            } else if (match_banner_code != undefined) {
+                ref.alert('Banner code not match. Please remove or edit before process', 'error')
             } else {
                 try{
                     var formData = {
-                        agent_students: data
+                        agent_students: data,
+                        intake_id: this.intakeInfo.id,
                     }
                     ref.wait_me('.wait_me_to_process');
                     var res = await jq.post(ref.url('api/v1/university/ajax/mulitiple_uni_agent_student_store'), formData);
                     ref.alert(res.msg);
-                    // this.$router.push({ name: 'AllStudentList' })
+                    this.$router.push('/gateway/intake-wise-agent-list/' + this.$route.params.intake_id)
                     this.excelFileImported = false
 
                 } catch (err) {
