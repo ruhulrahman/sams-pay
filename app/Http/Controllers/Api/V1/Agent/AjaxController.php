@@ -1003,7 +1003,6 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$insert_data = [];
 			$now=$carbon->now()->toDateTimeString();
 
 			$status = model('Status')::where('code', 'as_submission_pending')->first();
@@ -1039,8 +1038,6 @@ class AjaxController extends Controller
 				]);
 
 			}
-
-			DB::table('agent_student_lists')->insert($insert_data);
 
 			return res_msg('Student Created Successfully!');
 

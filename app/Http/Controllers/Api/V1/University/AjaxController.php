@@ -1015,7 +1015,7 @@ class AjaxController extends Controller{
 				'duplicate_uni_ref_no' => $match_item,
 				'match_banner_code' => $match_banner_code,
 			]);
-			
+
 		}elseif($name=="intake_agent_list_init_data"){
 
 			$user_types=model('Status')::whereIn('code', [
@@ -3229,19 +3229,21 @@ class AjaxController extends Controller{
 
 			foreach ($req->agent_students as $item) {
 
-				/* $as_list=model('AgentStudentList')::firstOrCreate([
-					'intake_id'=> $item['intake_id'],
-					'agent_company_id'=> $auth_user->institute_id,
-				], [
-					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $item['intake_id']),
-					'added_by'=>$auth_user->id,
-					'created_at'=>$now
-				]); */
-
 				$intake_month=\Carbon\Carbon::createFromFormat(
 					'Y-m-d',
 					$item['intake_year'].'-'.$item['intake_month'].'-01'
 				)->toDateTimeString();
+
+				$agentCompany = model('AgentCompany')::where('agent_code', $item['banner_code'])->first();
+
+				$AgentStudentList = model('AgentStudentList')::firstOrCreate([
+					'intake_id' => $req->intake_id,
+					'agent_company_id' => $agentCompany->id,
+				], [
+					'list_code' => gen_agent_student_list_code($agentCompany->id, $req->intake_id),
+					'added_by' => $auth_user->id,
+					'created_at' => $now
+				]);
 
 				$student_info = model('AgentStudent')::create([
 					'agent_code' => $item['banner_code'],
@@ -3253,19 +3255,19 @@ class AjaxController extends Controller{
 					'subject' => $item['subject'],
 					'course_level_id' => $item['course_level_id'],
 					'tuition_fee' => $item['tuition_fee'],
-					//'intake_id' => $item['intake_id'],
-					'intake_month'=>$intake_month,
+					'intake_id' => $req->intake_id,
+					'intake_month'=> $intake_month,
 					//'intake_year' => $item['intake_year'],
 					'submission_status_id' => $status->id,
 					'added_by' => $auth_user->id,
-					'agent_company_id' => $auth_user->institute_id,
-					//'list_id'=>$as_list->id,
-					'created_at' =>$now
+					'agent_company_id' => $agentCompany->id,
+					'list_id'=> $AgentStudentList->id,
+					'created_at' => $now
 				]);
 
-			}
+				
 
-			DB::table('agent_student_lists')->insert($insert_data);
+			}
 
 			return res_msg('Student Created Successfully!');
 
