@@ -3164,11 +3164,11 @@ class AjaxController extends Controller{
 		}elseif($name=="save_student_list_comment"){
 
 			$validator = Validator::make($req->all(), [
-				'visible_type_id' => 'required',
+				'visible_type' => 'required|string|in:user_type_agent,user_type_university',
 				'message' => 'required|string',
 				'list_id' => 'required'
 			], [
-				'visible_type_id.required' => 'Please select comment to type.'
+				'visible_type.required' => 'Please select user type.'
 			]);
 
 			if ($validator->fails()) {
@@ -3178,12 +3178,13 @@ class AjaxController extends Controller{
 			}
 
 			$creator_type=get_status('user_type_university');
+			$visible_type=get_status($req->visible_type);
 
 			model('StudentListComment')::create([
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
-				'visible_type_id'=>$req->visible_type_id,
+				'visible_type_id'=>$visible_type->id,
 				'message'=>$req->message
 			]);
 

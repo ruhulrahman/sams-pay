@@ -263,37 +263,52 @@
         >
             <div class="mb-1">
                 <h5>
-                    <span class="align-middle">Add a Comment</span>
+                    <span class="align-middle">Add a Message</span>
                 </h5>
             </div>
 
             <div class="row">
-                <div class="col form-group">
-                    <label class="form-label">Comment For</label>
-                    <div class="row">
-                        <div class="col" v-for="row in list.user_types" :key="row.id">
-                            <b-form-radio name="comment_for" :value="row.id" v-model="form.list_comment.visible_type_id">
-                                <span v-html="row.name"></span>
-                            </b-form-radio>
-                        </div>
-                        <!-- <div class="col">
-                            <b-form-radio name="comment_for">Agent</b-form-radio>
-                        </div> -->
-                    </div>
-                </div>
-            </div>
+                <div class="col">
+                    <b-tabs v-model="form.list_comment.tab_index" v-on:activate-tab="list_comment_active_tab">
+                        <b-tab>
+                            <template #title>
+                                <home-icon></home-icon>
+                                University
+                            </template>
+                                <div class="row">
+                                    <div class="col form-group">
+                                        <textarea class="form-control" rows="4" placeholder="Enter your message" v-model="form.list_comment.message"></textarea>
+                                    </div>
+                                </div>
 
-            <div class="row">
-                <div class="col form-group">
-                    <textarea class="form-control" rows="4" placeholder="Enter your message"></textarea>
-                </div>
-            </div>
+                                <div class="row">
+                                    <div class="col form-group">
+                                        <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="save_list_comment()">
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+                        </b-tab>
+                        <b-tab>
+                            <template #title>
+                                <user-icon></user-icon>
+                                Agent
+                            </template>
+                                <div class="row">
+                                    <div class="col form-group">
+                                        <textarea class="form-control" rows="4" placeholder="Enter your message" v-model="form.list_comment.message"></textarea>
+                                    </div>
+                                </div>
 
-            <div class="row">
-                <div class="col form-group">
-                    <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="save_list_comment()">
-                        Save
-                    </button>
+                                <div class="row">
+                                    <div class="col form-group">
+                                        <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="save_list_comment()">
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+                        </b-tab>
+                    </b-tabs>
                 </div>
             </div>
 
@@ -307,10 +322,10 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, BDropdown, BDropdownItem, BFormRadio } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem, BTabs, BTab } from 'bootstrap-vue'
 import moment from 'moment'
 import SidebarForm from '../../SidebarForm';
-import { ListIcon, MessageSquareIcon  } from 'vue-feather-icons'
+import { ListIcon, MessageSquareIcon, HomeIcon, UserIcon  } from 'vue-feather-icons'
 import Hashids from 'hashids';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
@@ -318,11 +333,10 @@ export default{
     name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
-        BPagination, BDropdown, BDropdownItem,
+        BPagination, BDropdown, BDropdownItem, BTabs, BTab,
         SidebarForm,
-        ListIcon,
+        ListIcon, HomeIcon, UserIcon,
         MessageSquareIcon,
-        BFormRadio 
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
     },
@@ -352,9 +366,10 @@ export default{
                     agent_ids:[]
                 },
                 list_comment:{
-                    visible_type_id:'',
+                    visible_type:'user_type_university',
                     message:'',
-                    list_id:''
+                    list_id:'',
+                    tab_index:0
                 }
             },
             info:{
@@ -366,12 +381,12 @@ export default{
                 download_url:'#',
             },
             list:{
-                user_types:[]
+                //user_types:[]
             }
         };
     },
     methods:{
-        init_data: async function(){
+        /* init_data: async function(){
             var ref=this;
             var jq=ref.jq();
             var url=ref.url('api/v1/university/ajax/intake_agent_list_init_data');
@@ -382,7 +397,7 @@ export default{
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
             }
-        },
+        }, */
         ClearSearchData () {
             this.search.agent_code = ''
         },
@@ -577,9 +592,10 @@ export default{
             ref.flag.show_list_comment_form=!ref.flag.show_list_comment_form;
 
             if(!ref.flag.show_list_comment_form){
-                form.visible_type_id='';
+                form.visible_type='user_type_university';
                 form.message='';
                 form.list_id='';
+                form.tab_index=0;
             }
 
         },
@@ -600,12 +616,24 @@ export default{
             try{
                 ref.wait_me('.sidebar-form');
                 var res=await jq.post(url, ref.form.list_comment);
-                ref.toggle_list_comment_form();
+                //ref.toggle_list_comment_form();
                 ref.alert(res.msg);
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
             }finally{
                 ref.wait_me('.sidebar-form', 'hide');
+            }
+
+        },
+        list_comment_active_tab: function(index){
+
+            var ref=this;
+            var form=ref.form.list_comment;
+
+            if(index===0){ //Selected university visible type
+                form.visible_type="user_type_university";
+            }else if(index===1){ //Selected agent visible type
+                form.visible_type="user_type_agent";
             }
 
         }
@@ -635,7 +663,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.getListData();
-        this.init_data();
+        //this.init_data();
     }
 }
 </script>
