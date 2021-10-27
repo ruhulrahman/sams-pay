@@ -44,6 +44,7 @@
                             <tr>
                                 <th width="75px"><span class="ml-1">#</span></th>
                                 <th>Intake</th>
+                                <th>List Code</th>
                                 <th class="text-center">Student</th>
                                 <th class="text-center">Dispute</th>
                                 <!-- <th class="text-center">Submitted</th>
@@ -62,6 +63,9 @@
                                 <td><span class="ml-1" v-html="index + pagination.slOffset"></span></td>
                                 <td>
                                     <span  @click="gotoIntakeWiseStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-pill badge-light-primary" v-html="item.student_list_code"></span>
                                 </td>
                                 <td class="text-center" v-html="item.student"></td>
                                 <td class="text-center">-</td>

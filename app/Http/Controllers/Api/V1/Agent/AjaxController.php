@@ -257,6 +257,11 @@ class AjaxController extends Controller
 
 	        foreach($intakes as $row){
 
+				$agentStudentList = model('AgentStudentList')::where([
+					'intake_id' => $row->id,
+					'agent_company_id' => $agent_company->id,
+				])->first();
+
 				$asqb=model('AgentStudent')::where([
 					'intake_id'=>$row->id,
 					'agent_company_id'=>$agent_company->id
@@ -287,6 +292,7 @@ class AjaxController extends Controller
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
 	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
+	                'student_list_code'=> $agentStudentList->list_code,
 	            ]);
 
 	        }
@@ -505,6 +511,17 @@ class AjaxController extends Controller
 				'unassigned_students' => $unassigned_students
 			]);
 
+		} else if ($name == "check_student_list_submitted") {
+			$AgentStudentList = model('AgentStudentList')::where('intake_id', $req->intake_id)
+												->where('agent_company_id', $agent_company->id)
+												->first();
+
+			$intake = model('UniversityIntake')::where('id', $req->intake_id)->first();
+
+
+			return res_msg('Check in intake deadline', 200, [
+				'data' => $AgentStudentList,
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
