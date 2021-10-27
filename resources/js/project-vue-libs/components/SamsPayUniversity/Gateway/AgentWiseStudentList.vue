@@ -216,15 +216,19 @@
                                                 <i data-feather="send"></i>
                                                 Send to Finance Office
                                             </button>
-                                                 <span class="mr-1 font-medium-2" title=" Add a remarks">
-                                                 <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
+
+                                                 <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_comment_for_agent()">
+                                                    <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
                                                  </span>
+
                                                  <span class="mr-1 font-medium-2"  title="Send an email" > 
                                                     <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                                                  </span>
+
                                                  <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
                                                     <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                                                 </span>  
+                                                 </span>
+
                                         </div>
                                           
                                         <table class="user-list-table table"> 
@@ -892,6 +896,48 @@
                 </section>
             </div>
 
+        <sidebar-form 
+            :show_sidebar="flag.show_list_comment_form"
+            v-on:toggle-sidebar="toggle_list_comment_form()"
+        >
+            <div class="mb-1">
+                <h5>
+                    <span class="align-middle">Add a Comment</span>
+                </h5>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <label class="form-label">Comment For</label>
+                    <div class="row">
+                        <div class="col" v-for="row in list.user_types" :key="row.id">
+                            <b-form-radio name="comment_for" :value="row.id" v-model="form.list_comment.visible_type_id">
+                                <span v-html="row.name"></span>
+                            </b-form-radio>
+                        </div>
+                        <!-- <div class="col">
+                            <b-form-radio name="comment_for">Agent</b-form-radio>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <textarea class="form-control" rows="4" placeholder="Enter your message" v-model="form.list_comment.message"></textarea>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="save_list_comment()">
+                        Save
+                    </button>
+                </div>
+            </div>
+
+        </sidebar-form>
+
     </main-layout>
 </section>
 </template>
@@ -901,11 +947,12 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BAvatar, BDropdown, BDropdownItem, BFormRadio } from 'bootstrap-vue'
 
 // import { MessageSquareIcon, SendIcon, CheckSquareIcon, MoreVerticalIcon, CheckCircleIcon } from 'vue-feather-icons'
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon } from 'vue-feather-icons'
-import Swal from 'sweetalert2'
+import Swal from 'sweetalert2';
+import SidebarForm from '../../SidebarForm';
 
 export default{
     name: 'AgentWiseStudentList',
@@ -915,10 +962,15 @@ export default{
         BPagination, BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon, CheckCircleIcon,
         BDropdown,
-        BDropdownItem
+        BDropdownItem,
+        SidebarForm,
+        BFormRadio
     },
     data:()=>{
         return {
+            list:{
+                user_types:[]
+            },
             list_id: null,
             intake_id: null,
             bulkStudentListData: [],
@@ -932,7 +984,8 @@ export default{
             agentStudentListData: [],
             agentStudentListItem: {},
             flag: {
-                show_agent_form:false
+                show_agent_form:false,
+                show_list_comment_form: false
             },
             sendStudentButtonShow: false,
             form: {
@@ -940,6 +993,12 @@ export default{
                     checked_all: false,
                     agent_student_ids: []
                 },
+                list_comment:{
+                    visible_type_id:'',
+                    message:'',
+                    list_id:'',
+                    student_id:''
+                }
             },
             selected: [],
             editItem: {},
@@ -952,6 +1011,18 @@ export default{
         };
     },
     methods:{
+        init_data: async function(){
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/intake_agent_list_init_data');
+
+            try{
+                var res=await jq.get(url);
+                ref.list.user_types=res.data.user_types;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         editData: function (item) {
             this.editItem = item
             // console.log('edit data', item)
@@ -1288,6 +1359,46 @@ export default{
                 ref.wait_me('.wait_me_unverified_list_data', 'hide');
             }
         },
+        toggle_list_comment_form: async function(){
+
+            var ref=this;
+            var form=ref.form.list_comment;
+            ref.flag.show_list_comment_form=!ref.flag.show_list_comment_form;
+
+            if(!ref.flag.show_list_comment_form){
+                form.visible_type_id='';
+                form.message='';
+                form.list_id='';
+                form.student_id='';
+            }
+
+        },
+        open_list_comment_for_agent: function(){
+
+            var ref=this;
+            var form=ref.form.list_comment;
+            form.list_id=ref.agentStudentListItem.id;
+            this.toggle_list_comment_form();
+
+        },
+        save_list_comment: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/save_student_list_comment');
+
+            try{
+                ref.wait_me('.sidebar-form');
+                var res=await jq.post(url, ref.form.list_comment);
+                ref.toggle_list_comment_form();
+                ref.alert(res.msg);
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.sidebar-form', 'hide');
+            }
+
+        }
     },
     computed: {
         store_countries: function(){
@@ -1325,6 +1436,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.init_data();
         this.getbulkStudentListData()
         this.getAgentStudentListCodeByListId()
         this.getInternationListData()
