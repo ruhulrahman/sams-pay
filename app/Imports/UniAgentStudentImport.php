@@ -28,7 +28,7 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
 
         $country = model('Country')::where('name', $row['country'])->first();
         $course_level = model('CourseLevel')::where('name', $row['course_level'])->first();
-        $agentCompany = model('AgentCompany')::where('agent_code', $row['banner_code'])->first();
+        $agentCompany = model('AgentCompany')::where('agent_code', $row['agent_banner_code'])->first();
         $agentStudent = model('AgentStudent')::where('uni_ref_no', $row['uni_ref_no'])->first();
 
         /* $intake = model('UniversityIntake')::whereMonth(
@@ -38,8 +38,8 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
         ])->first(); */
 
         $insertArray = [
-            'banner_code' => $row['banner_code'],
-            'match_banner_code' => $agentCompany ? 1 : 0,
+            'agent_banner_code' => $row['agent_banner_code'],
+            'match_agent_banner_code' => $agentCompany ? 1 : 0,
             'uni_ref_no' => $row['uni_ref_no'],
             'duplicate_uni_ref_no' => $agentStudent ? 1 : 0,
             'first_name' => $row['given_name'],
