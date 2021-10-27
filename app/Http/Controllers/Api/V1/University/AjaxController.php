@@ -993,10 +993,10 @@ class AjaxController extends Controller{
 				//'intake_id' => $req->intake_id,
 			])->exists();
 
-			$agentCompany = model('AgentCompany')::where('agent_code', $req->banner_code)->first();
+			$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_banner_code)->first();
 			
 			$match_item=NULL;
-			$match_agent_code=NULL;
+			$match_banner_code=NULL;
 
 			if ($agentStudent) {
 				$match_item = 1;
@@ -1013,7 +1013,7 @@ class AjaxController extends Controller{
 			return res_msg('Agent student duplicate check!', 201, [
 				'success' => true,
 				'duplicate_uni_ref_no' => $match_item,
-				'match_banner_code' => $match_banner_code,
+				'match_agent_banner_code' => $match_banner_code,
 			]);
 
 		}elseif($name=="intake_agent_list_init_data"){
@@ -3220,7 +3220,7 @@ class AjaxController extends Controller{
 
 	        $validator = Validator::make($req->all(), [
 	            'agent_students'=> 'required|array',
-	            'agent_students.*.banner_code' => 'required',
+	            'agent_students.*.agent_banner_code' => 'required',
 	            'agent_students.*.uni_ref_no' => 'required',
 	            'agent_students.*.first_name' => 'required',
 	            'agent_students.*.last_name' => 'required',
@@ -3233,7 +3233,7 @@ class AjaxController extends Controller{
 	            //'agent_students.*.intake_id' => 'required',
 	            'agent_students.*.tuition_fee' => 'required',
 	        ], [
-				'agent_students.*.banner_code.required' => 'Please fill the banner code field.',
+				'agent_students.*.agent_banner_code.required' => 'Please fill the banner code field.',
 				'agent_students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
 				'agent_students.*.first_name.required' => 'Please fill the first name field.',
 				'agent_students.*.last_name.required' => 'Please fill the last name field.',
@@ -3264,7 +3264,7 @@ class AjaxController extends Controller{
 					$item['intake_year'].'-'.$item['intake_month'].'-01'
 				)->toDateTimeString();
 
-				$agentCompany = model('AgentCompany')::where('agent_code', $item['banner_code'])->first();
+				$agentCompany = model('AgentCompany')::where('agent_code', $item['agent_banner_code'])->first();
 
 				$AgentStudentList = model('AgentStudentList')::firstOrCreate([
 					'intake_id' => $req->intake_id,
@@ -3276,7 +3276,7 @@ class AjaxController extends Controller{
 				]);
 
 				$student_info = model('AgentStudent')::create([
-					'agent_code' => $item['banner_code'],
+					'agent_code' => $item['agent_banner_code'],
 					'uni_ref_no' => $item['uni_ref_no'],
 					'first_name' => $item['first_name'],
 					'last_name' => $item['last_name'],
@@ -3294,9 +3294,6 @@ class AjaxController extends Controller{
 					'list_id'=> $AgentStudentList->id,
 					'created_at' => $now
 				]);
-
-				
-
 			}
 
 			return res_msg('Student Created Successfully!');

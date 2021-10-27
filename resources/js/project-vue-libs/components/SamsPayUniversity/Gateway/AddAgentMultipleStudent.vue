@@ -36,8 +36,8 @@
                         <div class="row">
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="banner_code">Banner <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.banner_code" class="form-control" id="banner_code" placeholder="Enter banner code">
+                                    <label for="agent_banner_code">Banner <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.agent_banner_code" class="form-control" id="agent_banner_code" placeholder="Enter banner code">
                                 </div>
                             </div>
                             <div class="col-12">
@@ -219,8 +219,8 @@
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
                                                     <td>
-                                                        <span @click="editData(item)" v-html="item.banner_code" class="mr-1"></span>
-                                                        <i v-if="item.match_banner_code != 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Banner code not match'"></i>
+                                                        <span @click="editData(item)" v-html="item.agent_banner_code" class="mr-1"></span>
+                                                        <i v-if="item.match_agent_banner_code != 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Banner code not match'"></i>
                                                     </td>
                                                     <td>
                                                         <span @click="editData(item)" v-html="item.uni_ref_no" class="mr-1"></span>
@@ -490,7 +490,7 @@ export default{
                 //this.importedList[objIndex].intake_month = intakeObj.intake_month;
 
                 this.importedList[objIndex].duplicate_uni_ref_no = res.data.duplicate_uni_ref_no
-                this.importedList[objIndex].match_banner_code = res.data.match_banner_code
+                this.importedList[objIndex].match_agent_banner_code = res.data.match_agent_banner_code
 
                 this.show_modal_form = !this.show_modal_form;
                 Swal.fire({
@@ -514,12 +514,12 @@ export default{
             var jq=ref.jq();
             
             const duplicate_uni_ref_no = data.find(item => item.duplicate_uni_ref_no == 1)
-            const match_banner_code = data.find(item => item.match_banner_code == 0)
+            const match_agent_banner_code = data.find(item => item.match_agent_banner_code == 0)
             // console.log('duplicate_uni_ref_no', duplicate_uni_ref_no)
-            console.log('match_banner_code', match_banner_code)
+            console.log('match_agent_banner_code', match_agent_banner_code)
             if (duplicate_uni_ref_no != undefined) {
                 ref.alert('Please remove or edit duplicate entry before process', 'error')
-            } else if (match_banner_code != undefined) {
+            } else if (match_agent_banner_code != undefined) {
                 ref.alert('Banner code not match. Please remove or edit before process', 'error')
             } else {
                 try{
