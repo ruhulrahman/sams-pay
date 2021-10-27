@@ -742,8 +742,16 @@ function gen_student_code($agent_student_id){
      
 }
 
+// function gen_agent_student_list_code($agent_id, $intake_id){
+// 	return 'ASL'.str_pad($agent_id, 3, '0', STR_PAD_LEFT).str_pad($intake_id, 3, '0', STR_PAD_LEFT);
+// }
+
 function gen_agent_student_list_code($agent_id, $intake_id){
-	return 'ASL'.str_pad($agent_id, 3, '0', STR_PAD_LEFT).str_pad($intake_id, 3, '0', STR_PAD_LEFT);
+	$agent = model('AgentCompany')::find($agent_id);
+	$intake = model('UniversityIntake')::find($intake_id);
+	$intake_year_month = \Carbon\Carbon::parse($intake->month)->format('Ym');
+
+	return strtolower($intake_year_month.$agent->agent_code);
 }
 
 function act_log(Array $args){
