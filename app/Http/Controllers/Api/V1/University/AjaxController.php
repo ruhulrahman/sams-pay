@@ -3178,7 +3178,7 @@ class AjaxController extends Controller{
 			}
 
 			$creator_type=get_status('user_type_university');
-			$visible_type=get_class($req->visible_type);
+			$visible_type=get_status($req->visible_type);
 
 			model('StudentListComment')::create([
 				'list_id'=>$req->list_id,
