@@ -292,7 +292,8 @@ class AjaxController extends Controller
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
 	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
-	                'student_list_code'=> $agentStudentList->list_code,
+	                'student_list_code'=> $agentStudentList ? $agentStudentList->list_code : '',
+	                'student_submitted_at'=> $agentStudentList ? $agentStudentList->submitted_at : '',
 	            ]);
 
 	        }
