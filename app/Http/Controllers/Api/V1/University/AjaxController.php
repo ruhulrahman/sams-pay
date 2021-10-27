@@ -1028,6 +1028,27 @@ class AjaxController extends Controller{
 				'user_types'=>$user_types
 			]);
 
+		}elseif($name=="get_student_list_comments"){
+
+			$visible_type=get_status($req->visible_type);
+
+			$student_list_comments=model('StudentListComment')::with(
+				'visible_type', 'added_by'
+			)->where([
+				'list_id'=>$req->list_id,
+				'visible_type_id'=>$visible_type->id
+			])->latest()->get()->toArray();
+
+			foreach($student_list_comments as $key=>$row){
+				$student_list_comments[$key]['created_at']=$carbon->parse(
+					$row['created_at']
+				)->diffForHumans();
+			}
+
+			return res_msg('Student list comments history', 200, [
+				'student_list_comments'=>$student_list_comments
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
