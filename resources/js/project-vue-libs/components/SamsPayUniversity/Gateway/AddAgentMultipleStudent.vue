@@ -314,7 +314,8 @@ export default{
             },
             intakeInfo:{
                 name: 'Loading...'
-            }
+            },
+            countryList: []
         };
     },
     created () {
