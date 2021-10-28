@@ -509,6 +509,10 @@ class AjaxController extends Controller{
 				$student['course_level']=$row->course_level_data;
 				$student['agent_company']=$row->agent_company;
 				$student['tuition_fee']=$row->tuition_fee;
+				$student['agent_tagged_status']=$row->agent_tagged_status;
+				$student['student_enrollment_status']=$row->student_enrollment_status;
+				$student['payment_status']=$row->payment_status;
+				$student['io_status']=$row->io_status;
 	            array_push($result, $student);
 
 	        }
@@ -3338,6 +3342,120 @@ class AjaxController extends Controller{
 
 			return res_msg('Student Created Successfully!');
 
+		}elseif($name == "io_student_agent_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'agent_tagged_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->agent_tagged_status=$req->agent_tagged_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'agent_student_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Agent student status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
+
+		}elseif($name == "enroll_student_status_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'student_enrollment_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->student_enrollment_status=$req->student_enrollment_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'student_enroll_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Enroll student status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
+		}elseif($name == "io_student_status_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'io_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->io_status=$req->io_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'student_io_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'International office student status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
+
+		}elseif($name == "payment_student_status_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'payment_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->payment_status=$req->payment_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'student_payment_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Student payment status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

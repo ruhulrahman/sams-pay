@@ -769,7 +769,8 @@ function act_log(Array $args){
 		'data'=>empty($args['data'])? NULL : json_encode($args['data']),
 		'subject'=>empty($args['subject'])?'Not Specified':$args['subject'],
 		'description'=>empty($args['desc'])?NULL:$args['desc'],
-		'creator_id'=>empty($args['user'])?NULL:$args['user']->id
+		'creator_id'=>empty($args['user'])?NULL:$args['user']->id,
+		'value'=>empty($args['value'])?NULL:$args['value']
 	]);
 
 }

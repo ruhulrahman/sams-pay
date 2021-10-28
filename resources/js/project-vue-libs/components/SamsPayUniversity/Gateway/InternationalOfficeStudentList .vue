@@ -164,47 +164,17 @@
                             <td>
 
                                 <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
-                                <b-dropdown size="sm" text="Confirmed" variant="outline-success">
-                                    <b-dropdown-item href="javascript:void(0)">
-                                        <span>Confirmed</span>                                                                                     
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                          
-                                        <span>Dispute</span>                                                                                    
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                         
-                                        <span>Not Tagged</span>                                                                                      
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                           
-                                        <span>Visa Only</span>                                            
-                                    </b-dropdown-item>
+                                <b-dropdown size="sm" :text="status_name(item)" variant="outline-success">
+                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in ioStatuses" v-on:click="ioAgentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                            <span v-html="dropdown.name"></span>                                            
+                                        </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
-                                <b-dropdown size="sm" text="Enrolled" variant="outline-warning">
-                                    <b-dropdown-item href="javascript:void(0)">
-                                        <span>Enrolled</span>                                                                                     
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                          
-                                        <span>Started Online</span>                                                                                    
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                         
-                                        <span>Withdrawn</span>                                                                                      
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                           
-                                        <span>Not Arrived</span>                                            
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                           
-                                        <span>Visa refused</span>                                            
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                           
-                                        <span>Not Attending</span>                                            
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                           
-                                        <span>Waiting for Visa</span>                                            
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                           
-                                        <span>Others</span>                                            
-                                    </b-dropdown-item>
+                                <b-dropdown size="sm" :text="enroll_name(item)" variant="outline-warning">
+                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                            <span v-html="dropdown.name"></span>                                            
+                                        </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <!-- <td>
@@ -212,19 +182,10 @@
                                 <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
                             </td> -->
                             <td>
-                                <b-dropdown size="sm" text="New" variant="outline-secondary ">
-                                    <b-dropdown-item href="javascript:void(0)">
-                                        <span>New</span>                                                                                     
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                          
-                                        <span>On Hold</span>                                                                                    
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                         
-                                        <span>Completed</span>                                                                                      
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)">                                           
-                                        <span>Working</span>                                            
-                                    </b-dropdown-item>
+                                <b-dropdown size="sm" :text="io_status_name(item)" variant="outline-secondary">
+                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                            <span v-html="dropdown.name"></span>                                            
+                                        </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
@@ -325,7 +286,7 @@
 import feather from 'feather-icons';
 import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
 import SidebarForm from '../../SidebarForm';
-
+import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 
 export default{
@@ -376,7 +337,10 @@ export default{
                 intake:{
                     name: ''
                 }
-            }
+            },
+            ioStatuses:[],
+            enroll_statuses:[],
+            student_io_statuses:[]
         };
     },
     methods:{
@@ -676,6 +640,243 @@ export default{
                 ref.wait_me('.sidebar-form', 'hide');
             }
 
+        },
+        getEnrollStatuses: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'student_enroll_statuses' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.enroll_statuses = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+
+                this.treeselectStatusList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getIOStatuses: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'agent_tagged_statuses' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.ioStatuses = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+
+                this.treeselectStatusList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getStudentIOstatuses: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'student_international_office_statuses' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.student_io_statuses = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+
+                this.treeselectStatusList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        status_name: function(row){
+
+            var ref=this;
+            const status =  ref.ioStatuses.find(item=>{
+                if (item.id == row.agent_tagged_status) {
+                    return item
+                }
+            });
+            // console.log('row', row)
+
+            if (!status) {
+                return 'Loading ...'
+            } else {
+                return status.name
+            }
+
+        },
+        enroll_name: function(row){
+
+            var ref=this;
+            const status =  ref.enroll_statuses.find(item=>{
+                if (item.id == row.student_enrollment_status) {
+                    return item
+                }
+            });
+            // console.log('row', row)
+
+            if (!status) {
+                return 'Loading ...'
+            } else {
+                return status.name
+            }
+
+        },
+        io_status_name: function(row){
+
+            var ref=this;
+            const status =  ref.student_io_statuses.find(item=>{
+                if (item.id == row.io_status) {
+                    return item
+                }
+            });
+            // console.log('row', row)
+
+            if (!status) {
+                return 'Loading ...'
+            } else {
+                return status.name
+            }
+
+        },
+        ioAgentStatusUpdate: function(item, dropdown){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Agent Status Update!',
+                html: "Are you sure to change status?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.ioAgentStatusUpdateConfirm(item, dropdown)
+
+                }
+            })
+        },
+        ioAgentStatusUpdateConfirm: async function(item, dropdown){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { id: item.id, agent_tagged_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/university/ajax/io_student_agent_update'), params);
+                this.getInternationListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        enrollStatusUpdate: function(item, dropdown){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Agent Status Update!',
+                html: "Are you sure to change status?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.enrollStatusUpdateConfirm(item, dropdown)
+
+                }
+            })
+        },
+        enrollStatusUpdateConfirm: async function(item, dropdown){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { id: item.id, student_enrollment_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/university/ajax/enroll_student_status_update'), params);
+                this.getInternationListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        ioStatusUpdate: function(item, dropdown){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Agent Status Update!',
+                html: "Are you sure to change status?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.ioStatusUpdateConfirm(item, dropdown)
+
+                }
+            })
+        },
+        ioStatusUpdateConfirm: async function(item, dropdown){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { id: item.id, io_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/university/ajax/io_student_status_update'), params);
+                this.getInternationListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
         }
     },
     computed: {
@@ -711,6 +912,9 @@ export default{
     },
     created: function(){
         this.setup_urls();
+        this.getIOStatuses();
+        this.getEnrollStatuses();
+        this.getStudentIOstatuses();
     },
     mounted: function(){
         feather.replace();
