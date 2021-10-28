@@ -9,6 +9,7 @@
                         <span v-else>Loading...</span> -->
                         Agent Name: SAMS Pay
                     </h5>
+                    <small class="avatar-content" v-html="avatarText('RA')" title="RA"></small>
                 </div>
                 <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-2">
@@ -62,20 +63,26 @@
                         <i data-feather="send"></i>
                         Send to Finance Office
                     </button>
-                            <span class="mr-1 font-medium-2" title=" Add a remarks">
-                            <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
+
+                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_comment_for_agent()">
+                                <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
+                                <i class="fa fa-comments-o" style="font-size: 18px"></i>
                             </span>
+
                             <span class="mr-1 font-medium-2"  title="Send an email" > 
-                            <span style="height: 18px; width: 18px;" data-feather="mail"></span>
+                                <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                             </span>
+
                             <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
-                            <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                            </span>  
+                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                            </span>
+
                 </div>
                     
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
+                            <th></th>
                             <th>#</th>
                             <th>Student Details</th>
                             <th style="width: 5px;">COURSE Details</th>
@@ -98,6 +105,9 @@
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
+                            <td>
+                                <i class="fa fa-check ml-1 text-success" v-tooltip="'Signed Up'"></i>
+                            </td>
                             <td v-html="index + pagination.slOffset"></td>
                             <td>
                                     <div class="d-flex justify-content-left align-items-center">
@@ -266,23 +276,47 @@
             </div>
         </div>
 
-        <!-- <div class="card" style="background: #fbf3f5;">
-        <h5>Late Submission</h5>
-        <div class="card-datatable table-responsive pt-0">
-                    
-                <table class="missed-user-list-table table"> 
-                    <thead class="thead-light">
-                        <tr>
-                            <th>#</th> 
-                            <th>Student Details</th>
-                            <th>COURSE Details</th> 
-                            <th class="text-right">Fees/Commission</th>  
-                            <th>Action</th>  
-                        </tr>
-                    </thead>
-                </table>
+        <sidebar-form 
+            :show_sidebar="flag.show_list_comment_form"
+            v-on:toggle-sidebar="toggle_list_comment_form()"
+        >
+            <div class="mb-1">
+                <h5>
+                    <span class="align-middle">Add a Comment</span>
+                </h5>
             </div>
-        </div> -->
+
+            <div class="row">
+                <div class="col form-group">
+                    <label class="form-label">Comment For</label>
+                    <div class="row">
+                        <div class="col" v-for="row in list.user_types" :key="row.id">
+                            <b-form-radio name="comment_for" :value="row.id" v-model="form.list_comment.visible_type_id">
+                                <span v-html="row.name"></span>
+                            </b-form-radio>
+                        </div>
+                        <!-- <div class="col">
+                            <b-form-radio name="comment_for">Agent</b-form-radio>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <textarea class="form-control" rows="4" placeholder="Enter your message" v-model="form.list_comment.message"></textarea>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="save_list_comment()">
+                        Save
+                    </button>
+                </div>
+            </div>
+
+        </sidebar-form>
     </div>
 </template>
 
@@ -290,6 +324,7 @@
 
 import feather from 'feather-icons';
 import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import SidebarForm from '../../SidebarForm';
 
 import Swal from 'sweetalert2'
 
@@ -299,12 +334,15 @@ export default{
         BPagination, BAvatar,
         BDropdown,
         BDropdownItem,
+        SidebarForm
     },
     data:()=>{
         return {
+            list:{
+                user_types:[]
+            },
             list_id: null,
             intake_id: null,
-            bulkStudentListData: [],
             activeItem: 'zero',
             pagination: {
                 currentPage: 1,
@@ -315,7 +353,8 @@ export default{
             agentStudentListData: [],
             agentStudentListItem: {},
             flag: {
-                show_agent_form:false
+                show_agent_form:false,
+                show_list_comment_form: false
             },
             sendStudentButtonShow: false,
             form: {
@@ -323,6 +362,12 @@ export default{
                     checked_all: false,
                     agent_student_ids: []
                 },
+                list_comment:{
+                    visible_type_id:'',
+                    message:'',
+                    list_id:'',
+                    student_id:''
+                }
             },
             selected: [],
             editItem: {},
@@ -413,6 +458,8 @@ export default{
             var jq=this.jq();
 
             try{
+                // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
+
                 var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), ref.form.student_approval_status);
 
                 ref.form.student_approval_status.checked_all = false;
@@ -590,85 +637,46 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
-        getAgentStudentListCodeByListId: async function(){
+        toggle_list_comment_form: async function(){
 
             var ref=this;
-            var jq=ref.jq();
+            var form=ref.form.list_comment;
+            ref.flag.show_list_comment_form=!ref.flag.show_list_comment_form;
 
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'IntakeWiseAgentList' })
-            } else {
-                this.list_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!this.list_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }
-                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
-                if (!this.intake_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }
+            if(!ref.flag.show_list_comment_form){
+                form.visible_type_id='';
+                form.message='';
+                form.list_id='';
+                form.student_id='';
             }
 
-            try {
-                const params = Object.assign({}, { list_id: this.list_id })
-                var res = await jq.get(ref.url('api/v1/university/ajax/ger_agent_wise_student_list_code'), params);
-                this.agentStudentListItem = res.data.item
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },        
-        async searcVerifiedBulkStudenthData () {
-            this.getbulkStudentListData()
         },
-        getbulkStudentListData: async function(){
+        open_list_comment_for_agent: function(){
 
             var ref=this;
-            var jq=ref.jq();
+            var form=ref.form.list_comment;
+            form.list_id=ref.agentStudentListItem.id;
+            this.toggle_list_comment_form();
 
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'AgentWiseStudentList' })
-            } else {
-                this.list_id = this.hash_id(ref.$route.params.id, false)[0]
-                if (!this.list_id) {
-                    this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.list_id } })
-                }
-            }
-
-            try {
-                const params = Object.assign({}, { list_id: this.list_id, page: this.paginationVerified.currentPage, per_page: this.paginationVerified.perPage })
-                ref.wait_me('.wait_me_verified_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
-                // console.log('this.bulkStudentListData', res.data)
-                this.bulkStudentListData = res.data
-                this.paginationVerifiedData(res)
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_verified_list_data', 'hide');
-            }
         },
-        bulkAgentStudentVerify: async function(item){
+        save_list_comment: async function(){
 
             var ref=this;
             var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/save_student_list_comment');
 
-            ref.wait_me('.wait_me_unverified_list_data');
-
-            try {
-                var res = await jq.post(ref.url('api/v1/university/ajax/verify_unverified_agent_student'), item);
-                ref.alert(res.msg)
-                this.getbulkStudentListData();
-                this.getUnbulkStudentListData();
-
-            } catch (err) {
+            try{
+                ref.wait_me('.sidebar-form');
+                var res=await jq.post(url, ref.form.list_comment);
+                ref.toggle_list_comment_form();
+                ref.alert(res.msg);
+            }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
-                //item.mapped_with_uni = !item.mapped_with_uni
             }finally{
-                ref.wait_me('.wait_me_unverified_list_data', 'hide');
+                ref.wait_me('.sidebar-form', 'hide');
             }
-        },
+
+        }
     },
     computed: {
         store_countries: function(){
@@ -706,8 +714,6 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getbulkStudentListData()
-        this.getAgentStudentListCodeByListId()
         this.getInternationListData()
     }
 }
