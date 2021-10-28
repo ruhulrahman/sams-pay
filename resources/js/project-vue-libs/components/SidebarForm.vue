@@ -4,7 +4,7 @@
                 <div class="overlay col-lg-9 col-md-7" v-on:click="toggle_sidebar()"></div>
                 <div class="sidebar-form col-lg-3 col-md-5 scrollbar_design">
                     <button type="button" v-on:click="toggle_sidebar()" class="close">
-                        <x-icon size="1.5x" class="custom-class"></x-icon>
+                        <x-icon></x-icon>                      
                     </button>
                     <slot></slot>
                 </div>

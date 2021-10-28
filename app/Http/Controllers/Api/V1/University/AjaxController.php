@@ -1016,15 +1016,15 @@ class AjaxController extends Controller{
 				'match_agent_banner_code' => $match_banner_code,
 			]);
 
-		}elseif($name=="get_student_list_comments"){
+		}elseif($name=="get_student_list_requests"){
 
 			$visible_type=get_status($req->visible_type);
 
 			$student_list_comments=model('StudentListRequest')::with(
-				'visible_type', 'added_by'
+				'visible_type', 'added_by', 'agent_student_list'
 			)->where([
 				'list_id'=>$req->list_id,
-				'visible_type_id'=>$visible_type->id
+				//'visible_type_id'=>$visible_type->id
 			])->latest()->get()->toArray();
 
 			foreach($student_list_comments as $key=>$row){
@@ -1033,8 +1033,32 @@ class AjaxController extends Controller{
 				)->diffForHumans();
 			}
 
-			return res_msg('Student list comments history', 200, [
+			return res_msg('Student list requests', 200, [
 				'student_list_comments'=>$student_list_comments
+			]);
+
+		}elseif($name=="get_student_list_req_comments"){
+
+			$comments=model('StudentListRequestComment')::with(
+				'added_by'
+			)->where([
+				'list_request_id'=>$req->list_request_id
+			])->latest()->get()->toArray();
+
+			foreach($comments as $key=>$row){
+
+				$created_at=$row['created_at'];
+
+				$comments[$key]['created_at']=$carbon->parse(
+					$created_at
+				)->diffForHumans();
+
+				$comments[$key]['created_at_date']=dDate($created_at);
+
+			}
+
+			return res_msg('List request related comments.', 200, [
+				'list_req_comments'=>$comments
 			]);
 
 		}
@@ -3170,10 +3194,10 @@ class AjaxController extends Controller{
 			model('RolePermit')::insert($role_permit_data);
 			return res_msg($msg);
 
-		}elseif($name=="save_student_list_comment"){
+		}elseif($name=="save_student_list_request"){
 
 			$validator = Validator::make($req->all(), [
-				'visible_type' => 'required|string|in:user_type_agent,user_type_university',
+				//'visible_type' => 'required|string|in:user_type_agent,user_type_university',
 				'message' => 'required|string',
 				'list_id' => 'required'
 			], [
@@ -3189,13 +3213,13 @@ class AjaxController extends Controller{
 			$as_list=model('AgentStudentList')::find($req->list_id);
 
 			$creator_type=get_status('user_type_university');
-			$visible_type=get_status($req->visible_type);
+			//$visible_type=get_status($req->visible_type);
 
 			$comment=model('StudentListRequest')::create([
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
-				'visible_type_id'=>$visible_type->id,
+				//'visible_type_id'=>$visible_type->id,
 				'message'=>$req->message
 			]);
 
@@ -3219,7 +3243,7 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListRequest($comment)
 			);
 
-			return res_msg('Comment submitted successfully.');
+			return res_msg('List request submitted successfully.');
 
 		} else if ($name == "multiple_uni_agent_student_excel_file_import") {
 
@@ -3337,6 +3361,26 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Student Created Successfully!');
+
+		}elseif($name=="save_student_list_req_comment"){
+
+			$v=Validator::make($req->all(), [
+				'list_request_id'=>'required',
+				'comment' => 'required'
+			]);
+
+			if($v->fails()){
+				$errors = $v->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$comment=model('StudentListRequestComment')::create([
+				'list_request_id'=>$req->list_request_id,
+				'comment'=>$req->comment,
+				'creator_id'=>$auth_user->id
+			]);
+
+			return res_msg('Student list request comment submitted successfully!.');
 
 		}
 
