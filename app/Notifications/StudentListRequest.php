@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class StudentListComment extends Notification{
+class StudentListRequest extends Notification{
 
     use Queueable;
     protected $comment;

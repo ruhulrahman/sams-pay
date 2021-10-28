@@ -1020,7 +1020,7 @@ class AjaxController extends Controller{
 
 			$visible_type=get_status($req->visible_type);
 
-			$student_list_comments=model('StudentListComment')::with(
+			$student_list_comments=model('StudentListRequest')::with(
 				'visible_type', 'added_by'
 			)->where([
 				'list_id'=>$req->list_id,
@@ -3191,7 +3191,7 @@ class AjaxController extends Controller{
 			$creator_type=get_status('user_type_university');
 			$visible_type=get_status($req->visible_type);
 
-			$comment=model('StudentListComment')::create([
+			$comment=model('StudentListRequest')::create([
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
@@ -3206,7 +3206,7 @@ class AjaxController extends Controller{
 
 			\Notification::send(
 				$uni_users,
-				new \App\Notifications\StudentListComment($comment)
+				new \App\Notifications\StudentListRequest($comment)
 			);
 
 			$agent_users=model('User')::where([
@@ -3216,7 +3216,7 @@ class AjaxController extends Controller{
 
 			\Notification::send(
 				$agent_users,
-				new \App\Notifications\StudentListComment($comment)
+				new \App\Notifications\StudentListRequest($comment)
 			);
 
 			return res_msg('Comment submitted successfully.');

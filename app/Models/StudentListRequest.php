@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class StudentListComment extends Model{
+class StudentListRequest extends Model{
 
     protected $guarded=['id'];
 
