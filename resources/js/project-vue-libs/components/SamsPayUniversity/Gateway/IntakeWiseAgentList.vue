@@ -289,7 +289,7 @@
                                     </div>
                                 </div>
 
-                                <div class="comment-history">
+                                <div class="comment-history" v-if="list.student_list_comments.length">
                                     <div class="row">
                                         <div class="col">
                                             <strong>Comment History</strong>
@@ -345,7 +345,7 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="comment-history">
+                                <div class="comment-history" v-if="list.student_list_comments.length">
                                     <div class="row">
                                         <div class="col">
                                             <strong>Comment History</strong>
@@ -462,18 +462,6 @@ export default{
         };
     },
     methods:{
-        /* init_data: async function(){
-            var ref=this;
-            var jq=ref.jq();
-            var url=ref.url('api/v1/university/ajax/intake_agent_list_init_data');
-
-            try{
-                var res=await jq.get(url);
-                ref.list.user_types=res.data.user_types;
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        }, */
         ClearSearchData () {
             this.search.agent_code = ''
         },
@@ -770,7 +758,6 @@ export default{
     mounted: function(){
         feather.replace();
         this.getListData();
-        //this.init_data();
     }
 }
 </script>
