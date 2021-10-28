@@ -91,15 +91,15 @@
 
                             </div>
                             <div id="international-office" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <international-office-student-list></international-office-student-list>
+                                <international-office-student-list ref="io_student_list"></international-office-student-list>
                             </div>
 
                             <div id="finance-office" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <finance-office-student-list></finance-office-student-list>
+                                <finance-office-student-list ref="fo_student_list"></finance-office-student-list>
                             </div>
 
                             <div id="admin-step" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <confirmed-student-list></confirmed-student-list>
+                                <confirmed-student-list ref="confirm_student_list"></confirmed-student-list>
                             </div>
 
                         </div>
@@ -141,6 +141,14 @@ export default{
     methods:{
         setActive: function (menuItem) {
             this.activeItem = menuItem // no need for Vue.set()
+            console.log('menuItem', menuItem)
+            if (menuItem == 'one') {
+                this.$refs.io_student_list.getInternationListData();
+            } else if (menuItem == 'two') {
+                this.$refs.fo_student_list.getFinanceOfficeListData();
+            } else if (menuItem == 'three') {
+                this.$refs.confirm_student_list.getConfirmedListData();
+            }
         },
         isActive: function (menuItem) {
             return this.activeItem === menuItem

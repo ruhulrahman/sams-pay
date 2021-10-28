@@ -90,12 +90,13 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th>#</th> 
+                            <th></th>
+                            <th>#</th>
                             <th>Student Details</th>
                             <th>COURSE Details</th>
                             <th>Paid/Fees  </th>
                             <th>Payment</th>  
-                            <th>IO. Status</th>
+                            <th>FO. Status</th>
                             <th>Actions</th>
                             <th></th>
                             <th></th>
@@ -104,9 +105,12 @@
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
+                            <td>
+                                <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
+                            </td>
                             <td v-html="index + pagination.slOffset"></td>
                             <td>
-                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
+                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
                                             <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
@@ -165,7 +169,7 @@
                             </td>
                             <td>
                                 <b-dropdown size="sm" :text="io_status_name(item)" variant="outline-secondary">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <span v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                 </b-dropdown>
@@ -422,7 +426,7 @@ export default{
             this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
         },
         async searchData () {
-            this.getInternationListData()
+            this.getFinanceOfficeListData()
         },
         setActive: function (menuItem) {
             this.activeItem = menuItem // no need for Vue.set()
@@ -501,7 +505,7 @@ export default{
 
                 ref.form.student_approval_status.checked_all = false;
                 ref.form.student_approval_status.agent_student_ids = [];
-                this.getInternationListData();
+                this.getFinanceOfficeListData();
                 // ref.alert(res.msg);
                 Swal.fire({
                     position: 'top-center',
@@ -625,7 +629,7 @@ export default{
         goto_agent_wise_bulk_students: function () {
             this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
         },
-        getInternationListData: async function(){
+        getFinanceOfficeListData: async function(){
 
             var ref=this;
             var jq=ref.jq();
@@ -658,7 +662,7 @@ export default{
                 // console.log('list_id', list_id)
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_agent_wise_student_list'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
                 this.agentStudentListData = res.data.map(item => {
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
@@ -714,12 +718,11 @@ export default{
             }
 
         },
-
         getStudentIOstatuses: async function(){
             var ref=this;
             var jq=ref.jq();
             try {
-                const params = { group_code: 'student_international_office_statuses' }
+                const params = { group_code: 'student_finance_office_statuses' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
                 this.student_io_statuses = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
@@ -778,7 +781,7 @@ export default{
 
             var ref=this;
             const status =  ref.student_io_statuses.find(item=>{
-                if (item.id == row.io_status) {
+                if (item.id == row.finance_office_status) {
                     return item
                 }
             });
@@ -808,7 +811,7 @@ export default{
             }
 
         },
-        ioStatusUpdate: function(item, dropdown){
+        foStatusUpdate: function(item, dropdown){
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -829,19 +832,19 @@ export default{
             }).then((result) => {
                 if (result.isConfirmed) {
      
-                    this.ioStatusUpdateConfirm(item, dropdown)
+                    this.foStatusUpdateConfirm(item, dropdown)
 
                 }
             })
         },
-        ioStatusUpdateConfirm: async function(item, dropdown){
+        foStatusUpdateConfirm: async function(item, dropdown){
             var ref=this;
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, { id: item.id, io_status: dropdown.id, code: dropdown.code})
-                var res = await jq.post(ref.url('api/v1/university/ajax/io_student_status_update'), params);
-                this.getInternationListData();
+                const params = Object.assign({}, { id: item.id, finance_office_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/university/ajax/fo_student_status_update'), params);
+                this.getFinanceOfficeListData();
                 swal("Status Update", res.msg, "success")
 
             } catch (err) {
@@ -881,7 +884,7 @@ export default{
             try {
                 const params = Object.assign({}, { id: item.id, payment_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/university/ajax/payment_student_status_update'), params);
-                this.getInternationListData();
+                this.getFinanceOfficeListData();
                 swal("Status Update", res.msg, "success")
 
             } catch (err) {
@@ -900,7 +903,7 @@ export default{
                 }
                 const params = Object.assign({}, ref.editItem, calculated_data )
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_student_info'), params);
-                this.getInternationListData()
+                this.getFinanceOfficeListData()
                 this.toggle_modal_form()
                 // ref.alert(res.msg);
                 Swal.fire({
@@ -962,7 +965,7 @@ export default{
     },
     mounted: async function(){
         feather.replace();
-        this.getInternationListData()
+        this.getFinanceOfficeListData()
         this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {

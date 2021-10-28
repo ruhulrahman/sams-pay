@@ -106,11 +106,11 @@
                     <tbody v-if="agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
                             <td>
-                                <i class="fa fa-check ml-1 text-success" v-tooltip="'Signed Up'"></i>
+                                <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
                             </td>
                             <td v-html="index + pagination.slOffset"></td>
                             <td>
-                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
+                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
                                             <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
@@ -1003,6 +1003,10 @@ export default{
                 const params = Object.assign({}, { id: item.id, io_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/university/ajax/io_student_status_update'), params);
                 this.getInternationListData();
+                ref.$store.commit('siteInfo', {
+                    key: 'io_status',
+                    val: dropdown.code
+                });
                 swal("Status Update", res.msg, "success")
 
             } catch (err) {
