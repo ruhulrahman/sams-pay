@@ -84,6 +84,7 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
+                            <th></th>
                             <th>#</th>
                             <th>Student Details</th>
                             <th>COURSE Details</th>
@@ -95,9 +96,12 @@
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
+                            <td>
+                                <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
+                            </td>
                             <td v-html="index + pagination.slOffset"></td>
                             <td>
-                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
+                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
                                             <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
@@ -377,7 +381,7 @@ export default{
             this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
         },
         async searchData () {
-            this.getInternationListData()
+            this.getConfirmedListData()
         },
         setActive: function (menuItem) {
             this.activeItem = menuItem // no need for Vue.set()
@@ -456,7 +460,7 @@ export default{
 
                 ref.form.student_approval_status.checked_all = false;
                 ref.form.student_approval_status.agent_student_ids = [];
-                this.getInternationListData();
+                this.getConfirmedListData();
                 // ref.alert(res.msg);
                 Swal.fire({
                     position: 'top-center',
@@ -580,7 +584,7 @@ export default{
         goto_agent_wise_bulk_students: function () {
             this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
         },
-        getInternationListData: async function(){
+        getConfirmedListData: async function(){
 
             var ref=this;
             var jq=ref.jq();
@@ -613,7 +617,7 @@ export default{
                 // console.log('list_id', list_id)
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_agent_wise_student_list'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_confirmed_student_list'), params);
                 this.agentStudentListData = res.data.map(item => {
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
@@ -699,7 +703,7 @@ export default{
                 }
                 const params = Object.assign({}, ref.editItem, calculated_data )
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_student_info'), params);
-                this.getInternationListData()
+                this.getConfirmedListData()
                 this.toggle_modal_form()
                 // ref.alert(res.msg);
                 Swal.fire({
@@ -759,7 +763,7 @@ export default{
     },
     mounted: async function(){
         feather.replace();
-        this.getInternationListData()
+        this.getConfirmedListData()
         this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
