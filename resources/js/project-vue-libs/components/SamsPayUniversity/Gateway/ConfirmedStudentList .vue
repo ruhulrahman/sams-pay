@@ -55,14 +55,17 @@
         <div class="card">
             <div class="card-datatable table-responsive pt-0"> 
                 <div class="d-flex align-items-center col-actions float-right  mb-1" style="margin-top: 15px;">
-                            <span class="mr-1 font-medium-2" title=" Add a remarks">
-                            <span style="height: 18px; width: 18px;" data-feather="message-square"></span> 
+                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_comment_for_agent()">
+                                <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
+                                <i class="fa fa-comments-o" style="font-size: 18px"></i>
                             </span>
+
                             <span class="mr-1 font-medium-2"  title="Send an email" > 
-                            <span style="height: 18px; width: 18px;" data-feather="mail"></span>
+                                <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                             </span>
+
                             <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
-                            <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                             </span> 
                 </div>
                 <!-- <table class="approved-review-list-table table">
@@ -94,15 +97,15 @@
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
                             <td v-html="index + pagination.slOffset"></td>
                             <td>
-                                    <div class="d-flex justify-content-left align-items-center">
+                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
                                     <div class="avatar-wrapper">
-                                    <div class="avatar mr-1">
-                                        <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
-                                        <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
-                                    </div>
+                                        <div class="avatar mr-1">
+                                            <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
+                                            <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                        </div>
                                     </div>
                                     <div class="d-flex flex-column">
-                                        <a href="" class="user_name text-truncate">
+                                        <div class="text-dark">
                                         <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -117,8 +120,8 @@
                                             class="feather feather-check"
                                         >
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                                        </a>
-                                        <small class="emp_post text-info" v-html="dDate(item.student_dob)"></small>
+                                        </div>
+                                        <small v-html="dDate(item.student_dob)"></small>
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                             <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
@@ -188,6 +191,100 @@
                 </b-pagination> -->
             </div>
         </div>
+
+        
+
+        <div class="row student_edit_sidebar_form" v-if="this.editItem">
+            <div class="col-md-6"></div>
+            <div class="col-md-6">
+                <sidebar-form 
+                    :show_sidebar="flag.show_edit_modal_form"
+                    v-on:toggle-sidebar="toggle_modal_form()"
+                    title="Edit Student"
+                    >
+                    <div class="mb-1">
+                        <h5 class="">
+                            <span class="align-middle">Edit Student</span>
+                        </h5>
+                    </div>
+                    <div class="flex-grow-1 wait_me_edit_form">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_intake_name">Last/Family Name <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_end_date">Date of Birth <span class="text-danger">*</span></label>
+                                        <flat-pickr
+                                            id="edit_end_date"
+                                            v-model="editItem.dob"
+                                            :config="configs.flatpickr"
+                                            class="form-control"
+                                            placeholder="Select end date"/>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="course_level_id">Course Level <span class="text-danger">*</span></label>
+                                    <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="subject">Course Title <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="tuition_fee">Tuition Fee <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.tuition_fee" class="form-control" id="tuition_fee" placeholder="Enter tuition fee">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="scholarship">Scholarship <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.scholarship" class="form-control" id="scholarship" placeholder="Enter scholarship">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="commissionable_tuition_fee">Commissionable Tuition Fee <span class="text-danger">*</span></label>
+                                    <!-- <input type="text" v-model="editItem.commissionable_tuition_fee" class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee"> -->
+                                    <input type="text" v-model="commissionable_tuition_fee_calculate" disabled class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="commission_percentage">Commission Percentage (%) <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.commission_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="commission">Commission <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="commission_calculate" disabled class="form-control" id="commission" placeholder="Enter commission">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </sidebar-form>
+            </div>
+        </div>
+
     </div>
 </template>
 
@@ -195,23 +292,31 @@
 
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-import { BAvatar } from 'bootstrap-vue'
-
+import { BPagination, BAvatar } from 'bootstrap-vue'
+import SidebarForm from '../../SidebarForm';
+import moment from 'moment';
 import Swal from 'sweetalert2'
+import flatPickr from 'vue-flatpickr-component';
+import Treeselect from '@riophae/vue-treeselect';
 
 export default{
     name: 'InternationalOfficeStudentList',
     components:{
-        // BPagination,
+        BPagination,
         BAvatar,
+        SidebarForm,
+        flatPickr,
+        Treeselect
         // BDropdown,
         // BDropdownItem,
     },
     data:()=>{
         return {
+            list:{
+                user_types:[]
+            },
             list_id: null,
             intake_id: null,
-            bulkStudentListData: [],
             activeItem: 'zero',
             pagination: {
                 currentPage: 1,
@@ -222,7 +327,9 @@ export default{
             agentStudentListData: [],
             agentStudentListItem: {},
             flag: {
-                show_agent_form:false
+                show_agent_form:false,
+                show_list_comment_form: false,
+                show_edit_modal_form: false,
             },
             sendStudentButtonShow: false,
             form: {
@@ -230,21 +337,44 @@ export default{
                     checked_all: false,
                     agent_student_ids: []
                 },
+                list_comment:{
+                    visible_type_id:'',
+                    message:'',
+                    list_id:'',
+                    student_id:''
+                }
             },
             selected: [],
             editItem: {},
+            courseLevelList: [],
             approvalStudentIds: [],
             info:{
                 intake:{
                     name: ''
                 }
-            }
+            },
+            configs: {
+                flatpickr: {
+                    dateFormat: 'd M Y',
+                    maxDate: new Date()
+                },        
+                flatpickr2: {
+                    dateFormat: 'd M Y',
+                    mode: "range"
+                }        
+            },
+            countryList: []
         };
     },
     methods:{
         editData: function (item) {
-            this.editItem = item
-            // console.log('edit data', item)
+            // console.log(item);
+            this.editItem = JSON.parse(JSON.stringify(item))
+            this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
+            this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
+        },
+        toggle_modal_form: function(){
+            this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
         },
         async searchData () {
             this.getInternationListData()
@@ -320,6 +450,8 @@ export default{
             var jq=this.jq();
 
             try{
+                // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
+
                 var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), ref.form.student_approval_status);
 
                 ref.form.student_approval_status.checked_all = false;
@@ -497,83 +629,91 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
-        getAgentStudentListCodeByListId: async function(){
+        toggle_list_comment_form: async function(){
+
+            var ref=this;
+            var form=ref.form.list_comment;
+            ref.flag.show_list_comment_form=!ref.flag.show_list_comment_form;
+
+            if(!ref.flag.show_list_comment_form){
+                form.visible_type_id='';
+                form.message='';
+                form.list_id='';
+                form.student_id='';
+            }
+
+        },
+        open_list_comment_for_agent: function(){
+
+            var ref=this;
+            var form=ref.form.list_comment;
+            form.list_id=ref.agentStudentListItem.id;
+            this.toggle_list_comment_form();
+
+        },
+        save_list_comment: async function(){
 
             var ref=this;
             var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/save_student_list_comment');
 
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'IntakeWiseAgentList' })
-            } else {
-                this.list_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!this.list_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }
-                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
-                if (!this.intake_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }
+            try{
+                ref.wait_me('.sidebar-form');
+                var res=await jq.post(url, ref.form.list_comment);
+                ref.toggle_list_comment_form();
+                ref.alert(res.msg);
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.sidebar-form', 'hide');
             }
 
+        },
+        getCourseLevelList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
             try {
-                const params = Object.assign({}, { list_id: this.list_id })
-                var res = await jq.get(ref.url('api/v1/university/ajax/ger_agent_wise_student_list_code'), params);
-                this.agentStudentListItem = res.data.item
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_course_level_list'));
+                this.courseLevelList = res.data.list.map(item => {
+                    return {
+                        id: item.course_level.id,
+                        label: item.course_level.name
+                    }
+                });
+                // console.log('this.courseLevelList', res.data.list)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
-        },        
-        async searcVerifiedBulkStudenthData () {
-            this.getbulkStudentListData()
         },
-        getbulkStudentListData: async function(){
+        updateFormData: async function () {
 
             var ref=this;
             var jq=ref.jq();
-
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'AgentWiseStudentList' })
-            } else {
-                this.list_id = this.hash_id(ref.$route.params.id, false)[0]
-                if (!this.list_id) {
-                    this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.list_id } })
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                const calculated_data = {
+                    commissionable_tuition_fee: this.commissionable_tuition_fee_calculate,
+                    commission: this.commission_calculate,
                 }
-            }
-
-            try {
-                const params = Object.assign({}, { list_id: this.list_id, page: this.paginationVerified.currentPage, per_page: this.paginationVerified.perPage })
-                ref.wait_me('.wait_me_verified_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
-                // console.log('this.bulkStudentListData', res.data)
-                this.bulkStudentListData = res.data
-                this.paginationVerifiedData(res)
-
+                const params = Object.assign({}, ref.editItem, calculated_data )
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_student_info'), params);
+                this.getInternationListData()
+                this.toggle_modal_form()
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.wait_me_verified_list_data', 'hide');
-            }
-        },
-        bulkAgentStudentVerify: async function(item){
-
-            var ref=this;
-            var jq=ref.jq();
-
-            ref.wait_me('.wait_me_unverified_list_data');
-
-            try {
-                var res = await jq.post(ref.url('api/v1/university/ajax/verify_unverified_agent_student'), item);
-                ref.alert(res.msg)
-                this.getbulkStudentListData();
-                this.getUnbulkStudentListData();
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-                //item.mapped_with_uni = !item.mapped_with_uni
-            }finally{
-                ref.wait_me('.wait_me_unverified_list_data', 'hide');
+                ref.wait_me('.wait_me_edit_form', 'hide');
             }
         },
     },
@@ -606,16 +746,28 @@ export default{
 
                 this.selected = selected;
             }
+        },
+        commissionable_tuition_fee_calculate: function () {
+            return parseFloat(this.editItem.tuition_fee) - parseFloat(this.editItem.scholarship)
+        },
+        commission_calculate: function () {
+            return this.commissionable_tuition_fee_calculate * (parseFloat(this.editItem.commission_percentage) / 100)
         }
     },
     created: function(){
         this.setup_urls();
     },
-    mounted: function(){
+    mounted: async function(){
         feather.replace();
-        this.getbulkStudentListData()
-        this.getAgentStudentListCodeByListId()
         this.getInternationListData()
+        this.getCourseLevelList()
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        });
     }
 }
 </script>

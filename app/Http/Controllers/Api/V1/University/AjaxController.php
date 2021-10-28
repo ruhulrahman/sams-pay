@@ -22,7 +22,7 @@ class AjaxController extends Controller{
 		$auth_user = $req->user();
 		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
-		$default_per_page = 50;
+		$default_per_page = 20;
 
 		if ($name == "auth_user_info") {
 
@@ -494,21 +494,33 @@ class AjaxController extends Controller{
 				$student=[];
 				$student['id']= $row->id;
 				$student['student_name']= $row->first_name.' '.$row->last_name;
-				$student['student_dob']=now()->parse($row->dob)->format('d M Y');
-				$student['student_code']=$row->student_no;
+				$student['first_name']= $row->first_name;
+				$student['last_name']= $row->last_name;
+				$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+				$student['dob'] = $row->dob;
+				$student['student_code'] = $row->student_no;
 				$student['student_funding_source']=$row->funding_source;
 				$student['subject']=$row->subject;
 				$student['fees']=$row->funding_source;
-				$student['commission']=$row->funding_source;
-				$student['commission_percentage']=$row->funding_source;
+				$student['tuition_fee']=$row->tuition_fee;
+				$student['scholarship']=$row->scholarship;
+				$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
+				$student['commission_percentage']=$row->commission_percentage;
+				$student['commission']=$row->commission;
 				$student['agent_status_id']=$row->funding_source;
 				$student['student_status_id']=$row->funding_source;
 				$student['io_status_id']=$row->funding_source;
 				$student['verified_at']=$row->verified_at;
 				$student['approval_status']=$row->approval_status;
 				$student['course_level']=$row->course_level_data;
+				$student['course_level_id']=$row->course_level_id;
 				$student['agent_company']=$row->agent_company;
 				$student['tuition_fee']=$row->tuition_fee;
+				$student['agent_tagged_status']=$row->agent_tagged_status;
+				$student['student_enrollment_status']=$row->student_enrollment_status;
+				$student['payment_status']=$row->payment_status;
+				$student['io_status']=$row->io_status;
+				$student['country_id']=$row->country_id;
 	            array_push($result, $student);
 
 	        }
@@ -3381,6 +3393,157 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Student list request comment submitted successfully!.');
+
+		}elseif($name == "io_student_agent_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'agent_tagged_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->agent_tagged_status=$req->agent_tagged_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'agent_student_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Agent student status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
+
+		}elseif($name == "enroll_student_status_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'student_enrollment_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->student_enrollment_status=$req->student_enrollment_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'student_enroll_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Enroll student status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
+		}elseif($name == "io_student_status_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'io_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->io_status=$req->io_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'student_io_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'International office student status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
+
+		}elseif($name == "payment_student_status_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'payment_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			$data = model('AgentStudent')::find($req->id);
+			$data->payment_status=$req->payment_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'student_payment_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Student payment status updated.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent status update Successfully!');
+		} else if ($name == "update_agent_student_info") {
+
+			$validator = Validator::make($req->all(), [
+				'first_name' => 'required',
+				'last_name' => 'required',
+				'dob' => 'required',
+				'course_level_id' => 'required',
+				'subject' => 'required',
+				'tuition_fee' => 'required',
+				// 'country_id' => 'required',
+
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$AgentStudent = model('AgentStudent')::find($req->id);
+			$AgentStudent->update([
+				// 'uni_id' => $auth_user->institute_id,
+				'first_name' => $req->first_name,
+				'last_name' => $req->last_name,
+				'dob' => new Carbon($req->dob),
+				'course_level_id' => $req->course_level_id,
+				'subject' => $req->subject,
+				// 'country_id' => $req->country_id,
+				'tuition_fee' => $req->tuition_fee,
+				'scholarship' => $req->scholarship,
+				'commissionable_tuition_fee' => $req->commissionable_tuition_fee,
+				'commission_percentage' => $req->commission_percentage,
+				'commission' => $req->commission,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Data updated successfully!');
 
 		}
 
