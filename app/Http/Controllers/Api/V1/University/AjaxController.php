@@ -3286,7 +3286,7 @@ class AjaxController extends Controller{
 			$insert_data = [];
 			$now=$carbon->now()->toDateTimeString();
 
-			$status = model('Status')::where('code', 'as_submission_pending')->first();
+			$status = model('Status')::where('code', 'as_submission_submitted')->first();
 
 			foreach ($req->agent_students as $item) {
 
@@ -3305,6 +3305,15 @@ class AjaxController extends Controller{
 					'added_by' => $auth_user->id,
 					'created_at' => $now
 				]);
+
+				if ($AgentStudentList->submitted_at == NULL) {
+					$agentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id);
+					$agentStudent->delete();
+
+					$AgentStudentList->update([
+						'submitted_at' => $now
+					]);
+				}
 
 				$student_info = model('AgentStudent')::create([
 					'agent_code' => $item['agent_banner_code'],

@@ -42,9 +42,9 @@
                             Add New Student
                         </router-link> -->
 
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
+                        <router-link v-if="!studentListItem.submitted_at" class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
 
-                        <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                        <button v-if="!studentListItem.submitted_at" @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Submit List
                         </button>
 
@@ -341,6 +341,7 @@ export default{
             countryList: [],
             inDeadline: true,
             intakeItem: {},
+            studentListItem: {},
             flag:{
                 show_agent_form:false,
                 show_filter:false,
@@ -460,10 +461,8 @@ export default{
             this.flag.show_agent_form=!this.flag.show_agent_form;
         },
         checkIntakeInDeadline: async function(){
-
             var ref=this;
             var jq=ref.jq();
-
 
             if (this.search.intake_id != null) {
                 try {
@@ -485,6 +484,19 @@ export default{
                 }
             } else {
                 this.getListData()
+            }
+        },
+        checkStudentListSubmitted: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, this.search)
+                var res = await jq.get(ref.url('api/v1/agent/ajax/check_student_list_submitted'), params);
+                ref.studentListItem = res.data.data
+            } catch (err) {
+                // ref.alert(ref.err_msg(err), 'error');
             }
         },
         getListData: async function(){
@@ -797,6 +809,7 @@ export default{
     },
     mounted: function(){
         this.checkIntakeInDeadline();
+        this.checkStudentListSubmitted();
         this.getListData();
         // this.getRegionList()
         // this.getRegionCountryList()
