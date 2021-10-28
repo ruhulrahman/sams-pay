@@ -3346,8 +3346,7 @@ class AjaxController extends Controller{
 			return res_msg('Student Created Successfully!');
 
 		} else if ($name == "update_agent_student_info") {
-			info($req->all());
-			
+
 			$validator = Validator::make($req->all(), [
 				'first_name' => 'required',
 				'last_name' => 'required',
