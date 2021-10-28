@@ -1016,18 +1016,6 @@ class AjaxController extends Controller{
 				'match_agent_banner_code' => $match_banner_code,
 			]);
 
-		}elseif($name=="intake_agent_list_init_data"){
-
-			$user_types=model('Status')::whereIn('code', [
-				'user_type_agent', 'user_type_university'
-			])->select(
-				'id', 'name'
-			)->get();
-
-			return res_msg('Intake agent list Initial data', 200, [
-				'user_types'=>$user_types
-			]);
-
 		}elseif($name=="get_student_list_comments"){
 
 			$visible_type=get_status($req->visible_type);
@@ -3198,16 +3186,38 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$as_list=model('AgentStudentList')::find($req->list_id);
+
 			$creator_type=get_status('user_type_university');
 			$visible_type=get_status($req->visible_type);
 
-			model('StudentListComment')::create([
+			$comment=model('StudentListComment')::create([
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
 				'visible_type_id'=>$visible_type->id,
 				'message'=>$req->message
 			]);
+
+			$uni_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>$auth_user->institute_id
+			])->get();
+
+			\Notification::send(
+				$uni_users,
+				new \App\Notifications\StudentListComment($comment)
+			);
+
+			$agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>$as_list->agent_company_id
+			])->get();
+
+			\Notification::send(
+				$agent_users,
+				new \App\Notifications\StudentListComment($comment)
+			);
 
 			return res_msg('Comment submitted successfully.');
 
