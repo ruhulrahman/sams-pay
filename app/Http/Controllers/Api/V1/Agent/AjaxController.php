@@ -292,6 +292,7 @@ class AjaxController extends Controller
 	                'status'=>$row->intake_status->name,
 	                'status_colour'=>$row->intake_status->colour_code,
 	                'bg_colour_code'=>$row->intake_status->bg_colour_code,
+	                'student_list_id'=> $agentStudentList ? $agentStudentList->id : '',
 	                'student_list_code'=> $agentStudentList ? $agentStudentList->list_code : '',
 	                'student_submitted_at'=> $agentStudentList ? $agentStudentList->submitted_at : '',
 	            ]);
@@ -523,6 +524,27 @@ class AjaxController extends Controller
 			return res_msg('Check in intake deadline', 200, [
 				'data' => $AgentStudentList,
 			]);
+		} else if($name=="get_student_list_comments"){
+
+			$visible_type=get_status($req->visible_type);
+
+			$student_list_comments=model('StudentListComment')::with(
+				'visible_type', 'added_by'
+			)->where([
+				'list_id'=>$req->list_id,
+				'visible_type_id'=>$visible_type->id
+			])->latest()->get()->toArray();
+
+			foreach($student_list_comments as $key=>$row){
+				$student_list_comments[$key]['created_at']=$carbon->parse(
+					$row['created_at']
+				)->diffForHumans();
+			}
+
+			return res_msg('Student list comments history', 200, [
+				'student_list_comments'=>$student_list_comments
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1574,6 +1596,35 @@ class AjaxController extends Controller
             postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 			return res_msg('Password has been changed successfully!');
+		} else if($name=="save_student_list_comment"){
+
+			$validator = Validator::make($req->all(), [
+				'visible_type' => 'required|string|in:user_type_agent,user_type_university',
+				'message' => 'required|string',
+				'list_id' => 'required'
+			], [
+				'visible_type.required' => 'Please select user type.'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$creator_type=get_status('user_type_university');
+			$visible_type=get_status($req->visible_type);
+
+			model('StudentListComment')::create([
+				'list_id'=>$req->list_id,
+				'creator_type_id'=>$creator_type->id,
+				'creator_id'=>$auth_user->id,
+				'visible_type_id'=>$visible_type->id,
+				'message'=>$req->message
+			]);
+
+			return res_msg('Comment submitted successfully.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
