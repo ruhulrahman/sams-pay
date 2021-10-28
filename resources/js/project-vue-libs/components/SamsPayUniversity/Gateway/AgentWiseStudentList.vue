@@ -1011,18 +1011,6 @@ export default{
         };
     },
     methods:{
-        init_data: async function(){
-            var ref=this;
-            var jq=ref.jq();
-            var url=ref.url('api/v1/university/ajax/intake_agent_list_init_data');
-
-            try{
-                var res=await jq.get(url);
-                ref.list.user_types=res.data.user_types;
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         editData: function (item) {
             this.editItem = item
             // console.log('edit data', item)
@@ -1436,7 +1424,6 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.init_data();
         this.getbulkStudentListData()
         this.getAgentStudentListCodeByListId()
         this.getInternationListData()
