@@ -1351,6 +1351,17 @@ class AjaxController extends Controller{
 				'data' => $activity_log
 			]);
 
+		} else if($name=="get_student_activity_log"){
+
+			$activity_log = model('ActivityLog')::with('user')
+												->where('model', 'App\Models\AgentStudent')
+												->orderBy('id', 'desc')
+												->get();
+
+			return res_msg('Agent Student List activity log', 200, [
+				'data' => $activity_log
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

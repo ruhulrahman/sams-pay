@@ -223,6 +223,7 @@
                             </td>
                             <td class="text-center">
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                <list-icon v-on:click="showAgentStudentActiviyLog()" v-tooltip="'Acitivity log'"></list-icon>
                             </td>
                             <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -376,6 +377,37 @@
                 </div>
             </div>
         </sidebar-form>
+                            
+        <sidebar-form
+            id="agent_stugent_activity_log"
+            :show_sidebar="flag.show_modal_agent_student_activity_log"
+            v-on:toggle-sidebar="toggle_modal_agent_student_activity_log()"
+            title="Edit Student"
+            >
+            <div class="mb-1">
+                <h5 class="">
+                    <span class="align-middle">Activity Log</span>
+                </h5>
+            </div>
+            <div class="flex-grow-1 wait_me_agent_stugent_activity_log" >
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="timeline mt-2">
+                            <li class="timeline-item" v-for="(asLog, asLogIndex) in agentStudentActivitylog" :key="asLogIndex">
+                                <span class="timeline-point timeline-point-indicator"></span>
+                                <div class="timeline-event">
+                                    <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                        <h6 v-html="asLog.action"></h6>
+                                        <span class="timeline-event-time" v-html="dNow(asLog.created_at)"></span>
+                                    </div>
+                                    <p>{{ asLog.subject }} by <b v-if="asLog.user" v-html="asLog.user.name"></b></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </sidebar-form>
 
     </div>
 </template>
@@ -423,6 +455,7 @@ export default{
             },
             agentListInfo: [],
             agentStudentListActivitylog: [],
+            agentStudentActivitylog: [],
             agentStudentListData: [],
             agentStudentListItem: {},
             flag: {
@@ -430,6 +463,7 @@ export default{
                 show_list_comment_form: false,
                 show_edit_modal_form: false,
                 show_modal_agent_student_list_activity_log: false,
+                show_modal_agent_student_activity_log: false,
             },
             sendStudentButtonShow: false,
             form: {
@@ -1154,6 +1188,23 @@ export default{
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
                 this.agentStudentListActivitylog = res.data.data
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        toggle_modal_agent_student_activity_log: function(){
+            this.flag.show_modal_agent_student_activity_log = !this.flag.show_modal_agent_student_activity_log;
+        },
+        showAgentStudentActiviyLog: async function () {
+            
+            this.toggle_modal_agent_student_activity_log()
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_activity_log'));
+                this.agentStudentActivitylog = res.data.data
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
