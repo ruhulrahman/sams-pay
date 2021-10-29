@@ -37,7 +37,7 @@
                 </div>
                     <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-6" style="margin-top: -24px;">
-                    <span class="ml-1"> 
+                    <!-- <span class="ml-1"> 
                         <select class="select2 form-control task-assigned" id="task-assigned3" name="task-assigned">
                             <option value="Phill Buffer" selected>
                                 Anisur Rahman
@@ -58,7 +58,7 @@
                                 Rachel Green
                             </option>
                         </select>
-                        </span>
+                    </span> -->
                 </div>  
             </div>
             <div class="col-md-6 d-flex">
@@ -68,7 +68,7 @@
                 <div class="col-md-10">
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                     <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button> 
-                    <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a>
+                    <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
                 </div> 
             </div> 
         </div>
@@ -634,10 +634,12 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_confirmed_student_list'), params);
-                this.agentStudentListData = res.data.map(item => {
-                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
-                    return Object.assign({}, item)
-                });
+                if (res.data) {
+                    this.agentStudentListData = res.data.map(item => {
+                        item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                        return Object.assign({}, item)
+                    });
+                }
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res)
                 // console.log('listData', this.listData)

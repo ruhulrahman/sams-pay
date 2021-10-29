@@ -65,7 +65,7 @@
                     
                     <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button>
                     
-                    <button type="button" class="btn btn-success float-right waves-effect confirm-approved" style="margin-right: -42px;"> Send list to finance office</button>
+                    <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved" style="margin-right: -42px;"> Send list to finance office</button> -->
                 </div>
             </div>
         </div>
@@ -172,8 +172,8 @@
                                 </small>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commissionable_tuition_fee)"> <span v-if="integer(item.scholarship) > 0"> ★ </span></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission) +' &#9733; ' + integer(item.commission_percentage)"></small><br>
                             </td>
                             <td>
 
@@ -858,8 +858,9 @@ export default{
                 this.student_io_statuses = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
-
-                this.student_io_statuses_treeselect = res.data.statuses.map(item => {
+                
+                const filterData = res.data.statuses.filter(item => item.code != 'student_io_status_on_hold')
+                this.student_io_statuses_treeselect = filterData.map(item => {
                     return {
                         id: item.id,
                         label: item.name

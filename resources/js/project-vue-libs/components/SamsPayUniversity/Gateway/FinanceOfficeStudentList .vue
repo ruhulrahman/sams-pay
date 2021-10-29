@@ -63,7 +63,7 @@
                 <div class="col-md-10">
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                     <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button>
-                    <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button>
+                    <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
                 </div> 
             </div> 
         </div>
@@ -692,10 +692,13 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
-                this.agentStudentListData = res.data.map(item => {
-                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
-                    return Object.assign({}, item)
-                });
+                if (res.data) {
+                    this.agentStudentListData = res.data.map(item => {
+                        item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                        return Object.assign({}, item)
+                    });
+                }
+                
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res)
                 // console.log('listData', this.listData)
@@ -757,7 +760,8 @@ export default{
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
 
-                this.student_fo_statuses_treeslect = res.data.statuses.map(item => {
+                const filterData = res.data.statuses.filter(item => item.code != 'student_fo_status_on_hold')
+                this.student_fo_statuses_treeslect = filterData.map(item => {
                     return {
                         id: item.id,
                         label: item.name
@@ -997,8 +1001,8 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Update FO status',
-                html: "Do you want to change fo status of the list?",
+                title: 'Do you want to change fo status of the list?',
+                // html: "Do you want to change fo status of the list?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
@@ -1017,7 +1021,7 @@ export default{
             var jq=ref.jq();
             try {
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_fo_status_in_agent_student_list'), agentListInfo);
-                this.getInternationListData()
+                this.getFinanceOfficeListData()
                 ref.alert(res.msg)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
