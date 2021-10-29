@@ -697,7 +697,6 @@ export default{
                this.$router.push({ name: 'IntakeWiseAgentList' })
             } else {
                 this.list_id = this.hash_id(this.$route.params.id, false)[0]
-                console.log('this.list_id--------', this.list_id)
                 if (!this.list_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
                 }
@@ -712,14 +711,14 @@ export default{
                         var intake_res= await jq.get(url, {intake_id: this.intake_id});
                         ref.info.intake=intake_res.data.intake;
                     }catch(err){
-                        console.log(err);
+                        // console.log(err);
                     }
 
                     try {
                         const params = Object.assign({}, { list_id: this.list_id })
                         var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                         this.agentListInfo = response.data.data
-                        console.log('agentListInfo', this.agentListInfo)
+                        // console.log('agentListInfo', this.agentListInfo)
 
                     } catch (err) {
                         ref.alert(ref.err_msg(err), 'error');

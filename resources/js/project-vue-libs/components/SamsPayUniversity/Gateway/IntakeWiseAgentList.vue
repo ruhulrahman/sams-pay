@@ -73,8 +73,8 @@
                     <div class="col-md-6"></div>
                     <div class="col-md-6">
                         <sidebar-form 
-                            :show_sidebar="flag.show_modal_activity_log"
-                            v-on:toggle-sidebar="toggle_modal_activity_log()"
+                            :show_sidebar="flag.show_list_comment_form"
+                            v-on:toggle-sidebar="toggle_modal_show_list_comment_form()"
                             >
                             <div class="card overflow-auto">
                                 <div class="card-header">
@@ -200,7 +200,7 @@
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <i class="fa fa-comments-o mr-50" aria-hidden="true" v-on:click="open_list_request_form(item)"></i>
+                                    <i class="fa fa-comments-o mr-50" v-on:click="open_list_request_form(item)"></i>
 
                                     <list-icon v-on:click="showActiviyLog()"></list-icon>
 
@@ -259,6 +259,42 @@
 
         <student-list-request ref="student_list_request"/>
 
+                    
+        <div class="row">
+            <!-- <div class="col-md-6"></div> -->
+            <div class="col-md-6">
+                <sidebar-form 
+                    :show_sidebar="flag.show_modal_activity_log"
+                    v-on:toggle-sidebar="toggle_modal_activity_log()"
+                    title="Edit Student"
+                    >
+                    <div class="mb-1">
+                        <h5 class="">
+                            <span class="align-middle">Activity Log</span>
+                        </h5>
+                    </div>
+                    <div class="flex-grow-1 wait_me_edit_form" >
+                        <div class="row">
+                            <div class="col-md-12">
+                                <ul class="timeline agent_agreement_history mt-2">
+                                    <li class="timeline-item" v-for="(activitylog, actlogIndex) in activityLogs" :key="actlogIndex">
+                                        <span class="timeline-point timeline-point-indicator"></span>
+                                        <div class="timeline-event">
+                                            <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                <h6 v-html="activitylog.action"></h6>
+                                                <span class="timeline-event-time" v-html="dNow(activitylog.created_at)"></span>
+                                            </div>
+                                            <p>{{ activitylog.subject }} by <b v-if="activitylog.user" v-html="activitylog.user.name"></b></p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </sidebar-form>
+            </div>
+        </div>
+
     </main-layout>
 </section>
 </template>
@@ -296,6 +332,7 @@ export default{
                 slOffset: 1
             },
             activityItem: {},
+            activityLogs: [],
             search: {
                 agent_code: '',
                 agent_name: ''
@@ -339,9 +376,22 @@ export default{
         toggle_modal_activity_log: function(){
             this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
-        showActiviyLog: function (item) {
-            this.activityItem = item
-            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
+        toggle_modal_show_list_comment_form: function(){
+            this.flag.show_list_comment_form = !this.flag.show_list_comment_form;
+        },
+        showActiviyLog: async function () {
+            
+            this.toggle_modal_activity_log()
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
+                this.activityLogs = res.data.data
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
         },
         isValidDate: function (value) {
             if (value) {
