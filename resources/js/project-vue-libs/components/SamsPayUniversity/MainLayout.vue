@@ -48,8 +48,8 @@
                     </div>
                 </li>-->
 
-                <li class="nav-item dropdown dropdown-notification mr-25">
-                    <a class="nav-link" href="javascript:void(0);" data-toggle="dropdown" v-on:click="toggle_bell_notifications()" v-click-outside="close_bell_notifications">
+                <li class="nav-item dropdown dropdown-notification mr-25" :class="flag.show_bell_notifications?'show':''" v-click-outside="close_bell_notifications">
+                    <a class="nav-link" href="javascript:void(0);" data-toggle="dropdown" v-on:click="toggle_bell_notifications()">
                         <i class="ficon" data-feather="bell"></i>
                         <span class="badge badge-pill badge-danger badge-up" v-if="list.bell_notifications.length" v-html="list.bell_notifications.length"></span>
                     </a>
