@@ -522,6 +522,9 @@ class AjaxController extends Controller{
 				$student['payment_status']=$row->payment_status;
 				$student['finance_office_status']=$row->finance_office_status;
 				$student['verified_at']=$row->verified_at;
+				$student['student_date']=$row->student_date;
+				$student['student_reason']=$row->student_reason;
+				$student['uni_ref_no']=$row->uni_ref_no;
 	            array_push($result, $student);
 
 	        }
@@ -3592,8 +3595,16 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+
+
 			$data = model('AgentStudent')::find($req->id);
 			$data->student_enrollment_status=$req->student_enrollment_status;
+			if($req->code == "student_enroll_status_enrolled" || $req->code == "student_enroll_status_started_online"){
+				$data->student_date = $carbon->createFromFormat('Y-m-d', $req->swal_input);
+			}else{
+				$data->student_reason = $req->swal_input;
+			}
+
 			$data->update();
 
 

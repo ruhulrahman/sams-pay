@@ -138,9 +138,9 @@
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                             <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
-                                            </small>★
+                                            </small>
                                             <small class="emp_post text-muted" style="font-size: 11px">
-                                                <span class="">Sponsored</span>
+                                                <span class="" v-html="item.uni_ref_no"></span>
                                             </small>
                                         </span>
                                     </div>
@@ -176,6 +176,9 @@
                                             <span v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                 </b-dropdown>
+                                <br>
+                                <small  v-if="item.student_date" v-html="dDate(item.student_date)"></small>
+                                <i :class="'fa fa-info-circle ml-1 text-warning'" v-if="item.student_reason" v-tooltip="item.student_reason"></i>
                             </td>
                             <!-- <td>
                                 <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
@@ -939,28 +942,61 @@ export default{
                 buttonsStyling: false
             })
 
+            var level ='';
+            var placeholder ='';
+            var html_input ='';
+            if(dropdown.name == 'Enrolled'){
+                level = 'Please specify Enrollment date';
+                placeholder = 'Enter your Enrollment date';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
+            }else if(dropdown.name == 'Started Online'){
+                level = 'Please specify Started Online date';
+                placeholder = 'Enter your Started Online date';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
+            }else if(dropdown.name == 'Withdrawal'){
+                level = 'Please specify withdrawal reason';
+                placeholder = 'Enter your withdrawal reason';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+            }else{
+                level = 'Please specify reason';
+                placeholder = 'Enter your specify reason';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+            }
+
             swalWithBootstrapButtons.fire({
+                // title: 'Agent Status Update!',
+                // html: "Are you sure to change status?",
                 title: 'Agent Status Update!',
-                html: "Are you sure to change status?",
+                html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
+                // input: 'text',
+                // inputLabel: level,
+                // inputPlaceholder: placeholder
                 // reverseButtons: true
+                preConfirm: () => {
+                    return [
+                    // document.getElementById('enrollment_date').value,
+                    document.getElementById('swal_input').value
+                    ]
+                }
             }).then((result) => {
                 if (result.isConfirmed) {
-     
-                    this.enrollStatusUpdateConfirm(item, dropdown)
+ 
+                    this.enrollStatusUpdateConfirm(item, dropdown, result.value[0])
 
                 }
             })
         },
-        enrollStatusUpdateConfirm: async function(item, dropdown){
+        enrollStatusUpdateConfirm: async function(item, dropdown, swal_input){
             var ref=this;
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, { id: item.id, student_enrollment_status: dropdown.id, code: dropdown.code})
+                
+                const params = Object.assign({}, { id: item.id, student_enrollment_status: dropdown.id, code: dropdown.code, swal_input: swal_input})
                 var res = await jq.post(ref.url('api/v1/university/ajax/enroll_student_status_update'), params);
                 this.getInternationListData();
                 swal("Status Update", res.msg, "success")
