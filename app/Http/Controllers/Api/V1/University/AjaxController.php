@@ -1272,6 +1272,46 @@ class AjaxController extends Controller{
 
 			]);
 
+		}elseif($name=="gateway_count_student_by_statuses"){
+
+			$ss_counter=[
+                'io_total'=>0,
+                'io_completed'=>0,
+                'fo_total'=>0,
+                'fo_completed'=>0,
+                'confirmed_total'=>0
+			];
+
+	        $qb=model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+			]);
+
+			$ss_counter['io_total']=(clone $qb)->count();
+
+			$io_status = get_status('student_io_status_completed');
+
+			$ss_counter['io_completed']=(clone $qb)->where([
+				'io_status'=>$io_status->id
+			])->count();
+
+			$ss_counter['fo_total']=(clone $qb)->where([
+				'io_status'=>$io_status->id
+			])->count();
+
+			$fo_status = get_status('student_fo_status_completed');
+
+			$ss_counter['fo_completed']=(clone $qb)->where([
+				'finance_office_status'=>$fo_status->id
+			])->count();
+
+			$ss_counter['confirmed_total']=(clone $qb)->where([
+				'finance_office_status'=>$fo_status->id
+			])->count();
+
+			return res_msg('Gateway status wise stidents', 200, [
+				'ss_counter'=>$ss_counter
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

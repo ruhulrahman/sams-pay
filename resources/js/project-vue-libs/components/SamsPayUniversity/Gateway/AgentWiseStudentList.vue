@@ -57,7 +57,11 @@
                                 <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">International Office <span class="badge badge-primary badge-pill">8 / 16</span></span>
+                                            <span class="bs-stepper-title">International Office
+                                                <span class="badge badge-primary badge-pill">
+                                                    <span v-html="ss_counter.io_total"></span> / <span v-html="ss_counter.io_completed"></span>
+                                            </span>
+                                        </span>
                                     </span>
                                 </button>
                             </div>
@@ -68,7 +72,10 @@
                                 <button  @click="setActive('two')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Finance Office <span class="badge badge-primary badge-pill">4 / 8</span></span> 
+                                        <span class="bs-stepper-title">Finance Office <span class="badge badge-primary badge-pill">
+                                                <span v-html="ss_counter.fo_total"></span> / <span v-html="ss_counter.fo_completed"></span>
+                                            </span>
+                                        </span> 
                                     </span>
                                 </button>
                             </div>
@@ -79,7 +86,8 @@
                                 <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title"> Confirmed List <span class="badge badge-primary badge-pill">3 / 4</span></span> 
+                                        <span class="bs-stepper-title"> Confirmed List <span class="badge badge-primary badge-pill" v-html="ss_counter.confirmed_total">
+                                        </span></span> 
                                     </span>
                                 </button>
                             </div>
@@ -121,6 +129,7 @@ import InternationalOfficeStudentList from './InternationalOfficeStudentList .vu
 import FinanceOfficeStudentList from './FinanceOfficeStudentList .vue';
 import ConfirmedStudentList from './ConfirmedStudentList .vue';
 
+
 export default{
     name: 'AgentWiseStudentList',
     components:{
@@ -137,6 +146,13 @@ export default{
             activeItem: 'zero',
             agentStudentListItem: {},
             agentListInfo: {},
+            ss_counter:{
+                io_total:0,
+                io_completed:0,
+                fo_total:0,
+                fo_completed:0,
+                confirmed_total:0
+            }
         };
     },
     methods:{
@@ -150,6 +166,7 @@ export default{
             } else if (menuItem == 'three') {
                 this.$refs.confirm_student_list.getConfirmedListData();
             }
+            this.gateway_count_student_by_statuses();
         },
         isActive: function (menuItem) {
             return this.activeItem === menuItem
@@ -197,13 +214,27 @@ export default{
                 const params = Object.assign({}, { list_id: this.list_id })
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                 this.agentListInfo = res.data.data
-                console.log('agentListInfo', this.agentListInfo)
-                console.log('agentListInfo', this.agentListInfo)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        gateway_count_student_by_statuses: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/gateway_count_student_by_statuses');
+
+            try {
+
+                var res=await jq.get(url, { list_id: ref.list_id });
+                ref.ss_counter=res.data.ss_counter;
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        }
     },
     computed: {
     },
@@ -213,6 +244,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.getAgentStudentListCodeByListId()
+        this.gateway_count_student_by_statuses();
         // this.getAgentListInfoByListId()
     }
 }
