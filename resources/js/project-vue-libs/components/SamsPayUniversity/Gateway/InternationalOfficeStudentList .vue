@@ -3,23 +3,56 @@
         <div class="col-md-12 d-flex content-header pt-2 pb-1">
             <div class="col-md-6 d-flex">
                 <div class="col-md-5">
-                    <h5 class="float-left mb-0" style="display: block;">
-                        <!-- Deadline: 
+                    <div class="d-flex" v-if="agentListInfo.agent_company">
+                        <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
+                            <div class="avatar bg-light-primary mr-1">
+                                <small class="avatar-content" v-html="avatarText(agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name)" v-tooltip="agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name"></small>
+                            </div>
+                        </div>
+                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                            <div class="avatar-wrapper align-center">
+                                <div class="avatar bg-light-warning mr-1">
+                                    <small class="avatar-content">
+                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                    </small>
+                                </div>
+                            </div>
+                        </router-link>
+                        <div>
+                            <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
+                            <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p>
+                        </div>
+                    </div>
+                    <!-- <h5 class="float-left mb-0" style="display: block;">
+                        Deadline: 
                         <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
-                        <span v-else>Loading...</span> -->
+                        <span v-else>Loading...</span>
                         Agent Name: SAMS Pay
-                    </h5>
-                    <small class="avatar-content" v-html="avatarText('RA')" title="RA"></small>
+                    </h5> -->
                 </div>
                 <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-2">
-                    <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span>
+                    <!-- <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span> -->
+                    <div class="d-flex">
+                        <div class="avatar-wrapper align-center"  v-if="agentListInfo.io_supervisor">
+                            <div class="avatar bg-light-primary mr-1">
+                                <small class="avatar-content" v-html="avatarText(agentListInfo.io_supervisor.name)" v-tooltip="agentListInfo.io_supervisor.name"></small>
+                            </div>
+                        </div>
+                        <div @click="addIoSupervisor(agentListInfo)" v-if="!agentListInfo.io_supervisor" class="avatar-wrapper align-center">
+                            <div class="avatar bg-light-warning mr-1">
+                                <small class="avatar-content">
+                                    <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
                     
                 </div>
                     <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-6" style="margin-top: -24px;">
                     <span class="ml-1"> 
-                        <select class="select2 form-control task-assigned" id="task-assigned12" name="task-assigned">
+                        <!-- <select class="select2 form-control task-assigned" id="task-assigned12" name="task-assigned">
                             <option value="Phill Buffer" selected>
                                 Phill Buffer
                             </option>
@@ -38,8 +71,9 @@
                             <option value="Rachel Green">
                                 Rachel Green
                             </option>
-                        </select>
-                        </span>
+                        </select> -->
+                        <treeselect v-model="agentListInfo.io_status" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                    </span>
                 </div>  
             </div>
             <div class="col-md-6 d-flex">
@@ -382,16 +416,19 @@ import moment from 'moment';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
+import { UserPlusIcon} from 'vue-feather-icons'
 
 export default{
     name: 'InternationalOfficeStudentList',
+    // props: ['list_id'],
     components:{
         BPagination, BAvatar,
         BDropdown,
         BDropdownItem,
         SidebarForm,
         flatPickr,
-        Treeselect
+        Treeselect,
+        UserPlusIcon
     },
     data:()=>{
         return {
@@ -407,6 +444,7 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
+            agentListInfo: [],
             agentStudentListData: [],
             agentStudentListItem: {},
             flag: {
@@ -439,6 +477,7 @@ export default{
             ioStatuses:[],
             enroll_statuses:[],
             student_io_statuses:[],
+            student_io_statuses_treeselect:[],
             configs: {
                 flatpickr: {
                     dateFormat: 'd M Y',
@@ -675,6 +714,7 @@ export default{
                this.$router.push({ name: 'IntakeWiseAgentList' })
             } else {
                 this.list_id = this.hash_id(this.$route.params.id, false)[0]
+                console.log('this.list_id--------', this.list_id)
                 if (!this.list_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
                 }
@@ -690,6 +730,16 @@ export default{
                         ref.info.intake=intake_res.data.intake;
                     }catch(err){
                         console.log(err);
+                    }
+
+                    try {
+                        const params = Object.assign({}, { list_id: this.list_id })
+                        var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
+                        this.agentListInfo = response.data.data
+                        console.log('agentListInfo', this.agentListInfo)
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
                     }
 
                 }
@@ -755,12 +805,11 @@ export default{
             }
 
         },
-
         getEnrollStatuses: async function(){
             var ref=this;
             var jq=ref.jq();
             try {
-                                const params = { group_code: 'student_enroll_statuses' }
+                const params = { group_code: 'student_enroll_statuses' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
                 this.enroll_statuses = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
@@ -827,7 +876,7 @@ export default{
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
 
-                this.treeselectStatusList = res.data.statuses.map(item => {
+                this.student_io_statuses_treeselect = res.data.statuses.map(item => {
                     return {
                         id: item.id,
                         label: item.name
@@ -849,7 +898,7 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Loading ...'
+                return 'Select'
             } else {
                 return status.name
             }
@@ -866,7 +915,7 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Loading ...'
+                return 'Select'
             } else {
                 return status.name
             }
@@ -883,7 +932,7 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Loading ...'
+                return 'Select'
             } else {
                 return status.name
             }
@@ -998,6 +1047,7 @@ export default{
         ioStatusUpdateConfirm: async function(item, dropdown){
             var ref=this;
             var jq=ref.jq();
+            console.log('item', item)
 
             try {
                 const params = Object.assign({}, { id: item.id, io_status: dropdown.id, code: dropdown.code})
@@ -1041,6 +1091,45 @@ export default{
             finally {
                 ref.wait_me('.wait_me_edit_form', 'hide');
             }
+        },
+        addIoSupervisor: function(agentListInfo){
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Add IO Supervisor!',
+                html: "Do you want to accept this list?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.addIoSupervisorConfirm(agentListInfo)
+
+                }
+            })
+        },
+        addIoSupervisorConfirm: async function(agentListInfo){
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_io_supervisor'), agentListInfo);
+                this.getInternationListData()
+                ref.alert(res.msg)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        setListId: function (listId) {
+            this.listId = listId
         }
     },
     computed: {
@@ -1088,6 +1177,8 @@ export default{
     },
     mounted: async function() {
         feather.replace();
+        this.setListId()
+        console.log('list_id', this.list_id)
         this.getInternationListData()
         this.getCourseLevelList()
         const countries = await this.countries()

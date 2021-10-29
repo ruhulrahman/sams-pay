@@ -15,6 +15,16 @@ class AgentStudentList extends Model{
     {
       return $this->belongsTo(AgentCompany::class, 'agent_company_id','id');
     }
+
+    public function io_supervisor()
+    {
+      return $this->belongsTo(User::class, 'io_supervisor_id','id');
+    }
+
+    public function fo_supervisor()
+    {
+      return $this->belongsTo(User::class, 'fo_supervisor_id','id');
+    }
       
     public function added_by()
     {

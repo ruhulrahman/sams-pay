@@ -478,9 +478,10 @@ class AjaxController extends Controller{
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where(
-	            'agent_company_id', $list_code_info->agent_company_id
-	        )->orderBy(
+	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where([
+	            'agent_company_id' => $list_code_info->agent_company_id,
+	            'list_id' => $req->list_id,
+			])->orderBy(
 	            'id', 'DESC'
 	        );
 
@@ -522,6 +523,8 @@ class AjaxController extends Controller{
 				$student['payment_status']=$row->payment_status;
 				$student['finance_office_status']=$row->finance_office_status;
 				$student['verified_at']=$row->verified_at;
+				$student['intake_id']=$row->intake_id;
+				$student['list_id']=$row->list_id;
 	            array_push($result, $student);
 
 	        }
@@ -844,7 +847,7 @@ class AjaxController extends Controller{
 				'list_count' => $count
 			]);
 
-		} elseif($name=="ger_agent_wise_student_list_code"){
+		} elseif($name=="get_agent_wise_student_list_code"){
 
 			$list_code_info = model('AgentStudentList')::where(
 				'id', $req->list_id
@@ -1074,6 +1077,7 @@ class AjaxController extends Controller{
 
 	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
+				'list_id' => $list_code_info->id,
 	            'io_status' => $status->id
 			])->orderBy(
 	            'id', 'DESC'
@@ -1152,6 +1156,7 @@ class AjaxController extends Controller{
 
 	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
+				'list_id' => $list_code_info->id,
 	            'finance_office_status' => $status->id
 			])->orderBy(
 	            'id', 'DESC'
@@ -1205,6 +1210,22 @@ class AjaxController extends Controller{
 	            $current_page,
 	            $result
 	        );
+
+		} elseif($name=="get_agent_info_by_list_id"){
+
+	        $data = model('AgentStudentList')::with(
+				'agent_company', 
+				'agent_company.account_manager',
+				'agent_company.supervisor',
+				'io_supervisor',
+				'fo_supervisor'
+				)->where(
+	            'id', $req->list_id
+	        )->first();
+
+			return res_msg('Student list comments history', 200, [
+				'data' => $data
+			]);
 
 		}
 
@@ -3686,6 +3707,40 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Finance office status update Successfully!');
+
+		} else if($name == "add_io_supervisor"){
+
+			$io_status_new = model('Status')::where('code', 'student_io_status_new')->first();
+			$io_status_working = model('Status')::where('code', 'student_io_status_working')->first();
+
+			$AgentStudentList = model('AgentStudentList')::find($req->id);
+			$AgentStudentList->io_supervisor_id = $req->agent_company['supervisor']['uni_user_id'];
+			$AgentStudentList->io_status = $io_status_working->id;
+			$AgentStudentList->io_accepted_at = Carbon::now();
+			$AgentStudentList->update();
+
+			$AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
+				'io_status' => $io_status_new->id
+			]);
+
+			return res_msg('IO supervisor added  successfully!');
+
+		} else if($name == "add_fo_supervisor"){
+
+			$fo_status_new = model('Status')::where('code', 'student_fo_status_new')->first();
+			$fo_status_working = model('Status')::where('code', 'student_fo_status_working')->first();
+
+			$AgentStudentList = model('AgentStudentList')::find($req->id);
+			$AgentStudentList->fo_supervisor_id = $req->agent_company['supervisor']['uni_user_id'];
+			$AgentStudentList->fo_status = $fo_status_working->id;
+			$AgentStudentList->fo_accepted_at = Carbon::now();
+			$AgentStudentList->update();
+
+			$AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
+				'io_status' => $fo_status_new->id
+			]);
+
+			return res_msg('FO supervisor added  successfully!');
 
 		}
 
