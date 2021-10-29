@@ -59,7 +59,7 @@
                                     <span class="bs-stepper-label">
                                             <span class="bs-stepper-title">International Office
                                                 <span class="badge badge-primary badge-pill">
-                                                    <span v-html="ss_counter.io_total"></span> / <span v-html="ss_counter.io_completed"></span>
+                                                    <span v-html="ss_counter.io_completed"></span> / <span v-html="ss_counter.io_total"></span>
                                             </span>
                                         </span>
                                     </span>
@@ -73,7 +73,7 @@
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Finance Office <span class="badge badge-primary badge-pill">
-                                                <span v-html="ss_counter.fo_total"></span> / <span v-html="ss_counter.fo_completed"></span>
+                                                <span v-html="ss_counter.fo_completed"></span> / <span v-html="ss_counter.fo_total"></span>
                                             </span>
                                         </span> 
                                     </span>
