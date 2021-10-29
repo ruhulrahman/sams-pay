@@ -858,8 +858,9 @@ export default{
                 this.student_io_statuses = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
-
-                this.student_io_statuses_treeselect = res.data.statuses.map(item => {
+                
+                const filterData = res.data.statuses.filter(item => item.code != 'student_io_status_on_hold')
+                this.student_io_statuses_treeselect = filterData.map(item => {
                     return {
                         id: item.id,
                         label: item.name
