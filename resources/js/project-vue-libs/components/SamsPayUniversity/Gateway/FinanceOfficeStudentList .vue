@@ -73,7 +73,7 @@
                             <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i>
                         
                             </button>
-                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_comment_for_agent()">
+                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_requests(agentListInfo)">
                                 <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                                 <i class="fa fa-comments-o" style="font-size: 18px"></i>
                             </span>
@@ -209,13 +209,7 @@
                                 <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
                             </td>
                             <td>
-                                <!-- <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
-
-                                <span title="Send message" style="margin-right: 5px;"><send-icon size="3x" class="custom-class"></send-icon></span>
-
-                                <span title="Send message" style="margin-right: 5px;"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
-
-                                <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> -->
+                                <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                             </td>
                             <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -348,6 +342,8 @@
             </div>
         </div>
 
+        <student-list-request ref="student_list_request"/>
+
     </div>
 </template>
 
@@ -361,7 +357,8 @@ import moment from 'moment';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
-import { UserPlusIcon} from 'vue-feather-icons'
+import { UserPlusIcon} from 'vue-feather-icons';
+import StudentListRequest from '../Partials/StudentListRequest.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -373,7 +370,8 @@ export default{
         SidebarForm,
         flatPickr,
         Treeselect,
-        UserPlusIcon
+        UserPlusIcon,
+        StudentListRequest
     },
     data:()=>{
         return {
@@ -1027,6 +1025,12 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        open_list_requests: function(agent_student_list){
+            this.$refs.student_list_request.open_list_request_form(agent_student_list);
+        },
+        open_list_req_with_student: function(agent_student){
+            this.$refs.student_list_request.open_list_req_with_student(agent_student);
+        }
     },
     computed: {
         store_countries: function(){
