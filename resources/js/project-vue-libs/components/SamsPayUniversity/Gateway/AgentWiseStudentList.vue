@@ -129,7 +129,6 @@ import InternationalOfficeStudentList from './InternationalOfficeStudentList .vu
 import FinanceOfficeStudentList from './FinanceOfficeStudentList .vue';
 import ConfirmedStudentList from './ConfirmedStudentList .vue';
 
-
 export default{
     name: 'AgentWiseStudentList',
     components:{

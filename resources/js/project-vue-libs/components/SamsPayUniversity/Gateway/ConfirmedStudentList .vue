@@ -75,18 +75,22 @@
         <div class="card">
             <div class="card-datatable table-responsive pt-0"> 
                 <div class="d-flex align-items-center col-actions float-right  mb-1" style="margin-top: 15px;">
-                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_requests(agentListInfo)">
-                                <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
-                                <i class="fa fa-comments-o" style="font-size: 18px"></i>
-                            </span>
+                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
+                        <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
+                        <i class="fa fa-comments-o" style="font-size: 18px"></i>
+                    </span>
 
-                            <span class="mr-1 font-medium-2"  title="Send an email" > 
-                                <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                            </span>
+                    <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
+                        <span style="height: 18px; width: 18px;" data-feather="mail"></span>
+                    </span>
 
-                            <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
-                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                            </span> 
+                    <span class="mr-1 font-medium-2" v-tooltip="'Assign a task'" > 
+                        <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                    </span>
+
+                    <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
+                        <list-icon v-on:click="showAgentStudentListActiviyLog()" ></list-icon>
+                    </span>
                 </div>
                 <!-- <table class="approved-review-list-table table">
                     <thead class="thead-light">
@@ -180,6 +184,7 @@
                             </td>
                             <td>
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                <list-icon v-on:click="showAgentStudentActiviyLog()" v-tooltip="'Acitivity log'"></list-icon>
                             </td>
                         </tr>
                     </tbody>
@@ -309,6 +314,69 @@
             </div>
         </div>
         <student-list-request ref="student_list_request"/>
+                                    
+        <sidebar-form
+            id="agent_stugent_list_activity_log"
+            :show_sidebar="flag.show_modal_agent_student_list_activity_log"
+            v-on:toggle-sidebar="toggle_modal_agent_student_list_activity_log()"
+            title="Edit Student"
+            >
+            <div class="mb-1">
+                <h5 class="">
+                    <span class="align-middle">Activity Log</span>
+                </h5>
+            </div>
+            <div class="flex-grow-1 wait_me_edit_form" >
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="timeline agent_agreement_history mt-2">
+                            <li class="timeline-item" v-for="(aslLog, aslLogIndex) in agentStudentListActivitylog" :key="aslLogIndex">
+                                <span class="timeline-point timeline-point-indicator"></span>
+                                <div class="timeline-event">
+                                    <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                        <h6 v-html="aslLog.action"></h6>
+                                        <span class="timeline-event-time" v-html="dNow(aslLog.created_at)"></span>
+                                    </div>
+                                    <p>{{ aslLog.subject }} by <b v-if="aslLog.user" v-html="aslLog.user.name"></b></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </sidebar-form>
+                            
+        <sidebar-form
+            id="agent_stugent_activity_log"
+            :show_sidebar="flag.show_modal_agent_student_activity_log"
+            v-on:toggle-sidebar="toggle_modal_agent_student_activity_log()"
+            title="Edit Student"
+            >
+            <div class="mb-1">
+                <h5 class="">
+                    <span class="align-middle">Activity Log</span>
+                </h5>
+            </div>
+            <div class="flex-grow-1 wait_me_agent_stugent_activity_log" >
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="timeline mt-2">
+                            <li class="timeline-item" v-for="(asLog, asLogIndex) in agentStudentActivitylog" :key="asLogIndex">
+                                <span class="timeline-point timeline-point-indicator"></span>
+                                <div class="timeline-event">
+                                    <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                        <h6 v-html="asLog.action"></h6>
+                                        <span class="timeline-event-time" v-html="dNow(asLog.created_at)"></span>
+                                    </div>
+                                    <p>{{ asLog.subject }} by <b v-if="asLog.user" v-html="asLog.user.name"></b></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </sidebar-form>
+        
     </div>
 </template>
 
@@ -323,6 +391,7 @@ import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
+import { ListIcon} from 'vue-feather-icons';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -333,7 +402,8 @@ export default{
         SidebarForm,
         flatPickr,
         Treeselect,
-        StudentListRequest
+        StudentListRequest,
+        ListIcon
         // BDropdown,
         // BDropdownItem,
     },
@@ -350,6 +420,8 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
+            agentStudentListActivitylog: [],
+            agentStudentActivitylog: [],
             agentListInfo: [],
             agentStudentListData: [],
             agentStudentListItem: {},
@@ -357,6 +429,8 @@ export default{
                 show_agent_form:false,
                 show_list_comment_form: false,
                 show_edit_modal_form: false,
+                show_modal_agent_student_list_activity_log: false,
+                show_modal_agent_student_activity_log: false,
             },
             sendStudentButtonShow: false,
             form: {
@@ -618,14 +692,14 @@ export default{
                 var intake_res= await jq.get(url, {intake_id: this.intake_id});
                 ref.info.intake=intake_res.data.intake;
             }catch(err){
-                console.log(err);
+                // console.log(err);
             }
 
             try {
                 const params = Object.assign({}, { list_id: this.list_id })
                 var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                 this.agentListInfo = response.data.data
-                console.log('agentListInfo', this.agentListInfo)
+                // console.log('agentListInfo', this.agentListInfo)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -745,7 +819,41 @@ export default{
         },
         open_list_req_with_student: function(agent_student){
             this.$refs.student_list_request.open_list_req_with_student(agent_student);
-        }
+        },
+        toggle_modal_agent_student_list_activity_log: function(){
+            this.flag.show_modal_agent_student_list_activity_log = !this.flag.show_modal_agent_student_list_activity_log;
+        },
+        showAgentStudentListActiviyLog: async function () {
+            
+            this.toggle_modal_agent_student_list_activity_log()
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
+                this.agentStudentListActivitylog = res.data.data
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        toggle_modal_agent_student_activity_log: function(){
+            this.flag.show_modal_agent_student_activity_log = !this.flag.show_modal_agent_student_activity_log;
+        },
+        showAgentStudentActiviyLog: async function () {
+            
+            this.toggle_modal_agent_student_activity_log()
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_activity_log'));
+                this.agentStudentActivitylog = res.data.data
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
     },
     computed: {
         store_countries: function(){

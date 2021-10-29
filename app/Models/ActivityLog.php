@@ -12,4 +12,8 @@ class ActivityLog extends Model{
         return $this->belongsTo(Status::class, 'log_type_id');
     }
 
+    public function user(){
+        return $this->belongsTo(User::class, 'creator_id');
+    }
+
 }

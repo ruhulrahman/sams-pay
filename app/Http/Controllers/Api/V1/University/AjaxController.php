@@ -1341,6 +1341,28 @@ class AjaxController extends Controller{
 				'ss_counter'=>$ss_counter
 			]);
 
+		} else if($name=="get_student_list_activity_log"){
+
+			$activity_log = model('ActivityLog')::with('user')
+												->where('model', 'App\Models\AgentStudentList')
+												->orderBy('id', 'desc')
+												->get();
+
+			return res_msg('Agent Student List activity log', 200, [
+				'data' => $activity_log
+			]);
+
+		} else if($name=="get_student_activity_log"){
+
+			$activity_log = model('ActivityLog')::with('user')
+												->where('model', 'App\Models\AgentStudent')
+												->orderBy('id', 'desc')
+												->get();
+
+			return res_msg('Agent Student List activity log', 200, [
+				'data' => $activity_log
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -3602,14 +3624,46 @@ class AjaxController extends Controller{
 
 				$agentCompany = model('AgentCompany')::where('agent_code', $item['agent_banner_code'])->first();
 
-				$AgentStudentList = model('AgentStudentList')::firstOrCreate([
+				// $AgentStudentList = model('AgentStudentList')::firstOrCreate([
+				// 	'intake_id' => $req->intake_id,
+				// 	'agent_company_id' => $agentCompany->id,
+				// ], [
+				// 	'list_code' => gen_agent_student_list_code($agentCompany->id, $req->intake_id),
+				// 	'added_by' => $auth_user->id,
+				// 	'created_at' => $now
+				// ]);
+
+				$AgentStudentList = model('AgentStudentList')::where([
 					'intake_id' => $req->intake_id,
 					'agent_company_id' => $agentCompany->id,
-				], [
-					'list_code' => gen_agent_student_list_code($agentCompany->id, $req->intake_id),
-					'added_by' => $auth_user->id,
-					'created_at' => $now
-				]);
+				])->first();
+
+				if ($AgentStudentList) {
+					act_log([
+						'code'=>'agent_student_list',
+						'model'=> $AgentStudentList,
+						'action'=>'Update',
+						'subject'=> 'Students added to the list.',
+						'user'=>$auth_user,
+					]);
+				} else {
+					$AgentStudentList = model('AgentStudentList')::firstOrCreate([
+						'intake_id' => $req->intake_id,
+						'agent_company_id' => $agentCompany->id,
+					], [
+						'list_code' => gen_agent_student_list_code($agentCompany->id, $req->intake_id),
+						'added_by' => $auth_user->id,
+						'created_at' => $now
+					]);
+
+					act_log([
+						'code'=> 'agent_student_list',
+						'model'=> $AgentStudentList,
+						'action'=>'Created',
+						'subject'=> 'List has been created.',
+						'user'=>$auth_user,
+					]);
+				}
 
 				if ($AgentStudentList->submitted_at == NULL) {
 					$agentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id);
@@ -3866,6 +3920,14 @@ class AjaxController extends Controller{
 				'io_status' => $io_status_new->id
 			]);
 
+			act_log([
+				'code'=>'student_io_status_working',
+				'model'=>$AgentStudentList,
+				'action'=>'Update',
+				'subject'=> 'List has been accepted for International Office.',
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('IO supervisor added  successfully!');
 
 		} else if($name == "add_fo_supervisor"){
@@ -3883,6 +3945,14 @@ class AjaxController extends Controller{
 				'finance_office_status' => $fo_status_new->id
 			]);
 
+			act_log([
+				'code'=>'student_fo_status_working',
+				'model'=>$AgentStudentList,
+				'action'=>'Update',
+				'subject'=> 'List has been accepted for Finance Office.',
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('FO supervisor added  successfully!');
 
 		} else if($name == "update_io_status_in_agent_student_list") {
@@ -3894,6 +3964,16 @@ class AjaxController extends Controller{
 			// $AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
 			// 	'io_status' => $req->io_status
 			// ]);
+
+			$status = model('Status')::find($req->io_status);
+
+			act_log([
+				'code'=> $status->code,
+				'model'=>$AgentStudentList,
+				'action'=>'Update',
+				'subject'=> 'IO status changed to '.$status->name,
+				'user'=>$auth_user,
+			]);
 
 			return res_msg('Io status updated successfully!');
 
@@ -3907,7 +3987,17 @@ class AjaxController extends Controller{
 			// 	'fo_status' => $req->fo_status
 			// ]);
 
-			return res_msg('Io status updated successfully!');
+			$status = model('Status')::find($req->fo_status);
+
+			act_log([
+				'code'=> $status->code,
+				'model'=>$AgentStudentList,
+				'action'=>'Update',
+				'subject'=> 'FO status changed to '.$status->name,
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('FO status updated successfully!');
 
 		}elseif($name=="update_list_req_status"){
 
