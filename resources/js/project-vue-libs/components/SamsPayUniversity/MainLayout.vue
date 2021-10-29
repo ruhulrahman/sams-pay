@@ -62,7 +62,7 @@
                                 </div>
                             </div>
                         </li>
-                        <li class="scrollable-container media-list">
+                        <li class="scrollable-container media-list" v-if="list.bell_notifications.length">
                             <a class="d-flex" href="javascript:void(0)" v-for="row in list.bell_notifications" :key="row.id">
                                 <div class="media d-flex align-items-start">
                                     <div class="media-left">
