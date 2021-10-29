@@ -78,19 +78,23 @@
                         Send to Finance Office
                     </button>
 
-                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_requests(agentListInfo)">
-                                <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
-                                <i class="fa fa-comments-o" style="font-size: 18px"></i>
-                            </span>
+                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
+                        <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
+                        <i class="fa fa-comments-o" style="font-size: 18px"></i>
+                    </span>
 
-                            <span class="mr-1 font-medium-2"  title="Send an email" > 
-                                <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                            </span>
+                    <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
+                        <span style="height: 18px; width: 18px;" data-feather="mail"></span>
+                    </span>
 
-                            <span class="mr-1 font-medium-2" href="" title="Assign a task" > 
-                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                            </span>
+                    <span class="mr-1 font-medium-2" v-tooltip="'Assign a task'" > 
+                        <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                    </span>
 
+                    <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
+                        <list-icon v-on:click="showAgentStudentListActiviyLog()" ></list-icon>
+                    </span>
+                        
                 </div>
                     
                 <table class="user-list-table table"> 
@@ -341,6 +345,38 @@
 
         <student-list-request ref="student_list_request"/>
 
+                            
+        <sidebar-form
+            id="agent_stugent_list_activity_log"
+            :show_sidebar="flag.show_modal_agent_student_list_activity_log"
+            v-on:toggle-sidebar="toggle_modal_agent_student_list_activity_log()"
+            title="Edit Student"
+            >
+            <div class="mb-1">
+                <h5 class="">
+                    <span class="align-middle">Activity Log</span>
+                </h5>
+            </div>
+            <div class="flex-grow-1 wait_me_edit_form" >
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="timeline agent_agreement_history mt-2">
+                            <li class="timeline-item" v-for="(aslLog, aslLogIndex) in agentStudentListActivitylog" :key="aslLogIndex">
+                                <span class="timeline-point timeline-point-indicator"></span>
+                                <div class="timeline-event">
+                                    <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                        <h6 v-html="aslLog.action"></h6>
+                                        <span class="timeline-event-time" v-html="dNow(aslLog.created_at)"></span>
+                                    </div>
+                                    <p>{{ aslLog.subject }} by <b v-if="aslLog.user" v-html="aslLog.user.name"></b></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </sidebar-form>
+
     </div>
 </template>
 
@@ -354,7 +390,7 @@ import moment from 'moment';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
-import { UserPlusIcon} from 'vue-feather-icons';
+import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 
 export default{
@@ -368,6 +404,7 @@ export default{
         flatPickr,
         Treeselect,
         UserPlusIcon,
+        ListIcon,
         StudentListRequest
     },
     data:()=>{
@@ -385,12 +422,14 @@ export default{
                 slOffset: 1
             },
             agentListInfo: [],
+            agentStudentListActivitylog: [],
             agentStudentListData: [],
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,
                 show_list_comment_form: false,
                 show_edit_modal_form: false,
+                show_modal_agent_student_list_activity_log: false,
             },
             sendStudentButtonShow: false,
             form: {
@@ -1103,7 +1142,24 @@ export default{
         },
         open_list_req_with_student: function(agent_student){
             this.$refs.student_list_request.open_list_req_with_student(agent_student);
-        }
+        },
+        toggle_modal_agent_student_list_activity_log: function(){
+            this.flag.show_modal_agent_student_list_activity_log = !this.flag.show_modal_agent_student_list_activity_log;
+        },
+        showAgentStudentListActiviyLog: async function () {
+            
+            this.toggle_modal_agent_student_list_activity_log()
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
+                this.agentStudentListActivitylog = res.data.data
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
     },
     computed: {
         store_countries: function(){

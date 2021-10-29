@@ -258,42 +258,36 @@
         <!-- Compose Email Modal -->
 
         <student-list-request ref="student_list_request"/>
-
                     
-        <div class="row">
-            <!-- <div class="col-md-6"></div> -->
-            <div class="col-md-6">
-                <sidebar-form 
-                    :show_sidebar="flag.show_modal_activity_log"
-                    v-on:toggle-sidebar="toggle_modal_activity_log()"
-                    title="Edit Student"
-                    >
-                    <div class="mb-1">
-                        <h5 class="">
-                            <span class="align-middle">Activity Log</span>
-                        </h5>
-                    </div>
-                    <div class="flex-grow-1 wait_me_edit_form" >
-                        <div class="row">
-                            <div class="col-md-12">
-                                <ul class="timeline agent_agreement_history mt-2">
-                                    <li class="timeline-item" v-for="(activitylog, actlogIndex) in activityLogs" :key="actlogIndex">
-                                        <span class="timeline-point timeline-point-indicator"></span>
-                                        <div class="timeline-event">
-                                            <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
-                                                <h6 v-html="activitylog.action"></h6>
-                                                <span class="timeline-event-time" v-html="dNow(activitylog.created_at)"></span>
-                                            </div>
-                                            <p>{{ activitylog.subject }} by <b v-if="activitylog.user" v-html="activitylog.user.name"></b></p>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </sidebar-form>
+        <sidebar-form 
+            :show_sidebar="flag.show_modal_activity_log"
+            v-on:toggle-sidebar="toggle_modal_activity_log()"
+            title="Edit Student"
+            >
+            <div class="mb-1">
+                <h5 class="">
+                    <span class="align-middle">Activity Log</span>
+                </h5>
             </div>
-        </div>
+            <div class="flex-grow-1 wait_me_edit_form" >
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="timeline agent_agreement_history mt-2">
+                            <li class="timeline-item" v-for="(activitylog, actlogIndex) in activityLogs" :key="actlogIndex">
+                                <span class="timeline-point timeline-point-indicator"></span>
+                                <div class="timeline-event">
+                                    <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                        <h6 v-html="activitylog.action"></h6>
+                                        <span class="timeline-event-time" v-html="dNow(activitylog.created_at)"></span>
+                                    </div>
+                                    <p>{{ activitylog.subject }} by <b v-if="activitylog.user" v-html="activitylog.user.name"></b></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </sidebar-form>
 
     </main-layout>
 </section>
@@ -373,11 +367,11 @@ export default{
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
         },
-        toggle_modal_activity_log: function(){
-            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
-        },
         toggle_modal_show_list_comment_form: function(){
             this.flag.show_list_comment_form = !this.flag.show_list_comment_form;
+        },
+        toggle_modal_activity_log: function(){
+            this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
         showActiviyLog: async function () {
             
