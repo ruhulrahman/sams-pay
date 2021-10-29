@@ -1229,6 +1229,20 @@ class AjaxController extends Controller{
 	            $result
 	        );
 
+		}elseif($name=="get_bell_notifications"){
+
+			$notifications=$auth_user->unreadNotifications()->latest()->take(6)->get();
+
+			$bell_notifications=[];
+
+			foreach($notifications as $row){
+				array_push($bell_notifications, $row->data);
+			}
+
+			return res_msg('Bell notification list', 200, [
+				'bell_notifications'=>$bell_notifications
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -3401,7 +3415,7 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListRequest($comment)
 			);
 
-			$agent_users=model('User')::where([
+			/* $agent_users=model('User')::where([
 				'active'=>1,
 				'institute_id'=>$as_list->agent_company_id
 			])->get();
@@ -3409,7 +3423,7 @@ class AjaxController extends Controller{
 			\Notification::send(
 				$agent_users,
 				new \App\Notifications\StudentListRequest($comment)
-			);
+			); */
 
 			return res_msg('List request submitted successfully.');
 
