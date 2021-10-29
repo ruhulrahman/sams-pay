@@ -24,8 +24,8 @@
                     <th></th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr v-for="row in list.student_list_requests" :key="row.id">
+                <tbody v-for="row in list.student_list_requests" :key="row.id">
+                  <tr>
                     <td>
                       <small v-html="cn(row, 'agent_student_list.list_code', '-')"></small>
                     </td>
@@ -36,11 +36,30 @@
                       <small v-html="row.created_at"></small>
                     </td>
                     <td class="text-center">
-                      <span v-show="row.status=='Open'" class="badge badge-light-success badge-pill hand">Open</span>
-                      <span v-show="row.status=='Closed'" class="badge badge-light-danger badge-pill hand">Closed</span>
+                      <span v-show="row.status=='Open'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(row)">Open</span>
+                      <span v-show="row.status=='Closed'" class="badge badge-light-danger badge-pill hand" v-on:click="toggle_change_list_status(row)">Closed</span>
                     </td>
                     <td class="text-center">
                       <i class="fa fa-search text-muted hand" v-on:click="show_list_req_details(row)"></i>
+                    </td>
+                  </tr>
+                  <tr v-show="row.change_status">
+                    <td colspan="4">
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'open_'+row.id" value="Open" v-model="form.list_req_status.status">
+                        <label class="form-check-label" :for="'open_'+row.id">
+                          Open
+                        </label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'closed_'+row.id" value="Closed" v-model="form.list_req_status.status">
+                        <label class="form-check-label" :for="'closed_'+row.id">
+                          Closed
+                        </label>
+                      </div>
+                      <span class="badge badge-primary hand float-right" v-on:click="update_list_req_status()">
+                        Update
+                      </span>
                     </td>
                   </tr>
                 </tbody>
@@ -173,9 +192,6 @@
 
 <script>
 import SidebarForm from "../../SidebarForm";
-import Swal from 'sweetalert2';
-//import { BTabs, BTab } from 'bootstrap-vue';
-//import { HomeIcon, UserIcon  } from 'vue-feather-icons'
 
 export default {
   name: "StudentListRequest",
@@ -189,7 +205,11 @@ export default {
     return {
       list: {
         student_list_requests:[],
-        list_req_comments:[]
+        list_req_comments:[],
+        list_req_statuses:{
+          'Open':'Open',
+          'Closed': 'Closed'
+        }
       },
       form: {
         list_request:{
@@ -202,6 +222,10 @@ export default {
           show_form: false,
           list_request_id:'',
           comment:''
+        },
+        list_req_status:{
+          id:'',
+          status:''
         }
       },
       flag: {
@@ -385,41 +409,40 @@ export default {
       }
 
     },
-    change_list_status: function(item){
-      var ref=this;
-      this.editItem = item
-      const swalWithBootstrapButtons = Swal.mixin({
-          customClass: {
-              confirmButton: 'btn btn-primary',
-              cancelButton: 'btn btn-secondary'
-          },
-          buttonsStyling: false
-      })
+    toggle_change_list_status: function(row){
 
-      swalWithBootstrapButtons.fire({
-          title: 'Add To Intake',
-          html: "Are you sure do you want to add to intake?",
-          icon: 'info',
-          showCancelButton: true,
-          confirmButtonText: 'Submit',
-          cancelButtonText: 'Cancel',
-          reverseButtons: true,
-          input:'select',
-          inputPlaceholder: 'Select an Intake',
-          inputOptions:ref.list.intakes,
-          inputValidator: (value) => {
-              return new Promise((resolve) => {
-                  if(value) resolve();
-                  else{
-                      resolve('Please! select an intake form dropdown.');
-                  }
-              });
-          }
-      }).then((result) => {
-          if(result.isConfirmed && result.value){
-              this.update_list_status(item, result.value);
-          }
-      });
+      var ref=this;
+      var form=ref.form.list_req_status;
+      var change_status=row.change_status;
+      ref.list.student_list_requests.forEach(row=>row.change_status=false);
+
+      row.change_status=!change_status;
+
+      if(row.change_status){
+        form.id=row.id;
+        form.status=row.status
+      }else{
+        form.id='';
+        form.status='';
+      }
+
+    },
+    update_list_req_status: async function(){
+
+        var ref=this;
+        var jq=ref.jq();
+        var url=ref.url('api/v1/university/ajax/update_list_req_status');
+
+        try{
+            ref.wait_me('.sidebar-form');
+            var res=await jq.post(url, ref.form.list_req_status);
+            ref.alert(res.msg);
+            ref.get_student_list_requests();
+        }catch(err){
+            ref.alert(ref.err_msg(err), 'error');
+        }finally{
+            ref.wait_me('.sidebar-form', 'hide');
+        }
 
     }
   }

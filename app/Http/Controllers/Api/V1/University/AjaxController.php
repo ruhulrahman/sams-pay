@@ -1055,6 +1055,7 @@ class AjaxController extends Controller{
 				$student_list_requests[$key]['created_at']=$carbon->parse(
 					$row['created_at']
 				)->diffForHumans();
+				$student_list_requests[$key]['change_status']=FALSE;
 			}
 
 			return res_msg('Student list requests', 200, [
@@ -3907,6 +3908,37 @@ class AjaxController extends Controller{
 			// ]);
 
 			return res_msg('Io status updated successfully!');
+
+		}elseif($name=="update_list_req_status"){
+
+			$v=Validator::make($req->all(), [
+				'id' => 'required|exists:student_list_requests',
+				'status' => 'required|string|in:Open,Closed'
+			]);
+
+			if($v->fails()) {
+
+				$errors = $v->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$comment=model('StudentListRequest')::where([
+				'id'=>$req->id
+			])->update([
+				'status'=>$req->status
+			]);
+
+			/* $uni_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>$auth_user->institute_id
+			])->get();
+
+			\Notification::send(
+				$uni_users,
+				new \App\Notifications\StudentListRequest($comment)
+			); */
+
+			return res_msg('Student list request status updated.');
 
 		}
 
