@@ -1039,21 +1039,26 @@ class AjaxController extends Controller{
 
 			$visible_type=get_status($req->visible_type);
 
-			$student_list_comments=model('StudentListRequest')::with(
+			$qb=model('StudentListRequest')::with(
 				'visible_type', 'added_by', 'agent_student_list'
 			)->where([
-				'list_id'=>$req->list_id,
-				//'visible_type_id'=>$visible_type->id
-			])->latest()->get()->toArray();
+				'list_id'=>$req->list_id
+			]);
 
-			foreach($student_list_comments as $key=>$row){
-				$student_list_comments[$key]['created_at']=$carbon->parse(
+			if($req->student_id){
+				$qb->where('student_id', $req->student_id);
+			}else $qb->whereNull('student_id');
+
+			$student_list_requests=$qb->latest()->get()->toArray();
+
+			foreach($student_list_requests as $key=>$row){
+				$student_list_requests[$key]['created_at']=$carbon->parse(
 					$row['created_at']
 				)->diffForHumans();
 			}
 
 			return res_msg('Student list requests', 200, [
-				'student_list_comments'=>$student_list_comments
+				'student_list_requests'=>$student_list_requests
 			]);
 
 		}elseif($name=="get_student_list_req_comments"){
@@ -3493,6 +3498,7 @@ class AjaxController extends Controller{
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
+				'student_id'=>$req->student_id,
 				//'visible_type_id'=>$visible_type->id,
 				'message'=>$req->message
 			]);
@@ -3873,7 +3879,7 @@ class AjaxController extends Controller{
 			$AgentStudentList->update();
 
 			$AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
-				'fo_status' => $fo_status_new->id
+				'finance_office_status' => $fo_status_new->id
 			]);
 
 			return res_msg('FO supervisor added  successfully!');

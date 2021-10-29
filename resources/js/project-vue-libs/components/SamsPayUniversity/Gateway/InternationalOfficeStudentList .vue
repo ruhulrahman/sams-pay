@@ -78,7 +78,7 @@
                         Send to Finance Office
                     </button>
 
-                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_comment_for_agent()">
+                            <span class="mr-1 font-medium-2 hand" title=" Add a remarks" v-on:click="open_list_requests(agentListInfo)">
                                 <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                                 <i class="fa fa-comments-o" style="font-size: 18px"></i>
                             </span>
@@ -217,14 +217,8 @@
                                 </div>
                                 <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
                             </td>
-                            <td>
-                                <!-- <span title="Write message" style="margin-right: 5px;"><message-square-icon size="3x" class="custom-class"></message-square-icon></span>
-
-                                <span title="Send message" style="margin-right: 5px;"><send-icon size="3x" class="custom-class"></send-icon></span>
-
-                                <span title="Send message" style="margin-right: 5px;"><check-square-icon size="3x" class="custom-class"></check-square-icon></span>
-
-                                <span title="Activity log" style="margin-right: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text font-medium-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span> -->
+                            <td class="text-center">
+                                <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                             </td>
                             <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -253,48 +247,6 @@
                 </b-pagination>
             </div>
         </div>
-
-        <sidebar-form 
-            :show_sidebar="flag.show_list_comment_form"
-            v-on:toggle-sidebar="toggle_list_comment_form()"
-        >
-            <div class="mb-1">
-                <h5>
-                    <span class="align-middle">Add a Comment</span>
-                </h5>
-            </div>
-
-            <div class="row">
-                <div class="col form-group">
-                    <label class="form-label">Comment For</label>
-                    <div class="row">
-                        <div class="col" v-for="row in list.user_types" :key="row.id">
-                            <b-form-radio name="comment_for" :value="row.id" v-model="form.list_comment.visible_type_id">
-                                <span v-html="row.name"></span>
-                            </b-form-radio>
-                        </div>
-                        <!-- <div class="col">
-                            <b-form-radio name="comment_for">Agent</b-form-radio>
-                        </div> -->
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col form-group">
-                    <textarea class="form-control" rows="4" placeholder="Enter your message" v-model="form.list_comment.message"></textarea>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col form-group">
-                    <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="save_list_comment()">
-                        Save
-                    </button>
-                </div>
-            </div>
-
-        </sidebar-form>
 
         <div class="row student_edit_sidebar_form" v-if="this.editItem">
             <div class="col-md-6"></div>
@@ -386,6 +338,9 @@
                 </sidebar-form>
             </div>
         </div>
+
+        <student-list-request ref="student_list_request"/>
+
     </div>
 </template>
 
@@ -399,7 +354,8 @@ import moment from 'moment';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
-import { UserPlusIcon} from 'vue-feather-icons'
+import { UserPlusIcon} from 'vue-feather-icons';
+import StudentListRequest from '../Partials/StudentListRequest.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -411,7 +367,8 @@ export default{
         SidebarForm,
         flatPickr,
         Treeselect,
-        UserPlusIcon
+        UserPlusIcon,
+        StudentListRequest
     },
     data:()=>{
         return {
@@ -697,7 +654,7 @@ export default{
                this.$router.push({ name: 'IntakeWiseAgentList' })
             } else {
                 this.list_id = this.hash_id(this.$route.params.id, false)[0]
-                console.log('this.list_id--------', this.list_id)
+
                 if (!this.list_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
                 }
@@ -747,46 +704,6 @@ export default{
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
-        },
-        toggle_list_comment_form: async function(){
-
-            var ref=this;
-            var form=ref.form.list_comment;
-            ref.flag.show_list_comment_form=!ref.flag.show_list_comment_form;
-
-            if(!ref.flag.show_list_comment_form){
-                form.visible_type_id='';
-                form.message='';
-                form.list_id='';
-                form.student_id='';
-            }
-
-        },
-        open_list_comment_for_agent: function(){
-
-            var ref=this;
-            var form=ref.form.list_comment;
-            form.list_id=ref.agentStudentListItem.id;
-            this.toggle_list_comment_form();
-
-        },
-        save_list_comment: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var url=ref.url('api/v1/university/ajax/save_student_list_comment');
-
-            try{
-                ref.wait_me('.sidebar-form');
-                var res=await jq.post(url, ref.form.list_comment);
-                ref.toggle_list_comment_form();
-                ref.alert(res.msg);
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error');
-            }finally{
-                ref.wait_me('.sidebar-form', 'hide');
-            }
-
         },
         getEnrollStatuses: async function(){
             var ref=this;
@@ -1182,6 +1099,12 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        open_list_requests: function(agent_student_list){
+            this.$refs.student_list_request.open_list_request_form(agent_student_list);
+        },
+        open_list_req_with_student: function(agent_student){
+            this.$refs.student_list_request.open_list_req_with_student(agent_student);
+        }
     },
     computed: {
         store_countries: function(){

@@ -36,8 +36,8 @@
                       <small v-html="row.created_at"></small>
                     </td>
                     <td class="text-center">
-                      <span v-show="row.status=='Open'" class="badge badge-light-success badge-pill">Open</span>
-                      <span v-show="row.status=='Closed'" class="badge badge-light-danger badge-pill">Closed</span>
+                      <span v-show="row.status=='Open'" class="badge badge-light-success badge-pill hand">Open</span>
+                      <span v-show="row.status=='Closed'" class="badge badge-light-danger badge-pill hand">Closed</span>
                     </td>
                     <td class="text-center">
                       <i class="fa fa-search text-muted hand" v-on:click="show_list_req_details(row)"></i>
@@ -173,6 +173,7 @@
 
 <script>
 import SidebarForm from "../../SidebarForm";
+import Swal from 'sweetalert2';
 //import { BTabs, BTab } from 'bootstrap-vue';
 //import { HomeIcon, UserIcon  } from 'vue-feather-icons'
 
@@ -225,6 +226,7 @@ export default {
       if (!ref.flag.show_list_requests) {
         form.message = "";
         form.list_id = "";
+        form.student_id = "";
         form.tab_index = 0;
       } else {
         ref.close_new_request_form();
@@ -240,7 +242,7 @@ export default {
         this.toggle_list_request_form();
 
     },
-    open_list_req_form_with_student: function(agent_student){
+    open_list_req_with_student: function(agent_student){
 
         var ref=this;
         var form=ref.form.list_request;
@@ -276,7 +278,8 @@ export default {
         var form=ref.form.list_request;
 
         var qstr={
-            list_id: form.list_id
+            list_id: form.list_id,
+            student_id: form.student_id
         }
 
         var url=ref.url('api/v1/university/ajax/get_student_list_requests');
@@ -285,7 +288,7 @@ export default {
             ref.list.student_list_requests=[];
             ref.wait_me('.list-requests-section');
             var res=await jq.get(url, qstr);
-            ref.list.student_list_requests=res.data.student_list_comments;
+            ref.list.student_list_requests=res.data.student_list_requests;
         }catch(err){
             ref.alert(ref.err_msg(err), 'error');
         }finally{
@@ -305,6 +308,7 @@ export default {
       var ref=this;
       ref.info.active_list_req=list_req;
       ref.flag.show_list_req_details=true;
+      ref.toggle_comment_form(false);
       ref.get_list_req_comments()
 
     },
@@ -379,6 +383,43 @@ export default {
       }finally{
         ref.wait_me('.sidebar-form', 'hide');
       }
+
+    },
+    change_list_status: function(item){
+      var ref=this;
+      this.editItem = item
+      const swalWithBootstrapButtons = Swal.mixin({
+          customClass: {
+              confirmButton: 'btn btn-primary',
+              cancelButton: 'btn btn-secondary'
+          },
+          buttonsStyling: false
+      })
+
+      swalWithBootstrapButtons.fire({
+          title: 'Add To Intake',
+          html: "Are you sure do you want to add to intake?",
+          icon: 'info',
+          showCancelButton: true,
+          confirmButtonText: 'Submit',
+          cancelButtonText: 'Cancel',
+          reverseButtons: true,
+          input:'select',
+          inputPlaceholder: 'Select an Intake',
+          inputOptions:ref.list.intakes,
+          inputValidator: (value) => {
+              return new Promise((resolve) => {
+                  if(value) resolve();
+                  else{
+                      resolve('Please! select an intake form dropdown.');
+                  }
+              });
+          }
+      }).then((result) => {
+          if(result.isConfirmed && result.value){
+              this.update_list_status(item, result.value);
+          }
+      });
 
     }
   }
