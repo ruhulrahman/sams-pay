@@ -68,7 +68,7 @@
                 <div class="col-md-10">
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                     <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button> 
-                    <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a>
+                    <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
                 </div> 
             </div> 
         </div>
