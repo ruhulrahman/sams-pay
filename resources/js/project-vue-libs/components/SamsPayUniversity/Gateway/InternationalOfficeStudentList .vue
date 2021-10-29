@@ -172,8 +172,8 @@
                                 </small>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commissionable_tuition_fee)"> <span v-if="integer(item.scholarship) > 0"> ★ </span></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission) +' &#9733; ' + integer(item.commission_percentage)"></small><br>
                             </td>
                             <td>
 
