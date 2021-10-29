@@ -3799,10 +3799,34 @@ class AjaxController extends Controller{
 			$AgentStudentList->update();
 
 			$AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
-				'io_status' => $fo_status_new->id
+				'fo_status' => $fo_status_new->id
 			]);
 
 			return res_msg('FO supervisor added  successfully!');
+
+		} else if($name == "update_io_status_in_agent_student_list") {
+
+			$AgentStudentList = model('AgentStudentList')::find($req->id);
+			$AgentStudentList->io_status = $req->io_status;
+			$AgentStudentList->update();
+
+			// $AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
+			// 	'io_status' => $req->io_status
+			// ]);
+
+			return res_msg('Io status updated successfully!');
+
+		} else if($name == "update_fo_status_in_agent_student_list") {
+
+			$AgentStudentList = model('AgentStudentList')::find($req->id);
+			$AgentStudentList->fo_status = $req->fo_status;
+			$AgentStudentList->update();
+
+			// $AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
+			// 	'fo_status' => $req->fo_status
+			// ]);
+
+			return res_msg('Io status updated successfully!');
 
 		}
 

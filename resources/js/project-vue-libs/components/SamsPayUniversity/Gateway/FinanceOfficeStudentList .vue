@@ -51,28 +51,9 @@
                 </div>
                     <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-6" style="margin-top: -24px;">
-                    <span class="ml-1"> 
-                        <select class="select2 form-control task-assigned" id="task-assigned2" name="task-assigned">
-                            <option value="Phill Buffer" selected>
-                                Shah Rakibur Rahman
-                            </option>
-                            <option value="Chandler Bing">
-                                Chandler Bing
-                            </option>
-                            <option value="Ross Geller">
-                                Ross Geller
-                            </option>
-                            <option value="Monica Geller">
-                                Monica Geller
-                            </option>
-                            <option value="Joey Tribbiani">
-                                Joey Tribbiani
-                            </option>
-                            <option value="Rachel Green">
-                                Rachel Green
-                            </option>
-                        </select>
-                        </span>
+                    <span class="ml-1" v-if="agentListInfo.fo_supervisor">
+                        <treeselect v-model="agentListInfo.fo_status" :options="student_fo_statuses_treeslect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                    </span>
                 </div>  
             </div>
                 <div class="col-md-6 d-flex">
@@ -81,7 +62,7 @@
                 </div>
                 <div class="col-md-10">
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
-                    <button type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button>
+                    <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button>
                     <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button>
                 </div> 
             </div> 
@@ -203,7 +184,7 @@
                             </td>
                             <td>
                                 <b-dropdown size="sm" :text="io_status_name(item)" variant="outline-secondary">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <span v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                 </b-dropdown>
@@ -432,7 +413,8 @@ export default{
             editItem: {},
             courseLevelList: [],
             approvalStudentIds: [],
-            student_io_statuses: [],
+            student_fo_statuses: [],
+            student_fo_statuses_treeslect: [],
             student_payment_statuses: [],
             info:{
                 intake:{
@@ -771,11 +753,11 @@ export default{
             try {
                 const params = { group_code: 'student_finance_office_statuses' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_io_statuses = res.data.statuses.map(item => {
+                this.student_fo_statuses = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
 
-                this.treeselectStatusList = res.data.statuses.map(item => {
+                this.student_fo_statuses_treeslect = res.data.statuses.map(item => {
                     return {
                         id: item.id,
                         label: item.name
@@ -827,7 +809,7 @@ export default{
         io_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_io_statuses.find(item=>{
+            const status =  ref.student_fo_statuses.find(item=>{
                 if (item.id == row.finance_office_status) {
                     return item
                 }
@@ -999,6 +981,43 @@ export default{
                 var res = await jq.post(ref.url('api/v1/university/ajax/add_fo_supervisor'), agentListInfo);
                 this.getFinanceOfficeListData()
                 // this.$emit('s-confirm')
+                ref.alert(res.msg)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        fo_status_updated: async function(agentListInfo){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Update FO status',
+                html: "Do you want to change fo status of the list?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.fo_status_updated_confirm(agentListInfo)
+
+                }
+            })
+        },
+        fo_status_updated_confirm: async function(agentListInfo){
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_fo_status_in_agent_student_list'), agentListInfo);
+                this.getInternationListData()
                 ref.alert(res.msg)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

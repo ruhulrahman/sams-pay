@@ -51,27 +51,7 @@
                 </div>
                     <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-6" style="margin-top: -24px;">
-                    <span class="ml-1"> 
-                        <!-- <select class="select2 form-control task-assigned" id="task-assigned12" name="task-assigned">
-                            <option value="Phill Buffer" selected>
-                                Phill Buffer
-                            </option>
-                            <option value="Chandler Bing">
-                                Chandler Bing
-                            </option>
-                            <option value="Ross Geller">
-                                Ross Geller
-                            </option>
-                            <option value="Monica Geller">
-                                Monica Geller
-                            </option>
-                            <option value="Joey Tribbiani">
-                                Joey Tribbiani
-                            </option>
-                            <option value="Rachel Green">
-                                Rachel Green
-                            </option>
-                        </select> -->
+                    <span class="ml-1" v-if="agentListInfo.io_supervisor"> 
                         <treeselect v-model="agentListInfo.io_status" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
                     </span>
                 </div>  
@@ -83,7 +63,7 @@
                 <div class="col-md-10" style="">
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                     
-                    <button type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button>
+                    <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button>
                     
                     <button type="button" class="btn btn-success float-right waves-effect confirm-approved" style="margin-right: -42px;"> Send list to finance office</button>
                 </div>
@@ -1102,8 +1082,8 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Add IO Supervisor!',
-                html: "Do you want to accept this list?",
+                title: 'Do you want to accept this list?',
+                // html: "Do you want to accept this list?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
@@ -1128,9 +1108,43 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        setListId: function (listId) {
-            this.listId = listId
-        }
+        io_status_updated: async function(agentListInfo){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Update IO status',
+                html: "Do you want to change io status of the list?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.io_status_updated_confirm(agentListInfo)
+
+                }
+            })
+        },
+        io_status_updated_confirm: async function(agentListInfo){
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_io_status_in_agent_student_list'), agentListInfo);
+                this.getInternationListData()
+                ref.alert(res.msg)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -1177,8 +1191,6 @@ export default{
     },
     mounted: async function() {
         feather.replace();
-        this.setListId()
-        console.log('list_id', this.list_id)
         this.getInternationListData()
         this.getCourseLevelList()
         const countries = await this.countries()
