@@ -3,12 +3,32 @@
         <div class="col-md-12 d-flex content-header  pt-2 pb-1">   
             <div class="col-md-6 d-flex">
                 <div class="col-md-5">
-                    <h5 class="float-left mb-0" style="display: block;">
-                        <!-- Deadline: 
+                    <div class="d-flex" v-if="agentListInfo.agent_company">
+                        <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
+                            <div class="avatar bg-light-primary mr-1">
+                                <small class="avatar-content" v-html="avatarText(agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name)" v-tooltip="agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name"></small>
+                            </div>
+                        </div>
+                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                            <div class="avatar-wrapper align-center">
+                                <div class="avatar bg-light-warning mr-1">
+                                    <small class="avatar-content">
+                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                    </small>
+                                </div>
+                            </div>
+                        </router-link>
+                        <div>
+                            <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
+                            <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p>
+                        </div>
+                    </div>
+                    <!-- <h5 class="float-left mb-0" style="display: block;">
+                        Deadline: 
                         <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
-                        <span v-else>Loading...</span> -->
+                        <span v-else>Loading...</span>
                         Agent Name: SAMS Pay
-                    </h5>  
+                    </h5> -->
                 </div>
                 <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-2">
@@ -305,6 +325,7 @@ import Treeselect from '@riophae/vue-treeselect';
 
 export default{
     name: 'InternationalOfficeStudentList',
+    props: ['list_id'],
     components:{
         BPagination,
         BAvatar,
@@ -319,7 +340,6 @@ export default{
             list:{
                 user_types:[]
             },
-            list_id: null,
             intake_id: null,
             activeItem: 'zero',
             pagination: {
@@ -328,6 +348,7 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
+            agentListInfo: [],
             agentStudentListData: [],
             agentStudentListItem: {},
             flag: {
@@ -589,28 +610,23 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'IntakeWiseAgentList' })
-            } else {
-                this.list_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!this.list_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }
-                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
-                if (!this.intake_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }else{
+            var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
 
-                    var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
+            try{
+                var intake_res= await jq.get(url, {intake_id: this.intake_id});
+                ref.info.intake=intake_res.data.intake;
+            }catch(err){
+                console.log(err);
+            }
 
-                    try{
-                        var intake_res= await jq.get(url, {intake_id: this.intake_id});
-                        ref.info.intake=intake_res.data.intake;
-                    }catch(err){
-                        console.log(err);
-                    }
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
+                this.agentListInfo = response.data.data
+                console.log('agentListInfo', this.agentListInfo)
 
-                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
 
             try {
