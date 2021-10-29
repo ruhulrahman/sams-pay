@@ -692,10 +692,13 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
-                this.agentStudentListData = res.data.map(item => {
-                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
-                    return Object.assign({}, item)
-                });
+                if (res.data) {
+                    this.agentStudentListData = res.data.map(item => {
+                        item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                        return Object.assign({}, item)
+                    });
+                }
+                
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res)
                 // console.log('listData', this.listData)
@@ -997,8 +1000,8 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Update FO status',
-                html: "Do you want to change fo status of the list?",
+                title: 'Do you want to change fo status of the list?',
+                // html: "Do you want to change fo status of the list?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
@@ -1017,7 +1020,7 @@ export default{
             var jq=ref.jq();
             try {
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_fo_status_in_agent_student_list'), agentListInfo);
-                this.getInternationListData()
+                this.getFinanceOfficeListData()
                 ref.alert(res.msg)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
