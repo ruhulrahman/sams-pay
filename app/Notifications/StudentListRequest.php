@@ -10,10 +10,10 @@ use Illuminate\Notifications\Notification;
 class StudentListRequest extends Notification{
 
     use Queueable;
-    protected $comment;
+    protected $request;
 
-    public function __construct($comment){
-        $this->comment=$comment;
+    public function __construct($request){
+        $this->request=$request;
     }
 
     public function via($notifiable){
@@ -31,7 +31,15 @@ class StudentListRequest extends Notification{
 
     public function toArray($notifiable){
 
-        return $this->comment->toArray();
+        return [
+            'subject'=>'Student List Request',
+            'model'=>get_class($this->request),
+            'model_id'=>$this->request->id,
+            'url'=>NULL,
+            'msg'=>$this->request->message,
+            'creator'=>cn($this->request, 'added_by.name', 'N/A'),
+            'created_at'=>$this->request->created_at
+        ];
 
     }
 
