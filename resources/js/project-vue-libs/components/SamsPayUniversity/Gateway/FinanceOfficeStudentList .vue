@@ -3,42 +3,57 @@
         <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
             <div class="col-md-6 d-flex">
                 <div class="col-md-5">
-                    <h5 class="float-left mb-0" style="display: block;">
-                        <!-- Deadline: 
+                    <div class="d-flex" v-if="agentListInfo.agent_company">
+                        <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
+                            <div class="avatar bg-light-primary mr-1">
+                                <small class="avatar-content" v-html="avatarText(agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name)" v-tooltip="agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name"></small>
+                            </div>
+                        </div>
+                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                            <div class="avatar-wrapper align-center">
+                                <div class="avatar bg-light-warning mr-1">
+                                    <small class="avatar-content">
+                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                    </small>
+                                </div>
+                            </div>
+                        </router-link>
+                        <div>
+                            <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
+                            <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p>
+                        </div>
+                    </div>
+                    <!-- <h5 class="float-left mb-0" style="display: block;">
+                        Deadline: 
                         <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
-                        <span v-else>Loading...</span> -->
+                        <span v-else>Loading...</span>
                         Agent Name: SAMS Pay
-                    </h5>  
+                    </h5> -->
                 </div>
                 <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-2">
-                    <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span>
+                    <!-- <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span> -->
+                    <div class="d-flex">
+                        <div class="avatar-wrapper align-center" v-if="agentListInfo.fo_supervisor">
+                            <div class="avatar bg-light-primary mr-1">
+                                <small class="avatar-content" v-html="avatarText(agentListInfo.fo_supervisor.name)" v-tooltip="agentListInfo.io_supervisor.name"></small>
+                            </div>
+                        </div>
+                        <div @click="addfoSupervisor(agentListInfo)" v-if="!agentListInfo.fo_supervisor" class="avatar-wrapper align-center">
+                            <div class="avatar bg-light-warning mr-1">
+                                <small class="avatar-content">
+                                    <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
                     
                 </div>
                     <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-6" style="margin-top: -24px;">
-                    <span class="ml-1"> 
-                        <select class="select2 form-control task-assigned" id="task-assigned2" name="task-assigned">
-                            <option value="Phill Buffer" selected>
-                                Shah Rakibur Rahman
-                            </option>
-                            <option value="Chandler Bing">
-                                Chandler Bing
-                            </option>
-                            <option value="Ross Geller">
-                                Ross Geller
-                            </option>
-                            <option value="Monica Geller">
-                                Monica Geller
-                            </option>
-                            <option value="Joey Tribbiani">
-                                Joey Tribbiani
-                            </option>
-                            <option value="Rachel Green">
-                                Rachel Green
-                            </option>
-                        </select>
-                        </span>
+                    <span class="ml-1" v-if="agentListInfo.fo_supervisor">
+                        <treeselect v-model="agentListInfo.fo_status" :options="student_fo_statuses_treeslect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                    </span>
                 </div>  
             </div>
                 <div class="col-md-6 d-flex">
@@ -47,7 +62,7 @@
                 </div>
                 <div class="col-md-10">
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
-                    <button type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button>
+                    <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button>
                     <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button>
                 </div> 
             </div> 
@@ -169,7 +184,7 @@
                             </td>
                             <td>
                                 <b-dropdown size="sm" :text="io_status_name(item)" variant="outline-secondary">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <span v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                 </b-dropdown>
@@ -346,23 +361,25 @@ import moment from 'moment';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
+import { UserPlusIcon} from 'vue-feather-icons'
 
 export default{
     name: 'InternationalOfficeStudentList',
+    props: ['list_id'],
     components:{
         BPagination, BAvatar,
         BDropdown,
         BDropdownItem,
         SidebarForm,
         flatPickr,
-        Treeselect
+        Treeselect,
+        UserPlusIcon
     },
     data:()=>{
         return {
             list:{
                 user_types:[]
             },
-            list_id: null,
             intake_id: null,
             activeItem: 'zero',
             pagination: {
@@ -372,6 +389,7 @@ export default{
                 slOffset: 1
             },
             agentStudentListData: [],
+            agentListInfo: [],
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,
@@ -395,7 +413,8 @@ export default{
             editItem: {},
             courseLevelList: [],
             approvalStudentIds: [],
-            student_io_statuses: [],
+            student_fo_statuses: [],
+            student_fo_statuses_treeslect: [],
             student_payment_statuses: [],
             info:{
                 intake:{
@@ -655,6 +674,16 @@ export default{
                         console.log(err);
                     }
 
+                    try {
+                        const params = Object.assign({}, { list_id: this.list_id })
+                        var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
+                        this.agentListInfo = response.data.data
+                        console.log('agentListInfo', this.agentListInfo)
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+
                 }
             }
 
@@ -724,11 +753,11 @@ export default{
             try {
                 const params = { group_code: 'student_finance_office_statuses' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_io_statuses = res.data.statuses.map(item => {
+                this.student_fo_statuses = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
 
-                this.treeselectStatusList = res.data.statuses.map(item => {
+                this.student_fo_statuses_treeslect = res.data.statuses.map(item => {
                     return {
                         id: item.id,
                         label: item.name
@@ -780,7 +809,7 @@ export default{
         io_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_io_statuses.find(item=>{
+            const status =  ref.student_fo_statuses.find(item=>{
                 if (item.id == row.finance_office_status) {
                     return item
                 }
@@ -788,7 +817,7 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Loading ...'
+                return 'Select'
             } else {
                 return status.name
             }
@@ -805,7 +834,7 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Loading ...'
+                return 'Select'
             } else {
                 return status.name
             }
@@ -918,6 +947,80 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_edit_form', 'hide');
+            }
+        },
+        addfoSupervisor: function(agentListInfo){
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Add FO Supervisor!',
+                html: "Do you want to accept this list?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.addfoSupervisorConfirm(agentListInfo)
+
+                }
+            })
+        },
+        addfoSupervisorConfirm: async function(agentListInfo){
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_fo_supervisor'), agentListInfo);
+                this.getFinanceOfficeListData()
+                // this.$emit('s-confirm')
+                ref.alert(res.msg)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        fo_status_updated: async function(agentListInfo){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Update FO status',
+                html: "Do you want to change fo status of the list?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.fo_status_updated_confirm(agentListInfo)
+
+                }
+            })
+        },
+        fo_status_updated_confirm: async function(agentListInfo){
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_fo_status_in_agent_student_list'), agentListInfo);
+                this.getInternationListData()
+                ref.alert(res.msg)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
     },

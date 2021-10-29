@@ -91,15 +91,15 @@
 
                             </div>
                             <div id="international-office" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <international-office-student-list ref="io_student_list"></international-office-student-list>
+                                <international-office-student-list ref="io_student_list" :list_id="list_id"></international-office-student-list>
                             </div>
 
                             <div id="finance-office" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <finance-office-student-list ref="fo_student_list"></finance-office-student-list>
+                                <finance-office-student-list ref="fo_student_list" :list_id="list_id" v-on:s-confirm="getAgentListInfoByListId"></finance-office-student-list>
                             </div>
 
                             <div id="admin-step" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <confirmed-student-list ref="confirm_student_list"></confirmed-student-list>
+                                <confirmed-student-list ref="confirm_student_list" :list_id="list_id"></confirmed-student-list>
                             </div>
 
                         </div>
@@ -132,10 +132,11 @@ export default{
     },
     data:()=>{
         return {
-            list_id: null,
+            list_id: 4,
             intake_id: null,
             activeItem: 'zero',
             agentStudentListItem: {},
+            agentListInfo: {},
         };
     },
     methods:{
@@ -175,12 +176,29 @@ export default{
                 if (!this.intake_id) {
                     this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
                 }
+                console.log('this.list_id', this.list_id)
             }
 
             try {
                 const params = Object.assign({}, { list_id: this.list_id })
-                var res = await jq.get(ref.url('api/v1/university/ajax/ger_agent_wise_student_list_code'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_wise_student_list_code'), params);
                 this.agentStudentListItem = res.data.item
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getAgentListInfoByListId: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
+                this.agentListInfo = res.data.data
+                console.log('agentListInfo', this.agentListInfo)
+                console.log('agentListInfo', this.agentListInfo)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -195,6 +213,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.getAgentStudentListCodeByListId()
+        // this.getAgentListInfoByListId()
     }
 }
 </script>
