@@ -61,7 +61,7 @@
                         
                 </div>
                 <div class="col-md-10" style="">
-                    <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
+                    <a   download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
                     
                     <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button>
                     
@@ -78,7 +78,7 @@
                         Send to Finance Office
                     </button>
 
-                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
+                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a request'" v-on:click="open_list_requests(agentListInfo)">
                         <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                         <i class="fa fa-comments-o" style="font-size: 18px"></i>
                     </span>
@@ -166,7 +166,7 @@
                             </td>
                             <td>
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                    <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                 </span>
                                 <br />
 
@@ -251,7 +251,56 @@
                     >
                 </b-pagination>
             </div>
+
         </div>
+
+
+        <div class="card mt-2">
+            <!-- <div class="card-header">
+                <h4 class="card-title">Blockquotes styling <small class="text-muted">Default</small></h4>
+            </div> -->
+            <div class="card-body">
+                <b-tabs content-class="mt-3">
+                    <b-tab title="Remarks" active>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group row">
+                                    <div class="col-sm-12">
+                                        <vue-editor  placeholder="Enter remarks"></vue-editor>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 p-0">
+                                    <button type="reset" class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right">Save</button>
+                                    <button type="reset" class="btn btn-outline-secondary waves-effect float-right mr-2">Reset</button>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group row">
+                                    <div class="col-sm-12">
+                                       <div class="media align-items-center">
+
+                                            <div class="avatar bg-light-danger  mr-50">
+                                                <div class="avatar-content">DU</div>
+                                            </div>
+                                            <div class="media-body">
+                                                <h6 class="mb-0">Demo University <small>01 Nov 2021 20:00:pm</small></h6>
+                                                <p class="mb-0">Hi</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </b-tab>
+                    <!-- <b-tab title="COMMS"><p>Coming Soon..</p></b-tab> -->
+                </b-tabs>
+            </div>
+        </div>
+
+                <!--/ Blockquotes styling -->
+
 
         <div class="row student_edit_sidebar_form" v-if="this.editItem">
             <div class="col-md-6"></div>
@@ -424,7 +473,9 @@ import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
 import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
-
+import Hashids from 'hashids';
+import { BTabs, BTab} from 'bootstrap-vue';
+import { VueEditor } from "vue2-editor";
 export default{
     name: 'InternationalOfficeStudentList',
     // props: ['list_id'],
@@ -437,7 +488,10 @@ export default{
         Treeselect,
         UserPlusIcon,
         ListIcon,
-        StudentListRequest
+        StudentListRequest,
+        BTabs,
+        BTab,
+        VueEditor
     },
     data:()=>{
         return {
@@ -485,7 +539,8 @@ export default{
             info:{
                 intake:{
                     name: ''
-                }
+                },
+                download_url:'#',
             },
             ioStatuses:[],
             enroll_statuses:[],
@@ -767,7 +822,8 @@ export default{
                     return Object.assign({}, item)
                 });
                 // console.log('this.agentStudentListData', this.agentStudentListData)
-                this.paginationData(res)
+                this.paginationData(res);
+                this.gen_download_url();
                 // console.log('listData', this.listData)
 
             } catch (err) {
@@ -1211,6 +1267,13 @@ export default{
             }
 
         },
+        gen_download_url: function () {
+            var ref=this;
+            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var institute_id = ref.store_auth_user.institute_id;
+            ref.info.download_url = ref.url('download/international_office_student_list/'+hash_ids.encode(this.list_id, institute_id));
+
+        },
     },
     computed: {
         store_countries: function(){
@@ -1247,6 +1310,9 @@ export default{
         },
         commission_calculate: function () {
             return this.commissionable_tuition_fee_calculate * (parseFloat(this.editItem.commission_percentage) / 100)
+        },
+        store_auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
         }
     },
     created: function(){
@@ -1254,6 +1320,7 @@ export default{
         this.getIOStatuses();
         this.getEnrollStatuses();
         this.getStudentIOstatuses();
+        this.gen_download_url();
     },
     mounted: async function() {
         feather.replace();

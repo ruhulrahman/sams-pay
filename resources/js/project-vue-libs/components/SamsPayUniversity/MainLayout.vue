@@ -96,6 +96,7 @@
                         <!-- <li class="dropdown-menu-footer"><a class="btn btn-primary btn-block" href="javascript:void(0)">Read all notifications</a></li> -->
                     </ul>
                 </li>
+                
                 <li class="nav-item dropdown dropdown-user" :class="flag.acc_dropdown?'show':''">
                     <a class="nav-link dropdown-toggle dropdown-user-link" id="dropdown-user" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" v-on:click="acc_dropdown()">
 
