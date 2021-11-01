@@ -254,6 +254,8 @@ class AjaxController extends Controller
 			$as_submission_submitted=get_status('as_submission_submitted');
 			$fo_status_completed = get_status('student_fo_status_completed');
 
+			
+
 	        $result=[];
 
 	        foreach($intakes as $row){
@@ -295,6 +297,16 @@ class AjaxController extends Controller
 
 				$unverified_students=(clone $asqb)->whereNull('verified_at')->count();
 
+				if($agentStudentList){
+
+					$as_list_req_exists=model('StudentListRequest')::where([
+						'list_id'=>$agentStudentList->id
+					])->exists();
+
+				}else{
+					$as_list_req_exists=FALSE;
+				}
+
 	            array_push($result, [
 					'id'=>$row->id,
 	                'intake_name'=>$row->name,
@@ -315,6 +327,7 @@ class AjaxController extends Controller
 	                'student_submitted_at'=> $agentStudentList ? $agentStudentList->submitted_at : '',
 	                'as_confirm_count'=> $agentStudentConfirmCount,
 	                'asl_completed_list_id'=> $agentStudentListByFoStatusCompleted ? $agentStudentListByFoStatusCompleted->id : '',
+					'list_req_exists'=>$as_list_req_exists
 	            ]);
 
 	        }
@@ -1415,6 +1428,7 @@ class AjaxController extends Controller
 				$as_list=model('AgentStudentList')::firstOrCreate([
 					'intake_id'=> $req->intake_id,
 					'agent_company_id'=> $auth_user->institute_id,
+					'submitted_at' => $carbon->now(),
 				], [
 					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $req->intake_id),
 					'added_by'=>$auth_user->id,

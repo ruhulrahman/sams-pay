@@ -72,7 +72,7 @@
                                 <td class="text-center" v-html="item.student"></td>
                                 <td class="text-center">-</td>
                                 <td class="text-center">
-                                    <span v-if="item.as_confirm_count && item.student_submitted_at" @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count">
+                                    <span v-if="item.as_confirm_count" @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count">
                                     </span>
                                     <span v-else>-</span>                                   
                                 </td>
@@ -89,13 +89,14 @@
                                 <td class="text-center">-</td>
                                 <td class="text-center">
                                     <message-square-icon v-if="item.student_submitted_at" style="margin-right: 5px;"  v-on:click="open_list_comment_form(item.student_list_id)"></message-square-icon>
+                                    <i v-show="item.list_req_exists" class="fa fa-comments-o" aria-hidden="true"></i>
                                 </td>
                                 <!-- <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td> -->
                             </tr>
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="10" class="text-center">
+                                <th colspan="7" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
                                     Found no intake data.
                                 </th>

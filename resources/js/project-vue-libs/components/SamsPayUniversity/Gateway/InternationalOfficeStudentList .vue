@@ -280,10 +280,10 @@
                                        <div class="media align-items-center">
 
                                             <div class="avatar bg-light-danger  mr-50">
-                                                <div class="avatar-content">SR</div>
+                                                <div class="avatar-content">DU</div>
                                             </div>
                                             <div class="media-body">
-                                                <h6 class="mb-0">Shah Rakibur <small>01 Nov 2021 20:00:pm</small></h6>
+                                                <h6 class="mb-0">Demo University <small>01 Nov 2021 20:00:pm</small></h6>
                                                 <p class="mb-0">Hi</p>
                                             </div>
                                         </div>
