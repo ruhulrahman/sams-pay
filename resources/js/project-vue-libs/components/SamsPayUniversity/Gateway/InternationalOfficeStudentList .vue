@@ -251,7 +251,56 @@
                     >
                 </b-pagination>
             </div>
+
         </div>
+
+
+        <div class="card mt-2">
+            <!-- <div class="card-header">
+                <h4 class="card-title">Blockquotes styling <small class="text-muted">Default</small></h4>
+            </div> -->
+            <div class="card-body">
+                <b-tabs content-class="mt-3">
+                    <b-tab title="Remarks" active>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group row">
+                                    <div class="col-sm-12">
+                                        <vue-editor  placeholder="Enter remarks"></vue-editor>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 p-0">
+                                    <button type="reset" class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right">Save</button>
+                                    <button type="reset" class="btn btn-outline-secondary waves-effect float-right mr-2">Reset</button>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group row">
+                                    <div class="col-sm-12">
+                                       <div class="media align-items-center">
+
+                                            <div class="avatar bg-light-danger  mr-50">
+                                                <div class="avatar-content">SR</div>
+                                            </div>
+                                            <div class="media-body">
+                                                <h6 class="mb-0">Shah Rakibur <small>01 Nov 2021 20:00:pm</small></h6>
+                                                <p class="mb-0">Hi</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </b-tab>
+                    <!-- <b-tab title="COMMS"><p>Coming Soon..</p></b-tab> -->
+                </b-tabs>
+            </div>
+        </div>
+
+                <!--/ Blockquotes styling -->
+
 
         <div class="row student_edit_sidebar_form" v-if="this.editItem">
             <div class="col-md-6"></div>
@@ -425,6 +474,8 @@ import Treeselect from '@riophae/vue-treeselect';
 import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import Hashids from 'hashids';
+import { BTabs, BTab} from 'bootstrap-vue';
+import { VueEditor } from "vue2-editor";
 export default{
     name: 'InternationalOfficeStudentList',
     // props: ['list_id'],
@@ -437,7 +488,10 @@ export default{
         Treeselect,
         UserPlusIcon,
         ListIcon,
-        StudentListRequest
+        StudentListRequest,
+        BTabs,
+        BTab,
+        VueEditor
     },
     data:()=>{
         return {
