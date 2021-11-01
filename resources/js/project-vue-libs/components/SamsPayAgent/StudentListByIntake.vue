@@ -495,7 +495,6 @@ export default{
                 const params = Object.assign({}, this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/check_student_list_submitted'), params);
                 ref.studentListItem = res.data.data
-                this.checkStudentListSubmitted()
             } catch (err) {
                 // ref.alert(ref.err_msg(err), 'error');
             }
@@ -557,6 +556,7 @@ export default{
                 const params = Object.assign({}, { intake_id: this.search.intake_id })
                 var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'), params);
                 this.getListData()
+                this.checkStudentListSubmitted()
                 Swal.fire({
                     position: 'top-center',
                     icon: 'success',
