@@ -166,7 +166,7 @@
                             </td>
                             <td>
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                    <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                 </span>
                                 <br />
 
