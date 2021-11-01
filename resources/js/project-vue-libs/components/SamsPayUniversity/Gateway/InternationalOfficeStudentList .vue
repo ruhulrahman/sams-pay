@@ -102,21 +102,21 @@
                         <tr>
                             <th></th>
                             <th>#</th>
-                            <th>Student Details</th>
-                            <th style="width: 5px;">COURSE Details</th>
+                            <th width="25%">Student Details</th>
+                            <th>COURSE Details</th>
                             
                             <th class="text-right">Fees/Comm</th>  
                             <th>Agent</th>
                             <th>Student</th> 
                             <!-- <th>V.Status</th>  -->
                             <th>IO.Status</th>
-                            <th>
+                            <!-- <th>
                                 <div class="custom-control custom-checkbox">
                                     <input class="custom-control-input" type="checkbox" id="check-all-bulk-student" v-model="form.student_approval_status.checked_all" v-on:change="check_all_student_approval_status(true)">
                                     <label class="custom-control-label" for="check-all-bulk-student"></label>
                                 </div>
-                                <!-- <input type="checkbox" v-model="selectAll"> -->
-                            </th>
+                                <input type="checkbox" v-model="selectAll">
+                            </th> -->
                             <th>Actions</th>
                             <th></th>
                         </tr>
@@ -127,7 +127,7 @@
                                 <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
                             </td>
                             <td v-html="index + pagination.slOffset"></td>
-                            <td>
+                            <td width="25%">
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
@@ -177,7 +177,7 @@
                             </td>
                             <td>
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commissionable_tuition_fee)"> <span v-if="integer(item.scholarship) > 0"> ★ </span></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission) +' &#9733; ' + integer(item.commission_percentage)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission) +' &#9733; ' + integer(item.commission_percentage)+'%'"></small><br>
                             </td>
                             <td>
 
@@ -209,7 +209,7 @@
                                         </b-dropdown-item>
                                 </b-dropdown>
                             </td>
-                            <td>
+                            <!-- <td>
                                 <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
                                     <div v-if="item.approval_status">
                                         <span v-html="item.approval_status.name" :class="'badge badge-pill badge-light-' + item.approval_status.color"></span>
@@ -219,8 +219,8 @@
                                         <label class="custom-control-label" :for="'agent-student-checkbox-' + item.id"></label>
                                     </div>
                                 </div>
-                                <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
-                            </td>
+                                <input type="checkbox" v-model="selected" :value="item.id" number>
+                            </td> -->
                             <td class="text-center">
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon v-on:click="showAgentStudentActiviyLog()" v-tooltip="'Acitivity log'"></list-icon>
