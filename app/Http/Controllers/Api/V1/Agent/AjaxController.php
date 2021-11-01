@@ -685,6 +685,29 @@ class AjaxController extends Controller
 				'student_list_requests'=>$student_list_requests
 			]);
 
+		}elseif($name=="get_student_list_req_comments"){
+
+			$comments=model('StudentListRequestComment')::with(
+				'added_by'
+			)->where([
+				'list_request_id'=>$req->list_request_id
+			])->latest()->get()->toArray();
+
+			foreach($comments as $key=>$row){
+
+				$created_at=$row['created_at'];
+
+				$comments[$key]['created_at']=$carbon->parse(
+					$created_at
+				)->diffForHumans();
+
+				$comments[$key]['created_at_date']=dDate($created_at);
+
+			}
+
+			return res_msg('List request related comments.', 200, [
+				'list_req_comments'=>$comments
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1807,6 +1830,60 @@ class AjaxController extends Controller
 			);
 
 			return res_msg('List request submitted successfully.');
+
+		}elseif($name=="save_student_list_req_comment"){
+
+			$v=Validator::make($req->all(), [
+				'list_request_id'=>'required',
+				'comment' => 'required'
+			]);
+
+			if($v->fails()){
+				$errors = $v->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$as_list_req=model('StudentListRequest')::find($req->list_request_id);
+
+			$comment=model('StudentListRequestComment')::create([
+				'list_request_id'=>$req->list_request_id,
+				'comment'=>$req->comment,
+				'creator_id'=>$auth_user->id
+			]);
+
+			$uni_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>cn($as_list_req, 'agent_student_list.intake.uni_id', NULL)
+			])->get();
+
+			\Notification::send(
+				$uni_users,
+				new \App\Notifications\StudentListReqComment($comment)
+			);
+
+			return res_msg('Student list request comment submitted successfully!.');
+
+		}elseif($name=="update_list_req_status"){
+
+			$v=Validator::make($req->all(), [
+				'id' => 'required|exists:student_list_requests',
+				'status' => 'required|string|in:Open,Closed'
+			]);
+
+			if($v->fails()) {
+
+				$errors = $v->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+
+			}
+
+			$comment=model('StudentListRequest')::where([
+				'id'=>$req->id
+			])->update([
+				'status'=>$req->status
+			]);
+
+			return res_msg('Student list request status updated.');
 
 		}
 
