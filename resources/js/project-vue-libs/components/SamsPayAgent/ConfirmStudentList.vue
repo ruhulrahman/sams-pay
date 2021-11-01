@@ -27,7 +27,7 @@
             <div class="card-body p-0">
                 <div class="row p-2">
                     <div class="col-md-6">
-                        <h3>Confirm Student List</h3>
+                        <h3>Confirmed Student List</h3>
                     </div>
                     <!-- <div class="col-md-6 text-right">
 

@@ -47,13 +47,13 @@
                                 <th class="text-center">List Code</th>
                                 <th class="text-center">Student</th>
                                 <th class="text-center">Dispute</th>
-                                <th class="text-center">Confirm</th>
+                                <th class="text-center">Confirmed</th>
                                 <!-- <th class="text-center">Submitted</th>
                                 <th class="text-center">Verified</th>
                                 <th class="text-center">Unverified</th> -->
                                 <!-- <th>Tution Fees</th>
                                 <th>Commission</th> -->
-                                <th>Submission Deadline</th>
+                                <th class="text-center">Submission Deadline</th>
                                 <th class="text-center">Projected Commission</th>
                                 <th class="text-center">University Status</th>
                                 <th>Action</th>
@@ -72,14 +72,16 @@
                                 <td class="text-center" v-html="item.student"></td>
                                 <td class="text-center">-</td>
                                 <td class="text-center">
-                                    <span @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count"></span>                                    
+                                    <span v-if="item.as_confirm_count" @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count">
+                                    </span>
+                                    <span v-else>-</span>                                   
                                 </td>
                                 <!-- <td class="text-center" v-html="item.submitted_students"></td>
                                 <td class="text-center" v-html="item.verified_students"></td>
                                 <td class="text-center" v-html="item.unverified_students"></td> -->
                                 <!-- <td v-html="item.tuition_fees"></td>
                                 <td v-html="item.commission"></td> -->
-                                <td>
+                                <td class="text-center">
                                     <span v-html="dDate(item.start)"></span><br>
                                     <span v-html="dDate(item.deadline)"></span>
                                 </td>
