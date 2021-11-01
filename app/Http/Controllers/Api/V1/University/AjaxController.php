@@ -1315,6 +1315,8 @@ class AjaxController extends Controller{
 				'list_id' => $req->list_id,
 			]);
 
+			$as_list=model('AgentStudentList')::find($req->list_id);
+
 			$ss_counter['io_total']=(clone $qb)->count();
 
 			$io_status = get_status('student_io_status_completed');
@@ -1323,9 +1325,13 @@ class AjaxController extends Controller{
 				'io_status'=>$io_status->id
 			])->count();
 
-			$ss_counter['fo_total']=(clone $qb)->where([
-				'io_status'=>$io_status->id
-			])->count();
+			if($as_list->io_status==$io_status->id){
+
+				$ss_counter['fo_total']=(clone $qb)->where([
+					'io_status'=>$io_status->id
+				])->count();
+
+			}
 
 			$fo_status = get_status('student_fo_status_completed');
 
@@ -1333,9 +1339,13 @@ class AjaxController extends Controller{
 				'finance_office_status'=>$fo_status->id
 			])->count();
 
-			$ss_counter['confirmed_total']=(clone $qb)->where([
-				'finance_office_status'=>$fo_status->id
-			])->count();
+			if($as_list->fo_status==$fo_status->id){
+
+				$ss_counter['confirmed_total']=(clone $qb)->where([
+					'finance_office_status'=>$fo_status->id
+				])->count();
+
+			}
 
 			return res_msg('Gateway status wise stidents', 200, [
 				'ss_counter'=>$ss_counter
@@ -3526,13 +3536,13 @@ class AjaxController extends Controller{
 				'message'=>$req->message
 			]);
 
-			$uni_users=model('User')::where([
+			$agent_users=model('User')::where([
 				'active'=>1,
-				'institute_id'=>$auth_user->institute_id
+				'institute_id'=>$as_list->agent_company_id
 			])->get();
 
 			\Notification::send(
-				$uni_users,
+				$agent_users,
 				new \App\Notifications\StudentListRequest($comment)
 			);
 

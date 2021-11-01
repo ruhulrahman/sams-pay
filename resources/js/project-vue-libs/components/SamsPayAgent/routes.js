@@ -12,6 +12,7 @@ import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 import UnassignedStudents from './UnassignedStudents.vue';
 import ChangePassword from './ChangePassword.vue';
+import ConfirmStudentList from './ConfirmStudentList.vue';
 
 export default [
     {
@@ -72,5 +73,10 @@ export default [
       path: '/change-password',
       component: ChangePassword,
       name: 'ChangePassword'
-    }
+    },
+    {
+      path: '/student-list/:list_id/:intake_id',
+      component: ConfirmStudentList,
+      name: 'ConfirmStudentList'
+    },
 ]

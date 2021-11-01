@@ -20,7 +20,23 @@
             </div>
         </div>
 
-        <div v-if="is_intake_within_deadline()" class="card wait_me_list_data">
+        <div v-show="is_intake_before_start_date()" class="card wait_me_list_data mb-1">
+            <div class="card-body p-0">
+                <div class="alert alert-warning text-center m-1 p-1" role="alert">
+                    Agents will be able to submit students from <span v-html="dDate(info.intake.start_date)"></span>.
+                </div>
+            </div>
+        </div>
+
+        <div v-show="is_intake_after_end_date()" class="card wait_me_list_data mb-1">
+            <div class="card-body p-0">
+                <div class="alert alert-warning text-center m-1 p-1" role="alert">
+                    The deadline for this intake was <span v-html="dDate(info.intake.end_date)"></span>. If you submit list now, University may assess this list and can decide based on their policy whether to accept or reject this list.
+                </div>
+            </div>
+        </div>
+
+        <div v-if="!is_intake_before_start_date()" class="card wait_me_list_data">
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
@@ -243,14 +259,6 @@
                         @input="searchData"
                         >
                     </b-pagination>
-                </div>
-            </div>
-        </div>
-
-        <div v-else class="card wait_me_list_data">
-            <div class="card-body p-0">
-                <div class="alert alert-warning text-center m-1 p-1" role="alert">
-                    Agents will be able to submit students from <span v-html="dDate(info.intake.start_date)"></span>.
                 </div>
             </div>
         </div>
@@ -559,6 +567,38 @@ export default{
                 }else return false;
 
             }else return true;
+
+        },
+        is_intake_before_start_date: function(){
+
+            var intake=this.info.intake;
+            var today=moment();
+
+            if(intake.start_date){
+
+                var start_date=moment(intake.start_date);
+
+                if(today.isBefore(start_date)){
+                    return true;
+                }else return false;
+
+            }else return false;
+
+        },
+        is_intake_after_end_date: function(){
+
+            var intake=this.info.intake;
+            var today=moment();
+
+            if(intake.end_date){
+
+                var end_date=moment(intake.end_date);
+
+                if(today.isAfter(end_date)){
+                    return true;
+                }else return false;
+
+            }else return false;
 
         },
         open_list_request_form: function(agent_student_list){
