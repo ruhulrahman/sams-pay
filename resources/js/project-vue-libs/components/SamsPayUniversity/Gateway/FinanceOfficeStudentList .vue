@@ -111,7 +111,7 @@
                         <tr>
                             <th></th>
                             <th>#</th>
-                            <th>Student Details</th>
+                            <th width="25%">Student Details</th>
                             <th>COURSE Details</th>
                             <th>Paid/Fees  </th>
                             <th>Payment</th>  
@@ -176,7 +176,7 @@
                             </td>
                             <td>
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()+'%'"></small><br>
                             </td>
                             <td>
                                 <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
@@ -193,10 +193,6 @@
                                         </b-dropdown-item>
                                 </b-dropdown>
                             </td>
-                            <!-- <td>
-                                <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
-                                <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
-                            </td> -->
                             <td>
                                 <span class="text-truncate align-middle"><span class="badge badge-light-success" style="font-size:11px;">Approved</span></span>
                             </td>

@@ -1055,6 +1055,7 @@ class AjaxController extends Controller{
 				$student_list_requests[$key]['created_at']=$carbon->parse(
 					$row['created_at']
 				)->diffForHumans();
+				$student_list_requests[$key]['change_status']=FALSE;
 			}
 
 			return res_msg('Student list requests', 200, [
@@ -1314,6 +1315,8 @@ class AjaxController extends Controller{
 				'list_id' => $req->list_id,
 			]);
 
+			$as_list=model('AgentStudentList')::find($req->list_id);
+
 			$ss_counter['io_total']=(clone $qb)->count();
 
 			$io_status = get_status('student_io_status_completed');
@@ -1322,9 +1325,13 @@ class AjaxController extends Controller{
 				'io_status'=>$io_status->id
 			])->count();
 
-			$ss_counter['fo_total']=(clone $qb)->where([
-				'io_status'=>$io_status->id
-			])->count();
+			if($as_list->io_status==$io_status->id){
+
+				$ss_counter['fo_total']=(clone $qb)->where([
+					'io_status'=>$io_status->id
+				])->count();
+
+			}
 
 			$fo_status = get_status('student_fo_status_completed');
 
@@ -1332,9 +1339,13 @@ class AjaxController extends Controller{
 				'finance_office_status'=>$fo_status->id
 			])->count();
 
-			$ss_counter['confirmed_total']=(clone $qb)->where([
-				'finance_office_status'=>$fo_status->id
-			])->count();
+			if($as_list->fo_status==$fo_status->id){
+
+				$ss_counter['confirmed_total']=(clone $qb)->where([
+					'finance_office_status'=>$fo_status->id
+				])->count();
+
+			}
 
 			return res_msg('Gateway status wise stidents', 200, [
 				'ss_counter'=>$ss_counter
@@ -3525,13 +3536,13 @@ class AjaxController extends Controller{
 				'message'=>$req->message
 			]);
 
-			$uni_users=model('User')::where([
+			$agent_users=model('User')::where([
 				'active'=>1,
-				'institute_id'=>$auth_user->institute_id
+				'institute_id'=>$as_list->agent_company_id
 			])->get();
 
 			\Notification::send(
-				$uni_users,
+				$agent_users,
 				new \App\Notifications\StudentListRequest($comment)
 			);
 
@@ -3997,6 +4008,37 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('FO status updated successfully!');
+
+		}elseif($name=="update_list_req_status"){
+
+			$v=Validator::make($req->all(), [
+				'id' => 'required|exists:student_list_requests',
+				'status' => 'required|string|in:Open,Closed'
+			]);
+
+			if($v->fails()) {
+
+				$errors = $v->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$comment=model('StudentListRequest')::where([
+				'id'=>$req->id
+			])->update([
+				'status'=>$req->status
+			]);
+
+			/* $uni_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>$auth_user->institute_id
+			])->get();
+
+			\Notification::send(
+				$uni_users,
+				new \App\Notifications\StudentListRequest($comment)
+			); */
+
+			return res_msg('Student list request status updated.');
 
 		}
 
