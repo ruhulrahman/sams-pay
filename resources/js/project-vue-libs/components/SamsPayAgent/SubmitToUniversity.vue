@@ -66,7 +66,7 @@
                                     <span  @click="gotoIntakeWiseStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span>
                                 </td>
                                 <td class="text-center">
-                                    <span v-if="item.student_submitted_at" class="badge badge-pill badge-light-success" v-html="item.student_list_code"></span>
+                                    <span v-if="item.student_list_code" class="badge badge-pill badge-light-success" v-html="item.student_list_code"></span>
                                     <span v-else>-</span>
                                 </td>
                                 <td class="text-center" v-html="item.student"></td>

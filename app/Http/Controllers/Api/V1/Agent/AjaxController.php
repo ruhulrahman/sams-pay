@@ -1429,6 +1429,7 @@ class AjaxController extends Controller
 				->whereNotNull('intake_id')
 				->update([
 					'submission_status_id' => $agentStudentSubmissionStatus->id,
+					'submission_status_id' => $agentStudentSubmissionStatus->id,
 					'added_by' => $auth_user->id,
 					'updated_at' => $carbon->now(),
 					'list_id'=>$as_list->id
