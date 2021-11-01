@@ -1428,12 +1428,14 @@ class AjaxController extends Controller
 				$as_list=model('AgentStudentList')::firstOrCreate([
 					'intake_id'=> $req->intake_id,
 					'agent_company_id'=> $auth_user->institute_id,
-					'submitted_at' => $carbon->now(),
 				], [
 					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $req->intake_id),
 					'added_by'=>$auth_user->id,
 					'created_at'=>now()->toDateString()
 				]);
+
+				$as_list->submitted_at = $carbon->now();
+				$as_list->save();
 
 				DB::table('agent_students')->where([
 					'agent_company_id' => $agent_company->id,
