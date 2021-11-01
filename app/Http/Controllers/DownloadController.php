@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\Agent\AgentStudentExport;
 use App\Exports\University\IntakeWiseAgentExport;
+use App\Exports\University\InternationalOfficeStudentExport;
 
 use Illuminate\Http\Request;
 
@@ -75,7 +76,7 @@ class DownloadController extends Controller{
 			$studentList=$query->get();
             return Excel::download(new AgentStudentExport($studentList), 'students.xls');
 
-        }elseif($name ="intake_wise_agent_list"){
+        }elseif($name =="intake_wise_agent_list"){
             if(empty($args[0]) && empty($args[1])){
                 abort(404);
             }
@@ -155,6 +156,77 @@ class DownloadController extends Controller{
 	        }
 
             return Excel::download(new IntakeWiseAgentExport($result), 'agents.xlsx');
+
+        }elseif($name =="international_office_student_list"){
+            if(empty($args[0]) && empty($args[1])){
+                abort(404);
+            }
+
+
+			$list_code_info=model('AgentStudentList')::where(
+				'id', $args[0]
+			)->first();
+
+			if(empty($list_code_info)){
+				abort(404);
+			}
+
+
+	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data','related_tagged_status','related_student_enrollment_status','related_io_status')->where([
+	            'agent_company_id' => $list_code_info->agent_company_id,
+	            'list_id' => $args[0],
+			])->orderBy(
+	            'id', 'DESC'
+	        )->get();
+
+	        $result=[];
+
+	        foreach($qb as $row){
+
+				$student=[];
+				$student['id']= $row->id;
+				$student['student_name']= $row->first_name.' '.$row->last_name;
+				$student['first_name']= $row->first_name;
+				$student['last_name']= $row->last_name;
+				$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+				$student['dob'] = $row->dob;
+				$student['country_id']=$row->country_id;
+				$student['student_code'] = $row->student_no;
+				$student['student_funding_source']=$row->funding_source;
+				$student['subject']=$row->subject;
+				$student['tuition_fee']=$row->tuition_fee;
+				$student['scholarship']=$row->scholarship;
+				$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
+				$student['commission_percentage']=$row->commission_percentage;
+				$student['commission']=$row->commission;
+				$student['approval_status']=$row->approval_status;
+				$student['course_level']=$row->course_level_data;
+				$student['course_level_id']=$row->course_level_id;
+				$student['agent_company']=$row->agent_company;
+				$student['tuition_fee']=$row->tuition_fee;
+				$student['progression']=$row->progression;
+				$student['commission_type_id']=$row->commission_type_id;
+				$student['submission_status_id']=$row->submission_status_id;
+				$student['uni_approval_status_id']=$row->uni_approval_status_id;
+				$student['agent_tagged_status']=$row->agent_tagged_status;
+				$student['student_enrollment_status']=$row->student_enrollment_status;
+				$student['io_status']=$row->io_status;
+				$student['payment_status']=$row->payment_status;
+				$student['finance_office_status']=$row->finance_office_status;
+				$student['verified_at']=$row->verified_at;
+				$student['student_date']=$row->student_date;
+				$student['student_reason']=$row->student_reason;
+				$student['uni_ref_no']=$row->uni_ref_no;
+				$student['intake_id']=$row->intake_id;
+				$student['list_id']=$row->list_id;
+				$student['related_tagged_status']=$row->related_tagged_status;
+				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
+				$student['related_io_status']=$row->related_io_status;
+	            array_push($result, $student);
+
+	        }
+
+            return Excel::download(new InternationalOfficeStudentExport($result), 'international_office_student_list.xlsx');
 
         }
         

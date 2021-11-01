@@ -61,7 +61,7 @@
                         
                 </div>
                 <div class="col-md-10" style="">
-                    <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
+                    <a   download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
                     
                     <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button>
                     
@@ -424,7 +424,7 @@ import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
 import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
-
+import Hashids from 'hashids';
 export default{
     name: 'InternationalOfficeStudentList',
     // props: ['list_id'],
@@ -485,7 +485,8 @@ export default{
             info:{
                 intake:{
                     name: ''
-                }
+                },
+                download_url:'#',
             },
             ioStatuses:[],
             enroll_statuses:[],
@@ -767,7 +768,8 @@ export default{
                     return Object.assign({}, item)
                 });
                 // console.log('this.agentStudentListData', this.agentStudentListData)
-                this.paginationData(res)
+                this.paginationData(res);
+                this.gen_download_url();
                 // console.log('listData', this.listData)
 
             } catch (err) {
@@ -1211,6 +1213,13 @@ export default{
             }
 
         },
+        gen_download_url: function () {
+            var ref=this;
+            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var institute_id = ref.store_auth_user.institute_id;
+            ref.info.download_url = ref.url('download/international_office_student_list/'+hash_ids.encode(this.list_id, institute_id));
+
+        },
     },
     computed: {
         store_countries: function(){
@@ -1247,6 +1256,9 @@ export default{
         },
         commission_calculate: function () {
             return this.commissionable_tuition_fee_calculate * (parseFloat(this.editItem.commission_percentage) / 100)
+        },
+        store_auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
         }
     },
     created: function(){
@@ -1254,6 +1266,7 @@ export default{
         this.getIOStatuses();
         this.getEnrollStatuses();
         this.getStudentIOstatuses();
+        this.gen_download_url();
     },
     mounted: async function() {
         feather.replace();
