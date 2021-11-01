@@ -291,10 +291,71 @@
                                 </div>
                             </div>
                         </div>
-
-
                     </b-tab>
-                    <!-- <b-tab title="COMMS"><p>Coming Soon..</p></b-tab> -->
+                    <b-tab title="COMMS">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label for="selectDefault">Select a Channel</label>
+                                            <select class="form-control mb-1">
+                                                <option selected="">Choose One</option>
+                                                <option value="1">Email</option>
+                                                <option value="2">Facebook</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label for="selectDefault">Type</label>
+                                            <select class="form-control mb-1">
+                                                <option selected="">Choose One</option>
+                                                <option value="1">Incoming</option>
+                                                <option value="2">Outgoing</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label for="selectDefault">Purpose</label>
+                                            <select class="form-control mb-1">
+                                                <option selected="">Choose One</option>
+                                                <option value="1">Acknowledge</option>
+                                                <option value="2">Additional Documents</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label for="basicInput">Remarks</label>
+                                            <textarea  class="form-control" id="basicInput" placeholder="Enter Remarks"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 p-0">
+                                    <button type="reset" class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right">Save</button>
+                                    <button type="reset" class="btn btn-outline-secondary waves-effect float-right mr-2">Reset</button>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group row">
+                                    <div class="col-sm-12">
+                                       <div class="media align-items-center">
+
+                                            <div class="avatar bg-light-danger  mr-50">
+                                                <div class="avatar-content">SR</div>
+                                            </div>
+                                            <div class="media-body">
+                                                <h6 class="mb-0">Shah Rakibur <small>01 Nov 2021 20:00:pm</small></h6>
+                                                <p class="mb-0">Hi</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </b-tab>
                 </b-tabs>
             </div>
         </div>
