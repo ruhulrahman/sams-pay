@@ -1,10 +1,9 @@
 <template>
     <div>            
         <sidebar-form
-            id="agent_stugent_list_activity_log"
-            :show_sidebar="flag.show_modal_agent_student_list_activity_log"
-            v-on:toggle-sidebar="toggle_modal_agent_student_list_activity_log()"
-            title="Edit Student"
+            id="activity_log"
+            :show_sidebar="flag.activity_log"
+            v-on:toggle-sidebar="show_modal()"
             >
             <div class="mb-1">
                 <h5 class="">
@@ -15,7 +14,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <ul class="timeline agent_agreement_history mt-2">
-                            <li class="timeline-item" v-for="(aslLog, aslLogIndex) in agentStudentListActivitylog" :key="aslLogIndex">
+                            <li class="timeline-item" v-for="(aslLog, aslLogIndex) in log_data" :key="aslLogIndex">
                                 <span class="timeline-point timeline-point-indicator"></span>
                                 <div class="timeline-event">
                                     <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
@@ -38,39 +37,39 @@
 
 import feather from 'feather-icons';
 
-import SidebarForm from '../../SidebarForm';
+import SidebarForm from "../../SidebarForm";
 
 export default{
-    name: 'AgentStudentListActivityLog',
+    name: 'ActivityLog',
+    props: ['log_data'],
     components:{
         SidebarForm,
     },
     data:()=>{
         return {
-            agentStudentListActivitylog: [],
             flag: {
-                show_modal_agent_student_list_activity_log: false,
+                activity_log: false,
             }
         };
     },
     methods:{
-        toggle_modal_agent_student_list_activity_log: function(){
-            this.flag.show_modal_agent_student_list_activity_log = !this.flag.show_modal_agent_student_list_activity_log;
+        show_modal: function(){
+            this.flag.activity_log = !this.flag.activity_log;
         },
-        showAgentStudentListActiviyLog: async function () {
+        // showAgentStudentListActiviyLog: async function () {
             
-            this.toggle_modal_agent_student_list_activity_log()
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
-                this.agentStudentListActivitylog = res.data.data
+        //     this.toggle_modal_agent_student_list_activity_log()
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     try {
+        //         var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
+        //         this.agentStudentListActivitylog = res.data.data
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
+        //     } catch (err) {
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }
 
-        },
+        // },
     },
     computed: {
     },
