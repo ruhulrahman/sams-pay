@@ -495,6 +495,7 @@ export default{
                 const params = Object.assign({}, this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/check_student_list_submitted'), params);
                 ref.studentListItem = res.data.data
+                this.checkStudentListSubmitted()
             } catch (err) {
                 // ref.alert(ref.err_msg(err), 'error');
             }
