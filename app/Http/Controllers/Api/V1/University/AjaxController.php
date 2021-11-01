@@ -3719,11 +3719,23 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$as_list_req=model('StudentListRequest')::find($req->list_request_id);
+
 			$comment=model('StudentListRequestComment')::create([
 				'list_request_id'=>$req->list_request_id,
 				'comment'=>$req->comment,
 				'creator_id'=>$auth_user->id
 			]);
+
+			$agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>cn($as_list_req, 'agent_student_list.agent_company_id', NULL)
+			])->get();
+
+			\Notification::send(
+				$agent_users,
+				new \App\Notifications\StudentListReqComment($comment)
+			);
 
 			return res_msg('Student list request comment submitted successfully!.');
 
