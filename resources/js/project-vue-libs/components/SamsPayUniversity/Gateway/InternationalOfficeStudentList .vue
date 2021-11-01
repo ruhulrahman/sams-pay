@@ -78,7 +78,7 @@
                         Send to Finance Office
                     </button>
 
-                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
+                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a request'" v-on:click="open_list_requests(agentListInfo)">
                         <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                         <i class="fa fa-comments-o" style="font-size: 18px"></i>
                     </span>

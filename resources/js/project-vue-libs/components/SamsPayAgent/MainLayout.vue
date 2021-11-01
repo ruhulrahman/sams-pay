@@ -50,88 +50,54 @@
                         <ul class="search-list search-list-main"></ul>
                     </div>
                 </li> -->
-                <!-- <li class="nav-item dropdown dropdown-notification mr-25"><a class="nav-link" href="javascript:void(0);" data-toggle="dropdown"><i class="ficon" data-feather="bell"></i><span class="badge badge-pill badge-danger badge-up">5</span></a>
-                    <ul class="dropdown-menu dropdown-menu-media dropdown-menu-right">
+                <li class="nav-item dropdown dropdown-notification mr-25" :class="flag.show_bell_notifications?'show':''" v-click-outside="close_bell_notifications">
+                    <a class="nav-link" href="javascript:void(0);" data-toggle="dropdown" v-on:click="toggle_bell_notifications()">
+                        <i class="ficon" data-feather="bell"></i>
+                        <span class="badge badge-pill badge-danger badge-up" v-if="list.bell_notifications.length" v-html="list.bell_notifications.length"></span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-media dropdown-menu-right" :class="flag.show_bell_notifications?'show':''">
                         <li class="dropdown-menu-header">
                             <div class="dropdown-header d-flex">
                                 <h4 class="notification-title mb-0 mr-auto">Notifications</h4>
-                                <div class="badge badge-pill badge-light-primary">6 New</div>
+                                <div class="badge badge-pill badge-light-primary" v-if="list.bell_notifications.length">
+                                    <span v-html="list.bell_notifications.length"></span> New
+                                </div>
                             </div>
                         </li>
-                        <li class="scrollable-container media-list"><a class="d-flex" href="javascript:void(0)">
+                        <li class="scrollable-container media-list" v-if="list.bell_notifications.length">
+                            <a class="d-flex" href="javascript:void(0)" v-for="row in list.bell_notifications" :key="row.id">
                                 <div class="media d-flex align-items-start">
                                     <div class="media-left">
-                                        <div class="avatar"><img src="app-assets/images/portrait/small/avatar-s-15.jpg" alt="avatar" width="32" height="32"></div>
-                                    </div>
-                                    <div class="media-body">
-                                        <p class="media-heading"><span class="font-weight-bolder">Congratulation Sam 🎉</span>winner!</p><small class="notification-text"> Won the monthly best seller badge.</small>
-                                    </div>
-                                </div>
-                            </a><a class="d-flex" href="javascript:void(0)">
-                                <div class="media d-flex align-items-start">
-                                    <div class="media-left">
-                                        <div class="avatar"><img src="app-assets/images/portrait/small/avatar-s-3.jpg" alt="avatar" width="32" height="32"></div>
-                                    </div>
-                                    <div class="media-body">
-                                        <p class="media-heading"><span class="font-weight-bolder">New message</span>&nbsp;received</p><small class="notification-text"> You have 10 unread messages</small>
-                                    </div>
-                                </div>
-                            </a><a class="d-flex" href="javascript:void(0)">
-                                <div class="media d-flex align-items-start">
-                                    <div class="media-left">
-                                        <div class="avatar bg-light-danger">
-                                            <div class="avatar-content">MD</div>
+                                        <div class="avatar bg-light-primary">
+                                            <div class="avatar-content" v-html="avatarText(row.creator)"></div>
                                         </div>
                                     </div>
                                     <div class="media-body">
-                                        <p class="media-heading"><span class="font-weight-bolder">Revised Order 👋</span>&nbsp;checkout</p><small class="notification-text"> MD Inc. order updated</small>
-                                    </div>
-                                </div>
-                            </a>
-                            <div class="media d-flex align-items-center">
-                                <h6 class="font-weight-bolder mr-auto mb-0">System Notifications</h6>
-                                <div class="custom-control custom-control-primary custom-switch">
-                                    <input class="custom-control-input" id="systemNotification" type="checkbox" checked="">
-                                    <label class="custom-control-label" for="systemNotification"></label>
-                                </div>
-                            </div><a class="d-flex" href="javascript:void(0)">
-                                <div class="media d-flex align-items-start">
-                                    <div class="media-left">
-                                        <div class="avatar bg-light-danger">
-                                            <div class="avatar-content"><i class="avatar-icon" data-feather="x"></i></div>
-                                        </div>
-                                    </div>
-                                    <div class="media-body">
-                                        <p class="media-heading"><span class="font-weight-bolder">Server down</span>&nbsp;registered</p><small class="notification-text"> USA Server is down due to hight CPU usage</small>
-                                    </div>
-                                </div>
-                            </a><a class="d-flex" href="javascript:void(0)">
-                                <div class="media d-flex align-items-start">
-                                    <div class="media-left">
-                                        <div class="avatar bg-light-success">
-                                            <div class="avatar-content"><i class="avatar-icon" data-feather="check"></i></div>
-                                        </div>
-                                    </div>
-                                    <div class="media-body">
-                                        <p class="media-heading"><span class="font-weight-bolder">Sales report</span>&nbsp;generated</p><small class="notification-text"> Last month sales report generated</small>
-                                    </div>
-                                </div>
-                            </a><a class="d-flex" href="javascript:void(0)">
-                                <div class="media d-flex align-items-start">
-                                    <div class="media-left">
-                                        <div class="avatar bg-light-warning">
-                                            <div class="avatar-content"><i class="avatar-icon" data-feather="alert-triangle"></i></div>
-                                        </div>
-                                    </div>
-                                    <div class="media-body">
-                                        <p class="media-heading"><span class="font-weight-bolder">High memory</span>&nbsp;usage</p><small class="notification-text"> BLR Server using high memory</small>
+                                        <p class="media-heading">
+                                            <span class="font-weight-bolder" v-html="row.subject+': '"></span>
+                                            <span v-html="row.msg"></span>
+                                        </p>
+                                        <small class="notification-text">
+                                            <i class="fa fa-user-o mr-25" aria-hidden="true"></i>
+                                            <span v-html="row.creator"></span>
+                                            <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
+                                            <span v-html="dDate(row.created_at)"></span>
+                                            &bull;
+                                            <span v-html="dDate(row.created_at, 'hh:mm A')"></span>
+                                        </small>
                                     </div>
                                 </div>
                             </a>
                         </li>
-                        <li class="dropdown-menu-footer"><a class="btn btn-primary btn-block" href="javascript:void(0)">Read all notifications</a></li>
+                        <li v-show="!list.bell_notifications.length" class="dropdown-menu-footer text-center">
+                            <strong>
+                                <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
+                                Found no notification.
+                            </strong>
+                        </li>
+                        <!-- <li class="dropdown-menu-footer"><a class="btn btn-primary btn-block" href="javascript:void(0)">Read all notifications</a></li> -->
                     </ul>
-                </li> -->
+                </li>
                 <li class="nav-item dropdown dropdown-user" :class="flag.acc_dropdown?'show':''">
                     <a class="nav-link dropdown-toggle dropdown-user-link" id="dropdown-user" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" v-on:click="acc_dropdown()">
 
@@ -413,15 +379,18 @@ export default{
                         ]
                     } */
 
-                ]
+                ],
+                bell_notifications:[]
             },
             flag:{
-                acc_dropdown: false
+                acc_dropdown: false,
+                show_bell_notifications: false
             }
         };
     },
     created: function(){
         this.setup_urls();
+        this.get_bell_notifications();
     },
     methods:{
         acc_dropdown: function(){
@@ -470,6 +439,32 @@ export default{
 
             return classes;
 
+        },
+        toggle_bell_notifications: function(){
+
+            this.flag.show_bell_notifications=!this.flag.show_bell_notifications;
+
+            if(this.flag.show_bell_notifications){
+                this.get_bell_notifications();
+            }
+
+        },
+        get_bell_notifications: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/get_bell_notifications');
+
+            try {
+                var res=await jq.get(url);
+                ref.list.bell_notifications=res.data.bell_notifications;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        close_bell_notifications: function(){
+            this.flag.show_bell_notifications=false;
         }
     },
     computed:{

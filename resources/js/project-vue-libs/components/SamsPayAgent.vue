@@ -10,6 +10,7 @@ import VueRouter from 'vue-router';
 import Vuex from 'vuex';
 import Routes from './SamsPayAgent/routes.js';
 import $ from 'jquery';
+import vClickOutside from 'v-click-outside';
 
 //import AppJs from '../src/custom/vuexy/app.js';
 //import AppMenuJs from '../src/custom/vuexy/app-menu.js';
@@ -31,6 +32,7 @@ window.addEventListener('resize', function () {
 
 Vue.use(VueRouter);
 Vue.use(Vuex);
+Vue.use(vClickOutside);
 
 const store=new Vuex.Store({
   state:{
