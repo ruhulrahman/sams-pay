@@ -47,6 +47,7 @@
                                 <th class="text-center">List Code</th>
                                 <th class="text-center">Student</th>
                                 <th class="text-center">Dispute</th>
+                                <th class="text-center">Confirm</th>
                                 <!-- <th class="text-center">Submitted</th>
                                 <th class="text-center">Verified</th>
                                 <th class="text-center">Unverified</th> -->
@@ -70,6 +71,9 @@
                                 </td>
                                 <td class="text-center" v-html="item.student"></td>
                                 <td class="text-center">-</td>
+                                <td class="text-center">
+                                    <span @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count"></span>                                    
+                                </td>
                                 <!-- <td class="text-center" v-html="item.submitted_students"></td>
                                 <td class="text-center" v-html="item.verified_students"></td>
                                 <td class="text-center" v-html="item.unverified_students"></td> -->
@@ -309,6 +313,11 @@ export default {
         },
         gotoIntakeWiseStudentListPage: function (item) {
             this.$router.push({ name: 'StudentListByIntake', params: { id: this.hash_id(item.id) } })
+        },
+        gotoConfirmStudentListPage: function (item) {
+            if (item.as_confirm_count > 0) {
+                this.$router.push({ name: 'ConfirmStudentList', params: { list_id: this.hash_id(item.asl_completed_list_id), intake_id: this.hash_id(item.id) } })
+            }
         },
         toggle_list_comment_form: async function(){
 
