@@ -223,7 +223,7 @@
                             </td> -->
                             <td class="text-center">
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
-                                <list-icon v-on:click="open_agent_student_activity_log()" v-tooltip="'Activity log'"></list-icon>
+                                <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
                             </td>
                             <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -456,7 +456,6 @@
 
         <student-list-request ref="student_list_request"/>
 
-        <activity-log :log_data="agentStudentListActivitylog" ref="agent_student_list_activity_log_modal"></activity-log>
         <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
 
     </div>
@@ -564,24 +563,43 @@ export default{
         };
     },
     methods:{
-        open_agent_student_list_activity_log: function () {
-            this.$refs.agent_student_list_activity_log_modal.show_modal()
-        },
-        open_agent_student_activity_log: function () {
-            this.$refs.agent_student_activity_log_modal.show_modal()
-        },
-        showAgentStudentListActiviyLog: async function () {
-            
+        open_agent_student_list_activity_log: async function () {
             var ref=this;
             var jq=ref.jq();
+            this.agentStudentActivitylog = []
+            this.$refs.agent_student_activity_log_modal.show_modal()
+
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
-                this.agentStudentListActivitylog = res.data.data
+                const params = { list_id: this.list_id }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'), params);
+                if (res.data.data.length) {
+                    this.agentStudentActivitylog = res.data.data
+                } else {
+                    this.agentStudentActivitylog = null
+                }
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
+        },
+        open_agent_student_activity_log: async function (item) {
+            var ref=this;
+            var jq=ref.jq();
+            this.agentStudentActivitylog = []
+            this.$refs.agent_student_activity_log_modal.show_modal()
 
+            try {
+                const params = Object.assign({}, item)
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_activity_log_by_model_id'), params);
+                 if (res.data.data.length) {
+                    this.agentStudentActivitylog = res.data.data
+                } else {
+                    this.agentStudentActivitylog = null
+                }
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
         },
         editData: function (item) {
             // console.log(item);
@@ -1262,19 +1280,6 @@ export default{
         toggle_modal_agent_student_activity_log: function(){
             this.flag.show_modal_agent_student_activity_log = !this.flag.show_modal_agent_student_activity_log;
         },
-        showAgentStudentActiviyLog: async function () {
-            
-            // this.toggle_modal_agent_student_activity_log()
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_activity_log'));
-                this.agentStudentActivitylog = res.data.data
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         gen_download_url: function () {
             var ref=this;
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
@@ -1341,8 +1346,8 @@ export default{
                 label: item.name
             }
         });
-        this.showAgentStudentListActiviyLog()
-        this.showAgentStudentActiviyLog()
+        // this.showAgentStudentListActiviyLog()
+        // this.showAgentStudentActiviyLog()
     }
 }
 </script>

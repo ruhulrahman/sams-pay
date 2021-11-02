@@ -1354,7 +1354,10 @@ class AjaxController extends Controller{
 		} else if($name=="get_student_list_activity_log"){
 
 			$activity_log = model('ActivityLog')::with('user')
-												->where('model', 'App\Models\AgentStudentList')
+												->where([
+													'model' => 'App\Models\AgentStudentList',
+													'model_id' => $req->list_id,
+												])
 												->orderBy('id', 'desc')
 												->get();
 
@@ -1362,10 +1365,13 @@ class AjaxController extends Controller{
 				'data' => $activity_log
 			]);
 
-		} else if($name=="get_student_activity_log"){
+		} else if($name=="get_student_activity_log_by_model_id"){
 
 			$activity_log = model('ActivityLog')::with('user')
-												->where('model', 'App\Models\AgentStudent')
+												->where([
+													'model' => 'App\Models\AgentStudent',
+													'model_id' => $req->id,
+												])
 												->orderBy('id', 'desc')
 												->get();
 

@@ -12,8 +12,8 @@
             </div>
             <div class="flex-grow-1 wait_me_edit_form" >
                 <div class="row">
-                    <div class="col-md-12">
-                        <ul class="timeline agent_agreement_history mt-2">
+                    <div class="col-md-12" v-if="log_data != null">
+                        <ul v-if="log_data.length" class="timeline agent_agreement_history mt-2">
                             <li class="timeline-item" v-for="(aslLog, aslLogIndex) in log_data" :key="aslLogIndex">
                                 <span class="timeline-point timeline-point-indicator"></span>
                                 <div class="timeline-event">
@@ -25,6 +25,10 @@
                                 </div>
                             </li>
                         </ul>
+                        <h5 class="text-center" v-else>Loading ....</h5>
+                    </div>
+                    <div class="col-md-12" v-else>
+                        <h5 class="text-center text-warning"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Found No Activity Log</h5>
                     </div>
                 </div>
             </div>
