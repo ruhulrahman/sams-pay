@@ -52,7 +52,7 @@
                     <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-6" style="margin-top: -24px;">
                     <span class="ml-1" v-if="agentListInfo.fo_supervisor">
-                        <treeselect v-model="agentListInfo.fo_status" :options="student_fo_statuses_treeslect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                        <treeselect v-model="agentListInfo.fo_status" @select="fo_status_updated(agentListInfo)" :options="student_fo_statuses_treeslect" placeholder="Select Status" id="io_status" autocomplete="off"/>
                     </span>
                 </div>  
             </div>
@@ -62,7 +62,7 @@
                 </div>
                 <div class="col-md-10">
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
-                    <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button>
+                    <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
                     <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
                 </div> 
             </div> 
