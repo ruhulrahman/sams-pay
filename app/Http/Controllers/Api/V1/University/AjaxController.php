@@ -1401,6 +1401,18 @@ class AjaxController extends Controller{
 				'data' => $activity_log
 			]);
 
+		} elseif($name=="get_users_by_institute"){
+
+			$users = model('User')::where([
+									'user_type' => 'university',
+									'institute_id' => $auth_uni->id,
+									'active' => 1,
+									])->get();
+
+	        return res_msg('User role list', 200, [
+				'list' => $users
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -3967,7 +3979,8 @@ class AjaxController extends Controller{
 			$io_status_working = model('Status')::where('code', 'student_io_status_working')->first();
 
 			$AgentStudentList = model('AgentStudentList')::find($req->id);
-			$AgentStudentList->io_supervisor_id = $req->agent_company['supervisor']['uni_user_id'];
+			// $AgentStudentList->io_supervisor_id = $req->agent_company['supervisor']['uni_user_id'];
+			$AgentStudentList->io_supervisor_id = $req->io_supervisor_id;
 			$AgentStudentList->io_status = $io_status_working->id;
 			$AgentStudentList->io_accepted_at = Carbon::now();
 			$AgentStudentList->update();
@@ -3992,7 +4005,8 @@ class AjaxController extends Controller{
 			$fo_status_working = model('Status')::where('code', 'student_fo_status_working')->first();
 
 			$AgentStudentList = model('AgentStudentList')::find($req->id);
-			$AgentStudentList->fo_supervisor_id = $req->agent_company['supervisor']['uni_user_id'];
+			// $AgentStudentList->fo_supervisor_id = $req->agent_company['supervisor']['uni_user_id'];
+			$AgentStudentList->fo_supervisor_id = $req->fo_supervisor_id;
 			$AgentStudentList->fo_status = $fo_status_working->id;
 			$AgentStudentList->fo_accepted_at = Carbon::now();
 			$AgentStudentList->update();

@@ -30,9 +30,8 @@
                         Agent Name: SAMS Pay
                     </h5> -->
                 </div>
-                <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-2">
-                    <!-- <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span> -->
                     <div class="d-flex">
                         <div class="avatar-wrapper align-center"  v-if="agentListInfo.io_supervisor">
                             <div class="avatar bg-light-primary mr-1">
@@ -48,11 +47,16 @@
                         </div>
                     </div>
                     
-                </div>
-                    <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
-                <div class="col-md-6" style="margin-top: -24px;">
+                </div> -->
+                <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                <!-- <div class="col-md-6" style="margin-top: -24px;">
                     <span class="ml-1" v-if="agentListInfo.io_supervisor"> 
                         <treeselect v-model="agentListInfo.io_status" @select="io_status_updated(agentListInfo)" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                    </span>
+                </div>   -->
+                <div class="col-md-6" style="margin-top: -24px;">
+                    <span class="ml-1"> 
+                        <treeselect v-model="agentListInfo.io_supervisor_id" @select="addIoSupervisor(agentListInfo)" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
                     </span>
                 </div>  
             </div>
@@ -61,7 +65,7 @@
                         
                 </div>
                 <div class="col-md-10" style="">
-                    <a   download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
+                    <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
                     
                     <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
                     
@@ -157,14 +161,14 @@
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
                                         <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
-                                        <smal class="text-truncate align-middle cursor-pointer">
+                                        <small class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                             <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
                                             </small>
                                             <small style="font-size: 11px">
                                                 <span class="" v-html="item.uni_ref_no"></span>
                                             </small>
-                                        </smal>
+                                        </small>
                                     </div>
                                 </div>
                             </td>
@@ -485,7 +489,7 @@ import ActivityLog from '../Partials/ActivityLog.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    // props: ['list_id'],
+    props: ['userTreeselect'],
     components:{
         BPagination,
         BDropdown,
@@ -1399,7 +1403,7 @@ export default{
                 label: item.name
             }
         });
-        // this.showAgentStudentListActiviyLog()
+        // this.getUniversityUsers()
         // this.showAgentStudentActiviyLog()
     }
 }

@@ -30,9 +30,8 @@
                         Agent Name: SAMS Pay
                     </h5> -->
                 </div>
-                <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
                 <div class="col-md-2">
-                    <!-- <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span> -->
                     <div class="d-flex">
                         <div class="avatar-wrapper align-center" v-if="agentListInfo.fo_supervisor">
                             <div class="avatar bg-light-primary mr-1">
@@ -47,14 +46,18 @@
                             </div>
                         </div>
                     </div>
-                    
-                </div>
-                    <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
-                <div class="col-md-6" style="margin-top: -24px;">
+                </div> -->
+                <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                <!-- <div class="col-md-6" style="margin-top: -24px;">
                     <span class="ml-1" v-if="agentListInfo.fo_supervisor">
                         <treeselect v-model="agentListInfo.fo_status" @select="fo_status_updated(agentListInfo)" :options="student_fo_statuses_treeslect" placeholder="Select Status" id="io_status" autocomplete="off"/>
                     </span>
-                </div>  
+                </div> -->
+                <div class="col-md-6" style="margin-top: -24px;">
+                    <span class="ml-1"> 
+                        <treeselect v-model="agentListInfo.fo_supervisor_id" @select="addfoSupervisor(agentListInfo)" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
+                    </span>
+                </div> 
             </div>
                 <div class="col-md-6 d-flex">
                 <div class="col-md-2">
@@ -371,7 +374,7 @@ import ActivityLog from '../Partials/ActivityLog.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    // props: ['list_id'],
+    props: ['userTreeselect'],
     components:{
         BPagination,
         BDropdown,
