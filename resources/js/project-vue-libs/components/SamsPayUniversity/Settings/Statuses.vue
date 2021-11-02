@@ -218,6 +218,15 @@
             <div class="row">
                 <div class="col-12">
                     <div class="form-group">
+                        <label>Serial</label>
+                        <input type="text" v-model="form.status.serial" class="form-control form-control-sm" placeholder="Enter status serial">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-group">
                         <label>Value (Optional)</label>
                         <input type="text" v-model="form.status.value" class="form-control form-control-sm" placeholder="Enter status value">
                     </div>
@@ -253,13 +262,13 @@
                     <div class="d-flex">
 
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="status_group_active_yes" name="status_group_active" :value="true" v-model="form.status_group.active">
-                            <label class="form-check-label" for="status_group_active_yes">Yes</label>
+                            <input class="form-check-input" type="radio" id="status_active_yes" name="status_active" :value="true" v-model="form.status.active">
+                            <label class="form-check-label" for="status_active_yes">Yes</label>
                         </div>
 
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="status_group_active_no" name="status_group_active" :value="false" v-model="form.status_group.active">
-                            <label class="form-check-label" for="status_group_active_no">No</label>
+                            <input class="form-check-input" type="radio" id="status_active_no" name="status_active" :value="false" v-model="form.status.active">
+                            <label class="form-check-label" for="status_active_no">No</label>
                         </div>
                     </div>
                 </div>
@@ -319,6 +328,7 @@ export default {
                     code:'',
                     status_group_id:null,
                     value:'',
+                    serial:'',
                     data:'',
                     active:true
                 },

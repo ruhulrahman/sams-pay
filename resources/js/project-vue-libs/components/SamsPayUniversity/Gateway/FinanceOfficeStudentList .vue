@@ -130,10 +130,14 @@
                             <td v-html="index + pagination.slOffset"></td>
                             <td>
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
-                                    <div class="avatar-wrapper">
+                                    <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
-                                            <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
                                             <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                        </div>
+                                    </div> -->
+                                    <div class="avatar-wrapper">
+                                        <div class="avatar  mr-1" v-tooltip="item.country.name">
+                                            <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                         </div>
                                     </div>
                                     <div class="d-flex flex-column">
@@ -153,12 +157,12 @@
                                         >
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
-                                        <small v-html="dDate(item.student_dob)"></small>
+                                        <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                             <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
                                             </small>★
-                                            <small class="emp_post text-muted" style="font-size: 11px">
+                                            <small style="font-size: 11px">
                                                 <span class="">Sponsored</span>
                                             </small>
                                         </span>
@@ -180,17 +184,17 @@
                             </td>
                             <td>
                                 <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
-                                <b-dropdown size="sm" :text="payment_status_name(item)" variant="outline-info">
+                                <b-dropdown size="sm"  style="min-width: 90px" :text="payment_status_name(item)" :variant="'outline-' + payment_status_color(item)">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_payment_statuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span v-html="dropdown.name"></span>                                            
-                                        </b-dropdown-item>
+                                        <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
+                                    </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
-                                <b-dropdown size="sm" :text="io_status_name(item)" variant="outline-secondary">
+                                <b-dropdown size="sm"  style="min-width: 90px" :text="fo_status_name(item)" :variant="'outline-' + fo_status_color(item)">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span v-html="dropdown.name"></span>                                            
-                                        </b-dropdown-item>
+                                        <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
+                                    </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
@@ -353,7 +357,8 @@
 <script>
 
 import feather from 'feather-icons';
-import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+// import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
 import SidebarForm from '../../SidebarForm';
 import moment from 'moment';
@@ -366,9 +371,9 @@ import ActivityLog from '../Partials/ActivityLog.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['list_id'],
+    // props: ['list_id'],
     components:{
-        BPagination, BAvatar,
+        BPagination,
         BDropdown,
         BDropdownItem,
         SidebarForm,
@@ -857,7 +862,7 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        io_status_name: function(row){
+        fo_status_name: function(row){
 
             var ref=this;
             const status =  ref.student_fo_statuses.find(item=>{
@@ -868,9 +873,25 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Select'
+                return '-'
             } else {
                 return status.name
+            }
+
+        },
+        fo_status_color: function(row){
+
+            var ref=this;
+            const status =  ref.student_fo_statuses.find(item=>{
+                if (item.id == row.finance_office_status) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'secondary'
+            } else {
+                return status.color
             }
 
         },
@@ -885,9 +906,25 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Select'
+                return '-'
             } else {
                 return status.name
+            }
+
+        },
+        payment_status_color: function(row){
+
+            var ref=this;
+            const status =  ref.student_payment_statuses.find(item=>{
+                if (item.id == row.payment_status) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'secondary'
+            } else {
+                return status.color
             }
 
         },

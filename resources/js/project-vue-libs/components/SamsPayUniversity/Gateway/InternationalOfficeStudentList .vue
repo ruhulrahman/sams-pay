@@ -129,10 +129,14 @@
                             <td v-html="index + pagination.slOffset"></td>
                             <td width="25%">
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
-                                    <div class="avatar-wrapper">
+                                    <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
-                                            <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
                                             <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                        </div>
+                                    </div> -->
+                                    <div class="avatar-wrapper">
+                                        <div class="avatar  mr-1" v-tooltip="item.country.name">
+                                            <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                         </div>
                                     </div>
                                     <div class="d-flex flex-column">
@@ -152,15 +156,15 @@
                                         >
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
-                                        <small v-html="dDate(item.student_dob)"></small>
-                                        <span class="text-truncate align-middle cursor-pointer">
+                                        <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
+                                        <smal class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                             <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
                                             </small>
-                                            <small class="emp_post text-muted" style="font-size: 11px">
+                                            <small style="font-size: 11px">
                                                 <span class="" v-html="item.uni_ref_no"></span>
                                             </small>
-                                        </span>
+                                        </smal>
                                     </div>
                                 </div>
                             </td>
@@ -182,20 +186,20 @@
                             <td>
 
                                 <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
-                                <b-dropdown size="sm" :text="status_name(item)" variant="outline-success">
+                                <b-dropdown size="sm" style="min-width: 90px" :text="status_name(item)" :variant="'outline-' + agent_status_color(item)">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in ioStatuses" v-on:click="ioAgentStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span v-html="dropdown.name"></span>                                            
-                                        </b-dropdown-item>
+                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
+                                    </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
-                                <b-dropdown size="sm" :text="enroll_name(item)" variant="outline-warning">
+                                <b-dropdown size="sm" style="min-width: 90px" :text="enroll_name(item)" :variant="'outline-' + enroll_status_color(item)">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span v-html="dropdown.name"></span>                                            
+                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                 </b-dropdown>
                                 <br>
-                                <small  v-if="item.student_date" v-html="dDate(item.student_date)"></small>
+                                <small v-if="item.student_date" v-html="dDate(item.student_date)"></small>
                                 <i :class="'fa fa-info-circle ml-1 text-warning'" v-if="item.student_reason" v-tooltip="item.student_reason"></i>
                             </td>
                             <!-- <td>
@@ -203,9 +207,9 @@
                                 <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
                             </td> -->
                             <td>
-                                <b-dropdown size="sm" :text="io_status_name(item)" variant="outline-secondary">
+                                <b-dropdown size="sm" style="min-width: 90px" :text="io_status_name(item)" :variant="'outline-' + io_status_color(item)">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span v-html="dropdown.name"></span>                                            
+                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                 </b-dropdown>
                             </td>
@@ -464,7 +468,8 @@
 <script>
 
 import feather from 'feather-icons';
-import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+// import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
 import SidebarForm from '../../SidebarForm';
 import swal from 'bootstrap-sweetalert';
 import moment from 'moment';
@@ -482,7 +487,7 @@ export default{
     name: 'InternationalOfficeStudentList',
     // props: ['list_id'],
     components:{
-        BPagination, BAvatar,
+        BPagination,
         BDropdown,
         BDropdownItem,
         SidebarForm,
@@ -857,7 +862,7 @@ export default{
                 // console.log('list_id', list_id)
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_agent_wise_student_list'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/gat_international_office_agent_student_list'), params);
                 this.agentStudentListData = res.data.map(item => {
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
@@ -968,9 +973,25 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Select'
+                return '-'
             } else {
                 return status.name
+            }
+
+        },
+        agent_status_color: function(row){
+
+            var ref=this;
+            const status =  ref.ioStatuses.find(item=>{
+                if (item.id == row.agent_tagged_status) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'secondary'
+            } else {
+                return status.color
             }
 
         },
@@ -985,9 +1006,25 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Select'
+                return '-'
             } else {
                 return status.name
+            }
+
+        },
+        enroll_status_color: function(row){
+
+            var ref=this;
+            const status =  ref.enroll_statuses.find(item=>{
+                if (item.id == row.student_enrollment_status) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'secondary'
+            } else {
+                return status.color
             }
 
         },
@@ -1002,9 +1039,25 @@ export default{
             // console.log('row', row)
 
             if (!status) {
-                return 'Select'
+                return '-'
             } else {
                 return status.name
+            }
+
+        },
+        io_status_color: function(row){
+
+            var ref=this;
+            const status =  ref.student_io_statuses.find(item=>{
+                if (item.id == row.io_status) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'secondary'
+            } else {
+                return status.color
             }
 
         },

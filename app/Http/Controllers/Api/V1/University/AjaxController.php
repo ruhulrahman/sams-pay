@@ -458,87 +458,6 @@ class AjaxController extends Controller{
 	            $result
 	        );
 
-		} elseif($name=="gateway_agent_wise_student_list"){
-
-			$list_code_info=model('AgentStudentList')::where(
-				'id', $req->list_id
-			)->first();
-
-			if(empty($list_code_info)){
-				return res_msg('Send list id.', 403);
-			}
-
-	        /*Pagination insilization code*/
-	        $per_page=$default_per_page;
-	        $current_page=1;
-
-	        if(request()->query('page')) $current_page=(int) request()->query('page');
-
-	        if($current_page > 1) $skip=$per_page*($current_page-1);
-	        else $skip=0;
-	        /*End of Pagination insilization code*/
-
-	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where([
-	            'agent_company_id' => $list_code_info->agent_company_id,
-	            'list_id' => $req->list_id,
-			])->orderBy(
-	            'id', 'DESC'
-	        );
-
-	        $total_row=(clone $qb)->count();
-	        $qbd=$qb->skip($skip)->take($per_page)->get();
-
-	        $result=[];
-
-	        foreach($qbd as $row){
-
-				$student=[];
-				$student['id']= $row->id;
-				$student['student_name']= $row->first_name.' '.$row->last_name;
-				$student['first_name']= $row->first_name;
-				$student['last_name']= $row->last_name;
-				$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
-				$student['dob'] = $row->dob;
-				$student['country_id']=$row->country_id;
-				$student['student_code'] = $row->student_no;
-				$student['student_funding_source']=$row->funding_source;
-				$student['subject']=$row->subject;
-				$student['tuition_fee']=$row->tuition_fee;
-				$student['scholarship']=$row->scholarship;
-				$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
-				$student['commission_percentage']=$row->commission_percentage;
-				$student['commission']=$row->commission;
-				$student['approval_status']=$row->approval_status;
-				$student['course_level']=$row->course_level_data;
-				$student['course_level_id']=$row->course_level_id;
-				$student['agent_company']=$row->agent_company;
-				$student['tuition_fee']=$row->tuition_fee;
-				$student['progression']=$row->progression;
-				$student['commission_type_id']=$row->commission_type_id;
-				$student['submission_status_id']=$row->submission_status_id;
-				$student['uni_approval_status_id']=$row->uni_approval_status_id;
-				$student['agent_tagged_status']=$row->agent_tagged_status;
-				$student['student_enrollment_status']=$row->student_enrollment_status;
-				$student['io_status']=$row->io_status;
-				$student['payment_status']=$row->payment_status;
-				$student['finance_office_status']=$row->finance_office_status;
-				$student['verified_at']=$row->verified_at;
-				$student['student_date']=$row->student_date;
-				$student['student_reason']=$row->student_reason;
-				$student['uni_ref_no']=$row->uni_ref_no;
-				$student['intake_id']=$row->intake_id;
-				$student['list_id']=$row->list_id;
-	            array_push($result, $student);
-
-	        }
-
-	        return laravel_paginate_array(
-	            $total_row,
-	            $per_page,
-	            $current_page,
-	            $result
-	        );
-
 		} elseif($name == 'get_university_commission_type'){
 
 			$list = model('UniversityCommissionType')::get();
@@ -1088,6 +1007,94 @@ class AjaxController extends Controller{
 			return res_msg('List request related comments.', 200, [
 				'list_req_comments'=>$comments
 			]);
+		} else if($name=="gat_international_office_agent_student_list"){
+
+			$list_code_info=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list id.', 403);
+			}
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data', 'country')->where([
+	            'agent_company_id' => $list_code_info->agent_company_id,
+	            'list_id' => $req->list_id,
+			])->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+	        foreach($qbd as $row){
+				$country_code = NULL;
+
+				if(cn($row, 'country.iso_3166_2', NULL)){
+					$country_code = $row->country->iso_3166_2;
+				}
+
+				$student=[];
+				$student['id']= $row->id;
+				$student['student_name']= $row->first_name.' '.$row->last_name;
+				$student['first_name']= $row->first_name;
+				$student['last_name']= $row->last_name;
+				$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+				$student['dob'] = $row->dob;
+				$student['country_id']=$row->country_id;
+				$student['student_code'] = $row->student_no;
+				$student['student_funding_source']=$row->funding_source;
+				$student['subject']=$row->subject;
+				$student['tuition_fee']=$row->tuition_fee;
+				$student['scholarship']=$row->scholarship;
+				$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
+				$student['commission_percentage']=$row->commission_percentage;
+				$student['commission']=$row->commission;
+				$student['approval_status']=$row->approval_status;
+				$student['course_level']=$row->course_level_data;
+				$student['course_level_id']=$row->course_level_id;
+				$student['agent_company']=$row->agent_company;
+				$student['tuition_fee']=$row->tuition_fee;
+				$student['progression']=$row->progression;
+				$student['commission_type_id']=$row->commission_type_id;
+				$student['submission_status_id']=$row->submission_status_id;
+				$student['uni_approval_status_id']=$row->uni_approval_status_id;
+				$student['agent_tagged_status']=$row->agent_tagged_status;
+				$student['student_enrollment_status']=$row->student_enrollment_status;
+				$student['io_status']=$row->io_status;
+				$student['payment_status']=$row->payment_status;
+				$student['finance_office_status']=$row->finance_office_status;
+				$student['verified_at']=$row->verified_at;
+				$student['student_date']=$row->student_date;
+				$student['student_reason']=$row->student_reason;
+				$student['uni_ref_no']=$row->uni_ref_no;
+				$student['intake_id']=$row->intake_id;
+				$student['list_id']=$row->list_id;
+				$student['country']=$row->country;
+				$student['flag_url'] = flag_url($country_code);
+	            array_push($result, $student);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $result
+	        );
+
 		} elseif($name=="get_finance_office_student_list"){
 
 			$list_code_info=model('AgentStudentList')::where(
@@ -1128,6 +1135,11 @@ class AjaxController extends Controller{
 				$result=[];
 
 				foreach($qbd as $row){
+					$country_code = NULL;
+	
+					if(cn($row, 'country.iso_3166_2', NULL)){
+						$country_code = $row->country->iso_3166_2;
+					}
 
 					$student=[];
 					$student['id']= $row->id;
@@ -1162,8 +1174,9 @@ class AjaxController extends Controller{
 					$student['verified_at']=$row->verified_at;
 					$student['intake_id']=$row->intake_id;
 					$student['list_id']=$row->list_id;
+					$student['country']=$row->country;
+					$student['flag_url'] = flag_url($country_code);
 					array_push($result, $student);
-
 				}
 
 				return laravel_paginate_array(
@@ -1225,6 +1238,11 @@ class AjaxController extends Controller{
 				$result=[];
 	
 				foreach($qbd as $row){
+					$country_code = NULL;
+	
+					if(cn($row, 'country.iso_3166_2', NULL)){
+						$country_code = $row->country->iso_3166_2;
+					}
 	
 					$student=[];
 					$student['id']= $row->id;
@@ -1259,8 +1277,9 @@ class AjaxController extends Controller{
 					$student['verified_at']=$row->verified_at;
 					$student['intake_id']=$row->intake_id;
 					$student['list_id']=$row->list_id;
+					$student['country']=$row->country;
+					$student['flag_url'] = flag_url($country_code);
 					array_push($result, $student);
-	
 				}
 	
 				return laravel_paginate_array(
@@ -2573,8 +2592,10 @@ class AjaxController extends Controller{
             if($req->active == 'true'){
             	$model->active = 1;
             }else{
-            	$model->active = 0;
+				$model->active = 0;
             }
+
+			$model->serial = $req->serial;
 
             if($model->save()){
                 return response(['msg'=>$msg]);
@@ -3790,11 +3811,15 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-
+			// $started_online_status = get_status('student_enroll_status_enrolled');
 
 			$data = model('AgentStudent')::find($req->id);
 			$data->student_enrollment_status=$req->student_enrollment_status;
-			if($req->code == "student_enroll_status_enrolled" || $req->code == "student_enroll_status_started_online"){
+			if($req->code == "student_enroll_status_enrolled"){
+				if (empty($req->swal_input)) {
+					return response(['msg' => 'student enrollment status date required'], 422);
+				}
+
 				$data->student_date = $carbon->createFromFormat('Y-m-d', $req->swal_input);
 			}else{
 				$data->student_reason = $req->swal_input;

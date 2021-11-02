@@ -126,10 +126,14 @@
                             <td v-html="index + pagination.slOffset"></td>
                             <td>
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
-                                    <div class="avatar-wrapper">
+                                    <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
-                                            <!-- <img src="" alt="Avatar" height="20" width="20"/> -->
                                             <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                        </div>
+                                    </div> -->
+                                    <div class="avatar-wrapper">
+                                        <div class="avatar  mr-1" v-tooltip="item.country.name">
+                                            <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                         </div>
                                     </div>
                                     <div class="d-flex flex-column">
@@ -149,12 +153,12 @@
                                         >
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
-                                        <small v-html="dDate(item.student_dob)"></small>
+                                        <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                             <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
                                             </small>★
-                                            <small class="emp_post text-muted" style="font-size: 11px">
+                                            <small style="font-size: 11px">
                                                 <span class="">Sponsored</span>
                                             </small>
                                         </span>
@@ -325,7 +329,7 @@
 
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-import { BPagination, BAvatar } from 'bootstrap-vue'
+import { BPagination } from 'bootstrap-vue'
 import SidebarForm from '../../SidebarForm';
 import moment from 'moment';
 import Swal from 'sweetalert2'
@@ -337,10 +341,9 @@ import ActivityLog from '../Partials/ActivityLog.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['list_id'],
+    // props: ['list_id'],
     components:{
         BPagination,
-        BAvatar,
         SidebarForm,
         flatPickr,
         Treeselect,
@@ -668,6 +671,9 @@ export default{
             var jq=ref.jq();
 
             var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
+            
+            this.list_id = this.hash_id(this.$route.params.id, false)[0]
+            this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
 
             try{
                 var intake_res= await jq.get(url, {intake_id: this.intake_id});
