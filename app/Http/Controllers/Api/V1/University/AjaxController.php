@@ -1014,8 +1014,9 @@ class AjaxController extends Controller{
 
 			$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_banner_code)->first();
 			
-			$match_item=NULL;
-			$match_banner_code=NULL;
+			$match_item = NULL;
+			$match_banner_code = NULL;
+			$agent_company_name = NULL;
 
 			if ($agentStudent) {
 				$match_item = 1;
@@ -1025,6 +1026,7 @@ class AjaxController extends Controller{
 
 			if ($agentCompany) {
 				$match_banner_code = 1;
+				$agent_company_name = $agentCompany->name;
 			} else {
 				$match_banner_code = 0;
 			}
@@ -1033,6 +1035,7 @@ class AjaxController extends Controller{
 				'success' => true,
 				'duplicate_uni_ref_no' => $match_item,
 				'match_agent_banner_code' => $match_banner_code,
+				'agent_company_name' => $agent_company_name,
 			]);
 
 		}elseif($name=="get_student_list_requests"){

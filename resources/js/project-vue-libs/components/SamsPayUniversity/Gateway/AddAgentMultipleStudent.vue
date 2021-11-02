@@ -198,7 +198,7 @@
                                     </div> -->
                                     <button @click="excelFileImported = false" class="btn btn-primary mb-2 pull-right">Back To New Upload</button>
                                     <div class="table-responsive">
-                                        <table class="table table-hover">
+                                        <table class="table table-hover" id="uni_agent_multiple_student_upload">
                                             <thead>
                                                 <tr>
                                                     <th>#</th>
@@ -219,8 +219,11 @@
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
                                                     <td>
-                                                        <span @click="editData(item)" v-html="item.agent_banner_code" class="mr-1"></span>
-                                                        <i v-if="item.match_agent_banner_code != 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Banner code not match'"></i>
+                                                        <div @click="editData(item)">
+                                                            <span v-html="item.agent_banner_code" class="mr-1"></span>
+                                                            <i v-if="item.match_agent_banner_code != 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Banner code not match'"></i><br/>
+                                                            <small v-show="item.agent_company_name" v-html="item.agent_company_name" class="mr-1"></small>
+                                                        </div>
                                                     </td>
                                                     <td>
                                                         <span @click="editData(item)" v-html="item.uni_ref_no" class="mr-1"></span>
@@ -243,7 +246,7 @@
                                                         <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
                                                             <i v-tooltip="'Edit'" class="fa fa-pencil" aria-hidden="true"></i>
                                                         </button>
-                                                        <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm mt-1">
+                                                        <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">
                                                             <i v-tooltip="'Delete'" class="fa fa-trash" aria-hidden="true"></i>
                                                         </button>
                                                     </td>
@@ -492,6 +495,7 @@ export default{
 
                 this.importedList[objIndex].duplicate_uni_ref_no = res.data.duplicate_uni_ref_no
                 this.importedList[objIndex].match_agent_banner_code = res.data.match_agent_banner_code
+                this.importedList[objIndex].agent_company_name = res.data.agent_company_name
 
                 this.show_modal_form = !this.show_modal_form;
                 Swal.fire({
@@ -562,4 +566,15 @@ export default{
 <style>
     @import '../../../static/vuexy/app-assets/vendors/css/file-uploaders/dropzone.min.css';
     @import '../../../static/vuexy/app-assets/css/plugins/forms/form-file-uploader.css';
+
+    #uni_agent_multiple_student_upload tr td{
+        margin: 0;
+        padding: 5px 0px;
+        text-align: center;
+    }
+    #uni_agent_multiple_student_upload tr th{
+        margin: 0;
+        text-align: center;
+        padding: 10px 5px;
+    }
 </style>
