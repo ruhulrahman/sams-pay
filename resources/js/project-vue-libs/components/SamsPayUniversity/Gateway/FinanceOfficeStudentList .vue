@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
-            <div class="col-md-6 d-flex">
+            <div class="col-md-7 d-flex">
                 <div class="col-md-5">
                     <div class="d-flex" v-if="agentListInfo.agent_company">
                         <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
@@ -47,24 +47,32 @@
                         </div>
                     </div>
                 </div> -->
-                <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                <span style="border-left: 1px solid rgba(0,0,0,.2); height: 35px;"></span>
                 <!-- <div class="col-md-6" style="margin-top: -24px;">
                     <span class="ml-1" v-if="agentListInfo.fo_supervisor">
                         <treeselect v-model="agentListInfo.fo_status" @select="fo_status_updated(agentListInfo)" :options="student_fo_statuses_treeslect" placeholder="Select Status" id="io_status" autocomplete="off"/>
                     </span>
                 </div> -->
-                <div class="col-md-6" style="margin-top: -24px;">
-                    <span class="ml-1"> 
-                        <treeselect v-model="agentListInfo.fo_supervisor_id" @select="addfoSupervisor(agentListInfo)" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
-                    </span>
-                </div> 
-            </div>
-                <div class="col-md-6 d-flex">
-                <div class="col-md-2">
-                        
+                <div class="col-md-4">
+                    <div> 
+                        <treeselect v-model="agentListInfo.fo_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
+                    </div>
                 </div>
-                <div class="col-md-10">
-                    <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
+                <div class="col-md-3">
+                    <button @click="addfoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
+                </div>
+            </div>
+            <div class="col-md-5 d-flex">
+                <div class="col-md-12">
+                    <button type="button" class="btn btn-primary waves-effect"><i data-feather='download'></i> Download</button>
+                    <button v-if="agentListInfo.fo_status == null" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
+                        <span>Send Back To I.O.</span>
+                    </button>
+                    <button v-show="completeButtonShow" :disabled="disabled" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
+                        <i data-feather="send"></i>
+                        <span v-if="disabled == true"> Completed</span>
+                        <span v-else> Send List to C.L</span>
+                    </button>
                     <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
                     <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
                 </div> 
@@ -112,17 +120,15 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th></th>
-                            <th>#</th>
-                            <th width="25%">Student Details</th>
-                            <th>COURSE Details</th>
-                            <th>Paid/Fees  </th>
-                            <th>Payment</th>  
-                            <th>FO. Status</th>
-                            <th>Actions</th>
-                            <th></th>
-                            <th></th>
-                            <th></th>
+                            <th width="1%"></th>
+                            <th width="1%">#</th>
+                            <th width="30%">Student Details</th>
+                            <th width="30%">COURSE Details</th>
+                            <th width="5%" class="text-right">Fees Scholarship</th>  
+                            <th width="5%" class="text-right">commissionable amount</th>  
+                            <th width="7%">Payment</th>  
+                            <th width="7%">FO. Status</th>
+                            <th width="7%">Actions</th>
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
@@ -163,10 +169,10 @@
                                         <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
-                                            <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
-                                            </small>★
-                                            <small style="font-size: 11px">
-                                                <span class="">Sponsored</span>
+                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
+                                            </small>
+                                            <small>
+                                                <small v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
                                             </small>
                                         </span>
                                     </div>
@@ -182,28 +188,31 @@
                                 </small>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()+'%'"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.tuition_fee)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float(item.scholarship)"></small><br>
+                            </td>
+                            <td>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float(item.commission_percentage)+'%'"></small><br>
                             </td>
                             <td>
                                 <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
-                                <b-dropdown size="sm"  style="min-width: 90px" :text="payment_status_name(item)" :variant="'outline-' + payment_status_color(item)">
+                                <b-dropdown size="sm"  style="min-width: 90px" :text="payment_status_name(item)" :variant="'outline-' + payment_status_color(item)" :disabled="disabled">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_payment_statuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
                                         <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                     </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
-                                <b-dropdown size="sm"  style="min-width: 90px" :text="fo_status_name(item)" :variant="'outline-' + fo_status_color(item)">
+                                <b-dropdown size="sm"  style="min-width: 90px" :text="fo_status_name(item)" :variant="'outline-' + fo_status_color(item)" :disabled="disabled">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
                                         <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                     </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
-                                <span class="text-truncate align-middle"><span class="badge badge-light-success" style="font-size:11px;">Approved</span></span>
-                            </td>
-                            <td>
+                                <!-- <span class="text-truncate align-middle"><span class="badge badge-light-success" style="font-size:11px;">Approved</span></span> -->
+                                
                                 <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
                                     <div v-if="item.approval_status">
                                         <span v-html="item.approval_status.name" :class="'badge badge-pill badge-light-' + item.approval_status.color"></span>
@@ -213,13 +222,9 @@
                                         <label class="custom-control-label" :for="'agent-student-checkbox-' + item.id"></label>
                                     </div>
                                 </div>
-                                <!-- <input type="checkbox" v-model="selected" :value="item.id" number> -->
-                            </td>
-                            <td>
+                                
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon mr v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
-                            </td>
-                            <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
                             </td>
                         </tr>
@@ -277,19 +282,20 @@
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                    <input disabled type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="edit_intake_name">Last/Family Name <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                    <input disabled type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="edit_end_date">Date of Birth <span class="text-danger">*</span></label>
                                         <flat-pickr
+                                            disabled
                                             id="edit_end_date"
                                             v-model="editItem.dob"
                                             :config="configs.flatpickr"
@@ -301,13 +307,13 @@
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="course_level_id">Course Level <span class="text-danger">*</span></label>
-                                    <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
+                                    <treeselect disabled v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="subject">Course Title <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
+                                    <input disabled type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
                                 </div>
                             </div>
                             <div class="col-12">
@@ -411,6 +417,9 @@ export default{
                 show_modal_agent_student_list_activity_log: false,
                 show_modal_agent_student_activity_log: false,
             },
+            reviewButtonShow: false,
+            disabled: false,
+            completeButtonShow: false,
             sendStudentButtonShow: false,
             form: {
                 student_approval_status: {
@@ -492,9 +501,11 @@ export default{
         },
         editData: function (item) {
             // console.log(item);
-            this.editItem = JSON.parse(JSON.stringify(item))
-            this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
-            this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
+            if (!this.disabled) {
+                this.editItem = JSON.parse(JSON.stringify(item))
+                this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
+                this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
+            }
         },
         toggle_modal_form: function(){
             this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
@@ -543,7 +554,7 @@ export default{
             }
             // console.log('send_form.agent_student_ids', send_form.agent_student_ids)
         },
-        submit_to_finance_office: function(){
+        submit_to_confirm_list: function(){
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -554,31 +565,28 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Student Submit',
-                html: "Do you want to submit to Finance Office?",
-                icon: 'info',
+                title: 'Send List to Confirm List?',
+                html: "Do you want to submit this list to Confirm List?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Confirm List, Finance Office will not be able to do further changes on this list.</p>",
+                icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.submit_to_finance_office_confirm()
+                    this.submit_to_confirm_list_confirm()
                 }
             })
         },
-        submit_to_finance_office_confirm: async function(){
+        submit_to_confirm_list_confirm: async function(){
 
             var ref=this;
             var jq=this.jq();
 
             try{
-                // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
+                const params = { list_id: this.list_id }
+                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_confirm_list'), params);
 
-                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), ref.form.student_approval_status);
-
-                ref.form.student_approval_status.checked_all = false;
-                ref.form.student_approval_status.agent_student_ids = [];
                 this.getFinanceOfficeListData();
                 // ref.alert(res.msg);
                 Swal.fire({
@@ -733,6 +741,9 @@ export default{
                         const params = Object.assign({}, { list_id: this.list_id })
                         var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                         this.agentListInfo = response.data.data
+                        if (this.agentListInfo.fo_status) {
+                            this.disabled = true
+                        }
                         // console.log('agentListInfo', this.agentListInfo)
 
                     } catch (err) {
@@ -752,6 +763,8 @@ export default{
                         item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                         return Object.assign({}, item)
                     });
+
+                    this.completeButtonShow = this.agentStudentListData.every(item => item.fo_status_code == 'student_fo_status_completed')
                 }
                 
                 // console.log('this.agentStudentListData', this.agentStudentListData)
@@ -763,6 +776,46 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        reviewFinanceOfficeStudentList: async function(){
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Send List to International Office?',
+                html: "Do you want to submit the list back to the International  Office?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the International Office, Finance Office will not be able to do further changes on this list.</p>",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.reviewFinanceOfficeStudentListConfirm()
+                }
+            })
+        },
+        reviewFinanceOfficeStudentListConfirm: async function() {
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                // const params = Object.assign({}, { list_id: this.list_id })
+                const params = Object.assign({}, this.agentStudentListData)
+                var res = await jq.post(ref.url('api/v1/university/ajax/review_finance_office_student_list'), params);
+                ref.alert(res.msg)
+                // this.$router.push('/gateway/all-application')
+                this.$router.push('/gateway/intake-wise-agent-list/' + this.$route.params.intake_id)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         toggle_list_comment_form: async function(){
@@ -932,6 +985,12 @@ export default{
 
         },
         foStatusUpdate: function(item, dropdown){
+            if (dropdown.code == 'student_fo_status_completed') {
+                if (item.payment_status_code != 'student_payment_status_above_50_percent' && item.payment_status_code != 'student_payment_status_full_paid') {
+                    this.alert('Payment status should be >= 50% Payment or Full Payment for approved', 'error')
+                    return;
+                }
+            }
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -1049,9 +1108,11 @@ export default{
                 buttonsStyling: false
             })
 
+            const supervisor = this.userTreeselect.find(item => item.id == agentListInfo.fo_supervisor_id)
+
             swalWithBootstrapButtons.fire({
-                title: 'Add FO Supervisor!',
-                html: "Do you want to accept this list?",
+                title: 'Do you want to assign this list on '+ supervisor.label + '?',
+                // html: "Do you want to accept this list?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',

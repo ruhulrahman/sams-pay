@@ -142,7 +142,7 @@ export default{
         return {
             list_id: 4,
             intake_id: null,
-            activeItem: 'zero',
+            activeItem: 'one',
             userTreeselectList: [],
             agentStudentListItem: {},
             agentListInfo: {},

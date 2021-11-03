@@ -1039,51 +1039,64 @@ class AjaxController extends Controller{
 
 	        $result=[];
 
+			
 	        foreach($qbd as $row){
 				$country_code = NULL;
-
+				
 				if(cn($row, 'country.iso_3166_2', NULL)){
 					$country_code = $row->country->iso_3166_2;
 				}
 
-				$student=[];
-				$student['id']= $row->id;
-				$student['student_name']= $row->first_name.' '.$row->last_name;
-				$student['first_name']= $row->first_name;
-				$student['last_name']= $row->last_name;
-				$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
-				$student['dob'] = $row->dob;
-				$student['country_id']=$row->country_id;
-				$student['student_code'] = $row->student_no;
-				$student['student_funding_source']=$row->funding_source;
-				$student['subject']=$row->subject;
-				$student['tuition_fee']=$row->tuition_fee;
-				$student['scholarship']=$row->scholarship;
-				$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
-				$student['commission_percentage']=$row->commission_percentage;
-				$student['commission']=$row->commission;
-				$student['approval_status']=$row->approval_status;
-				$student['course_level']=$row->course_level_data;
-				$student['course_level_id']=$row->course_level_id;
-				$student['agent_company']=$row->agent_company;
-				$student['tuition_fee']=$row->tuition_fee;
-				$student['progression']=$row->progression;
-				$student['commission_type_id']=$row->commission_type_id;
-				$student['submission_status_id']=$row->submission_status_id;
-				$student['uni_approval_status_id']=$row->uni_approval_status_id;
-				$student['agent_tagged_status']=$row->agent_tagged_status;
-				$student['student_enrollment_status']=$row->student_enrollment_status;
-				$student['io_status']=$row->io_status;
-				$student['payment_status']=$row->payment_status;
-				$student['finance_office_status']=$row->finance_office_status;
-				$student['verified_at']=$row->verified_at;
-				$student['student_date']=$row->student_date;
-				$student['student_reason']=$row->student_reason;
-				$student['uni_ref_no']=$row->uni_ref_no;
-				$student['intake_id']=$row->intake_id;
-				$student['list_id']=$row->list_id;
-				$student['country']=$row->country;
-				$student['flag_url'] = flag_url($country_code);
+				$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
+					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
+					$io_status = model('Status')::find($row->io_status);
+					$fo_status = model('Status')::find($row->finance_office_status);
+					$payment_status = model('Status')::find($row->payment_status);
+
+					$student=[];
+					$student['id']= $row->id;
+					$student['student_name']= $row->first_name.' '.$row->last_name;
+					$student['first_name']= $row->first_name;
+					$student['last_name']= $row->last_name;
+					$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+					$student['dob'] = $row->dob;
+					$student['country_id']=$row->country_id;
+					$student['student_code'] = $row->student_no;
+					$student['student_funding_source']=$row->funding_source;
+					$student['subject']=$row->subject;
+					$student['tuition_fee']=$row->tuition_fee;
+					$student['scholarship']=$row->scholarship;
+					$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
+					$student['commission_percentage']=$row->commission_percentage;
+					$student['commission']=$row->commission;
+					$student['approval_status']=$row->approval_status;
+					$student['course_level']=$row->course_level_data;
+					$student['course_level_id']=$row->course_level_id;
+					$student['agent_company']=$row->agent_company;
+					$student['tuition_fee']=$row->tuition_fee;
+					$student['progression']=$row->progression;
+					$student['commission_type_id']=$row->commission_type_id;
+					$student['submission_status_id']=$row->submission_status_id;
+					$student['uni_approval_status_id']=$row->uni_approval_status_id;
+					$student['agent_tagged_status']=$row->agent_tagged_status;
+					$student['student_enrollment_status']=$row->student_enrollment_status;
+					$student['io_status']=$row->io_status;
+					$student['payment_status']=$row->payment_status;
+					$student['finance_office_status']=$row->finance_office_status;
+					$student['verified_at']=$row->verified_at;
+					$student['student_date']=$row->student_date;
+					$student['student_reason']=$row->student_reason;
+					$student['uni_ref_no']=$row->uni_ref_no;
+					$student['intake_id']=$row->intake_id;
+					$student['list_id']=$row->list_id;
+					$student['country']=$row->country;
+					$student['flag_url'] = flag_url($country_code);
+					$student['agent_tagged_status_code'] = $agent_tagged_status ? $agent_tagged_status->code : '';
+					$student['student_enrollment_status_code'] = $student_enrollment_status ? $student_enrollment_status->code : '';
+					$student['io_status_code'] = $io_status ? $io_status->code : '';
+					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
+					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
+					$student['funding_source'] = $row->funding_source;
 	            array_push($result, $student);
 
 	        }
@@ -1141,6 +1154,12 @@ class AjaxController extends Controller{
 						$country_code = $row->country->iso_3166_2;
 					}
 
+					$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
+					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
+					$io_status = model('Status')::find($row->io_status);
+					$fo_status = model('Status')::find($row->finance_office_status);
+					$payment_status = model('Status')::find($row->payment_status);
+
 					$student=[];
 					$student['id']= $row->id;
 					$student['student_name']= $row->first_name.' '.$row->last_name;
@@ -1172,10 +1191,19 @@ class AjaxController extends Controller{
 					$student['payment_status']=$row->payment_status;
 					$student['finance_office_status']=$row->finance_office_status;
 					$student['verified_at']=$row->verified_at;
+					$student['student_date']=$row->student_date;
+					$student['student_reason']=$row->student_reason;
+					$student['uni_ref_no']=$row->uni_ref_no;
 					$student['intake_id']=$row->intake_id;
 					$student['list_id']=$row->list_id;
 					$student['country']=$row->country;
 					$student['flag_url'] = flag_url($country_code);
+					$student['agent_tagged_status_code'] = $agent_tagged_status ? $agent_tagged_status->code : '';
+					$student['student_enrollment_status_code'] = $student_enrollment_status ? $student_enrollment_status->code : '';
+					$student['io_status_code'] = $io_status ? $io_status->code : '';
+					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
+					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
+					$student['funding_source'] = $row->funding_source;
 					array_push($result, $student);
 				}
 
@@ -1243,7 +1271,17 @@ class AjaxController extends Controller{
 					if(cn($row, 'country.iso_3166_2', NULL)){
 						$country_code = $row->country->iso_3166_2;
 					}
+
+					$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
+					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
+					$io_status = model('Status')::find($row->io_status);
 	
+					$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
+					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
+					$io_status = model('Status')::find($row->io_status);
+					$fo_status = model('Status')::find($row->finance_office_status);
+					$payment_status = model('Status')::find($row->payment_status);
+
 					$student=[];
 					$student['id']= $row->id;
 					$student['student_name']= $row->first_name.' '.$row->last_name;
@@ -1275,10 +1313,19 @@ class AjaxController extends Controller{
 					$student['payment_status']=$row->payment_status;
 					$student['finance_office_status']=$row->finance_office_status;
 					$student['verified_at']=$row->verified_at;
+					$student['student_date']=$row->student_date;
+					$student['student_reason']=$row->student_reason;
+					$student['uni_ref_no']=$row->uni_ref_no;
 					$student['intake_id']=$row->intake_id;
 					$student['list_id']=$row->list_id;
 					$student['country']=$row->country;
 					$student['flag_url'] = flag_url($country_code);
+					$student['agent_tagged_status_code'] = $agent_tagged_status ? $agent_tagged_status->code : '';
+					$student['student_enrollment_status_code'] = $student_enrollment_status ? $student_enrollment_status->code : '';
+					$student['io_status_code'] = $io_status ? $io_status->code : '';
+					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
+					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
+					$student['funding_source'] = $row->funding_source;
 					array_push($result, $student);
 				}
 	
@@ -3434,33 +3481,25 @@ class AjaxController extends Controller{
 
 		}elseif($name=="agent_student_submit_to_finance_office"){
 
-			$validator= Validator::make($req->all(), [
-				'checked_all'=>'required',
-				'agent_student_ids'=>'required|array'
-			],[
-				'agent_student_ids.required'=>'Please select at least one student.'
-			]);
-	  
-			if($validator->fails()){
-				
-				$errors=$validator->errors()->all();
-				return response(['msg'=>$errors[0]], 422);
-	  
-			}
+			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
+			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
+			$AgentStudentList->io_status = $io_status_completed->id;
+			$AgentStudentList->save();
 
-			//info($req->all());
+			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
 
-			$status = model('Status')::where('code', 'student_approve_by_international_office')->first();
+			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Finance Office.');
 
-			$count = model('AgentStudent')::whereIn('id', $req->agent_student_ids)->whereNull('uni_approval_status_id')->count();
+		}else if($name=="agent_student_submit_to_confirm_list"){
 
-			$qb = model('AgentStudent')::whereIn('id', $req->agent_student_ids)->whereNull('uni_approval_status_id');
+			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
+			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
+			$AgentStudentList->fo_status = $fo_status_completed->id;
+			$AgentStudentList->save();
 
-			(clone $qb)->update([
-				'uni_approval_status_id' => $status->id
-			]);
+			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
 
-			return res_msg($count .' Agent student submitted to finance office successfully.');
+			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 
 		} else if ($name == "update_role_active_status") {
 
@@ -3828,11 +3867,13 @@ class AjaxController extends Controller{
 			$data = model('AgentStudent')::find($req->id);
 			$data->student_enrollment_status=$req->student_enrollment_status;
 			if($req->code == "student_enroll_status_enrolled"){
-				if (empty($req->swal_input)) {
-					return response(['msg' => 'student enrollment status date required'], 422);
+				// if (empty($req->swal_input)) {
+				// 	return response(['msg' => 'student enrollment status date required'], 422);
+				// }
+				if (!empty($req->swal_input)) {
+					$data->student_date = $carbon->createFromFormat('Y-m-d', $req->swal_input);
 				}
-
-				$data->student_date = $carbon->createFromFormat('Y-m-d', $req->swal_input);
+				
 			}else{
 				$data->student_reason = $req->swal_input;
 			}
@@ -3975,7 +4016,7 @@ class AjaxController extends Controller{
 
 		} else if($name == "add_io_supervisor"){
 
-			$io_status_new = model('Status')::where('code', 'student_io_status_new')->first();
+			// $io_status_new = model('Status')::where('code', 'student_io_status_new')->first();
 			$io_status_working = model('Status')::where('code', 'student_io_status_working')->first();
 
 			$AgentStudentList = model('AgentStudentList')::find($req->id);
@@ -3985,9 +4026,9 @@ class AjaxController extends Controller{
 			$AgentStudentList->io_accepted_at = Carbon::now();
 			$AgentStudentList->update();
 
-			$AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
-				'io_status' => $io_status_new->id
-			]);
+			// $AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
+			// 	'io_status' => $io_status_new->id
+			// ]);
 
 			act_log([
 				'code'=>'student_io_status_working',
@@ -4001,7 +4042,7 @@ class AjaxController extends Controller{
 
 		} else if($name == "add_fo_supervisor"){
 
-			$fo_status_new = model('Status')::where('code', 'student_fo_status_new')->first();
+			// $fo_status_new = model('Status')::where('code', 'student_fo_status_new')->first();
 			$fo_status_working = model('Status')::where('code', 'student_fo_status_working')->first();
 
 			$AgentStudentList = model('AgentStudentList')::find($req->id);
@@ -4011,9 +4052,9 @@ class AjaxController extends Controller{
 			$AgentStudentList->fo_accepted_at = Carbon::now();
 			$AgentStudentList->update();
 
-			$AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
-				'finance_office_status' => $fo_status_new->id
-			]);
+			// $AgentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id)->update([
+			// 	'finance_office_status' => $fo_status_new->id
+			// ]);
 
 			act_log([
 				'code'=>'student_fo_status_working',
@@ -4099,6 +4140,20 @@ class AjaxController extends Controller{
 			); */
 
 			return res_msg('Student list request status updated.');
+
+		} else if($name=="review_finance_office_student_list"){
+
+			foreach ($req->all() as $key => $item) {
+				// $AgentStudent = model('AgentStudent')::find($item['id']);
+				// $AgentStudent->io_status = NULL;
+				// $AgentStudent->save();
+
+				$agentStudentList = model('AgentStudentList')::find($item['list_id']);
+				$agentStudentList->io_status = NULL;
+				$agentStudentList->save();
+			}
+
+			return res_msg('Send to review finance office student list data', 200);
 
 		}
 

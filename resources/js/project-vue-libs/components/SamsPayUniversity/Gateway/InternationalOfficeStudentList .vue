@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="col-md-12 d-flex content-header pt-2 pb-1">
-            <div class="col-md-6 d-flex">
+            <div class="col-md-7 d-flex">
                 <div class="col-md-5">
                     <div class="d-flex" v-if="agentListInfo.agent_company">
                         <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
@@ -48,25 +48,29 @@
                     </div>
                     
                 </div> -->
-                <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                <span style="border-left: 1px solid rgba(0,0,0,.2); height: 35px;"></span>
                 <!-- <div class="col-md-6" style="margin-top: -24px;">
                     <span class="ml-1" v-if="agentListInfo.io_supervisor"> 
                         <treeselect v-model="agentListInfo.io_status" @select="io_status_updated(agentListInfo)" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
                     </span>
                 </div>   -->
-                <div class="col-md-6" style="margin-top: -24px;">
-                    <span class="ml-1"> 
-                        <treeselect v-model="agentListInfo.io_supervisor_id" @select="addIoSupervisor(agentListInfo)" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
-                    </span>
-                </div>  
-            </div>
-            <div class="col-md-6 d-flex">
-                <div class="col-md-2">
-                        
+                <div class="col-md-4">
+                    <div>
+                        <treeselect v-model="agentListInfo.io_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
+                    </div>
                 </div>
-                <div class="col-md-10" style="">
+                <div class="col-md-3">
+                    <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
+                </div>
+            </div>
+            <div class="col-md-5 d-flex">
+                <div class="col-md-12" style="">
                     <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
-                    
+                    <button v-show="completeButtonShow" :disabled="disabled" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_finance_office()">
+                        <i data-feather="send"></i>
+                        <span v-if="disabled == true"> Completed</span>
+                        <span v-else> Send List to Finance Office</span>
+                    </button>
                     <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
                     
                     <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved" style="margin-right: -42px;"> Send list to finance office</button> -->
@@ -74,14 +78,15 @@
             </div>
         </div>
 
+        <!-- <div class="card" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id"> -->
         <div class="card">
             <div class="card-datatable table-responsive pt-0"> 
-                <div class="d-flex align-items-center col-actions float-right mb-1" style="margin-top: 15px;">
-                    <button v-show="sendStudentButtonShow" class="btn btn-info waves-effect waves-float waves-light mr-1" v-on:click="submit_to_finance_office()">
+                <div class="d-flex align-items-center float-right mb-1" style="margin-top: 15px;">
+                    <!-- <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a> -->
+                    <!-- <button v-show="disabled" class="btn btn-info waves-effect waves-float waves-light mr-1" v-on:click="submit_to_finance_office()">
                         <i data-feather="send"></i>
                         Send to Finance Office
-                    </button>
-
+                    </button> -->
                     <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a request'" v-on:click="open_list_requests(agentListInfo)">
                         <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                         <i class="fa fa-comments-o" style="font-size: 18px"></i>
@@ -104,16 +109,16 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th></th>
-                            <th>#</th>
-                            <th width="25%">Student Details</th>
-                            <th>COURSE Details</th>
-                            
-                            <th class="text-right">Fees/Comm</th>  
-                            <th>Agent</th>
-                            <th>Student</th> 
+                            <th width="1%"></th>
+                            <th width="1%">#</th>
+                            <th width="30%">Student Details</th>
+                            <th width="30%">COURSE Details</th>
+                            <th width="5%" class="text-right">Fees Scholarship</th>  
+                            <th width="5%" class="text-right">commissionable amount</th>  
+                            <th width="7%">Agent</th>
+                            <th width="7%">Student</th> 
                             <!-- <th>V.Status</th>  -->
-                            <th>IO.Status</th>
+                            <th width="7%">IO.Status</th>
                             <!-- <th>
                                 <div class="custom-control custom-checkbox">
                                     <input class="custom-control-input" type="checkbox" id="check-all-bulk-student" v-model="form.student_approval_status.checked_all" v-on:change="check_all_student_approval_status(true)">
@@ -121,8 +126,8 @@
                                 </div>
                                 <input type="checkbox" v-model="selectAll">
                             </th> -->
-                            <th>Actions</th>
-                            <th></th>
+                            <th width="6%">Actions</th>
+                            <th width="1%"></th>
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
@@ -131,7 +136,7 @@
                                 <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
                             </td>
                             <td v-html="index + pagination.slOffset"></td>
-                            <td width="25%">
+                            <td>
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
@@ -163,10 +168,10 @@
                                         <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
                                         <small class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
-                                            <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
+                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
                                             </small>
-                                            <small style="font-size: 11px">
-                                                <span class="" v-html="item.uni_ref_no"></span>
+                                            <small>
+                                                <small v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
                                             </small>
                                         </small>
                                     </div>
@@ -184,20 +189,24 @@
                                 </small>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commissionable_tuition_fee)"> <span v-if="integer(item.scholarship) > 0"> ★ </span></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission) +' &#9733; ' + integer(item.commission_percentage)+'%'"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.tuition_fee)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float(item.scholarship)"></small><br>
+                            </td>
+                            <td>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float(item.commission_percentage)+'%'"></small><br>
                             </td>
                             <td>
 
                                 <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
-                                <b-dropdown size="sm" style="min-width: 90px" :text="status_name(item)" :variant="'outline-' + agent_status_color(item)">
+                                <b-dropdown size="sm" style="min-width: 90px" :text="status_name(item)" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in ioStatuses" v-on:click="ioAgentStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                     </b-dropdown-item>
                                 </b-dropdown>
                             </td>
                             <td>
-                                <b-dropdown size="sm" style="min-width: 90px" :text="enroll_name(item)" :variant="'outline-' + enroll_status_color(item)">
+                                <b-dropdown size="sm" style="min-width: 90px" :text="enroll_name(item)" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
@@ -211,7 +220,7 @@
                                 <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
                             </td> -->
                             <td>
-                                <b-dropdown size="sm" style="min-width: 90px" :text="io_status_name(item)" :variant="'outline-' + io_status_color(item)">
+                                <b-dropdown size="sm" style="min-width: 90px" :text="io_status_name(item)" :variant="'outline-' + io_status_color(item)" :disabled="disabled">
                                     <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
@@ -263,7 +272,7 @@
         </div>
 
 
-        <div class="card mt-2">
+        <div class="card mt-2" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id">
             <!-- <div class="card-header">
                 <h4 class="card-title">Blockquotes styling <small class="text-muted">Default</small></h4>
             </div> -->
@@ -531,6 +540,8 @@ export default{
                 show_modal_agent_student_list_activity_log: false,
                 show_modal_agent_student_activity_log: false,
             },
+            disabled: false,
+            completeButtonShow: false,
             sendStudentButtonShow: false,
             form: {
                 student_approval_status: {
@@ -611,10 +622,12 @@ export default{
             }
         },
         editData: function (item) {
-            // console.log(item);
-            this.editItem = JSON.parse(JSON.stringify(item))
-            this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
-            this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
+            if (!this.disabled) {
+                // console.log(item);
+                this.editItem = JSON.parse(JSON.stringify(item))
+                this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
+                this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
+            }
         },
         toggle_modal_form: function(){
             this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
@@ -674,9 +687,9 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Student Submit',
-                html: "Do you want to submit to Finance Office?",
-                icon: 'info',
+                title: 'Send List to Finance Office?',
+                html: "Do you want to submit this list to Finance Office?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Finance Office, International Office will not be able to do further changes on this list.</p>",
+                icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
@@ -694,11 +707,8 @@ export default{
 
             try{
                 // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
-
-                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), ref.form.student_approval_status);
-
-                ref.form.student_approval_status.checked_all = false;
-                ref.form.student_approval_status.agent_student_ids = [];
+                const params = { list_id: this.list_id }
+                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), params);
                 this.getInternationListData();
                 // ref.alert(res.msg);
                 Swal.fire({
@@ -853,6 +863,9 @@ export default{
                         const params = Object.assign({}, { list_id: this.list_id })
                         var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                         this.agentListInfo = response.data.data
+                        if (this.agentListInfo.io_status) {
+                            this.disabled = true
+                        }
                         // console.log('agentListInfo', this.agentListInfo)
 
                     } catch (err) {
@@ -871,6 +884,8 @@ export default{
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
                 });
+                // this.disabled = this.agentStudentListData.every(item => item.io_status_code == 'student_io_status_completed' || item.io_status_code == 'student_io_status_declined')
+                this.completeButtonShow = this.agentStudentListData.every(item => item.io_status_code == 'student_io_status_completed' || item.io_status_code == 'student_io_status_declined')
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res);
                 this.gen_download_url();
@@ -1180,6 +1195,22 @@ export default{
         },
         ioStatusUpdate: function(item, dropdown){
 
+            if (dropdown.code == 'student_io_status_completed') {
+                if (item.agent_tagged_status_code == 'agent_tagged_status_dispute') {
+                    // this.alert('You can\'t approve this student', 'error')
+                    this.alert('An agent\'s status cannot be approved if there is a dispute case', 'error')
+                    return;
+                } else if (item.agent_tagged_status_code == 'agent_tagged_status_not_tagged') {
+                    this.alert('An agent\'s status cannot be approved if not tagged properly', 'error')
+                    return;
+                }
+
+                if (item.student_enrollment_status_code != 'student_enroll_status_enrolled' && item.student_enrollment_status_code != 'student_enroll_status_started_online') {
+                    this.alert('Student status should be enrolled or started online for approved', 'error')
+                    return;
+                }
+            }
+
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',
@@ -1260,9 +1291,11 @@ export default{
                 },
                 buttonsStyling: false
             })
+            
+            const supervisor = this.userTreeselect.find(item => item.id == agentListInfo.io_supervisor_id)
 
             swalWithBootstrapButtons.fire({
-                title: 'Do you want to accept this list?',
+                title: 'Do you want to assign this list on '+ supervisor.label + '?',
                 // html: "Do you want to accept this list?",
                 icon: 'warning',
                 showCancelButton: true,
