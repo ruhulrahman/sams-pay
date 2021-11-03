@@ -112,6 +112,11 @@ export default {
 
         var res=await jq.get(ref.url('api/v1/university/ajax/auth_user_info'));
 
+        if(res.data.auth_user.user_type!='university'){
+          localStorage.clear();
+          ref.$router.push('/login');
+        }
+
         ref.$store.commit('siteInfo', {
           key: 'auth_user',
           val: res.data.auth_user
