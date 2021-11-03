@@ -12,7 +12,7 @@
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Applications</router-link></li>
                                 
-                                <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.id}`">{{ agentStudentListItem.list_code }}</router-link></li>
+                                <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.intake_id}`">{{ agentStudentListItem.list_code }}</router-link></li>
                                 <li class="breadcrumb-item active">Agent wise students</li>
                             </ol>
                         </div>
@@ -99,15 +99,15 @@
 
                             </div>
                             <div id="international-office" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <international-office-student-list ref="io_student_list" :list_id="list_id"></international-office-student-list>
+                                <international-office-student-list ref="io_student_list" :userTreeselect="userTreeselectList" :list_id="list_id"></international-office-student-list>
                             </div>
 
                             <div id="finance-office" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <finance-office-student-list ref="fo_student_list" :list_id="list_id" v-on:s-confirm="getAgentListInfoByListId"></finance-office-student-list>
+                                <finance-office-student-list ref="fo_student_list" :userTreeselect="userTreeselectList" :list_id="list_id" v-on:s-confirm="getAgentListInfoByListId"></finance-office-student-list>
                             </div>
 
                             <div id="admin-step" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <confirmed-student-list ref="confirm_student_list" :list_id="list_id"></confirmed-student-list>
+                                <confirmed-student-list ref="confirm_student_list" :userTreeselect="userTreeselectList" :list_id="list_id"></confirmed-student-list>
                             </div>
 
                         </div>
@@ -143,6 +143,7 @@ export default{
             list_id: 4,
             intake_id: null,
             activeItem: 'zero',
+            userTreeselectList: [],
             agentStudentListItem: {},
             agentListInfo: {},
             ss_counter:{
@@ -233,7 +234,25 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
 
-        }
+        },
+        getUniversityUsers: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_users_by_institute'));
+                
+                this.userTreeselectList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name,
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
     },
@@ -244,6 +263,7 @@ export default{
         feather.replace();
         this.getAgentStudentListCodeByListId()
         this.gateway_count_student_by_statuses();
+        this.getUniversityUsers();
         // this.getAgentListInfoByListId()
     }
 }

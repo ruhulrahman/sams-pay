@@ -39,6 +39,7 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
 
         $insertArray = [
             'agent_banner_code' => $row['agent_banner_code'],
+            'agent_company_name' => $agentCompany ? $agentCompany->name : '',
             'match_agent_banner_code' => $agentCompany ? 1 : 0,
             'uni_ref_no' => $row['uni_ref_no'],
             'duplicate_uni_ref_no' => $agentStudent ? 1 : 0,
