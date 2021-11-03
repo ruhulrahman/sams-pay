@@ -303,6 +303,11 @@ export default {
 		},
 		random_number:function(limit=10){
 			return Math.floor(Math.random() * (limit+1));
+		},
+		remove_row: function(array_data, index){
+
+			if(index > -1) array_data.splice(index, 1);
+
 		}
 	} //End of method
 }

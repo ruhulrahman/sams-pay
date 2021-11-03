@@ -63,7 +63,7 @@
                             </div>
                         </li>
                         <li class="scrollable-container media-list" v-if="list.bell_notifications.length">
-                            <a class="d-flex" href="javascript:void(0)" v-for="row in list.bell_notifications" :key="row.id">
+                            <a class="d-flex" href="javascript:void(0)" v-for="(row, index) in list.bell_notifications" :key="index">
                                 <div class="media d-flex align-items-start">
                                     <div class="media-left">
                                         <div class="avatar bg-light-primary">
@@ -83,6 +83,9 @@
                                             &bull;
                                             <span v-html="dDate(row.created_at, 'hh:mm A')"></span>
                                         </small>
+                                    </div>
+                                    <div class="my-auto">                               
+                                        <i class="fa fa-check-square-o" aria-hidden="true" v-tooltip="'Mark as Read'" v-on:click="bell_notification_mark_as_read(row.id, index)"></i>
                                     </div>
                                 </div>
                             </a>
@@ -547,6 +550,25 @@ export default{
         },
         close_bell_notifications: function(){
             this.flag.show_bell_notifications=false;
+        },
+        bell_notification_mark_as_read: async function(id, index){
+            
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/set_notification_read_at');
+            
+            try{
+
+                await jq.post(url, {
+                    notification_id: id
+                });
+
+                ref.remove_row(ref.list.bell_notifications, index);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
         }
     },
     computed:{

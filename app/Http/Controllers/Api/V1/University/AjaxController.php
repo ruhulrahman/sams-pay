@@ -735,10 +735,10 @@ class AjaxController extends Controller{
 										->where('uni_status_id', $status_active->id)
 										->count();
 
-			$inactive_count = $auth_uni->agent_companies()
-										->where('uni_status_id', $status_inactive->id)
-										->orwhere('uni_status_id', $status_suspended->id)
-										->count();
+			$inactive_count = $auth_uni->agent_companies()->whereIn(
+				'uni_status_id', [$status_inactive->id, $status_suspended->id]
+			)->count();
+
 			$newly_signed_up_count = $auth_uni->agent_companies()->where([
 				['signed_up_at', '>=', Carbon::now()->subDays(30)],
 			])->count();
@@ -1293,7 +1293,9 @@ class AjaxController extends Controller{
 			$bell_notifications=[];
 
 			foreach($notifications as $row){
-				array_push($bell_notifications, $row->data);
+				$data=$row->data;
+				$data['id']=$row->id;
+				array_push($bell_notifications, $data);
 			}
 
 			return res_msg('Bell notification list', 200, [
@@ -4051,6 +4053,20 @@ class AjaxController extends Controller{
 			); */
 
 			return res_msg('Student list request status updated.');
+
+		}elseif($name=="set_notification_read_at"){
+
+			$v=validate_ajax([
+				'notification_id'=>'required|exists:notifications,id'
+			]);
+
+			if($v->error) return $v->msg;
+
+			$auth_user->unreadNotifications()->where([
+				'id'=>$req->notification_id
+			])->update(['read_at' => now()]);
+
+			return res_msg('Notification mark as read.');
 
 		}
 
