@@ -197,34 +197,56 @@
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float(item.commission_percentage)+'%'"></small><br>
                             </td>
                             <td>
-
-                                <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
-                                <b-dropdown size="sm" style="min-width: 90px" :text="status_name(item)" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in ioStatuses" v-on:click="ioAgentStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
-                                    </b-dropdown-item>
-                                </b-dropdown>
+                                <div class="d-flex">
+                                    <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
+                                        <template #button-content>
+                                            <small style="font-size: 10px" v-html="agent_status_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in ioStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+                                    <div v-if="item.agent_remarks">
+                                        <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
+                                        <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
+                                    </div>
+                                </div>
                             </td>
                             <td>
-                                <b-dropdown size="sm" style="min-width: 90px" :text="enroll_name(item)" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
-                                        </b-dropdown-item>
-                                </b-dropdown>
-                                <br>
-                                <small v-if="item.student_date" v-html="dDate(item.student_date)"></small>
-                                <i :class="'fa fa-info-circle ml-1 text-warning'" v-if="item.student_reason" v-tooltip="item.student_reason"></i>
+                                <div class="d-flex">
+                                    <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
+                                        <template #button-content>
+                                            <small style="font-size: 10px" v-html="enroll_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
+                                            </b-dropdown-item>
+                                    </b-dropdown>
+                                    <div v-if="item.student_remarks">
+                                        <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
+                                        <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
+                                    </div>
+                                </div>
                             </td>
                             <!-- <td>
                                 <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
                                 <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
                             </td> -->
                             <td>
-                                <b-dropdown size="sm" style="min-width: 90px" :text="io_status_name(item)" :variant="'outline-' + io_status_color(item)" :disabled="disabled">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
+                                <div class="d-flex">
+                                    <b-dropdown size="sm" id="dropdown_button" style="min-width: 90px;" :variant="'outline-' + io_status_color(item)" :disabled="disabled">
+                                        <template #button-content>
+                                            <small style="font-size: 10px" v-html="io_status_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
-                                </b-dropdown>
+                                    </b-dropdown>
+                                    <div v-if="item.io_status_remarks">
+                                        <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
+                                        <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
+                                    </div>
+                                </div>
                             </td>
                             <!-- <td>
                                 <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
@@ -981,7 +1003,7 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        status_name: function(row){
+        agent_status_name: function(row){
 
             var ref=this;
             const status =  ref.ioStatuses.find(item=>{
@@ -1080,7 +1102,7 @@ export default{
             }
 
         },
-        ioAgentStatusUpdate: function(item, dropdown){
+        agentStatusUpdate: function(item, dropdown){
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -1090,28 +1112,37 @@ export default{
                 buttonsStyling: false
             })
 
+            let level = 'Please specify reason';
+            let placeholder = 'Enter your specify reason';
+            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
             swalWithBootstrapButtons.fire({
                 title: 'Agent Status Update!',
-                html: "Are you sure to change status?",
+                html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
+                preConfirm: () => {
+                    return [
+                        document.getElementById('swal_input').value
+                    ]
+                }
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
      
-                    this.ioAgentStatusUpdateConfirm(item, dropdown)
+                    this.agentStatusUpdateConfirm(item, dropdown, result.value[0])
 
                 }
             })
         },
-        ioAgentStatusUpdateConfirm: async function(item, dropdown){
+        agentStatusUpdateConfirm: async function(item, dropdown, swal_input){
             var ref=this;
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, { id: item.id, agent_tagged_status: dropdown.id, code: dropdown.code})
+                const params = Object.assign({}, item, { swal_input: swal_input, agent_tagged_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/university/ajax/io_student_agent_update'), params);
                 this.getInternationListData();
                 swal("Status Update", res.msg, "success")
@@ -1133,15 +1164,15 @@ export default{
             var level ='';
             var placeholder ='';
             var html_input ='';
-            if(dropdown.name == 'Enrolled'){
+            if(dropdown.code == 'Enrolled'){
                 level = 'Please specify Enrollment date';
                 placeholder = 'Enter your Enrollment date';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
-            }else if(dropdown.name == 'Started Online'){
+            }else if(dropdown.code == 'Started Online'){
                 level = 'Please specify Started Online date';
                 placeholder = 'Enter your Started Online date';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
-            }else if(dropdown.name == 'Withdrawal'){
+            }else if(dropdown.code == 'Withdrawal'){
                 level = 'Please specify withdrawal reason';
                 placeholder = 'Enter your withdrawal reason';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
@@ -1154,7 +1185,7 @@ export default{
             swalWithBootstrapButtons.fire({
                 // title: 'Agent Status Update!',
                 // html: "Are you sure to change status?",
-                title: 'Agent Status Update!',
+                title: 'Student Status Update!',
                 html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
@@ -1184,7 +1215,7 @@ export default{
 
             try {
                 
-                const params = Object.assign({}, { id: item.id, student_enrollment_status: dropdown.id, code: dropdown.code, swal_input: swal_input})
+                const params = Object.assign({}, item, {student_enrollment_status: dropdown.id, code: dropdown.code, swal_input: swal_input})
                 var res = await jq.post(ref.url('api/v1/university/ajax/enroll_student_status_update'), params);
                 this.getInternationListData();
                 swal("Status Update", res.msg, "success")
@@ -1219,29 +1250,39 @@ export default{
                 buttonsStyling: false
             })
 
+            let level = 'Please specify reason';
+            let placeholder = 'Enter your specify reason';
+            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
             swalWithBootstrapButtons.fire({
-                title: 'Agent Status Update!',
-                html: "Are you sure to change status?",
+                title: 'IO Status Update!',
+                html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
+                preConfirm: () => {
+                    return [
+                    // document.getElementById('enrollment_date').value,
+                    document.getElementById('swal_input').value
+                    ]
+                }
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
      
-                    this.ioStatusUpdateConfirm(item, dropdown)
+                    this.ioStatusUpdateConfirm(item, dropdown, result.value[0])
 
                 }
             })
         },
-        ioStatusUpdateConfirm: async function(item, dropdown){
+        ioStatusUpdateConfirm: async function(item, dropdown, swal_input){
             var ref=this;
             var jq=ref.jq();
             console.log('item', item)
 
             try {
-                const params = Object.assign({}, { id: item.id, io_status: dropdown.id, code: dropdown.code})
+                const params = Object.assign({}, item, { swal_input: swal_input, io_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/university/ajax/io_student_status_update'), params);
                 this.getInternationListData();
                 ref.$store.commit('siteInfo', {
@@ -1447,5 +1488,8 @@ export default{
 }
 .card {
     margin-bottom: 0rem!important;
+}
+#dropdown_button{
+    font-size: 10px !important;
 }
 </style>

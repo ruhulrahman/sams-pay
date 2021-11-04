@@ -54,5 +54,29 @@ class AgentStudent extends Model{
     {
        return $this->belongsTo(UniversityIntake::class, 'intake_id');
     }
+         
+    public function agent_remarks()
+    {
+       return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'agent');
+    }
+         
+    public function student_remarks()
+    {
+       return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'student');
+    }
+         
+    public function io_status_remarks()
+    {
+       return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'io_status');
+    }
+         
+    public function fo_status_remarks()
+    {
+       return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'fo_status');
+    }
+    public function payment_remarks()
+    {
+       return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'payment');
+    }
     
 }

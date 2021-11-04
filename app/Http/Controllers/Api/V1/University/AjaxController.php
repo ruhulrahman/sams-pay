@@ -1027,7 +1027,16 @@ class AjaxController extends Controller{
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data', 'country')->where([
+	        $qb=model('AgentStudent')::with(
+				'approval_status', 
+				'course_level_data', 
+				'country', 
+				'agent_remarks', 
+				'student_remarks',
+				'io_status_remarks',
+				'fo_status_remarks',
+				'payment_remarks',
+				)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $req->list_id,
 			])->orderBy(
@@ -1097,6 +1106,11 @@ class AjaxController extends Controller{
 					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
 					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
 					$student['funding_source'] = $row->funding_source;
+					$student['agent_remarks'] = $row->agent_remarks;
+					$student['student_remarks'] = $row->student_remarks;
+					$student['io_status_remarks'] = $row->io_status_remarks;
+					$student['fo_status_remarks'] = $row->fo_status_remarks;
+					$student['payment_remarks'] = $row->payment_remarks;
 	            array_push($result, $student);
 
 	        }
@@ -1134,7 +1148,16 @@ class AjaxController extends Controller{
 			$qb = [];
 
 			if ($agentStudentList) {
-				$qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where([
+				$qb=model('AgentStudent')::with(
+					'approval_status', 
+					'course_level_data', 
+					'country', 
+					'agent_remarks', 
+					'student_remarks',
+					'io_status_remarks',
+					'fo_status_remarks',
+					'payment_remarks',
+					)->where([
 					'agent_company_id' => $list_code_info->agent_company_id,
 					'list_id' => $list_code_info->id,
 					'io_status' => $io_status_completed->id
@@ -1204,6 +1227,11 @@ class AjaxController extends Controller{
 					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
 					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
 					$student['funding_source'] = $row->funding_source;
+					$student['agent_remarks'] = $row->agent_remarks;
+					$student['student_remarks'] = $row->student_remarks;
+					$student['io_status_remarks'] = $row->io_status_remarks;
+					$student['fo_status_remarks'] = $row->fo_status_remarks;
+					$student['payment_remarks'] = $row->payment_remarks;
 					array_push($result, $student);
 				}
 
@@ -1252,7 +1280,16 @@ class AjaxController extends Controller{
 			$qb = [];
 
 			if ($agentStudentList) {
-				$qb=model('AgentStudent')::with('approval_status', 'course_level_data')->where([
+				$qb=model('AgentStudent')::with(
+					'approval_status', 
+					'course_level_data', 
+					'country', 
+					'agent_remarks', 
+					'student_remarks',
+					'io_status_remarks',
+					'fo_status_remarks',
+					'payment_remarks',
+					)->where([
 					'agent_company_id' => $list_code_info->agent_company_id,
 					'list_id' => $list_code_info->id,
 					'finance_office_status' => $fo_status_completed->id
@@ -1326,6 +1363,11 @@ class AjaxController extends Controller{
 					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
 					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
 					$student['funding_source'] = $row->funding_source;
+					$student['agent_remarks'] = $row->agent_remarks;
+					$student['student_remarks'] = $row->student_remarks;
+					$student['io_status_remarks'] = $row->io_status_remarks;
+					$student['fo_status_remarks'] = $row->fo_status_remarks;
+					$student['payment_remarks'] = $row->payment_remarks;
 					array_push($result, $student);
 				}
 	
@@ -3849,6 +3891,19 @@ class AjaxController extends Controller{
 				'user'=>$auth_user,
 			]);
 
+			model('StatusRemarks')::updateOrCreate([
+				'agent_student_id' => $req->id,
+				'remarks_type' => 'agent',
+				'stages' => 'IO',
+			],[
+				'agent_student_list_id' => $req->list_id,
+				'status_id' => $req->student_enrollment_status,
+				'remarks' => $req->swal_input,
+				'status_id' => $req->student_enrollment_status,
+				'added_by' => $auth_user->id,
+				'added_at' => $carbon->now(),
+			]);
+
 			return res_msg('Agent status update Successfully!');
 
 		}elseif($name == "enroll_student_status_update"){
@@ -3867,17 +3922,44 @@ class AjaxController extends Controller{
 			// $started_online_status = get_status('student_enroll_status_enrolled');
 
 			$data = model('AgentStudent')::find($req->id);
-			$data->student_enrollment_status=$req->student_enrollment_status;
-			if($req->code == "student_enroll_status_enrolled"){
+			$data->student_enrollment_status = $req->student_enrollment_status;
+			if($req->code == "student_enroll_status_enrolled" || $req->code == "student_enroll_status_started_online"){
 				// if (empty($req->swal_input)) {
 				// 	return response(['msg' => 'student enrollment status date required'], 422);
 				// }
 				if (!empty($req->swal_input)) {
-					$data->student_date = $carbon->createFromFormat('Y-m-d', $req->swal_input);
+					// $data->student_date = $carbon->createFromFormat('Y-m-d', $req->swal_input);
+
+					model('StatusRemarks')::updateOrCreate([
+						'agent_student_id' => $req->id,
+						'remarks_type' => 'student',
+						'stages' => 'IO',
+					],[
+						'agent_student_list_id' => $req->list_id,
+						'status_id' => $req->student_enrollment_status,
+						'remarks_date' => new Carbon ($req->swal_input),
+						'remarks' => NULL,
+						'status_id' => $req->student_enrollment_status,
+						'added_by' => $auth_user->id,
+						'added_at' => $carbon->now(),
+					]);
 				}
 				
 			}else{
-				$data->student_reason = $req->swal_input;
+				// $data->student_reason = $req->swal_input;
+				model('StatusRemarks')::updateOrCreate([
+					'agent_student_id' => $req->id,
+					'remarks_type' => 'student',
+					'stages' => 'IO',
+				],[
+					'agent_student_list_id' => $req->list_id,
+					'status_id' => $req->student_enrollment_status,
+					'remarks' => $req->swal_input,
+					'remarks_date' => NULL,
+					'status_id' => $req->student_enrollment_status,
+					'added_by' => $auth_user->id,
+					'added_at' => $carbon->now(),
+				]);
 			}
 
 			$data->update();
@@ -3920,6 +4002,19 @@ class AjaxController extends Controller{
 				'user'=>$auth_user,
 			]);
 
+			model('StatusRemarks')::updateOrCreate([
+				'agent_student_id' => $req->id,
+				'remarks_type' => 'io_status',
+				'stages' => 'IO',
+			],[
+				'agent_student_list_id' => $req->list_id,
+				'status_id' => $req->student_enrollment_status,
+				'remarks' => $req->swal_input,
+				'status_id' => $req->student_enrollment_status,
+				'added_by' => $auth_user->id,
+				'added_at' => $carbon->now(),
+			]);
+
 			return res_msg('Agent status update Successfully!');
 
 		}elseif($name == "payment_student_status_update"){
@@ -3946,6 +4041,19 @@ class AjaxController extends Controller{
 				'value'=> $req->code,
 				'subject'=> 'Student payment status updated.',
 				'user'=>$auth_user,
+			]);
+
+			model('StatusRemarks')::updateOrCreate([
+				'agent_student_id' => $req->id,
+				'remarks_type' => 'payment',
+				'stages' => 'FO',
+			],[
+				'agent_student_list_id' => $req->list_id,
+				'status_id' => $req->student_enrollment_status,
+				'remarks' => $req->swal_input,
+				'status_id' => $req->student_enrollment_status,
+				'added_by' => $auth_user->id,
+				'added_at' => $carbon->now(),
 			]);
 
 			return res_msg('Agent status update Successfully!');
@@ -4012,6 +4120,19 @@ class AjaxController extends Controller{
 				'value'=> $req->code,
 				'subject'=> 'Finance office student status updated.',
 				'user'=>$auth_user,
+			]);
+
+			model('StatusRemarks')::updateOrCreate([
+				'agent_student_id' => $req->id,
+				'remarks_type' => 'fo_status',
+				'stages' => 'FO',
+			],[
+				'agent_student_list_id' => $req->list_id,
+				'status_id' => $req->student_enrollment_status,
+				'remarks' => $req->swal_input,
+				'status_id' => $req->student_enrollment_status,
+				'added_by' => $auth_user->id,
+				'added_at' => $carbon->now(),
 			]);
 
 			return res_msg('Finance office status update Successfully!');

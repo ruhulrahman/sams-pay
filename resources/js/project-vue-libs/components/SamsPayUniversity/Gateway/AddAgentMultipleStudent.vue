@@ -9,7 +9,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Applications</router-link></li>
+                                <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Lists</router-link></li>
                                 <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.intake_id}`">{{ intakeInfo.name }}</router-link></li>
                                 <li class="breadcrumb-item active">Import Agent Student</li>
                             </ol>

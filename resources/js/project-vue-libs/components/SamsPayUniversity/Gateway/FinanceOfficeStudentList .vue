@@ -196,19 +196,36 @@
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float(item.commission_percentage)+'%'"></small><br>
                             </td>
                             <td>
-                                <!-- <span  v-if="item.agent_company" v-html="item.agent_company.name"></span> -->
-                                <b-dropdown size="sm"  style="min-width: 90px" :text="payment_status_name(item)" :variant="'outline-' + payment_status_color(item)" :disabled="disabled">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_payment_statuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                        <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
-                                    </b-dropdown-item>
-                                </b-dropdown>
+                                <div class="d-flex">
+                                    <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + payment_status_color(item)" :disabled="disabled">
+                                        <template #button-content>
+                                            <small style="font-size: 10px" v-html="payment_status_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_payment_statuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+                                    <div v-if="item.payment_remarks">
+                                        <i :class="'fa fa-info-circle ml-1 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks" v-tooltip="item.payment_remarks.remarks"></i>
+                                        <i :class="'fa fa-info-circle ml-1 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks_date" v-tooltip="item.payment_remarks.remarks_date"></i>
+                                    </div>
+                                </div>
                             </td>
                             <td>
-                                <b-dropdown size="sm"  style="min-width: 90px" :text="fo_status_name(item)" :variant="'outline-' + fo_status_color(item)" :disabled="disabled">
-                                    <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                        <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
-                                    </b-dropdown-item>
-                                </b-dropdown>
+                                <div class="d-flex">
+                                    <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + fo_status_color(item)" :disabled="disabled">
+                                        <template #button-content>
+                                            <small style="font-size: 10px" v-html="fo_status_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+                                    <div v-if="item.fo_status_remarks">
+                                        <i :class="'fa fa-info-circle ml-1 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks" v-tooltip="item.fo_status_remarks.remarks"></i>
+                                        <i :class="'fa fa-info-circle ml-1 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks_date" v-tooltip="item.fo_status_remarks.remarks_date"></i>
+                                    </div>
+                                </div>
                             </td>
                             <td>
                                 <!-- <span class="text-truncate align-middle"><span class="badge badge-light-success" style="font-size:11px;">Approved</span></span> -->
@@ -1000,28 +1017,37 @@ export default{
                 buttonsStyling: false
             })
 
+            let level = 'Please specify reason';
+            let placeholder = 'Enter your specify reason';
+            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
             swalWithBootstrapButtons.fire({
-                title: 'Agent Status Update!',
-                html: "Are you sure to change status?",
+                title: 'FO Status Update!',
+                html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
+                preConfirm: () => {
+                    return [
+                        document.getElementById('swal_input').value
+                    ]
+                }
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
      
-                    this.foStatusUpdateConfirm(item, dropdown)
+                    this.foStatusUpdateConfirm(item, dropdown, result.value[0])
 
                 }
             })
         },
-        foStatusUpdateConfirm: async function(item, dropdown){
+        foStatusUpdateConfirm: async function(item, dropdown, swal_input){
             var ref=this;
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, { id: item.id, finance_office_status: dropdown.id, code: dropdown.code})
+                const params = Object.assign({}, item, { swal_input: swal_input, finance_office_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/university/ajax/fo_student_status_update'), params);
                 this.getFinanceOfficeListData();
                 swal("Status Update", res.msg, "success")
@@ -1040,28 +1066,38 @@ export default{
                 buttonsStyling: false
             })
 
+            let level = 'Please specify reason';
+            let placeholder = 'Enter your specify reason';
+            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
             swalWithBootstrapButtons.fire({
-                title: 'Agent Status Update!',
-                html: "Are you sure to change status?",
+                title: 'Payment Status Update!',
+                html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
                 cancelButtonText: 'No',
+                preConfirm: () => {
+                    return [
+                    // document.getElementById('enrollment_date').value,
+                    document.getElementById('swal_input').value
+                    ]
+                }
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
      
-                    this.paymentStatusUpdateConfirm(item, dropdown)
+                    this.paymentStatusUpdateConfirm(item, dropdown, result.value[0])
 
                 }
             })
         },
-        paymentStatusUpdateConfirm: async function(item, dropdown){
+        paymentStatusUpdateConfirm: async function(item, dropdown, swal_input){
             var ref=this;
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, { id: item.id, payment_status: dropdown.id, code: dropdown.code})
+                const params = Object.assign({}, item, { swal_input: swal_input, payment_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/university/ajax/payment_student_status_update'), params);
                 this.getFinanceOfficeListData();
                 swal("Status Update", res.msg, "success")
