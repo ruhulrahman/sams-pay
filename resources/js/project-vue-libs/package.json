@@ -6,7 +6,6 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build --target lib --inline-vue --name wc src/main.js",
-    "prod": "vue-cli-service build --name wc src/main.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "watch": "npm-watch",
     "start": "vue serve src/dev.js"

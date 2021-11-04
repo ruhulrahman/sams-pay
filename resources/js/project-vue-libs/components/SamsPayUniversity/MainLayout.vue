@@ -559,8 +559,6 @@ export default{
             this.flag.show_bell_notifications=false;
         },
         bell_notification_mark_as_read: async function(id, index){
-
-            alert('Working...');
             
             var ref=this;
             var jq=ref.jq();

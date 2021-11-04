@@ -642,6 +642,7 @@ export default{
                     ref.wait_me('.sidebar-form');
                     var res=await jq.post(url, form_data);
                     ref.alert(res.msg);
+                    ref.init_data();
                     ref.get_as_list_requests();
                 }catch(err){
                     ref.alert(ref.err_msg(err), 'error');
