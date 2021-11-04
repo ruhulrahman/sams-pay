@@ -46,7 +46,7 @@
                         <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.account_manager_id" :options="supervisorList" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
+                        <treeselect v-model="search.account_manager_id" :options="accountManagerList" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Signed up" autocomplete="off"/>
@@ -623,7 +623,7 @@ export default{
             agencyList: [],
             statusList: [],
             treeselectStatusList: [],
-            supervisorList: [],
+            accountManagerList: [],
             regionList: [],
             agentAgreementHisotryList: [],
             regionCountryList: [],
@@ -1146,10 +1146,10 @@ export default{
             var jq=ref.jq();
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_account_managers'));
-                this.supervisorList = res.data.managers.map(item => {
+                this.accountManagerList = res.data.managers.map(item => {
                     return {
                         id: item.id,
-                        label: item.user ? item.user.name : ''
+                        label: item.family_name + item.given_name
                     }
                 })
 

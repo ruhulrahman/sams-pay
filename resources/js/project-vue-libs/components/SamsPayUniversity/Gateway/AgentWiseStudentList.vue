@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Applications</router-link></li>
+                                <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Lists</router-link></li>
                                 
                                 <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.intake_id}`">{{ agentStudentListItem.list_code }}</router-link></li>
                                 <li class="breadcrumb-item active">Agent wise students</li>
@@ -142,7 +142,7 @@ export default{
         return {
             list_id: 4,
             intake_id: null,
-            activeItem: 'zero',
+            activeItem: 'one',
             userTreeselectList: [],
             agentStudentListItem: {},
             agentListInfo: {},

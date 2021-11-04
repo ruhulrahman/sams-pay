@@ -337,8 +337,8 @@ export default{
                         expand:false,
                         children:[
                             {
-                                id:'all_applications',
-                                label:'All Applications',
+                                id:'all_lists',
+                                label:'All Lists',
                                 url:'/gateway/all-application',
                                 icon:'file-text'
                             },/* {

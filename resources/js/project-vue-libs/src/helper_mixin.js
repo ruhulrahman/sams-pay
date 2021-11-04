@@ -245,6 +245,14 @@ export default {
 			const integerValue = value | 0
 			return Number(integerValue).toLocaleString()
 		},
+		float: function (value) {
+			const integerValue = parseFloat(value)
+			return Number(integerValue).toLocaleString()
+		},
+		float2: function (value) {
+			const double = parseFloat(value).toFixed(2)
+			return Number(double).toLocaleString()
+		},
 		hash_id: function (value, encode = true) {
 			var hashids = new Hashids('hashids_for_passing_url_id', 32);
 			if (encode) {

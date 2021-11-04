@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Applications</router-link></li>
+                                <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Lists</router-link></li>
                                 <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.id}`">{{ info.intake.name }}</router-link></li>
                                 <li class="breadcrumb-item active">Intake wise Agents</li>
                             </ol>
@@ -46,8 +46,12 @@
                                 <!-- (<span v-html="info.total_agents"></span>/<span v-html="info.total_students"></span>) -->
                             </strong>
 
-                            <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span>
+                            <!-- <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span> -->
                         </p>
+                        <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + info.total_agents"></small>
+                        <small @click="filterIoStatus()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + getIOTotal"></small>
+                        <small @click="filterFoStatus()" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + getFOTotal"></small>
+                        <small @click="filterClStatus()" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + getCLTotal"></small>
                     </div>
                     <div class="col-md-6  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -67,19 +71,33 @@
             
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <input type="text" v-model="search.agent_name" class="form-control" id="agent_name" placeholder="Agency name">
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="uni ref no">
+                    </div>
+                </div>
+                <div class="form-row pl-2  mb-2"  v-show="flag.show_filter">
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.list_id" class="form-control" id="list_id" placeholder="list id">
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.account_manager_id" :options="accountManagerList" placeholder="Select Account Manager" id="country_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
                         <div class="form-row">
                             <div class="col">
                                 <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
                             </div>                            
                             <div class="col">
-                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button>
+                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i>Search</button>
                             </div>
                         </div>
                     </div>
@@ -219,7 +237,18 @@
                                     <i class="fa fa-comments-o mr-50" v-on:click="open_list_request_form(item)"></i>
 
                                     <list-icon v-on:click="showActiviyLog()"></list-icon>
-
+                                    <div class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
+                                        <b class="avatar-content" v-html="'IO'"></b>
+                                    </div>
+                                    <div class="b-avatar badge badge-light-info rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
+                                        <b class="avatar-content" v-html="'FO'"></b>
+                                    </div>
+                                    <div class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
+                                        <b class="avatar-content" v-html="'CL'"></b>
+                                    </div>
+                                    <!-- <div class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
+                                        <b class="avatar-content" v-html="'IR'"></b>
+                                    </div> -->
                                 </td>
                                 <!-- <td>
                                     <span class="text-truncate align-middle" v-html="'£ ' + item.student_fees"></span><br>
@@ -310,6 +339,7 @@ import moment from 'moment'
 import SidebarForm from '../../SidebarForm';
 import { ListIcon, UserPlusIcon } from 'vue-feather-icons'
 import Hashids from 'hashids';
+import Treeselect from '@riophae/vue-treeselect';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 
 import StudentListRequest from '../Partials/StudentListRequest.vue';
@@ -321,9 +351,11 @@ export default{
         BPagination, BDropdown, BDropdownItem,
         SidebarForm,
         ListIcon, UserPlusIcon,
+        Treeselect,
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
-        StudentListRequest
+        StudentListRequest,
+        
     },
     data:()=>{
         return {
@@ -335,9 +367,18 @@ export default{
             },
             activityItem: {},
             activityLogs: [],
+            countryList: [],
+            accountManagerList: [],
             search: {
                 agent_code: '',
-                agent_name: ''
+                agent_name: '',
+                country_id: null,
+                account_manager_id: null,
+                uni_ref_no: '',
+                list_id: '',
+                io_status: '',
+                fo_status: '',
+                cl_status: '',
             },
             listData: [],
             flag:{
@@ -369,6 +410,24 @@ export default{
         };
     },
     methods:{
+        filterIoStatus: function () {
+            const data = this.listData.filter(item => item.io_status == null && item.fo_status == null && item.cl_status == null)
+            if (data.length) {
+                this.listData = data
+            }
+        },
+        filterFoStatus: function () {
+            const data = this.listData.filter(item => item.io_status != null && item.fo_status == null && item.cl_status == null)
+            if (data.length) {
+                this.listData = data
+            }
+        },
+        filterClStatus: function () {
+            const data = this.listData.filter(item => item.io_status != null && item.fo_status != null && item.cl_status == null)
+            if (data.length) {
+                this.listData = data
+            }
+        },
         ClearSearchData () {
             this.search.agent_code = ''
         },
@@ -605,7 +664,24 @@ export default{
 
             this.$refs.student_list_request.open_list_request_form(agent_student_list);
 
-        }
+        },
+        getAccountManagerList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_account_managers'));
+                this.accountManagerList = res.data.managers.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.family_name + item.given_name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -623,11 +699,31 @@ export default{
         },
         store_auth_user:function(){
             return this.cn(this.$store.state, 'site.auth_user', null);
+        },
+        getIOTotal: function () {
+            const data = this.listData.filter(item => item.io_status == null && item.fo_status == null && item.cl_status == null)
+            return data.length
+        },
+        getFOTotal: function () {
+            const data = this.listData.filter(item => item.io_status != null && item.fo_status == null && item.cl_status == null)
+            return data.length
+        },
+        getCLTotal: function () {
+            const data = this.listData.filter(item => item.io_status != null && item.fo_status != null && item.cl_status == null)
+            return data.length
         }
     },
-    created: function(){
+    created: async function(){
         this.setup_urls();
         this.gen_download_url();
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
+        this.getAccountManagerList()
     },
     mounted: function(){
         feather.replace();

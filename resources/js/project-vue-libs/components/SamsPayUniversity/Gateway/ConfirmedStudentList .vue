@@ -69,6 +69,11 @@
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                     <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
                     <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
+                    <button :disabled="disabled" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_agent()">
+                        <i data-feather="send"></i>
+                        <span v-if="disabled == true"> Completed</span>
+                        <span v-else> Send List to Agent</span>
+                    </button>
                 </div> 
             </div> 
         </div>
@@ -108,14 +113,15 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th></th>
-                            <th>#</th>
-                            <th>Student Details</th>
-                            <th>COURSE Details</th>
+                            <th width="1%"></th>
+                            <th width="1%">#</th>
+                            <th width="30%">Student Details</th>
+                            <th width="30%">COURSE Details</th>
+                            <th width="5%" class="text-right">Fees Scholarship</th>  
+                            <th width="5%" class="text-right">commissionable amount</th>  
                             <th>Status</th>
-                            <th>Fees/Comm </th> 
-                            <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th>
-                            <th></th>
+                            <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
@@ -124,6 +130,7 @@
                                 <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
                             </td>
                             <td v-html="index + pagination.slOffset"></td>
+                          
                             <td>
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <!-- <div class="avatar-wrapper">
@@ -156,10 +163,10 @@
                                         <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
-                                            <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
-                                            </small>★
-                                            <small style="font-size: 11px">
-                                                <span class="">Sponsored</span>
+                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
+                                            </small>
+                                            <small>
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
                                             </small>
                                         </span>
                                     </div>
@@ -167,25 +174,29 @@
                             </td>
                             <td>
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                    <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                 </span>
                                 <br />
                                 <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
                                     <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                 </small>
                             </td>
+                            <td>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                            </td>
+                            <td>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
+                            </td>
 
 
                             <td>
                                 <div class="d-flex justify-content-left align-items-center"><span data-toggle="tooltip" data-html="true" class="badge badge-light-success" title="" data-original-title="<span>Confirmed<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Confirmed</span><span data-toggle="tooltip" data-html="true" class="badge  badge-light-warning ml-1" title="" data-original-title="<span>Not Arrived<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Not Arrived</span><span data-toggle="tooltip" data-html="true" class="badge badge-light-success ml-1" title="" data-original-title="<span>Full Paid<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Full Paid</span></div>
                             </td>
-                            <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + item.tuition_fee"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + random_number(1000)+' &#9733; ' + random_number()"></small><br>
-                            </td>
-                            <td>
+                            <!-- <td>
                                 <div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div>
-                            </td>
+                            </td> -->
                             <td>
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
@@ -414,6 +425,56 @@ export default{
         };
     },
     methods:{
+        submit_to_agent: function(){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Send List to Agent?',
+                html: "Do you want to submit this list to Agent?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Agent, Confirm List will not be able to do further changes on this list.</p>",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.submit_to_agent_confirm()
+                }
+            })
+        },
+        submit_to_agent_confirm: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                const params = { list_id: this.list_id }
+                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_agent'), params);
+
+                this.getConfirmedListData();
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
         open_agent_student_list_activity_log: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -686,6 +747,9 @@ export default{
                 const params = Object.assign({}, { list_id: this.list_id })
                 var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                 this.agentListInfo = response.data.data
+                if (this.agentListInfo.cl_status) {
+                    this.disabled = true
+                }
                 // console.log('agentListInfo', this.agentListInfo)
 
             } catch (err) {

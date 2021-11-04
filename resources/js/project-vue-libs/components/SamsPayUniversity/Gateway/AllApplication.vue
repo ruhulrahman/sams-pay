@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">All Applications</li>
+                                <li class="breadcrumb-item active">All Lists</li>
                             </ol>
                         </div>
                     </div>
@@ -22,7 +22,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>All Applications</h3>
+                        <h3>All Lists</h3>
                     </div>
                 </div>
             </div>
