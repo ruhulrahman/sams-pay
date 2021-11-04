@@ -53,14 +53,14 @@
                         <treeselect v-model="agentListInfo.fo_status" @select="fo_status_updated(agentListInfo)" :options="student_fo_statuses_treeslect" placeholder="Select Status" id="io_status" autocomplete="off"/>
                     </span>
                 </div> -->
-                <div class="col-md-4">
+                <!-- <div class="col-md-4">
                     <div> 
                         <treeselect v-model="agentListInfo.fo_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <button @click="addfoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
-                </div>
+                </div> -->
             </div>
             <div class="col-md-5 d-flex">
                 <div class="col-md-12">
@@ -79,27 +79,34 @@
             </div> 
         </div>
         <div class="card">
-            <div class="card-datatable table-responsive pt-0"> 
-                <div class="d-flex align-items-center col-actions float-right  mb-1" style="margin-top: 15px;">
-                    <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i>
-                
-                    </button>
-                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
-                        <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
-                        <i class="fa fa-comments-o" style="font-size: 18px"></i>
-                    </span>
+            <div class="card-datatable table-responsive pt-0">
+                <div class="form-row" style="margin-top: 15px;">
+                    <div class="col-md-5 pl-2">
+                        <span v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="d-flex align-items-center float-right  mb-1">
+                            <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i>
+                        
+                            </button>
+                            <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
+                                <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
+                                <i class="fa fa-comments-o" style="font-size: 18px"></i>
+                            </span>
 
-                    <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
-                        <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                    </span>
+                            <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
+                                <span style="height: 18px; width: 18px;" data-feather="mail"></span>
+                            </span>
 
-                    <span class="mr-1 font-medium-2" v-tooltip="'Assign a task'" > 
-                        <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                    </span>
+                            <span class="mr-1 font-medium-2" v-tooltip="'Assign a task'" > 
+                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                            </span>
 
-                    <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
-                        <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
-                    </span>
+                            <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
+                                <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
+                            </span>
+                        </div>
+                    </div>
                 </div>
             
                 <!-- <table class="finance-ofice-list-table table">
@@ -169,10 +176,10 @@
                                         <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
-                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
+                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
                                             </small>
                                             <small>
-                                                <small v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
                                             </small>
                                         </span>
                                     </div>
@@ -188,12 +195,12 @@
                                 </small>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.tuition_fee)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float(item.scholarship)"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float(item.commission_percentage)+'%'"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                             </td>
                             <td>
                                 <div class="d-flex">
@@ -424,6 +431,7 @@ export default{
                 slOffset: 1
             },
             agentStudentListData: [],
+            totalCommissionAmount: 0,
             agentStudentData: [],
             agentListInfo: [],
             agentStudentListItem: {},
@@ -793,6 +801,15 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var com_response = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_total_comission_amount'), params);
+                this.totalCommissionAmount = com_response.data.total_commission
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         reviewFinanceOfficeStudentList: async function(){
@@ -1269,6 +1286,7 @@ export default{
     mounted: async function(){
         feather.replace();
         this.getFinanceOfficeListData()
+        this.getTotalCommissionAmount()
         this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {

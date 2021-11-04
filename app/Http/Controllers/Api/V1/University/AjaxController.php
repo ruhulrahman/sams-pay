@@ -389,10 +389,41 @@ class AjaxController extends Controller{
 				$qb->whereIn('agent_company_id', $agent_company_ids);
 			}
 			
+			if ($req->list_id) {
+				$qb->where('name', $req->list_id);
+			}
+			
 			if ($req->agent_name) {
 				$agent_company_ids = model('AgentCompany')::where('name', 'like', '%'.$req->agent_name.'%')->pluck('id');
 
 				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+			
+			if ($req->country_id) {
+				$agentCompanyIds = model('AgentCompany')::where('country_id', $req->country_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->account_manager_id) {
+				$agentCompanyIds = model('AgentCompany')::where('account_manager_id', $req->account_manager_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->uni_ref_no) {
+				$agentStudentListIds = model('AgentStudent')::where('uni_ref_no', $req->uni_ref_no)->pluck('list_id');
+				if ($agentStudentListIds) {
+					$qb->whereIn('id', $agentStudentListIds);
+				} else {
+					$qb->where('id', NULL);
+				}
 			}
 
 
@@ -447,6 +478,9 @@ class AjaxController extends Controller{
 				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
 				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
+				$tmp['io_status'] = $row->io_status;
+				$tmp['fo_status'] = $row->fo_status;
+				$tmp['cl_status'] = $row->cl_status;
 	            array_push($result, $tmp);
 
 	        }
@@ -1504,6 +1538,41 @@ class AjaxController extends Controller{
 				'list' => $users
 			]);
 
+		} elseif($name=="get_finance_office_student_total_comission_amount"){
+
+			$list_code_info=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list id.', 403);
+			}
+
+			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
+			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+
+			$total_commission = 0;
+
+			if ($agentStudentList) {
+				$agentStudent =model('AgentStudent')::where([
+					'agent_company_id' => $list_code_info->agent_company_id,
+					'list_id' => $list_code_info->id,
+					'io_status' => $io_status_completed->id
+				])->get();
+
+				foreach($agentStudent as $item){
+					$total_commission += $item->commission;					
+				}
+
+			} else {
+				return res_msg('Data not found', 200, [
+					'total_commission' => $total_commission
+				]);
+			}
+
+			return res_msg('Total Commission', 200, [
+				'total_commission' => $total_commission
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -3528,6 +3597,7 @@ class AjaxController extends Controller{
 			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
 			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
 			$AgentStudentList->io_status = $io_status_completed->id;
+			$AgentStudentList->io_accepted_at = $carbon::now();
 			$AgentStudentList->save();
 
 			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
@@ -3539,6 +3609,19 @@ class AjaxController extends Controller{
 			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
 			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
 			$AgentStudentList->fo_status = $fo_status_completed->id;
+			$AgentStudentList->fo_accepted_at = $carbon::now();
+			$AgentStudentList->save();
+
+			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
+
+			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
+
+		} else if($name=="agent_student_submit_to_agent"){
+
+			$cl_status_confirmed = model('Status')::where('code', 'cl_status_confirmed')->first();
+			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
+			$AgentStudentList->cl_status = $cl_status_confirmed->id;
+			$AgentStudentList->cl_accepted_at = $carbon::now();
 			$AgentStudentList->save();
 
 			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();

@@ -54,14 +54,14 @@
                         <treeselect v-model="agentListInfo.io_status" @select="io_status_updated(agentListInfo)" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
                     </span>
                 </div>   -->
-                <div class="col-md-4">
+                <!-- <div class="col-md-4">
                     <div>
                         <treeselect v-model="agentListInfo.io_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
-                </div>
+                </div> -->
             </div>
             <div class="col-md-5 d-flex">
                 <div class="col-md-12" style="">
@@ -168,10 +168,10 @@
                                         <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
                                         <small class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
-                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentStudentListItem.list_code }}</span>
+                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
                                             </small>
                                             <small>
-                                                <small v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
                                             </small>
                                         </small>
                                     </div>
@@ -189,12 +189,12 @@
                                 </small>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.tuition_fee)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float(item.scholarship)"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
                             </td>
                             <td>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + integer(item.commission)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float(item.commission_percentage)+'%'"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                             </td>
                             <td>
                                 <div class="d-flex">
