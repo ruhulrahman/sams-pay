@@ -1885,6 +1885,20 @@ class AjaxController extends Controller
 
 			return res_msg('Student list request status updated.');
 
+		}elseif($name=="set_notification_read_at"){
+
+			$v=validate_ajax([
+				'notification_id'=>'required|exists:notifications,id'
+			]);
+
+			if($v->error) return $v->msg;
+
+			$auth_user->unreadNotifications()->where([
+				'id'=>$req->notification_id
+			])->update(['read_at' => now()]);
+
+			return res_msg('Notification mark as read.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

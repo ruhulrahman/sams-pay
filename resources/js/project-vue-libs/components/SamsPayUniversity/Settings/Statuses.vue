@@ -85,6 +85,7 @@
                             </div>
                         </div>
                         <div class="card-body p-0">
+                            <div class="table-responsive">
                             <table class="table table-sm">
                                 <thead>
                                     <tr>
@@ -121,6 +122,7 @@
                                     </tr>
                                 </tbody>
                             </table>
+                            </div>
                         </div>
                         <div class="card-footer"></div>
                     </div>

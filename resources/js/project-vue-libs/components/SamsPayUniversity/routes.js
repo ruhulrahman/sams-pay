@@ -37,6 +37,8 @@ import Permits from './Settings/Permits.vue';
 import AddEditRole from './Settings/AddEditRole.vue';
 import AccessRoles from './Settings/AccessRoles.vue';
 
+import AsListReq from './Gateway/AsListReq.vue';
+
 export default [
     { 
       path: '/',
@@ -185,5 +187,10 @@ export default [
       path: '/gateway/import-agent-multiple-student/:intake_id',
       component: AddAgentMultipleStudent,
       name: 'AddAgentMultipleStudent'
+    },
+    {
+      path: '/gateway/communications',
+      component: AsListReq,
+      name: 'AsListReq'
     }
 ]
