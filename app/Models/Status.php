@@ -8,6 +8,7 @@ class Status extends Model
 {
 
     protected $guarded = ['id'];
+    protected $appends = ['parsed_data'];
 
     public function group()
     {
@@ -18,4 +19,11 @@ class Status extends Model
     {
         return $this->hasMany(Role::class, 'user_type_id');
     }
+
+    public function getParsedDataAttribute(){
+
+        return json_decode($this->data);
+
+    }
+
 }

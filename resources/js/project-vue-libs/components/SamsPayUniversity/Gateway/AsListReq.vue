@@ -1,0 +1,688 @@
+<template>
+<section class="root">
+    <main-layout>
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Communications</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Gateway</router-link></li>
+                                <li class="breadcrumb-item active">Communications</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="card">
+            <div class="card-body p-1">
+                <div class="d-inline mr-1">
+                    Total <span class="badge badge-pill badge-primary" v-html="info.list_req_counter.total"></span>
+                </div>
+                <div class="d-inline mr-1">
+                    Open <span class="badge badge-pill badge-primary" v-html="info.list_req_counter.open"></span>
+                </div>
+                <div class="d-inline mr-1">
+                    Closed <span class="badge badge-pill badge-primary" v-html="info.list_req_counter.closed"></span>
+                </div>
+            </div>
+        </div> -->
+
+        <div class="card mt-1 as-list-req">
+            <div class="card-header d-inline">
+
+                <div class="row">
+                    <div class="col">
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-primary">
+                                Total - <span v-html="info.list_req_counter.total"></span>
+                            </span>
+                        </div>
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-success">
+                                Open - <span v-html="info.list_req_counter.open"></span>
+                            </span>
+                        </div>
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-danger">
+                                Closed - <span v-html="info.list_req_counter.closed"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col text-right">
+                        <button class="btn btn-sm btn-primary" v-on:click="toggle_list_request_form()">
+                            <i class="fa fa-plus-square-o mr-25"></i>
+                            Add New
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th width="2%">#</th>
+                                <th>List Ref</th>
+                                <th class="text-center">Student Ref</th>
+                                <th width="20%">Title</th>
+                                <th class="text-center">Type</th>
+                                <th width="20%">Last Comment</th>
+                                <th>Status</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(row, index) in list.as_list_requests.data" :key="index">
+                                <td v-html="index+1"></td>
+                                <td>
+                                    <span v-if="row.agent_student_list" v-html="row.agent_student_list.list_code"></span>
+                                    <span v-else>-</span>
+                                </td>
+                                <td class="text-center">
+                                    <span v-if="row.agent_student" v-html="row.agent_student.uni_ref_no"></span>
+                                    <span v-else>-</span>
+                                </td>
+                                <td>
+                                    <p class="m-0" v-html="row.message"></p>
+                                    <a v-if="row.attachment_url" :href="row.attachment_url">
+                                        <i class="fa fa-paperclip" aria-hidden="true"></i>
+                                        Attachment
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <span v-if="row.request_type" v-html="row.request_type.name" class="badge badge-pill" :class="'badge-light-'+row.request_type.parsed_data.color"></span>
+                                    <span v-else>-</span>    
+                                </td>
+                                <td >
+                                    <span v-if="row.last_comment" v-html="row.last_comment.comment"></span>
+                                </td>
+                                <td>
+                                    <span v-show="row.status=='Open'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(row)">Open</span>
+                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-danger hand" v-on:click="update_list_req_status(row)">Closed</span>
+                                </td>
+                                <td class="text-center">
+                                    <i class="fa fa-search hand" v-on:click="toggle_list_req_comments(true, row)"></i>
+                                </td>
+                            </tr>
+                            <tr v-show="!list.as_list_requests.data.length">
+                                <td colspan="8" class="text-center">
+                                    <strong>
+                                        <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
+                                        Found no Communication.
+                                    </strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <b-pagination
+                    class="mt-1 mr-1"
+                    align="right"
+                    v-model="pagination.currentPage"
+                    pills
+                    :per-page="pagination.perPage"
+                    :total-rows="pagination.totalRows"
+                    @input="get_as_list_requests()"
+                    >
+                </b-pagination>
+            </div>
+        </div>
+
+        <sidebar-form
+            :show_sidebar="flag.show_list_req_comments"
+            v-on:toggle-sidebar="toggle_list_req_comments()"
+        >
+            <div class="mb-1">
+            <h5>
+                <span class="align-middle">Request Details</span>
+            </h5>
+            </div>
+
+            <div class="card">
+                <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
+                    <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
+                </div>
+                <div class="card-body p-50">
+                    <strong v-html="info.active_list_req.message"></strong>
+                    <a class="d-block" v-if="cn(info.active_list_req, 'attachment_url', null)" :href="info.active_list_req.attachment_url">
+                        <i class="fa fa-paperclip" aria-hidden="true"></i>
+                        Attachment
+                    </a>
+                </div>
+                <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
+                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-success badge-pill">Open</span>
+                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-danger badge-pill">Closed</span>
+
+                    <small>
+                    <i class="fa fa-user-o mx-25"></i>
+                    <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span>
+                    <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
+                    <span v-html="dDate(info.active_list_req.created_at)"></span>
+                    </small>
+                </div>
+            </div>
+
+            <div class="row" v-show="info.active_list_req.status=='Open'">
+            <div class="col text-right mt-50">
+                <span class="badge badge-light-primary hand" v-on:click="toggle_comment_form()">Add Comment</span>
+            </div>
+            </div>
+
+            <div class="list-req-comment-form" v-show="form.list_req_comment.show_form">
+            <div class="row mt-50">
+                <div class="col form-group">
+                <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Comment here..."></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-7 form-group">
+                    <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="comment_attachment"/>
+                </div>
+                <div class="col form-group text-right">
+                    <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
+                        Save
+                    </button>
+                    <button class="btn btn-light btn-sm waves-effect waves-float waves-light ml-50"
+                        v-on:click="toggle_comment_form(false)"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </div>
+            </div>
+
+            <div class="req-comments-section">
+
+            <div class="comment-block" v-for="row in list.list_req_comments" :key="row.id">
+                <div class="d-flex justify-content-left align-items-center">
+                <div class="avatar-wrapper">
+                    <div class="avatar  bg-light-primary  mr-1">
+                    <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
+                    </div>
+                </div>
+                <div class="d-flex flex-column">
+                    <small class="font-weight-bold" v-html="row.comment"></small>
+                    <small class="emp_post text-muted">
+                        <a class="mr-1" v-if="row.attachment_url" :href="row.attachment_url">
+                            <i class="fa fa-paperclip mx-25" aria-hidden="true"></i>
+                            <span>Attachment</span>
+                        </a>
+                        <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
+                        <span v-html="row.created_at_date"></span>
+                        <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
+                        <span v-html="row.created_at"></span>
+                    </small>
+                </div>
+                </div>
+            </div>
+
+            </div>
+        </sidebar-form>
+
+        <sidebar-form
+            :show_sidebar="flag.show_new_req_form"
+            v-on:toggle-sidebar="toggle_list_request_form()"
+        >
+
+            <div class="mb-1">
+                <h5>
+                    <span class="align-middle">Add New</span>
+                </h5>
+            </div>
+
+            <div class="list-request-form-section">
+                <div class="row">
+                    <div class="col form-group">
+                    <textarea
+                        class="form-control"
+                        rows="2"
+                        placeholder="Enter your message"
+                        v-model="form.list_request.message"
+                    ></textarea>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label for="req_types" class="form-label">
+                            Select Type
+                        </label>
+                        <treeselect v-model="form.list_request.req_type_id" :options="treeselect_req_types" placeholder="Select Communication Type" autocomplete="off" id="req_types"/>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-7 form-group">
+                        <label for="req_attachment" class="form-label">
+                            Add Attachment
+                        </label>
+                        <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="comment_attachment"/>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <button
+                            class="
+                            btn btn-primary btn-sm
+                            waves-effect waves-float waves-light
+                            "
+                            v-on:click="save_list_request()"
+                        >
+                            Save
+                        </button>
+                        <button
+                            class="
+                            btn btn-light btn-sm
+                            waves-effect waves-float waves-light ml-50
+                            "
+                            v-on:click="toggle_list_request_form()"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        
+        </sidebar-form>
+
+    </main-layout>
+</section>
+</template>
+
+<script>
+
+import MainLayout from '../MainLayout.vue';
+import SidebarForm from '../../SidebarForm.vue';
+import feather from 'feather-icons';
+import { BPagination } from 'bootstrap-vue';
+import Treeselect from '@riophae/vue-treeselect';
+import Swal from 'sweetalert2';
+//import moment from 'moment';
+
+export default{
+    name: 'AsListReq',
+    components:{
+        MainLayout, BPagination, SidebarForm, Treeselect
+    },
+    data:()=>{
+        return {
+            list:{
+                as_list_requests:{
+                    data:[]
+                },
+                list_req_types:[],
+                list_req_comments:[],
+                list_req_statuses:{
+                    'Open':'Open',
+                    'Closed': 'Closed'
+                }
+            },
+            info:{
+                list_req_counter:{
+                    total: 0,
+                    open: 0,
+                    closed: 0
+                },
+                active_list_req:{}
+            },
+            form: {
+                list_request:{
+                    show_form: false,
+                    student_id:'',
+                    message:'',
+                    list_id:'',
+                    req_type_id:null
+                },
+                list_req_comment:{
+                    show_form: false,
+                    list_request_id:'',
+                    comment:''
+                },
+                list_req_status:{
+                    id:'',
+                    status:''
+                },
+                file_form_data:null
+            },
+            flag:{
+                show_list_req_comments: false,
+                show_new_req_form: false
+            }
+        };
+    },
+    methods:{
+        init_data: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/get_as_list_req_init_data');
+
+            try{
+                ref.wait_me('.as-list-req');
+                var res=await jq.get(url);
+                ref.info.list_req_counter=res.data.list_req_counter;
+                ref.list.list_req_types=res.data.list_req_types;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.as-list-req', 'hide');
+            }
+
+        },
+        get_as_list_requests: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/get_as_list_requests');
+            var qstr={
+                page: this.pagination.currentPage
+            }
+
+            try{
+                ref.wait_me('.as-list-req');
+                var res=await jq.get(url, qstr);
+                ref.list.as_list_requests=res;
+                ref.pagination.currentPage=res.current_page;
+                ref.pagination.perPage=res.per_page;
+                ref.pagination.totalRows=res.total;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.as-list-req', 'hide');
+            }
+
+        },
+        toggle_list_request_form: function () {
+
+            var ref = this;
+            var form = ref.form.list_request;
+            ref.flag.show_new_req_form = !ref.flag.show_new_req_form;
+
+            if(!ref.flag.show_new_req_form){
+                form.message = "";
+                form.list_id = "";
+                form.student_id = "";
+                form.req_type_id = null;
+                ref.$refs.req_attachment.value='';
+            }else{
+                ref.form.file_form_data=new FormData();
+            }
+
+        },
+        save_list_request: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/save_student_list_request');
+
+            var form_data=ref.form.file_form_data;
+
+            form_data.append(
+                'student_id',
+                ref.form.list_request.student_id
+            );
+
+            form_data.append(
+                'message',
+                ref.form.list_request.message
+            );
+
+            form_data.append(
+                'list_id',
+                ref.form.list_request.list_id
+            );
+
+            form_data.append(
+                'req_type_id',
+                ref.form.list_request.req_type_id
+            );
+
+            ref.wait_me('.sidebar-form');
+
+            jq.ajax({
+                url: url,
+                data: form_data,
+                processData: false,
+                contentType: false,
+                type: 'POST',
+                success: res=>{
+
+                    ref.alert(res.msg);
+                    ref.toggle_list_request_form(false);
+                    ref.init_data();
+                    ref.get_as_list_requests();
+
+                }
+            }).fail(
+                err=>ref.alert(ref.err_msg(err), 'error')
+            ).always(()=>ref.wait_me('.sidebar-form', 'hide'));
+
+            /* try{
+                ref.wait_me('.sidebar-form');
+                var res=await jq.post(url, ref.form.list_request);
+                ref.alert(res.msg);
+                ref.close_new_request_form();
+                ref.get_student_list_requests();
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.sidebar-form', 'hide');
+            } */
+
+        },
+        get_list_req_comments: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            var qstr={
+                list_request_id: ref.info.active_list_req.id
+            }
+
+            var url=ref.url('api/v1/university/ajax/get_student_list_req_comments');
+
+            try{
+                ref.list.list_req_comments=[];
+                ref.wait_me('.req-comments-section');
+                var res=await jq.get(url, qstr);
+                ref.list.list_req_comments=res.data.list_req_comments;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.req-comments-section', 'hide');
+            }
+
+        },
+        toggle_list_req_comments: async function(overwrite=null, row){
+
+            var ref=this;
+
+            if(overwrite===null){        
+                ref.flag.show_list_req_comments=!ref.flag.show_list_req_comments;
+            }else if(overwrite){
+                ref.flag.show_list_req_comments=true;
+            }else{
+                ref.flag.show_list_req_comments=false;
+            }
+
+            if(ref.flag.show_list_req_comments){
+                ref.info.active_list_req=row;
+                ref.get_list_req_comments()
+            }else{
+                ref.info.active_list_req={};
+                ref.list.list_req_comments=[];
+            }
+
+        },
+        toggle_comment_form: function(overwrite=null){
+
+            var ref=this;
+            var form=ref.form.list_req_comment;
+
+            if(overwrite===null){        
+                form.show_form=!form.show_form;
+            }else if(overwrite){
+                form.show_form=true;
+            }else{
+                form.show_form=false;
+            }
+
+            if(form.show_form){
+                form.list_request_id=ref.info.active_list_req.id;
+                form.comment='';
+                ref.form.file_form_data=new FormData();
+            }else{
+                form.list_request_id='';
+                form.comment='';
+                ref.form.file_form_data=null;
+                ref.$refs.comment_attachment.value='';
+            }
+
+        },
+        comment_attachment: function(e){
+            
+            var file_input=e.target.files[0];
+            this.form.file_form_data.append(
+                'attachment', file_input
+            );
+
+        },
+        save_list_req_comment: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/save_student_list_req_comment');
+
+            var form_data=ref.form.file_form_data;
+
+            form_data.append(
+                'list_request_id',
+                ref.form.list_req_comment.list_request_id
+            );
+
+            form_data.append(
+                'comment',
+                ref.form.list_req_comment.comment
+            );
+
+            ref.wait_me('.sidebar-form');
+
+            jq.ajax({
+                url: url,
+                data: form_data,
+                processData: false,
+                contentType: false,
+                type: 'POST',
+                success: res=>{
+
+                    ref.alert(res.msg);
+                    ref.toggle_comment_form(false);
+                    ref.get_list_req_comments();
+
+                }
+            }).fail(
+                err=>ref.alert(ref.err_msg(err), 'error')
+            ).always(()=>ref.wait_me('.sidebar-form', 'hide'));
+
+            /* try{
+                ref.wait_me('.sidebar-form');
+                var res=await jq.post(url, ref.form.list_req_comment);
+                ref.alert(res.msg);
+                ref.toggle_comment_form(false);
+                ref.get_list_req_comments();
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.sidebar-form', 'hide');
+            } */
+
+        },
+        update_list_req_status: async function(row){
+
+            var swal_confirm = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success mr-1',
+                    cancelButton: 'btn btn-light'
+                },
+                buttonsStyling: false
+            })
+
+            var { value: status } = await swal_confirm.fire({
+            title: 'Update communication Status',
+            input: 'radio',
+            inputValue: row.status,
+            inputOptions: this.list.list_req_statuses,
+            showCancelButton: true,
+            inputValidator: (value) => {
+                if (!value) {
+                    return 'Please select a status'
+                }
+            }
+            });
+
+            if(status){
+
+                var ref=this;
+                var jq=ref.jq();
+                var url=ref.url('api/v1/university/ajax/update_list_req_status');
+
+                var form_data={
+                    id: row.id,
+                    status: status
+                };
+
+                try{
+                    ref.wait_me('.sidebar-form');
+                    var res=await jq.post(url, form_data);
+                    ref.alert(res.msg);
+                    ref.init_data();
+                    ref.get_as_list_requests();
+                }catch(err){
+                    ref.alert(ref.err_msg(err), 'error');
+                }finally{
+                    ref.wait_me('.sidebar-form', 'hide');
+                }
+
+            }
+
+        }
+    },
+    computed: {
+        treeselect_req_types: function(){
+
+            return this.list.list_req_types.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            });
+
+        }
+    },
+    created: async function(){
+        this.setup_urls();
+        this.init_data();
+    },
+    mounted: function(){
+        feather.replace();
+        this.get_as_list_requests();
+    }
+}
+</script>
+
+<style scoped>
+.comment-block{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
+}
+</style>

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class StudentListRequest extends Model{
 
     protected $guarded=['id'];
+    protected $appends = ['attachment_url'];
 
     public function visible_type(){
         return $this->belongsTo(Status::class, 'visible_type_id');
@@ -20,12 +21,32 @@ class StudentListRequest extends Model{
         return $this->belongsTo(AgentStudentList::class, 'list_id');
     }
 
+    public function agent_student(){
+        return $this->belongsTo(AgentStudent::class, 'student_id');
+    }
+
     public function comments(){
 
         return $this->hasMany(
             StudentListRequestComment::class, 'list_request_id'
         );
         
+    }
+
+    public function request_type(){
+        return $this->belongsTo(Status::class, 'req_type_id');
+    }
+
+    public function attachment(){
+        return $this->belongsTo(AwsMedia::class, 'attachment_id');
+    }
+
+    public function getAttachmentUrlAttribute(){
+
+        if($this->attachment_id){
+            return tmp_aws_media($this->attachment_id);
+        }else return NULL;
+
     }
 
 }

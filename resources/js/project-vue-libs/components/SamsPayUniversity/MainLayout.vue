@@ -231,7 +231,8 @@
                         <ul class="dropdown-menu" v-if="row.children">
                             <li v-for="inner_row in row.children" :key="inner_row.id">
                                 <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
-                                    <i :data-feather="inner_row.icon"></i>
+                                    <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
+                                    <i v-if="inner_row.icon_type=='fontawesome'" :class="inner_row.icon"></i>
                                     <span v-html="inner_row.label"></span>
                                 </router-link>
                                 <a v-else class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
@@ -360,6 +361,12 @@ export default{
                                 label:'Dispute List',
                                 url:'',
                                 icon:'file-text'
+                            },{
+                                id: 'as_list_req',
+                                label: 'Communications',
+                                url:'/gateway/communications',
+                                icon_type: 'fontawesome',
+                                icon: 'fa fa-comments-o'
                             }
                         ]
                     },{

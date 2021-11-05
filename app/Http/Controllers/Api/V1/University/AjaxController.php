@@ -1538,6 +1538,61 @@ class AjaxController extends Controller{
 				'list' => $users
 			]);
 
+		}elseif($name=="get_as_list_req_init_data"){
+
+			$qb=model('StudentListRequest')::where([
+				'uni_id'=>$auth_uni->id
+			]);
+
+			return res_msg('Student list request count result', 200, [
+				'list_req_counter'=>[
+					'total'=>(clone $qb)->count(),
+					'open'=>(clone $qb)->where([
+						'status'=>'Open'
+					])->count(),
+					'closed'=>(clone $qb)->where([
+						'status'=>'Closed'
+					])->count()
+				],
+				'list_req_types'=>get_statuses('as_list_req_types')
+			]);
+
+		}elseif($name=="get_as_list_requests"){
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('StudentListRequest')::where([
+				'uni_id'=>$auth_uni->id
+			])->with([
+				'agent_student_list', 'agent_student', 'request_type', 'added_by'
+			])->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+			foreach($qbd as $row){
+
+				$row->last_comment=$row->comments()->latest()->first();
+
+			}
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $qbd->toArray()
+	        );
+
 		} else if($name=="get_finance_office_student_total_comission_amount"){
 
 			$list_code_info=model('AgentStudentList')::where(
@@ -1573,6 +1628,7 @@ class AjaxController extends Controller{
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
 			]);
+
 		} else if($name=="get_io_agent_all_student_io_status_completed"){
 
 			$agentStudentList=model('AgentStudentList')::where(
@@ -1617,46 +1673,6 @@ class AjaxController extends Controller{
 				]);
 			}
 		} else if($name=="get_fo_agent_all_student_fo_status_completed"){
-
-			$agentStudentList=model('AgentStudentList')::where(
-				'id', $req->list_id
-			)->first();
-
-			if(empty($agentStudentList)){
-				return res_msg('Send list id.', 403);
-			}
-
-			$io_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
-
-			$total_fo_status = 0;
-
-			$agentStudentTotolListCount =model('AgentStudent')::where([
-				'agent_company_id' => $agentStudentList->agent_company_id,
-				'list_id' => $agentStudentList->id,
-			])->count();
-
-			$agentStudent =model('AgentStudent')::where([
-				'agent_company_id' => $agentStudentList->agent_company_id,
-				'list_id' => $agentStudentList->id,
-				'finance_office_status' => $io_status_completed->id
-			])->get();
-
-			foreach($agentStudent as $item){
-				if ($item->finance_office_status != NULL) {
-					$total_fo_status += 1;
-				}
-			}
-
-			if ($agentStudentTotolListCount == $total_fo_status) {
-				return res_msg('Total Commission', 200, [
-					'data' => TRUE
-				]);
-			} else {
-				return res_msg('Total Commission', 200, [
-					'data' => FALSE
-				]);
-			}
-		} else if($name=="get_cl_agent_all_student_cl_status_completed"){
 
 			$agentStudentList=model('AgentStudentList')::where(
 				'id', $req->list_id
@@ -3842,7 +3858,9 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				//'visible_type' => 'required|string|in:user_type_agent,user_type_university',
 				'message' => 'required|string',
-				'list_id' => 'required'
+				//'list_id' => 'required',
+				'attachment'=>'nullable|file',
+				//'req_type_id'=>'required'
 			], [
 				'visible_type.required' => 'Please select user type.'
 			]);
@@ -3858,23 +3876,39 @@ class AjaxController extends Controller{
 			$creator_type=get_status('user_type_university');
 			//$visible_type=get_status($req->visible_type);
 
-			$comment=model('StudentListRequest')::create([
+			if($req->req_type_id){
+				$as_list_req_type=get_status((int) $req->req_type_id);
+			}else{
+				$as_list_req_type=get_status('as_list_req_others');
+			}
+
+			if($req->attachment){
+				$aws_media=upload_aws_media($req->attachment);
+			}else{
+				$aws_media=NULL;
+			}		
+
+			$as_list_req=model('StudentListRequest')::create([
+				'uni_id'=>$auth_uni->id,
+				'agent_id'=>cn($as_list, 'agent_company_id', NULL),
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
 				'student_id'=>$req->student_id,
 				//'visible_type_id'=>$visible_type->id,
-				'message'=>$req->message
+				'message'=>$req->message,
+				'req_type_id'=>$as_list_req_type->id,
+				'attachment_id'=>cn($aws_media, 'id', NULL)
 			]);
 
 			$agent_users=model('User')::where([
 				'active'=>1,
-				'institute_id'=>$as_list->agent_company_id
+				'institute_id'=>cn($as_list, 'agent_company_id', NULL)
 			])->get();
 
 			\Notification::send(
 				$agent_users,
-				new \App\Notifications\StudentListRequest($comment)
+				new \App\Notifications\StudentListRequest($as_list_req)
 			);
 
 			/* $agent_users=model('User')::where([
@@ -4042,7 +4076,8 @@ class AjaxController extends Controller{
 
 			$v=Validator::make($req->all(), [
 				'list_request_id'=>'required',
-				'comment' => 'required'
+				'comment' => 'required',
+				'attachment'=>'nullable|file'
 			]);
 
 			if($v->fails()){
@@ -4052,9 +4087,16 @@ class AjaxController extends Controller{
 
 			$as_list_req=model('StudentListRequest')::find($req->list_request_id);
 
+			if($req->attachment){
+				$aws_media=upload_aws_media($req->attachment);
+			}else{
+				$aws_media=NULL;
+			}
+
 			$comment=model('StudentListRequestComment')::create([
 				'list_request_id'=>$req->list_request_id,
 				'comment'=>$req->comment,
+				'attachment_id'=>cn($aws_media, 'id', NULL),
 				'creator_id'=>$auth_user->id
 			]);
 
