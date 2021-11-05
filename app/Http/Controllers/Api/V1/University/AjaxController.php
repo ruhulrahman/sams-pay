@@ -434,19 +434,21 @@ class AjaxController extends Controller{
 
 			$as_submitted_status=get_status('as_submission_submitted');
 
+			$io_approved_status=get_status('student_io_status_completed');
+			$dispute_status=get_status('agent_tagged_status_dispute');
+			$fo_approved_status=get_status('student_fo_status_completed');
+
 	        foreach($qbd as $row){
 
-	        	$students = model('AgentStudent')::where([
+				$sqb=model('AgentStudent')::where([
 					'intake_id'=>$intake->id,
 					'agent_company_id'=>$row->agent_company_id,
 					'submission_status_id'=>$as_submitted_status->id
-				])->first();
+				]);
 
-	        	$studentCount = model('AgentStudent')::where([
-					'agent_company_id'=>$row->agent_company_id,
-					'intake_id'=>$req->intake_id,
-					'submission_status_id'=>$as_submitted_status->id
-				])->count();
+	        	$students=(clone $sqb)->first();
+
+	        	$studentCount=(clone $sqb)->count();
 
 	        	$verifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
@@ -458,6 +460,18 @@ class AjaxController extends Controller{
 	        	/* if(empty($students)){
 	        		$students=[];
 	        	} */
+
+				$total_io_approved=(clone $sqb)->where([
+					'io_status'=>$io_approved_status->id
+				])->count();
+
+				$total_dispute=(clone $sqb)->where([
+					'agent_tagged_status'=>$dispute_status->id
+				])->count();
+
+				$total_fo_approved=(clone $sqb)->where([
+					'finance_office_status'=>$fo_approved_status->id
+				])->count();
 
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
@@ -481,6 +495,9 @@ class AjaxController extends Controller{
 				$tmp['io_status'] = $row->io_status;
 				$tmp['fo_status'] = $row->fo_status;
 				$tmp['cl_status'] = $row->cl_status;
+				$tmp['total_io_approved'] = (int) $total_io_approved;
+				$tmp['total_dispute'] = (int) $total_dispute;
+				$tmp['total_fo_approved'] = (int) $total_fo_approved;
 	            array_push($result, $tmp);
 
 	        }

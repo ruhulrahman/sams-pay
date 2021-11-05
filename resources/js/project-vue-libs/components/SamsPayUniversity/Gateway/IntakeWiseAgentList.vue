@@ -140,13 +140,16 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th><span v-tooltip="'Account Manager'">AM</span></th>
-                                <th>SL</th>
+                                <th class="px-1">
+                                    <span v-tooltip="'Account Manager'">AM</span>
+                                </th>
+                                <th class="px-1">SL</th>
                                 <th>List Ref</th>
                                 <th>Business Name &#38; Banner ID</th>
-                                <th>Total Students</th>
-                                <th class="text-center">Auto Verified</th>
-                                <th>Dispute</th>
+                                <!-- <th>Total Students</th> -->
+                                <th class="px-1">Students</th>
+                                <!-- <th class="text-center">Auto Verified</th> -->
+                                <!-- <th>Dispute</th> -->
                                 <th>Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
                                 <th>Actions</th>
@@ -162,7 +165,7 @@
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
-                                <td class="account-manager">
+                                <td class="account-manager px-1">
                                     <div v-if="item.agent_company">
                                         <div v-if="item.agent_company.account_manager">
                                             <span></span>
@@ -187,7 +190,7 @@
                                         </router-link>
                                     </div>
                                 </td>
-                                <td v-html="index + pagination.slOffset"></td>
+                                <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="list-ref">
                                     <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
                                     <!-- <span class="">12, 8, 1</span> -->
@@ -215,11 +218,26 @@
                                     
                                 </td>
 
-                                <td class="text-center total-students" v-html="item.student_total"></td>
+                                <td class="total-students">
+                                    <span v-html="item.student_total" class="badge badge-light-secondary"></span><br>
 
-                                <td class="text-center auto-verified">
-                                    <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
+                                    <div class="d-inline mr-1" v-if="item.total_io_approved">
+                                        <strong class="mr-25 text-success" v-html="item.total_io_approved"></strong>
+                                        <small class="text-success">IO Approved</small>
+                                    </div>
+                                    <div class="d-inline mr-1" v-if="item.total_fo_approved">
+                                        <strong class="mr-25 text-info" v-html="item.total_fo_approved"></strong>
+                                        <small class="text-info">FO Approved</small>
+                                    </div>
+                                    <div class="d-inline mr-1" v-if="item.total_dispute">
+                                        <strong class="mr-25 text-danger" v-html="item.total_dispute"></strong>
+                                        <small class="text-danger">Dispute</small>
+                                    </div>
                                 </td>
+
+                                <!-- <td class="text-center auto-verified">
+                                    <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
+                                </td> -->
 
                                 <!-- <td>
                                     <small class="badge badge-light-secondary" v-html="item.student_total"></small><br>
@@ -227,7 +245,7 @@
                                     <small class="text-info" v-html="item.student_total_partially_paid + ' Partially Paid'"></small>, 
                                     <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
                                 </td> -->
-                                <td class="text-center dispute">-</td>
+                                <!-- <td class="text-center dispute">-</td> -->
                                 <td class="projected-comm">
                                     &#163;<span v-html="random_number(15000)"></span>
                                 </td>
