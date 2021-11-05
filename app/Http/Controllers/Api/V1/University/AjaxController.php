@@ -1538,7 +1538,7 @@ class AjaxController extends Controller{
 				'list' => $users
 			]);
 
-		} elseif($name=="get_finance_office_student_total_comission_amount"){
+		} else if($name=="get_finance_office_student_total_comission_amount"){
 
 			$list_code_info=model('AgentStudentList')::where(
 				'id', $req->list_id
@@ -1573,6 +1573,129 @@ class AjaxController extends Controller{
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
 			]);
+		} else if($name=="get_io_agent_all_student_io_status_completed"){
+
+			$agentStudentList=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+			if(empty($agentStudentList)){
+				return res_msg('Send list id.', 403);
+			}
+
+			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
+			$io_status_declined = model('Status')::where('code', 'student_io_status_declined')->first();
+
+			$total_io_status = 0;
+
+			$agentStudentTotolListCount =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+			])->count();
+
+			$agentStudent =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+				'io_status' => $io_status_completed->id
+			])->orwhere([
+				'io_status' => $io_status_declined->id
+			])->get();
+
+			foreach($agentStudent as $item){
+				if ($item->io_status != NULL) {
+					$total_io_status += 1;
+				}
+			}
+
+			if ($agentStudentTotolListCount == $total_io_status) {
+				return res_msg('Total Commission', 200, [
+					'data' => TRUE
+				]);
+			} else {
+				return res_msg('Total Commission', 200, [
+					'data' => FALSE
+				]);
+			}
+		} else if($name=="get_fo_agent_all_student_fo_status_completed"){
+
+			$agentStudentList=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+			if(empty($agentStudentList)){
+				return res_msg('Send list id.', 403);
+			}
+
+			$io_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
+
+			$total_fo_status = 0;
+
+			$agentStudentTotolListCount =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+			])->count();
+
+			$agentStudent =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+				'finance_office_status' => $io_status_completed->id
+			])->get();
+
+			foreach($agentStudent as $item){
+				if ($item->finance_office_status != NULL) {
+					$total_fo_status += 1;
+				}
+			}
+
+			if ($agentStudentTotolListCount == $total_fo_status) {
+				return res_msg('Total Commission', 200, [
+					'data' => TRUE
+				]);
+			} else {
+				return res_msg('Total Commission', 200, [
+					'data' => FALSE
+				]);
+			}
+		} else if($name=="get_cl_agent_all_student_cl_status_completed"){
+
+			$agentStudentList=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+			if(empty($agentStudentList)){
+				return res_msg('Send list id.', 403);
+			}
+
+			$io_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
+
+			$total_fo_status = 0;
+
+			$agentStudentTotolListCount =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+			])->count();
+
+			$agentStudent =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+				'finance_office_status' => $io_status_completed->id
+			])->get();
+
+			foreach($agentStudent as $item){
+				if ($item->finance_office_status != NULL) {
+					$total_fo_status += 1;
+				}
+			}
+
+			if ($agentStudentTotolListCount == $total_fo_status) {
+				return res_msg('Total Commission', 200, [
+					'data' => TRUE
+				]);
+			} else {
+				return res_msg('Total Commission', 200, [
+					'data' => FALSE
+				]);
+			}
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
