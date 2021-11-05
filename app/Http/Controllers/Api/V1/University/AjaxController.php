@@ -390,7 +390,7 @@ class AjaxController extends Controller{
 			}
 			
 			if ($req->list_id) {
-				$qb->where('name', $req->list_id);
+				$qb->where('list_code', $req->list_id);
 			}
 			
 			if ($req->agent_name) {
