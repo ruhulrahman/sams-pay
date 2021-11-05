@@ -133,24 +133,23 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th width="1%"></th>
-                            <th width="1%">#</th>
-                            <th width="30%">Student Details</th>
-                            <th width="30%">COURSE Details</th>
-                            <th width="5%" class="text-right">Fees Scholarship</th>  
-                            <th width="5%" class="text-right">commissionable amount</th>  
-                            <th width="7%">Payment</th>  
-                            <th width="7%">FO. Status</th>
-                            <th width="7%">Actions</th>
+                            <th class="px-1" width="2%">#</th>
+                            <th class="px-1"  width="25%">Student Details</th>
+                            <th class="px-1"  width="25%">COURSE Details</th>
+                            <th width="5%" class="text-right px-1">Fees Scholarship</th>  
+                            <th width="5%" class="text-right px-1">commissionable amount</th>  
+                            <th class="px-1"  width="7%">Payment</th>  
+                            <th class="px-1"  width="7%">FO. Status</th>
+                            <th class="px-1 text-center"  width="7%">Actions</th>
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
-                            <td>
-                                <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
+                            <td class="px-1">
+                                <span class="d-inline" v-html="index + pagination.slOffset"></span>
+                                <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
                             </td>
-                            <td v-html="index + pagination.slOffset"></td>
-                            <td>
+                            <td class="px-1">
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
@@ -179,19 +178,22 @@
                                         >
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
-                                        <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
+                                        <small class="emp_post text-muted" >
+                                            <span v-html="dDate(item.student_dob)"></span> ★
+                                          <span v-html="item.funding_source"></span>
+                                        </small>
                                         <span class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
                                             </small>
                                             <small>
-                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small>
                                             </small>
                                         </span>
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                     <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                 </span>
@@ -200,15 +202,15 @@
                                     <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                 </small>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <div class="d-flex">
                                     <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + payment_status_color(item)" :disabled="disabled">
                                         <template #button-content>
@@ -224,7 +226,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <div class="d-flex">
                                     <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + fo_status_color(item)" :disabled="disabled">
                                         <template #button-content>
@@ -240,10 +242,10 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="px-1 text-center">
                                 <!-- <span class="text-truncate align-middle"><span class="badge badge-light-success" style="font-size:11px;">Approved</span></span> -->
                                 
-                                <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
+                                <!-- <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
                                     <div v-if="item.approval_status">
                                         <span v-html="item.approval_status.name" :class="'badge badge-pill badge-light-' + item.approval_status.color"></span>
                                     </div>
@@ -251,7 +253,7 @@
                                         <input class="custom-control-input" type="checkbox" name="approval_student_ids" :id="'agent-student-checkbox-' + item.id" :value="item.id" v-model="form.student_approval_status.agent_student_ids" v-on:change="check_all_student_approval_status()">
                                         <label class="custom-control-label" :for="'agent-student-checkbox-' + item.id"></label>
                                     </div>
-                                </div>
+                                </div> -->
                                 
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon mr v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>

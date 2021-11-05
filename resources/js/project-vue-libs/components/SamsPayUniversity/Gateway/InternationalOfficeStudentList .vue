@@ -1181,15 +1181,15 @@ export default{
             var level ='';
             var placeholder ='';
             var html_input ='';
-            if(dropdown.code == 'Enrolled'){
+            if(dropdown.code == 'student_enroll_status_enrolled'){
                 level = 'Please specify Enrollment date';
                 placeholder = 'Enter your Enrollment date';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
-            }else if(dropdown.code == 'Started Online'){
+            }else if(dropdown.code == 'student_enroll_status_started_online'){
                 level = 'Please specify Started Online date';
                 placeholder = 'Enter your Started Online date';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
-            }else if(dropdown.code == 'Withdrawal'){
+            }else if(dropdown.code == 'student_enroll_status_withdrawn'){
                 level = 'Please specify withdrawal reason';
                 placeholder = 'Enter your withdrawal reason';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';

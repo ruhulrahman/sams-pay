@@ -102,7 +102,8 @@
                                                 <th width="8%">Subject Name</th>
                                                 <th  width="6%">Tuition fee</th>
                                                 <!-- <th>Progression</th> -->
-                                                <th width="8%">Commission Type</th>
+                                                <th width="7%">Commission Type</th>
+                                                <th width="7%">Funding</th>
                                                 <th width="3%"></th>
                                             </tr>
                                         </thead>
@@ -174,11 +175,16 @@
                                                         <option value="0">No</option>
                                                     </select>
                                                 </td> -->
-                                                <td width="8%">
+                                                <td width="7%">
                                                     <!-- <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/> -->
                                                     <!-- <treeselect v-model="row.commission_type" :options="commissionTypeList" placeholder="Select" id="commission_type" autocomplete="off"/> -->
                                                     <v-select v-model="row.commission_type" :options="commissionTypeList" :reduce="item => item.id"></v-select>
-                                                </td>                              
+                                                </td>
+                                                <td width="7%">
+                                                    <!-- <input type="text" id="commission_type" class="form-control form-control-sm" v-model="row.commission_type"/> -->
+                                                    <!-- <treeselect v-model="row.commission_type" :options="commissionTypeList" placeholder="Select" id="commission_type" autocomplete="off"/> -->
+                                                    <v-select v-model="row.funding_source" :options="list.funding_sources" :reduce="item => item.id"></v-select>
+                                                </td>                  
                                                 <td class="text-center" width="3%">
                                                     <button v-if="index==0" v-on:click="add_student_form_row(index)" type="button" class="btn btn-primary btn-sm btn-block">
                                                         <plus-icon size="1.5x" class="custom-class"></plus-icon>
@@ -232,7 +238,11 @@ export default{
             visible: true,
             list:{
                 countries:[],
-                course_levels:[]
+                course_levels:[],
+                funding_sources:[
+                    {id:'Self Funded', label: 'Self Funded'},
+                    {id:'Sponsored', label: 'Sponsored'}
+                ]
             },
             saveData: true,
             configs: {
@@ -259,7 +269,8 @@ export default{
                     subject_name:'',
                     tuition_fee:'',
                     progression:'',
-                    commission_type: null
+                    commission_type: null,
+                    funding_source:null
                 }]
             },
             row: {

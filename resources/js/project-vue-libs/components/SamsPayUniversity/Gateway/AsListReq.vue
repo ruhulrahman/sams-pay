@@ -54,10 +54,10 @@
                         </div>
                     </div>
                     <div class="col text-right">
-                        <button class="btn btn-sm btn-primary" v-on:click="toggle_list_request_form()">
+                        <!-- <button class="btn btn-sm btn-primary" v-on:click="toggle_list_request_form()">
                             <i class="fa fa-plus-square-o mr-25"></i>
                             Add New
-                        </button>
+                        </button> -->
                     </div>
                 </div>
 
@@ -89,10 +89,10 @@
                                     <span v-else>-</span>
                                 </td>
                                 <td>
-                                    <p class="m-0" v-html="row.message"></p>
-                                    <a v-if="row.attachment_url" :href="row.attachment_url">
-                                        <i class="fa fa-paperclip" aria-hidden="true"></i>
-                                        Attachment
+                                    <span class="m-0" v-html="row.message"></span>
+                                    <a class="ml-50" v-if="row.attachment_url" :href="row.attachment_url">
+                                        <i class="fa fa-paperclip" aria-hidden="true" v-tooltip="'Attachment'"></i>
+                                        
                                     </a>
                                 </td>
                                 <td class="text-center">
@@ -209,9 +209,8 @@
                 <div class="d-flex flex-column">
                     <small class="font-weight-bold" v-html="row.comment"></small>
                     <small class="emp_post text-muted">
-                        <a class="mr-1" v-if="row.attachment_url" :href="row.attachment_url">
-                            <i class="fa fa-paperclip mx-25" aria-hidden="true"></i>
-                            <span>Attachment</span>
+                        <a class="mr-50" v-if="row.attachment_url" :href="row.attachment_url">
+                            <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
                         </a>
                         <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
                         <span v-html="row.created_at_date"></span>
@@ -518,6 +517,7 @@ export default{
             }else{
                 ref.info.active_list_req={};
                 ref.list.list_req_comments=[];
+                ref.toggle_comment_form(false);
             }
 
         },

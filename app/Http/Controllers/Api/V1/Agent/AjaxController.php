@@ -739,6 +739,7 @@ class AjaxController extends Controller
 				//'students.*.tuition_fee' => 'required',
 				//'students.*.progression' => 'required',
 				'students.*.commission_type' => 'required',
+				'students.*.funding_source' => 'required|string|in:Sponsored,Self Funded',
 			]
 			, [
 				'students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
@@ -759,6 +760,7 @@ class AjaxController extends Controller
 				//'students.*.tuition_fee' => 'Please fill the tuition fee field.',
 				//'students.*.progression' => 'The progression field is required.',
 				'students.*.commission_type' => 'Please fill the commission type field.',
+				'students.*.funding_source.required' => 'Please select funding source from dropdown.',
 			]
 			);
 
@@ -802,6 +804,7 @@ class AjaxController extends Controller
 					'tuition_fee' => $student['tuition_fee'],
 					//'progression' => $student['progression'],
 					'commission_type' => $student['commission_type'],
+					'funding_source' => $student['funding_source'],
 					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
@@ -1259,6 +1262,7 @@ class AjaxController extends Controller
 	            'agent_students.*.intake_year' => 'required',
 	            //'agent_students.*.intake_id' => 'required',
 	            'agent_students.*.tuition_fee' => 'required',
+	            'agent_students.*.funding_source' => 'required',
 	        ], [
 				'agent_students.*.uni_ref_no.required' => 'Please fill the uni_ref_no field.',
 				'agent_students.*.first_name.required' => 'Please fill the first_name field.',
@@ -1270,6 +1274,7 @@ class AjaxController extends Controller
 				'agent_students.*.intake_month.required' => 'intake_month Not match or empty.',
 				'agent_students.*.intake_year.required' => 'intake_year Not match or empty.',
 				'agent_students.*.tuition_fee.required' => 'Please fill the tuition_fee field.',
+				'agent_students.*.funding_source.required' => 'Funding source is missing in given document.',
 			]);
 
 	        if ($validator->fails()) {
@@ -1308,6 +1313,7 @@ class AjaxController extends Controller
 					'subject' => $item['subject'],
 					'course_level_id' => $item['course_level_id'],
 					'tuition_fee' => $item['tuition_fee'],
+					'funding_source' => $item['funding_source'],
 					//'intake_id' => $item['intake_id'],
 					'intake_month'=>$intake_month,
 					//'intake_year' => $item['intake_year'],

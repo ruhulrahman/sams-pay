@@ -48,6 +48,7 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
             'course_level_id' => $course_level->id,
             'intake_month' => $row['intake_month'],
             'intake_year' => $row['intake_year'],
+            'funding_source' => $row['funding_source'],
             'intake_id' =>NULL,
             'country_name' => $country->name,
             'nationality' => $country->citizenship,
