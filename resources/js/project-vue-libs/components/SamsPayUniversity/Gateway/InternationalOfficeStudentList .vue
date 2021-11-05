@@ -903,6 +903,15 @@ export default{
                         ref.alert(ref.err_msg(err), 'error');
                     }
 
+                    try {
+                        const params = Object.assign({}, { list_id: this.list_id })
+                        var com_response = await jq.get(ref.url('api/v1/university/ajax/get_io_agent_all_student_io_status_completed'), params);
+                        this.completeButtonShow = com_response.data.data
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+
                 }
             }
 
@@ -915,8 +924,7 @@ export default{
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
                 });
-                // this.disabled = this.agentStudentListData.every(item => item.io_status_code == 'student_io_status_completed' || item.io_status_code == 'student_io_status_declined')
-                this.completeButtonShow = this.agentStudentListData.every(item => item.io_status_code == 'student_io_status_completed' || item.io_status_code == 'student_io_status_declined')
+                // this.completeButtonShow = this.agentStudentListData.every(item => item.io_status_code == 'student_io_status_completed' || item.io_status_code == 'student_io_status_declined')
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res);
                 this.gen_download_url();

@@ -781,6 +781,15 @@ export default{
                         ref.alert(ref.err_msg(err), 'error');
                     }
 
+                    try {
+                        const params = Object.assign({}, { list_id: this.list_id })
+                        var complete_response = await jq.get(ref.url('api/v1/university/ajax/get_fo_agent_all_student_fo_status_completed'), params);
+                        this.completeButtonShow = complete_response.data.data
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+
                 }
             }
 
@@ -795,7 +804,7 @@ export default{
                         return Object.assign({}, item)
                     });
 
-                    this.completeButtonShow = this.agentStudentListData.every(item => item.fo_status_code == 'student_fo_status_completed')
+                    // this.completeButtonShow = this.agentStudentListData.every(item => item.fo_status_code == 'student_fo_status_completed')
                 }
                 
                 // console.log('this.agentStudentListData', this.agentStudentListData)
@@ -811,8 +820,8 @@ export default{
 
             try {
                 const params = Object.assign({}, { list_id: this.list_id })
-                var com_response = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_total_comission_amount'), params);
-                this.totalCommissionAmount = com_response.data.total_commission
+                var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_total_comission_amount'), params);
+                this.totalCommissionAmount = commission_response.data.total_commission
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
