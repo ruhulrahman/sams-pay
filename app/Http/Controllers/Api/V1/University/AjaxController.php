@@ -3882,6 +3882,7 @@ class AjaxController extends Controller{
 	            'agent_students.*.intake_year' => 'required',
 	            //'agent_students.*.intake_id' => 'required',
 	            'agent_students.*.tuition_fee' => 'required',
+	            'agent_students.*.funding_source' => 'required|string',
 	        ], [
 				'agent_students.*.agent_banner_code.required' => 'Please fill the banner code field.',
 				'agent_students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
@@ -3966,12 +3967,15 @@ class AjaxController extends Controller{
 					]);
 				}
 
+				$funding_source=empty($item['funding_source'])?'Self Funded':$item['funding_source'];
+
 				$student_info = model('AgentStudent')::create([
 					'agent_code' => $item['agent_banner_code'],
 					'uni_ref_no' => $item['uni_ref_no'],
 					'first_name' => $item['first_name'],
 					'last_name' => $item['last_name'],
 					'dob' => new Carbon($item['dob']),
+					'funding_source'=>$funding_source,
 					'country_id' => $item['country_id'],
 					'subject' => $item['subject'],
 					'course_level_id' => $item['course_level_id'],

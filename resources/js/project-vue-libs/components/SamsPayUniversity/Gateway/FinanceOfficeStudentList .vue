@@ -61,6 +61,12 @@
                 <div class="col-md-3">
                     <button @click="addfoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
                 </div> -->
+
+                <h6 class="ml-1 mt-25">
+                    <strong class="hand" v-tooltip="'Demo University'">DU</strong>,
+                    <strong class="hand" v-tooltip="'Admin User'">AU</strong>
+                </h6>
+
             </div>
             <div class="col-md-5 d-flex">
                 <div class="col-md-12">

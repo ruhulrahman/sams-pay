@@ -31,11 +31,13 @@
                     </h5> -->
                 </div>
                 <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
-                <div class="col-md-2">
+                <!-- <div class="col-md-2">
                     <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span>
                     
                 </div>
-                    <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                    <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span> -->
+
+                    
                 <div class="col-md-6" style="margin-top: -24px;">
                     <!-- <span class="ml-1"> 
                         <select class="select2 form-control task-assigned" id="task-assigned3" name="task-assigned">

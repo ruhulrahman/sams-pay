@@ -37,6 +37,8 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
             'intake_month', $row['intake_year'
         ])->first(); */
 
+        $funding_source=empty($row['funding_source'])?'Self Funded':$row['funding_source'];
+
         $insertArray = [
             'agent_banner_code' => $row['agent_banner_code'],
             'agent_company_name' => $agentCompany ? $agentCompany->name : '',
@@ -46,6 +48,7 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
             'first_name' => $row['given_name'],
             'last_name' => $row['family_name'],
             'dob' => $now->parse($row['dob'])->toDateTimeString(),
+            'funding_source'=>$funding_source,
             'country_id' => $country->id,
             'subject' => $row['subject'],
             'course_level' => $row['course_level'],

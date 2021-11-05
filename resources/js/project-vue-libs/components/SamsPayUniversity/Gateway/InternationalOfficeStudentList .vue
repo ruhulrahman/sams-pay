@@ -62,6 +62,12 @@
                 <div class="col-md-3">
                     <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
                 </div> -->
+
+                <h6 class="ml-1 mt-25">
+                    <strong class="hand" v-tooltip="'Demo University'">DU</strong>,
+                    <strong class="hand" v-tooltip="'Admin User'">AU</strong>
+                </h6>
+
             </div>
             <div class="col-md-5 d-flex">
                 <div class="col-md-12" style="">
@@ -109,16 +115,15 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th width="1%"></th>
-                            <th width="1%">#</th>
-                            <th width="30%">Student Details</th>
-                            <th width="30%">COURSE Details</th>
-                            <th width="5%" class="text-right">Fees Scholarship</th>  
-                            <th width="5%" class="text-right">commissionable amount</th>  
-                            <th width="7%">Agent</th>
-                            <th width="7%">Student</th> 
+                            <th class="px-1">#</th>
+                            <th class="px-1" width="30%">Student Details</th>
+                            <th class="px-1" width="30%">COURSE Details</th>
+                            <th width="5%" class="text-right px-1">Fees Scholarship</th>  
+                            <th width="5%" class="text-right px-1">commissionable amount</th>  
+                            <th class="px-1" width="7%">Agent</th>
+                            <th class="px-1" width="7%">Student</th> 
                             <!-- <th>V.Status</th>  -->
-                            <th width="7%">IO.Status</th>
+                            <th class="px-1" width="7%">IO.Status</th>
                             <!-- <th>
                                 <div class="custom-control custom-checkbox">
                                     <input class="custom-control-input" type="checkbox" id="check-all-bulk-student" v-model="form.student_approval_status.checked_all" v-on:change="check_all_student_approval_status(true)">
@@ -126,17 +131,18 @@
                                 </div>
                                 <input type="checkbox" v-model="selectAll">
                             </th> -->
-                            <th width="6%">Actions</th>
-                            <th width="1%"></th>
+                            <th class="px-1" width="6%">Actions</th>
+                            <!-- <th class="px-1" width="1%"></th> -->
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
-                            <td>
-                                <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
+
+                            <td class="px-1">
+                                <span class="d-inline" v-html="index + pagination.slOffset"></span>
+                                <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
                             </td>
-                            <td v-html="index + pagination.slOffset"></td>
-                            <td>
+                            <td class="px-1">
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
@@ -165,19 +171,22 @@
                                         >
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
-                                        <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
+                                        <small class="emp_post text-muted" >
+                                            <span v-html="dDate(item.student_dob)"></span> ★
+                                          <span v-html="item.funding_source"></span>
+                                        </small>
                                         <small class="text-truncate align-middle cursor-pointer">
                                             <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
                                             </small>
                                             <small>
-                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small>
                                             </small>
                                         </small>
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                     <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                 </span>
@@ -188,15 +197,15 @@
                                     <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                 </small>
                             </td>
-                            <td>
+                            <td class="px-1"> 
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <div class="d-flex">
                                     <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
                                         <template #button-content>
@@ -212,7 +221,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <div class="d-flex">
                                     <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
                                         <template #button-content>
@@ -232,7 +241,7 @@
                                 <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
                                 <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
                             </td> -->
-                            <td>
+                            <td class="px-1">
                                 <div class="d-flex">
                                     <b-dropdown size="sm" id="dropdown_button" style="min-width: 90px;" :variant="'outline-' + io_status_color(item)" :disabled="disabled">
                                         <template #button-content>
@@ -260,13 +269,13 @@
                                 </div>
                                 <input type="checkbox" v-model="selected" :value="item.id" number>
                             </td> -->
-                            <td class="text-center">
+                            <td class="text-center px-1">
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
                             </td>
-                            <td>
+                            <!-- <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
-                            </td>
+                            </td> -->
                         </tr>
                     </tbody>
                     <tbody v-else>
@@ -1491,5 +1500,15 @@ export default{
 }
 #dropdown_button{
     font-size: 10px !important;
+}
+
+.multiple-avatars{
+    display: inline;
+    margin-right: -4px;
+    /* border: 1px solid #777; */
+    border-radius: 50%;
+    padding: 2px;
+    padding-bottom: 4px;
+    background-color: #ddd;
 }
 </style>
