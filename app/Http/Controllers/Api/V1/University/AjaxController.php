@@ -4237,9 +4237,8 @@ class AjaxController extends Controller{
 				'stages' => 'IO',
 			],[
 				'agent_student_list_id' => $req->list_id,
-				'status_id' => $req->student_enrollment_status,
+				'status_id' => $req->agent_tagged_status,
 				'remarks' => $req->swal_input,
-				'status_id' => $req->student_enrollment_status,
 				'added_by' => $auth_user->id,
 				'added_at' => $carbon->now(),
 			]);
@@ -4348,9 +4347,8 @@ class AjaxController extends Controller{
 				'stages' => 'IO',
 			],[
 				'agent_student_list_id' => $req->list_id,
-				'status_id' => $req->student_enrollment_status,
+				'status_id' => $req->io_status,
 				'remarks' => $req->swal_input,
-				'status_id' => $req->student_enrollment_status,
 				'added_by' => $auth_user->id,
 				'added_at' => $carbon->now(),
 			]);
@@ -4389,9 +4387,8 @@ class AjaxController extends Controller{
 				'stages' => 'FO',
 			],[
 				'agent_student_list_id' => $req->list_id,
-				'status_id' => $req->student_enrollment_status,
+				'status_id' => $req->payment_status,
 				'remarks' => $req->swal_input,
-				'status_id' => $req->student_enrollment_status,
 				'added_by' => $auth_user->id,
 				'added_at' => $carbon->now(),
 			]);
@@ -4468,9 +4465,8 @@ class AjaxController extends Controller{
 				'stages' => 'FO',
 			],[
 				'agent_student_list_id' => $req->list_id,
-				'status_id' => $req->student_enrollment_status,
+				'status_id' => $req->finance_office_status,
 				'remarks' => $req->swal_input,
-				'status_id' => $req->student_enrollment_status,
 				'added_by' => $auth_user->id,
 				'added_at' => $carbon->now(),
 			]);

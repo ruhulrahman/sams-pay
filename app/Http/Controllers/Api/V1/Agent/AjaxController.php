@@ -265,11 +265,14 @@ class AjaxController extends Controller
 					'agent_company_id' => $agent_company->id,
 				])->first();
 
+				
 				$agentStudentListByFoStatusCompleted = model('AgentStudentList')::where([
 					'intake_id' => $row->id,
 					'agent_company_id' => $agent_company->id,
-					'fo_status' => $fo_status_completed->id,
-				])->first();
+					// 'fo_status' => $fo_status_completed->id,
+					])->whereNotNull('cl_status')->first();
+					
+				
 
 				$agentStudentConfirmCount = 0;
 
@@ -278,7 +281,7 @@ class AjaxController extends Controller
 						'intake_id' => $row->id,
 						'agent_company_id'=> $agent_company->id,
 						'list_id'=> $agentStudentListByFoStatusCompleted->id,
-						'finance_office_status'=> $fo_status_completed->id,
+						// 'finance_office_status'=> $fo_status_completed->id,
 					])->count();
 				}
 
@@ -585,13 +588,18 @@ class AjaxController extends Controller
 
 			// info($fo_status_completed);
 
-			$query=model('AgentStudent')::with('country','course_level_data', 'submission_status', 'intake')
-										->where([
-											'agent_company_id' => $agent_company->id,
-											'finance_office_status' => $fo_status_completed->id,
-											'list_id' => $req->list_id,
-										])
-										->orderBy('id', 'desc');
+			$query=model('AgentStudent')::with(
+				'country',
+				'course_level_data', 
+				'submission_status', 
+				'intake',
+				'agent_accept_remarks',
+				)->where([
+					'agent_company_id' => $agent_company->id,
+					'finance_office_status' => $fo_status_completed->id,
+					'list_id' => $req->list_id,
+				])
+				->orderBy('id', 'desc');
 
 			if ($req->country_id) {
 				$query->where('country_id', $req->country_id);
@@ -1904,6 +1912,36 @@ class AjaxController extends Controller
 			])->update(['read_at' => now()]);
 
 			return res_msg('Notification mark as read.');
+
+		} else if($name == "agent_student_agent_accept_status_update"){
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->agent_accept_status = $req->agent_accept_status;
+			$data->update();
+
+
+			act_log([
+				'code'=>'agent_accept_status',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Agent accept status updated.',
+				'user'=>$auth_user,
+			]);
+
+			model('StatusRemarks')::updateOrCreate([
+				'agent_student_id' => $req->id,
+				'remarks_type' => 'agent_accepted',
+				'stages' => 'AGT',
+			],[
+				'agent_student_list_id' => $req->list_id,
+				'status_id' => $req->agent_accept_status,
+				'remarks' => $req->swal_input,
+				'added_by' => $auth_user->id,
+				'added_at' => $carbon->now(),
+			]);
+
+			return res_msg('Agent accept status update Successfully!');
 
 		}
 

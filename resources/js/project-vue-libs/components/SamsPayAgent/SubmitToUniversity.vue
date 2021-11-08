@@ -72,7 +72,7 @@
                                 <td class="text-center" v-html="item.student"></td>
                                 <td class="text-center">-</td>
                                 <td class="text-center">
-                                    <span v-if="item.as_confirm_count && item.student_submitted_at" @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count">
+                                    <span v-if="item.as_confirm_count" @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count">
                                     </span>
                                     <span v-else>-</span>                                   
                                 </td>
