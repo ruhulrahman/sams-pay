@@ -425,7 +425,18 @@ class AjaxController extends Controller{
 					$qb->where('id', NULL);
 				}
 			}
-
+			
+			if ($req->io_status) {
+				$qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->fo_status) {
+				$qb->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->cl_status) {
+				$qb->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status');
+			}
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1729,6 +1740,66 @@ class AjaxController extends Controller{
 					'data' => FALSE
 				]);
 			}
+		} else if($name=="intake_wise_agent_student_list_count"){
+
+	        $qb = model('AgentStudentList')::where('intake_id', $req->intake_id)->orderBy('id', 'DESC');
+			
+			if ($req->agent_code) {
+				$agent_company_ids = model('AgentCompany')::where('agent_code', $req->agent_code)->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+			
+			if ($req->list_id) {
+				$qb->where('list_code', $req->list_id);
+			}
+			
+			if ($req->agent_name) {
+				$agent_company_ids = model('AgentCompany')::where('name', 'like', '%'.$req->agent_name.'%')->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+			
+			if ($req->country_id) {
+				$agentCompanyIds = model('AgentCompany')::where('country_id', $req->country_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->account_manager_id) {
+				$agentCompanyIds = model('AgentCompany')::where('account_manager_id', $req->account_manager_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->uni_ref_no) {
+				$agentStudentListIds = model('AgentStudent')::where('uni_ref_no', $req->uni_ref_no)->pluck('list_id');
+				if ($agentStudentListIds) {
+					$qb->whereIn('id', $agentStudentListIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+
+
+	        $total_list_data = $qb->count();
+	        $total_io_status = $qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $total_fo_status = $qb->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $total_cl_status = $qb->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
+
+	        return res_msg('data count list', 200, [
+				'total_list_data' => $total_list_data,
+				'total_io_status' => $total_io_status,
+				'total_fo_status' => $total_fo_status,
+				'total_cl_status' => $total_cl_status,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

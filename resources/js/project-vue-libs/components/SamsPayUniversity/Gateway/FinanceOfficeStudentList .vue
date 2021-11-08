@@ -136,8 +136,8 @@
                             <th class="px-1" width="2%">#</th>
                             <th class="px-1"  width="25%">Student Details</th>
                             <th class="px-1"  width="25%">COURSE Details</th>
-                            <th width="5%" class="text-right px-1">Fees Scholarship</th>  
-                            <th width="5%" class="text-right px-1">commissionable amount</th>  
+                            <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
+                            <th width="5%" class="text-right px-1">Commission</th>
                             <th class="px-1"  width="7%">Payment</th>  
                             <th class="px-1"  width="7%">FO. Status</th>
                             <th class="px-1 text-center"  width="7%">Actions</th>
@@ -202,9 +202,10 @@
                                     <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                 </small>
                             </td>
-                            <td class="px-1">
+                            <td class="px-1"> 
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
                             </td>
                             <td class="px-1">
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
@@ -1303,7 +1304,7 @@ export default{
     mounted: async function(){
         feather.replace();
         this.getFinanceOfficeListData()
-        this.getTotalCommissionAmount()
+        // this.getTotalCommissionAmount()
         this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
