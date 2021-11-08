@@ -1,41 +1,30 @@
 <template>
-<section class="dashboard">
-    <main-layout>
-        <div class="content-header row">
-            <div class="content-header-left col-md-12 col-12 mb-2">
-                <div class="row breadcrumbs-top">
-                    <div class="col-6">
-                        <!-- <h2 class="content-header-title float-left mb-0">Submit List</h2> -->
-                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">Submit List</h5>
-                        <div class="breadcrumb-wrapper">
-                            <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
-                                <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
-                                <!-- <li class="breadcrumb-item active">Student List By Intake</li> -->
-                                <li class="breadcrumb-item active" v-html="cn(intakeItem, 'name', 'Loading...')"></li>
-                            </ol>
-                        </div>
-                    </div>
-                    <div class="col-6 text-right">
-                        <!-- <span v-if="cn(intakeItem, 'end_date', null)" v-html="'Deadline: '+ dDate(intakeItem.end_date)"></span> -->
-                    </div>
-                </div>
-            </div>
-        </div>
+
 
         <div class="card agency-list-card">
             <div class="card-body p-0">
                 <div class="row p-2">
                     <div class="col-md-6">
-                        <h3>Confirmed Student List</h3>
+                        <h3>Student List</h3>
                     </div>
-                    <div class="col-md-6 text-right">
+                    <div class="col-md-6 text-right" v-show="inDeadline" >
 
-                        <!-- <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
+                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
                             <b-dropdown-item download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
-                        </b-dropdown> -->
+                        </b-dropdown>                        
+
+                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" :to="`/add-student/${hash_id(this.search.intake_id)}`">
+                            <i data-feather="plus-square"></i>
+                            Add New Student
+                        </router-link> -->
+
+                        <router-link v-if="!studentListItem.submitted_at" class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
+
+                        <button v-if="!studentListItem.submitted_at" @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            Submit List
+                        </button>
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
@@ -58,8 +47,14 @@
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
+                        <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
                         <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
                     </div>
+                </div>
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
                     <div class="col-md-3">
                         <flat-pickr
                         id="edit_end_date"
@@ -68,9 +63,6 @@
                         class="form-control"
                         placeholder="Select start date"/>
                     </div>
-                </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
                     </div>
@@ -172,7 +164,7 @@
                                 <th style="width:17%;">Course Title</th>
                                 <th style="width:7%;">Tuition fee</th>
                                 <!-- <th>Commission</th> -->
-                                <!-- <th class="text-center" style="width:7%;">Status</th> -->
+                                <th class="text-center" style="width:7%;">Status</th>
                                 <th style="width:10%;">Actions</th>
                             </tr>
                         </thead>
@@ -195,13 +187,13 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <div class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
+                                            <a href="#/student-list" class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
                                                 <small class="font-weight-bold"><small class="text-uclan" v-html="item.first_name+' '+item.last_name"></small> 
                                                     <small title="Possible conflict with other agents">
                                                         <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
                                                     </small>
                                                 </small>
-                                            </div>
+                                            </a>
                                             <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
                                             <!-- <small v-if="item.dob" v-html="dDate(item.dob)"></small> -->
                                         </div>
@@ -227,23 +219,6 @@
                                 <td class="text-right">
                                     <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
                                 </td>
-                                
-                                <td class="px-1">
-                                    <div class="d-flex">
-                                        <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + agt_accept_status_color(item)" :disabled="disabled">
-                                            <template #button-content>
-                                                <small style="font-size: 10px" v-html="agt_accept_status_name(item)"></small>
-                                            </template>
-                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in agentAcceptStatusList" v-on:click="agentAcceptStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
-                                            </b-dropdown-item>
-                                        </b-dropdown>
-                                        <div v-if="item.agent_accept_remarks">
-                                            <i :class="'fa fa-info-circle ml-1 text-' + agt_accept_status_color(item)" v-if="item.agent_accept_remarks.remarks" v-tooltip="item.agent_accept_remarks.remarks"></i>
-                                            <i :class="'fa fa-info-circle ml-1 text-' + agt_accept_status_color(item)" v-if="item.agent_accept_remarks.remarks_date" v-tooltip="item.agent_accept_remarks.remarks_date"></i>
-                                        </div>
-                                    </div>
-                                </td>
                                 <!-- <td>
                                     <span class="d-block">£ 00</span>
                                 </td>
@@ -252,11 +227,33 @@
                                     <small class="text-truncate align-middle float-right">£ 3,200</small><br>
                                     <small class="emp_post text-muted float-right">@ 20%</small>
                                 </td> -->
-                                <!-- <td class="text-center">
-                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small><br>
+                                <td class="text-center">
+                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                     <span v-if="cn(item, 'intake.intake_month', null)" class="text-secondary" v-html="dMonth(item.intake.intake_month)"></span>
-                                </td> -->
-                                <!-- <td></td> -->
+                                </td>
+                                <td>
+
+                                    <!-- <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
+                                        <template #button-content class="hide-arrow">
+
+                                             <more-vertical-icon size="1.5x" class="custom-class"></more-vertical-icon>
+                                        </template>
+
+                                        <b-dropdown-item style="" @click="editData(item)" v-if="item.submission_status.color !== 'success'">
+                                            Edit
+                                        </b-dropdown-item>
+                                        <b-dropdown-item style="" @click="deleteFromIntake(item)">
+                                            Remove From Intake
+                                        </b-dropdown-item>
+                                    </b-dropdown> -->
+
+                                    <div v-if="item.submission_status.code != 'as_submission_submitted'">
+                                        <button type="button" class="btn btn-outline-primary btn-sm" v-tooltip="'Edit'" @click="editData(item)" v-if="item.submission_status.color !== 'success'" style="margin-right: 5px"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
+
+                                        <button type="button" class="btn btn-outline-danger btn-sm" v-tooltip="'Remove from List'" @click="deleteFromIntake(item)"><minus-square-icon size="1.5x" class="custom-class"></minus-square-icon></button>
+                                    </div>
+
+                                </td>
                             </tr>
                         </tbody>
                         <tbody v-else>
@@ -282,37 +279,31 @@
                 </div>
             </div>
         </div>
-    </main-layout>
-</section>
 </template>
 
 <script>
 
-import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
-// import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
-// import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
-import swal from 'bootstrap-sweetalert';
+import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
 import Swal from 'sweetalert2'
 import Hashids from 'hashids';
 import moment from 'moment';
 
 export default{
-    name: 'ConfirmStudentList',
+    name: 'StudentListByIntake',
     components:{
-        MainLayout,
         BPagination,
         BDropdown, BDropdownItem,
         Treeselect,
         SidebarForm,
         flatPickr,
         // MoreVerticalIcon
-        // EditIcon,
-        // MinusSquareIcon
+        EditIcon,
+        MinusSquareIcon
     },
     data:()=>{
         return {
@@ -322,9 +313,7 @@ export default{
             statusTreeSlectList: [],
             statusList: [],
             countryList: [],
-            agentAcceptStatusList: [],
             inDeadline: true,
-            disabled: false,
             intakeItem: {},
             studentListItem: {},
             flag:{
@@ -351,7 +340,6 @@ export default{
                 start_date: '',
                 submission_status_id: null,
                 intake_id: null,
-                list_id: null,
             },
             list:{
                 agent_statuses:[{
@@ -402,88 +390,6 @@ export default{
         }
     },
     methods:{
-        agt_accept_status_color: function(row){
-
-            var ref=this;
-            const status =  ref.agentAcceptStatusList.find(item=>{
-                if (item.id == row.agent_accept_status) {
-                    return item
-                }
-            });
-
-            if (!status) {
-                return 'secondary'
-            } else {
-                return status.color
-            }
-
-        },
-        agt_accept_status_name: function(row){
-
-            var ref=this;
-            const status =  ref.agentAcceptStatusList.find(item=>{
-                if (item.id == row.agent_accept_status) {
-                    return item
-                }
-            });
-            // console.log('row', row)
-
-            if (!status) {
-                return '-'
-            } else {
-                return status.name
-            }
-
-        },
-        agentAcceptStatusUpdate: function(item, dropdown){
-
-            const swalWithBootstrapButtons = Swal.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
-                },
-                buttonsStyling: false
-            })
-
-            let level = 'Please specify reason';
-            let placeholder = 'Enter your specify reason';
-            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
-
-            swalWithBootstrapButtons.fire({
-                title: 'Agent Accept Status!',
-                html: html_input,
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                preConfirm: () => {
-                    return [
-                        document.getElementById('swal_input').value
-                    ]
-                }
-                // reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-     
-                    this.agentAcceptStatusUpdateConfirm(item, dropdown, result.value[0])
-
-                }
-            })
-        },
-        agentAcceptStatusUpdateConfirm: async function(item, dropdown, swal_input){
-            var ref=this;
-            var jq=ref.jq();
-
-            try {
-                const params = Object.assign({}, item, { swal_input: swal_input, agent_accept_status: dropdown.id, code: dropdown.code})
-                var res = await jq.post(ref.url('api/v1/agent/ajax/agent_student_agent_accept_status_update'), params);
-                this.getListData();
-                swal("Agent Accept Status Updated", res.msg, "success")
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         ClearSearchData () {
             this.search.course_level_id = null
             this.search.country_id = null
@@ -528,7 +434,7 @@ export default{
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
         },
-        getIntakeById: async function(){
+        checkIntakeInDeadline: async function(){
             var ref=this;
             var jq=ref.jq();
 
@@ -536,8 +442,13 @@ export default{
                 try {
                     ref.wait_me('.agency-list-card');
                     const params = Object.assign({}, this.search)
-                    var res = await jq.get(ref.url('api/v1/agent/ajax/get_intake_by_id'), params);
+                    var res = await jq.get(ref.url('api/v1/agent/ajax/check_in_intake_deadline'), params);
                     ref.intakeItem = res.data.intake
+                    if (res.data.in_expiry_intake) {
+                        this.inDeadline = true
+                    } else {
+                        this.inDeadline = false
+                    }
 
                 } catch (err) {
                     // ref.alert(ref.err_msg(err), 'error');
@@ -569,8 +480,8 @@ export default{
 
             try {
                 ref.wait_me('.agency-list-card');
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, added_to_intake_at: 1 },  this.search)
-                var res = await jq.get(ref.url('api/v1/agent/ajax/get_confirm_agent_student_list_by_list_id'), params);
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
                 this.studentList = res.data.studentList.data.map(item => {
                     const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
                     return Object.assign({}, item, { submission_status: StatusData })
@@ -619,6 +530,7 @@ export default{
                 const params = Object.assign({}, { intake_id: this.search.intake_id })
                 var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'), params);
                 this.getListData()
+                this.checkStudentListSubmitted()
                 Swal.fire({
                     position: 'top-center',
                     icon: 'success',
@@ -828,17 +740,6 @@ export default{
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
-
-            // agent statuses
-            try {
-                const params = { group_code: 'agent_accept_status' }
-                var agent_accept_res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.agentAcceptStatusList = agent_accept_res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
         },
     },
     computed: {
@@ -862,12 +763,11 @@ export default{
     created: async function(){
         this.setup_urls();
 
-        if (!this.$route.params.list_id) {
+        if (!this.$route.params.id) {
             this.$router.push('/submit-to-university')
         } else {
-            this.search.list_id = this.hash_id(this.$route.params.list_id, false)[0]
-            this.search.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
-            if (!this.search.list_id) {
+            this.search.intake_id = this.hash_id(this.$route.params.id, false)[0]
+            if (!this.search.intake_id) {
                 this.$router.push('/submit-to-university')
             }
         }
@@ -883,8 +783,8 @@ export default{
         this.gen_download_url();
     },
     mounted: function(){
-        this.getIntakeById();
-        // this.checkStudentListSubmitted();
+        this.checkIntakeInDeadline();
+        this.checkStudentListSubmitted();
         this.getListData();
         // this.getRegionList()
         // this.getRegionCountryList()

@@ -716,6 +716,49 @@ class AjaxController extends Controller
 			return res_msg('List request related comments.', 200, [
 				'list_req_comments'=>$comments
 			]);
+		} else if($name=="get_agent_wise_student_list_item_by_list_id"){
+
+			$agentStudentList = model('AgentStudentList')::with(
+				'agent_company', 
+				'agent_company.account_manager',
+				'agent_company.supervisor',
+				'io_supervisor',
+				'fo_supervisor'
+				)->where(
+					'id', $req->list_id
+				)->first();
+
+	        return res_msg('Agent Student List code', 200, [
+				'item' => $agentStudentList
+			]);
+
+		} else if($name=="count_student_by_statuses"){
+
+			$ss_counter = [
+                'total_student' => 0,
+                'total_submitted' => 0,
+			];
+
+	        $qb = model('AgentStudent')::where([
+				'agent_company_id' => $agent_company->id,
+				'intake_id' => $req->intake_id,
+				'list_id' => $req->list_id,
+			]);
+
+			$as_list = model('AgentStudentList')::find($req->list_id);
+
+			$ss_counter['total_student'] = (clone $qb)->count();
+
+			$as_status_submitted = get_status('as_submission_submitted');
+
+			$ss_counter['total_submitted'] = (clone $qb)->where([
+				'submission_status_id'=> $as_status_submitted->id
+			])->count();
+
+			return res_msg('Status wise students count', 200, [
+				'ss_counter' => $ss_counter
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
