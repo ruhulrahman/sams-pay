@@ -1788,10 +1788,10 @@ class AjaxController extends Controller{
 			}
 
 
-	        $total_list_data = $qb->count();
-	        $total_io_status = $qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
-	        $total_fo_status = $qb->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
-	        $total_cl_status = $qb->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
+	        $total_list_data = (clone $qb)->count();
+	        $total_io_status = (clone $qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $total_fo_status = (clone $qb)->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $total_cl_status = (clone $qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
 
 	        return res_msg('data count list', 200, [
 				'total_list_data' => $total_list_data,
