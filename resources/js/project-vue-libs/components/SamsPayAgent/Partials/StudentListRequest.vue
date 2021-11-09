@@ -156,7 +156,7 @@
           </h5>
         </div>
 
-        <div class="card">
+        <div class="card mb-0">
           <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
               <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
           </div>
