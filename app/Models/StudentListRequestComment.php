@@ -29,4 +29,10 @@ class StudentListRequestComment extends Model{
 
     }
 
+    public function attachments(){
+        return $this->hasMany(AwsMedia::class, 'model_id')->where(
+            'model', get_class($this)
+        );
+    }
+
 }

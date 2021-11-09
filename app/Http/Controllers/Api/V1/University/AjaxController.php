@@ -1024,7 +1024,8 @@ class AjaxController extends Controller{
 			$visible_type=get_status($req->visible_type);
 
 			$qb=model('StudentListRequest')::with(
-				'agent_student_list', 'agent_student', 'request_type', 'added_by'
+				'agent_student_list', 'agent_student',
+				'request_type', 'added_by', 'attachments'
 			)->where([
 				'list_id'=>$req->list_id
 			]);
@@ -1036,6 +1037,11 @@ class AjaxController extends Controller{
 			$student_list_requests=$qb->latest()->get()->toArray();
 
 			foreach($student_list_requests as $key=>$row){
+
+				foreach($row['attachments'] as $attchment){
+					tmp_aws_media($attchment['id']);
+				}
+
 				$student_list_requests[$key]['created_at_diff']=$carbon->parse(
 					$row['created_at']
 				)->diffForHumans();
@@ -1049,12 +1055,16 @@ class AjaxController extends Controller{
 		}elseif($name=="get_student_list_req_comments"){
 
 			$comments=model('StudentListRequestComment')::with(
-				'added_by'
+				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
 			])->latest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
+
+				foreach($row['attachments'] as $attchment){
+					tmp_aws_media($attchment['id']);
+				}
 
 				$created_at=$row['created_at'];
 
@@ -1600,7 +1610,8 @@ class AjaxController extends Controller{
 	        $qb=model('StudentListRequest')::where([
 				'uni_id'=>$auth_uni->id
 			])->with([
-				'agent_student_list', 'agent_student', 'request_type', 'added_by'
+				'agent_student_list', 'agent_student',
+				'request_type', 'added_by', 'attachments'
 			])->orderBy(
 	            'id', 'DESC'
 	        );
@@ -1610,10 +1621,23 @@ class AjaxController extends Controller{
 
 			foreach($qbd as $row){
 
-				$row->last_comment=$row->comments()->latest()->first();
+				$last_comment=$row->comments()->latest()->first();
+
+				if($last_comment){
+					$row->last_comment_at_diff=$carbon->parse($last_comment->created_at)->diffForHumans();
+				}else{
+					$row->last_comment_at_diff=NULL;
+				}
+
+				$row->last_comment=$last_comment;
+
 				$row->created_at_diff=$carbon->parse(
 					$row->created_at
 				)->diffForHumans();
+
+				foreach($row->attachments as $attchment){
+					tmp_aws_media($attchment);
+				}
 
 			}
 
@@ -3962,14 +3986,21 @@ class AjaxController extends Controller{
 
 		}elseif($name=="save_student_list_request"){
 
+			//info($req->all());
+			//return res_msg('Working...', 403);
+
 			$validator = Validator::make($req->all(), [
 				//'visible_type' => 'required|string|in:user_type_agent,user_type_university',
 				'message' => 'required|string',
 				//'list_id' => 'required',
-				'attachment'=>'nullable|file',
+				//'attachment'=>'nullable|file',
+				'attachments'=>'nullable|array',
+				'attachments.*'=>'required|file|max:5000'
 				//'req_type_id'=>'required'
 			], [
-				'visible_type.required' => 'Please select user type.'
+				'visible_type.required' => 'Please select user type.',
+				'attachments.*.file'=>'Add vaild file format for attachments',
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
 			]);
 
 			if ($validator->fails()) {
@@ -3989,11 +4020,11 @@ class AjaxController extends Controller{
 				$as_list_req_type=get_status('as_list_req_others');
 			}
 
-			if($req->attachment){
+			/* if($req->attachment){
 				$aws_media=upload_aws_media($req->attachment);
 			}else{
 				$aws_media=NULL;
-			}		
+			} */		
 
 			$as_list_req=model('StudentListRequest')::create([
 				'uni_id'=>$auth_uni->id,
@@ -4005,12 +4036,24 @@ class AjaxController extends Controller{
 				//'visible_type_id'=>$visible_type->id,
 				'message'=>$req->message,
 				'req_type_id'=>$as_list_req_type->id,
-				'attachment_id'=>cn($aws_media, 'id', NULL)
+				//'attachment_id'=>cn($aws_media, 'id', NULL)
 			]);
+
+			$attachments=$req->attachments;
+
+			foreach($attachments as $key=>$attachment){
+
+				upload_aws_media($attachment, [
+					'model'=>get_class($as_list_req),
+					'model_id'=>$as_list_req->id
+				]);
+
+			}
 
 			$agent_users=model('User')::where([
 				'active'=>1,
-				'institute_id'=>cn($as_list, 'agent_company_id', NULL)
+				'institute_id'=>cn($as_list, 'agent_company_id', NULL),
+				'user_type'=>'agent'
 			])->get();
 
 			\Notification::send(
@@ -4188,7 +4231,13 @@ class AjaxController extends Controller{
 			$v=Validator::make($req->all(), [
 				'list_request_id'=>'required',
 				'comment' => 'required',
-				'attachment'=>'nullable|file'
+				//'attachment'=>'nullable|file',
+				'attachments'=>'nullable|array',
+				'attachments.*'=>'required|file|max:5000'
+			], [
+				//'visible_type.required' => 'Please select user type.',
+				'attachments.*.file'=>'Add vaild file format for attachments',
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.'
 			]);
 
 			if($v->fails()){
@@ -4198,22 +4247,34 @@ class AjaxController extends Controller{
 
 			$as_list_req=model('StudentListRequest')::find($req->list_request_id);
 
-			if($req->attachment){
+			/* if($req->attachment){
 				$aws_media=upload_aws_media($req->attachment);
 			}else{
 				$aws_media=NULL;
-			}
+			} */
 
 			$comment=model('StudentListRequestComment')::create([
 				'list_request_id'=>$req->list_request_id,
 				'comment'=>$req->comment,
-				'attachment_id'=>cn($aws_media, 'id', NULL),
+				//'attachment_id'=>cn($aws_media, 'id', NULL),
 				'creator_id'=>$auth_user->id
 			]);
 
+			$attachments=$req->attachments;
+
+			foreach($attachments as $key=>$attachment){
+
+				upload_aws_media($attachment, [
+					'model'=>get_class($comment),
+					'model_id'=>$comment->id
+				]);
+
+			}
+
 			$agent_users=model('User')::where([
 				'active'=>1,
-				'institute_id'=>cn($as_list_req, 'agent_student_list.agent_company_id', NULL)
+				'institute_id'=>cn($as_list_req, 'agent_student_list.agent_company_id', NULL),
+				'user_type'=>'agent'
 			])->get();
 
 			\Notification::send(
@@ -4221,7 +4282,7 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListReqComment($comment)
 			);
 
-			return res_msg('Communications comment submitted successfully!.');
+			return res_msg('Communications reply submitted successfully!.');
 
 		}elseif($name == "io_student_agent_update"){
 			$validator = Validator::make($req->all(), [

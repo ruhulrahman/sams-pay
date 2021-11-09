@@ -55,7 +55,7 @@
                         <i class="ficon" data-feather="bell"></i>
                         <span class="badge badge-pill badge-danger badge-up" v-if="list.bell_notifications.length" v-html="list.bell_notifications.length"></span>
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-media dropdown-menu-right" :class="flag.show_bell_notifications?'show':''">
+                    <ul class="dropdown-menu dropdown-menu-media dropdown-menu-right bell-n-dropdown-ul" :class="flag.show_bell_notifications?'show':''">
                         <li class="dropdown-menu-header">
                             <div class="dropdown-header d-flex">
                                 <h4 class="notification-title mb-0 mr-auto">Notifications</h4>
@@ -504,22 +504,29 @@ export default{
 }
 </script>
 <style type="text/css">
-    .bookmark-wrapper{
-        margin-left:15px;
-    }    
-    .navbar-nav{
-        margin-right: 7px;
-    }
-    .avatar .avatar-content {
-        width: 40px !important;
-        height: 40px !important;
-        font-size: 1.2rem!important;
-    }
-    .text-uclan {
+
+.bookmark-wrapper{
+    margin-left:15px;
+}    
+.navbar-nav{
+    margin-right: 7px;
+}
+.avatar .avatar-content {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.2rem!important;
+}
+.text-uclan {
     color: rgb(4, 126, 175) !important;
     font-weight: 500;
 }
+
 .text-primary {
     color: #047eaf !important;
+}
+
+.bell-n-dropdown-ul{
+    height: auto;
+    overflow: auto;
 }
 </style>

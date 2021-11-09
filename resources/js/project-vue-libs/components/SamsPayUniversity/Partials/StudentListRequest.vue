@@ -96,12 +96,29 @@
               </div>
           </div>
 
+          <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
+            <div>
+              <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x text-info"></i>
+                <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
+              </span>
+              <span v-html="attachment.name"></span>
+            </div>
+            <div>
+              <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
+            </div>
+          </div>
+
           <div class="row">
-              <div class="col-md-7 form-group">
+              <div class="col form-group">
                   <label for="req_attachment" class="form-label">
-                      Add Attachment
+                      Attachments:
+                      <span class="text-warning ml-25">
+                        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                        Each attached file size limt is 5MB.
+                      </span>
                   </label>
-                  <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="add_attachment"/>
+                  <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="add_attachment"/>                  
               </div>
           </div>
 
@@ -160,10 +177,11 @@
           </div> -->
           <div class="card-body px-1 py-50">
               <span v-html="info.active_list_req.message"></span>
-              <a class="d-block" v-if="cn(info.active_list_req, 'attachment_url', null)" :href="info.active_list_req.attachment_url">
-                  <i class="fa fa-paperclip" aria-hidden="true"></i>
-                  Attachment
-              </a>
+              <div v-if="info.active_list_req.attachments.length">
+                <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                    <i class="fa fa-paperclip" aria-hidden="true"></i>
+                </a>
+              </div>
           </div>
           <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
 
@@ -193,11 +211,34 @@
               <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Reply text here..."></textarea>
             </div>
           </div>
+
+          <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
+            <div>
+              <span class="fa-stack fa-lg">
+                <i class="fa fa-circle fa-stack-2x text-info"></i>
+                <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
+              </span>
+              <span v-html="attachment.name"></span>
+            </div>
+            <div>
+              <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
+            </div>
+          </div>
+
           <div class="row">
-            <div class="col-md-7 form-group">
+            <div class="col form-group">
+                <label for="req_attachment" class="form-label">
+                    Attachments:
+                    <span class="text-warning ml-25">
+                      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                      Each attached file size limt is 5MB.
+                    </span>
+                </label>
                 <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="add_attachment"/>
             </div>
-            <div class="col form-group text-right">
+          </div>
+          <div class="row">
+            <div class="col form-group">
               <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
                 Save
               </button>
@@ -222,9 +263,11 @@
               <div class="d-flex flex-column">
                   <small class="font-weight-bold" v-html="row.comment"></small>
                   <small class="emp_post text-muted">
-                    <a class="mr-50" v-if="row.attachment_url" :href="row.attachment_url">
+
+                    <a class="mr-25" v-for="(attachment, index) in row.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
                         <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
                     </a>
+
                     <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
                     <span v-html="row.created_at_date"></span>
                     <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
@@ -283,7 +326,8 @@ export default {
           id:'',
           status:''
         },
-        file_form_data:null
+        //file_form_data:null,
+        attachments:[]
       },
       flag: {
         show_list_requests: false,
@@ -327,10 +371,10 @@ export default {
         form.student_id = "";
         form.req_type_id=null;
       } else {
-        //ref.close_new_request_form();
+        ref.close_new_request_form();
         ref.close_list_req_details();
         ref.get_student_list_requests();
-        ref.form.file_form_data=new FormData();
+        //ref.form.file_form_data=new FormData();
       }
     },
     open_list_request_form: function(agent_student_list){
@@ -356,7 +400,11 @@ export default {
         var jq=ref.jq();
         var url=ref.url('api/v1/university/ajax/save_student_list_request');
 
-        var form_data=ref.form.file_form_data;
+        var form_data=new FormData();
+
+        ref.form.attachments.forEach(attach=>{
+          form_data.append('attachments[]', attach);
+        });
 
         form_data.append(
             'student_id',
@@ -442,8 +490,9 @@ export default {
       form.show_form=false;
       form.message='';
       form.req_type_id=null;
-      this.form.file_form_data=null;
-      this.$refs.req_attachment.value='';
+      //this.form.file_form_data=null;
+      //this.$refs.req_attachment.value='';
+      this.form.attachments=[];
 
     },
     show_list_req_details:function(list_req){
@@ -479,12 +528,13 @@ export default {
       if(form.show_form){
         form.list_request_id=ref.info.active_list_req.id;
         form.comment='';
-        ref.form.file_form_data=new FormData();
-        ref.$refs.comment_attachment.value='';
+        //ref.form.file_form_data=new FormData();
+        //ref.$refs.comment_attachment.value='';
       }else{
         form.list_request_id='';
         form.comment='';
-        ref.form.file_form_data=null;
+        ref.form.attachments=[];
+        //ref.form.file_form_data=null;
       }
 
     },
@@ -517,7 +567,11 @@ export default {
       var jq=ref.jq();
       var url=ref.url('api/v1/university/ajax/save_student_list_req_comment');
 
-      var form_data=ref.form.file_form_data;
+      var form_data=new FormData();
+
+      ref.form.attachments.forEach(attach=>{
+        form_data.append('attachments[]', attach);
+      });
 
       form_data.append(
           'list_request_id',
@@ -599,12 +653,24 @@ export default {
 
     },
     add_attachment: function(e){
-        
-        var file_input=e.target.files[0];
-        this.form.file_form_data.append(
-            'attachment', file_input
-        );
 
+      var ref=this;
+
+      var file_input=e.target.files[0];
+
+      setTimeout(function(){
+        e.target.value='';
+        ref.form.attachments.push(file_input);
+      }, 1000);
+      
+        
+      /* this.form.file_form_data.append(
+          'attachment', file_input
+      ); */
+
+    },
+    remove_attachment: function(index){
+      this.remove_row(this.form.attachments, index);
     }
   },
   computed: {
@@ -628,6 +694,14 @@ export default {
   background-color: rgb(255, 255, 255);
   box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
   margin-top: 8px;
+  border-radius: 25px;
+}
+
+.attachment-list{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  /* margin-top: 8px; */
   border-radius: 25px;
 }
 </style>
