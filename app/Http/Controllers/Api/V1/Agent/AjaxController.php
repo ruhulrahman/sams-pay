@@ -90,7 +90,12 @@ class AjaxController extends Controller
 
 			$query=model('AgentStudent')::with('country','course_level_data', 'submission_status', 'intake')
 										->where('agent_company_id', $agent_company->id)
+										->where('intake_id', $req->intake_id)
 										->orderBy('id', 'desc');
+
+			// if ($req->intake_id) {
+			// 	$query->where('intake_id', $req->intake_id);
+			// }		
 
 			if ($req->country_id) {
 				$query->where('country_id', $req->country_id);
@@ -281,7 +286,7 @@ class AjaxController extends Controller
 						'intake_id' => $row->id,
 						'agent_company_id'=> $agent_company->id,
 						'list_id'=> $agentStudentListByFoStatusCompleted->id,
-						// 'finance_office_status'=> $fo_status_completed->id,
+						'finance_office_status'=> $fo_status_completed->id,
 					])->count();
 				}
 
@@ -737,6 +742,7 @@ class AjaxController extends Controller
 			$ss_counter = [
                 'total_student' => 0,
                 'total_submitted' => 0,
+                'total_confirmed' => 0,
 			];
 
 	        $qb = model('AgentStudent')::where([
@@ -745,18 +751,120 @@ class AjaxController extends Controller
 				'list_id' => $req->list_id,
 			]);
 
+	        $intakeStudents = model('AgentStudent')::where([
+				'agent_company_id' => $agent_company->id,
+				'intake_id' => $req->intake_id,
+			]);
+
 			$as_list = model('AgentStudentList')::find($req->list_id);
 
-			$ss_counter['total_student'] = (clone $qb)->count();
+			$ss_counter['total_student'] = (clone $intakeStudents)->count();
 
 			$as_status_submitted = get_status('as_submission_submitted');
+			$fo_status_completed = get_status('student_fo_status_completed');
+			
 
 			$ss_counter['total_submitted'] = (clone $qb)->where([
 				'submission_status_id'=> $as_status_submitted->id
 			])->count();
 
+			$agentStudentListConfirmed = model('AgentStudentList')::where([
+				'id' => $req->list_id,
+			])->whereNotNull('cl_status')->first();
+
+			if ($agentStudentListConfirmed) {
+				$ss_counter['total_confirmed'] = (clone $qb)->where([
+					'finance_office_status'=> $fo_status_completed->id
+				])->count();
+			}
+
 			return res_msg('Status wise students count', 200, [
 				'ss_counter' => $ss_counter
+			]);
+
+		} else if ($name == "get_submitted_agent_student_list_by_list_id") {
+
+			$as_status_submitted = get_status('as_submission_submitted');
+
+			// info($fo_status_completed);
+
+			$query=model('AgentStudent')::with(
+				'country',
+				'course_level_data', 
+				'submission_status',
+				'finance_office_status_data',
+				'intake',
+				'agent_accept_remarks',
+				)->where([
+					'agent_company_id' => $agent_company->id,
+					'list_id' => $req->list_id,
+					'submission_status_id' => $as_status_submitted->id,
+				])
+				->orderBy('id', 'desc');
+
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			// if ($req->submission_status_id) {
+			// 	$query->where('submission_status_id', $req->submission_status_id);
+			// }
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				} else {
+					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+				}
+			}
+
+			$studentList = $query->paginate($default_per_page);
+
+			foreach($studentList as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+
+				$agentStudentList = model('AgentStudentList')::find($student->list_id);
+
+				$student->cl_status = $agentStudentList->cl_status;
+				
+			}
+
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
 			]);
 
 		}
@@ -1541,6 +1649,7 @@ class AjaxController extends Controller
 				]);
 
 				$as_list->submitted_at = $carbon->now();
+				$as_list->agent_submitted = 1;
 				$as_list->save();
 
 				DB::table('agent_students')->where([

@@ -1710,25 +1710,25 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
-			$io_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
+			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
+			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
 
 			$total_fo_status = 0;
 
 			$agentStudentTotolListCount =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
+				'io_status' => $io_status_completed->id
 			])->count();
 
-			$agentStudent =model('AgentStudent')::where([
+			$agentStudent = model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
-				'finance_office_status' => $io_status_completed->id
+				'finance_office_status' => $fo_status_completed->id
 			])->get();
 
 			foreach($agentStudent as $item){
-				if ($item->finance_office_status != NULL) {
-					$total_fo_status += 1;
-				}
+				$total_fo_status += 1;
 			}
 
 			if ($agentStudentTotolListCount == $total_fo_status) {
@@ -3839,19 +3839,20 @@ class AjaxController extends Controller{
 			$AgentStudentList->fo_accepted_at = $carbon::now();
 			$AgentStudentList->save();
 
-			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
+			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->where('finance_office_status', $fo_status_completed->id)->count();
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 
 		} else if($name=="agent_student_submit_to_agent"){
 
 			$cl_status_confirmed = model('Status')::where('code', 'cl_status_confirmed')->first();
+			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
 			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
 			$AgentStudentList->cl_status = $cl_status_confirmed->id;
 			$AgentStudentList->cl_accepted_at = $carbon::now();
 			$AgentStudentList->save();
 
-			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
+			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->where('finance_office_status', $fo_status_completed->id)->count();
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 

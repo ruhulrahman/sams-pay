@@ -1,27 +1,6 @@
 <template>
 
     <div>
-        <div class="content-header row">
-            <div class="content-header-left col-md-12 col-12 mb-2">
-                <div class="row breadcrumbs-top">
-                    <div class="col-6">
-                        <!-- <h2 class="content-header-title float-left mb-0">Submit List</h2> -->
-                        <h5 class="content-header-title float-left mb-0" style="margin-top: 5px">Submit List</h5>
-                        <div class="breadcrumb-wrapper">
-                            <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
-                                <li class="breadcrumb-item"><router-link to="/submit-to-university">Intake List</router-link></li>
-                                <!-- <li class="breadcrumb-item active">Student List By Intake</li> -->
-                                <li class="breadcrumb-item active" v-html="cn(intakeItem, 'name', 'Loading...')"></li>
-                            </ol>
-                        </div>
-                    </div>
-                    <div class="col-6 text-right">
-                        <!-- <span v-if="cn(intakeItem, 'end_date', null)" v-html="'Deadline: '+ dDate(intakeItem.end_date)"></span> -->
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <div class="card agency-list-card">
             <div class="card-body p-0">
@@ -36,6 +15,9 @@
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown> -->
+                        <button @click="submitToInvoicing()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            Start Invoicing
+                        </button>
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
@@ -843,16 +825,9 @@ export default{
     },
     created: async function(){
         this.setup_urls();
-
-        if (!this.$route.params.list_id) {
-            this.$router.push('/submit-to-university')
-        } else {
-            this.search.list_id = this.hash_id(this.$route.params.list_id, false)[0]
-            this.search.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
-            if (!this.search.list_id) {
-                this.$router.push('/submit-to-university')
-            }
-        }
+        
+        this.search.list_id = this.hash_id(this.$route.params.list_id, false)[0]
+        this.search.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
             
         const countries = await this.countries()
         this.countryList = countries.map(item => {

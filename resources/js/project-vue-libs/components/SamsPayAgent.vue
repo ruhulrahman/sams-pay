@@ -157,6 +157,8 @@ export default {
 @import "../static/vuexy/app-assets/css/themes/bordered-layout.css";
 @import "../static/vuexy/app-assets/css/themes/semi-dark-layout.css";
 @import "../static/vuexy/assets/css/style.css";
+@import "../static/vuexy/app-assets/css/plugins/forms/form-wizard.css";
+@import "../static/vuexy/app-assets/vendors/css/forms/wizard/bs-stepper.min.css";
 @import "../static/vuexy/app-assets/css/core/menu/menu-types/horizontal-menu.css";
 
 @import "../static/waitMe/waitMe.min.css";
@@ -311,8 +313,8 @@ export default {
     color: rgb(4, 126, 175) !important;
     font-weight: 500;
 }
-.text-primary {
-    color: #047eaf !important;
+.text-primary{
+    color: rgb(4, 126, 175) !important;
 }
 .header-navbar .navbar-container ul.navbar-nav li.dropdown-user .dropdown-menu {
     width: 14rem !important;
