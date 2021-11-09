@@ -241,15 +241,15 @@ export default {
 		dNow: function (value) {
 			return moment(value).fromNow()
 		},
-		integer: function (value) {
+		integer: function (value = 0) {
 			const integerValue = value | 0
 			return Number(integerValue).toLocaleString()
 		},
-		float: function (value) {
+		float: function (value = 0.00) {
 			const integerValue = parseFloat(value)
 			return Number(integerValue).toLocaleString()
 		},
-		float2: function (value) {
+		float2: function (value = 0.00) {
 			const double = parseFloat(value).toFixed(2)
 			return Number(double).toLocaleString()
 		},

@@ -49,9 +49,9 @@
                             <!-- <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span> -->
                         </p>
                         <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + info.total_agents"></small>
-                        <small @click="filterIoStatus()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + getIOTotal"></small>
-                        <small @click="filterFoStatus()" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + getFOTotal"></small>
-                        <small @click="filterClStatus()" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + getCLTotal"></small>
+                        <small @click="getIoStatusListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + total_io_status"></small>
+                        <small @click="getFoStatusListData()" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + total_fo_status"></small>
+                        <small @click="getClStatusListData()" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
                     </div>
                     <div class="col-md-6  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -242,7 +242,7 @@
                                 </td> -->
                                 <!-- <td class="text-center dispute">-</td> -->
                                 <td class="projected-comm">
-                                    &#163;<span v-html="random_number(15000)"></span>
+                                    &#163; <span v-html="float2(random_number(15000))"></span>
                                 </td>
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
@@ -250,13 +250,13 @@
                                     <i class="fa fa-comments-o mr-50" v-on:click="open_list_request_form(item)"></i>
 
                                     <list-icon v-on:click="showActiviyLog()"></list-icon>
-                                    <div class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
+                                    <div v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'IO'"></b>
                                     </div>
-                                    <div class="b-avatar badge badge-light-info rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
+                                    <div v-on:click="gotoAgentWiseStudentListPageFoTab(item)" class="b-avatar badge badge-light-info rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'FO'"></b>
                                     </div>
-                                    <div class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
+                                    <div v-on:click="gotoAgentWiseStudentListPageClTab(item)" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'CL'"></b>
                                     </div>
                                     <!-- <div class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
@@ -378,8 +378,13 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
+            total_list_data: 0,
+            total_io_status: 0,
+            total_fo_status: 0,
+            total_cl_status: 0,
             activityItem: {},
             activityLogs: [],
+            counterList: [],
             countryList: [],
             accountManagerList: [],
             search: {
@@ -486,7 +491,32 @@ export default{
             }
         },
         gotoAgentWiseStudentListPage: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { id: this.hash_id(item.list_id), intake_id: this.$route.params.id } })
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                // active_tab: 'one',
+            }})
+        },
+        gotoAgentWiseStudentListPageIoTab: function (item) {
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'one',
+            }})
+        },
+        gotoAgentWiseStudentListPageFoTab: function (item) {
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'two',
+            }})
+        },
+        gotoAgentWiseStudentListPageClTab: function (item) {
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'three',
+            }})
         },
         gotoImportAgentMultipleStudentPage: function () {
             this.$router.push({ name: 'AddAgentMultipleStudent', params: { intake_id: this.$route.params.id } })
@@ -586,6 +616,23 @@ export default{
                         ref.alert(ref.err_msg(err), 'error');
                     }
 
+                    try{
+
+                        var counter_res = await jq.get(ref.url('api/v1/university/ajax/intake_wise_agent_student_list_count'), {
+                            intake_id: intake_id
+                        });
+                        console.log('counter_res', counter_res)
+
+                        ref.total_list_data = counter_res.data.total_list_data
+                        ref.total_io_status = counter_res.data.total_io_status
+                        ref.total_fo_status = counter_res.data.total_fo_status
+                        ref.total_cl_status = counter_res.data.total_cl_status
+
+                        this.gen_download_url();
+                    }catch(err){
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+
                 }
             }
 
@@ -596,6 +643,84 @@ export default{
                 this.listData = res.data
                 this.paginationData(res)
                 // console.log('listData', this.listData)
+                this.gen_download_url();
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getIoStatusListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var intake_id = this.hash_id(this.$route.params.id, false)[0]
+
+            try {
+                const params = Object.assign({}, this.search, 
+                { 
+                    page: this.pagination.currentPage, 
+                    per_page: this.pagination.perPage, 
+                    intake_id: intake_id,
+                    io_status: 'data',
+                })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
+                this.listData = res.data
+                this.paginationData(res)
+                this.gen_download_url();
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getFoStatusListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var intake_id = this.hash_id(this.$route.params.id, false)[0]
+
+            try {
+                const params = Object.assign({}, this.search, 
+                { 
+                    page: this.pagination.currentPage, 
+                    per_page: this.pagination.perPage, 
+                    intake_id: intake_id,
+                    fo_status: 'data',
+                })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
+                this.listData = res.data
+                this.paginationData(res)
+                this.gen_download_url();
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getClStatusListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var intake_id = this.hash_id(this.$route.params.id, false)[0]
+
+            try {
+                const params = Object.assign({}, this.search, 
+                { 
+                    page: this.pagination.currentPage, 
+                    per_page: this.pagination.perPage, 
+                    intake_id: intake_id,
+                    cl_status: 'data',
+                })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
+                this.listData = res.data
+                this.paginationData(res)
                 this.gen_download_url();
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

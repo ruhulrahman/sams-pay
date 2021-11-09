@@ -119,8 +119,8 @@
                             <th width="1%">#</th>
                             <th width="30%">Student Details</th>
                             <th width="30%">COURSE Details</th>
-                            <th width="5%" class="text-right">Fees Scholarship</th>  
-                            <th width="5%" class="text-right">commissionable amount</th>  
+                            <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
+                            <th width="5%" class="text-right px-1">Commission</th>
                             <th>Status</th>
                             <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
                             <th>Actions</th>
@@ -183,11 +183,12 @@
                                     <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                 </small>
                             </td>
-                            <td>
+                            <td class="px-1"> 
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                             </td>
@@ -372,6 +373,7 @@ export default{
                 user_types:[]
             },
             intake_id: null,
+            disabled: false,
             activeItem: 'zero',
             pagination: {
                 currentPage: 1,

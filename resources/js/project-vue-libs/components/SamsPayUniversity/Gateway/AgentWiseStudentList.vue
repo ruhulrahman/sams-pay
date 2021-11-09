@@ -258,6 +258,9 @@ export default{
     },
     created: function(){
         this.setup_urls();
+        if (this.$route.params.active_tab) {
+            this.activeItem = this.$route.params.active_tab
+        }
     },
     mounted: function(){
         feather.replace();

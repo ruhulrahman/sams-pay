@@ -343,14 +343,14 @@ export default{
                         expand:false,
                         children: null
                     },
-                    // {
-                    //     id:'confirm_list',
-                    //     label:'Confirm List',
-                    //     icon:'mail',
-                    //     url:null,
-                    //     expand:false,
-                    //     children: null
-                    // },
+                    {
+                        id:'confirm_list',
+                        label:'Confirm List',
+                        icon:'mail',
+                        url:null,
+                        expand:false,
+                        children: null
+                    },
                     /* {
                         id:'invoices',
                         label:'Invoices',
@@ -378,7 +378,7 @@ export default{
                                 label:'Invoice Report',
                                 icon:'file-text',
                                 url:''
-                            }
+                            }s
                         ]
                     } */
 
