@@ -70,7 +70,7 @@
 
             </div>
             <div class="col-md-5 d-flex">
-                <div class="col-md-12" style="">
+                <div class="col-md-12">
                     <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
                     <button v-show="completeButtonShow" :disabled="disabled" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_finance_office()">
                         <i data-feather="send"></i>
@@ -80,6 +80,8 @@
                     <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
                     
                     <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved" style="margin-right: -42px;"> Send list to finance office</button> -->
+                    <i v-if="info.review_reason" class="fa fa-info-circle text-warning fa-lg ml-50" aria-hidden="true" v-tooltip="'Review Reason: '+info.review_reason"></i>
+
                 </div>
             </div>
         </div>
@@ -93,7 +95,7 @@
                         <i data-feather="send"></i>
                         Send to Finance Office
                     </button> -->
-                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a request'" v-on:click="open_list_requests(agentListInfo)">
+                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
                         <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                         <i class="fa fa-comments-o" style="font-size: 18px"></i>
                     </span>
@@ -176,9 +178,9 @@
                                           <span v-html="item.funding_source"></span>
                                         </small>
                                         <small class="text-truncate align-middle cursor-pointer">
-                                            <small class="emp_post text-muted">
+                                            <!-- <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
-                                            </small>
+                                            </small> -->
                                             <small>
                                                 <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small>
                                             </small>
@@ -595,6 +597,7 @@ export default{
                     name: ''
                 },
                 download_url:'#',
+                review_reason:''
             },
             ioStatuses:[],
             enroll_statuses:[],
@@ -1435,6 +1438,25 @@ export default{
             ref.info.download_url = ref.url('download/international_office_student_list/'+hash_ids.encode(this.list_id, institute_id));
 
         },
+        get_fo_review_reason: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/io_get_fo_review_reason')
+
+            try {
+
+                var res = await jq.get(url, {
+                    list_id: ref.list_id
+                });
+
+                ref.info.review_reason=res.data.review_reason;
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        }
     },
     computed: {
         store_countries: function(){
@@ -1494,6 +1516,8 @@ export default{
                 label: item.name
             }
         });
+
+        this.get_fo_review_reason();
         // this.getUniversityUsers()
         // this.showAgentStudentActiviyLog()
     }

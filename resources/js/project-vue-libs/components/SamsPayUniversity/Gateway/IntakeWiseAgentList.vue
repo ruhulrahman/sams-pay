@@ -71,35 +71,30 @@
             
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="text" v-model="search.agent_name" class="form-control" id="agent_name" placeholder="Agency name">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <treeselect v-model="search.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="uni ref no">
                     </div>
-                </div>
-                <div class="form-row pl-2  mb-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="text" v-model="search.list_id" class="form-control" id="list_id" placeholder="list id">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <treeselect v-model="search.account_manager_id" :options="accountManagerList" placeholder="Select Account Manager" id="country_id" autocomplete="off"/>
                     </div>
-                    <div class="col-md-3">
-                        <div class="form-row">
-                            <div class="col">
-                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
-                            </div>                            
-                            <div class="col">
-                                <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i>Search</button>
-                            </div>
-                        </div>
+                </div>
+
+                <div class="form-row px-2 mb-2"  v-show="flag.show_filter">
+                    <div class="col text-right">
+                        <button class="btn btn-outline-danger mr-50" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                        <button class="btn btn-primary" @click="searchData()"><i data-feather='search'></i>Search</button>
                     </div>
                 </div>
             
@@ -446,8 +441,19 @@ export default{
                 this.listData = data
             }
         },
-        ClearSearchData () {
-            this.search.agent_code = ''
+        ClearSearchData(){
+
+            this.search.agent_code= '';
+            this.search.agent_name= '';
+            this.search.country_id= null;
+            this.search.account_manager_id= null;
+            this.search.uni_ref_no= '';
+            this.search.list_id= '';
+            this.search.io_status= '';
+            this.search.fo_status= '';
+            this.search.cl_status= '';
+            this.getListData();
+
         },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;

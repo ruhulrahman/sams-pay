@@ -1013,7 +1013,7 @@ class AjaxController extends Controller{
 			$visible_type=get_status($req->visible_type);
 
 			$qb=model('StudentListRequest')::with(
-				'visible_type', 'added_by', 'agent_student_list'
+				'agent_student_list', 'agent_student', 'request_type', 'added_by'
 			)->where([
 				'list_id'=>$req->list_id
 			]);
@@ -1025,7 +1025,7 @@ class AjaxController extends Controller{
 			$student_list_requests=$qb->latest()->get()->toArray();
 
 			foreach($student_list_requests as $key=>$row){
-				$student_list_requests[$key]['created_at']=$carbon->parse(
+				$student_list_requests[$key]['created_at_diff']=$carbon->parse(
 					$row['created_at']
 				)->diffForHumans();
 				$student_list_requests[$key]['change_status']=FALSE;
@@ -1600,6 +1600,9 @@ class AjaxController extends Controller{
 			foreach($qbd as $row){
 
 				$row->last_comment=$row->comments()->latest()->first();
+				$row->created_at_diff=$carbon->parse(
+					$row->created_at
+				)->diffForHumans();
 
 			}
 
@@ -1729,6 +1732,20 @@ class AjaxController extends Controller{
 					'data' => FALSE
 				]);
 			}
+		}elseif($name=="io_get_fo_review_reason"){
+
+			$rr=model('StatusRemarks')::where([
+				'agent_student_list_id'=>$req->list_id,
+				'status_id'=>NULL,
+				'agent_student_id'=>NULL,
+				'stages'=>'FO',
+				'remarks_type'=>'fo_review_remarks'
+			])->first();
+
+			return res_msg('FO review reason message', 200, [
+				'review_reason'=>cn($rr, 'remarks', '')
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -3938,7 +3955,7 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListRequest($comment)
 			); */
 
-			return res_msg('List request submitted successfully.');
+			return res_msg('Communication message to agent submitted successfully.');
 
 		} else if ($name == "multiple_uni_agent_student_excel_file_import") {
 
@@ -4131,7 +4148,7 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListReqComment($comment)
 			);
 
-			return res_msg('Student list request comment submitted successfully!.');
+			return res_msg('Communications comment submitted successfully!.');
 
 		}elseif($name == "io_student_agent_update"){
 			$validator = Validator::make($req->all(), [
@@ -4540,12 +4557,32 @@ class AjaxController extends Controller{
 				// $AgentStudent->io_status = NULL;
 				// $AgentStudent->save();
 
+				if($key=='reason') continue;
+
 				$agentStudentList = model('AgentStudentList')::find($item['list_id']);
 				$agentStudentList->io_status = NULL;
 				$agentStudentList->save();
+
+				if($req->reason){
+
+					model('StatusRemarks')::updateOrCreate([
+						'agent_student_list_id'=>$agentStudentList->id,
+						'status_id'=>NULL,
+						'agent_student_id'=>NULL,
+						'stages'=>'FO',
+						'remarks_type'=>'fo_review_remarks'
+					], [
+						'remarks'=>$req->reason,
+						'added_by'=>$auth_user->id,
+						'added_at'=>now()->toDateString()
+					]);
+
+				}
+
 			}
 
 			return res_msg('Send to review finance office student list data', 200);
+
 		}elseif($name=="set_notification_read_at"){
 
 			$v=validate_ajax([

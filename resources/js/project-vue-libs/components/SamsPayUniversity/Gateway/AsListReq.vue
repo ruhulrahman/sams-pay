@@ -89,7 +89,7 @@
                                     <span v-else>-</span>
                                 </td>
                                 <td>
-                                    <span class="m-0" v-html="row.message"></span>
+                                    <span class="m-0" v-html="limit_str(row.message, 100)"></span>
                                     <a class="ml-50" v-if="row.attachment_url" :href="row.attachment_url">
                                         <i class="fa fa-paperclip" aria-hidden="true" v-tooltip="'Attachment'"></i>
                                         
@@ -103,8 +103,8 @@
                                     <span v-if="row.last_comment" v-html="row.last_comment.comment"></span>
                                 </td>
                                 <td>
-                                    <span v-show="row.status=='Open'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(row)">Open</span>
-                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-danger hand" v-on:click="update_list_req_status(row)">Closed</span>
+                                    <span v-show="row.status=='Open'" class="badge badge-pill badge-light-warning hand" v-on:click="update_list_req_status(row)">Open</span>
+                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(row)">Closed</span>
                                 </td>
                                 <td class="text-center">
                                     <i class="fa fa-search hand" v-on:click="toggle_list_req_comments(true, row)"></i>
@@ -114,7 +114,7 @@
                                 <td colspan="8" class="text-center">
                                     <strong>
                                         <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
-                                        Found no Communication.
+                                        You have no Communications here.
                                     </strong>
                                 </td>
                             </tr>
@@ -140,7 +140,7 @@
         >
             <div class="mb-1">
             <h5>
-                <span class="align-middle">Request Details</span>
+                <span class="align-middle">Communication Details</span>
             </h5>
             </div>
 
@@ -148,36 +148,37 @@
                 <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
                     <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
                 </div>
-                <div class="card-body p-50">
-                    <strong v-html="info.active_list_req.message"></strong>
+                <div class="card-body py-50">
+                    <span v-html="info.active_list_req.message"></span>
                     <a class="d-block" v-if="cn(info.active_list_req, 'attachment_url', null)" :href="info.active_list_req.attachment_url">
                         <i class="fa fa-paperclip" aria-hidden="true"></i>
                         Attachment
                     </a>
                 </div>
                 <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
-                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-success badge-pill">Open</span>
-                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-danger badge-pill">Closed</span>
+                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
+                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span>
 
                     <small>
-                    <i class="fa fa-user-o mx-25"></i>
+                    <i v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                    <i v-else class="fa fa-university mx-25"></i>
                     <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span>
                     <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                    <span v-html="dDate(info.active_list_req.created_at)"></span>
+                    <span v-html="info.active_list_req.created_at_diff"></span>
                     </small>
                 </div>
             </div>
 
             <div class="row" v-show="info.active_list_req.status=='Open'">
             <div class="col text-right mt-50">
-                <span class="badge badge-light-primary hand" v-on:click="toggle_comment_form()">Add Comment</span>
+                <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
             </div>
             </div>
 
             <div class="list-req-comment-form" v-show="form.list_req_comment.show_form">
             <div class="row mt-50">
                 <div class="col form-group">
-                <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Comment here..."></textarea>
+                <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Add reply here..."></textarea>
                 </div>
             </div>
             <div class="row">
@@ -538,11 +539,11 @@ export default{
                 form.list_request_id=ref.info.active_list_req.id;
                 form.comment='';
                 ref.form.file_form_data=new FormData();
+                ref.$refs.comment_attachment.value='';
             }else{
                 form.list_request_id='';
                 form.comment='';
                 ref.form.file_form_data=null;
-                ref.$refs.comment_attachment.value='';
             }
 
         },
