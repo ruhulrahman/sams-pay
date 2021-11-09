@@ -45,9 +45,15 @@ class AgentStudent extends Model{
     {
         return $this->belongsTo(Status::class, 'student_enrollment_status');
     }
+    
     public function related_io_status()
     {
         return $this->belongsTo(Status::class, 'io_status');
+    }
+
+    public function finance_office_status_data()
+    {
+        return $this->belongsTo(Status::class, 'finance_office_status');
     }
          
     public function intake()

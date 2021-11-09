@@ -185,11 +185,17 @@ export default {
 
         },
         gotoIntakeWiseStudentListPage: function (item) {
-            this.$router.push({ name: 'StudentListByIntake', params: { id: this.hash_id(item.id) } })
+            // this.$router.push({ name: 'StudentListByIntake', params: { id: this.hash_id(item.id) } })
+            // this.$router.push({ name: 'IntakeWiseStudentList', params: { list_id: this.hash_id(item.asl_completed_list_id), intake_id: this.hash_id(item.id) } })
+            if (item.student_list_id) {
+                this.$router.push({ name: 'IntakeWiseStudentList', params: { list_id: this.hash_id(item.student_list_id), intake_id: this.hash_id(item.id) } })
+            } else {
+                this.$router.push({ name: 'StudentListByIntake', params: { id: this.hash_id(item.id) } })
+            }
         },
         gotoConfirmStudentListPage: function (item) {
             if (item.as_confirm_count > 0) {
-                this.$router.push({ name: 'ConfirmStudentList', params: { list_id: this.hash_id(item.asl_completed_list_id), intake_id: this.hash_id(item.id) } })
+                this.$router.push({ name: 'ConfirmedStudentList', params: { list_id: this.hash_id(item.asl_completed_list_id), intake_id: this.hash_id(item.id) } })
             }
         },
         open_list_requests: function(as_list){

@@ -41,12 +41,11 @@
                             <i data-feather="plus-square"></i>
                             Add New Student
                         </router-link> -->
-
-                        <router-link v-if="!studentListItem.submitted_at" class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
-
-                        <button v-if="!studentListItem.submitted_at" @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
-                            Submit List
-                        </button>
+                            <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
+                            
+                            <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                                Submit List
+                            </button>
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
@@ -555,8 +554,9 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { intake_id: this.search.intake_id })
                 var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'), params);
-                this.getListData()
-                this.checkStudentListSubmitted()
+                this.$router.push('/submit-to-university')
+                // this.getListData()
+                // this.checkStudentListSubmitted()
                 Swal.fire({
                     position: 'top-center',
                     icon: 'success',
