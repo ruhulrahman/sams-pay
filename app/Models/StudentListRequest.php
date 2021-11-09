@@ -41,6 +41,12 @@ class StudentListRequest extends Model{
         return $this->belongsTo(AwsMedia::class, 'attachment_id');
     }
 
+    public function attachments(){
+        return $this->hasMany(AwsMedia::class, 'model_id')->where(
+            'model', get_class($this)
+        );
+    }
+
     public function getAttachmentUrlAttribute(){
 
         if($this->attachment_id){

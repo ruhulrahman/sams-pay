@@ -72,7 +72,7 @@
                                 <th class="text-center">Student Ref</th>
                                 <th width="20%">Title</th>
                                 <th class="text-center">Type</th>
-                                <th width="20%">Last Comment</th>
+                                <th width="20%">Last Reply</th>
                                 <th>Status</th>
                                 <th>View</th>
                             </tr>
@@ -89,11 +89,12 @@
                                     <span v-else>-</span>
                                 </td>
                                 <td>
-                                    <span class="m-0" v-html="row.message"></span>
-                                    <a class="ml-50" v-if="row.attachment_url" :href="row.attachment_url">
-                                        <i class="fa fa-paperclip" aria-hidden="true" v-tooltip="'Attachment'"></i>
-                                        
-                                    </a>
+                                    <span class="m-0" v-html="limit_str(row.message, 100)"></span>
+                                    <div v-if="cn(row, 'attachments.length', 0)">
+                                        <a class="mr-25" v-for="(attachment, index) in row.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                                            <i class="fa fa-paperclip" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
                                 </td>
                                 <td class="text-center">
                                     <span v-if="row.request_type" v-html="row.request_type.name" class="badge badge-pill" :class="'badge-light-'+row.request_type.parsed_data.color"></span>
@@ -101,10 +102,16 @@
                                 </td>
                                 <td >
                                     <span v-if="row.last_comment" v-html="row.last_comment.comment"></span>
+                                    <div v-if="row.last_comment_at_diff">
+                                        <small class="text-muted">
+                                            <i class="fa fa-clock-o mr-25" aria-hidden="true"></i>
+                                        </small>                                      
+                                        <small class="text-muted" v-html="row.last_comment_at_diff"></small>
+                                    </div>                                    
                                 </td>
                                 <td>
-                                    <span v-show="row.status=='Open'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(row)">Open</span>
-                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-danger hand" v-on:click="update_list_req_status(row)">Closed</span>
+                                    <span v-show="row.status=='Open'" class="badge badge-pill badge-light-warning hand" v-on:click="update_list_req_status(row)">Open</span>
+                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(row)">Closed</span>
                                 </td>
                                 <td class="text-center">
                                     <i class="fa fa-search hand" v-on:click="toggle_list_req_comments(true, row)"></i>
@@ -114,7 +121,7 @@
                                 <td colspan="8" class="text-center">
                                     <strong>
                                         <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
-                                        Found no Communication.
+                                        You have no Communications here.
                                     </strong>
                                 </td>
                             </tr>
@@ -140,7 +147,7 @@
         >
             <div class="mb-1">
             <h5>
-                <span class="align-middle">Request Details</span>
+                <span class="align-middle">Communication Details</span>
             </h5>
             </div>
 
@@ -148,53 +155,80 @@
                 <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
                     <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
                 </div>
-                <div class="card-body p-50">
-                    <strong v-html="info.active_list_req.message"></strong>
-                    <a class="d-block" v-if="cn(info.active_list_req, 'attachment_url', null)" :href="info.active_list_req.attachment_url">
-                        <i class="fa fa-paperclip" aria-hidden="true"></i>
-                        Attachment
-                    </a>
+                <div class="card-body py-50">
+                    <span v-html="info.active_list_req.message"></span>
+
+                    <div v-if="cn(info.active_list_req, 'attachments.length', 0)">
+                        <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                            <i class="fa fa-paperclip" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
                 </div>
                 <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
-                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-success badge-pill">Open</span>
-                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-danger badge-pill">Closed</span>
+                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
+                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span>
 
                     <small>
-                    <i class="fa fa-user-o mx-25"></i>
+                    <i v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                    <i v-else class="fa fa-university mx-25"></i>
                     <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span>
                     <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                    <span v-html="dDate(info.active_list_req.created_at)"></span>
+                    <span v-html="info.active_list_req.created_at_diff"></span>
                     </small>
                 </div>
             </div>
 
             <div class="row" v-show="info.active_list_req.status=='Open'">
             <div class="col text-right mt-50">
-                <span class="badge badge-light-primary hand" v-on:click="toggle_comment_form()">Add Comment</span>
+                <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
             </div>
             </div>
 
             <div class="list-req-comment-form" v-show="form.list_req_comment.show_form">
-            <div class="row mt-50">
-                <div class="col form-group">
-                <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Comment here..."></textarea>
+                <div class="row mt-50">
+                    <div class="col form-group">
+                    <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Add reply here..."></textarea>
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-7 form-group">
-                    <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="comment_attachment"/>
+
+                <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
+                    <div>
+                    <span class="fa-stack fa-lg">
+                        <i class="fa fa-circle fa-stack-2x text-info"></i>
+                        <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <span v-html="attachment.name"></span>
+                    </div>
+                    <div>
+                    <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
+                    </div>
                 </div>
-                <div class="col form-group text-right">
-                    <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
-                        Save
-                    </button>
-                    <button class="btn btn-light btn-sm waves-effect waves-float waves-light ml-50"
-                        v-on:click="toggle_comment_form(false)"
-                    >
-                        Cancel
-                    </button>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label for="req_attachment" class="form-label">
+                            Attachments:
+                            <span class="text-warning ml-25">
+                            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                            Each attached file size limt is 5MB.
+                            </span>
+                        </label>
+                        <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="add_attachment"/>
+                    </div>
                 </div>
-            </div>
+                <div class="row">
+                    <div class="col form-group">
+                        <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
+                            Save
+                        </button>
+                        <button class="btn btn-light btn-sm waves-effect waves-float waves-light ml-50"
+                            v-on:click="toggle_comment_form(false)"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <div class="req-comments-section">
@@ -209,9 +243,11 @@
                 <div class="d-flex flex-column">
                     <small class="font-weight-bold" v-html="row.comment"></small>
                     <small class="emp_post text-muted">
-                        <a class="mr-50" v-if="row.attachment_url" :href="row.attachment_url">
-                            <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
+
+                        <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                            <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
                         </a>
+
                         <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
                         <span v-html="row.created_at_date"></span>
                         <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
@@ -261,7 +297,7 @@
                         <label for="req_attachment" class="form-label">
                             Add Attachment
                         </label>
-                        <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="comment_attachment"/>
+                        <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="add_attachment"/>
                     </div>
                 </div>
 
@@ -348,7 +384,7 @@ export default{
                     id:'',
                     status:''
                 },
-                file_form_data:null
+                attachments:[]
             },
             flag:{
                 show_list_req_comments: false,
@@ -409,9 +445,7 @@ export default{
                 form.list_id = "";
                 form.student_id = "";
                 form.req_type_id = null;
-                ref.$refs.req_attachment.value='';
-            }else{
-                ref.form.file_form_data=new FormData();
+                ref.form.attachments=[];
             }
 
         },
@@ -537,21 +571,11 @@ export default{
             if(form.show_form){
                 form.list_request_id=ref.info.active_list_req.id;
                 form.comment='';
-                ref.form.file_form_data=new FormData();
             }else{
                 form.list_request_id='';
                 form.comment='';
-                ref.form.file_form_data=null;
-                ref.$refs.comment_attachment.value='';
+                ref.form.attachments=[];
             }
-
-        },
-        comment_attachment: function(e){
-            
-            var file_input=e.target.files[0];
-            this.form.file_form_data.append(
-                'attachment', file_input
-            );
 
         },
         save_list_req_comment: async function(){
@@ -560,7 +584,11 @@ export default{
             var jq=ref.jq();
             var url=ref.url('api/v1/university/ajax/save_student_list_req_comment');
 
-            var form_data=ref.form.file_form_data;
+            var form_data=new FormData();
+
+            ref.form.attachments.forEach(attach=>{
+                form_data.append('attachments[]', attach);
+            });
 
             form_data.append(
                 'list_request_id',
@@ -652,6 +680,21 @@ export default{
 
             }
 
+        },
+        add_attachment: function(e){
+
+            var ref=this;
+
+            var file_input=e.target.files[0];
+
+            setTimeout(function(){
+                e.target.value='';
+                ref.form.attachments.push(file_input);
+            }, 1000);
+
+        },
+        remove_attachment: function(index){
+            this.remove_row(this.form.attachments, index);
         }
     },
     computed: {
@@ -683,6 +726,14 @@ export default{
   background-color: rgb(255, 255, 255);
   box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
   margin-top: 8px;
+  border-radius: 25px;
+}
+
+.attachment-list{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  /* margin-top: 8px; */
   border-radius: 25px;
 }
 </style>

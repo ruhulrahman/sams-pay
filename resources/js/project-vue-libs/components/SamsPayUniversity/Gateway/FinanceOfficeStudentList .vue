@@ -183,9 +183,9 @@
                                           <span v-html="item.funding_source"></span>
                                         </small>
                                         <span class="text-truncate align-middle cursor-pointer">
-                                            <small class="emp_post text-muted">
+                                            <!-- <small class="emp_post text-muted">
                                                 <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
-                                            </small>
+                                            </small> -->
                                             <small>
                                                 <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small>
                                             </small>
@@ -841,6 +841,10 @@ export default{
 
             swalWithBootstrapButtons.fire({
                 title: 'Send List to International Office?',
+                input: 'text',
+                inputLabel: 'Add Reason (Optional)',
+                inputValue: '',
+                inputPlaceholder:'Add reason here...',
                 html: "Do you want to submit the list back to the International  Office?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the International Office, Finance Office will not be able to do further changes on this list.</p>",
                 icon: 'warning',
                 showCancelButton: true,
@@ -849,18 +853,24 @@ export default{
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.reviewFinanceOfficeStudentListConfirm()
+                    //console.log(result);
+                    this.reviewFinanceOfficeStudentListConfirm(result.value);
                 }
             })
         },
-        reviewFinanceOfficeStudentListConfirm: async function() {
+        reviewFinanceOfficeStudentListConfirm: async function(reason=null) {
 
             var ref=this;
             var jq=ref.jq();
 
             try {
                 // const params = Object.assign({}, { list_id: this.list_id })
-                const params = Object.assign({}, this.agentStudentListData)
+                const params = Object.assign({}, this.agentStudentListData);
+
+                if(reason){
+                    params.reason=reason
+                }
+
                 var res = await jq.post(ref.url('api/v1/university/ajax/review_finance_office_student_list'), params);
                 ref.alert(res.msg)
                 // this.$router.push('/gateway/all-application')
