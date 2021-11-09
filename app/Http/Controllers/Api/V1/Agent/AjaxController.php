@@ -671,7 +671,8 @@ class AjaxController extends Controller
 		}elseif($name=="get_student_list_requests"){
 
 			$qb=model('StudentListRequest')::with(
-				'visible_type', 'added_by', 'agent_student_list'
+				'agent_student_list', 'agent_student',
+				'request_type', 'added_by', 'attachments'
 			)->where([
 				'list_id'=>$req->list_id
 			]);
@@ -683,7 +684,12 @@ class AjaxController extends Controller
 			$student_list_requests=$qb->latest()->get()->toArray();
 
 			foreach($student_list_requests as $key=>$row){
-				$student_list_requests[$key]['created_at']=$carbon->parse(
+
+				foreach($row['attachments'] as $attchment){
+					tmp_aws_media($attchment['id']);
+				}
+
+				$student_list_requests[$key]['created_at_diff']=$carbon->parse(
 					$row['created_at']
 				)->diffForHumans();
 				$student_list_requests[$key]['change_status']=FALSE;
@@ -696,12 +702,16 @@ class AjaxController extends Controller
 		}elseif($name=="get_student_list_req_comments"){
 
 			$comments=model('StudentListRequestComment')::with(
-				'added_by'
+				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
 			])->latest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
+
+				foreach($row['attachments'] as $attchment){
+					tmp_aws_media($attchment['id']);
+				}
 
 				$created_at=$row['created_at'];
 
@@ -716,6 +726,12 @@ class AjaxController extends Controller
 			return res_msg('List request related comments.', 200, [
 				'list_req_comments'=>$comments
 			]);
+		}elseif($name=="get_as_list_req_init_data"){
+
+			return res_msg('Student list request count result', 200, [
+				'list_req_types'=>get_statuses('as_list_req_types')
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1809,9 +1825,12 @@ class AjaxController extends Controller
 
 			$validator = Validator::make($req->all(), [
 				'message' => 'required|string',
-				'list_id' => 'required'
+				'attachments'=>'nullable|array',
+				'attachments.*'=>'required|file|max:5000'
 			], [
-				'visible_type.required' => 'Please select user type.'
+				'visible_type.required' => 'Please select user type.',
+				'attachments.*.file'=>'Add vaild file format for attachments',
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.'
 			]);
 
 			if ($validator->fails()) {
@@ -1824,32 +1843,56 @@ class AjaxController extends Controller
 
 			$creator_type=get_status('user_type_agent');
 
-			$as_request=model('StudentListRequest')::create([
+			if($req->req_type_id){
+				$as_list_req_type=get_status((int) $req->req_type_id);
+			}else{
+				$as_list_req_type=get_status('as_list_req_others');
+			}
+
+			$as_list_req=model('StudentListRequest')::create([
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
 				'student_id'=>$req->student_id,
 				//'visible_type_id'=>$visible_type->id,
-				'message'=>$req->message
+				'message'=>$req->message,
+				'req_type_id'=>$as_list_req_type->id
 			]);
+
+			$attachments=$req->attachments;
+
+			foreach($attachments as $key=>$attachment){
+
+				upload_aws_media($attachment, [
+					'model'=>get_class($as_list_req),
+					'model_id'=>$as_list_req->id
+				]);
+
+			}
 
 			$uni_users=model('User')::where([
 				'active'=>1,
-				'institute_id'=>cn($as_list, 'intake.uni_id', NULL)
+				'institute_id'=>cn($as_list, 'intake.uni_id', NULL),
+				'user_type'=>'university'
 			])->get();
 
 			\Notification::send(
 				$uni_users,
-				new \App\Notifications\StudentListRequest($as_request)
+				new \App\Notifications\StudentListRequest($as_list_req)
 			);
 
-			return res_msg('List request submitted successfully.');
+			return res_msg('Communication message to university submitted successfully.');
 
 		}elseif($name=="save_student_list_req_comment"){
 
 			$v=Validator::make($req->all(), [
 				'list_request_id'=>'required',
-				'comment' => 'required'
+				'comment' => 'required',
+				'attachments'=>'nullable|array',
+				'attachments.*'=>'required|file|max:5000'
+			], [
+				'attachments.*.file'=>'Add vaild file format for attachments',
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.'
 			]);
 
 			if($v->fails()){
@@ -1865,9 +1908,21 @@ class AjaxController extends Controller
 				'creator_id'=>$auth_user->id
 			]);
 
+			$attachments=$req->attachments;
+
+			foreach($attachments as $key=>$attachment){
+
+				upload_aws_media($attachment, [
+					'model'=>get_class($comment),
+					'model_id'=>$comment->id
+				]);
+
+			}
+
 			$uni_users=model('User')::where([
 				'active'=>1,
-				'institute_id'=>cn($as_list_req, 'agent_student_list.intake.uni_id', NULL)
+				'institute_id'=>cn($as_list_req, 'agent_student_list.intake.uni_id', NULL),
+				'user_type'=>'university'
 			])->get();
 
 			\Notification::send(
@@ -1875,7 +1930,7 @@ class AjaxController extends Controller
 				new \App\Notifications\StudentListReqComment($comment)
 			);
 
-			return res_msg('Student list request comment submitted successfully!.');
+			return res_msg('Communications reply submitted successfully!.');
 
 		}elseif($name=="update_list_req_status"){
 

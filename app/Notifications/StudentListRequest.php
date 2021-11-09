@@ -32,7 +32,7 @@ class StudentListRequest extends Notification{
     public function toArray($notifiable){
 
         return [
-            'subject'=>'Student List Request',
+            'subject'=>'Communication message',
             'model'=>get_class($this->request),
             'model_id'=>$this->request->id,
             'url'=>NULL,

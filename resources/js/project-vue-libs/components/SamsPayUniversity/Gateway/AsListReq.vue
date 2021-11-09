@@ -72,7 +72,7 @@
                                 <th class="text-center">Student Ref</th>
                                 <th width="20%">Title</th>
                                 <th class="text-center">Type</th>
-                                <th width="20%">Last Comment</th>
+                                <th width="20%">Last Reply</th>
                                 <th>Status</th>
                                 <th>View</th>
                             </tr>
@@ -90,10 +90,11 @@
                                 </td>
                                 <td>
                                     <span class="m-0" v-html="limit_str(row.message, 100)"></span>
-                                    <a class="ml-50" v-if="row.attachment_url" :href="row.attachment_url">
-                                        <i class="fa fa-paperclip" aria-hidden="true" v-tooltip="'Attachment'"></i>
-                                        
-                                    </a>
+                                    <div v-if="cn(row, 'attachments.length', 0)">
+                                        <a class="mr-25" v-for="(attachment, index) in row.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                                            <i class="fa fa-paperclip" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
                                 </td>
                                 <td class="text-center">
                                     <span v-if="row.request_type" v-html="row.request_type.name" class="badge badge-pill" :class="'badge-light-'+row.request_type.parsed_data.color"></span>
@@ -101,6 +102,12 @@
                                 </td>
                                 <td >
                                     <span v-if="row.last_comment" v-html="row.last_comment.comment"></span>
+                                    <div v-if="row.last_comment_at_diff">
+                                        <small class="text-muted">
+                                            <i class="fa fa-clock-o mr-25" aria-hidden="true"></i>
+                                        </small>                                      
+                                        <small class="text-muted" v-html="row.last_comment_at_diff"></small>
+                                    </div>                                    
                                 </td>
                                 <td>
                                     <span v-show="row.status=='Open'" class="badge badge-pill badge-light-warning hand" v-on:click="update_list_req_status(row)">Open</span>
@@ -150,10 +157,13 @@
                 </div>
                 <div class="card-body py-50">
                     <span v-html="info.active_list_req.message"></span>
-                    <a class="d-block" v-if="cn(info.active_list_req, 'attachment_url', null)" :href="info.active_list_req.attachment_url">
-                        <i class="fa fa-paperclip" aria-hidden="true"></i>
-                        Attachment
-                    </a>
+
+                    <div v-if="cn(info.active_list_req, 'attachments.length', 0)">
+                        <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                            <i class="fa fa-paperclip" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
                 </div>
                 <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
                     <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
@@ -176,26 +186,49 @@
             </div>
 
             <div class="list-req-comment-form" v-show="form.list_req_comment.show_form">
-            <div class="row mt-50">
-                <div class="col form-group">
-                <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Add reply here..."></textarea>
+                <div class="row mt-50">
+                    <div class="col form-group">
+                    <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Add reply here..."></textarea>
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-7 form-group">
-                    <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="comment_attachment"/>
+
+                <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
+                    <div>
+                    <span class="fa-stack fa-lg">
+                        <i class="fa fa-circle fa-stack-2x text-info"></i>
+                        <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <span v-html="attachment.name"></span>
+                    </div>
+                    <div>
+                    <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
+                    </div>
                 </div>
-                <div class="col form-group text-right">
-                    <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
-                        Save
-                    </button>
-                    <button class="btn btn-light btn-sm waves-effect waves-float waves-light ml-50"
-                        v-on:click="toggle_comment_form(false)"
-                    >
-                        Cancel
-                    </button>
+
+                <div class="row">
+                    <div class="col form-group">
+                        <label for="req_attachment" class="form-label">
+                            Attachments:
+                            <span class="text-warning ml-25">
+                            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                            Each attached file size limt is 5MB.
+                            </span>
+                        </label>
+                        <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="add_attachment"/>
+                    </div>
                 </div>
-            </div>
+                <div class="row">
+                    <div class="col form-group">
+                        <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
+                            Save
+                        </button>
+                        <button class="btn btn-light btn-sm waves-effect waves-float waves-light ml-50"
+                            v-on:click="toggle_comment_form(false)"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <div class="req-comments-section">
@@ -210,9 +243,11 @@
                 <div class="d-flex flex-column">
                     <small class="font-weight-bold" v-html="row.comment"></small>
                     <small class="emp_post text-muted">
-                        <a class="mr-50" v-if="row.attachment_url" :href="row.attachment_url">
-                            <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
+
+                        <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                            <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
                         </a>
+
                         <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
                         <span v-html="row.created_at_date"></span>
                         <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
@@ -262,7 +297,7 @@
                         <label for="req_attachment" class="form-label">
                             Add Attachment
                         </label>
-                        <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="comment_attachment"/>
+                        <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="add_attachment"/>
                     </div>
                 </div>
 
@@ -349,7 +384,7 @@ export default{
                     id:'',
                     status:''
                 },
-                file_form_data:null
+                attachments:[]
             },
             flag:{
                 show_list_req_comments: false,
@@ -410,9 +445,7 @@ export default{
                 form.list_id = "";
                 form.student_id = "";
                 form.req_type_id = null;
-                ref.$refs.req_attachment.value='';
-            }else{
-                ref.form.file_form_data=new FormData();
+                ref.form.attachments=[];
             }
 
         },
@@ -538,21 +571,11 @@ export default{
             if(form.show_form){
                 form.list_request_id=ref.info.active_list_req.id;
                 form.comment='';
-                ref.form.file_form_data=new FormData();
-                ref.$refs.comment_attachment.value='';
             }else{
                 form.list_request_id='';
                 form.comment='';
-                ref.form.file_form_data=null;
+                ref.form.attachments=[];
             }
-
-        },
-        comment_attachment: function(e){
-            
-            var file_input=e.target.files[0];
-            this.form.file_form_data.append(
-                'attachment', file_input
-            );
 
         },
         save_list_req_comment: async function(){
@@ -561,7 +584,11 @@ export default{
             var jq=ref.jq();
             var url=ref.url('api/v1/university/ajax/save_student_list_req_comment');
 
-            var form_data=ref.form.file_form_data;
+            var form_data=new FormData();
+
+            ref.form.attachments.forEach(attach=>{
+                form_data.append('attachments[]', attach);
+            });
 
             form_data.append(
                 'list_request_id',
@@ -653,6 +680,21 @@ export default{
 
             }
 
+        },
+        add_attachment: function(e){
+
+            var ref=this;
+
+            var file_input=e.target.files[0];
+
+            setTimeout(function(){
+                e.target.value='';
+                ref.form.attachments.push(file_input);
+            }, 1000);
+
+        },
+        remove_attachment: function(index){
+            this.remove_row(this.form.attachments, index);
         }
     },
     computed: {
@@ -684,6 +726,14 @@ export default{
   background-color: rgb(255, 255, 255);
   box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
   margin-top: 8px;
+  border-radius: 25px;
+}
+
+.attachment-list{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  /* margin-top: 8px; */
   border-radius: 25px;
 }
 </style>
