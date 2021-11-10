@@ -6,7 +6,8 @@
             <div class="card-body p-0">
                 <div class="row p-2">
                     <div class="col-md-6">
-                        <h3>Confirmed Student List</h3>
+                        <h3>Submitted Student List</h3>
+                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
                     </div>
                     <div class="col-md-6 text-right">
 
@@ -17,15 +18,6 @@
                         </b-dropdown> -->
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
-                            <div class="alert-body">
-                                <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -138,42 +130,35 @@
 
      
 
-                <div class="table-responsive" v-show="inDeadline">
+                <div class="table-responsive">
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
-                                <!-- <th width="2%">#</th> -->
+                                <th class="px-1" width="2%">#</th>
                                 <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th class="align-middle"  style="width:20%;">Name</th>
+                                <th class="align-middle"  style="width:15%;">Name</th>
                                 <th style="width:8%;">DOB</th>
-                                <th style="width:17%;">Course Info</th>
+                                <th style="width:15%;">Course Info</th>
                                 <th style="width:7%;">Start Date</th>
-                                <th style="width:17%;">Course Title</th>
+                                <th style="width:10%;">Course Title</th>
                                 <th style="width:7%;">Tuition fee</th>
-                                <!-- <th style="width:10%;">Actions</th> -->
+                                <th style="width:7%;">Scholarship</th>
+                                <th style="width:10%;">Source of Income</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList.length > 0">
-                            <template v-for="item in studentList">
+                            <template v-for="(item, index) in studentList">
 
-                            <tr :class="getBackgroundColor(item)" :key="item.id">
-                                <!-- <div v-if="item.finance_office_status">
-                                    <div v-if="item.finance_office_status.code != 'student_fo_status_completed'">
-
-                                    </div>
-                                </div> -->
-                                <!-- <td>
-                                    <span v-html="index + pagination.slOffset"></span>
-                                </td> -->
+                            <tr :class="getBackgroundColor(item)" :key="index">
+                                <td class="px-1">
+                                    <span class="d-inline" v-html="index + pagination.slOffset"></span>
+                                </td>
                                 <td>
                                     <small  class="ml-1" v-html="item.uni_ref_no"></small>
                                     <i v-show="item.duplicate_exists" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Duplicate Uni Ref Exists'"></i>
                                 </td>
                                 <td class="sorting_1">
                                     <div class=" d-flex justify-content-left align-items-center">
-                                        <!-- <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="form-check-input" value="">
-                                        </div> -->
                                         <div class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
@@ -187,8 +172,6 @@
                                                     </small>
                                                 </small>
                                             </div>
-                                            <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
-                                            <!-- <small v-if="item.dob" v-html="dDate(item.dob)"></small> -->
                                         </div>
                                     </div>
                                 </td>
@@ -196,12 +179,7 @@
                                     <span v-if="item.dob" v-html="dDate(item.dob)"></span>
                                 </td>
                                 <td>
-                                    <!-- <small  class="text-truncate align-middle" v-html="item.subject"></small><br> -->
-                                            <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
-                                    <small class="emp_post text-muted">
-
-                                            <!-- <small v-html="dMonth(item.intake_month)"></small> -->
-                                    </small>
+                                    <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
                                 </td>
                                 <td>
                                     <span v-html="dMonth(item.start_date)"></span>
@@ -210,7 +188,13 @@
                                     <span v-html="item.subject"></span>
                                 </td>
                                 <td class="text-right">
-                                    <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
+                                    <small class="d-block" v-html="'£ '+ float2(item.tuition_fee)"></small>
+                                </td>
+                                <td class="text-right">
+                                    <small class="d-block" v-html="'£ '+ float2(item.scholarship)"></small>
+                                </td>
+                                <td class="text-center              ">
+                                    <small class="d-block" v-html="item.funding_source"></small>
                                 </td>
                                 
                                 <!-- <td class="px-1">
@@ -274,6 +258,7 @@ import moment from 'moment';
 
 export default{
     name: 'SubmittedStudentList',
+    props: ['list_info'],
     components:{
         BPagination,
         // BDropdown, BDropdownItem,

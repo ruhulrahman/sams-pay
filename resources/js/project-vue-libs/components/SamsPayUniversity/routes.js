@@ -27,6 +27,7 @@ import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
 // import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
+import DisputedStudentList from './Gateway/DisputedStudentList.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 
@@ -192,5 +193,10 @@ export default [
       path: '/gateway/communications',
       component: AsListReq,
       name: 'AsListReq'
+    },
+    {
+      path: '/gateway/dispute-list',
+      component: DisputedStudentList,
+      name: 'DisputedStudentList'
     }
 ]

@@ -301,6 +301,10 @@ class AjaxController extends Controller
 					'submission_status_id'=>$as_submission_submitted->id
 				])->count();
 
+				$dispute_count = (clone $asqb)->where([
+					'submission_status_id'=>$as_submission_submitted->id
+				])->whereBetween('dispute_status',[1, 10])->count();
+
 				$verified_students=(clone $asqb)->whereNotNull('verified_at')->count();
 
 				$unverified_students=(clone $asqb)->whereNull('verified_at')->count();
@@ -336,7 +340,8 @@ class AjaxController extends Controller
 	                'as_confirm_count'=> $agentStudentConfirmCount,
 	                'asl_completed_list_id'=> $agentStudentListByFoStatusCompleted ? $agentStudentListByFoStatusCompleted->id : '',
 					'list_req_exists'=>$as_list_req_exists,
-					'as_list'=>$agentStudentList
+					'as_list'=>$agentStudentList,
+					'dispute_count' => $dispute_count,
 	            ]);
 
 	        }
@@ -746,6 +751,7 @@ class AjaxController extends Controller
                 'total_student' => 0,
                 'total_submitted' => 0,
                 'total_confirmed' => 0,
+                'total_disputed' => 0,
 			];
 
 	        $qb = model('AgentStudent')::where([
@@ -770,6 +776,10 @@ class AjaxController extends Controller
 			$ss_counter['total_submitted'] = (clone $qb)->where([
 				'submission_status_id'=> $as_status_submitted->id
 			])->count();
+
+			$ss_counter['total_disputed'] = (clone $intakeStudents)->where([
+				'submission_status_id' => $as_status_submitted->id
+			])->whereBetween('dispute_status',[1, 10])->count();
 
 			$agentStudentListConfirmed = model('AgentStudentList')::where([
 				'id' => $req->list_id,
@@ -798,6 +808,7 @@ class AjaxController extends Controller
 				'finance_office_status_data',
 				'intake',
 				'agent_accept_remarks',
+				'list_info'
 				)->where([
 					'agent_company_id' => $agent_company->id,
 					'list_id' => $req->list_id,
@@ -869,11 +880,96 @@ class AjaxController extends Controller
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
 			]);
-			
+
 		} else if($name=="get_as_list_req_init_data"){
 
 			return res_msg('Student list request count result', 200, [
 				'list_req_types'=>get_statuses('as_list_req_types')
+			]);
+
+		} else if ($name == "get_disputed_agent_student_list_by_list_id") {
+
+			$as_status_submitted = get_status('as_submission_submitted');
+
+			// info($fo_status_completed);
+
+			$query=model('AgentStudent')::with(
+				'country',
+				'course_level_data', 
+				'submission_status',
+				'finance_office_status_data',
+				'intake',
+				'agent_accept_remarks',
+				)->where([
+					'agent_company_id' => $agent_company->id,
+					'list_id' => $req->list_id,
+					'submission_status_id' => $as_status_submitted->id,
+				])->whereBetween('dispute_status', [1, 10])
+				->orderBy('id', 'desc');
+
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			// if ($req->submission_status_id) {
+			// 	$query->where('submission_status_id', $req->submission_status_id);
+			// }
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				} else {
+					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+				}
+			}
+
+			$studentList = $query->paginate($default_per_page);
+
+			foreach($studentList as $student){
+
+				$country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code=$student->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+
+				$agentStudentList = model('AgentStudentList')::find($student->list_id);
+
+				$student->cl_status = $agentStudentList->cl_status;
+				
+			}
+
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
 			]);
 
 		}

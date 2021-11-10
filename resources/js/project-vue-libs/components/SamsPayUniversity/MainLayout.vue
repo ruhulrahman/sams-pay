@@ -359,7 +359,7 @@ export default{
                             }, */{
                                 id:'dispute_list',
                                 label:'Dispute List',
-                                url:'',
+                                url:'/gateway/dispute-list',
                                 icon:'file-text'
                             },{
                                 id: 'as_list_req',

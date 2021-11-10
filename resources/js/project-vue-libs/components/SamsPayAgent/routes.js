@@ -81,7 +81,7 @@ export default [
       name: 'ConfirmedStudentList'
     },
     {
-      path: '/intake-wise-student-list/:list_id/:intake_id',
+      path: '/intake-wise-student-list/:list_id/:intake_id/:active_tab?',
       component: IntakeWiseStudentList,
       name: 'IntakeWiseStudentList'
     },

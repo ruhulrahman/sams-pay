@@ -90,5 +90,10 @@ class AgentStudent extends Model{
     {
        return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'agent_accepted');
     }
+
+    public function list_info()
+    {
+       return $this->hasOne(AgentStudentList::class, 'id', 'list_id');
+    }
     
 }
