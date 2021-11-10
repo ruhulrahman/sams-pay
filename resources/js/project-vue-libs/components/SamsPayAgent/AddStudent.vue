@@ -476,11 +476,12 @@ export default{
 
 <style>
 
-    .gridtable tbody{
-      /* display: block;
+    /* .gridtable tbody{
+      display: block;
       height: 300px;
-      overflow-y: scroll; */
-    }
+      overflow-y: scroll;
+    } */
+    
     .gridtable thead, .gridtable tbody tr{
       display: table;
       table-layout: fixed;
