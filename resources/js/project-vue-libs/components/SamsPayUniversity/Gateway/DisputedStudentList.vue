@@ -708,7 +708,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/agent/ajax/get_uni_course_level_list'));
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_course_level_with_uni_course_list'));
                 this.courseLevelList = res.data.list.map(item => {
                     return {
                         id: item.id,
