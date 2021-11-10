@@ -64,6 +64,18 @@
                                     </span>
                                 </button>
                             </div>
+                            <div class="line" v-if="ss_counter.total_disputed">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <div class="step" :class="{ active: isActive('three') }" v-if="ss_counter.total_disputed">
+                                <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
+                                    <span class="bs-stepper-box">4</span>
+                                    <span class="bs-stepper-label">
+                                        <span class="bs-stepper-title"> Disputed List <span class="badge badge-primary badge-pill" v-html="ss_counter.total_disputed">
+                                        </span></span> 
+                                    </span>
+                                </button>
+                            </div>
                         </div>
                         <div class="bs-stepper-content">
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
@@ -75,6 +87,10 @@
 
                             <div id="confirmed" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
                                 <confirmed-student-list ref="confirmed_list" :list_id="list_id" :userTreeselect="userTreeselectList"></confirmed-student-list>
+                            </div>
+
+                            <div id="disputed" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
+                                <disputed-student-list ref="disputed_list" :list_id="list_id" :userTreeselect="userTreeselectList"></disputed-student-list>
                             </div>
 
                         </div>
@@ -94,6 +110,7 @@ import feather from 'feather-icons';
 import SubmittedUnsubmittedStudentList from './SubmittedUnsubmittedStudentList.vue';
 import SubmittedStudentList from './SubmittedStudentList.vue';
 import ConfirmedStudentList from './ConfirmedStudentList.vue';
+import DisputedStudentList from './DisputedStudentList.vue';
 
 export default{
     name: 'IntakeWiseStudentList',
@@ -101,7 +118,8 @@ export default{
         MainLayout,
         SubmittedUnsubmittedStudentList,
         SubmittedStudentList,
-        ConfirmedStudentList
+        ConfirmedStudentList,
+        DisputedStudentList
     },
     data:()=>{
         return {
@@ -115,6 +133,7 @@ export default{
                 total_student: 0,
                 total_submitted: 0,
                 total_confirmed: 0,
+                total_disputed: 0,
             }
         };
     },
@@ -128,6 +147,8 @@ export default{
                 this.$refs.submitted_list.getListData();
             } else if (menuItem == 'two') {
                 this.$refs.confirmed_list.getListData();
+            } else if (menuItem == 'three') {
+                this.$refs.disputed_list.getListData();
             }
 
             this.get_count_student_by_statuses();
@@ -219,9 +240,9 @@ export default{
             console.log('this.intake_id', this.intake_id)
         }
 
-        // if (this.$route.params.active_tab) {
-        //     this.activeItem = this.$route.params.active_tab
-        // }
+        if (this.$route.params.active_tab) {
+            this.activeItem = this.$route.params.active_tab
+        }
     },
     mounted: function(){
         feather.replace();

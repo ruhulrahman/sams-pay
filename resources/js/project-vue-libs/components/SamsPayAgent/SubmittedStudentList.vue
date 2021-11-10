@@ -6,7 +6,7 @@
             <div class="card-body p-0">
                 <div class="row p-2">
                     <div class="col-md-6">
-                        <h3>Confirmed Student List</h3>
+                        <h3>Submitted Student List</h3>
                     </div>
                     <div class="col-md-6 text-right">
 
@@ -17,15 +17,6 @@
                         </b-dropdown> -->
 
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
-                            <div class="alert-body">
-                                <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
 

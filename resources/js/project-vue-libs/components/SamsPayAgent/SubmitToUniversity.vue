@@ -69,8 +69,14 @@
                                     <span v-if="item.student_submitted_at" class="badge badge-pill badge-light-success" v-html="item.student_list_code"></span>
                                     <span v-else>-</span>
                                 </td>
-                                <td class="text-center" v-html="item.student"></td>
-                                <td class="text-center">-</td>
+                                <td class="text-center">
+                                    <span  @click="gotoIntakeWiseStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.student"></span>
+                                </td>
+                                <td class="text-center">
+                                    <span v-if="item.dispute_count" @click="gotoDisputeStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.dispute_count">
+                                    </span>
+                                    <span v-else>-</span>  
+                                </td>
                                 <td class="text-center">
                                     <span v-if="item.as_confirm_count" @click="gotoConfirmStudentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.as_confirm_count">
                                     </span>
@@ -195,7 +201,32 @@ export default {
         },
         gotoConfirmStudentListPage: function (item) {
             if (item.as_confirm_count > 0) {
-                this.$router.push({ name: 'ConfirmedStudentList', params: { list_id: this.hash_id(item.asl_completed_list_id), intake_id: this.hash_id(item.id) } })
+                // this.$router.push({ name: 'ConfirmedStudentList', params: { list_id: this.hash_id(item.student_list_id), intake_id: this.hash_id(item.id) } })
+                this.$router.push({ name: 'IntakeWiseStudentList', params: { 
+                    list_id: this.hash_id(item.student_list_id),
+                    intake_id: this.hash_id(item.id),
+                    active_tab: 'two',
+                }})
+            }
+        },
+        gotoDisputeStudentListPage: function (item) {
+            if (item.as_confirm_count > 0) {
+                // this.$router.push({ name: 'ConfirmedStudentList', params: { list_id: this.hash_id(item.student_list_id), intake_id: this.hash_id(item.id) } })
+                this.$router.push({ name: 'IntakeWiseStudentList', params: { 
+                    list_id: this.hash_id(item.student_list_id),
+                    intake_id: this.hash_id(item.id),
+                    active_tab: 'three',
+                }})
+            }
+        },
+        gotoStudentListPage: function (item) {
+            if (item.as_confirm_count > 0) {
+                // this.$router.push({ name: 'ConfirmedStudentList', params: { list_id: this.hash_id(item.student_list_id), intake_id: this.hash_id(item.id) } })
+                this.$router.push({ name: 'IntakeWiseStudentList', params: { 
+                    list_id: this.hash_id(item.student_list_id),
+                    intake_id: this.hash_id(item.id),
+                    active_tab: 'zero',
+                }})
             }
         },
         open_list_requests: function(as_list){
