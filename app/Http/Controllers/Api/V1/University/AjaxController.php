@@ -220,7 +220,7 @@ class AjaxController extends Controller{
 		} else if($name=="get_intake_list"){
 
 			$list=model('UniversityIntake')::where([
-				'uni_id'=>$auth_uni->id
+				'uni_id'=>$auth_uni->id,
 			])->orderBy(
 				'intake_month', 'DESC'
 			)->get();
@@ -1840,6 +1840,94 @@ class AjaxController extends Controller{
 				'total_io_status' => $total_io_status,
 				'total_fo_status' => $total_fo_status,
 				'total_cl_status' => $total_cl_status
+			]);
+
+		} else if ($name == "get_disputed_agent_student_list") {
+
+			$as_status_submitted = get_status('as_submission_submitted');
+
+			// info($fo_status_completed);
+
+			$query=model('AgentStudent')::with(
+				'country',
+				'course_level_data', 
+				'submission_status',
+				'finance_office_status_data',
+				'intake',
+				'agent_accept_remarks',
+				'agent_company',
+				'agent_company.country',
+				'list_info'
+				)->where([
+					'submission_status_id' => $as_status_submitted->id,
+				])->whereBetween('dispute_status', [1, 10])
+				->orderBy('id', 'desc');
+
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				} else {
+					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+				}
+			}
+
+			$studentList = $query->paginate($default_per_page);
+
+			foreach($studentList as $student){
+
+				$country_code=NULL;
+				$agent_country_code=NULL;
+
+				if(cn($student, 'country.iso_3166_2', NULL)){
+					$country_code = $student->country->iso_3166_2;
+				}
+				
+				if(cn($student, 'agent_company.country.iso_3166_2', NULL)){
+					$agent_country_code = $student->agent_company->country->iso_3166_2;
+				}
+
+				$student->flag_url=flag_url($country_code);
+				$student->agent_flag_url=flag_url($agent_country_code);
+
+				$agentStudentList = model('AgentStudentList')::find($student->list_id);
+
+				$student->cl_status = $agentStudentList->cl_status;
+				
+			}
+
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
 			]);
 
 		}

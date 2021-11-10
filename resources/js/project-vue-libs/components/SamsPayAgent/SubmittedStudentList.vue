@@ -129,7 +129,7 @@
 
      
 
-                <div class="table-responsive" v-show="inDeadline">
+                <div class="table-responsive">
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>

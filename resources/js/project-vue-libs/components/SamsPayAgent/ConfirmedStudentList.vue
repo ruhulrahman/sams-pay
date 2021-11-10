@@ -22,15 +22,6 @@
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
-                            <div class="alert-body">
-                                <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
                     <div class="col-md-3">
@@ -141,7 +132,7 @@
 
      
 
-                <div class="table-responsive" v-show="inDeadline">
+                <div class="table-responsive">
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
