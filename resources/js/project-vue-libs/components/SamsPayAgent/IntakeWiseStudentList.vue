@@ -79,18 +79,18 @@
                         </div>
                         <div class="bs-stepper-content">
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
-                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :list_id="list_id" :userTreeselect="userTreeselectList"></submitted-unsubmitted-student-list>
+                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></submitted-unsubmitted-student-list>
                             </div>
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <submitted-student-list ref="submitted_list" :list_id="list_id" :userTreeselect="userTreeselectList"></submitted-student-list>
+                                <submitted-student-list ref="submitted_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></submitted-student-list>
                             </div>
 
                             <div id="confirmed" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <confirmed-student-list ref="confirmed_list" :list_id="list_id" :userTreeselect="userTreeselectList"></confirmed-student-list>
+                                <confirmed-student-list ref="confirmed_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></confirmed-student-list>
                             </div>
 
                             <div id="disputed" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <disputed-student-list ref="disputed_list" :list_id="list_id" :userTreeselect="userTreeselectList"></disputed-student-list>
+                                <disputed-student-list ref="disputed_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></disputed-student-list>
                             </div>
 
                         </div>
@@ -171,6 +171,7 @@ export default{
                 const params = Object.assign({}, { list_id: this.list_id })
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_agent_wise_student_list_item_by_list_id'), params);
                 this.agentStudentListItem = res.data.item
+                console.log('this.agentStudentListItem', this.agentStudentListItem)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

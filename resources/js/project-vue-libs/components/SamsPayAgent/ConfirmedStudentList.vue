@@ -7,6 +7,7 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Confirmed Student List</h3>
+                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
                     </div>
                     <div class="col-md-6 text-right">
 
@@ -136,22 +137,23 @@
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
-                                <!-- <th width="2%">#</th> -->
+                                <th class="px-1" width="2%">#</th>
                                 <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th class="align-middle"  style="width:20%;">Name</th>
+                                <th class="align-middle"  style="width:15%;">Name</th>
                                 <th style="width:8%;">DOB</th>
-                                <th style="width:17%;">Course Info</th>
+                                <th style="width:15%;">Course Info</th>
                                 <th style="width:7%;">Start Date</th>
-                                <th style="width:17%;">Course Title</th>
+                                <th style="width:10%;">Course Title</th>
                                 <th style="width:7%;">Tuition fee</th>
-                                <!-- <th style="width:10%;">Actions</th> -->
+                                <th style="width:7%;">Scholarship</th>
+                                <th style="width:10%;">Source of Income</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList.length > 0">
                             <tr v-for="(item, index) in studentList" :key="index">
-                                <!-- <td>
-                                    <span v-html="index + pagination.slOffset"></span>
-                                </td> -->
+                                <td class="px-1">
+                                    <span class="d-inline" v-html="index + pagination.slOffset"></span>
+                                </td>
                                 <td>
                                     <small  class="ml-1" v-html="item.uni_ref_no"></small>
                                 </td>
@@ -196,7 +198,13 @@
                                     <span v-html="item.subject"></span>
                                 </td>
                                 <td class="text-right">
-                                    <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
+                                    <small class="d-block" v-html="'£ '+ float2(item.tuition_fee)"></small>
+                                </td>
+                                <td class="text-right">
+                                    <small class="d-block" v-html="'£ '+ float2(item.scholarship)"></small>
+                                </td>
+                                <td class="text-center              ">
+                                    <small class="d-block" v-html="item.funding_source"></small>
                                 </td>
                                 
                                 <!-- <td class="px-1">
@@ -259,6 +267,7 @@ import moment from 'moment';
 
 export default{
     name: 'ConfirmStudentList',
+    props: ['list_info'],
     components:{
         BPagination,
         // BDropdown, BDropdownItem,

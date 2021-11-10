@@ -816,6 +816,7 @@ class AjaxController extends Controller
 				'finance_office_status_data',
 				'intake',
 				'agent_accept_remarks',
+				'list_info'
 				)->where([
 					'agent_company_id' => $agent_company->id,
 					'list_id' => $req->list_id,
