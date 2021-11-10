@@ -988,22 +988,27 @@ class AjaxController extends Controller{
 
 		} else if ($name == "agent_student_duplicate_check") {
 
-			$agentStudent = model('AgentStudent')::where([
-				'uni_ref_no' => $req->uni_ref_no
-				//'intake_id' => $req->intake_id,
-			])->exists();
+			$agentCompany = model('AgentCompany')::where(
+				'agent_code', $req->agent_banner_code
+			)->first();
 
-			$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_banner_code)->first();
+			$agent_student_exists=FALSE;
+
+			if($agentCompany){
+
+				$agent_student_exists = model('AgentStudent')::where([
+					'uni_ref_no' => $req->uni_ref_no,
+					'agent_company_id' => $agentCompany->id
+				])->whereMonth(
+					'intake_month', $req->intake_month
+				)->whereYear(
+					'intake_month', $req->intake_year
+				)->exists();
+
+			}
 			
-			$match_item = NULL;
 			$match_banner_code = NULL;
 			$agent_company_name = NULL;
-
-			if ($agentStudent) {
-				$match_item = 1;
-			} else {
-				$match_item = 0;
-			}
 
 			if ($agentCompany) {
 				$match_banner_code = 1;
@@ -1014,7 +1019,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent student duplicate check!', 201, [
 				'success' => true,
-				'duplicate_uni_ref_no' => $match_item,
+				'duplicate_uni_ref_no' => $agent_student_exists?1:0,
 				'match_agent_banner_code' => $match_banner_code,
 				'agent_company_name' => $agent_company_name,
 			]);
@@ -1183,6 +1188,7 @@ class AjaxController extends Controller{
 					$student['io_status_remarks'] = $row->io_status_remarks;
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
 					$student['payment_remarks'] = $row->payment_remarks;
+					$student['duplicate_exists'] = $row->duplicate_exists;
 	            array_push($result, $student);
 
 	        }
@@ -1304,6 +1310,7 @@ class AjaxController extends Controller{
 					$student['io_status_remarks'] = $row->io_status_remarks;
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
 					$student['payment_remarks'] = $row->payment_remarks;
+					$student['duplicate_exists'] = $row->duplicate_exists;
 					array_push($result, $student);
 				}
 
@@ -1440,6 +1447,7 @@ class AjaxController extends Controller{
 					$student['io_status_remarks'] = $row->io_status_remarks;
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
 					$student['payment_remarks'] = $row->payment_remarks;
+					$student['duplicate_exists'] = $row->duplicate_exists;
 					array_push($result, $student);
 				}
 	
@@ -4181,6 +4189,7 @@ class AjaxController extends Controller{
 
 			$status = model('Status')::where('code', 'as_submission_submitted')->first();
 
+
 			foreach ($req->agent_students as $item) {
 
 				$intake_month=\Carbon\Carbon::createFromFormat(
@@ -4189,15 +4198,6 @@ class AjaxController extends Controller{
 				)->toDateTimeString();
 
 				$agentCompany = model('AgentCompany')::where('agent_code', $item['agent_banner_code'])->first();
-
-				// $AgentStudentList = model('AgentStudentList')::firstOrCreate([
-				// 	'intake_id' => $req->intake_id,
-				// 	'agent_company_id' => $agentCompany->id,
-				// ], [
-				// 	'list_code' => gen_agent_student_list_code($agentCompany->id, $req->intake_id),
-				// 	'added_by' => $auth_user->id,
-				// 	'created_at' => $now
-				// ]);
 
 				$AgentStudentList = model('AgentStudentList')::where([
 					'intake_id' => $req->intake_id,
@@ -4262,6 +4262,44 @@ class AjaxController extends Controller{
 					'list_id'=> $AgentStudentList->id,
 					'created_at' => $now
 				]);
+
+				$duplicate_agent_students=model('AgentStudent')::where([
+					'uni_ref_no'=>$student_info->uni_ref_no,
+					['agent_company_id', '!=', $agentCompany->id]
+				])->whereMonth(
+					'intake_month', $item['intake_month']
+				)->whereYear(
+					'intake_month', $item['intake_year']
+				)->get();
+
+				foreach($duplicate_agent_students as $agent_student){
+
+					\DB::table('as_duplicate_entries')->insert([
+						[
+							'uni_id'=>$auth_uni->id,
+							'agent_company_id'=>$student_info->agent_company_id,
+							'source_as_id'=>$student_info->id,
+							'duplicate_as_id'=>$agent_student->id
+						], [
+							'uni_id'=>$auth_uni->id,
+							'agent_company_id'=>$agent_student->agent_company_id,
+							'source_as_id'=>$agent_student->id,
+							'duplicate_as_id'=>$student_info->id
+						]
+					]);
+
+					$student_info->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1
+					]);
+
+					$agent_student->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1
+					]);
+
+				}
+
 			}
 
 			return res_msg('Student Created Successfully!');

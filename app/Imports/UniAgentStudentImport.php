@@ -28,14 +28,29 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
 
         $country = model('Country')::where('name', $row['country'])->first();
         $course_level = model('CourseLevel')::where('name', $row['course_level'])->first();
-        $agentCompany = model('AgentCompany')::where('agent_code', $row['agent_banner_code'])->first();
-        $agentStudent = model('AgentStudent')::where('uni_ref_no', $row['uni_ref_no'])->first();
 
-        /* $intake = model('UniversityIntake')::whereMonth(
-            'intake_month', $row['intake_month']
-        )->whereYear(
-            'intake_month', $row['intake_year'
-        ])->first(); */
+        // $intake=model('UniversityIntake')::whereMonth(
+        //     'intake_month', $row['intake_month']
+        // )->whereYear(
+        //     'intake_month', $row['intake_year']
+        // )->first();
+
+        $agentCompany = model('AgentCompany')::where('agent_code', $row['agent_banner_code'])->first();
+
+        $agent_student_exists=FALSE;
+
+        if($agentCompany){
+
+            $agent_student_exists=model('AgentStudent')::where([
+                'uni_ref_no'=>$row['uni_ref_no'],
+                'agent_company_id'=>$agentCompany->id
+            ])->whereMonth(
+                'intake_month', $row['intake_month']
+            )->whereYear(
+                'intake_month', $row['intake_year']
+            )->exists();
+
+        }
 
         $funding_source=empty($row['funding_source'])?'Self Funded':$row['funding_source'];
 
@@ -44,7 +59,7 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
             'agent_company_name' => $agentCompany ? $agentCompany->name : '',
             'match_agent_banner_code' => $agentCompany ? 1 : 0,
             'uni_ref_no' => $row['uni_ref_no'],
-            'duplicate_uni_ref_no' => $agentStudent ? 1 : 0,
+            'duplicate_uni_ref_no' =>$agent_student_exists,
             'first_name' => $row['given_name'],
             'last_name' => $row['family_name'],
             'dob' => $now->parse($row['dob'])->toDateTimeString(),

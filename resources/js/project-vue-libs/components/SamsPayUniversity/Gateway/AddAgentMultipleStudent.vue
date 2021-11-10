@@ -460,8 +460,7 @@ export default{
             }, (isConfirm)=>{
 
                 if(!isConfirm) return;
-                this.importedList.splice(index, 1);
-                
+                this.importedList.splice(index, 1);                
 
             });
         },

@@ -115,25 +115,27 @@
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th width="1%"></th>
-                            <th width="1%">#</th>
-                            <th width="30%">Student Details</th>
-                            <th width="30%">COURSE Details</th>
+                            <th class="px-1" width="2%">#</th>
+                            <th class="px-1" width="30%">Student Details</th>
+                            <th class="px-1" width="30%">COURSE Details</th>
                             <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
-                            <th>Status</th>
+                            <th class="px-1">Status</th>
                             <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
-                            <th>Actions</th>
+                            <th class="px-1">Actions</th>
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
-                            <td>
+                            <!-- <td>
                                 <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
+                            </td> -->
+
+                            <td class="px-1">
+                                <span class="d-inline" v-html="index + pagination.slOffset"></span>
+                                <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
                             </td>
-                            <td v-html="index + pagination.slOffset"></td>
-                          
-                            <td>
+                            <td class="px-1">
                                 <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
@@ -162,19 +164,20 @@
                                         >
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
-                                        <small class="emp_post text-muted" v-html="dDate(item.student_dob)"></small>
-                                        <span class="text-truncate align-middle cursor-pointer">
-                                            <small class="emp_post text-muted">
-                                                <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
-                                            </small>
-                                            <small>
-                                                <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small> ★ <small v-html="item.funding_source"></small>
-                                            </small>
-                                        </span>
+                                        <small class="emp_post text-muted" >
+                                            <span v-html="dDate(item.student_dob)"></span> ★
+                                          <span v-html="item.funding_source"></span>
+                                        </small>
+                                        <small class="text-truncate align-middle cursor-pointer">
+                                            <span class="badge badge-pill badge-light-primary">
+                                                {{ item.uni_ref_no }}
+                                                <i v-show="item.duplicate_exists" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Duplicate Uni Ref Exists'"></i>
+                                            </span>                                       
+                                        </small>
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="px-1">
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                     <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                 </span>
@@ -194,13 +197,13 @@
                             </td>
 
 
-                            <td>
+                            <td class="px-1">
                                 <div class="d-flex justify-content-left align-items-center"><span data-toggle="tooltip" data-html="true" class="badge badge-light-success" title="" data-original-title="<span>Confirmed<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Confirmed</span><span data-toggle="tooltip" data-html="true" class="badge  badge-light-warning ml-1" title="" data-original-title="<span>Not Arrived<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Not Arrived</span><span data-toggle="tooltip" data-html="true" class="badge badge-light-success ml-1" title="" data-original-title="<span>Full Paid<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Full Paid</span></div>
                             </td>
                             <!-- <td>
                                 <div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div>
                             </td> -->
-                            <td>
+                            <td class="px-1">
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
                             </td>

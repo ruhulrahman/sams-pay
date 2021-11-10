@@ -412,22 +412,14 @@ class AjaxController extends Controller
 
 		} else if ($name == "agent_student_duplicate_check") {
 
-			$agentStudent = model('AgentStudent')::where([
-				'uni_ref_no' => $req->uni_ref_no
-				//'intake_id' => $req->intake_id,
+			$as_exists= model('AgentStudent')::where([
+				'uni_ref_no' => $req->uni_ref_no,
+				'agent_company_id' => $agent_company->id,
 			])->exists();
-			
-			$match_item=NULL;
-
-			if ($agentStudent) {
-				$match_item = 1;
-			} else {
-				$match_item = 0;
-			}
 
 			return res_msg('Agent student duplicate check!', 201, [
 				'success' => true,
-				'duplicate' => $match_item,
+				'duplicate' =>$as_exists?1:0
 			]);
 
 		}elseif($name=="mulitiple_student_inport_init_data"){
@@ -946,20 +938,25 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			foreach ($req->students as $student) {
+			foreach ($req->students as $student){
+
 				$AgentStudent = model('AgentStudent')::where([
 					'uni_ref_no' => $student['uni_ref_no'],
-					'intake_id' => $student['intake_id'],
-				])->first();
+					'agent_company_id'=>$agent_company->id
+				])->exists();
 
 				if ($AgentStudent) {
 					return res_msg('Please remove uni ref no ' .$student['uni_ref_no'] .' and intake month duplicate entry before submit', 403);
 				}
+
 			}
 
 			$status = model('Status')::where('code', 'as_submission_pending')->first();
 
-			foreach ($req->students as $student) {
+			$agent_uni=$agent_company->agent_universities()->first();
+
+			foreach($req->students as $student){
+
 				$student_data = model('AgentStudent')::create([
 					'uni_ref_no' => $student['uni_ref_no'],
 					'agent_company_id' => $auth_user->institute_id,
@@ -985,24 +982,46 @@ class AjaxController extends Controller
 					'created_at' => $carbon->now()
 				]);
 
-				/* $list_data = model('AgentStudentList')::where('intake_id',$student['intake_id'])->where('agent_company_id',$auth_user->institute_id)->first();
-
-				if (empty($list_data)) {
-					$agent_list = model('AgentStudentList')::create([
-						'intake_id'=>$student['intake_id'],
-						'agent_company_id'=>$auth_user->institute_id,
-						'added_by'=>$auth_user->id,
-						'created_at' => $carbon->now()
-					]);
-					$agent_list->list_code='L'.now()->format('Y').'A'.$agent_list->id;
-					$agent_list->update();
-					$student_data->list_id = $agent_list->id;
-				}else{
-					$student_data->list_id = $list_data->id;
-				} */
-
 				$student_data->student_no='S'.str_pad($student_data->id, 4, '0', STR_PAD_LEFT);
 				$student_data->update();
+
+				$duplicate_agent_students=model('AgentStudent')::where([
+					'uni_ref_no'=>$student_info->uni_ref_no,
+					['agent_company_id', '!=', $agent_company->id]
+				])->whereMonth(
+					'intake_month', now()->parse($student_info->intake_month)->month
+				)->whereYear(
+					'intake_month', now()->parse($student_info->intake_month)->year
+				)->get();
+
+				foreach($duplicate_agent_students as $agent_student){
+
+					\DB::table('as_duplicate_entries')->insert([
+						[
+							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
+							'agent_company_id'=>$student_data->agent_company_id,
+							'source_as_id'=>$student_data->id,
+							'duplicate_as_id'=>$agent_student->id
+						], [
+							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
+							'agent_company_id'=>$agent_student->agent_company_id,
+							'source_as_id'=>$agent_student->id,
+							'duplicate_as_id'=>$student_data->id
+						]
+					]);
+
+					$student_data->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1
+					]);
+
+					$agent_student->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1
+					]);
+
+				}
+
 			}
 
 			return res_msg('Student created successfully!');
@@ -1289,21 +1308,15 @@ class AjaxController extends Controller
 
 			$imported_list = $agent_student_import->getImportedRows();
 
-			foreach($imported_list as $key => $item) {
-				$agentStudent = model('AgentStudent')::where([
-					'uni_ref_no' => $item['uni_ref_no']
-					//'intake_id' => $item['intake_id'],
-				])->first();
-				
-				$match_item=NULL;
+			foreach($imported_list as $key => $item){
+		
+				$agent_student_exists=model('AgentStudent')::where([
+					'uni_ref_no'=>$item['uni_ref_no'],
+					'agent_company_id'=>$agent_company->id
+				])->exists();
 
-				if ($agentStudent) {
-					$match_item = 1;
-				} else {
-					$match_item = 0;
-				}
+				$imported_list[$key]['duplicate'] =$agent_student_exists?1:0;
 
-				$imported_list[$key]['duplicate'] = $match_item;
 			}
 
 			return res_msg('Agent student Excel file imported successfully!', 201, [
@@ -1459,10 +1472,11 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$insert_data = [];
 			$now=$carbon->now()->toDateTimeString();
 
 			$status = model('Status')::where('code', 'as_submission_pending')->first();
+
+			$agent_uni=$agent_company->agent_universities()->first();
 
 			foreach ($req->agent_students as $item) {
 
@@ -1500,11 +1514,46 @@ class AjaxController extends Controller
 					'created_at' =>$now
 				]);
 
+				$duplicate_agent_students=model('AgentStudent')::where([
+					'uni_ref_no'=>$student_info->uni_ref_no,
+					['agent_company_id', '!=', $agent_company->id]
+				])->whereMonth(
+					'intake_month', $item['intake_month']
+				)->whereYear(
+					'intake_month', $item['intake_year']
+				)->get();
+
+				foreach($duplicate_agent_students as $agent_student){
+
+					\DB::table('as_duplicate_entries')->insert([
+						[
+							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
+							'agent_company_id'=>$student_info->agent_company_id,
+							'source_as_id'=>$student_info->id,
+							'duplicate_as_id'=>$agent_student->id
+						], [
+							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
+							'agent_company_id'=>$agent_student->agent_company_id,
+							'source_as_id'=>$agent_student->id,
+							'duplicate_as_id'=>$student_info->id
+						]
+					]);
+
+					$student_info->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1
+					]);
+
+					$agent_student->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1
+					]);
+
+				}
+
 			}
 
-			DB::table('agent_student_lists')->insert($insert_data);
-
-			return res_msg('Student Created Successfully!');
+			return res_msg('Students Added Successfully!.');
 
 		} else if ($name == "upload_agent_company_logo") {
 			
