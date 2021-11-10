@@ -840,7 +840,7 @@ function act_logs(Object $model, $log_code=NULL){
 
 function postmark_tsn_email($from, $to, $subject, $body){
 
-	$postmark_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
+	$postmark_api_token=config('postmark.api_token');
 
 	if(empty($postmark_api_token)){
 

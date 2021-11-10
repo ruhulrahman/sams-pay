@@ -10,7 +10,7 @@ use Illuminate\Notifications\Notification;
 class StudentListReqComment extends Notification{
 
     use Queueable;
-    protected $request;
+    protected $req_comment;
 
     public function __construct($req_comment){
         $this->req_comment=$req_comment;

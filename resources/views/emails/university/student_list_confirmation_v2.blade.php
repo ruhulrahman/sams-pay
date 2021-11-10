@@ -217,7 +217,7 @@
              align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle"
           >
             <a
-               href="https://mjml.io" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank"
+               href="{{ $redirect_url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank"
             >
               Check Your Confirmed List
             </a>
@@ -273,7 +273,7 @@
                   
       <div
          style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;"
-      ><p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at {{$to_email ?? ''}} because it is officially registered </br> with the University Finance office</p>
+      ><p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at {{$mail_to ?? ''}} because it is officially registered </br> with the University Finance office</p>
        <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;margin-top:-7px; font-weight:bold">{{ $uni->name }}, {{ $uni->address }}</p></div>
     
                 </td>
