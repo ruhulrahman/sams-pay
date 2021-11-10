@@ -30,6 +30,12 @@ class HomeController extends Controller{
                   'to_name'=>'Libon',
                   'signup_token'=>'9537e69c-d109-4a67-8a1c-bad25718f72f'
                 ]);
+
+        }elseif($name=="student_list_confirmation"){
+
+            $as_list=model('AgentStudentList')::find(10);
+            $email=new \App\Mail\University\StudentListConfirmation($as_list);
+
         }
 
         if(empty($email)){

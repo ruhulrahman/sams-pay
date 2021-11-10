@@ -3876,26 +3876,65 @@ class AjaxController extends Controller{
 
 		}else if($name=="agent_student_submit_to_confirm_list"){
 
-			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
-			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
-			$AgentStudentList->fo_status = $fo_status_completed->id;
-			$AgentStudentList->fo_accepted_at = $carbon::now();
-			$AgentStudentList->save();
+			$fo_status_completed = get_status('student_fo_status_completed');
 
-			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->where('finance_office_status', $fo_status_completed->id)->count();
+			$as_list = model('AgentStudentList')::find($req->list_id);
+			$as_list->fo_status = $fo_status_completed->id;
+			$as_list->fo_accepted_at = $carbon::now();
+			$as_list->save();
+
+			$agentStudentCount = model('AgentStudent')::where([
+				'list_id'=>$as_list->id,
+				'finance_office_status'=>$fo_status_completed->id
+			])->count();
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 
 		} else if($name=="agent_student_submit_to_agent"){
 
-			$cl_status_confirmed = model('Status')::where('code', 'cl_status_confirmed')->first();
-			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
-			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
-			$AgentStudentList->cl_status = $cl_status_confirmed->id;
-			$AgentStudentList->cl_accepted_at = $carbon::now();
-			$AgentStudentList->save();
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
 
-			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->where('finance_office_status', $fo_status_completed->id)->count();
+			$as_list=model('AgentStudentList')::find($req->list_id);
+			$as_list->cl_status = $cl_status_confirmed->id;
+			$as_list->cl_accepted_at = $carbon::now();
+			$as_list->save();
+
+			$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
+
+			try{
+
+				$agent_users=model('User')::where([
+					'active'=>1,
+					'user_type'=>'agent',
+					'institute_id'=>$as_list->agent_company_id
+				])->get();
+	
+				\Notification::send(
+					$agent_users,
+					new \App\Notifications\AgentStudentListConfirmation(
+						$as_list, $auth_user->name
+					)
+				);
+
+				$mail_from='newsletter@samsglobal.co.uk';
+				$subject="Student list confirmation notification";
+
+				foreach($agent_users as $user){
+
+					$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
+		
+					$html_body=$mail_view->with([
+						'mail_to'=>$user->email
+					])->render();
+		
+					postmark_tsn_email($mail_from, 'asraful3161@gmail.com', $subject, $html_body);
+
+				}
+
+			}catch (\Exception $ex){
+				info($ex->getMessage());
+			}
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 
