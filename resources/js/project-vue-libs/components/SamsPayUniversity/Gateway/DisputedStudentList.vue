@@ -81,157 +81,131 @@
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th class="px-1" width="7%">SHOW DETAILS</th>
+                                <th class="px-1" width="6%">Uni Ref</th>
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="20%">Agent</th>
-                                <th class="px-1" width="20%">COURSE Details</th>
+                                <th class="px-1" width="15%">COURSE Details</th>
                                 <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
-                                <th width="5%" class="text-right px-1">Commission</th>
-                                <th style="width:10%;">Start Date</th>
-                                <th style="width:7%;">Intake</th>
-                                <!-- <th style="width:10%;">Actions</th> -->
+                                <th style="width:10%;" class="text-center">Start Date</th>
+                                <th style="width:7%;" class="text-center" >Intake</th>
+                                <th style="width:10%;" class="text-center">Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList.length > 0">
-                            <template v-for="item in studentList">
-
-                            <tr :class="getBackgroundColor(item)" :key="item.id">
-                                <!-- <div v-if="item.finance_office_status">
-                                    <div v-if="item.finance_office_status.code != 'student_fo_status_completed'">
-
-                                    </div>
-                                </div> -->
-                                <!-- <td>
-                                    <span v-html="index + pagination.slOffset"></span>
-                                </td> -->
-                                <td>
-                                    <b-form-checkbox
-                                        v-model="item.detailsShowing"
-                                        plain
-                                        class="vs-checkbox-con"
-                                        >
-                                        <span class="vs-checkbox">
-                                            <span class="vs-checkbox--check">
-                                            <i class="vs-icon feather icon-check" />
-                                            </span>
-                                        </span>
-                                        <span class="vs-label">{{ item.detailsShowing ? 'Hide' : 'Show' }}</span>
-                                    </b-form-checkbox>
-                                </td>
-                                <td class="px-1">
-                                    <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
-                                        <!-- <div class="avatar-wrapper">
-                                            <div class="avatar mr-1">
-                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
-                                            </div>
-                                        </div> -->
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1" v-tooltip="item.country.name">
-                                                <img :src="item.flag_url" alt="Avatar" height="32" width="32">
-                                            </div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <div class="text-dark">
-                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name+' '+item.last_name">
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                width="14"
-                                                height="14"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="2"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                class="feather feather-check"
-                                            >
-                                                <polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                                            </div>
-                                            <small class="emp_post text-muted" >
-                                                <span v-html="dDate(item.student_dob)"></span> ★
-                                            <span v-html="item.funding_source"></span>
-                                            </small>
-                                            <small class="text-truncate align-middle cursor-pointer">
-                                                <!-- <small class="emp_post text-muted">
-                                                    <span class="badge badge-pill badge-light-success" style="font-size: 10px">{{ agentListInfo.list_code }}</span>
-                                                </small> -->
-                                                <small>
-                                                    <small class="badge badge-pill badge-light-primary" v-html="item.uni_ref_no"></small>
-                                                </small>
-                                            </small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-1">
-                                    <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                        <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
-                                    </span>
-                                    <br />
-
-                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"> ★
-
-                                        <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
-                                    </small>
-                                </td>
-                                <td class="px-1"> 
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
-                                </td>
-                                <td class="px-1">
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
-                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
-                                </td>       
-                                <td>
-                                    <span v-html="dMonth(item.start_date)"></span>
-                                </td>
-                                <td class="text-center ">
-                                    <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
-                                </td>
-                            </tr>
-
-                            <tr :key="item.id" v-if="item.detailsShowing">
-                                <td colspan="7">
-                                    <b-card>
-                                        <b-row class="mb-2">
-                                            <b-col>
-                                                <h4 class="text-center">Agent Info</h4>
-                                            </b-col>
-                                        </b-row>
-                                        <b-row class="mb-2">
-                                            <b-col md="3" class="mb-1">
-                                                
-                                                <div class="d-flex justify-content-left align-items-center cursor-pointer">
-                                                    <div class="avatar-wrapper">
-                                                        <div class="avatar  mr-1" v-tooltip="item.agent_company.country.name">
-                                                            <img :src="item.agent_flag_url" alt="Avatar" height="32" width="32">
-                                                        </div>
+                            <template v-for="student_item in studentList">
+                                <!-- <tr :key="student_item.uni_ref_no">
+                                    <td :rowspan="studentList.length">
+                                        <small class="badge badge-pill badge-light-primary" v-html="student_item.uni_ref_no"></small>
+                                    </td>
+                                </tr> -->
+                                <template v-for="(item, index2) in student_item.agent_students">
+                                    <tr :key="item.id" >
+                                        <td v-if="index2 == 0" :rowspan="student_item.agent_students.length">
+                                            <small class="badge badge-pill badge-light-primary" v-html="student_item.uni_ref_no"></small>
+                                        </td>
+                                        <td class="px-1" :key="'item' + index2">
+                                            <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
+                                                <!-- <div class="avatar-wrapper">
+                                                    <div class="avatar mr-1">
+                                                        <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
                                                     </div>
-                                                    <div class="d-flex flex-column">
-                                                        <div class="text-dark">
-                                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_company.name"></span>
-                                                        </div>
-                                                        <!-- <small class="text-truncate align-middle cursor-pointer">
-                                                            <small class="badge badge-pill badge-light-primary" v-html="item.agent_company.agent_code"></small>
-                                                        </small> -->
+                                                </div> -->
+                                                <div class="avatar-wrapper">
+                                                    <div class="avatar  mr-1" v-tooltip="item.country.name">
+                                                        <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                                     </div>
                                                 </div>
-                                            </b-col>
-                                            <b-col md="3" class="mb-1">
-                                                <small><b>Banner Code</b> : </small><small v-html="item.agent_company.agent_code"></small>
-                                            </b-col>
-                                            <b-col md="3" class="mb-1">
-                                                <small><b>List ID</b> : </small><small v-if="item.list_info" v-html="item.list_info.list_code"></small>
-                                            </b-col>
-                                            <b-col md="3" class="mb-1">
-                                                <small><b>Submitted Date</b> : </small><small v-if="item.list_info" v-html="dDate(item.list_info.submitted_at)"></small>
-                                            </b-col>
-                                        </b-row>
+                                                <div class="d-flex flex-column">
+                                                    <div class="text-dark">
+                                                    <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name+' '+item.last_name">
+                                                    <svg
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        width="14"
+                                                        height="14"
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="feather feather-check"
+                                                    >
+                                                        <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                    </div>
+                                                    <small class="emp_post text-muted" >
+                                                        <span v-html="dDate(item.student_dob)"></span> ★
+                                                        <span v-html="item.funding_source"></span>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-1"  :key="'item' + index2">
+                                            <div class="d-flex justify-content-left align-items-center cursor-pointer">
+                                                <!-- <div class="avatar-wrapper">
+                                                    <div class="avatar mr-1">
+                                                        <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                                    </div>
+                                                </div> -->
+                                                <div class="avatar-wrapper">
+                                                    <div class="avatar  mr-1" v-tooltip="item.agent_company.country.name">
+                                                        <img :src="item.agent_flag_url" alt="Avatar" height="32" width="32">
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex flex-column">
+                                                    <div class="text-dark">
+                                                    <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_company.name">
+                                                    <svg
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        width="14"
+                                                        height="14"
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="feather feather-check"
+                                                    >
+                                                        <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                    </div>
+                                                    <small class="text-truncate align-middle cursor-pointer">
+                                                        <small class="badge badge-pill badge-light-primary" v-html="item.agent_company.agent_code"></small>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-1" :key="'item' + index2">
+                                            <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                                <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
+                                            </span>
+                                            <br />
 
-                                        <button class="btn btn-sm btn-outline-secondary" @click="toggleDetails(item)">Hide Details</button>
-                                    </b-card>
-                                </td>
-                            </tr>
+                                            <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"> ★
+
+                                                <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
+                                            </small>
+                                        </td>
+                                        <td class="px-1" :key="'item' + index2"> 
+                                            <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                            <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                            <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
+                                        </td>     
+                                        <td class="text-center"  :key="'item' + index2">
+                                            <span v-html="dMonth(item.start_date)"></span>
+                                        </td>
+                                        <td class="text-center" :key="'item' + index2">
+                                            <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
+                                        </td>
+                                        <td class="px-1" :key="'item' + index2">
+                                            <button v-if="!student_item.dispute_resolved_at" @click="disputeResoved(item, student_item.agent_students)" class="btn btn-sm btn-success">Dispute Resolved</button>
+                                            <div v-else>
+                                                <span v-if="item.id == student_item.resolved_as_id" class="badge badge-light-success">Resolved</span><br>
+                                                <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
+                                                <span v-if="item.id != student_item.resolved_as_id" class="badge badge-light-danger">Rejected</span><br>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
                             </template>
                         </tbody>
                         <tbody v-else>
@@ -244,7 +218,7 @@
                         </tbody>
                     </table>
                     
-                    <b-pagination
+                    <!-- <b-pagination
                         class="mt-1 mr-1"
                         align="right"
                         v-model="pagination.currentPage"
@@ -253,7 +227,7 @@
                         :total-rows="pagination.totalRows"
                         @input="searchData"
                         >
-                    </b-pagination>
+                    </b-pagination> -->
                 </div>
             </div>
         </div>
@@ -264,7 +238,8 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
-import { BPagination, BFormCheckbox, BCard, BRow, BCol } from 'bootstrap-vue'
+// import { BPagination, BFormCheckbox, BCard, BRow, BCol } from 'bootstrap-vue'
+// import { BDropdown, BDropdownItem } from 'bootstrap-vue'
 import Treeselect from '@riophae/vue-treeselect';
 import flatPickr from 'vue-flatpickr-component';
 // import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
@@ -277,9 +252,9 @@ export default{
     name: 'DisputedStudentList',
     components:{
         MainLayout,
-        BPagination,
-        BFormCheckbox,
-        BCard, BRow, BCol,
+        // BPagination,
+        // BFormCheckbox,
+        // BCard, BRow, BCol,
         // BDropdown, BDropdownItem,
         Treeselect, 
         flatPickr,
@@ -295,6 +270,7 @@ export default{
             statusTreeSlectList: [],
             statusList: [],
             countryList: [],
+            student_io_statuses: [],
             agentAcceptStatusList: [],
             inDeadline: true,
             disabled: false,
@@ -364,18 +340,31 @@ export default{
         };
     },
     watch: {
-        'search.region_id': function (value) {
-            this.countryList = this.getCountryList(value)
-            // this.getListData()
-        },
-        'search.country_id': function () {
-            // this.getListData()
-        },
-        'search.name': function () {
-            // this.getListData()
-        }
     },
     methods:{
+        rowSpanMerge: function (item) {
+            let rowCount = 1
+            if (item.uni_ref_no == item.uni_ref_no) {
+                rowCount ++
+            }
+            console.log('rowCount', rowCount)
+            return rowCount
+        },
+        rowSpanMergeTrue: function (item) {
+            let dataId = null
+            if (item.uni_ref_no == item.uni_ref_no) {
+                dataId = item.id
+            }
+            return dataId
+        },
+        getRowSpanUniRef: function (item) {
+            let uni_ref_no = ''
+            if (item.uni_ref_no == item.uni_ref_no) {
+                uni_ref_no = item.uni_ref_no
+            }
+            console.log('uni_ref_no', uni_ref_no)
+            return uni_ref_no
+        },
         toggleDetails: function (item) {
             return item.detailsShowing = !item.detailsShowing
         },
@@ -422,7 +411,32 @@ export default{
             }
 
         },
-        agentAcceptStatusUpdate: function(item, dropdown){
+        disputeResoved: function(item, group_students){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+  
+            swalWithBootstrapButtons.fire({
+                title: 'Student Dispute!',
+                html: 'Do you want to tag this student on agent <b>' + item.agent_company.name +'</b><br/><b>' + item.agent_company.agent_code + '</b>',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.disputeResovedConfirm(item, group_students)
+
+                }
+            })
+        },
+        disputeResovedConfirm: function(item, group_students){
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -432,12 +446,12 @@ export default{
                 buttonsStyling: false
             })
 
-            let level = 'Please specify reason';
+            let level = '<b style="color: red">Please specify reason *</b>';
             let placeholder = 'Enter your specify reason';
             let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
 
             swalWithBootstrapButtons.fire({
-                title: 'Agent Accept Status!',
+                title: 'Student Dispute!',
                 html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
@@ -451,21 +465,23 @@ export default{
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-     
-                    this.agentAcceptStatusUpdateConfirm(item, dropdown, result.value[0])
-
+                    if (result.value[0]) {
+                        this.disputeResovedConfirmFinal(item, group_students, result.value[0])
+                    } else {
+                        this.alert('Please specify the reason', 'error')
+                    }
                 }
             })
         },
-        agentAcceptStatusUpdateConfirm: async function(item, dropdown, swal_input){
+        disputeResovedConfirmFinal: async function(item, group_students, swal_input){
             var ref=this;
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, item, { swal_input: swal_input, agent_accept_status: dropdown.id, code: dropdown.code})
-                var res = await jq.post(ref.url('api/v1/agent/ajax/agent_student_agent_accept_status_update'), params);
+                const params = Object.assign({}, item, { group_students: group_students, swal_input: swal_input })
+                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_agent_tagged_from_dispute_list'), params);
                 this.getListData();
-                swal("Agent Accept Status Updated", res.msg, "success")
+                swal("Dispute Status Updated", res.msg, "success")
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -558,18 +574,21 @@ export default{
                 ref.wait_me('.student-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_disputed_agent_student_list'), params);
-                this.studentList = res.data.studentList.data.map(item => {
-                    let submissionStatusData = {}
-                    let financialStatusData = {}
-                    if (item.submission_status) {
-                        submissionStatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
-                    }
-                    if (item.finance_office_status_data) {
-                        financialStatusData = Object.assign({}, item.finance_office_status_data, JSON.parse(item.finance_office_status_data.data))
-                    }
-                    const extraData = { detailsShowing: false }
-                    return Object.assign({}, item, extraData, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
-                });
+                this.studentList = res.data.studentList
+                // this.studentList = res.data.studentList.data.map(item => {
+                //     let submissionStatusData = {}
+                //     let financialStatusData = {}
+                //     if (item.submission_status) {
+                //         submissionStatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
+                //     }
+                //     if (item.finance_office_status_data) {
+                //         financialStatusData = Object.assign({}, item.finance_office_status_data, JSON.parse(item.finance_office_status_data.data))
+                //     }
+                //     const extraData = { detailsShowing: false }
+                //     return Object.assign({}, item, extraData, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
+                // });
+
+                console.log('this.studentList', this.studentList)
                 this.paginationData(res.data.studentList)
 
             } catch (err) {
@@ -807,22 +826,6 @@ export default{
         getStatusList: async function () {
             var ref=this;
             var jq=ref.jq();
-            try {
-                const params = { group_code: 'agent_student_submission_statuses' }
-                var res = await jq.get(ref.url('api/v1/agent/ajax/get_statuses_by_groups'), params);
-                this.statusTreeSlectList = res.data.statuses.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-                // console.log('res.data.statuses', this.statusTreeSlectList)
-                this.statusList = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
 
             // agent statuses
             try {
@@ -831,6 +834,17 @@ export default{
                 this.agentAcceptStatusList = agent_accept_res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+            try {
+                const params = { group_code: 'student_international_office_statuses' }
+                var io_status_res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.student_io_statuses = io_status_res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -887,13 +901,13 @@ export default{
         this.gen_download_url();
     },
     mounted: function(){
-        this.getIntakeById();
+        // this.getIntakeById();
         // this.checkStudentListSubmitted();
         this.getListData();
         // this.getRegionList()
         // this.getRegionCountryList()
         this.getCourseLevelList()
-        this.getStatusList()
+        // this.getStatusList()
         this.getIntakeList()
         feather.replace();
     }

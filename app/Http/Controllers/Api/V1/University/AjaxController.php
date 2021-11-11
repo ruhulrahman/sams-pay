@@ -1854,9 +1854,10 @@ class AjaxController extends Controller{
 
 			$as_status_submitted = get_status('as_submission_submitted');
 
-			// info($fo_status_completed);
+			$dispute_uni_ref = model('AsDuplicateEntry')::where('uni_id', $auth_uni->id)->select('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')->groupBy('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')->get();
+			$studentList = [];
 
-			$query=model('AgentStudent')::with(
+			$query = model('AgentStudent')::with(
 				'country',
 				'course_level_data', 
 				'submission_status',
@@ -1868,71 +1869,92 @@ class AjaxController extends Controller{
 				'list_info'
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
-				])->whereBetween('dispute_status', [1, 10])
-				->orderBy('id', 'desc');
-
-			if ($req->country_id) {
-				$query->where('country_id', $req->country_id);
-			}
-
-			if ($req->intake_id) {
-				$query->where('intake_id', $req->intake_id);
-			}
-
-			if ($req->course_level_id) {
-				$query->where('course_level_id', $req->course_level_id);
-			}
-
-			if ($req->uni_ref_no) {
-				$query->where('uni_ref_no', $req->uni_ref_no);
-			}
-
-			if ($req->name) {
-				$query->where('first_name', 'like', "{$req->name}%")
-					->orwhere('last_name', 'like', "{$req->name}%");
-			}
-
-			if ($req->last_name) {
-				$query->where('last_name', 'like', "{$req->last_name}%");
-			}
-
-			if ($req->start_date) {
-				$date_range = explode('to', $req->start_date);
-
-				$intake = model('UniversityIntake')::whereBetween(
-					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
-				)->first();
-
-				if ($intake) {
-					$query->where('intake_id', $intake->id);
-				} else {
-					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+				])
+				->orderBy('uni_ref_no', 'desc');
+				// ->orderBy('id', 'desc');
+			
+				if ($req->country_id) {
+					$query->where('country_id', $req->country_id);
 				}
-			}
-
-			$studentList = $query->paginate($default_per_page);
-
-			foreach($studentList as $student){
-
-				$country_code=NULL;
-				$agent_country_code=NULL;
-
-				if(cn($student, 'country.iso_3166_2', NULL)){
-					$country_code = $student->country->iso_3166_2;
+	
+				if ($req->intake_id) {
+					$query->where('intake_id', $req->intake_id);
 				}
+	
+				if ($req->course_level_id) {
+					$query->where('course_level_id', $req->course_level_id);
+				}
+	
+				if ($req->uni_ref_no) {
+					$query->where('uni_ref_no', $req->uni_ref_no);
+				}
+	
+				if ($req->name) {
+					$query->where('first_name', 'like', "{$req->name}%")
+						->orwhere('last_name', 'like', "{$req->name}%");
+				}
+	
+				if ($req->last_name) {
+					$query->where('last_name', 'like', "{$req->last_name}%");
+				}
+	
+				if ($req->start_date) {
+					$date_range = explode('to', $req->start_date);
+	
+					$intake = model('UniversityIntake')::whereBetween(
+						'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+					)->first();
+	
+					if ($intake) {
+						$query->where('intake_id', $intake->id);
+					} else {
+						$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+					}
+				}
+
+
+			foreach($dispute_uni_ref as $uni_ref) {
+				$data = model('AsDuplicateEntry')::where(
+					'uni_ref_no', $uni_ref->uni_ref_no
+				)->get();
+				$studentIds = $data->pluck('source_as_id');
+				$studentIds = $studentIds->merge($data->pluck('duplicate_as_id'))->unique();
 				
-				if(cn($student, 'agent_company.country.iso_3166_2', NULL)){
-					$agent_country_code = $student->agent_company->country->iso_3166_2;
+				$agentStudents = (clone $query)->whereIn('id', $studentIds)->get();
+
+				foreach ($agentStudents as $student_item) {
+
+					$country_code=NULL;
+					$agent_country_code=NULL;
+	
+					if(cn($student_item, 'country.iso_3166_2', NULL)){
+						$country_code = $student_item->country->iso_3166_2;
+					}
+					
+					if(cn($student_item, 'agent_company.country.iso_3166_2', NULL)){
+						$agent_country_code = $student_item->agent_company->country->iso_3166_2;
+					}
+	
+					$student_item['flag_url']=flag_url($country_code);
+					$student_item['agent_flag_url']=flag_url($agent_country_code);
+	
+					$agentStudentList = model('AgentStudentList')::find($student_item->list_id);
+	
+					$student_item['cl_status'] = $agentStudentList->cl_status;
+
 				}
 
-				$student->flag_url=flag_url($country_code);
-				$student->agent_flag_url=flag_url($agent_country_code);
 
-				$agentStudentList = model('AgentStudentList')::find($student->list_id);
-
-				$student->cl_status = $agentStudentList->cl_status;
-				
+				array_push($studentList, [
+					'uni_ref_no' => $uni_ref->uni_ref_no,
+					'resolved_as_id' => $uni_ref->resolved_as_id,
+					'dispute_resolved_at' => $uni_ref->dispute_resolved_at,
+					'agent_students' => $agentStudents,
+				]);
 			}
+
+			// $studentData = $studentList->paginate($default_per_page);
+
 
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
@@ -2105,7 +2127,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Regional Supervisor created successfully!');
 		} else if ($name == "update_regional_supervisor") {
-			$validator = \Validator::make($req->all(), [
+			$validator = Validator::make($req->all(), [
 				'region_id' => 'required',
 				'uni_user_id' => 'required',
 			]);
@@ -2527,7 +2549,7 @@ class AjaxController extends Controller{
 			act_log([
 				'code'=>'agent_invitation_batch_email',
 				'model'=>$auth_uni,
-				'action'=>'Email',
+				'action'=>'Add',
 				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents.",
 				'user'=>$auth_user,
 			]);
@@ -4893,6 +4915,57 @@ class AjaxController extends Controller{
 			])->update(['read_at' => now()]);
 
 			return res_msg('Notification mark as read.');
+
+		} else if($name == "agent_student_agent_tagged_from_dispute_list"){
+
+			$agent_tagged_dr_status = get_status('student_io_status_tagged_dr');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+			$io_status_declined = get_status('student_io_status_declined');
+
+			info($req->group_students);
+
+			foreach($req->group_students as $item) {
+				$data = model('AgentStudent')::where('id', $item['id'])
+									->where('id', '!=', $req->id)
+									->update([
+										'agent_tagged_status' => $agent_not_tagged_status->id,
+										'io_status' => $io_status_declined->id
+									]);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->agent_tagged_status = $agent_tagged_dr_status->id;
+			$data->update();
+
+			model('AsDuplicateEntry')::where('uni_ref_no', $req->uni_ref_no)
+			->update([
+				'resolved_as_id' => $req->id,
+				'resolved_by_id' => $auth_user->id,
+				'dispute_resolved_at' => now()
+			]);
+
+			act_log([
+				'code'=>'agent_student_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> 'Agent student tagged from dispute list',
+				'user'=>$auth_user,
+			]);
+
+			model('StatusRemarks')::updateOrCreate([
+				'agent_student_id' => $req->id,
+				'remarks_type' => 'agent',
+				'stages' => 'IO',
+			],[
+				'agent_student_list_id' => $req->list_id,
+				'status_id' => $agent_tagged_dr_status->id,
+				'remarks' => $req->swal_input,
+				'added_by' => $auth_user->id,
+				'added_at' => $carbon->now(),
+			]);
+
+			return res_msg('Student Tagged Successfully!');
 
 		}
 
