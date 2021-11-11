@@ -2126,11 +2126,12 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'message' => 'required|string',
 				'attachments'=>'nullable|array',
-				'attachments.*'=>'required|file|max:5000'
+				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
 			], [
 				'visible_type.required' => 'Please select user type.',
 				'attachments.*.file'=>'Add vaild file format for attachments',
-				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.'
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.mimes'=>'Please upload permitted file type only'
 			]);
 
 			if ($validator->fails()) {
@@ -2189,10 +2190,11 @@ class AjaxController extends Controller
 				'list_request_id'=>'required',
 				'comment' => 'required',
 				'attachments'=>'nullable|array',
-				'attachments.*'=>'required|file|max:5000'
+				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
 			], [
 				'attachments.*.file'=>'Add vaild file format for attachments',
-				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.'
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.mimes'=>'Please upload permitted file type only'
 			]);
 
 			if($v->fails()){

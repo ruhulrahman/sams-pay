@@ -113,10 +113,14 @@
               <div class="col form-group">
                   <label for="req_attachment" class="form-label">
                       Attachments:
-                      <span class="text-warning ml-25">
-                        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                        Each attached file size limt is 5MB.
-                      </span>
+                    <span class="text-warning ml-25 d-block">
+                      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                      Each attached file size limt is <strong>5MB</strong>.
+                    </span>
+                    <span class="text-warning ml-25 d-block">
+                      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                      File extension must have to be <strong>.png, .jpg, .pdf, .xlsx, .xls, .doc, .docx, .csv or .txt</strong>
+                    </span>
                   </label>
                   <input type="file" class="form-control-file" placeholder="Attachment" ref="req_attachment" v-on:change="add_attachment"/>                  
               </div>
@@ -228,10 +232,14 @@
           <div class="row">
             <div class="col form-group">
                 <label for="req_attachment" class="form-label">
-                    Attachments:
-                    <span class="text-warning ml-25">
+                    Attachments: 
+                    <span class="text-warning ml-25 d-block">
                       <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                      Each attached file size limt is 5MB.
+                      Each attached file size limt is <strong>5MB</strong>.
+                    </span>
+                    <span class="text-warning ml-25 d-block">
+                      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                      File extension must have to be <strong>.png, .jpg, .pdf, .xlsx, .xls, .doc, .docx, .csv or .txt</strong>
                     </span>
                 </label>
                 <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="add_attachment"/>
