@@ -4368,12 +4368,12 @@ class AjaxController extends Controller{
 							'agent_company_id'=>$student_info->agent_company_id,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id
-						], [
+						]/* , [
 							'uni_id'=>$auth_uni->id,
 							'agent_company_id'=>$agent_student->agent_company_id,
 							'source_as_id'=>$agent_student->id,
 							'duplicate_as_id'=>$student_info->id
-						]
+						] */
 					]);
 
 					$student_info->update([

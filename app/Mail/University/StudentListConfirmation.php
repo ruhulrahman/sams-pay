@@ -36,7 +36,7 @@ class StudentListConfirmation extends Mailable{
 
     public function build(){
 
-        return $this->view('emails.university.student_list_confirmation_v2');
+        return $this->view('emails.university.student_list_confirmation_v3');
 
     }
     
