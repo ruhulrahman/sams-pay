@@ -83,6 +83,7 @@
                                 <!-- <th width="2%">#</th> -->
                                 <th class="px-1" width="7%">SHOW DETAILS</th>
                                 <th class="px-1" width="20%">Student Details</th>
+                                <th class="px-1" width="20%">Agent</th>
                                 <th class="px-1" width="20%">COURSE Details</th>
                                 <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
                                 <th width="5%" class="text-right px-1">Commission</th>
