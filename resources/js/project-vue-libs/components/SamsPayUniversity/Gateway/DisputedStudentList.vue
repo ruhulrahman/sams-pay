@@ -88,6 +88,7 @@
                                 <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
                                 <th style="width:10%;" class="text-center">Start Date</th>
                                 <th style="width:7%;" class="text-center" >Intake</th>
+                                <th style="width:2%;" class="text-center">Comm.</th>
                                 <th style="width:10%;" class="text-center">Actions</th>
                             </tr>
                         </thead>
@@ -196,7 +197,10 @@
                                         <td class="text-center" :key="'item' + index2">
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
                                         </td>
-                                        <td class="px-1" :key="'item' + index2">
+                                        <td :key="'item' + index2">
+                                            <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                        </td>
+                                        <td class="text-center" :key="'item' + index2">
                                             <button v-if="!student_item.dispute_resolved_at" @click="disputeResoved(item, student_item.agent_students)" class="btn btn-sm btn-success">Dispute Resolved</button>
                                             <div v-else>
                                                 <span v-if="item.id == student_item.resolved_as_id" class="badge badge-light-success">Resolved</span><br>
@@ -231,6 +235,9 @@
                 </div>
             </div>
         </div>
+
+        <student-list-request ref="student_list_request"/>
+
     </main-layout>
 </template>
 
@@ -243,6 +250,7 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import flatPickr from 'vue-flatpickr-component';
 // import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
+import StudentListRequest from '../Partials/StudentListRequest.vue';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import Hashids from 'hashids';
@@ -252,6 +260,7 @@ export default{
     name: 'DisputedStudentList',
     components:{
         MainLayout,
+        StudentListRequest,
         // BPagination,
         // BFormCheckbox,
         // BCard, BRow, BCol,
@@ -342,6 +351,9 @@ export default{
     watch: {
     },
     methods:{
+        open_list_req_with_student: function(agent_student){
+            this.$refs.student_list_request.open_list_req_with_student(agent_student);
+        },
         rowSpanMerge: function (item) {
             let rowCount = 1
             if (item.uni_ref_no == item.uni_ref_no) {

@@ -4197,15 +4197,17 @@ class AjaxController extends Controller{
 				//'attachment_id'=>cn($aws_media, 'id', NULL)
 			]);
 
-			$attachments=$req->attachments;
+			$attachments = $req->attachments;
 
-			foreach($attachments as $key=>$attachment){
+			if ($attachments) {
+				foreach($attachments as $key=>$attachment){
 
-				upload_aws_media($attachment, [
-					'model'=>get_class($as_list_req),
-					'model_id'=>$as_list_req->id
-				]);
+					upload_aws_media($attachment, [
+						'model'=>get_class($as_list_req),
+						'model_id'=>$as_list_req->id
+					]);
 
+				}
 			}
 
 			$agent_users=model('User')::where([
