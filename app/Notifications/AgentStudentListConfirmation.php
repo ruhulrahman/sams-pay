@@ -39,7 +39,7 @@ class AgentStudentListConfirmation extends Notification{
         $intake=cn($this->as_list, 'intake', NULL);
         $uni=cn($intake, 'university', NULL);
 
-        $msg="Student list {$this->as_list->list_code} unider intake {$intake->name} is confirmed by {$uni->short_name}";
+        $msg="Student list {$this->as_list->list_code} under intake {$intake->name} is confirmed by {$uni->short_name}";
 
         $hash_ids=new Hashids('hashids_for_passing_url_id', 32);
         $list_hash_id=$hash_ids->encode($this->as_list->id);
