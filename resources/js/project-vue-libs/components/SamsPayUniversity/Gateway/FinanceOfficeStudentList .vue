@@ -72,7 +72,7 @@
                 <div class="col-md-12">
                     <button type="button" class="btn btn-primary waves-effect"><i data-feather='download'></i> Download</button>
                     <button v-if="agentListInfo.fo_status == null" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
-                        <span>Send Back To I.O.</span>
+                        <span v-if="agentStudentListData.length">Send Back To I.O.</span>
                     </button>
                     <button v-show="completeButtonShow" :disabled="disabled" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
                         <i data-feather="send"></i>
@@ -88,13 +88,11 @@
             <div class="card-datatable table-responsive pt-0">
                 <div class="form-row" style="margin-top: 15px;">
                     <div class="col-md-5 pl-2">
-                        <span v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                        <span v-if="agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-7">
                         <div class="d-flex align-items-center float-right  mb-1">
-                            <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i>
-                        
-                            </button>
+                            <!-- <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i></button> -->
                             <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
                                 <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                                 <i class="fa fa-comments-o" style="font-size: 18px"></i>

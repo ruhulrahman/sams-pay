@@ -1931,7 +1931,7 @@ class AjaxController extends Controller
 			act_log([
 				'code'=>'agent_company_welcome_notification',
 				'model'=>$agent_company,
-				'action'=>'Email',
+				'action'=>'Update',
 				'subject'=> "A welcome email has been sent to {$agent_company->name}.",
 				'user'=>$auth_user,
 			]);
