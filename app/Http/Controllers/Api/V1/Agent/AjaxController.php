@@ -1096,6 +1096,7 @@ class AjaxController extends Controller
 						[
 							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
 							'agent_company_id'=>$student_data->agent_company_id,
+							'uni_ref_no'=>$student_data->uni_ref_no,
 							'source_as_id'=>$student_data->id,
 							'duplicate_as_id'=>$agent_student->id
 						]/* , [
@@ -1625,6 +1626,7 @@ class AjaxController extends Controller
 						[
 							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
 							'agent_company_id'=>$student_info->agent_company_id,
+							'uni_ref_no'=>$student_info->uni_ref_no,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id
 						]/* , [

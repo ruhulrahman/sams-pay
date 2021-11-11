@@ -4366,6 +4366,7 @@ class AjaxController extends Controller{
 						[
 							'uni_id'=>$auth_uni->id,
 							'agent_company_id'=>$student_info->agent_company_id,
+							'uni_ref_no'=>$student_info->uni_ref_no,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id
 						]/* , [
