@@ -20,7 +20,11 @@
                         </router-link>
                         <div>
                             <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
-                            <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p>
+                            <!-- <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p> -->
+                            <p>
+                                Banner Code: <span v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                List Code: <span v-html="agentListInfo.list_code"></span>
+                            </p>
                         </div>
                     </div>
                     <!-- <h5 class="float-left mb-0" style="display: block;">
@@ -145,44 +149,43 @@
                                 <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
                             </td>
                             <td class="px-1">
-                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
+                                <div class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <!-- <div class="avatar-wrapper">
                                         <div class="avatar mr-1">
                                             <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
                                         </div>
                                     </div> -->
-                                    <div class="avatar-wrapper">
+                                    <div @click="editData(item)" class="avatar-wrapper">
                                         <div class="avatar  mr-1" v-tooltip="item.country.name">
                                             <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                         </div>
                                     </div>
                                     <div class="d-flex flex-column">
-                                        <div class="text-dark">
-                                        <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            width="14"
-                                            height="14"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            class="feather feather-check"
-                                        >
-                                            <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                        <div @click="editData(item)" class="text-dark">
+                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
+                                            <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="14"
+                                                height="14"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                class="feather feather-check"
+                                            >
+                                                <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
-                                        <small class="emp_post text-muted" >
+                                        <small @click="editData(item)" class="emp_post text-muted" >
                                             <span v-html="dDate(item.student_dob)"></span> ★
                                           <span v-html="item.funding_source"></span>
                                         </small>
                                         <small class="text-truncate align-middle cursor-pointer">
-                                            <span class="badge badge-pill badge-light-primary">
-                                                {{ item.uni_ref_no }}
-                                                <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                            <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
+                                                <strong v-html="item.uni_ref_no"></strong>
+                                                <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                             </span>
-                                            
                                         </small>
                                     </div>
                                 </div>
@@ -211,7 +214,7 @@
                                 <div class="d-flex">
                                     <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
                                         <template #button-content>
-                                            <small style="font-size: 10px" v-html="agent_status_name(item)"></small>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="agent_status_name(item)"></small>
                                         </template>
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in ioStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
                                                 <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
@@ -227,7 +230,7 @@
                                 <div class="d-flex">
                                     <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
                                         <template #button-content>
-                                            <small style="font-size: 10px" v-html="enroll_name(item)"></small>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="enroll_name(item)"></small>
                                         </template>
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
                                                 <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
@@ -247,7 +250,7 @@
                                 <div class="d-flex">
                                     <b-dropdown size="sm" id="dropdown_button" style="min-width: 90px;" :variant="'outline-' + io_status_color(item)" :disabled="disabled">
                                         <template #button-content>
-                                            <small style="font-size: 10px" v-html="io_status_name(item)"></small>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="io_status_name(item)"></small>
                                         </template>
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
@@ -617,6 +620,9 @@ export default{
         };
     },
     methods:{
+        gotoDisputeListPage: function () {
+            this.$router.push('/gateway/dispute-list')
+        },
         open_agent_student_list_activity_log: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -1132,12 +1138,12 @@ export default{
                 buttonsStyling: false
             })
 
-            let level = 'Please specify reason';
-            let placeholder = 'Enter your specify reason';
+            let level = 'Put Remarks';
+            let placeholder = 'This is an optional field';
             let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
 
             swalWithBootstrapButtons.fire({
-                title: 'Agent Status Update!',
+                title: 'Agent Status Update?',
                 html: html_input,
                 icon: 'warning',
                 showCancelButton: true,
@@ -1197,13 +1203,13 @@ export default{
                 placeholder = 'Enter your withdrawal reason';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
             }else{
-                level = 'Please specify reason';
-                placeholder = 'Enter your specify reason';
+                level = 'Put Remarks';
+                placeholder = 'This is an optional field';
                 html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
             }
 
             swalWithBootstrapButtons.fire({
-                // title: 'Agent Status Update!',
+                // title: 'Agent Status Update?',
                 // html: "Are you sure to change status?",
                 title: 'Student Status Update!',
                 html: html_input,
@@ -1270,8 +1276,8 @@ export default{
                 buttonsStyling: false
             })
 
-            let level = 'Please specify reason';
-            let placeholder = 'Enter your specify reason';
+            let level = 'Put Remarks';
+            let placeholder = 'This is an optional field';
             let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
 
             swalWithBootstrapButtons.fire({

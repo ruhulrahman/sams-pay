@@ -20,7 +20,11 @@
                         </router-link>
                         <div>
                             <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
-                            <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p>
+                            <!-- <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p> -->
+                            <p>
+                                Banner Code: <span v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                List Code: <span v-html="agentListInfo.list_code"></span>
+                            </p>
                         </div>
                     </div>
                     <!-- <h5 class="float-left mb-0" style="display: block;">
@@ -169,7 +173,7 @@
                                           <span v-html="item.funding_source"></span>
                                         </small>
                                         <small class="text-truncate align-middle cursor-pointer">
-                                            <span class="badge badge-pill badge-light-primary">
+                                            <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
                                                 {{ item.uni_ref_no }}
                                                 <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                             </span>                                       
