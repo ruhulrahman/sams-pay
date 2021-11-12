@@ -183,7 +183,7 @@
                                         <small class="text-truncate align-middle cursor-pointer">
                                             <span class="badge badge-pill badge-light-primary">
                                                 {{ item.uni_ref_no }}
-                                                <i v-show="item.duplicate_exists" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Duplicate Uni Ref Exists'"></i>
+                                                <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                             </span>                                       
                                         </small>
                                     </div>

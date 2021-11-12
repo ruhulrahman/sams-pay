@@ -197,7 +197,8 @@
                                         <td class="text-center" :key="'item' + index2">
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
                                         </td>
-                                        <td :key="'item' + index2">
+                                        <td class="text-center" :key="'item' + index2">
+                                            <i class="fa fa-list-ul mr-25" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
                                             <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                         </td>
                                         <td class="text-center" :key="'item' + index2">
@@ -237,6 +238,7 @@
         </div>
 
         <student-list-request ref="student_list_request"/>
+        <student-requirements ref="stu_reqs"/>
 
     </main-layout>
 </template>
@@ -250,17 +252,19 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import flatPickr from 'vue-flatpickr-component';
 // import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
-import StudentListRequest from '../Partials/StudentListRequest.vue';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import Hashids from 'hashids';
 import moment from 'moment';
+import StudentListRequest from '../Partials/StudentListRequest.vue';
+import StudentRequirements from '../Partials/StudentRequirements.vue';
 
 export default{
     name: 'DisputedStudentList',
     components:{
         MainLayout,
         StudentListRequest,
+        StudentRequirements,
         // BPagination,
         // BFormCheckbox,
         // BCard, BRow, BCol,
@@ -353,6 +357,9 @@ export default{
     methods:{
         open_list_req_with_student: function(agent_student){
             this.$refs.student_list_request.open_list_req_with_student(agent_student);
+        },
+        open_stu_requirements: function(agent_student){
+            this.$refs.stu_reqs.open_stu_reqs(agent_student);
         },
         rowSpanMerge: function (item) {
             let rowCount = 1

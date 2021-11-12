@@ -226,11 +226,13 @@
 
                     <li class="dropdown nav-item" data-menu="dropdown" v-for="row in list.nav_menu" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
                         <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
-                            <i :data-feather="row.icon"></i>
+                            <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                            <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                             <span v-html="row.label"></span>
                         </router-link>
                         <a v-else :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" href="javascript:void(0)">
-                            <i :data-feather="row.icon"></i>
+                            <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                            <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                             <span v-html="row.label"></span>
                         </a>
                         <ul class="dropdown-menu" v-if="row.children">
@@ -342,7 +344,15 @@ export default{
                         url:'/submit-to-university',
                         expand:false,
                         children: null
-                    },
+                    },{
+                        id: 'comm_with_uni',
+                        label: 'Communications',
+                        icon_type: 'fontawesome',
+                        icon:'fa fa-comments-o',
+                        url:'/communications',
+                        expand:false,
+                        children: null
+                    }
                     // {
                     //     id:'confirm_list',
                     //     label:'Confirm List',
@@ -456,7 +466,7 @@ export default{
 
             var ref=this;
             var jq=this.jq();
-            var url=ref.url('api/v1/university/ajax/get_bell_notifications');
+            var url=ref.url('api/v1/agent/ajax/get_bell_notifications');
 
             try {
                 var res=await jq.get(url);

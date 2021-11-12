@@ -1189,6 +1189,7 @@ class AjaxController extends Controller{
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
+					$student['dispute_status'] = $row->dispute_status;
 	            array_push($result, $student);
 
 	        }
@@ -1311,6 +1312,7 @@ class AjaxController extends Controller{
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
+					$student['dispute_status'] = $row->dispute_status;
 					array_push($result, $student);
 				}
 
@@ -1448,6 +1450,7 @@ class AjaxController extends Controller{
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
+					$student['dispute_status'] = $row->dispute_status;
 					array_push($result, $student);
 				}
 	
@@ -1958,6 +1961,24 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
+			]);
+
+		}elseif($name=="get_stu_reqs"){
+
+			$stu_reqs=model('StudentRequirement')::with(
+				'uni', 'as_list', 'agent_student', 'media', 'added_by'
+			)->where('uni_id', $auth_uni->id);
+
+			if($req->as_list_id){
+				$stu_reqs->where('as_list_id', $req->as_list_id);
+			}
+
+			if($req->student_id){
+				$stu_reqs->where('student_id', $req->student_id);
+			}
+
+			return res_msg('Student\'s requirement list.', 200, [
+				'stu_reqs'=>$stu_reqs->latest()->get()
 			]);
 
 		}
@@ -4455,12 +4476,16 @@ class AjaxController extends Controller{
 
 			$attachments=$req->attachments;
 
-			foreach($attachments as $key=>$attachment){
+			if($attachments){
 
-				upload_aws_media($attachment, [
-					'model'=>get_class($comment),
-					'model_id'=>$comment->id
-				]);
+				foreach($attachments as $key=>$attachment){
+
+					upload_aws_media($attachment, [
+						'model'=>get_class($comment),
+						'model_id'=>$comment->id
+					]);
+	
+				}
 
 			}
 
@@ -4970,6 +4995,89 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Student Tagged Successfully!');
+
+		}elseif($name=="save_stu_req"){
+
+			//info($req->all());
+			//return res_msg('Working...', 403);
+
+			$validator = Validator::make($req->all(), [
+				//'visible_type' => 'required|string|in:user_type_agent,user_type_university',
+				'description' => 'required|string|max:255',
+				//'list_id' => 'required',
+				//'attachment'=>'nullable|file',
+				'attachments'=>'nullable|array',
+				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt',
+				'need_to_upload'=>'required'
+				//'req_type_id'=>'required'
+			], [
+				'visible_type.required' => 'Please select user type.',
+				'attachments.*.file'=>'Add vaild file format for attachments',
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.mimes'=>'Please upload permitted file type only',
+				'need_to_upload.required'=>'Please select requirement type.'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$as_list=model('AgentStudentList')::find($req->as_list_id);
+
+			/* if($req->attachment){
+				$aws_media=upload_aws_media($req->attachment);
+			}else{
+				$aws_media=NULL;
+			} */		
+
+			$stu_req=model('StudentRequirement')::create([
+				'uni_id'=>$auth_uni->id,
+				'agent_company_id'=>cn($as_list, 'agent_company_id', NULL),
+				'as_list_id'=>$req->as_list_id,
+				'student_id'=>$req->student_id,
+				'creator_id'=>$auth_user->id,
+				'description'=>$req->description,
+				'need_to_upload'=>$req->need_to_upload,
+				//'attachment_id'=>cn($aws_media, 'id', NULL)
+			]);
+
+			/* $attachments = $req->attachments;
+
+			if ($attachments) {
+				foreach($attachments as $key=>$attachment){
+
+					upload_aws_media($attachment, [
+						'model'=>get_class($as_list_req),
+						'model_id'=>$as_list_req->id
+					]);
+
+				}
+			} */
+
+			/* \Notification::send(
+				$agent_users,
+				new \App\Notifications\StudentListRequest($as_list_req)
+			); */
+
+			/* $agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>$as_list->agent_company_id
+			])->get();*/
+
+			$agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>cn($as_list, 'agent_company_id', NULL),
+				'user_type'=>'agent'
+			])->get();
+
+			\Notification::send(
+				$agent_users,
+				new \App\Notifications\AsReqNotification($stu_req)
+			);
+
+			return res_msg('Student requirement added successfully!.');
 
 		}
 

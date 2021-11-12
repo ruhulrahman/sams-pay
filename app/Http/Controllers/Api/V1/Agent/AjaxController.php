@@ -883,7 +883,24 @@ class AjaxController extends Controller
 
 		} else if($name=="get_as_list_req_init_data"){
 
+			$as_list_ids=model('AgentStudentList')::where([
+				'agent_company_id'=>$agent_company->id
+			])->pluck('id');
+
+			$qb=model('StudentListRequest')::whereIn(
+				'list_id', $as_list_ids
+			);
+
 			return res_msg('Student list request count result', 200, [
+				'list_req_counter'=>[
+					'total'=>(clone $qb)->count(),
+					'open'=>(clone $qb)->where([
+						'status'=>'Open'
+					])->count(),
+					'closed'=>(clone $qb)->where([
+						'status'=>'Closed'
+					])->count()
+				],
 				'list_req_types'=>get_statuses('as_list_req_types')
 			]);
 
@@ -970,6 +987,80 @@ class AjaxController extends Controller
 
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
+			]);
+
+		}elseif($name=="get_as_list_requests"){
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+			$as_list_ids=model('AgentStudentList')::where([
+				'agent_company_id'=>$agent_company->id
+			])->pluck('id');
+
+			$qb=model('StudentListRequest')::whereIn(
+				'list_id', $as_list_ids
+			)->with([
+				'agent_student_list', 'agent_student',
+				'request_type', 'added_by', 'attachments'
+			])->orderBy(
+	            'id', 'DESC'
+	        );
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+			foreach($qbd as $row){
+
+				$last_comment=$row->comments()->latest()->first();
+
+				if($last_comment){
+					$row->last_comment_at_diff=$carbon->parse($last_comment->created_at)->diffForHumans();
+				}else{
+					$row->last_comment_at_diff=NULL;
+				}
+
+				$row->last_comment=$last_comment;
+
+				$row->created_at_diff=$carbon->parse(
+					$row->created_at
+				)->diffForHumans();
+
+				foreach($row->attachments as $attchment){
+					tmp_aws_media($attchment);
+				}
+
+			}
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $qbd->toArray()
+	        );
+
+		}elseif($name=="get_bell_notifications"){
+
+			$notifications=$auth_user->unreadNotifications()->latest()->take(6)->get();
+
+			$bell_notifications=[];
+
+			foreach($notifications as $row){
+				$data=$row->data;
+				$data['id']=$row->id;
+				array_push($bell_notifications, $data);
+			}
+
+			return res_msg('Bell notification list', 200, [
+				'bell_notifications'=>$bell_notifications
+
 			]);
 
 		}
@@ -2150,7 +2241,10 @@ class AjaxController extends Controller
 				$as_list_req_type=get_status('as_list_req_others');
 			}
 
+			$uni=$agent_company->agent_universities()->first();
+
 			$as_list_req=model('StudentListRequest')::create([
+				'uni_id'=>empty($uni)?NULL:$uni->id,
 				'list_id'=>$req->list_id,
 				'creator_type_id'=>$creator_type->id,
 				'creator_id'=>$auth_user->id,
@@ -2162,12 +2256,16 @@ class AjaxController extends Controller
 
 			$attachments=$req->attachments;
 
-			foreach($attachments as $key=>$attachment){
+			if($attachments){
 
-				upload_aws_media($attachment, [
-					'model'=>get_class($as_list_req),
-					'model_id'=>$as_list_req->id
-				]);
+				foreach($attachments as $key=>$attachment){
+
+					upload_aws_media($attachment, [
+						'model'=>get_class($as_list_req),
+						'model_id'=>$as_list_req->id
+					]);
+	
+				}
 
 			}
 
@@ -2212,12 +2310,16 @@ class AjaxController extends Controller
 
 			$attachments=$req->attachments;
 
-			foreach($attachments as $key=>$attachment){
+			if($attachments){
 
-				upload_aws_media($attachment, [
-					'model'=>get_class($comment),
-					'model_id'=>$comment->id
-				]);
+				foreach($attachments as $key=>$attachment){
+
+					upload_aws_media($attachment, [
+						'model'=>get_class($comment),
+						'model_id'=>$comment->id
+					]);
+	
+				}
 
 			}
 
@@ -2226,6 +2328,8 @@ class AjaxController extends Controller
 				'institute_id'=>cn($as_list_req, 'agent_student_list.intake.uni_id', NULL),
 				'user_type'=>'university'
 			])->get();
+
+			//info($uni_users);
 
 			\Notification::send(
 				$uni_users,
