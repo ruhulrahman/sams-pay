@@ -49,11 +49,11 @@
                             <!-- <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span> -->
                         </p>
                         <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + info.total_agents"></small>
-                        <small @click="getIoStatusListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + total_io_status"></small>
-                        <small @click="getFoStatusListData()" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + total_fo_status"></small>
-                        <small @click="getClStatusListData()" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
-                        <!-- <small @click="getInStatusListData()" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IN - ' + total_in_status"></small>
-                        <small @click="getIrStatusListData()" class="cursor-pointer badge badge-pill badge-light text-primary mr-1" v-html="'IR - ' + total_ir_status"></small> -->
+                        <small @click="getStatusWiseListData('io_status')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + total_io_status"></small>
+                        <small @click="getStatusWiseListData('fo_status')" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + total_fo_status"></small>
+                        <small @click="getStatusWiseListData('cl_status')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
+                        <small @click="getStatusWiseListData('in_status')" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IN - ' + total_in_status"></small>
+                        <small @click="getStatusWiseListData('ir_status')" class="cursor-pointer badge badge-pill badge-light text-primary mr-1" v-html="'IR - ' + total_ir_status"></small>
                     </div>
                     <div class="col-md-6  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -395,6 +395,8 @@ export default{
             total_io_status: 0,
             total_fo_status: 0,
             total_cl_status: 0,
+            total_in_status: 0,
+            total_ir_status: 0,
             activityItem: {},
             activityLogs: [],
             counterList: [],
@@ -643,6 +645,8 @@ export default{
                         ref.total_io_status = counter_res.data.total_io_status
                         ref.total_fo_status = counter_res.data.total_fo_status
                         ref.total_cl_status = counter_res.data.total_cl_status
+                        ref.total_in_status = counter_res.data.total_in_status
+                        ref.total_ir_status = counter_res.data.total_ir_status
 
                         this.gen_download_url();
                     }catch(err){
@@ -667,7 +671,7 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
-        getIoStatusListData: async function(){
+        getStatusWiseListData: async function(status){
 
             var ref=this;
             var jq=ref.jq();
@@ -679,85 +683,7 @@ export default{
                     page: this.pagination.currentPage, 
                     per_page: this.pagination.perPage, 
                     intake_id: intake_id,
-                    io_status: 'data',
-                })
-                ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
-                this.gen_download_url();
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
-            }
-        },
-        getFoStatusListData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var intake_id = this.hash_id(this.$route.params.id, false)[0]
-
-            try {
-                const params = Object.assign({}, this.search, 
-                { 
-                    page: this.pagination.currentPage, 
-                    per_page: this.pagination.perPage, 
-                    intake_id: intake_id,
-                    fo_status: 'data',
-                })
-                ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
-                this.gen_download_url();
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
-            }
-        },
-        getClStatusListData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var intake_id = this.hash_id(this.$route.params.id, false)[0]
-
-            try {
-                const params = Object.assign({}, this.search, 
-                { 
-                    page: this.pagination.currentPage, 
-                    per_page: this.pagination.perPage, 
-                    intake_id: intake_id,
-                    cl_status: 'data',
-                })
-                ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
-                this.gen_download_url();
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
-            }
-        },
-        getInStatusListData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var intake_id = this.hash_id(this.$route.params.id, false)[0]
-
-            try {
-                const params = Object.assign({}, this.search, 
-                { 
-                    page: this.pagination.currentPage, 
-                    per_page: this.pagination.perPage, 
-                    intake_id: intake_id,
-                    in_status: 'data',
+                    status: status,
                 })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);

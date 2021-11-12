@@ -426,16 +426,24 @@ class AjaxController extends Controller{
 				}
 			}
 			
-			if ($req->io_status) {
+			if ($req->status == 'io_status') {
 				$qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
 			}
 			
-			if ($req->fo_status) {
+			if ($req->status == 'fo_status') {
 				$qb->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
 			}
 			
-			if ($req->cl_status) {
+			if ($req->status == 'cl_status') {
 				$qb->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->status == 'in_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('cl_status');
+			}
+			
+			if ($req->status == 'ir_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status');
 			}
 
 	        $total_row=(clone $qb)->count();
@@ -1739,7 +1747,6 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
-			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
 			$fo_status_completed = get_status('student_fo_status_completed');
 
 			$fo_status =model('AgentStudent')::where([
@@ -1819,7 +1826,7 @@ class AjaxController extends Controller{
 	        $total_fo_status = (clone $qb)->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
 	        $total_cl_status = (clone $qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
 	        $total_in_status = (clone $qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNotNull('cl_status')->count();
-	        $total_ir_status = (clone $qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNull('ir_status')->count();
+	        $total_ir_status = (clone $qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->count();
 
 	        return res_msg('data count list', 200, [
 				'total_list_data' => $total_list_data,
