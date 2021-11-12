@@ -1189,6 +1189,7 @@ class AjaxController extends Controller{
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
+					$student['dispute_status']=$row->dispute_status;
 	            array_push($result, $student);
 
 	        }
@@ -1857,6 +1858,8 @@ class AjaxController extends Controller{
 			$dispute_uni_ref = model('AsDuplicateEntry')::where('uni_id', $auth_uni->id)->select('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')->groupBy('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')->get();
 			$studentList = [];
 
+			$agent_company = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+
 			$query = model('AgentStudent')::with(
 				'country',
 				'course_level_data', 
@@ -1875,6 +1878,9 @@ class AjaxController extends Controller{
 			
 				if ($req->country_id) {
 					$query->where('country_id', $req->country_id);
+				}
+				if ($agent_company) {
+					$query->where('agent_company_id', $agent_company->id);
 				}
 	
 				if ($req->intake_id) {
@@ -4488,8 +4494,22 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$agent_tagged_status_dispute = get_status('agent_tagged_status_dispute');
+			$student_io_status_tagged_dr = get_status('student_io_status_tagged_dr');
+
 			$data = model('AgentStudent')::find($req->id);
-			$data->agent_tagged_status=$req->agent_tagged_status;
+			$data->agent_tagged_status = $req->agent_tagged_status;
+
+			if ($agent_tagged_status_dispute->id == $req->agent_tagged_status) {
+				$data->dispute_status = 1;
+			}
+
+			if ($student_io_status_tagged_dr->id == $req->agent_tagged_status) {
+				if ($data->dispute_status > 0) {
+					$data->dispute_status = 11;
+				}
+			}
+
 			$data->update();
 
 
@@ -4514,7 +4534,7 @@ class AjaxController extends Controller{
 				'added_at' => $carbon->now(),
 			]);
 
-			return res_msg('Agent status update Successfully!');
+			return res_msg('Agent status updated Successfully!');
 
 		}elseif($name == "enroll_student_status_update"){
 			$validator = Validator::make($req->all(), [

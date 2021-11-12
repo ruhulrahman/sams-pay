@@ -19,7 +19,7 @@
             <div class="card-body p-0">
                 <div class="row p-2">
                     <div class="col-md-6">
-                        <h3>Disputed Student List</h3>
+                        <h3>Dispute List</h3>
                     </div>
                     <div class="col-md-6 text-right">
 
@@ -44,7 +44,7 @@
                         <treeselect v-model="search.intake_id" :options="intakeList" id="intake_id" placeholder="Select Intake" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
                     </div>
                 </div>
 
@@ -57,10 +57,13 @@
                         class="form-control"
                         placeholder="Select start date"/>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner Code">
+                    </div>
+                    <div class="col-md-2">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
                     </div>
                     <div class="col-md-3">
@@ -81,14 +84,14 @@
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th class="px-1" width="6%">Uni Ref</th>
+                                <th class="px-1 text-center" width="10%">Uni Ref</th>
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="20%">Agent</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
                                 <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
                                 <th style="width:10%;" class="text-center">Start Date</th>
                                 <th style="width:7%;" class="text-center" >Intake</th>
-                                <th style="width:2%;" class="text-center">Comm.</th>
+                                <th style="width:2%;" class="text-center">Communication</th>
                                 <th style="width:10%;" class="text-center">Actions</th>
                             </tr>
                         </thead>
@@ -101,7 +104,7 @@
                                 </tr> -->
                                 <template v-for="(item, index2) in student_item.agent_students">
                                     <tr :key="item.id" >
-                                        <td v-if="index2 == 0" :rowspan="student_item.agent_students.length">
+                                        <td v-if="index2 == 0" :rowspan="student_item.agent_students.length" class="border">
                                             <small class="badge badge-pill badge-light-primary" v-html="student_item.uni_ref_no"></small>
                                         </td>
                                         <td class="px-1" :key="'item' + index2">
@@ -134,8 +137,10 @@
                                                         <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                                     </div>
                                                     <small class="emp_post text-muted" >
-                                                        <span v-html="dDate(item.student_dob)"></span> ★
-                                                        <span v-html="item.funding_source"></span>
+                                                        <span v-html="dDate(item.student_dob)"></span>
+                                                    </small>
+                                                    <small>
+                                                        <small class="badge badge-light-success" v-html="item.list_info.list_code"></small>
                                                     </small>
                                                 </div>
                                             </div>
@@ -197,13 +202,13 @@
                                         <td class="text-center" :key="'item' + index2">
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
                                         </td>
-                                        <td :key="'item' + index2">
+                                        <td class="text-center" :key="'item' + index2">
                                             <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                         </td>
                                         <td class="text-center" :key="'item' + index2">
-                                            <button v-if="!student_item.dispute_resolved_at" @click="disputeResoved(item, student_item.agent_students)" class="btn btn-sm btn-success">Dispute Resolved</button>
+                                            <button v-if="!student_item.dispute_resolved_at" @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
                                             <div v-else>
-                                                <span v-if="item.id == student_item.resolved_as_id" class="badge badge-light-success">Resolved</span><br>
+                                                <span v-if="item.id == student_item.resolved_as_id" class="badge badge-light-success">Dispute Resolved</span><br>
                                                 <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
                                                 <span v-if="item.id != student_item.resolved_as_id" class="badge badge-light-danger">Rejected</span><br>
                                             </div>
@@ -306,6 +311,7 @@ export default{
                 uni_ref_no: '',
                 name: '',
                 last_name: '',
+                agent_code: '',
                 start_date: '',
                 submission_status_id: null,
                 intake_id: null,
@@ -423,7 +429,7 @@ export default{
             }
 
         },
-        disputeResoved: function(item, group_students){
+        disputeResoved: function(item, group_students, uni_ref_no){
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -434,8 +440,8 @@ export default{
             })
   
             swalWithBootstrapButtons.fire({
-                title: 'Student Dispute!',
-                html: 'Do you want to tag this student on agent <b>' + item.agent_company.name +'</b><br/><b>' + item.agent_company.agent_code + '</b>',
+                title: 'Resolve Dispute Case?',
+                html: 'Do you want to resolve the dispute of uni ref no: <b>' + uni_ref_no + '</b> and tag to agent <br/><b>' + item.agent_company.name +' (' + item.agent_company.agent_code + ')</b>',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',

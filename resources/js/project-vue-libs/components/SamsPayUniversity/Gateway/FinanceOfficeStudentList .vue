@@ -20,7 +20,11 @@
                         </router-link>
                         <div>
                             <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
-                            <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p>
+                            <!-- <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p> -->
+                            <p>
+                                Banner Code: <span v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                List Code: <span v-html="agentListInfo.list_code"></span>
+                            </p>
                         </div>
                     </div>
                     <!-- <h5 class="float-left mb-0" style="display: block;">
@@ -211,7 +215,7 @@
                                 <div class="d-flex">
                                     <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + payment_status_color(item)" :disabled="disabled">
                                         <template #button-content>
-                                            <small style="font-size: 10px" v-html="payment_status_name(item)"></small>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="payment_status_name(item)"></small>
                                         </template>
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_payment_statuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
@@ -227,7 +231,7 @@
                                 <div class="d-flex">
                                     <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + fo_status_color(item)" :disabled="disabled">
                                         <template #button-content>
-                                            <small style="font-size: 10px" v-html="fo_status_name(item)"></small>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="fo_status_name(item)"></small>
                                         </template>
                                         <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            

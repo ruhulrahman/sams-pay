@@ -187,8 +187,11 @@
                                 </td>
                                 <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="list-ref">
-                                    <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
-                                    <!-- <span class="">12, 8, 1</span> -->
+                                    <div class="d-flex">
+                                        <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
+                                        <!-- <span class="">12, 8, 1</span> -->
+                                        <i v-if="item.total_dispute" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle mt-25 ml-50 text-warning" v-tooltip="'Dispute Case Exists'"></i>
+                                    </div>
                                 </td>
                                 <td class="business-name-and-banner-id">
 
@@ -428,6 +431,9 @@ export default{
         };
     },
     methods:{
+        gotoDisputeListPage: function () {
+            this.$router.push('/gateway/dispute-list')
+        },
         filterIoStatus: function () {
             const data = this.listData.filter(item => item.io_status == null && item.fo_status == null && item.cl_status == null)
             if (data.length) {
