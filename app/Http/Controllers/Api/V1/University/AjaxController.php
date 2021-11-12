@@ -1230,7 +1230,10 @@ class AjaxController extends Controller{
 	        /*End of Pagination insilization code*/
 
 			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
-			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+			$agentStudentList = model('AgentStudentList')::where([
+				'id' => $req->list_id,
+				'io_status' => $io_status_completed->id,
+			])->first();
 
 			$qb = [];
 
@@ -1713,39 +1716,19 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
-			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
-			$io_status_declined = model('Status')::where('code', 'student_io_status_declined')->first();
+			$io_status_completed = get_status('student_io_status_completed');
+			$io_status_declined = get_status('student_io_status_declined');
 
-			$total_io_status = 0;
-
-			$agentStudentTotolListCount =model('AgentStudent')::where([
+			$total_io_status =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
-			])->count();
+			])->whereNotIn('io_status', [$io_status_completed->id, $io_status_declined->id])
+			->exists();
 
-			$agentStudent =model('AgentStudent')::where([
-				'agent_company_id' => $agentStudentList->agent_company_id,
-				'list_id' => $agentStudentList->id,
-				'io_status' => $io_status_completed->id
-			])->orwhere([
-				'io_status' => $io_status_declined->id
-			])->get();
+			return res_msg('Total Commission', 200, [
+				'data' => $total_io_status ? FALSE : TRUE
+			]);
 
-			foreach($agentStudent as $item){
-				if ($item->io_status != NULL) {
-					$total_io_status += 1;
-				}
-			}
-
-			if ($agentStudentTotolListCount == $total_io_status) {
-				return res_msg('Total Commission', 200, [
-					'data' => TRUE
-				]);
-			} else {
-				return res_msg('Total Commission', 200, [
-					'data' => FALSE
-				]);
-			}
 		} else if($name=="get_fo_agent_all_student_fo_status_completed"){
 
 			$agentStudentList=model('AgentStudentList')::where(
@@ -1757,35 +1740,17 @@ class AjaxController extends Controller{
 			}
 
 			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
-			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
+			$fo_status_completed = get_status('student_fo_status_completed');
 
-			$total_fo_status = 0;
-
-			$agentStudentTotolListCount =model('AgentStudent')::where([
+			$fo_status =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
-				'io_status' => $io_status_completed->id
-			])->count();
+			])->whereNotIn('finance_office_status', [$fo_status_completed->id])
+			->exists();
 
-			$agentStudent = model('AgentStudent')::where([
-				'agent_company_id' => $agentStudentList->agent_company_id,
-				'list_id' => $agentStudentList->id,
-				'finance_office_status' => $fo_status_completed->id
-			])->get();
-
-			foreach($agentStudent as $item){
-				$total_fo_status += 1;
-			}
-
-			if ($agentStudentTotolListCount == $total_fo_status) {
-				return res_msg('Total Commission', 200, [
-					'data' => TRUE
-				]);
-			} else {
-				return res_msg('Total Commission', 200, [
-					'data' => FALSE
-				]);
-			}
+			return res_msg('Total Commission', 200, [
+				'data' => $fo_status ? FALSE : TRUE
+			]);
 
 		}elseif($name=="io_get_fo_review_reason"){
 
@@ -4930,13 +4895,11 @@ class AjaxController extends Controller{
 			return res_msg('Student list request status updated.');
 
 		} else if($name=="review_finance_office_student_list"){
-
-			foreach ($req->all() as $key => $item) {
+			// info($req->all());
+			foreach ($req->params as $key => $item) {
 				// $AgentStudent = model('AgentStudent')::find($item['id']);
 				// $AgentStudent->io_status = NULL;
 				// $AgentStudent->save();
-
-				if($key=='reason') continue;
 
 				$agentStudentList = model('AgentStudentList')::find($item['list_id']);
 				$agentStudentList->io_status = NULL;
