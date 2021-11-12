@@ -75,8 +75,8 @@
             <div class="col-md-5 d-flex">
                 <div class="col-md-12">
                     <button type="button" class="btn btn-primary waves-effect"><i data-feather='download'></i> Download</button>
-                    <button v-if="agentListInfo.fo_status == null" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
-                        <span v-if="agentStudentListData.length">Send Back To I.O.</span>
+                    <button v-if="agentListInfo.fo_status == null && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
+                        <span>Send Back To I.O.</span>
                     </button>
                     <button v-show="completeButtonShow" :disabled="disabled" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
                         <i data-feather="send"></i>
@@ -866,12 +866,12 @@ export default{
             try {
                 // const params = Object.assign({}, { list_id: this.list_id })
                 const params = Object.assign({}, this.agentStudentListData);
-
-                if(reason){
-                    params.reason=reason
+                var formData = {
+                    params: params,
+                    reason: reason
                 }
 
-                var res = await jq.post(ref.url('api/v1/university/ajax/review_finance_office_student_list'), params);
+                var res = await jq.post(ref.url('api/v1/university/ajax/review_finance_office_student_list'), formData);
                 ref.alert(res.msg)
                 // this.$router.push('/gateway/all-application')
                 this.$router.push('/gateway/intake-wise-agent-list/' + this.$route.params.intake_id)
