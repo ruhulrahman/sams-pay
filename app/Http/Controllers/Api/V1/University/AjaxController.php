@@ -484,6 +484,13 @@ class AjaxController extends Controller{
 					'finance_office_status'=>$fo_approved_status->id
 				])->count();
 
+				$total_cl_approved = NULL;
+				if ($row->cl_status) {
+					$total_cl_approved = (clone $sqb)->where([
+						'finance_office_status'=>$fo_approved_status->id
+					])->count();
+				}
+
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
 				$tmp['agent_name']=@$row->agent_company->name;
@@ -509,6 +516,7 @@ class AjaxController extends Controller{
 				$tmp['total_io_approved'] = (int) $total_io_approved;
 				$tmp['total_dispute'] = (int) $total_dispute;
 				$tmp['total_fo_approved'] = (int) $total_fo_approved;
+				$tmp['total_cl_approved'] = (int) $total_cl_approved;
 	            array_push($result, $tmp);
 
 	        }
@@ -1843,12 +1851,16 @@ class AjaxController extends Controller{
 	        $total_io_status = (clone $qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
 	        $total_fo_status = (clone $qb)->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
 	        $total_cl_status = (clone $qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
+	        $total_in_status = (clone $qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNotNull('cl_status')->count();
+	        $total_ir_status = (clone $qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNull('ir_status')->count();
 
 	        return res_msg('data count list', 200, [
 				'total_list_data' => $total_list_data,
 				'total_io_status' => $total_io_status,
 				'total_fo_status' => $total_fo_status,
-				'total_cl_status' => $total_cl_status
+				'total_cl_status' => $total_cl_status,
+				'total_in_status' => $total_in_status,
+				'total_ir_status' => $total_ir_status,
 			]);
 
 		} else if ($name == "get_disputed_agent_student_list") {

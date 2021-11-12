@@ -173,7 +173,7 @@
                                           <span v-html="item.funding_source"></span>
                                         </small>
                                         <small class="text-truncate align-middle cursor-pointer">
-                                            <span class="badge badge-pill badge-light-primary">
+                                            <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
                                                 {{ item.uni_ref_no }}
                                                 <i v-show="item.duplicate_exists" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Duplicate Uni Ref Exists'"></i>
                                             </span>                                       

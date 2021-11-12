@@ -52,6 +52,8 @@
                         <small @click="getIoStatusListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + total_io_status"></small>
                         <small @click="getFoStatusListData()" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + total_fo_status"></small>
                         <small @click="getClStatusListData()" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
+                        <!-- <small @click="getInStatusListData()" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IN - ' + total_in_status"></small>
+                        <small @click="getIrStatusListData()" class="cursor-pointer badge badge-pill badge-light text-primary mr-1" v-html="'IR - ' + total_ir_status"></small> -->
                     </div>
                     <div class="col-md-6  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -217,20 +219,22 @@
                                 </td>
 
                                 <td class="total-students">
-                                    <span v-html="item.student_total" class="badge badge-light-secondary"></span><br>
+                                    <span v-html="item.student_total" class="badge badge-light-secondary"></span>
 
-                                    <div class="d-inline mr-1" v-if="item.total_io_approved">
-                                        <strong class="mr-25 text-success" v-html="item.total_io_approved"></strong>
-                                        <small class="text-success">IO Approved</small>
+                                    <div class="d-inline" v-if="item.total_io_approved">
+                                        <strong class="ml-50 text-uclan" v-html="'IO - ' + item.total_io_approved"></strong>
+                                        <!-- <small class="text-success">IO Approved</small> -->
                                     </div>
-                                    <div class="d-inline mr-1" v-if="item.total_fo_approved">
-                                        <strong class="mr-25 text-info" v-html="item.total_fo_approved"></strong>
-                                        <small class="text-info">FO Approved</small>
+                                    <div class="d-inline" v-if="item.total_fo_approved">
+                                        <strong class="ml-50 text-info" v-html="'FO - ' + item.total_fo_approved"></strong>
                                     </div>
-                                    <div class="d-inline mr-1" v-if="item.total_dispute">
+                                    <div class="d-inline" v-if="item.total_cl_approved">
+                                        <strong class="ml-50 text-success" v-html="'CL - ' + item.total_cl_approved"></strong>
+                                    </div>
+                                    <!-- <div class="d-inline mr-1" v-if="item.total_dispute">
                                         <strong class="mr-25 text-danger" v-html="item.total_dispute"></strong>
                                         <small class="text-danger">Dispute</small>
-                                    </div>
+                                    </div> -->
                                 </td>
 
                                 <!-- <td class="text-center auto-verified">
@@ -261,6 +265,12 @@
                                     </div>
                                     <div v-on:click="gotoAgentWiseStudentListPageClTab(item)" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'CL'"></b>
+                                    </div>
+                                    <div class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
+                                        <b class="avatar-content" v-html="'IN'"></b>
+                                    </div>
+                                    <div class="b-avatar badge badge-light text-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.cl_status != null && item.in_status != null">
+                                        <b class="avatar-content" v-html="'IR'"></b>
                                     </div>
                                     <!-- <div class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
                                         <b class="avatar-content" v-html="'IR'"></b>
@@ -722,6 +732,32 @@ export default{
                     per_page: this.pagination.perPage, 
                     intake_id: intake_id,
                     cl_status: 'data',
+                })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
+                this.listData = res.data
+                this.paginationData(res)
+                this.gen_download_url();
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getInStatusListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var intake_id = this.hash_id(this.$route.params.id, false)[0]
+
+            try {
+                const params = Object.assign({}, this.search, 
+                { 
+                    page: this.pagination.currentPage, 
+                    per_page: this.pagination.perPage, 
+                    intake_id: intake_id,
+                    in_status: 'data',
                 })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
