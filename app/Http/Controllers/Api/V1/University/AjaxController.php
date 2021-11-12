@@ -4423,6 +4423,8 @@ class AjaxController extends Controller{
 					'intake_month', $item['intake_year']
 				)->get();
 
+				$agent_tagged_status=get_status('agent_tagged_status_dispute');
+
 				foreach($duplicate_agent_students as $agent_student){
 
 					\DB::table('as_duplicate_entries')->insert([
@@ -4442,12 +4444,14 @@ class AjaxController extends Controller{
 
 					$student_info->update([
 						'duplicate_exists'=>1,
-						'dispute_status'=>1
+						'dispute_status'=>1,
+						'agent_tagged_status'=>$agent_tagged_status->id
 					]);
 
 					$agent_student->update([
 						'duplicate_exists'=>1,
-						'dispute_status'=>1
+						'dispute_status'=>1,
+						'agent_tagged_status'=>$agent_tagged_status->id
 					]);
 
 				}
