@@ -377,7 +377,11 @@ class AjaxController extends Controller{
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-	        $qb=model('AgentStudentList')::with('agent_company', 'agent_company.account_manager')->where(
+	        $qb=model('AgentStudentList')::with(
+				'agent_company', 
+				'agent_company.country', 
+				'agent_company.account_manager'
+				)->where(
 	            'intake_id', $intake->id
 	        )->orderBy(
 	            'id', 'DESC'
@@ -459,6 +463,12 @@ class AjaxController extends Controller{
 
 	        foreach($qbd as $row){
 
+				$agent_country_code=NULL;
+
+				if(cn($row, 'agent_company.country.iso_3166_2', NULL)){
+					$agent_country_code = $row->agent_company->country->iso_3166_2;
+				}
+				
 				$sqb=model('AgentStudent')::where([
 					'intake_id'=>$intake->id,
 					'agent_company_id'=>$row->agent_company_id,
@@ -503,6 +513,7 @@ class AjaxController extends Controller{
 				$tmp['student_img']=default_avatar();
 				$tmp['agent_name']=@$row->agent_company->name;
 				$tmp['agent_code']=@$row->agent_company->agent_code;
+				$tmp['agent_flag_url'] = flag_url($agent_country_code);
 				$tmp['list_id']=$row->id;
 				$tmp['list_code']=$row->list_code;
 				$tmp['submission_date']= empty($students->created_at)?NULL:$students->created_at;
@@ -1136,6 +1147,39 @@ class AjaxController extends Controller{
 	            'id', 'DESC'
 	        );
 
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
@@ -1262,6 +1306,39 @@ class AjaxController extends Controller{
 				])->orderBy(
 					'id', 'DESC'
 				);
+				
+				if ($req->country_id) {
+					$qb->where('country_id', $req->country_id);
+				}
+
+				if ($req->intake_id) {
+					$qb->where('intake_id', $req->intake_id);
+				}
+
+				if ($req->course_level_id) {
+					$qb->where('course_level_id', $req->course_level_id);
+				}
+
+				if ($req->submission_status_id) {
+					$qb->where('submission_status_id', $req->submission_status_id);
+				}
+
+				if ($req->uni_ref_no) {
+					$qb->where('uni_ref_no', $req->uni_ref_no);
+				}
+
+				if ($req->funding_source) {
+					$qb->where('funding_source', $req->funding_source);
+				}
+
+				if ($req->first_name) {
+					$qb->where('first_name', 'like', "{$req->first_name}%")
+						->orwhere('last_name', 'like', "{$req->first_name}%");
+				}
+
+				if ($req->last_name) {
+					$qb->where('last_name', 'like', "{$req->last_name}%");
+				}
 
 				$total_row=(clone $qb)->count();
 				$qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1396,6 +1473,39 @@ class AjaxController extends Controller{
 				])->orderBy(
 					'id', 'DESC'
 				);
+
+				if ($req->country_id) {
+					$qb->where('country_id', $req->country_id);
+				}
+	
+				if ($req->intake_id) {
+					$qb->where('intake_id', $req->intake_id);
+				}
+	
+				if ($req->course_level_id) {
+					$qb->where('course_level_id', $req->course_level_id);
+				}
+	
+				if ($req->submission_status_id) {
+					$qb->where('submission_status_id', $req->submission_status_id);
+				}
+	
+				if ($req->uni_ref_no) {
+					$qb->where('uni_ref_no', $req->uni_ref_no);
+				}
+	
+				if ($req->funding_source) {
+					$qb->where('funding_source', $req->funding_source);
+				}
+	
+				if ($req->first_name) {
+					$qb->where('first_name', 'like', "{$req->first_name}%")
+						->orwhere('last_name', 'like', "{$req->first_name}%");
+				}
+	
+				if ($req->last_name) {
+					$qb->where('last_name', 'like', "{$req->last_name}%");
+				}
 	
 				$total_row=(clone $qb)->count();
 				$qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1841,7 +1951,11 @@ class AjaxController extends Controller{
 
 			$as_status_submitted = get_status('as_submission_submitted');
 
-			$dispute_uni_ref = model('AsDuplicateEntry')::where('uni_id', $auth_uni->id)->select('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')->groupBy('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')->get();
+			$dispute_uni_ref = model('AsDuplicateEntry')::where('uni_id', $auth_uni->id)
+								->select('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at',)
+								->groupBy('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')
+								->get();
+
 			$studentList = [];
 
 			$agent_company = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
@@ -1903,6 +2017,54 @@ class AjaxController extends Controller{
 						$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
 					}
 				}
+	
+				if ($req->start_date) {
+					$date_range = explode('to', $req->start_date);
+	
+					$intake = model('UniversityIntake')::whereBetween(
+						'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+					)->first();
+	
+					if ($intake) {
+						$query->where('intake_id', $intake->id);
+					} else {
+						$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+					}
+				}
+				
+	
+				if ($req->intake_month && $req->intake_year) {
+	
+					$intake = model('UniversityIntake')::whereMonth('start_date', $req->intake_month)
+														->whereYear('start_date', $req->intake_year)
+														->first();
+					
+	
+					if ($intake) {
+						$query->where('intake_id', $intake->id);
+					} else {
+						$query->where('intake_month', $req->intake_year);
+					}
+				} else if ($req->intake_month) {
+	
+					$intake = model('UniversityIntake')::whereMonth('start_date', $req->intake_month)->first();
+	
+					if ($intake) {
+						$query->where('intake_id', $intake->id);
+					} else {
+						$query->where('intake_month', $req->intake_month);
+					}
+				} else if ($req->intake_year) {
+	
+					$intake = model('UniversityIntake')::whereYear('start_date', '=', $req->intake_year)->first();
+					// info($intake);
+					if ($intake) {
+						$query->where('intake_id', $intake->id);
+					} else {
+						$query->where('intake_month', $req->intake_year);
+					}
+					// info($query);
+				}
 
 
 			foreach($dispute_uni_ref as $uni_ref) {
@@ -1913,6 +2075,10 @@ class AjaxController extends Controller{
 				$studentIds = $studentIds->merge($data->pluck('duplicate_as_id'))->unique();
 				
 				$agentStudents = (clone $query)->whereIn('id', $studentIds)->get();
+
+				$duplicateData = model('AsDuplicateEntry')::with('resolved_by')->where(
+					'uni_ref_no', $uni_ref->uni_ref_no
+				)->first();
 
 				foreach ($agentStudents as $student_item) {
 
@@ -1940,6 +2106,7 @@ class AjaxController extends Controller{
 				array_push($studentList, [
 					'uni_ref_no' => $uni_ref->uni_ref_no,
 					'resolved_as_id' => $uni_ref->resolved_as_id,
+					'resolved_by' => $duplicateData->resolved_by,
 					'dispute_resolved_at' => $uni_ref->dispute_resolved_at,
 					'agent_students' => $agentStudents,
 				]);

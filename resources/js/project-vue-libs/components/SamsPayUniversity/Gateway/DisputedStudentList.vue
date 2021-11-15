@@ -49,13 +49,23 @@
                 </div>
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
+                    <!-- <div class="col-md-3">
                         <flat-pickr
                         id="edit_end_date"
                         v-model="search.start_date"
                         :config="configs.flatpickr2"
                         class="form-control"
                         placeholder="Select start date"/>
+                    </div> -->
+                    <div class="col-md-3">
+                        <div class="form-row">
+                            <div class="col-6 form-group">
+                                <treeselect v-model="search.intake_month" :options="monthList" placeholder="Select Month" id="intake_month" autocomplete="off"/>
+                            </div>
+                            <div class="col-6 form-group">
+                                <treeselect v-model="search.intake_year" :options="yearList" placeholder="Select Year" id="intake_year" autocomplete="off"/>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-2">
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner Code">
@@ -107,7 +117,7 @@
                                         <td v-if="index2 == 0" :rowspan="student_item.agent_students.length" class="border">
                                             <small class="badge badge-pill badge-light-primary" v-html="student_item.uni_ref_no"></small>
                                         </td>
-                                        <td class="px-1" :key="'item' + index2">
+                                        <td class="px-1" :key="'item1' + index2">
                                             <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
                                                 <!-- <div class="avatar-wrapper">
                                                     <div class="avatar mr-1">
@@ -145,7 +155,7 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="px-1"  :key="'item' + index2">
+                                        <td class="px-1"  :key="'item2' + index2">
                                             <div class="d-flex justify-content-left align-items-center cursor-pointer">
                                                 <!-- <div class="avatar-wrapper">
                                                     <div class="avatar mr-1">
@@ -180,7 +190,7 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="px-1" :key="'item' + index2">
+                                        <td class="px-1" :key="'item3' + index2">
                                             <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                                 <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                             </span>
@@ -191,26 +201,33 @@
                                                 <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                             </small>
                                         </td>
-                                        <td class="px-1" :key="'item' + index2"> 
+                                        <td class="px-1" :key="'item4' + index2"> 
                                             <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                             <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
                                             <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
                                         </td>     
-                                        <td class="text-center"  :key="'item' + index2">
+                                        <td class="text-center"  :key="'item5' + index2">
                                             <span v-html="dMonth(item.start_date)"></span>
                                         </td>
-                                        <td class="text-center" :key="'item' + index2">
+                                        <td class="text-center" :key="'item6' + index2">
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
                                         </td>
-                                        <td class="text-center" :key="'item' + index2">
+                                        <td class="text-center" :key="'item7' + index2">
                                             <i class="fa fa-list-ul mr-25" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
                                             <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                         </td>
-                                        <td class="text-center" :key="'item' + index2">
+                                        <td class="text-center" :key="'item8' + index2">
                                             <button v-if="!student_item.dispute_resolved_at" @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
                                             <div v-else>
                                                 <span v-if="item.id == student_item.resolved_as_id" class="badge badge-light-success">Dispute Resolved</span><br>
-                                                <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
+                                                <div class="d-flex justify-content-left align-items-center mt-25">
+                                                    <div class="avatar-wrapper align-center"  v-if="item.id == student_item.resolved_as_id && student_item.resolved_by">
+                                                        <div class="avatar bg-light-primary mr-50">
+                                                            <small class="avatar-content" v-html="avatarText(student_item.resolved_by.name)" v-tooltip="student_item.resolved_by.name"></small>
+                                                        </div>
+                                                    </div>
+                                                    <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
+                                                </div>
                                                 <span v-if="item.id != student_item.resolved_as_id" class="badge badge-light-danger">Rejected</span><br>
                                             </div>
                                         </td>
@@ -255,7 +272,7 @@ import feather from 'feather-icons';
 // import { BPagination, BFormCheckbox, BCard, BRow, BCol } from 'bootstrap-vue'
 // import { BDropdown, BDropdownItem } from 'bootstrap-vue'
 import Treeselect from '@riophae/vue-treeselect';
-import flatPickr from 'vue-flatpickr-component';
+// import flatPickr from 'vue-flatpickr-component';
 // import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
@@ -275,7 +292,7 @@ export default{
         // BCard, BRow, BCol,
         // BDropdown, BDropdownItem,
         Treeselect, 
-        flatPickr,
+        // flatPickr,
         // MoreVerticalIcon
         // EditIcon,
         // MinusSquareIcon
@@ -317,6 +334,8 @@ export default{
                 last_name: '',
                 agent_code: '',
                 start_date: '',
+                intake_month: null,
+                intake_year: null,
                 submission_status_id: null,
                 intake_id: null,
                 list_id: null,
@@ -353,6 +372,8 @@ export default{
             courseLevelList: [],
             courseTitleList: [],
             intakeList: [],
+            monthList: [],
+            yearList: [],
             info: {
                 download_url:'#',
             },
@@ -753,11 +774,11 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_course_level_with_uni_course_list'));
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_course_level_list'));
                 this.courseLevelList = res.data.list.map(item => {
                     return {
-                        id: item.id,
-                        label: item.name
+                        id: item.course_level.id,
+                        label: item.course_level.name
                     }
                 });
                 this.courseTitleList = res.data.list.map(item => {
@@ -890,6 +911,22 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getMonthYearData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/mulitiple_uni_agent_student_import_init_data');
+
+            try{
+                var res=await jq.get(url);
+                this.monthList = res.data.months;
+                this.yearList = res.data.years;
+
+            } catch (err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
     },
     computed: {
         store_countries: function(){
@@ -934,6 +971,7 @@ export default{
         this.getCourseLevelList()
         // this.getStatusList()
         this.getIntakeList()
+        this.getMonthYearData()
         feather.replace();
     }
 }

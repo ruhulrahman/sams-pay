@@ -73,21 +73,66 @@
 
             </div>
             <div class="col-md-5 d-flex">
-                <div class="col-md-12">
+                <div class="col-md-9">
                     <button type="button" class="btn btn-primary waves-effect"><i data-feather='download'></i> Download</button>
                     <button v-if="agentListInfo.fo_status == null && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
                         <span>Send Back To I.O.</span>
                     </button>
-                    <button v-show="completeButtonShow" :disabled="disabled" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
+                    <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
                         <i data-feather="send"></i>
                         <span v-if="disabled == true"> Completed</span>
                         <span v-else> Send List to C.L</span>
                     </button>
+                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success ml-1">
+                        Completed
+                        <i class="fa fa-check ml-1 text-success" v-tooltip="'Signed Up'"></i>
+                    </span>
                     <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
                     <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
-                </div> 
+                </div>
+                <div class="col-md-3">
+                    <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                </div>
             </div> 
         </div>
+
+        <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+            <div class="col-md-2">
+                <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
+            </div>
+            <div class="col-md-2">
+                <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
+            </div>
+            <div class="col-md-2">
+                <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
+            </div>
+            <div class="col-md-2">
+                <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+            </div>
+            <div class="col-md-2">
+                <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
+            </div>
+            <div class="col-md-2">
+                <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
+            </div>
+        </div>
+        <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3">
+                <div class="form-row">
+                    <div class="col">
+                        <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                    </div>                            
+                    <div class="col">
+                        <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
+                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-datatable table-responsive pt-0">
                 <div class="form-row" style="margin-top: 15px;">
@@ -450,6 +495,7 @@ export default{
                 show_edit_modal_form: false,
                 show_modal_agent_student_list_activity_log: false,
                 show_modal_agent_student_activity_log: false,
+                show_filter: false,
             },
             reviewButtonShow: false,
             disabled: false,
@@ -491,10 +537,36 @@ export default{
                     mode: "range"
                 }        
             },
-            countryList: []
+            countryList: [],
+            search: {
+                course_level_id: null,
+                country_id: null,
+                uni_ref_no: '',
+                first_name: '',
+                last_name: '',
+                start_date: '',
+                submission_status_id: null,
+                funding_source: null,
+                intake_id: null,
+                list_id: null,
+            },
         };
     },
     methods:{
+        ClearSearchData () {
+            this.search.course_level_id = null
+            this.search.country_id = null
+            this.search.uni_ref_no = ''
+            this.search.first_name = ''
+            this.search.last_name = ''
+            this.search.start_date = ''
+            this.search.submission_status_id = null
+            this.search.funding_source = null
+            this.search.intake_id = null
+        },
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
         open_agent_student_list_activity_log: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -798,7 +870,7 @@ export default{
 
             try {
                 // console.log('list_id', list_id)
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
+                const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
                 if (res.data) {

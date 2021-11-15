@@ -137,10 +137,10 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
+                                <th class="px-1">#</th>
                                 <th class="px-1">
                                     <span v-tooltip="'Account Manager'">AM</span>
                                 </th>
-                                <th class="px-1">SL</th>
                                 <th>List Ref</th>
                                 <th>Business Name &#38; Banner ID</th>
                                 <!-- <th>Total Students</th> -->
@@ -162,6 +162,7 @@
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
+                                <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="account-manager px-1">
                                     <div v-if="item.agent_company">
                                         <div v-if="item.agent_company.account_manager">
@@ -187,7 +188,6 @@
                                         </router-link>
                                     </div>
                                 </td>
-                                <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="list-ref">
                                     <div class="d-flex">
                                         <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
@@ -196,25 +196,27 @@
                                     </div>
                                 </td>
                                 <td class="business-name-and-banner-id">
-
-                                    <span class="d-block" v-html="item.agent_name"></span>
-                                    <span v-html="item.agent_code"></span>
-
-                                    <!-- <div class="d-flex justify-content-left align-items-center"  @click="gotoAgentWiseStudentListPage(item)">
+                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
+                                        <!-- <div class="avatar-wrapper">
+                                            <div class="avatar mr-1">
+                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                            </div>
+                                        </div> -->
                                         <div class="avatar-wrapper">
-                                            <b-avatar variant="primary" :text="avatarText(item.agent_name)"></b-avatar>
+                                            <div class="avatar  mr-1" v-tooltip="item.agent_company.country.name">
+                                                <img :src="item.agent_flag_url" alt="Avatar" height="32" width="32">
+                                            </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a class="user_name text-truncate">
-                                                <span class="font-weight-bold" v-html="item.agent_name"></span>
-                                            </a>
-                                            <small class="emp_post text-muted">
-                                                <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
-                                                <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
-                                                <span style="font-size: 13px" title="Submitted date" v-if="item.submission_date"  v-html="dDate(item.submission_date)"></span>
+                                            <div class="text-dark">
+                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_name">
+                                            </span>
+                                            </div>
+                                            <small class="text-truncate align-middle cursor-pointer">
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.agent_code"></small>
                                             </small>
                                         </div>
-                                    </div> -->
+                                    </div>
                                     
                                 </td>
 
