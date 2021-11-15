@@ -84,9 +84,9 @@
                 <div class="col-md-9">
                     <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
                     <button v-if="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_finance_office()">
-                        <i v-if="disabled != true" data-feather="send"></i>
+                        <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                         <!-- <span v-if="disabled == true"> Completed</span> -->
-                        <span  v-if="disabled != true"> Send List to Finance Office</span>
+                        <span> Send List to Finance Office</span>
                     </button>
                     <span  v-if="disabled == true" class="badge badge-pill badge-light-success ml-1">
                         Completed

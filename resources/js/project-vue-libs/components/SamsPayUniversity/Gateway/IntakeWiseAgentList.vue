@@ -224,7 +224,7 @@
                                     <span v-html="item.student_total" class="badge badge-light-secondary"></span>
 
                                     <div class="d-inline" v-if="item.total_io_approved">
-                                        <strong class="ml-50 text-uclan" v-html="'IO - ' + item.total_io_approved"></strong>
+                                        <strong class="ml-50 text-uclan-b" v-html="'IO - ' + item.total_io_approved"></strong>
                                         <!-- <small class="text-success">IO Approved</small> -->
                                     </div>
                                     <div class="d-inline" v-if="item.total_fo_approved">

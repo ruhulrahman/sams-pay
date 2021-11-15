@@ -83,7 +83,7 @@
                         <span>Send Back To I.O.</span>
                     </button>
                     <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
-                        <i data-feather="send"></i>
+                        <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                         <span v-if="disabled == true"> Completed</span>
                         <span v-else> Send List to C.L</span>
                     </button>
