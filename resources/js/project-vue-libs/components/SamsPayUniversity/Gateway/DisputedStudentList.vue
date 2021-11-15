@@ -217,19 +217,22 @@
                                             <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                         </td>
                                         <td class="text-center" :key="'item8' + index2">
-                                            <button v-if="!student_item.dispute_resolved_at" @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
-                                            <div v-else>
-                                                <span v-if="item.id == student_item.resolved_as_id" class="badge badge-light-success">Dispute Resolved</span><br>
-                                                <div class="d-flex justify-content-left align-items-center mt-25">
-                                                    <div class="avatar-wrapper align-center"  v-if="item.id == student_item.resolved_as_id && student_item.resolved_by">
-                                                        <div class="avatar bg-light-primary mr-50">
-                                                            <small class="avatar-content" v-html="avatarText(student_item.resolved_by.name)" v-tooltip="student_item.resolved_by.name"></small>
+                                            <div v-if="student_item.dispute_resolved_at">
+                                                <div class="solve" v-if="item.id == student_item.resolved_as_id" >
+                                                    <span class="badge badge-light-success">Dispute Resolved</span><br>
+                                                    <div v-if="student_item.resolved_by" class="d-flex justify-content-left align-items-center mt-25">
+                                                        <div class="avatar-wrapper align-center">
+                                                            <div class="avatar bg-light-primary mr-50">
+                                                                <small class="avatar-content dispute_avater" v-html="avatarText(student_item.resolved_by.name)" v-tooltip="student_item.resolved_by.name"></small>
+                                                            </div>
                                                         </div>
+                                                        <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
                                                     </div>
-                                                    <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
                                                 </div>
-                                                <span v-if="item.id != student_item.resolved_as_id" class="badge badge-light-danger">Rejected</span><br>
+                                                <span v-else class="badge badge-light-danger">Rejected</span><br>
                                             </div>
+                                            
+                                            <button v-else @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
                                         </td>
                                     </tr>
                                 </template>
@@ -991,5 +994,11 @@ export default{
     }
     .btn-sm, .btn-group-sm > .btn {
         padding: 0.486rem .7rem !important; 
+    }
+    .dispute_avater {
+        width: 25px !important;
+        height: 25px !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
     }
 </style>
