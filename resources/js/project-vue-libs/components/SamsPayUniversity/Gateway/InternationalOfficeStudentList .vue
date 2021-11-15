@@ -398,7 +398,7 @@
                             </div>
                         </div>
                     </b-tab>
-                    <b-tab title="COMMS">
+                    <!-- <b-tab title="COMMS">
                         <div class="row">
                             <div class="col-6">
                                 <div class="form-group row">
@@ -461,7 +461,7 @@
                                 </div>
                             </div>
                         </div>
-                    </b-tab>
+                    </b-tab> -->
                 </b-tabs>
             </div>
         </div>
