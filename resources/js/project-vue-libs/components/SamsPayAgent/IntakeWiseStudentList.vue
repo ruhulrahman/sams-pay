@@ -79,18 +79,18 @@
                         </div>
                         <div class="bs-stepper-content">
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
-                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></submitted-unsubmitted-student-list>
+                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :list_info="agentStudentListItem"></submitted-unsubmitted-student-list>
                             </div>
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <submitted-student-list ref="submitted_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></submitted-student-list>
+                                <submitted-student-list ref="submitted_list" :list_info="agentStudentListItem"></submitted-student-list>
                             </div>
 
                             <div id="confirmed" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <confirmed-student-list ref="confirmed_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></confirmed-student-list>
+                                <confirmed-student-list ref="confirmed_list" :list_info="agentStudentListItem"></confirmed-student-list>
                             </div>
 
                             <div id="disputed" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <disputed-student-list ref="disputed_list" :list_info="agentStudentListItem" :userTreeselect="userTreeselectList"></disputed-student-list>
+                                <disputed-student-list ref="disputed_list" :list_info="agentStudentListItem"></disputed-student-list>
                             </div>
 
                         </div>
@@ -202,24 +202,6 @@ export default{
             }
 
         },
-        getUniversityUsers: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_users_by_institute'));
-                
-                this.userTreeselectList = res.data.list.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name,
-                    }
-                })
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
     },
     computed: {
     },
@@ -249,7 +231,6 @@ export default{
         feather.replace();
         this.getAgentStudentListCodeByListId()
         this.get_count_student_by_statuses();
-        this.getUniversityUsers();
     }
 }
 </script>
