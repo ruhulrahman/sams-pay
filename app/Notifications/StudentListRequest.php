@@ -10,10 +10,10 @@ use Illuminate\Notifications\Notification;
 class StudentListRequest extends Notification{
 
     use Queueable;
-    protected $request;
+    protected $list_req;
 
-    public function __construct($request){
-        $this->request=$request;
+    public function __construct($list_req){
+        $this->list_req=$list_req;
     }
 
     public function via($notifiable){
@@ -32,13 +32,13 @@ class StudentListRequest extends Notification{
     public function toArray($notifiable){
 
         return [
-            'subject'=>'Communication message',
-            'model'=>get_class($this->request),
-            'model_id'=>$this->request->id,
+            'subject'=>cn($this->list_req, 'agent_student_list.list_code', 'Communication'),
+            'model'=>get_class($this->list_req),
+            'model_id'=>$this->list_req->id,
             'url'=>NULL,
-            'msg'=>$this->request->message,
-            'creator'=>cn($this->request, 'added_by.name', 'N/A'),
-            'created_at'=>$this->request->created_at
+            'msg'=>$this->list_req->message,
+            'creator'=>cn($this->list_req, 'added_by.name', 'N/A'),
+            'created_at'=>$this->list_req->created_at
         ];
 
     }
