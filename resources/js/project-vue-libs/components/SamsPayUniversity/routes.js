@@ -41,162 +41,162 @@ import AccessRoles from './Settings/AccessRoles.vue';
 import AsListReq from './Gateway/AsListReq.vue';
 
 export default [
-    { 
-      path: '/',
-      redirect: '/login' 
-    },
-    {
-      path: '/login',
-      component: Login,
-      name: 'Login'
-    },{
-      path: '/dashboard',
-      component: Dashboard
-    },{
-      path: '/agency-list',
-      component: AgencyList,
-      name: 'AgencyList'
-    },{
-      path: '/add-new-agent',
-      component: AddNewAgent,
-      name: 'AddNewAgent'
-    },{
-      path: '/add-new-multiple-agent',
-      component: AddNewMultipleAgent,
-      name: 'AddNewMultipleAgent'
-    },{
-      path: '/settings/region-list',
-      component: RegionList,
-      name: 'RegionList'
-    },{
-      path: '/settings/regional-supervisor-list',
-      component: RegionalSupervisor,
-      name: 'RegionalSupervisor'
-    },{
-      path: '/settings/intake',
-      component: Intake,
-      name: 'Intake'
-    },{
-      path: '/settings/course-level',
-      component: CourseLevel,
-      name: 'CourseLevel'
-    },{
-      path: '/settings/intake-status',
-      component: IntakeStatus,
-      name: 'IntakeStatus'
-    },{
-      path: '/settings/invoice-status',
-      component: InvoiceStatus,
-      name: 'InvoiceStatus'
-    },{
-      path: '/settings/student-status',
-      component: StudentStatus,
-      name: 'StudentStatus'
-    },{
-      path: '/settings/agent-status',
-      component: AgentStatus,
-      name: 'AgentStatus'
-    },{
-      path: '/gateway/all-application',
-      component: AllApplication,
-      name: 'AllApplication'
-    },{
-      path: '/gateway/intake-wise-agent-list/:id',
-      component: IntakeWiseAgentList,
-      name: 'IntakeWiseAgentList'
-    },{
-      path: '/gateway/agent-wise-student-list/:id/:intake_id/:active_tab?',
-      component: AgentWiseStudentList,
-      name: 'AgentWiseStudentList'
-    },{
-      path: '/gateway/bulk-verfication-upload/:id',
-      component: BulkVerficationUpload,
-      name: 'BulkVerficationUpload'
-    },{
-      path: '/gateway/bulk-verfication-list',
-      component: BulkVerficationList,
-      name: 'BulkVerficationList'
-    },{
-      path: '/settings/statuses',
-      component: SettingsStatuses,
-      name: 'SettingsStatuses'
-    },{
-      path: '/settings/commission',
-      component: Commission,
-      name: 'Commission'
-    },{
-      path: '/settings/email-settings',
-      component: EmailSettings,
-      name: 'EmailSettings'
-    },
-    {
-      path: '/settings/university-profile',
-      component: UniversityProfile,
-      name: 'UniversityProfile'
-    },
-    {
-      path: '/signup',
-      component: UniversitySignup,
-      name: 'UniversitySignup'
-    },
-    // {
-    //   path: '/agency-wise-bulk-students/:id',
-    //   component: AgencyWiseBulkStudent,
-    //   name: 'AgencyWiseBulkStudent'
-    // },
-    {
-      path: '/forgot-password',
-      component: ForgotPassword,
-      name: 'ForgotPassword'
-    },
-    {
-      path: '/reset-password/:password_reset_token',
-      component: ResetPassword,
-      name: 'ResetPassword'
-    },
-    {
-      path: '/settings/agent-account-managers',
-      component: AgentAccountManagers,
-      name: 'AgentAccountManagers'
-    },
-    {
-      path: '/reset-password',
-      component: PasswordResetAfterLogin,
-      name: 'PasswordResetAfterLogin'
-    },
-    {
-      path: '/settings/user-role',
-      component: UserRole,
-      name: 'UserRole'
-    },
-    {
-      path: '/settings/permits',
-      component: Permits,
-      name: 'Permits'
-    },
-    {
-      path: '/settings/add-edit-role/:id?',
-      component: AddEditRole,
-      name: 'AddEditRole'
-    },
-    {
-      path: '/settings/access-roles',
-      component: AccessRoles,
-      name: 'AccessRoles'
-    },
-    {
-      path: '/gateway/import-agent-multiple-student/:intake_id',
-      component: AddAgentMultipleStudent,
-      name: 'AddAgentMultipleStudent'
-    },
-    {
-      path: '/gateway/communications',
-      component: AsListReq,
-      name: 'AsListReq'
-    },
-    {
-      path: '/gateway/dispute-list',
-      component: DisputedStudentList,
-      name: 'DisputedStudentList'
-    }
+  { 
+    path: '/',
+    redirect: '/login' 
+  },
+  {
+    path: '/login',
+    component: Login,
+    name: 'Login'
+  },{
+    path: '/dashboard',
+    component: Dashboard
+  },{
+    path: '/agency-list',
+    component: AgencyList,
+    name: 'AgencyList'
+  },{
+    path: '/add-new-agent',
+    component: AddNewAgent,
+    name: 'AddNewAgent'
+  },{
+    path: '/add-new-multiple-agent',
+    component: AddNewMultipleAgent,
+    name: 'AddNewMultipleAgent'
+  },{
+    path: '/settings/region-list',
+    component: RegionList,
+    name: 'RegionList'
+  },{
+    path: '/settings/regional-supervisor-list',
+    component: RegionalSupervisor,
+    name: 'RegionalSupervisor'
+  },{
+    path: '/settings/intake',
+    component: Intake,
+    name: 'Intake'
+  },{
+    path: '/settings/course-level',
+    component: CourseLevel,
+    name: 'CourseLevel'
+  },{
+    path: '/settings/intake-status',
+    component: IntakeStatus,
+    name: 'IntakeStatus'
+  },{
+    path: '/settings/invoice-status',
+    component: InvoiceStatus,
+    name: 'InvoiceStatus'
+  },{
+    path: '/settings/student-status',
+    component: StudentStatus,
+    name: 'StudentStatus'
+  },{
+    path: '/settings/agent-status',
+    component: AgentStatus,
+    name: 'AgentStatus'
+  },{
+    path: '/gateway/all-application',
+    component: AllApplication,
+    name: 'AllApplication'
+  },{
+    path: '/gateway/intake-wise-agent-list/:id',
+    component: IntakeWiseAgentList,
+    name: 'IntakeWiseAgentList'
+  },{
+    path: '/gateway/agent-wise-student-list/:id/:intake_id/:active_tab?',
+    component: AgentWiseStudentList,
+    name: 'AgentWiseStudentList'
+  },{
+    path: '/gateway/bulk-verfication-upload/:id',
+    component: BulkVerficationUpload,
+    name: 'BulkVerficationUpload'
+  },{
+    path: '/gateway/bulk-verfication-list',
+    component: BulkVerficationList,
+    name: 'BulkVerficationList'
+  },{
+    path: '/settings/statuses',
+    component: SettingsStatuses,
+    name: 'SettingsStatuses'
+  },{
+    path: '/settings/commission',
+    component: Commission,
+    name: 'Commission'
+  },{
+    path: '/settings/email-settings',
+    component: EmailSettings,
+    name: 'EmailSettings'
+  },
+  {
+    path: '/settings/university-profile',
+    component: UniversityProfile,
+    name: 'UniversityProfile'
+  },
+  {
+    path: '/signup',
+    component: UniversitySignup,
+    name: 'UniversitySignup'
+  },
+  // {
+  //   path: '/agency-wise-bulk-students/:id',
+  //   component: AgencyWiseBulkStudent,
+  //   name: 'AgencyWiseBulkStudent'
+  // },
+  {
+    path: '/forgot-password',
+    component: ForgotPassword,
+    name: 'ForgotPassword'
+  },
+  {
+    path: '/reset-password/:password_reset_token',
+    component: ResetPassword,
+    name: 'ResetPassword'
+  },
+  {
+    path: '/settings/agent-account-managers',
+    component: AgentAccountManagers,
+    name: 'AgentAccountManagers'
+  },
+  {
+    path: '/reset-password',
+    component: PasswordResetAfterLogin,
+    name: 'PasswordResetAfterLogin'
+  },
+  {
+    path: '/settings/user-role',
+    component: UserRole,
+    name: 'UserRole'
+  },
+  {
+    path: '/settings/permits',
+    component: Permits,
+    name: 'Permits'
+  },
+  {
+    path: '/settings/add-edit-role/:id?',
+    component: AddEditRole,
+    name: 'AddEditRole'
+  },
+  {
+    path: '/settings/access-roles',
+    component: AccessRoles,
+    name: 'AccessRoles'
+  },
+  {
+    path: '/gateway/import-agent-multiple-student/:intake_id',
+    component: AddAgentMultipleStudent,
+    name: 'AddAgentMultipleStudent'
+  },
+  {
+    path: '/gateway/communications',
+    component: AsListReq,
+    name: 'AsListReq'
+  },
+  {
+    path: '/gateway/dispute-list',
+    component: DisputedStudentList,
+    name: 'DisputedStudentList'
+  }
 ]

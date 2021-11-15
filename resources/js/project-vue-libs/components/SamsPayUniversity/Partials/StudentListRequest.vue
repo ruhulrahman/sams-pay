@@ -276,6 +276,10 @@
                         <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
                     </a>
 
+                    <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                    <i v-else class="fa fa-university mx-25"></i>
+                    <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
+
                     <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
                     <span v-html="row.created_at_date"></span>
                     <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>

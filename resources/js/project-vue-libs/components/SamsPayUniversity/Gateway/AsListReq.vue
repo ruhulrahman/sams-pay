@@ -38,18 +38,23 @@
                 <div class="row">
                     <div class="col">
                         <div class="d-inline mr-1">
-                            <span class="badge badge-pill badge-light-primary">
+                            <span class="badge badge-pill badge-light-primary hand" :class="form.comm_filter.type=='total'?'badge-border':''" v-on:click="activate_badge_filter('total')">
                                 Total - <span v-html="info.list_req_counter.total"></span>
                             </span>
                         </div>
                         <div class="d-inline mr-1">
-                            <span class="badge badge-pill badge-light-success">
+                            <span class="badge badge-pill badge-light-warning hand" :class="form.comm_filter.type=='status_open'?'badge-border':''"  v-on:click="activate_badge_filter('status_open')">
                                 Open - <span v-html="info.list_req_counter.open"></span>
                             </span>
                         </div>
                         <div class="d-inline mr-1">
-                            <span class="badge badge-pill badge-light-danger">
+                            <span class="badge badge-pill badge-light-success hand" :class="form.comm_filter.type=='status_closed'?'badge-border':''" v-on:click="activate_badge_filter('status_closed')">
                                 Closed - <span v-html="info.list_req_counter.closed"></span>
+                            </span>
+                        </div>
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-danger hand" :class="form.comm_filter.type=='type_dispute'?'badge-border':''" v-on:click="activate_badge_filter('type_dispute')">
+                                Dispute - <span v-html="info.list_req_counter.dispute"  ></span>
                             </span>
                         </div>
                     </div>
@@ -252,6 +257,10 @@
                             <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
                         </a>
 
+                        <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                        <i v-else class="fa fa-university mx-25"></i>
+                        <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
+
                         <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
                         <span v-html="row.created_at_date"></span>
                         <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
@@ -367,7 +376,8 @@ export default{
                 list_req_counter:{
                     total: 0,
                     open: 0,
-                    closed: 0
+                    closed: 0,
+                    dispute: 0
                 },
                 active_list_req:{}
             },
@@ -388,7 +398,11 @@ export default{
                     id:'',
                     status:''
                 },
-                attachments:[]
+                attachments:[],
+                comm_filter:{
+                    active: false,
+                    type:''
+                }
             },
             flag:{
                 show_list_req_comments: false,
@@ -420,9 +434,10 @@ export default{
             var ref=this;
             var jq=ref.jq();
             var url=ref.url('api/v1/university/ajax/get_as_list_requests');
-            var qstr={
+            
+            var qstr=Object.assign(ref.form.comm_filter, {
                 page: this.pagination.currentPage
-            }
+            });
 
             try{
                 ref.wait_me('.as-list-req');
@@ -699,6 +714,38 @@ export default{
         },
         remove_attachment: function(index){
             this.remove_row(this.form.attachments, index);
+        },
+        activate_badge_filter: function(
+            type, overwrite=null
+        ){
+
+            var ref=this;
+            var filter_data=ref.form.comm_filter;
+
+            if(overwrite===null){
+
+                
+                //filter_data.active=!filter_data.active;
+
+                filter_data.active=true;
+                filter_data.type=type;
+
+                console.log(ref.form.comm_filter.type);
+
+            }else if(overwrite===true){
+
+                filter_data.active=true;
+                filter_data.type=type;
+
+            }else if(overwrite===false){
+
+                filter_data.active=false;
+                filter_data.type='';
+
+            }
+
+            ref.get_as_list_requests();
+
         }
     },
     computed: {
@@ -739,5 +786,9 @@ export default{
   box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
   /* margin-top: 8px; */
   border-radius: 25px;
+}
+
+.badge-border{
+    border: 2px solid;    
 }
 </style>

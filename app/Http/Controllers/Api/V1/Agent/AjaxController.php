@@ -891,6 +891,8 @@ class AjaxController extends Controller
 				'list_id', $as_list_ids
 			);
 
+			$type_dispute=get_status('as_list_req_dispute');
+
 			return res_msg('Student list request count result', 200, [
 				'list_req_counter'=>[
 					'total'=>(clone $qb)->count(),
@@ -899,6 +901,9 @@ class AjaxController extends Controller
 					])->count(),
 					'closed'=>(clone $qb)->where([
 						'status'=>'Closed'
+					])->count(),
+					'dispute'=>(clone $qb)->where([
+						'req_type_id'=>$type_dispute->id
 					])->count()
 				],
 				'list_req_types'=>get_statuses('as_list_req_types')
@@ -1013,6 +1018,21 @@ class AjaxController extends Controller
 			])->orderBy(
 	            'id', 'DESC'
 	        );
+
+			if($req->type=='status_open'){
+
+				$qb->where('status', 'Open');
+
+			}elseif($req->type=='status_closed'){
+
+				$qb->where('status', 'Closed');
+
+			}elseif($req->type=='type_dispute'){
+
+				$type_dispute=get_status('as_list_req_dispute');
+				$qb->where('req_type_id', $type_dispute->id);
+
+			}
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
