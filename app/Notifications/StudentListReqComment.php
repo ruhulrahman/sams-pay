@@ -32,7 +32,7 @@ class StudentListReqComment extends Notification{
     public function toArray($notifiable){
 
         return [
-            'subject'=>'Communication Reply',
+            'subject'=>cn($this->req_comment, 'student_list_request.agent_student_list.list_code','Communication Reply'),
             'model'=>get_class($this->req_comment),
             'model_id'=>$this->req_comment->id,
             'url'=>NULL,

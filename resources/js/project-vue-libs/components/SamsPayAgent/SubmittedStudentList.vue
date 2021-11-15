@@ -142,8 +142,9 @@
                                 <th style="width:7%;">Start Date</th>
                                 <th style="width:10%;">Course Title</th>
                                 <th style="width:7%;">Tuition fee</th>
-                                <th style="width:7%;">Scholarship</th>
-                                <th style="width:10%;">Source of Income</th>
+                                <th class="py-1" style="width:7%;">Scholarship</th>
+                                <th class="py-1" style="width:10%;">Source of Income</th>
+                                <th class="text-center py-1">Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList.length > 0">
@@ -190,10 +191,10 @@
                                 <td class="text-right">
                                     <small class="d-block" v-html="'£ '+ float2(item.tuition_fee)"></small>
                                 </td>
-                                <td class="text-right">
+                                <td class="text-right py-1">
                                     <small class="d-block" v-html="'£ '+ float2(item.scholarship)"></small>
                                 </td>
-                                <td class="text-center              ">
+                                <td class="text-center py-1">
                                     <small class="d-block" v-html="item.funding_source"></small>
                                 </td>
                                 
@@ -213,6 +214,9 @@
                                         </div>
                                     </div>
                                 </td> -->
+                                <td class="text-center py-1">
+                                    <i aria-hidden="true" class="fa fa-list-ul mr-25" v-tooltip="'Requirements'" v-on:click="open_stu_requirements(item)"></i>
+                                </td>
                             </tr>
                             </template>
                         </tbody>
@@ -239,6 +243,9 @@
                 </div>
             </div>
         </div>
+
+        <student-requirements ref="stu_reqs"/>
+
     </div>
 </template>
 
@@ -256,6 +263,8 @@ import Swal from 'sweetalert2'
 import Hashids from 'hashids';
 import moment from 'moment';
 
+import StudentRequirements from './Partials/StudentRequirements.vue';
+
 export default{
     name: 'SubmittedStudentList',
     props: ['list_info'],
@@ -265,6 +274,7 @@ export default{
         Treeselect,
         SidebarForm,
         flatPickr,
+        StudentRequirements
         // MoreVerticalIcon
         // EditIcon,
         // MinusSquareIcon
@@ -783,6 +793,9 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        open_stu_requirements: function(agent_student){
+            this.$refs.stu_reqs.open_stu_reqs(agent_student);
+        }
     },
     computed: {
         store_countries: function(){
