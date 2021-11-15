@@ -49,11 +49,11 @@
                             <!-- <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span> -->
                         </p>
                         <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + info.total_agents"></small>
-                        <small @click="getIoStatusListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + total_io_status"></small>
-                        <small @click="getFoStatusListData()" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + total_fo_status"></small>
-                        <small @click="getClStatusListData()" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
-                        <!-- <small @click="getInStatusListData()" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IN - ' + total_in_status"></small>
-                        <small @click="getIrStatusListData()" class="cursor-pointer badge badge-pill badge-light text-primary mr-1" v-html="'IR - ' + total_ir_status"></small> -->
+                        <small @click="getStatusWiseListData('io_status')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + total_io_status"></small>
+                        <small @click="getStatusWiseListData('fo_status')" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + total_fo_status"></small>
+                        <small @click="getStatusWiseListData('cl_status')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
+                        <small @click="getStatusWiseListData('in_status')" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IN - ' + total_in_status"></small>
+                        <small @click="getStatusWiseListData('ir_status')" class="cursor-pointer badge badge-pill badge-light text-primary mr-1" v-html="'IR - ' + total_ir_status"></small>
                     </div>
                     <div class="col-md-6  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -137,10 +137,10 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
+                                <th class="px-1">#</th>
                                 <th class="px-1">
                                     <span v-tooltip="'Account Manager'">AM</span>
                                 </th>
-                                <th class="px-1">SL</th>
                                 <th>List Ref</th>
                                 <th>Business Name &#38; Banner ID</th>
                                 <!-- <th>Total Students</th> -->
@@ -162,6 +162,7 @@
                         </thead>
                         <tbody v-if="listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
+                                <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="account-manager px-1">
                                     <div v-if="item.agent_company">
                                         <div v-if="item.agent_company.account_manager">
@@ -187,7 +188,6 @@
                                         </router-link>
                                     </div>
                                 </td>
-                                <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="list-ref">
                                     <div class="d-flex">
                                         <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
@@ -196,25 +196,27 @@
                                     </div>
                                 </td>
                                 <td class="business-name-and-banner-id">
-
-                                    <span class="d-block" v-html="item.agent_name"></span>
-                                    <span v-html="item.agent_code"></span>
-
-                                    <!-- <div class="d-flex justify-content-left align-items-center"  @click="gotoAgentWiseStudentListPage(item)">
+                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
+                                        <!-- <div class="avatar-wrapper">
+                                            <div class="avatar mr-1">
+                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                            </div>
+                                        </div> -->
                                         <div class="avatar-wrapper">
-                                            <b-avatar variant="primary" :text="avatarText(item.agent_name)"></b-avatar>
+                                            <div class="avatar  mr-1" v-tooltip="item.agent_company.country.name">
+                                                <img :src="item.agent_flag_url" alt="Avatar" height="32" width="32">
+                                            </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a class="user_name text-truncate">
-                                                <span class="font-weight-bold" v-html="item.agent_name"></span>
-                                            </a>
-                                            <small class="emp_post text-muted">
-                                                <span class="badge badge-pill badge-light-warning mr-1" style="font-size: 13px" v-html="item.agent_code"></span>
-                                                <span class="badge badge-light-secondary mr-1" style="font-size: 13px" v-html="item.list_code"></span>
-                                                <span style="font-size: 13px" title="Submitted date" v-if="item.submission_date"  v-html="dDate(item.submission_date)"></span>
+                                            <div class="text-dark">
+                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_name">
+                                            </span>
+                                            </div>
+                                            <small class="text-truncate align-middle cursor-pointer">
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.agent_code"></small>
                                             </small>
                                         </div>
-                                    </div> -->
+                                    </div>
                                     
                                 </td>
 
@@ -395,6 +397,8 @@ export default{
             total_io_status: 0,
             total_fo_status: 0,
             total_cl_status: 0,
+            total_in_status: 0,
+            total_ir_status: 0,
             activityItem: {},
             activityLogs: [],
             counterList: [],
@@ -643,6 +647,8 @@ export default{
                         ref.total_io_status = counter_res.data.total_io_status
                         ref.total_fo_status = counter_res.data.total_fo_status
                         ref.total_cl_status = counter_res.data.total_cl_status
+                        ref.total_in_status = counter_res.data.total_in_status
+                        ref.total_ir_status = counter_res.data.total_ir_status
 
                         this.gen_download_url();
                     }catch(err){
@@ -667,7 +673,7 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
-        getIoStatusListData: async function(){
+        getStatusWiseListData: async function(status){
 
             var ref=this;
             var jq=ref.jq();
@@ -679,85 +685,7 @@ export default{
                     page: this.pagination.currentPage, 
                     per_page: this.pagination.perPage, 
                     intake_id: intake_id,
-                    io_status: 'data',
-                })
-                ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
-                this.gen_download_url();
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
-            }
-        },
-        getFoStatusListData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var intake_id = this.hash_id(this.$route.params.id, false)[0]
-
-            try {
-                const params = Object.assign({}, this.search, 
-                { 
-                    page: this.pagination.currentPage, 
-                    per_page: this.pagination.perPage, 
-                    intake_id: intake_id,
-                    fo_status: 'data',
-                })
-                ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
-                this.gen_download_url();
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
-            }
-        },
-        getClStatusListData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var intake_id = this.hash_id(this.$route.params.id, false)[0]
-
-            try {
-                const params = Object.assign({}, this.search, 
-                { 
-                    page: this.pagination.currentPage, 
-                    per_page: this.pagination.perPage, 
-                    intake_id: intake_id,
-                    cl_status: 'data',
-                })
-                ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
-                this.gen_download_url();
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_list_data', 'hide');
-            }
-        },
-        getInStatusListData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var intake_id = this.hash_id(this.$route.params.id, false)[0]
-
-            try {
-                const params = Object.assign({}, this.search, 
-                { 
-                    page: this.pagination.currentPage, 
-                    per_page: this.pagination.perPage, 
-                    intake_id: intake_id,
-                    in_status: 'data',
+                    status: status,
                 })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);

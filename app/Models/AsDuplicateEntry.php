@@ -2,6 +2,7 @@
 
 namespace App\models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class AsDuplicateEntry extends Model
@@ -20,8 +21,11 @@ class AsDuplicateEntry extends Model
       return $this->belongsTo(AgentStudent::class, 'duplicate_as_id');
     }
 
-    
     public function university(){
         return $this->belongsTo(University::class, 'uni_id');
+    }
+
+    public function resolved_by(){
+        return $this->belongsTo(User::class, 'resolved_by_id');
     }
 }

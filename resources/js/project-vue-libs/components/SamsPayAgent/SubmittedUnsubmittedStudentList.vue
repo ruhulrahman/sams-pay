@@ -537,23 +537,6 @@ export default{
                 ref.wait_me('.agency-list-card', 'hide');
             }
         },
-        getRegionList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
-            this.regionList = res.data.regionList.map(item => {
-                return {
-                    id: item.id,
-                    label: item.title
-                }
-            })
-        },
-        getRegionCountryList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
-            this.regionCountryList = res.data.regionCountryList
-        },
         agent_status: function(row){
 
             var ref=this;

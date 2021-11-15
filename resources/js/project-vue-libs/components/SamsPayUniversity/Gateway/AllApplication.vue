@@ -58,8 +58,8 @@
                                 <td class="text-center agent">
                                     <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
                                         <div v-if="index!=1">
-                                            <strong class="d-block" v-show="item.related_agents" v-html="item.related_agents"></strong>
-                                            <span class="text-danger" v-html="random_number()"></span>
+                                            <strong class="d-block" v-show="item.related_agents" v-html="item.related_agents" v-tooltip="item.related_agents + ' Agents Sent List'"></strong>
+                                            <span class="text-danger" v-html="random_number()" v-tooltip="random_number() + ' Agents Have Dispute'"></span>
                                         </div>
                                         <div v-else>
                                             <strong class="d-block">10</strong>  
@@ -72,8 +72,8 @@
                                 <td class="text-center students">
                                     <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
                                         <div v-if="index!=1">
-                                            <strong class="d-block" v-show="item.related_students" v-html="item.related_students"></strong>  
-                                            <span class="text-danger" v-html="random_number()"></span>
+                                            <strong class="d-block" v-show="item.related_students" v-html="item.related_students" v-tooltip="item.related_students + ' Students Received'"></strong>  
+                                            <span class="text-danger" v-html="random_number()"  v-tooltip="random_number() + ' Students Have Dispute'"></span>
                                         </div>
                                         <div v-else>
                                             <strong class="d-block">50</strong>  
@@ -95,10 +95,10 @@
                                 <td class="timeline">
                                     <div v-if="item.intake_status.color != 'danger'">
                                         <div :class="beforeStartCheck(new Date(), new Date(item.start)) == true ? 'font-weight-bolder text-dark' : ''">
-                                            <span class="d-block" v-html="dDate(item.start)"></span>
+                                            <span class="d-block" v-html="dDate(item.start)" v-tooltip="'Intake Start Date'"></span>
                                         </div>
                                         <div :class="withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''">
-                                            <span class="d-block" v-html="dDate(item.deadline)"></span>
+                                            <span class="d-block" v-html="dDate(item.deadline)" v-tooltip="'Intake End Date'"></span>
                                         </div>
                                     </div>
                                     <div v-else class="ml-3">

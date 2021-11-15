@@ -605,23 +605,6 @@ export default{
                 ref.wait_me('.agency-list-card', 'hide');
             }
         },
-        getRegionList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_dropdown_list'));
-            this.regionList = res.data.regionList.map(item => {
-                return {
-                    id: item.id,
-                    label: item.title
-                }
-            })
-        },
-        getRegionCountryList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
-            this.regionCountryList = res.data.regionCountryList
-        },
         agent_status: function(row){
 
             var ref=this;
@@ -794,17 +777,6 @@ export default{
                 })
                 // console.log('res.data.statuses', this.statusTreeSlectList)
                 this.statusList = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-
-            // agent statuses
-            try {
-                const params = { group_code: 'agent_accept_status' }
-                var agent_accept_res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.agentAcceptStatusList = agent_accept_res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
             } catch (err) {
