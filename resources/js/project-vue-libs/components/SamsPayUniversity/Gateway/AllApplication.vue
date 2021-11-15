@@ -38,7 +38,7 @@
                                 <th class="text-center">
                                     Auto Verified                                    
                                 </th>
-                                <th>Dispute Req</th>
+                                <!-- <th>Dispute Req</th> -->
                                 <th>Timeline</th>
                                 <th>Status</th>
                                 <th>Auto-Verify</th>
@@ -59,12 +59,12 @@
                                     <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
                                         <div v-if="index!=1">
                                             <strong class="d-block" v-show="item.related_agents" v-html="item.related_agents" v-tooltip="item.related_agents + ' Agents Sent List'"></strong>
-                                            <span class="text-danger" v-html="random_number()" v-tooltip="random_number() + ' Agents Have Dispute'"></span>
+                                            <!-- <span class="text-danger" v-html="random_number()" v-tooltip="random_number() + ' Agents Have Dispute'"></span> -->
                                         </div>
-                                        <div v-else>
+                                        <!-- <div v-else>
                                             <strong class="d-block">10</strong>  
                                             <span class="text-danger">2</span>
-                                        </div>
+                                        </div> -->
                                     </div>
                                     <span v-else>-</span>
                                 </td>
@@ -73,12 +73,12 @@
                                     <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
                                         <div v-if="index!=1">
                                             <strong class="d-block" v-show="item.related_students" v-html="item.related_students" v-tooltip="item.related_students + ' Students Received'"></strong>  
-                                            <span class="text-danger" v-html="random_number()"  v-tooltip="random_number() + ' Students Have Dispute'"></span>
+                                            <!-- <span class="text-danger" v-html="random_number()"  v-tooltip="random_number() + ' Students Have Dispute'"></span> -->
                                         </div>
-                                        <div v-else>
+                                        <!-- <div v-else>
                                             <strong class="d-block">50</strong>  
                                             <span class="text-danger">10</span>
-                                        </div>
+                                        </div> -->
                                     </div>
                                     <span v-else>-</span>           
                                 </td>
@@ -91,7 +91,7 @@
                                 <!-- <td class="text-center" v-html="random_number()">
                                     
                                 </td> -->
-                                <td class="text-center">-</td>
+                                <!-- <td class="text-center">-</td> -->
                                 <td class="timeline">
                                     <div v-if="item.intake_status.color != 'danger'">
                                         <div :class="beforeStartCheck(new Date(), new Date(item.start)) == true ? 'font-weight-bolder text-dark' : ''">
@@ -121,8 +121,10 @@
                                     </span>
 
                                     <div v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'">
-                                        <span class="d-block">Auto Verified</span>
-                                        <span v-if="item.verified_at" class="d-block text-secondary" v-html="dDate(item.verified_at.created_at)"></span>
+                                            <span  v-if="item.verified_at" class="badge badge-pill badge-light-success" v-tooltip="'Auto Verfided'">
+                                            {{ dDate(item.verified_at.created_at) }}
+                                            <i class="fa fa-check ml-1 text-success"></i>
+                                        </span>
                                     </div>
 
                                 </td>

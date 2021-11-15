@@ -83,7 +83,7 @@
                     </button>
                     <span  v-if="disabled == true" class="badge badge-pill badge-light-success ml-1">
                         Completed
-                        <i class="fa fa-check ml-1 text-success" v-tooltip="'Signed Up'"></i>
+                        <i class="fa fa-check ml-1 text-success"></i>
                     </span>
                     <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
                     
@@ -96,6 +96,9 @@
         </div>
 
         <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+            <div class="col-md-2">
+                <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
+            </div>
             <div class="col-md-2">
                 <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
             </div>
@@ -110,9 +113,6 @@
             </div>
             <div class="col-md-2">
                 <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
-            </div>
-            <div class="col-md-2">
-                <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
             </div>
         </div>
         <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
