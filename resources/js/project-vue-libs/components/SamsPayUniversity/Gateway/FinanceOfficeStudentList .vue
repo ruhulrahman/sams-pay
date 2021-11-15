@@ -147,13 +147,13 @@
                                 <i class="fa fa-comments-o" style="font-size: 18px"></i>
                             </span>
 
-                            <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
+                            <!-- <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
                                 <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                             </span>
 
                             <span class="mr-1 font-medium-2" v-tooltip="'Assign a task'" > 
                                 <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                            </span>
+                            </span> -->
 
                             <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
                                 <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
