@@ -57,7 +57,7 @@
 
                                 <td class="text-center agent">
                                     <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
-                                        <div v-if="index!=1">
+                                        <div>
                                             <strong class="d-block" v-show="item.related_agents" v-html="item.related_agents" v-tooltip="item.related_agents + ' Agents Sent List'"></strong>
                                             <!-- <span class="text-danger" v-html="random_number()" v-tooltip="random_number() + ' Agents Have Dispute'"></span> -->
                                         </div>
@@ -71,7 +71,7 @@
 
                                 <td class="text-center students">
                                     <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code=='intake_status_published'">
-                                        <div v-if="index!=1">
+                                        <div>
                                             <strong class="d-block" v-show="item.related_students" v-html="item.related_students" v-tooltip="item.related_students + ' Students Received'"></strong>  
                                             <!-- <span class="text-danger" v-html="random_number()"  v-tooltip="random_number() + ' Students Have Dispute'"></span> -->
                                         </div>

@@ -34,37 +34,20 @@
                         Agent Name: SAMS Pay
                     </h5> -->
                 </div>
-                <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
-                <!-- <div class="col-md-2">
-                    <span class="badge badge-pill badge-light-secondary" style="color: #615a5a; font-size: 15px;"> {{ agentStudentListItem.list_code }} </span>
+                <span style="border-left: 1px solid rgba(0,0,0,.2); height: 35px;"></span>
                     
-                </div>
-                    <span class="ml-2" style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span> -->
-
-                    
-                <div class="col-md-6" style="margin-top: -24px;">
-                    <!-- <span class="ml-1"> 
-                        <select class="select2 form-control task-assigned" id="task-assigned3" name="task-assigned">
-                            <option value="Phill Buffer" selected>
-                                Anisur Rahman
-                            </option>
-                            <option value="Chandler Bing">
-                                Chandler Bing
-                            </option>
-                            <option value="Ross Geller">
-                                Ross Geller
-                            </option>
-                            <option value="Monica Geller">
-                                Monica Geller
-                            </option>
-                            <option value="Joey Tribbiani">
-                                Joey Tribbiani
-                            </option>
-                            <option value="Rachel Green">
-                                Rachel Green
-                            </option>
-                        </select>
-                    </span> -->
+                <div class="col-md-6">
+                    <h6 class="ml-1 mt-25">
+                        <div class="avatar bg-light-primary mr-25">
+                            <small class="avatar-content" v-html="avatarText('DU')" v-tooltip="'Dhaka University'"></small>
+                        </div>
+                        <div class="avatar bg-light-primary mr-25">
+                            <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
+                        </div>
+                        <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
+                            <img class="rounded-circle" :src="country.flag_url" height="20"/>
+                        </div> -->
+                    </h6>
                 </div>  
             </div>
             <div class="col-md-6 d-flex">

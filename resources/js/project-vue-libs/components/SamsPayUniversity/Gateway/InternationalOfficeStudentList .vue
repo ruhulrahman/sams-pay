@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="col-md-12 d-flex content-header pt-2 pb-1">
-            <div class="col-md-7 d-flex">
+            <div class="col-md-5 d-flex">
                 <div class="col-md-5">
                     <div class="d-flex" v-if="agentListInfo.agent_company">
                         <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
@@ -80,7 +80,7 @@
                 </h6>
 
             </div>
-            <div class="col-md-5 d-flex">
+            <div class="col-md-7 d-flex">
                 <div class="col-md-9">
                     <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
                     <button v-if="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_finance_office()">

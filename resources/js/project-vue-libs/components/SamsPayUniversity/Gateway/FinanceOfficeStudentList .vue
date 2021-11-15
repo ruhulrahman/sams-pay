@@ -67,8 +67,12 @@
                 </div> -->
 
                 <h6 class="ml-1 mt-25">
-                    <strong class="hand" v-tooltip="'Demo University'">DU</strong>,
-                    <strong class="hand" v-tooltip="'Admin User'">AU</strong>
+                    <div class="avatar bg-light-primary mr-25">
+                        <small class="avatar-content" v-html="avatarText('DU')" v-tooltip="'Dhaka University'"></small>
+                    </div>
+                    <div class="avatar bg-light-primary mr-25">
+                        <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
+                    </div>
                 </h6>
 
             </div>
