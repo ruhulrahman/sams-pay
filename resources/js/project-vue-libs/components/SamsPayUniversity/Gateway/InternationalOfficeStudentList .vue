@@ -68,8 +68,15 @@
                 </div> -->
 
                 <h6 class="ml-1 mt-25">
-                    <strong class="hand" v-tooltip="'Demo University'">DU</strong>,
-                    <strong class="hand" v-tooltip="'Admin User'">AU</strong>
+                    <div class="avatar bg-light-primary mr-25">
+                        <small class="avatar-content" v-html="avatarText('DU')" v-tooltip="'Dhaka University'"></small>
+                    </div>
+                    <div class="avatar bg-light-primary mr-25">
+                        <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
+                    </div>
+                    <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
+                        <img class="rounded-circle" :src="country.flag_url" height="20"/>
+                    </div> -->
                 </h6>
 
             </div>
@@ -83,7 +90,7 @@
                     </button>
                     <span  v-if="disabled == true" class="badge badge-pill badge-light-success ml-1">
                         Completed
-                        <i class="fa fa-check ml-1 text-success" v-tooltip="'Signed Up'"></i>
+                        <i class="fa fa-check ml-1 text-success"></i>
                     </span>
                     <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
                     
@@ -96,6 +103,9 @@
         </div>
 
         <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+            <div class="col-md-2">
+                <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
+            </div>
             <div class="col-md-2">
                 <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
             </div>
@@ -110,9 +120,6 @@
             </div>
             <div class="col-md-2">
                 <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
-            </div>
-            <div class="col-md-2">
-                <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
             </div>
         </div>
         <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">

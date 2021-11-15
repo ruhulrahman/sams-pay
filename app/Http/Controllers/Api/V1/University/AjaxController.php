@@ -5157,6 +5157,7 @@ class AjaxController extends Controller{
 			}
 
 			$data = model('AgentStudent')::find($req->id);
+			$data->duplicate_exists = 0;
 			$data->agent_tagged_status = $agent_tagged_dr_status->id;
 			$data->update();
 
