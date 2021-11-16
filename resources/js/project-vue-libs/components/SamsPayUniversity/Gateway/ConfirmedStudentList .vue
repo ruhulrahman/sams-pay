@@ -55,7 +55,7 @@
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                     <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
                     <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
-                    <button v-if="agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_agent()">
+                    <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_agent()">
                         <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                         <span> Send List to Agent</span>
                     </button>
@@ -154,7 +154,7 @@
                             <th class="px-1">Actions</th>
                         </tr>
                     </thead>
-                    <tbody v-if="agentStudentListData.length > 0">
+                    <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
                             <!-- <td>
                                 <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
@@ -241,8 +241,11 @@
                     <tbody v-else>
                         <tr>
                             <th colspan="7" class="text-center">
-                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                Found no student data.
+                                <span v-if="agentStudentListData === null" >Processing...</span>
+                                <span v-else >
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no student data.
+                                </span>
                             </th>
                         </tr>
                     </tbody>
@@ -416,7 +419,7 @@ export default{
             agentStudentListActivitylog: [],
             agentStudentActivitylog: [],
             agentListInfo: [],
-            agentStudentListData: [],
+            agentStudentListData: null,
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,

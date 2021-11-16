@@ -105,7 +105,7 @@
                                 <th style="width:10%;" class="text-center">Actions</th>
                             </tr>
                         </thead>
-                        <tbody v-if="studentList.length > 0">
+                        <tbody v-if="studentList && studentList.length > 0">
                             <template v-for="student_item in studentList">
                                 <!-- <tr :key="student_item.uni_ref_no">
                                     <td :rowspan="studentList.length">
@@ -241,8 +241,11 @@
                         <tbody v-else>
                             <tr>
                                 <th colspan="9" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no student data.
+                                    <span v-if="studentList === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no student data.
+                                    </span>
                                 </th>
                             </tr>
                         </tbody>
@@ -302,7 +305,7 @@ export default{
     },
     data:()=>{
         return {
-            studentList: [],
+            studentList: null,
             regionList: [],
             regionCountryList: [],
             statusTreeSlectList: [],

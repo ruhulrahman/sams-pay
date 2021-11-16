@@ -57,7 +57,7 @@
                                 <th width="20%" class="text-center">Action</th>
                             </tr>
                         </thead>
-                        <tbody v-if="listData.length > 0">
+                        <tbody v-if="listData && listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
@@ -105,7 +105,13 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <td colspan="10" class="text-danger text-center">Data not found!</td>
+                                <th colspan="10" class="text-center">
+                                    <span v-if="listData === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no intake data.
+                                    </span>
+                                </th>
                             </tr>
                         </tbody>
                     </table>
@@ -224,7 +230,7 @@ export default{
                 }        
             },
             intakeCountryList: [],
-            listData: [],
+            listData: null,
             statusList:[]
         };
     },

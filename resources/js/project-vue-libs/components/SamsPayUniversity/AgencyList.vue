@@ -389,7 +389,7 @@
                                 </th>
                             </tr>
                         </thead>
-                        <tbody v-if="agencyList.length > 0">
+                        <tbody v-if="agencyList && agencyList.length > 0">
                             <tr v-for="(item, index) in agencyList" :key="index">
                                 <td>
                                     <div class="d-flex" v-if="cn(item, 'account_manager.user.name', null)">
@@ -528,8 +528,11 @@
                         <tbody v-else>
                             <tr>
                                 <th colspan="7" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                    <span v-if="agencyList === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no agent data.
+                                    </span>
                                 </th>
                             </tr>
                         </tbody>
@@ -620,7 +623,7 @@ export default{
                     maxDate: new Date()
                 }        
             },
-            agencyList: [],
+            agencyList: null,
             statusList: [],
             treeselectStatusList: [],
             accountManagerList: [],

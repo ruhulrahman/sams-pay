@@ -26,7 +26,7 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-                        <tbody v-if="listData.length > 0">
+                        <tbody v-if="listData && listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
@@ -54,9 +54,12 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="7" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                <th colspan="3" class="text-center">
+                                    <span v-if="listData === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no course level data.
+                                    </span>
                                 </th>
                             </tr>
                         </tbody>
@@ -99,7 +102,7 @@ export default{
     data:()=>{
         return {
             agencyList: [],
-            listData: [],
+            listData: null,
             flag:{
                 show_agent_form:false
             },

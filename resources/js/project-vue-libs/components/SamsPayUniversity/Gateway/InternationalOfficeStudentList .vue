@@ -190,7 +190,7 @@
                             <!-- <th class="px-1" width="1%"></th> -->
                         </tr>
                     </thead>
-                    <tbody v-if="agentStudentListData.length > 0">
+                    <tbody v-if="agentStudentListData &&agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
 
                             <td class="px-1">
@@ -335,8 +335,11 @@
                     <tbody v-else>
                         <tr>
                             <th colspan="9" class="text-center">
-                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                Found no student data.
+                                <span v-if="agentStudentListData === null" >Processing...</span>
+                                <span v-else >
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </span>
                             </th>
                         </tr>
                     </tbody>
@@ -620,7 +623,7 @@ export default{
             agentListInfo: [],
             agentStudentListActivitylog: [],
             agentStudentActivitylog: [],
-            agentStudentListData: [],
+            agentStudentListData: null,
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,

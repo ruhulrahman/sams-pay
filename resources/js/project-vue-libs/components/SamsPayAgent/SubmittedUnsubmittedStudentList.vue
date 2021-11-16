@@ -152,7 +152,7 @@
                                 <th style="width:10%;">Actions</th>
                             </tr>
                         </thead>
-                        <tbody v-if="studentList.length > 0">
+                        <tbody v-if="studentList && studentList.length > 0">
                             <tr v-for="(item, index) in studentList" :key="index">
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
@@ -250,9 +250,12 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="9" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no student data.
+                                <th colspan="12" class="text-center">
+                                    <span v-if="studentList === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no student data.
+                                    </span>
                                 </th>
                             </tr>
                         </tbody>
@@ -300,7 +303,7 @@ export default{
     },
     data:()=>{
         return {
-            studentList: [],
+            studentList: null,
             regionList: [],
             regionCountryList: [],
             statusTreeSlectList: [],
