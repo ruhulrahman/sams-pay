@@ -79,18 +79,18 @@
                         </div>
                         <div class="bs-stepper-content">
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
-                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :list_info="agentStudentListItem"></submitted-unsubmitted-student-list>
+                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></submitted-unsubmitted-student-list>
                             </div>
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <submitted-student-list ref="submitted_list" :list_info="agentStudentListItem"></submitted-student-list>
+                                <submitted-student-list ref="submitted_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></submitted-student-list>
                             </div>
 
                             <div id="confirmed" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <confirmed-student-list ref="confirmed_list" :list_info="agentStudentListItem"></confirmed-student-list>
+                                <confirmed-student-list ref="confirmed_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></confirmed-student-list>
                             </div>
 
                             <div id="disputed" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <disputed-student-list ref="disputed_list" :list_info="agentStudentListItem"></disputed-student-list>
+                                <disputed-student-list ref="disputed_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></disputed-student-list>
                             </div>
 
                         </div>

@@ -212,7 +212,6 @@ class AjaxController extends Controller{
 			}
 
 			$intakeListData = $list->get();
-			info($intakeListData);
 
 			$query = model('UniversityIntake')::where('uni_id', $auth_uni->id);
 

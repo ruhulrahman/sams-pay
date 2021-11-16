@@ -156,7 +156,8 @@
                                 </td>
                                 <td>
                                     <small  class="ml-1" v-html="item.uni_ref_no"></small>
-                                    <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11 && ss_counter.total_confirmed" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                    <!-- <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i> -->
                                 </td>
                                 <td class="sorting_1">
                                     <div class=" d-flex justify-content-left align-items-center">
@@ -267,7 +268,7 @@ import StudentRequirements from './Partials/StudentRequirements.vue';
 
 export default{
     name: 'SubmittedStudentList',
-    props: ['list_info'],
+    props: ['list_info', 'ss_counter'],
     components:{
         BPagination,
         // BDropdown, BDropdownItem,
