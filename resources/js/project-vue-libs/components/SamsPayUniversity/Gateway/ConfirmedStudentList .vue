@@ -149,7 +149,7 @@
                             <th class="px-1" width="30%">COURSE Details</th>
                             <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
-                            <th class="px-1">Status</th>
+                            <!-- <th class="px-1">Status</th> -->
                             <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
                             <th class="px-1">Actions</th>
                         </tr>
@@ -226,9 +226,9 @@
                             </td>
 
 
-                            <td class="px-1">
+                            <!-- <td class="px-1">
                                 <div class="d-flex justify-content-left align-items-center"><span data-toggle="tooltip" data-html="true" class="badge badge-light-success" title="" data-original-title="<span>Confirmed<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Confirmed</span><span data-toggle="tooltip" data-html="true" class="badge  badge-light-warning ml-1" title="" data-original-title="<span>Not Arrived<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Not Arrived</span><span data-toggle="tooltip" data-html="true" class="badge badge-light-success ml-1" title="" data-original-title="<span>Full Paid<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Full Paid</span></div>
-                            </td>
+                            </td> -->
                             <!-- <td>
                                 <div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div>
                             </td> -->

@@ -1686,7 +1686,7 @@ export default{
 
 .student_remarks_list {
     width: 100% !important;
-    height: 200px !important;
+    height: 258px !important;
     overflow-y: scroll !important;
     /* overflow-x: hidden; */
 }

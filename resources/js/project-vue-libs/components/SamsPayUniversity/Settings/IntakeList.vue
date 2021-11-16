@@ -23,6 +23,10 @@
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3>Intake List</h3>
+                        <small @click="getIntakeList()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + filterCountData.total_count"></small>
+                        <small @click="getStatusWiseIntakeListData('intake_status_published')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Active - ' + filterCountData.active_count"></small>
+                        <small @click="getStatusWiseIntakeListData('intake_status_draft')" class="cursor-pointer badge badge-pill badge-light-warning mr-1" v-html="'Draft - ' + filterCountData.draft_count"></small>
+                        <small @click="getStatusWiseIntakeListData('intake_status_closed')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Closed - ' + filterCountData.closed_count"></small>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_add_intake_form()">
@@ -41,16 +45,16 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>SL</th>
-                                <th>Intake</th>
-                                <th>Gateway Open</th>
-                                <th>Deadline</th>
-                                <th class="text-center">Total Agents</th>
-                                <th class="text-center">Total Students</th>
-                                <th class="text-center">Auto Verified</th>
-                                <th class="text-center">Not Tagged</th>
-                                <th class="text-center">Status</th>
-                                <th class="text-center" width="205">Action</th>
+                                <th width="1%">#</th>
+                                <th width="10%">Intake</th>
+                                <th width="10%">Gateway Open</th>
+                                <th width="10%">Deadline</th>
+                                <th width="5%" class="text-center">Total Agents</th>
+                                <th width="5%" class="text-center">Total Students</th>
+                                <th width="8%" class="text-center">Auto Verified</th>
+                                <th width="8%" class="text-center">Not Tagged</th>
+                                <th width="5%" class="text-center">Status</th>
+                                <th width="20%" class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData.length > 0">
@@ -76,7 +80,7 @@
                                 <td class="text-center">
                                     <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
                                 </td>
-                                <td class="text-center">
+                                <td class="text-right">
                                     <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="goto_bulk_import(item)" style="margin-right: 5px;" v-tooltip="'Import'">
                                         <upload-icon size="1.5x" class="custom-class"></upload-icon>
                                     </button>
@@ -196,6 +200,7 @@ export default{
     data:()=>{
         return {
             saveData: true,
+            filterCountData: {},
             flag:{
                 show_add_intake_form:false
             },
@@ -293,12 +298,46 @@ export default{
                     }
                     return Object.assign({}, item, data, statusData)
                 })
-                // console.log('this.listData', this.listData)
+                this.filterCountData = res.data
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
                 ref.wait_me('.intake-list-table', 'hide');
+            }
+        },
+        getStatusWiseIntakeListData: async function(status){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, 
+                {
+                    status: status,
+                })
+                console.log('status', params)
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'), params);
+                this.listData = res.data.list.map(item => {
+                    const data = { icon: 'edit' }
+                    const statusObj = this.statusList.find(status => status.id == item.status)
+                    const yearObj = this.yearList.find(year => year.label == item.intake_month.split('-')[0])
+                    const monthObj = this.monthList.find(month => month.id == parseInt(item.intake_month.split('-')[1], 10))
+
+                    const statusData = {
+                        status_name: statusObj != undefined ? statusObj.name : '',
+                        status_color: statusObj != undefined ? statusObj.color : '',
+                        month: monthObj != undefined ? monthObj.id : '',
+                        year: yearObj != undefined ? yearObj.id : ''
+                    }
+                    return Object.assign({}, item, data, statusData)
+                })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
         getStatusList: async function () {

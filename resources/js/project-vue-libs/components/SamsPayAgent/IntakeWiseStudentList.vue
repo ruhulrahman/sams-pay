@@ -64,10 +64,10 @@
                                     </span>
                                 </button>
                             </div>
-                            <div class="line" v-if="ss_counter.total_disputed">
+                            <div class="line" v-if="ss_counter.total_disputed && ss_counter.total_confirmed">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" :class="{ active: isActive('three') }" v-if="ss_counter.total_disputed">
+                            <div class="step" :class="{ active: isActive('three') }" v-if="ss_counter.total_disputed && ss_counter.total_confirmed">
                                 <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">4</span>
                                     <span class="bs-stepper-label">
