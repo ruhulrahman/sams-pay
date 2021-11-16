@@ -136,7 +136,7 @@
                             <tr>
                                 <th class="px-1" width="2%">#</th>
                                 <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th class="align-middle"  style="width:15%;">Name</th>
+                                <th style="width:15%;">Name</th>
                                 <th style="width:8%;">DOB</th>
                                 <th style="width:15%;">Course Info</th>
                                 <th style="width:7%;">Start Date</th>
@@ -156,7 +156,7 @@
                                 </td>
                                 <td>
                                     <small  class="ml-1" v-html="item.uni_ref_no"></small>
-                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11 && ss_counter.total_confirmed" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11 && ss_counter.cl_status" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                     <!-- <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i> -->
                                 </td>
                                 <td class="sorting_1">

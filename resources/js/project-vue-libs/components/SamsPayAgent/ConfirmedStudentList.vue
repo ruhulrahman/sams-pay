@@ -139,7 +139,7 @@
                             <tr>
                                 <th class="px-1" width="2%">#</th>
                                 <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th class="align-middle"  style="width:15%;">Name</th>
+                                <th style="width:15%;">Name</th>
                                 <th style="width:8%;">DOB</th>
                                 <th style="width:15%;">Course Info</th>
                                 <th style="width:7%;">Start Date</th>

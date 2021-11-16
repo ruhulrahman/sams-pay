@@ -752,6 +752,7 @@ class AjaxController extends Controller
                 'total_submitted' => 0,
                 'total_confirmed' => 0,
                 'total_disputed' => 0,
+                'cl_status' => NULL,
 			];
 
 	        $qb = model('AgentStudent')::where([
@@ -790,6 +791,8 @@ class AjaxController extends Controller
 					'finance_office_status'=> $fo_status_completed->id
 				])->count();
 			}
+
+			$ss_counter['cl_status'] = model('AgentStudentList')::where('id', $req->list_id)->pluck('cl_status')->first();
 
 			return res_msg('Status wise students count', 200, [
 				'ss_counter' => $ss_counter
