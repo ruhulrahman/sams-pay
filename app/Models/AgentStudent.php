@@ -17,6 +17,11 @@ class AgentStudent extends Model{
     {
         return $this->belongsTo(CourseLevel::class, 'course_level_id', 'id');
     }
+    
+    public function course_level_data()
+    {
+        return $this->belongsTo(CourseLevel::class, 'course_level_id', 'id');
+    }
             
     public function added_by()
     {
