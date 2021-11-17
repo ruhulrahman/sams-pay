@@ -200,7 +200,7 @@
                                         </div>
                                         <div class="d-flex flex-column">
                                             <div @click="editData(item)" class="text-dark">
-                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
+                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name + ' ' + item.last_name">
                                                 <svg
                                                     xmlns="http://www.w3.org/2000/svg"
                                                     width="14"
