@@ -135,25 +135,12 @@
                         <thead>
                             <tr>
                                 <th class="px-1" width="2%">#</th>
-<<<<<<< HEAD
-                                <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th style="width:15%;">Name</th>
-                                <th style="width:8%;">DOB</th>
-                                <th style="width:15%;">Course Info</th>
-                                <th style="width:7%;">Start Date</th>
-                                <th style="width:10%;">Course Title</th>
-                                <th style="width:7%;">Tuition fee</th>
-                                <th class="py-1" style="width:7%;">Scholarship</th>
-                                <th class="py-1 text-center" style="width:10%;">Source of Income</th>
-                                <th class="text-center py-1">Actions</th>
-=======
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
                                 <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
                                 <th width="5%" class="text-right px-1">Commission</th>
                                 <th width="10%" class="text-center px-1">Start Date</th>
                                 <th width="10%" class="text-center px-1">Actions</th>
->>>>>>> 03c44e5b743b70f3d264ef019e4bce7ae77e4d28
                             </tr>
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
@@ -234,18 +221,12 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-<<<<<<< HEAD
-                                <th colspan="10" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no student data.
-=======
                                 <th colspan="11" class="text-center">
                                     <span v-if="studentList === null" >Processing...</span>
                                     <span v-else >
                                         <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
                                         Found no student data.
                                     </span>
->>>>>>> 03c44e5b743b70f3d264ef019e4bce7ae77e4d28
                                 </th>
                             </tr>
                         </tbody>
