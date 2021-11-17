@@ -38,8 +38,8 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
 
         $insertArray = [
             'uni_ref_no' => $row['uni_ref_no'],
-            'first_name' => $row['given_name'],
-            'last_name' => $row['family_name'],
+            'first_name' => $row['first_name'],
+            'last_name' => $row['last_name'],
             'dob' => $now->parse($row['dob'])->toDateTimeString(),
             'country_id' => $country->id,
             'subject' => $row['subject'],

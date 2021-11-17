@@ -127,6 +127,12 @@
                                 </div>
                             </div>
                             <div class="col-12">
+                                <div class="form-group">
+                                    <label for="funding_source">Funding Source <span class="text-danger">*</span></label>
+                                    <treeselect v-model="editItem.funding_source" :options="fundingSourceList" placeholder="Select Funding Source" id="funding_source" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
                                 <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                             </div>
                         </div>
@@ -230,6 +236,7 @@
                                                     <th>Course Level</th>
                                                     <th class="text-center">Intake Month</th>
                                                     <th>Tuition Fee</th>
+                                                    <th class="text-center">Fuding Source</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -253,6 +260,7 @@
                                                     <!-- <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td> -->
                                                     <td class="text-center" v-html="dDate(item.intake_month+'/01/'+item.intake_year, 'MMM  YYYY')"></td>
                                                     <td v-html="item.tuition_fee"></td>
+                                                    <td v-html="item.funding_source"></td>
                                                     <td>
                                                         <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
                                                             <i v-tooltip="'Edit'" class="fa fa-pencil" aria-hidden="true"></i>

@@ -151,11 +151,13 @@
                                                 </td> -->
 
                                                 <td width="6%">
-                                                    <flat-pickr
+                                                    <!-- <flat-pickr
                                                         id="dob"
                                                         v-model="row.intake_month"
                                                         :config="configs.flatpickr"
-                                                        class="form-control form-control-sm"/>
+                                                        class="form-control form-control-sm"/> -->
+                                                        <v-select v-model="row.intake_month" :options="monthList" :reduce="item => item.id" placeholder="Month" id="intake_month" autocomplete="off"/>
+                                                        <v-select v-model="row.intake_year" :options="yearList" :reduce="item => item.id" placeholder="Year" id="intake_year" autocomplete="off"/>
                                                 </td>
 
                                                 <td width="7%">
@@ -264,12 +266,13 @@ export default{
                     passport_no:'',
                     nationality_id: null,
                     intake_id: null,
-                    intake_month:'',
+                    intake_month: null,
+                    intake_year: null,
                     course_level_id: null,
                     subject_name:'',
                     tuition_fee:'',
                     progression:'',
-                    commission_type: null,
+                    commission_type: 4,
                     funding_source:null
                 }]
             },
@@ -294,12 +297,15 @@ export default{
             intake_lists:[],
             commissionTypeList:[],
             courseLevelList:[],
+            monthList:[],
+            yearList:[]
         };
     },
     created () {
         this.setup_urls();
 
         this.init_data();
+        this.getMonghYearData();
         this.getStatusListByGroupCode();
     },
     methods:{
@@ -317,6 +323,19 @@ export default{
                 res.msg(res.err_msg(err));
             }
 
+        },
+        getMonghYearData: async function(){
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/agent/ajax/mulitiple_student_inport_init_data');
+            try{
+                var res=await jq.get(url);
+                this.monthList = res.data.months;
+                this.yearList = res.data.years;
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
         },
         getStatusListByGroupCode: async function(){
 

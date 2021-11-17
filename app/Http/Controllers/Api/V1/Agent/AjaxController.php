@@ -66,7 +66,7 @@ class AjaxController extends Controller
 	        if($current_page > 1) $skip=$per_page*($current_page-1);
 	        else $skip=0;
 
-	        $qb=model('AgentStudent')::with('country','course_level_data');
+	        $qb=model('AgentStudent')::with('country','course_level');
 
 			if($req->country_id){
 				$qb->where('country_id', $req->country_id);
@@ -88,7 +88,7 @@ class AjaxController extends Controller
 	            $qbd->toArray()
 	        ); */
 
-			$query=model('AgentStudent')::with('country','course_level_data', 'submission_status', 'intake')
+			$query=model('AgentStudent')::with('country','course_level', 'submission_status', 'intake')
 										->where('agent_company_id', $agent_company->id)
 										->where('intake_id', $req->intake_id)
 										->orderBy('id', 'desc');
@@ -484,7 +484,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_unassigned_students") {
 
 			$query=model('AgentStudent')::with(
-				'country','course_level_data', 'submission_status'
+				'country','course_level', 'submission_status'
 			)->where(
 				'agent_company_id', $agent_company->id
 			)->whereNull('intake_id')->orderBy('id', 'desc');
@@ -592,7 +592,7 @@ class AjaxController extends Controller
 
 			$query=model('AgentStudent')::with(
 				'country',
-				'course_level_data', 
+				'course_level', 
 				'submission_status', 
 				'intake',
 				'agent_accept_remarks',
@@ -806,7 +806,7 @@ class AjaxController extends Controller
 
 			$query=model('AgentStudent')::with(
 				'country',
-				'course_level_data', 
+				'course_level', 
 				'submission_status',
 				'finance_office_status_data',
 				'intake',
@@ -920,7 +920,7 @@ class AjaxController extends Controller
 
 			$query=model('AgentStudent')::with(
 				'country',
-				'course_level_data', 
+				'course_level', 
 				'submission_status',
 				'finance_office_status_data',
 				'intake',
@@ -1130,6 +1130,7 @@ class AjaxController extends Controller
 				'students.*.nationality_id' => 'required',
 				//'students.*.intake_id' => 'required',
 				'students.*.intake_month' => 'required',
+				'students.*.intake_year' => 'required',
 				'students.*.course_level_id' => 'required',
 				'students.*.subject_name' => 'required',
 				//'students.*.tuition_fee' => 'required',
@@ -1151,6 +1152,7 @@ class AjaxController extends Controller
 				'students.*.nationality_id' => 'Please select nationality.',
 				//'students.*.intake_id' => 'Please select intake.',
 				'students.*.intake_month' => 'Please select intake month.',
+				'students.*.intake_year' => 'Please select intake year.',
 				'students.*.course_level_id' => 'Please select course level.',
 				'students.*.subject_name' => 'Please fill the subject name field.',
 				//'students.*.tuition_fee' => 'Please fill the tuition fee field.',
@@ -1185,6 +1187,11 @@ class AjaxController extends Controller
 
 			foreach($req->students as $student){
 
+				$intake_month= Carbon::createFromFormat(
+					'Y-m-d',
+					$student['intake_year'].'-'.$student['intake_month'].'-01'
+				)->toDateTimeString();
+
 				$student_data = model('AgentStudent')::create([
 					'uni_ref_no' => $student['uni_ref_no'],
 					'agent_company_id' => $auth_user->institute_id,
@@ -1199,7 +1206,8 @@ class AjaxController extends Controller
 					//'passport_no' => $student['passport_no'],
 					//'intake_id' => $student['intake_id'],
 					'submission_status_id' => $status?$status->id:NULL,
-					'intake_month' => now()->parse($student['intake_month'])->toDateString(),
+					// 'intake_month' => now()->parse($student['intake_month'])->toDateString(),
+					'intake_month' => $intake_month,
 					'course_level_id' => $student['course_level_id'],
 					'subject' => $student['subject_name'],
 					'tuition_fee' => $student['tuition_fee'],
@@ -2082,7 +2090,7 @@ class AjaxController extends Controller
 			
 			
 			$query=model('AgentStudent')::with(
-				'country','course_level_data', 'submission_status'
+				'country','course_level', 'submission_status'
 			)->where(
 				'agent_company_id', $agent_company->id
 			);
