@@ -1214,12 +1214,12 @@ class AjaxController extends Controller
 				$student_data->update();
 
 				$duplicate_agent_students=model('AgentStudent')::where([
-					'uni_ref_no'=>$student_info->uni_ref_no,
+					'uni_ref_no'=>$student_data->uni_ref_no,
 					['agent_company_id', '!=', $agent_company->id]
 				])->whereMonth(
-					'intake_month', now()->parse($student_info->intake_month)->month
+					'intake_month', now()->parse($student_data->intake_month)->month
 				)->whereYear(
-					'intake_month', now()->parse($student_info->intake_month)->year
+					'intake_month', now()->parse($student_data->intake_month)->year
 				)->get();
 
 				$agent_tagged_status=get_status('agent_tagged_status_dispute');

@@ -416,7 +416,7 @@ export default{
 
 			let ref=this;
 			localStorage.clear();
-            localStorage.removeItem('api_token')
+            localStorage.removeItem('agent_api_token')
 			ref.$router.push('/');
 
 		},
