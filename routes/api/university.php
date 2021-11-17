@@ -8,6 +8,9 @@ Route::get(
 	'auth/check', 'AuthController@auth_check'
 )->name('auth.check');
 
+Route::post(
+	'auth/logout', 'AuthController@logout'
+)->name('auth.logout');
 
 Route::get(
 	'auth/get_country_list', 'AuthController@get_country_list'

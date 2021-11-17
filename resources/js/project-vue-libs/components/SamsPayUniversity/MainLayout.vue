@@ -492,10 +492,18 @@ export default{
         acc_dropdown: function(){
             this.flag.acc_dropdown=!this.flag.acc_dropdown;
         },
-		logout: function(){
+		logout: async function(){
 
-			let ref=this;
-			//localStorage.clear();
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/auth/logout');
+
+            try{
+                await jq.post(url);
+            }catch(err){
+                console.log(err);
+            }
+
             localStorage.removeItem('uni_api_token');
 			ref.$router.push('/');
 

@@ -107,7 +107,7 @@ class AuthController extends Controller{
         $agent->institute_id = $agent_company->id;
         $agent->save(); 
 
-        $agent->tokens()->delete();
+        //$agent->tokens()->delete();
         $sanctum_token=$agent->createToken('agent_api_login_token');
 
         $uni_agent_company=model('UniAgentCompany')::where([
@@ -236,4 +236,17 @@ class AuthController extends Controller{
 
 
     }
+
+    public function logout(Request $req){
+
+        $auth_user=auth('sanctum')->user();
+
+        if($auth_user){
+            $auth_user->currentAccessToken()->delete();
+        }
+
+        return res_msg('User logged out successfully!.');
+
+    }
+
 }
