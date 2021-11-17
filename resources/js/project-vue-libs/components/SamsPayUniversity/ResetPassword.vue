@@ -105,11 +105,11 @@ export default {
     },
     mounted: function(){
         var jq=this.jq();
-        jq('body').addClass('blank-page');
+        jq('body').removeItem('blank-page');
     },
     created: function(){
         this.setup_urls();
-        localStorage.clear();
+        localStorage.clear('uni_api_token');
     }
 }
 </script>

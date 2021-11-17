@@ -145,7 +145,7 @@ export default {
     },
     created: function(){
         this.setup_urls();
-        localStorage.clear();
+        localStorage.removeItem('uni_api_token');
     }
 }
 </script>

@@ -113,7 +113,7 @@ export default {
         var res=await jq.get(ref.url('api/v1/university/ajax/auth_user_info'));
 
         if(res.data.auth_user.user_type!='university'){
-          localStorage.clear();
+          localStorage.removeItem('uni_api_token');
           ref.$router.push('/login');
         }
 
@@ -134,7 +134,7 @@ export default {
 
       }catch(err){
         ref.alert(ref.err_msg(err), 'error');
-        localStorage.clear();
+        localStorage.removeItem('uni_api_token');
         ref.$router.push('/login');
       }
 

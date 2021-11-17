@@ -412,10 +412,19 @@ export default{
 		changePasword: function(){
 			this.$router.push('/change-password');
 		},
-		logout: function(){
+		logout: async function(){
 
 			let ref=this;
-			localStorage.clear();
+
+            var jq=ref.jq();
+            var url=ref.url('api/v1/agent/auth/logout');
+
+            try{
+                await jq.post(url);
+            }catch(err){
+                console.log(err);
+            }
+
             localStorage.removeItem('agent_api_token')
 			ref.$router.push('/');
 
