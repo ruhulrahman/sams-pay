@@ -61,19 +61,19 @@
                         <div class="row">
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="uni_ref_no">Uni Ref No <span class="text-danger">*</span></label>
+                                    <label for="uni_ref_no">Uni Ref <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Enter uni ref no">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
+                                    <label for="edit_intake_name">First Name <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_intake_name">Last/Family Name <span class="text-danger">*</span></label>
+                                    <label for="edit_intake_name">Last Name <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>

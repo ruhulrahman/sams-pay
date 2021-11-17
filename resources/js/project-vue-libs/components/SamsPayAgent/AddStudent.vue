@@ -88,9 +88,9 @@
                                     <table class="table table-striped table-bordered"  id="dynamicTable">
                                         <thead class="bg-primary">
                                             <tr>
-                                                <th width="6%">Uni Ref No</th>
-                                                <th width="7%">Given Name</th>
-                                                <th width="7%">Family Name</th>
+                                                <th width="6%">Uni Ref</th>
+                                                <th width="7%">First Name</th>
+                                                <th width="7%">Last Name</th>
                                                 <!-- <th>Email</th>
                                                 <th>Mobile</th> -->
                                                 <th width="5%">DOB</th>
