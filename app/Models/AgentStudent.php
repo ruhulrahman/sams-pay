@@ -13,7 +13,7 @@ class AgentStudent extends Model{
         return $this->belongsTo(Country::class, 'country_id', 'id');
     }
     
-    public function course_level_data()
+    public function course_level()
     {
         return $this->belongsTo(CourseLevel::class, 'course_level_id', 'id');
     }

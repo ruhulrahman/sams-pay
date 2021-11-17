@@ -64,36 +64,25 @@
                 </div>
 
                 <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
-                    <div class="col-md-3">
+                    <!-- <div class="col-md-2">
                         <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
+                    </div> -->
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
                     </div>
-                    <div class="col-md-3">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
-                    </div>
-                </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
-                        <flat-pickr
-                        id="edit_end_date"
-                        v-model="search.start_date"
-                        :config="configs.flatpickr2"
-                        class="form-control"
-                        placeholder="Select start date"/>
-                    </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <div class="form-row">
                             <div class="col">
                                 <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
@@ -104,6 +93,17 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                    <!-- <div class="col-md-3">
+                        <flat-pickr
+                        id="edit_end_date"
+                        v-model="search.start_date"
+                        :config="configs.flatpickr2"
+                        class="form-control"
+                        placeholder="Select start date"/>
+                    </div> -->
                 </div>
 
                 
@@ -182,7 +182,7 @@
                                 <th class="px-1" width="2%">#</th>
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
-                                <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
+                                <th width="10%" class="text-right px-1">Tuition Fees</th>  
                                 <th width="5%" class="text-right px-1">Commission</th>
                                 <th width="10%" class="text-center px-1">Start Date</th>
                                 <th class="text-center"  style="width:7%;">Status</th>
@@ -191,7 +191,6 @@
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
                             <tr v-for="(item, index) in studentList" :key="index">
-                                
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
                                 </td>
@@ -243,9 +242,7 @@
                                     </small>
                                 </td>
                                 <td class="px-1"> 
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
                                 </td>
                                 <td class="px-1">
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>

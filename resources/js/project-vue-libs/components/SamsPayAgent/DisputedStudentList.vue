@@ -135,7 +135,7 @@
                                 <th class="px-1" width="2%">#</th>
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
-                                <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
+                                <th width="10%" class="text-right px-1">Tuition Fees</th>  
                                 <th width="5%" class="text-right px-1">Commission</th>
                                 <th width="10%" class="text-center px-1">Start Date</th>
                             </tr>
@@ -147,13 +147,13 @@
                                 </td>
                                 <td class="px-1">
                                     <div class="d-flex justify-content-left align-items-center cursor-pointer">
-                                        <div @click="editData(item)" class="avatar-wrapper">
+                                        <div class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <div @click="editData(item)" class="text-dark">
+                                            <div class="text-dark">
                                                 <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name + ' ' + item.last_name">
                                                 <svg
                                                     xmlns="http://www.w3.org/2000/svg"
@@ -169,7 +169,7 @@
                                                 >
                                                     <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                             </div>
-                                            <small @click="editData(item)" class="emp_post text-muted" >
+                                            <small class="emp_post text-muted" >
                                                 <span v-html="dDate(item.student_dob)"></span> ★
                                             <span v-html="item.funding_source"></span>
                                             </small>
@@ -194,9 +194,7 @@
                                     </small>
                                 </td>
                                 <td class="px-1"> 
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
                                 </td>
                                 <td class="px-1">
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
