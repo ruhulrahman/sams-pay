@@ -190,7 +190,7 @@
                             <!-- <th class="px-1" width="1%"></th> -->
                         </tr>
                     </thead>
-                    <tbody v-if="agentStudentListData.length > 0">
+                    <tbody v-if="agentStudentListData &&agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
 
                             <td class="px-1">
@@ -335,8 +335,11 @@
                     <tbody v-else>
                         <tr>
                             <th colspan="9" class="text-center">
-                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                Found no student data.
+                                <span v-if="agentStudentListData === null" >Processing...</span>
+                                <span v-else >
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent data.
+                                </span>
                             </th>
                         </tr>
                     </tbody>
@@ -357,7 +360,8 @@
         </div>
 
 
-        <div class="card mt-2" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id">
+        <!-- <div class="card mt-2" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id"> -->
+        <div class="card wait_student_remarks mt-2">
             <!-- <div class="card-header">
                 <h4 class="card-title">Blockquotes styling <small class="text-muted">Default</small></h4>
             </div> -->
@@ -368,25 +372,28 @@
                             <div class="col-6">
                                 <div class="form-group row">
                                     <div class="col-sm-12">
-                                        <vue-editor  placeholder="Enter remarks"></vue-editor>
+                                        <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="form.student_remarks.remarks" placeholder="Enter remarks"></vue-editor>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 p-0">
-                                    <button type="reset" class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right">Save</button>
-                                    <button type="reset" class="btn btn-outline-secondary waves-effect float-right mr-2">Reset</button>
+                                    <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="saveRemarks()">Save</button>
+                                    <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearRemarks()">Clear</button>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="form-group row">
-                                    <div class="col-sm-12">
-                                       <div class="media align-items-center">
+                                    <div class="col-sm-12 student_remarks_list">
+                                       <div class="media align-items-center" v-for="(item, index) in studentRemarksListData" :key="index">
 
-                                            <div class="avatar bg-light-danger  mr-50">
-                                                <div class="avatar-content">DU</div>
+                                            <div class="avatar bg-light-danger  mr-50" v-if="item.added_by">
+                                                <div class="avatar-content" v-html="avatarText(item.added_by.name)" v-tooltip="item.added_by.name"></div>
                                             </div>
                                             <div class="media-body">
-                                                <h6 class="mb-0">Demo University <small>01 Nov 2021 20:00:pm</small></h6>
-                                                <p class="mb-0">Hi</p>
+                                                <h6 class="mb-0">
+                                                    <span v-if="item.university" v-html="item.university.name" class="mr-1"></span> 
+                                                    <small>{{ dNow(item.created_at) }}</small>
+                                                </h6>
+                                                <p class="mb-0" v-html="item.remarks"></p>
                                             </div>
                                         </div>
                                     </div>
@@ -394,7 +401,7 @@
                             </div>
                         </div>
                     </b-tab>
-                    <b-tab title="COMMS">
+                    <!-- <b-tab title="COMMS">
                         <div class="row">
                             <div class="col-6">
                                 <div class="form-group row">
@@ -457,7 +464,7 @@
                                 </div>
                             </div>
                         </div>
-                    </b-tab>
+                    </b-tab> -->
                 </b-tabs>
             </div>
         </div>
@@ -616,7 +623,7 @@ export default{
             agentListInfo: [],
             agentStudentListActivitylog: [],
             agentStudentActivitylog: [],
-            agentStudentListData: [],
+            agentStudentListData: null,
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,
@@ -639,6 +646,13 @@ export default{
                     message:'',
                     list_id:'',
                     student_id:''
+                },
+                student_remarks: {
+                    agent_compnay_id: '',
+                    as_list_id: '',
+                    as_id: '',
+                    remarks: '',
+                    remarks_type: 'university',
                 }
             },
             selected: [],
@@ -667,6 +681,7 @@ export default{
                 }        
             },
             countryList: [],
+            studentRemarksListData: [],
             search: {
                 course_level_id: null,
                 country_id: null,
@@ -679,6 +694,10 @@ export default{
                 intake_id: null,
                 list_id: null,
             },
+            bodyContentCustomToolbar: [
+                ["bold", "italic", "underline", "link"],
+                [{ list: "ordered" }, { list: "bullet" }],
+            ],
         };
     },
     methods:{
@@ -1538,7 +1557,49 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
 
-        }
+        },
+        clearRemarks: function () {
+            this.form.student_remarks.agent_compnay_id = ''
+            this.form.student_remarks.as_list_id = ''
+            this.form.student_remarks.as_id = ''
+            this.form.student_remarks.remarks = ''
+            this.form.student_remarks.remarks_type = 'university'
+        },
+        saveRemarks: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                const params = Object.assign({}, this.form.student_remarks, { list_id: this.list_id }) 
+                var res = await jq.post(ref.url('api/v1/university/ajax/store_student_remarks'), params);
+                this.clearRemarks()
+                this.getStudentRemarksListData();
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }
+
+        },
+        getStudentRemarksListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                ref.wait_me('.wait_student_remarks');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_remarks_list_id_wise_data'), params);
+                this.studentRemarksListData = res.data.list
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_student_remarks', 'hide');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -1600,7 +1661,7 @@ export default{
         });
 
         this.get_fo_review_reason();
-        // this.getUniversityUsers()
+        this.getStudentRemarksListData()
         // this.showAgentStudentActiviyLog()
     }
 }
@@ -1624,5 +1685,32 @@ export default{
     padding: 2px;
     padding-bottom: 4px;
     background-color: #ddd;
+}
+
+.student_remarks_list {
+    width: 100% !important;
+    height: 258px !important;
+    overflow-y: scroll !important;
+    /* overflow-x: hidden; */
+}
+
+.student_remarks_list::-webkit-scrollbar-track
+{
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+    background-color: #F5F5F5;
+    border-radius: 10px;
+}
+
+.student_remarks_list::-webkit-scrollbar
+{
+    width: 10px;
+    background-color: #F5F5F5;
+}
+
+.student_remarks_list::-webkit-scrollbar-thumb
+{
+    background-color: #047EAF;
+    border-radius: 10px;
+    background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
 }
 </style>

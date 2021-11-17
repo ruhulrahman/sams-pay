@@ -59,7 +59,7 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-                        <tbody v-if="list.intakes.length > 0">
+                        <tbody v-if="list.intakes && list.intakes.length > 0">
                             <tr v-for="(item, index) in list.intakes" :key="index">
                                 <td><span class="ml-1" v-html="index + pagination.slOffset"></span></td>
                                 <td>
@@ -104,8 +104,11 @@
                         <tbody v-else>
                             <tr>
                                 <th colspan="10" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no intake data.
+                                    <span v-if="list.intakes === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no intake data.
+                                    </span>
                                 </th>
                             </tr>
                         </tbody>
@@ -148,7 +151,7 @@ export default {
         return {
             visible: true,
             list: {
-                intakes:[]
+                intakes: null
             },
             pagination: {
                 currentPage: 1,

@@ -31,7 +31,7 @@
                                 <th width="15%">Action</th>
                             </tr>
                         </thead>
-                        <tbody v-if="regionList.length > 0">
+                        <tbody v-if="regionList && regionList.length > 0">
                             <tr v-for="(region, index) in regionList" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td v-html="region.title"></td>
@@ -60,7 +60,13 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <td colspan="4" class="text-danger text-center">Data not found!</td>
+                                <th colspan="4" class="text-center">
+                                    <span v-if="regionList === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no region data.
+                                    </span>
+                                </th>
                             </tr>
                         </tbody>
                     </table>
@@ -134,7 +140,7 @@ export default{
                 }
             },
             regionCountryList: [],
-            regionList: [],
+            regionList: null,
             usersList: [],
         };
     },

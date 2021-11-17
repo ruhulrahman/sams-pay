@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
-            <div class="col-md-7 d-flex">
+            <div class="col-md-5 d-flex">
                 <div class="col-md-5">
                     <div class="d-flex" v-if="agentListInfo.agent_company">
                         <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
@@ -76,7 +76,7 @@
                 </h6>
 
             </div>
-            <div class="col-md-5 d-flex">
+            <div class="col-md-7 d-flex">
                 <div class="col-md-9">
                     <button type="button" class="btn btn-primary waves-effect"><i data-feather='download'></i> Download</button>
                     <button v-if="agentListInfo.fo_status == null && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
@@ -141,7 +141,7 @@
             <div class="card-datatable table-responsive pt-0">
                 <div class="form-row" style="margin-top: 15px;">
                     <div class="col-md-5 pl-2">
-                        <span v-if="agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-7">
                         <div class="d-flex align-items-center float-right  mb-1">
@@ -194,7 +194,7 @@
                             <th class="px-1 text-center"  width="7%">Actions</th>
                         </tr>
                     </thead>
-                    <tbody v-if="agentStudentListData.length > 0">
+                    <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
                             <td class="px-1">
                                 <span class="d-inline" v-html="index + pagination.slOffset"></span>
@@ -314,8 +314,11 @@
                     <tbody v-else>
                         <tr>
                             <th colspan="9" class="text-center">
-                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                Found no student data.
+                                <span v-if="agentStudentListData === null" >Processing...</span>
+                                <span v-else >
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no student data.
+                                </span>
                             </th>
                         </tr>
                     </tbody>
@@ -488,7 +491,7 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
-            agentStudentListData: [],
+            agentStudentListData: null,
             totalCommissionAmount: 0,
             agentStudentData: [],
             agentListInfo: [],
@@ -874,6 +877,7 @@ export default{
 
             try {
                 // console.log('list_id', list_id)
+                this.agentStudentListData = null
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);

@@ -82,7 +82,7 @@
                                 <th>View</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody v-if="list.as_list_requests.data && list.as_list_requests.data.length > 0">
                             <tr v-for="(row, index) in list.as_list_requests.data" :key="index">
                                 <td v-html="index+1"></td>
                                 <td>
@@ -122,13 +122,16 @@
                                     <i class="fa fa-search hand" v-on:click="toggle_list_req_comments(true, row)"></i>
                                 </td>
                             </tr>
-                            <tr v-show="!list.as_list_requests.data.length">
-                                <td colspan="8" class="text-center">
-                                    <strong>
-                                        <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="8" class="text-center">
+                                    <span v-if="list.as_list_requests.data === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
                                         You have no Communications here.
-                                    </strong>
-                                </td>
+                                    </span>
+                                </th>
                             </tr>
                         </tbody>
                     </table>
@@ -363,7 +366,7 @@ export default{
         return {
             list:{
                 as_list_requests:{
-                    data:[]
+                    data: null
                 },
                 list_req_types:[],
                 list_req_comments:[],

@@ -55,7 +55,7 @@
                     <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
                     <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
                     <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
-                    <button v-if="agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_agent()">
+                    <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_agent()">
                         <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                         <span> Send List to Agent</span>
                     </button>
@@ -149,12 +149,12 @@
                             <th class="px-1" width="30%">COURSE Details</th>
                             <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
-                            <th class="px-1">Status</th>
+                            <!-- <th class="px-1">Status</th> -->
                             <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
                             <th class="px-1">Actions</th>
                         </tr>
                     </thead>
-                    <tbody v-if="agentStudentListData.length > 0">
+                    <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
                             <!-- <td>
                                 <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
@@ -226,9 +226,9 @@
                             </td>
 
 
-                            <td class="px-1">
+                            <!-- <td class="px-1">
                                 <div class="d-flex justify-content-left align-items-center"><span data-toggle="tooltip" data-html="true" class="badge badge-light-success" title="" data-original-title="<span>Confirmed<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Confirmed</span><span data-toggle="tooltip" data-html="true" class="badge  badge-light-warning ml-1" title="" data-original-title="<span>Not Arrived<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Not Arrived</span><span data-toggle="tooltip" data-html="true" class="badge badge-light-success ml-1" title="" data-original-title="<span>Full Paid<br> <span class='font-weight-bold'>Mizanur Rahman</span> <br> <span class='font-weight-bold text-danger'>36 minutes ago</span></span>">Full Paid</span></div>
-                            </td>
+                            </td> -->
                             <!-- <td>
                                 <div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div>
                             </td> -->
@@ -241,8 +241,11 @@
                     <tbody v-else>
                         <tr>
                             <th colspan="7" class="text-center">
-                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                Found no student data.
+                                <span v-if="agentStudentListData === null" >Processing...</span>
+                                <span v-else >
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no student data.
+                                </span>
                             </th>
                         </tr>
                     </tbody>
@@ -416,7 +419,7 @@ export default{
             agentStudentListActivitylog: [],
             agentStudentActivitylog: [],
             agentListInfo: [],
-            agentStudentListData: [],
+            agentStudentListData: null,
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,

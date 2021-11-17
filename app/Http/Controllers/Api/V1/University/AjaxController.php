@@ -196,17 +196,33 @@ class AjaxController extends Controller{
 			]);
 		} else if($name=="get_university_intake_list"){
 
-			$list=model('UniversityIntake')::where([
+			$intake_status_active = get_status('intake_status_published');
+			$intake_status_draft = get_status('intake_status_draft');
+			$intake_status_closed = get_status('intake_status_closed');
+
+			$list = model('UniversityIntake')::where([
 				'uni_id'=>$auth_uni->id
 			])->with([
 				'university', 'related_agent_list', 'verification_status'
-			])->orderBy(
-				'intake_month', 'DESC'
-			)->get();
+			])->orderBy('intake_month', 'DESC');
+
+			if ($req->status) {
+				$status = get_status($req->status);
+				$list->where('status', $status->id);
+			}
+
+			$intakeListData = $list->get();
+
+			$query = model('UniversityIntake')::where('uni_id', $auth_uni->id);
+
+			$total_count = (clone $query)->count();
+			$active_count = (clone $query)->where('status', $intake_status_active->id)->count();
+			$draft_count = (clone $query)->where('status', $intake_status_draft->id)->count();
+			$closed_count = (clone $query)->where('status', $intake_status_closed->id)->count();
 
 			$as_submitted_status=get_status('as_submission_submitted');
 
-			foreach($list as $row){
+			foreach($intakeListData as $row){
 				$row->verified_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count();
 				$row->unverified_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count();
 				$row->total_submitted_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->count();
@@ -214,7 +230,11 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('University intake data list', 200, [
-				'list' => $list
+				'list' => $intakeListData,
+				'total_count' => $total_count,
+				'active_count' => $active_count,
+				'draft_count' => $draft_count,
+				'closed_count' => $closed_count,
 			]);
 
 		} else if($name=="get_intake_list"){
@@ -1861,13 +1881,24 @@ class AjaxController extends Controller{
 
 			$total_io_status =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
-				'list_id' => $agentStudentList->id,
-			])->whereNotIn('io_status', [$io_status_completed->id, $io_status_declined->id])
-			->exists();
+				'list_id' => $req->list_id,
+			])->count();
 
-			return res_msg('Total Commission', 200, [
-				'data' => $total_io_status ? FALSE : TRUE
-			]);
+			$io_status_completed_data =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+			])->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id])
+			->count();
+
+			if ($total_io_status == $io_status_completed_data) {
+				return res_msg('Total Commission', 200, [
+					'data' => TRUE
+				]);
+			} else {
+				return res_msg('Total Commission', 200, [
+					'data' => FALSE
+				]);
+			}
 
 		} else if($name=="get_fo_agent_all_student_fo_status_completed"){
 
@@ -1880,16 +1911,32 @@ class AjaxController extends Controller{
 			}
 
 			$fo_status_completed = get_status('student_fo_status_completed');
+			$io_status_completed = get_status('student_io_status_completed');
 
 			$fo_status =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
-				'list_id' => $agentStudentList->id,
-			])->whereNotIn('finance_office_status', [$fo_status_completed->id])
-			->exists();
+				'list_id' => $req->list_id,
+				'io_status' => $io_status_completed->id
+			])->count();
 
-			return res_msg('Total Commission', 200, [
-				'data' => $fo_status ? FALSE : TRUE
-			]);
+			info($fo_status);
+
+			$fo_status_completed_data =model('AgentStudent')::where([
+				'agent_company_id' => $agentStudentList->agent_company_id,
+				'list_id' => $agentStudentList->id,
+				'io_status' => $io_status_completed->id
+			])->where('finance_office_status', $fo_status_completed->id)
+			->count();
+
+			if ($fo_status == $fo_status_completed_data) {
+				return res_msg('Total Commission', 200, [
+					'data' => TRUE
+				]);
+			} else {
+				return res_msg('Total Commission', 200, [
+					'data' => FALSE
+				]);
+			}
 
 		}elseif($name=="io_get_fo_review_reason"){
 
@@ -2157,6 +2204,17 @@ class AjaxController extends Controller{
 
 			return res_msg('Student\'s requirement list.', 200, [
 				'stu_reqs'=>$stu_reqs->latest()->get()
+			]);
+
+		} else if($name=="get_student_remarks_list_id_wise_data"){
+
+			$studentRemark = model('StudentRemark')::with('added_by', 'university')->where([
+				'as_list_id' => $req->list_id,
+				'remarks_type' => 'university',
+			])->latest()->get();
+
+			return res_msg('Student Remarks list.', 200, [
+				'list'=> $studentRemark
 			]);
 
 		}
@@ -5273,6 +5331,35 @@ class AjaxController extends Controller{
 			);
 
 			return res_msg('Student requirement added successfully!.');
+
+		} else if($name=="store_student_remarks"){
+
+			$validator = Validator::make($req->all(), [
+				'remarks' => 'required',
+				'list_id' => 'required',
+			], [
+				'remarks.required'=>'Please enter remarks.',
+				'list_id.required'=>'List id not found'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+
+			model('StudentRemark')::create([
+				'uni_id' => $auth_uni->id,
+				'agent_company_id' => $agentStudentList ? $agentStudentList->agent_company_id : NULL,
+				'as_list_id' => $req->list_id,
+				'remarks' => $req->remarks,
+				'remarks_type' => 'university',
+				'added_by' => $auth_user->id,
+			]);
+
+			return res_msg('Student remarks added successfully!.');
 
 		}
 

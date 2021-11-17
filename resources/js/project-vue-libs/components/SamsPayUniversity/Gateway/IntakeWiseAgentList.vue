@@ -160,7 +160,7 @@
                                 <th width="15%">Action</th> -->
                             </tr>
                         </thead>
-                        <tbody v-if="listData.length > 0">
+                        <tbody v-if="listData && listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="account-manager px-1">
@@ -300,8 +300,11 @@
                         <tbody v-else>
                             <tr>
                                 <th colspan="10" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no agent data.
+                                    <span v-if="listData === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no agent data.
+                                    </span>
                                 </th>
                             </tr>
                         </tbody>
@@ -393,6 +396,7 @@ export default{
                 perPage: 2,
                 slOffset: 1
             },
+            loading: true,
             total_list_data: 0,
             total_io_status: 0,
             total_fo_status: 0,
@@ -415,7 +419,7 @@ export default{
                 fo_status: '',
                 cl_status: '',
             },
-            listData: [],
+            listData: null,
             flag:{
                 show_agent_form: false,
                 show_filter: false,
@@ -623,10 +627,10 @@ export default{
                 }else{
 
                     try{
-
                         var server_res=await jq.get(ref.url('api/v1/university/ajax/get_uni_intake_info'), {
                             intake_id: intake_id
                         });
+                        this.loading = false
 
                         ref.info.intake=server_res.data.intake;
                         ref.info.total_agents=server_res.data.total_agents;

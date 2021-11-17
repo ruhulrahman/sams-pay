@@ -179,79 +179,81 @@
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
-                                <!-- <th width="2%">#</th> -->
-                                <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th class="align-middle" style="width:20%;">Name</th>
-                                <th style="width:8%;">DOB</th>
-                                <th style="width:17%;">Course Level</th>
-                                <th style="width:7%;">Start Date</th>
-                                <th style="width:17%;">Course Title</th>
-                                <th style="width:7%;">Tuition fee</th>
-                                <!-- <th>Commission</th> -->
+                                <th class="px-1" width="2%">#</th>
+                                <th class="px-1" width="20%">Student Details</th>
+                                <th class="px-1" width="15%">COURSE Details</th>
+                                <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
+                                <th width="5%" class="text-right px-1">Commission</th>
+                                <th width="10%" class="text-center px-1">Start Date</th>
                                 <th class="text-center"  style="width:7%;">Status</th>
                                 <th style="width:10%;">Actions</th>
                             </tr>
                         </thead>
-                        <tbody v-if="studentList.length > 0">
+                        <tbody v-if="studentList && studentList.length > 0">
                             <tr v-for="(item, index) in studentList" :key="index">
-                                <!-- <td>
-                                    <span v-html="index + pagination.slOffset"></span>
-                                </td> -->
-                                <td>
-                                    <small  class="ml-1" v-html="item.uni_ref_no"></small>
-                                    <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                
+                                <td class="px-1">
+                                    <span class="d-inline" v-html="index + pagination.slOffset"></span>
                                 </td>
-                                <td class="sorting_1">
-                                    <div class="d-flex justify-content-left align-items-center">
-                                        <!-- <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="form-check-input" value="">
-                                        </div> -->
-                                        <div class="avatar-wrapper">
+                                <td class="px-1">
+                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
+                                        <div @click="editData(item)" class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="#/student-list" class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
-                                                <small class="font-weight-bold"><small class="text-uclan" v-html="item.first_name+' '+item.last_name"></small> 
-                                                    <small title="Possible conflict with other agents">
-                                                        <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
-                                                    </small>
-                                                </small>
-                                            </a>
-                                            <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
-                                            <!-- <small v-if="item.dob" v-html="dDate(item.dob)"></small> -->
+                                            <div @click="editData(item)" class="text-dark">
+                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="14"
+                                                    height="14"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="2"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    class="feather feather-check"
+                                                >
+                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                            </div>
+                                            <small @click="editData(item)" class="emp_post text-muted" >
+                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                            <span v-html="item.funding_source"></span>
+                                            </small>
+                                            <small class="text-truncate align-middle cursor-pointer">
+                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
+                                                    <strong v-html="item.uni_ref_no"></strong>
+                                                </span>
+                                            </small>
                                         </div>
                                     </div>
                                 </td>
-                                <td>
-                                    <span v-if="item.dob" v-html="dDate(item.dob)"></span>
-                                </td>
-                                <td>
-                                    <!-- <small  class="text-truncate align-middle" v-html="item.subject"></small><br> -->
-                                            <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
-                                    <small class="emp_post text-muted">
+                                <td class="px-1">
+                                    <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                        <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
+                                    </span>
+                                    <br />
 
-                                            <!-- <small v-html="dMonth(item.start_date)"></small> -->
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
+
+                                        <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                     </small>
                                 </td>
-                                <td>
-                                    <span v-html="dMonth(item.intake_month)"></span>
+                                <td class="px-1"> 
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
                                 </td>
-                                <td>
-                                    <span v-html="item.subject"></span>
+                                <td class="px-1">
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                                 </td>
-                                <td class="text-right">
-                                    <small class="d-block" v-html="'£ '+ integer(item.tuition_fee)"></small>
+                                <td class="text-center px-1">
+                                    <span v-html="dMonth(item.start_date)"></span>
                                 </td>
-                                <!-- <td>
-                                    <span class="d-block">£ 00</span>
-                                </td>
-                                <td class="text-center">£ 00</td> -->
-                                <!-- <td>
-                                    <small class="text-truncate align-middle float-right">£ 3,200</small><br>
-                                    <small class="emp_post text-muted float-right">@ 20%</small>
-                                </td> -->
                                 <td class="text-center">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                     <!-- <small class="d-block text-muted" v-html="dMonth(item.intake_month)"></small> -->
@@ -270,8 +272,11 @@
                         <tbody v-else>
                             <tr>
                                 <th colspan="9" class="text-center">
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no student data.
+                                    <span v-if="studentList === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no student data.
+                                    </span>
                                 </th>
                             </tr>
                         </tbody>
@@ -328,7 +333,7 @@ export default{
     data:()=>{
         return {
             visible: true,
-            studentList: [],
+            studentList: null,
             regionList: [],
             regionCountryList: [],
             statusTreeSlectList: [],

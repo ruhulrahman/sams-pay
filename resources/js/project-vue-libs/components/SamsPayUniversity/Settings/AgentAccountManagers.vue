@@ -27,7 +27,7 @@
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
-                    <tbody v-if="list.managers.length">
+                    <tbody v-if="list.managers && list.managers.length">
                         <tr v-for="(row, index) in list.managers" :key="row.id">
                             <td v-html="index+1" class="text-center"></td>
                             <td>
@@ -58,10 +58,14 @@
                             </td>
                         </tr>
                     </tbody>
-                    <tbody v-show="!list.managers.length">
+                    <tbody v-else>
                         <tr>
-                            <th colspan="7" class="text-center text-danger">
-                                Found no agent account manager
+                            <th colspan="7" class="text-center">
+                                <span v-if="list.managers === null" >Processing...</span>
+                                <span v-else >
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no agent account manager.
+                                </span>
                             </th>
                         </tr>
                     </tbody>
@@ -184,8 +188,8 @@ export default {
     data: ()=>{
         return {
             list:{
-                managers:[],
-                regions:[]
+                managers: null,
+                regions: []
             },
             flag:{
                 show_manager_form: false

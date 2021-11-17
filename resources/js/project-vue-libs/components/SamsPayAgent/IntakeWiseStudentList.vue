@@ -64,10 +64,10 @@
                                     </span>
                                 </button>
                             </div>
-                            <div class="line" v-if="ss_counter.total_disputed">
+                            <div class="line" v-if="ss_counter.total_disputed && ss_counter.total_confirmed">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" :class="{ active: isActive('three') }" v-if="ss_counter.total_disputed">
+                            <div class="step" :class="{ active: isActive('three') }" v-if="ss_counter.total_disputed && ss_counter.total_confirmed">
                                 <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">4</span>
                                     <span class="bs-stepper-label">
@@ -79,18 +79,18 @@
                         </div>
                         <div class="bs-stepper-content">
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
-                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :list_info="agentStudentListItem"></submitted-unsubmitted-student-list>
+                                <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></submitted-unsubmitted-student-list>
                             </div>
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <submitted-student-list ref="submitted_list" :list_info="agentStudentListItem"></submitted-student-list>
+                                <submitted-student-list ref="submitted_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></submitted-student-list>
                             </div>
 
                             <div id="confirmed" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <confirmed-student-list ref="confirmed_list" :list_info="agentStudentListItem"></confirmed-student-list>
+                                <confirmed-student-list ref="confirmed_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></confirmed-student-list>
                             </div>
 
                             <div id="disputed" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <disputed-student-list ref="disputed_list" :list_info="agentStudentListItem"></disputed-student-list>
+                                <disputed-student-list ref="disputed_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></disputed-student-list>
                             </div>
 
                         </div>
