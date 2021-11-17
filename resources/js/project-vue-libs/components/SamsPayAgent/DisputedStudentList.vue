@@ -133,95 +133,79 @@
                         <thead>
                             <tr>
                                 <th class="px-1" width="2%">#</th>
-                                <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th style="width:15%;">Name</th>
-                                <th style="width:8%;">DOB</th>
-                                <th style="width:15%;">Course Info</th>
-                                <th style="width:7%;">Start Date</th>
-                                <th style="width:10%;">Course Title</th>
-                                <th style="width:7%;">Tuition fee</th>
-                                <th style="width:7%;">Scholarship</th>
-                                <th style="width:10%;">Source of Income</th>
+                                <th class="px-1" width="20%">Student Details</th>
+                                <th class="px-1" width="15%">COURSE Details</th>
+                                <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
+                                <th width="5%" class="text-right px-1">Commission</th>
+                                <th width="10%" class="text-center px-1">Start Date</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
-                            <template v-for="(item, index) in studentList">
-
-                            <tr :class="getBackgroundColor(item)" :key="index">
+                            <tr v-for="(item, index) in studentList" :key="index">
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
                                 </td>
-                                <td>
-                                    <small  class="ml-1" v-html="item.uni_ref_no"></small>
-                                </td>
-                                <td class="sorting_1">
-                                    <div class=" d-flex justify-content-left align-items-center">
-                                        <!-- <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="form-check-input" value="">
-                                        </div> -->
-                                        <div class="avatar-wrapper">
+                                <td class="px-1">
+                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
+                                        <div @click="editData(item)" class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <div class="user_name text-truncate text-dark" data-toggle="modal" data-target="#modals-show-student">
-                                                <small class="font-weight-bold"><small class="text-uclan" v-html="item.first_name+' '+item.last_name"></small> 
-                                                    <small title="Possible conflict with other agents">
-                                                        <i data-feather="alert-triangle" style="color:#FF9F43;"></i>
-                                                    </small>
-                                                </small>
+                                            <div @click="editData(item)" class="text-dark">
+                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="14"
+                                                    height="14"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="2"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    class="feather feather-check"
+                                                >
+                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                             </div>
-                                            <!-- <small class="emp_post text-muted" v-html="item.country.name"></small> -->
-                                            <!-- <small v-if="item.dob" v-html="dDate(item.dob)"></small> -->
+                                            <small @click="editData(item)" class="emp_post text-muted" >
+                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                            <span v-html="item.funding_source"></span>
+                                            </small>
+                                            <small class="text-truncate align-middle cursor-pointer">
+                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
+                                                    <strong v-html="item.uni_ref_no"></strong>
+                                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11 && ss_counter.cl_status" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                                </span>
+                                            </small>
                                         </div>
                                     </div>
                                 </td>
-                                <td>
-                                    <span v-if="item.dob" v-html="dDate(item.dob)"></span>
-                                </td>
-                                <td>
-                                    <!-- <small  class="text-truncate align-middle" v-html="item.subject"></small><br> -->
-                                            <small v-html="cn(item, 'course_level_data.name', 'N/A')" class="mr-1"></small>
-                                    <small class="emp_post text-muted">
+                                <td class="px-1">
+                                    <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                        <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
+                                    </span>
+                                    <br />
 
-                                            <!-- <small v-html="dMonth(item.intake_month)"></small> -->
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
+
+                                        <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                     </small>
                                 </td>
-                                <td>
+                                <td class="px-1"> 
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
+                                </td>
+                                <td class="px-1">
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
+                                </td>
+                                <td class="text-center px-1">
                                     <span v-html="dMonth(item.start_date)"></span>
                                 </td>
-                                <td>
-                                    <span v-html="item.subject"></span>
-                                </td>
-                                <td class="text-right">
-                                    <small class="d-block" v-html="'£ '+ float2(item.tuition_fee)"></small>
-                                </td>
-                                <td class="text-right">
-                                    <small class="d-block" v-html="'£ '+ float2(item.scholarship)"></small>
-                                </td>
-                                <td class="text-center              ">
-                                    <small class="d-block" v-html="item.funding_source"></small>
-                                </td>
-                                
-                                <!-- <td class="px-1">
-                                    <div class="d-flex">
-                                        <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + agt_accept_status_color(item)" :disabled="disabled">
-                                            <template #button-content>
-                                                <small style="font-size: 10px" v-html="agt_accept_status_name(item)"></small>
-                                            </template>
-                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in agentAcceptStatusList" v-on:click="agentAcceptStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
-                                            </b-dropdown-item>
-                                        </b-dropdown>
-                                        <div v-if="item.agent_accept_remarks">
-                                            <i :class="'fa fa-info-circle ml-1 text-' + agt_accept_status_color(item)" v-if="item.agent_accept_remarks.remarks" v-tooltip="item.agent_accept_remarks.remarks"></i>
-                                            <i :class="'fa fa-info-circle ml-1 text-' + agt_accept_status_color(item)" v-if="item.agent_accept_remarks.remarks_date" v-tooltip="item.agent_accept_remarks.remarks_date"></i>
-                                        </div>
-                                    </div>
-                                </td> -->
                             </tr>
-                            </template>
                         </tbody>
                         <tbody v-else>
                             <tr>
