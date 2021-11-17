@@ -2535,6 +2535,71 @@ class AjaxController extends Controller
 
 			return res_msg('Student requirement added successfully!.');
 
+		}elseif($name=="save_stu_req_doc_or_info"){
+
+			$v=Validator::make($req->all(), [
+				'id'=>'required|exists:student_requirements',
+				'information' => 'nullable|string',
+				'attachments'=>'nullable|array',
+				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
+			], [
+				'attachments.*.file'=>'Add vaild file format for attachments',
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.mimes'=>'Please upload permitted file type only'
+			]);
+
+			if($v->fails()){
+				$errors = $v->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$stu_req=model('StudentRequirement')::find($req->id);
+
+			if($stu_req->need_to_upload && empty($req->attachments)){
+				return res_msg('Please upload required document.', 422);
+			}elseif(!$stu_req->need_to_upload && empty($req->information)){
+				return res_msg('Please provide required information.', 422);
+			}
+
+			if($stu_req->need_to_upload){
+
+				$attachments=$req->attachments;
+
+				if($attachments){
+	
+					foreach($attachments as $key=>$attachment){
+	
+						if($key==0){
+	
+							$aws_media=upload_aws_media($attachment);
+							$stu_req->aws_media_id=$aws_media->id;
+							$stu_req->save();
+	
+						}else exit;
+	
+					}
+	
+				}
+
+				$msg="Student's required document submitted successfully!.";
+
+			}else{
+
+				$stu_req->information=$req->information;
+				$stu_req->save();
+
+				$msg="Student's required infromation submitted successfully!.";
+
+			}
+
+			$stu_req=model('StudentRequirement')::with(
+				'uni', 'as_list', 'agent_student', 'media', 'added_by'
+			)->find($req->id);
+
+			return res_msg($msg, 200, [
+				'active_stu_req'=>$stu_req
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

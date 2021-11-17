@@ -198,7 +198,7 @@
               <span v-show="info.active_stu_req.completed_at" class="badge badge-light-success badge-pill">Completed</span>
 
               <small>
-                <i v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                <i v-if="cn(info.active_stu_req, 'added_by.user_type', null) && info.active_stu_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
                 <i v-else class="fa fa-university mx-25"></i>
                 <span v-html="cn(info.active_stu_req, 'added_by.name', 'N/A')"></span>
                 <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>

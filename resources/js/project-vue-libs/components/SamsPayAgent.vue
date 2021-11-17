@@ -77,7 +77,7 @@ const router=new VueRouter({
 router.beforeEach((to, from, next)=>{
 
   //var jwt_token=localStorage.getItem('jwt_token');
-  var api_token=localStorage.getItem('api_token');
+  var api_token=localStorage.getItem('agent_api_token');
 
   if(to.name=='AgentSignup' || to.name=='ForgotPassword' || to.name=='ResetPassword') next();
   else if(to.name!=='Login' && !api_token) next({ name: 'Login' });
@@ -99,12 +99,12 @@ export default {
 		ref.$store.commit('setBaseUrl', ref.base_url);
 		ref.$store.commit('setApiUrl', ref.api_url);
 
-    var api_token=localStorage.getItem('api_token');    
+    var api_token=localStorage.getItem('agent_api_token');    
 
     if(api_token){
 
       ref.$store.commit('setApiToken', api_token);
-      ref.ajax_setup();
+      ref.ajax_setup('agent_api_token');
 
       try{
 

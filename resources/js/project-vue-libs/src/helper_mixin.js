@@ -142,19 +142,17 @@ export default {
 			return if_false;
 
 		},
-		ajax_setup:function(jwt_auth=false){
+		ajax_setup:function(token_name='api_token'){
 
 			var ref=this;
 			var api_token=ref.api_token;
 			
-			if(localStorage.getItem('api_token')){
-				api_token=localStorage.getItem('api_token');
+			if(localStorage.getItem(token_name)){
+				api_token=localStorage.getItem(token_name);
 			}
 
-			var jwt_token=localStorage.getItem('jwt_token');
-			var token=(jwt_auth && jwt_token)?jwt_token:api_token;
 			var headers={
-				'Authorization': 'Bearer '+token,
+				'Authorization': 'Bearer '+api_token,
 				'Access-Control-Allow-Origin': '*'
 			};
 
@@ -268,7 +266,7 @@ export default {
 		check_uni_auth: async function(){
 
 			var ref=this;
-			var api_token=localStorage.getItem('api_token');
+			var api_token=localStorage.getItem('uni_api_token');
 
 			if(!api_token){
 				ref.$router.push('/login');

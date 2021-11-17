@@ -411,12 +411,12 @@ export default{
                                 label:'Currency',
                                 icon:'dollar-sign',
                                 url:''
-                            },{
+                            } */,{
                                 id:'commission',
                                 label:'Commission',
                                 icon:'percent',
                                 url:'/settings/commission'
-                            } */,{
+                            },{
                                 id:'region_list',
                                 label:'Region List',
                                 icon:'map-pin',
@@ -495,7 +495,8 @@ export default{
 		logout: function(){
 
 			let ref=this;
-			localStorage.clear();
+			//localStorage.clear();
+            localStorage.removeItem('uni_api_token');
 			ref.$router.push('/');
 
 		},

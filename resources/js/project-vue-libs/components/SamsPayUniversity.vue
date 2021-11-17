@@ -45,7 +45,8 @@ const store=new Vuex.Store({
         name: 'Unknown'
       },
       university:{
-        logo_url:'#'
+        logo_url:'#',
+        commission_type_id: null
       },
       countries:[]
     }
@@ -75,8 +76,7 @@ const router=new VueRouter({
 
 router.beforeEach((to, from, next)=>{
 
-  //var jwt_token=localStorage.getItem('jwt_token');
-  var api_token=localStorage.getItem('api_token');
+  var api_token=localStorage.getItem('uni_api_token');
 
   if(to.name == 'UniversitySignup' || to.name == 'ForgotPassword' || to.name == 'ResetPassword') next();
 
@@ -99,12 +99,12 @@ export default {
 		ref.$store.commit('setBaseUrl', ref.base_url);
 		ref.$store.commit('setApiUrl', ref.api_url);
 
-    var api_token=localStorage.getItem('api_token');    
+    var api_token=localStorage.getItem('uni_api_token');
 
     if(api_token){
 
       ref.$store.commit('setApiToken', api_token);
-      ref.ajax_setup();
+      ref.ajax_setup('uni_api_token');
 
       try{
 

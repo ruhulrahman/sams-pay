@@ -136,14 +136,14 @@
                             <tr>
                                 <th class="px-1" width="2%">#</th>
                                 <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
-                                <th class="align-middle"  style="width:15%;">Name</th>
+                                <th style="width:15%;">Name</th>
                                 <th style="width:8%;">DOB</th>
                                 <th style="width:15%;">Course Info</th>
                                 <th style="width:7%;">Start Date</th>
                                 <th style="width:10%;">Course Title</th>
                                 <th style="width:7%;">Tuition fee</th>
                                 <th class="py-1" style="width:7%;">Scholarship</th>
-                                <th class="py-1" style="width:10%;">Source of Income</th>
+                                <th class="py-1 text-center" style="width:10%;">Source of Income</th>
                                 <th class="text-center py-1">Actions</th>
                             </tr>
                         </thead>
@@ -215,14 +215,17 @@
                                     </div>
                                 </td> -->
                                 <td class="text-center py-1">
-                                    <i aria-hidden="true" class="fa fa-list-ul mr-25" v-tooltip="'Requirements'" v-on:click="open_stu_requirements(item)"></i>
+                                    <button type="button" class="btn btn-outline-primary btn-sm mr-25"          v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
+                                    >
+                                        <i aria-hidden="true" class="fa fa-list-ul"></i>
+                                    </button>
                                 </td>
                             </tr>
                             </template>
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="9" class="text-center">
+                                <th colspan="10" class="text-center">
                                     <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
                                     Found no student data.
                                 </th>

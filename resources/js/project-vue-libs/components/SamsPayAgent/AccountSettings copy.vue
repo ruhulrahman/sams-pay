@@ -325,7 +325,7 @@ export default {
         upload_company_logo: function(form_data){
 
             var ref=this;
-            ref.ajax_setup();
+            ref.ajax_setup('agent_api_token');
             var jq=ref.jq();
             var url=ref.url('api/v1/agent/ajax/upload_agent_company_logo');
 

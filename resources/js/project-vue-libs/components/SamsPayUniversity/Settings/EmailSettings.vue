@@ -163,7 +163,7 @@ export default{
         upload_invitation_email_image: function(form_data){
 
           var ref=this;
-          ref.ajax_setup();
+          ref.ajax_setup('uni_api_token');
           var jq=ref.jq();
           var url=ref.url('api/v1/university/ajax/upload_invitation_email_image');
           form_data.append('invitation_email_id', ref.form.email_settings.id);

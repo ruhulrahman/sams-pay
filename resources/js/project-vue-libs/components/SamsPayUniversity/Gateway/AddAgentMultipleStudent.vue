@@ -356,7 +356,7 @@ export default{
                 maxFiles: 1,
                 acceptedFiles: '.xls,.xlsx',
                 headers: {
-                    'Authorization': 'Bearer '+ localStorage.getItem('api_token'),
+                    'Authorization': 'Bearer '+ localStorage.getItem('uni_api_token'),
                     'Access-Control-Allow-Origin': '*'
                 }
             }

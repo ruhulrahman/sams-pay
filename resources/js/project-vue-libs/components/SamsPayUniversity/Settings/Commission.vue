@@ -454,10 +454,15 @@ export default{
                     }
                 });
         },
+        store_uni: function(){
+            return this.$store.state.site.university.commission_type_id;
+        }
     },
-    created () {
-        this.commissionTypeId = this.$store.state.site.university.commission_type_id
+    created(){
+        
+        this.commissionTypeId = this.store_uni;
         this.setup_urls();
+        
     },
     methods:{
         insert_reset: function () {

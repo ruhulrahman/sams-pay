@@ -199,7 +199,7 @@ export default{
         upload_company_logo: function(form_data){
 
           var ref=this;
-          ref.ajax_setup();
+          ref.ajax_setup('uni_api_token');
           var jq=ref.jq();
           var url=ref.url('api/v1/university/ajax/upload_uni_logo');
 
@@ -233,7 +233,7 @@ export default{
         upload_company_cover: function(form_data){
 
           var ref=this;
-          ref.ajax_setup();
+          ref.ajax_setup('uni_api_token');
           var jq=ref.jq();
           var url=ref.url('api/v1/university/ajax/upload_uni_cover');
 

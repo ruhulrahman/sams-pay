@@ -109,10 +109,10 @@ export default {
                 var res=await jq.post(url, form_data);
                 ref.alert(res.msg);
                 ref.reset_forms();
-                localStorage.setItem('api_token', res.data.api_token);
+                localStorage.setItem('uni_api_token', res.data.api_token);
                 localStorage.setItem('base_url', ref.base_url);
                 ref.$store.commit('setApiToken', res.data.api_token);
-                ref.ajax_setup();
+                ref.ajax_setup('uni_api_token');
 
                 ref.$store.commit('siteInfo', {
                     key: 'auth_user',

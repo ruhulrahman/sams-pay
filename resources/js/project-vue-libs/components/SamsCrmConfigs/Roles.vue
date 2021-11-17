@@ -412,7 +412,7 @@ export default {
     created: function(){
         var ref=this;
         ref.setup_urls();
-        ref.ajax_setup();
+        ref.ajax_setup('uni_api_token');
     },
     mounted: function(){
         this.init_data();

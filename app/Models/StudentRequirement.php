@@ -23,7 +23,7 @@ class StudentRequirement extends Model{
     }
 
     public function media(){
-        return $this->belongsTo(AwsMedia::class, 'media_id');
+        return $this->belongsTo(AwsMedia::class, 'aws_media_id');
     }
 
     /* public function attachments(){
@@ -34,8 +34,8 @@ class StudentRequirement extends Model{
 
     public function getMediaUrlAttribute(){
 
-        if($this->media_id){
-            return tmp_aws_media($this->media_id);
+        if($this->aws_media_id){
+            return tmp_aws_media($this->aws_media_id);
         }else return NULL;
 
     }
