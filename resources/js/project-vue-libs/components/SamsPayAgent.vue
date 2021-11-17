@@ -111,7 +111,7 @@ export default {
         var res=await jq.get(ref.url('api/v1/agent/ajax/auth_user_info'));
 
         if(res.data.auth_user.user_type!='agent'){
-          localStorage.clear();
+          localStorage.removeItem('agent_api_token');
           ref.$router.push('/login');
         }
 

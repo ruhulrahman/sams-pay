@@ -74,7 +74,7 @@ class AuthController extends Controller{
         $agent->institute_id = $agent_company->id;
         $agent->save(); 
 
-        $agent->tokens()->delete();
+        //$agent->tokens()->delete();
         $sanctum_token=$agent->createToken('agent_api_login_token');
 
         $uni_agent_company=model('UniAgentCompany')::where([

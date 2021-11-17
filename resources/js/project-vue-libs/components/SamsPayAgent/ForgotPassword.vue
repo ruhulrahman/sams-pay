@@ -96,7 +96,7 @@ export default {
     },
     created: function(){
         this.setup_urls();
-        localStorage.clear();
+        localStorage.removeItem('agent_api_token');
     }
 }
 </script>

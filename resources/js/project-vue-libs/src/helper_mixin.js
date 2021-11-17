@@ -273,16 +273,6 @@ export default {
 				return;
 			}
 
-			/* var jq=ref.jq();
-
-			try{
-				await jq.get(ref.url('api/v1/university/auth/check'));
-			}catch(err){
-				ref.alert(ref.err_msg(err), 'error');
-				localStorage.clear();
-				await ref.$router.push({ name: 'Login' });
-			} */
-
 		},
         avatarText: function (value) {
             var matches = value.match(/\b(\w)/g);
