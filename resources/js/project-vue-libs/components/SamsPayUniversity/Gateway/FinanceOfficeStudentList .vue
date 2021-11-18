@@ -79,7 +79,7 @@
             <div class="col-md-7 d-flex">
                 <div class="col-md-9">
                     <button type="button" class="btn btn-primary waves-effect"><i data-feather='download'></i> Download</button>
-                    <button v-if="agentListInfo.fo_status == null && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
+                    <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
                         <span>Send Back To I.O.</span>
                     </button>
                     <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
@@ -445,6 +445,9 @@
 
         <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
 
+        <!-- Remark here -->
+        <student-remarks :list_id="list_id" ref="student_remarks_component"/>
+
     </div>
 </template>
 
@@ -462,6 +465,7 @@ import Treeselect from '@riophae/vue-treeselect';
 import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import ActivityLog from '../Partials/ActivityLog.vue';
+import StudentRemarks from '../Partials/StudentRemarks.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -476,7 +480,8 @@ export default{
         UserPlusIcon,
         ListIcon,
         StudentListRequest,
-        ActivityLog
+        ActivityLog,
+        StudentRemarks,
     },
     data:()=>{
         return {
@@ -1403,8 +1408,7 @@ export default{
                 label: item.name
             }
         });
-        // this.showAgentStudentListActiviyLog()
-        // this.showAgentStudentActiviyLog()
+        this.$refs.student_remarks_component.getStudentRemarksListData()
     }
 }
 </script>
