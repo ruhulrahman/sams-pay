@@ -58,12 +58,12 @@
                             </div>
                             <div class="col-12">
                                 <label for="description">Description <span class="text-danger"></span></label>
-                                <vue-editor id="description" :editor-toolbar="bodyContentCustomToolbar" v-model="form.task.description" placeholder="Enter description"></vue-editor>
+                                <vue-editor id="description editor1" :editor-toolbar="bodyContentCustomToolbar" v-model="form.task.description" placeholder="Enter description"></vue-editor>
                             </div>
-                        </div>
-                        <div class="col-12 p-0">
-                            <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="insertFormData()">Save</button>
-                            <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearFormData()">Clear</button>
+                            <div class="col-12 mt-5">
+                                <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="insertFormData()">Save</button>
+                                <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearFormData()">Clear</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -323,5 +323,11 @@ export default {
   position: absolute;
   width: 100%;
   transition: 1s ease;
+}
+/* #editor1 {
+  height: 100px !important;
+} */
+.quillWrapper{
+    height: 6rem;
 }
 </style>
