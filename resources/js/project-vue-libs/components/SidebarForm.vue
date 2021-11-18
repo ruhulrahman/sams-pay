@@ -3,7 +3,7 @@
             <div class="container">
                 <div class="overlay col-lg-7 col-md-7" v-on:click="toggle_sidebar()"></div>
                 <div class="sidebar-form col-lg-5 col-md-5 scrollbar_design">
-                    <button type="button" v-on:click="toggle_sidebar()" class="close">
+                    <button type="button" v-on:click="toggle_sidebar()" class="close cross_button_design">
                         <x-icon></x-icon>                      
                     </button>
                     <slot></slot>
@@ -73,6 +73,13 @@ export default{
         box-shadow: 5px 5px 20px -5px #000;
         /* transition: transform 2s;
          */
+    }
+
+    .cross_button_design {
+        position: absolute;
+        top: 5px;
+        right: 15px;
+        z-index: 99999;
     }
 
     .scrollbar_design {
