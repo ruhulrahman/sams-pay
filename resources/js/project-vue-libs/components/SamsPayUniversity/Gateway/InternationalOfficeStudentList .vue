@@ -454,10 +454,6 @@
         <student-list-request ref="student_list_request"/>
 
         <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
-
-
-        <!-- Remark here -->
-        <student-remarks :list_id="list_id" ref="student_remarks_component"/>
         
     </div>
 </template>
@@ -477,7 +473,6 @@ import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import Hashids from 'hashids';
 import ActivityLog from '../Partials/ActivityLog.vue';
-import StudentRemarks from '../Partials/StudentRemarks.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -496,7 +491,6 @@ export default{
         // BTab,
         // VueEditor,
         ActivityLog,
-        StudentRemarks
     },
     data:()=>{
         return {
@@ -1510,7 +1504,7 @@ export default{
         });
 
         this.get_fo_review_reason();
-        this.$refs.student_remarks_component.getStudentRemarksListData()
+        // this.$refs.student_remarks_component.getStudentRemarksListData()
         // this.showAgentStudentActiviyLog()
     }
 }
