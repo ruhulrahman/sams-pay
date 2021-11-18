@@ -753,9 +753,7 @@ export default{
 
         },
         open_assign_task_modal: function(agent_student_list){
-
             this.$refs.assign_task_modal.getListData(agent_student_list);
-
         },
         getAccountManagerList: async function(){
 

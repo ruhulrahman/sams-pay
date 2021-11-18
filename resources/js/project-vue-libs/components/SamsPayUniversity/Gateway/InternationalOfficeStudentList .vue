@@ -155,11 +155,11 @@
 
                     <!-- <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
                         <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                    </span>
-
-                    <span class="mr-1 font-medium-2" v-tooltip="'Assign a task'" > 
-                        <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                     </span> -->
+
+                    <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
+                        <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                    </span>
 
                     <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
                         <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
@@ -454,7 +454,7 @@
         <student-list-request ref="student_list_request"/>
 
         <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
-        
+        <assign-task ref="assign_task_modal"/>
     </div>
 </template>
 
@@ -473,6 +473,7 @@ import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import Hashids from 'hashids';
 import ActivityLog from '../Partials/ActivityLog.vue';
+import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -491,6 +492,7 @@ export default{
         // BTab,
         // VueEditor,
         ActivityLog,
+        AssignTask
     },
     data:()=>{
         return {
@@ -596,6 +598,9 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+        },
+        open_assign_task_modal: function(agent_student_list){
+            this.$refs.assign_task_modal.getListData(agent_student_list);
         },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
@@ -883,6 +888,7 @@ export default{
                         const params = Object.assign({}, { list_id: this.list_id })
                         var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                         this.agentListInfo = response.data.data
+                        this.agentListInfo.list_id = response.data.data.id
                         if (this.agentListInfo.io_status) {
                             this.disabled = true
                         }
