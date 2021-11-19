@@ -335,4 +335,17 @@ class AuthController extends Controller{
 
 
     }
+
+    public function logout(Request $req){
+
+        $auth_user=auth('sanctum')->user();
+
+        if($auth_user){
+            $auth_user->currentAccessToken()->delete();
+        }
+
+        return res_msg('User logged out successfully!.');
+
+    }
+
 }

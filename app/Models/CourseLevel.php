@@ -12,6 +12,6 @@ class CourseLevel extends Model
     
    public function uni_course()
    {
-      return $this->hasOne(UniversityCourseLevel::class, 'course_level_id', 'id');
+      return $this->hasOne(UniCourseLevel::class, 'course_level_id', 'id');
    }
 }

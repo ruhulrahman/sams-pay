@@ -181,7 +181,7 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_university_course_level_list") {
-			$list = model('UniversityCourseLevel')::with('university', 'course_level')->get();
+			$list = model('UniCourseLevel')::with('university', 'course_level')->get();
 
 			return res_msg('University course level data list', 200, [
 				'list' => $list
@@ -390,7 +390,7 @@ class AjaxController extends Controller
 		} else if ($name == "get_uni_course_level_list") {
 			$uni = $agent_company->agent_universities()->first();
 
-			$course_level_ids = model('UniversityCourseLevel')::where('university_id', $uni->id)->pluck('course_level_id');
+			$course_level_ids = model('UniCourseLevel')::where('university_id', $uni->id)->pluck('course_level_id');
 
 			return res_msg('Course level data list', 200, [
 				'list' => model('CourseLevel')::whereIn('id', $course_level_ids)->where('status', 1)->orderby('serial_count')->get()
@@ -1326,7 +1326,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('UniversityCourseLevel')::create([
+			model('UniCourseLevel')::create([
 				'university_id' => $req->university_id,
 				'course_level_id' => $req->course_level_id,
 				'created_at' => $carbon->now()
@@ -1349,9 +1349,9 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
+			$UniCourseLevel = model('UniCourseLevel')::find($req->id);
 
-			$UniversityCourseLevel->update([
+			$UniCourseLevel->update([
 				'university_id' => $req->university_id,
 				'course_level_id' => $req->course_level_id,
 				'created_at' => $carbon->now()

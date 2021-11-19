@@ -313,6 +313,9 @@ export default {
 
 			if(index > -1) array_data.splice(index, 1);
 
+		},
+		img_on_error: function(ev){
+			ev.target.src = 'https://via.placeholder.com/150?text=No+Image';
 		}
 	} //End of method
 }

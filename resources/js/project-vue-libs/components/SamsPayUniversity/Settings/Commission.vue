@@ -7,7 +7,9 @@
                     <div class="content-header-left col-md-9 col-12 mb-2">
                         <div class="row">
                             <div class="col-12">
-                                <h2 class="content-header-title mb-0">Commission Setup</h2>
+                                <h2 class="content-header-title mb-0">
+                                    Commission Setup
+                                </h2>
                             </div>
                         </div>
                     </div>
@@ -455,12 +457,11 @@ export default{
                 });
         },
         store_uni: function(){
-            return this.$store.state.site.university.commission_type_id;
+            return this.$store.state.site.university;
         }
     },
     created(){
         
-        this.commissionTypeId = this.store_uni;
         this.setup_urls();
         
     },
@@ -588,7 +589,7 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getUniversityCommissionType: async function () {
+        getUniCommissionType: async function () {
             var ref=this;
             var jq=ref.jq();
             try {
@@ -736,13 +737,19 @@ export default{
         },
     },
     mounted: function(){
+
+        //this.commissionTypeId = this.cn(this.store_uni, 'commission_type_id', 0);
+
         feather.replace();
-        this.getUniversityCommissionType();
+        this.getUniCommissionType();
         this.getIntakeList();
         this.getCourseLevelList();
         this.getFaltCommissionList();
         this.getConditionalCommissionList();
         this.getMultiConditionalCommissionList();
+    },
+    beforeUpdate(){
+        this.commissionTypeId = this.store_uni.commission_type_id;
     }
 }
 </script>
