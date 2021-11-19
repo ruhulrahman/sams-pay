@@ -59,6 +59,19 @@
 						</div>
 					</div>
 				</div>
+				<div class="col-md-8">
+					<div class="card">
+						<div class="card-header p-1 border-bottom">
+							<h3>Commission Details</h3>
+						</div>
+						<div class="card-body">
+							<h4 class="text-center my-5">
+								<i class="fa fa-info text-info" aria-hidden="true"></i>
+								Please select a commission type first.
+							</h4>
+						</div>
+					</div>
+				</div>
 			</div><!--end of content body main row-->
 		</div>
 

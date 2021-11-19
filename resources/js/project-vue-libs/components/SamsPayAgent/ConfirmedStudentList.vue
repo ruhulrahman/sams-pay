@@ -1,7 +1,6 @@
 <template>
 
     <div>
-
         <div class="card agency-list-card">
             <div class="card-body p-0">
                 <div class="row p-2">
@@ -236,6 +235,9 @@
                 </div>
             </div>
         </div>
+
+        <!-- Remarks here -->
+       <student-remarks :list_id="search.list_id"/>
     </div>
 </template>
 
@@ -252,6 +254,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import Hashids from 'hashids';
 import moment from 'moment';
+import StudentRemarks from './Partials/StudentRemarks.vue';
 
 export default{
     name: 'ConfirmStudentList',
@@ -262,6 +265,7 @@ export default{
         Treeselect,
         SidebarForm,
         flatPickr,
+        StudentRemarks,
         // MoreVerticalIcon
         // EditIcon,
         // MinusSquareIcon

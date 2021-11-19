@@ -79,7 +79,7 @@
             <div class="col-md-7 d-flex">
                 <div class="col-md-9">
                     <button type="button" class="btn btn-primary waves-effect"><i data-feather='download'></i> Download</button>
-                    <button v-if="agentListInfo.fo_status == null && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
+                    <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
                         <span>Send Back To I.O.</span>
                     </button>
                     <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
@@ -153,11 +153,11 @@
 
                             <!-- <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
                                 <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                            </span>
-
-                            <span class="mr-1 font-medium-2" v-tooltip="'Assign a task'" > 
-                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                             </span> -->
+
+                            <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
+                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                            </span>
 
                             <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
                                 <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
@@ -445,6 +445,8 @@
 
         <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
 
+        <assign-task ref="assign_task_modal"/>
+
     </div>
 </template>
 
@@ -462,6 +464,7 @@ import Treeselect from '@riophae/vue-treeselect';
 import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import ActivityLog from '../Partials/ActivityLog.vue';
+import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -476,7 +479,8 @@ export default{
         UserPlusIcon,
         ListIcon,
         StudentListRequest,
-        ActivityLog
+        ActivityLog,
+        AssignTask
     },
     data:()=>{
         return {
@@ -570,6 +574,9 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+        },
+        open_assign_task_modal: function(agent_student_list){
+            this.$refs.assign_task_modal.getListData(agent_student_list);
         },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
@@ -854,6 +861,7 @@ export default{
                         const params = Object.assign({}, { list_id: this.list_id })
                         var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                         this.agentListInfo = response.data.data
+                        this.agentListInfo.list_id = response.data.data.id
                         if (this.agentListInfo.fo_status) {
                             this.disabled = true
                         }
@@ -1403,8 +1411,7 @@ export default{
                 label: item.name
             }
         });
-        // this.showAgentStudentListActiviyLog()
-        // this.showAgentStudentActiviyLog()
+        // this.$refs.student_remarks_component.getStudentRemarksListData()
     }
 }
 </script>

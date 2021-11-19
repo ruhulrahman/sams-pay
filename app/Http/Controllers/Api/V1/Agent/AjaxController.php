@@ -1104,6 +1104,18 @@ class AjaxController extends Controller
 				'stu_reqs'=>$stu_reqs->latest()->get()
 			]);
 
+		} else if($name=="get_student_remarks_list_id_wise_data"){
+
+			$studentRemark = model('StudentRemark')::with('added_by', 'university')->where([
+				'agent_company_id' => $auth_user->id,
+				'as_list_id' => $req->list_id,
+				'remarks_type' => 'agent',
+			])->latest()->get();
+
+			return res_msg('Student Remarks list.', 200, [
+				'list'=> $studentRemark
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2610,6 +2622,33 @@ class AjaxController extends Controller
 			return res_msg($msg, 200, [
 				'active_stu_req'=>$stu_req
 			]);
+
+		} else if($name=="store_student_remarks"){
+
+			$validator = Validator::make($req->all(), [
+				'remarks' => 'required',
+				'list_id' => 'required',
+			], [
+				'remarks.required'=>'Please enter remarks.',
+				'list_id.required'=>'List id not found'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('StudentRemark')::create([
+				'uni_id' => $auth_user->institute_id,
+				'agent_company_id' => $auth_user->id,
+				'as_list_id' => $req->list_id,
+				'remarks' => $req->remarks,
+				'remarks_type' => 'agent',
+				'added_by' => $auth_user->id,
+			]);
+
+			return res_msg('Student remarks added successfully!.');
 
 		}
 

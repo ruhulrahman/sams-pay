@@ -114,6 +114,9 @@
                     </div>
                 </section>
                 </section>
+
+                <!-- Remark here -->
+                <student-remarks :list_id="list_id" ref="student_remarks_component"/>
             </div>
 
     </main-layout>
@@ -128,6 +131,7 @@ import EnrolledUniStudentList from './EnrolledUniStudentList .vue';
 import InternationalOfficeStudentList from './InternationalOfficeStudentList .vue';
 import FinanceOfficeStudentList from './FinanceOfficeStudentList .vue';
 import ConfirmedStudentList from './ConfirmedStudentList .vue';
+import StudentRemarks from '../Partials/StudentRemarks.vue';
 
 export default{
     name: 'AgentWiseStudentList',
@@ -136,11 +140,12 @@ export default{
         EnrolledUniStudentList,
         InternationalOfficeStudentList,
         FinanceOfficeStudentList,
-        ConfirmedStudentList
+        ConfirmedStudentList,
+        StudentRemarks
     },
     data:()=>{
         return {
-            list_id: 4,
+            list_id: null,
             intake_id: null,
             activeItem: 'one',
             userTreeselectList: [],
@@ -258,6 +263,7 @@ export default{
     },
     created: function(){
         this.setup_urls();
+        this.list_id = this.hash_id(this.$route.params.id, false)[0]
         if (this.$route.params.active_tab) {
             this.activeItem = this.$route.params.active_tab
         }

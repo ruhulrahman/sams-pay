@@ -1730,7 +1730,7 @@ class AjaxController extends Controller{
 									'user_type' => 'university',
 									'institute_id' => $auth_uni->id,
 									'active' => 1,
-									])->get();
+									])->orderBy('name', 'asc')->get();
 
 	        return res_msg('User role list', 200, [
 				'list' => $users
@@ -2255,6 +2255,16 @@ class AjaxController extends Controller{
 				'regions'=>$regions,
 				'countries'=>$countries,
 				'agents'=>$agents
+			]);
+			
+		} else if($name=="get_task_list_data"){
+
+			$task = model('Task')::with('task_remark', 'task_users', 'task_users.responsible')
+									->where('as_list_id', $req->list_id)
+									->latest()->get();
+
+			return res_msg('Task list.', 200, [
+				'list'=> $task
 			]);
 
 		}
@@ -5400,6 +5410,57 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Student remarks added successfully!.');
+
+		} else if($name=="assign_task_data_store"){
+
+			$validator = Validator::make($req->all(), [
+				'title' => 'required',
+				'due_date' => 'required',
+				'status_priority_id' => 'required',
+				'user_id' => 'required',
+			], [
+				'title.required'=>'Please fill the title filed.',
+				'due_date.required'=>'Please select the due date filed',
+				'status_priority_id.required'=>'Please select the priority filed',
+				'user_id.required'=>'Please select the responsible person',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$task = model('Task')::create([
+				'title' => $req->title,
+				'description' => $req->description,
+				'due_date' => new Carbon($req->due_date),
+				'status_priority_id' => $req->status_priority_id,
+				'task_type' => $req->task_type,
+				'created_at' => now(),
+				'as_list_id' => $req->list_id,
+			]);
+
+			$task = model('TaskRemark')::create([
+				'task_id' => $task->id,
+				'remarks' => $req->remarks,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+			
+			foreach($req->user_id as $key => $value) {
+
+				$task = model('TaskUser')::create([
+					'task_id' => $task->id,
+					'type' => 'responsible',
+					'user_id' => $value,
+					'created_by' => $auth_user->id,
+					'created_at' => now(),
+				]);
+
+			}
+
+			return res_msg('Task inserted successfully!.');
 
 		}
 

@@ -1,4 +1,5 @@
 <template>
+    <div>
         <div class="card agency-list-card">
             <div class="card-body p-0">
                 <div class="row p-2">
@@ -258,6 +259,10 @@
                 </div>
             </div>
         </div>
+
+        <!-- Remarks here -->
+       <student-remarks :list_id="search.list_id"/>
+    </div>
 </template>
 
 <script>
@@ -271,6 +276,7 @@ import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
 import Swal from 'sweetalert2'
 import Hashids from 'hashids';
 import moment from 'moment';
+import StudentRemarks from './Partials/StudentRemarks.vue';
 
 export default{
     name: 'SubmittedUnsubmittedStudentList',
@@ -283,13 +289,19 @@ export default{
         flatPickr,
         // MoreVerticalIcon
         EditIcon,
-        MinusSquareIcon
+        MinusSquareIcon,
+        StudentRemarks
     },
     data:()=>{
         return {
+            bodyContentCustomToolbar: [
+                ["bold", "italic", "underline", "link"],
+                [{ list: "ordered" }, { list: "bullet" }],
+            ],
             studentList: null,
             regionList: [],
             regionCountryList: [],
+            studentRemarksListData: [],
             statusTreeSlectList: [],
             statusList: [],
             countryList: [],
@@ -309,6 +321,13 @@ export default{
                 agent_status_update:{
                     agent_id:'',
                     new_status: ''
+                },
+                student_remarks: {
+                    agent_compnay_id: '',
+                    as_list_id: '',
+                    as_id: '',
+                    remarks: '',
+                    remarks_type: 'university',
                 }
             },
             search: {
@@ -319,6 +338,7 @@ export default{
                 last_name: '',
                 start_date: '',
                 submission_status_id: null,
+                list_id: null,
                 intake_id: null,
             },
             list:{

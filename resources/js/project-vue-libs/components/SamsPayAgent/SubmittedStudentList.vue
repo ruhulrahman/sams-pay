@@ -245,6 +245,7 @@
         </div>
 
         <student-requirements ref="stu_reqs"/>
+        <student-remarks :list_id="search.list_id"/>
 
     </div>
 </template>
@@ -264,6 +265,7 @@ import Hashids from 'hashids';
 import moment from 'moment';
 
 import StudentRequirements from './Partials/StudentRequirements.vue';
+import StudentRemarks from './Partials/StudentRemarks.vue';
 
 export default{
     name: 'SubmittedStudentList',
@@ -274,7 +276,8 @@ export default{
         Treeselect,
         SidebarForm,
         flatPickr,
-        StudentRequirements
+        StudentRequirements,
+        StudentRemarks
         // MoreVerticalIcon
         // EditIcon,
         // MinusSquareIcon
@@ -819,6 +822,7 @@ export default{
         this.setup_urls();
         
         this.search.list_id = this.hash_id(this.$route.params.list_id, false)[0]
+        console.log('this.search.list_id', this.search.list_id)
         this.search.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
             
         const countries = await this.countries()

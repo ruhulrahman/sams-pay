@@ -99,39 +99,7 @@
                         <button class="btn btn-primary" @click="searchData()"><i data-feather='search'></i>Search</button>
                     </div>
                 </div>
-            
-                <div class="row">
-                    <div class="col-md-6"></div>
-                    <div class="col-md-6">
-                        <sidebar-form 
-                            :show_sidebar="flag.show_list_comment_form"
-                            v-on:toggle-sidebar="toggle_modal_show_list_comment_form()"
-                            >
-                            <div class="card overflow-auto">
-                                <div class="card-header">
-                                    <h4 class="card-title">Active Log</h4>
-                                </div>
-                                <div class="card-body">
-                                    <ul class="timeline">
-                                        <li class="timeline-item">
-                                            <span class="timeline-point timeline-point-indicator"></span>
-                                            <div class="timeline-event">
-                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
-                                                    <h6>Submission &amp; Accepted Date</h6>
-                                                    <!-- <span class="timeline-event-time">12 min ago</span> -->
-                                                </div>
-                                                <p>
-                                                    <span>5 Oct 2021</span> / <span v-if="activityItem.accepted_date" v-html="dDate(activityItem.accepted_date)"></span>
-                                                </p>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </sidebar-form>
-                    </div>
-                </div>
-
+    
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover">
@@ -149,7 +117,7 @@
                                 <!-- <th>Dispute</th> -->
                                 <th>Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
-                                <th>Actions</th>
+                                <th class="text-center">Actions</th>
                                 <!-- <th>Accepted</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -257,8 +225,9 @@
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
                                     <i class="fa fa-comments-o mr-50" v-on:click="open_list_request_form(item)"></i>
+                                    <list-icon class="mr-50" v-on:click="open_agent_student_list_activity_log(item)"></list-icon>
+                                    <check-square-icon size="1.5x" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"  class="custom-class"></check-square-icon>
 
-                                    <list-icon v-on:click="showActiviyLog()"></list-icon>
                                     <div v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'IO'"></b>
                                     </div>
@@ -326,36 +295,8 @@
         <!-- Compose Email Modal -->
 
         <student-list-request ref="student_list_request"/>
-                    
-        <sidebar-form 
-            :show_sidebar="flag.show_modal_activity_log"
-            v-on:toggle-sidebar="toggle_modal_activity_log()"
-            title="Edit Student"
-            >
-            <div class="mb-1">
-                <h5 class="">
-                    <span class="align-middle">Activity Log</span>
-                </h5>
-            </div>
-            <div class="flex-grow-1 wait_me_edit_form" >
-                <div class="row">
-                    <div class="col-md-12">
-                        <ul class="timeline agent_agreement_history mt-2">
-                            <li class="timeline-item" v-for="(activitylog, actlogIndex) in activityLogs" :key="actlogIndex">
-                                <span class="timeline-point timeline-point-indicator"></span>
-                                <div class="timeline-event">
-                                    <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
-                                        <h6 v-html="activitylog.action"></h6>
-                                        <span class="timeline-event-time" v-html="dNow(activitylog.created_at)"></span>
-                                    </div>
-                                    <p>{{ activitylog.subject }} by <b v-if="activitylog.user" v-html="activitylog.user.name"></b></p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </sidebar-form>
+        <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
+        <assign-task ref="assign_task_modal"/>
 
     </main-layout>
 </section>
@@ -367,26 +308,29 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import moment from 'moment'
-import SidebarForm from '../../SidebarForm';
-import { ListIcon, UserPlusIcon } from 'vue-feather-icons'
+// import SidebarForm from '../../SidebarForm';     
+import { ListIcon, UserPlusIcon, CheckSquareIcon } from 'vue-feather-icons'
 import Hashids from 'hashids';
 import Treeselect from '@riophae/vue-treeselect';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
+import ActivityLog from '../Partials/ActivityLog.vue';
 
 import StudentListRequest from '../Partials/StudentListRequest.vue';
+import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
         BPagination, BDropdown, BDropdownItem,
-        SidebarForm,
-        ListIcon, UserPlusIcon,
+        // SidebarForm,
+        ListIcon, UserPlusIcon, CheckSquareIcon, 
         Treeselect,
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
         StudentListRequest,
-        
+        ActivityLog,
+        AssignTask
     },
     data:()=>{
         return {
@@ -405,6 +349,7 @@ export default{
             total_ir_status: 0,
             activityItem: {},
             activityLogs: [],
+            agentStudentActivitylog: [],
             counterList: [],
             countryList: [],
             accountManagerList: [],
@@ -506,6 +451,25 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
 
+        },
+        open_agent_student_list_activity_log: async function (item) {
+            var ref=this;
+            var jq=ref.jq();
+            this.agentStudentActivitylog = []
+            this.$refs.agent_student_activity_log_modal.show_modal()
+
+            try {
+                const params = { list_id: item.list_id }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'), params);
+                if (res.data.data.length) {
+                    this.agentStudentActivitylog = res.data.data
+                } else {
+                    this.agentStudentActivitylog = null
+                }
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
         },
         isValidDate: function (value) {
             if (value) {
@@ -787,6 +751,9 @@ export default{
 
             this.$refs.student_list_request.open_list_request_form(agent_student_list);
 
+        },
+        open_assign_task_modal: function(agent_student_list){
+            this.$refs.assign_task_modal.getListData(agent_student_list);
         },
         getAccountManagerList: async function(){
 
