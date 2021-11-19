@@ -32,7 +32,7 @@
                     </li> -->
                     <li class="nav-item">
                         <a class="navbar-brand" href="#">
-                            <img v-if="cn(store_uni, 'logo_url', null)" :src="store_uni.logo_url" height="50">
+                            <img :src="cn(store_uni, 'logo_url', '-')" height="50" v-on:error="img_on_error"/>
                         </a>
                     </li>
                 </ul>
@@ -412,10 +412,10 @@ export default{
                                 icon:'dollar-sign',
                                 url:''
                             } */,{
-                                id:'commission',
-                                label:'Commission',
+                                id:'commissions',
+                                label:'Commissions',
                                 icon:'percent',
-                                url:'/settings/commission'
+                                url:'/settings/commissions'
                             },{
                                 id:'region_list',
                                 label:'Region List',

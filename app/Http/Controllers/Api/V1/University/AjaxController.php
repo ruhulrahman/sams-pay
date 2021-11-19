@@ -175,7 +175,7 @@ class AjaxController extends Controller{
 		} else if ($name == "get_course_level_with_uni_course_list") {
 			$list = model('CourseLevel')::where('status', 1)->get();
 
-			$mapped_course_level = model('UniversityCourseLevel')::where('university_id', $auth_uni->id)->pluck('course_level_id');
+			$mapped_course_level = model('UniCourseLevel')::where('university_id', $auth_uni->id)->pluck('course_level_id');
 			
 			foreach ($list as $row) {
 				if ($mapped_course_level->contains($row->id)) {
@@ -189,7 +189,7 @@ class AjaxController extends Controller{
 				'list' => $list
 			]);
 		} else if ($name == "get_university_course_level_list") {
-			$list = model('UniversityCourseLevel')::with('university', 'course_level')->get();
+			$list = model('UniCourseLevel')::with('university', 'course_level')->get();
 
 			return res_msg('University course level data list', 200, [
 				'list' => $list
@@ -569,7 +569,7 @@ class AjaxController extends Controller{
 
 		} elseif($name == 'get_university_commission_type'){
 
-			$list = model('UniversityCommissionType')::get();
+			$list = model('UniCommissionType')::get();
 
 			return res_msg('University commission type', 200, [
 				'list' => $list
@@ -584,7 +584,7 @@ class AjaxController extends Controller{
 		} else if ($name == "get_flat_commission") {
 			
 
-			$university_commission=model('UniversityCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->orderBy('id', 'DESC')->get();
+			$university_commission=model('UniCommissionSetting')::where('commission_type_id',$auth_uni->commission_type_id)->where('uni_id',$auth_uni->id)->orderBy('id', 'DESC')->get();
 
 			
 	        $result=[];
@@ -2217,6 +2217,46 @@ class AjaxController extends Controller{
 				'list'=> $studentRemark
 			]);
 
+		}elseif($name=="commission_type_init_data"){
+
+			$comm_types=model('UniCommissionType')::where([
+				'active'=>1
+			])->get();
+			//$selected_comm_types=model('UniCommissionType')::get();
+			$uni_intakes=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->get();
+
+			$course_levels=model('UniCourseLevel')::where([
+				'university_id'=>$auth_uni->id
+			])->with(
+				'course_level'
+			)->get();
+
+			$regions=model('Region')::where([
+				'uni_id'=>$auth_uni->id
+			])->select(
+				'id', 'title'
+			)->get();
+
+			$countries=model('Country')::select(
+				'id', 'name'
+			)->get();
+
+			$agents=$auth_uni->agent_companies()->select(
+				'agent_companies.id AS id', 'agent_companies.name As label'
+			)->get();
+
+			return res_msg('Commission setup initial values.', 200, [
+				'comm_types'=>$comm_types,
+				'selected_comm_types'=>[],
+				'intakes'=>$uni_intakes,
+				'course_levels'=>$course_levels,
+				'regions'=>$regions,
+				'countries'=>$countries,
+				'agents'=>$agents
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2569,9 +2609,9 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 			if($req->id){
-				$UniversityCourseLevel = model('UniversityCourseLevel')::find($req->id);
+				$UniCourseLevel = model('UniCourseLevel')::find($req->id);
 
-				$UniversityCourseLevel->update([
+				$UniCourseLevel->update([
 					'university_id' => $req->university_id,
 					'course_level_id' => $req->course_level_id,
 					'created_at' => $carbon->now()
@@ -2579,13 +2619,13 @@ class AjaxController extends Controller{
 
 				act_log([
 					'code'=>'course_level',
-					'model'=>$UniversityCourseLevel,
+					'model'=>$UniCourseLevel,
 					'action'=>'Update',
 					'subject'=> 'Course level update successfully!.',
 					'user'=>$auth_user,
 				]);
 			}else{
-				$course_level = model('UniversityCourseLevel')::create([
+				$course_level = model('UniCourseLevel')::create([
 					'university_id' => $req->university_id,
 					'course_level_id' => $req->course_level_id,
 					'created_at' => $carbon->now()
@@ -2844,12 +2884,12 @@ class AjaxController extends Controller{
 
 		} elseif($name=="uni_course_level_insert_or_delete"){
 
-			$uni_course_item = model('UniversityCourseLevel')::where('university_id', $auth_user->institute_id)
+			$uni_course_item = model('UniCourseLevel')::where('university_id', $auth_user->institute_id)
 											->where('course_level_id', $req->id)
 											->first();
 			if ($req->mapped_with_uni == 'true') {
 				if (empty($uni_course_item)) {
-					model('UniversityCourseLevel')::create([
+					model('UniCourseLevel')::create([
 						'university_id' => $auth_user->institute_id,
 						'course_level_id' => $req->id,
 						'created_at' => $carbon->now()
@@ -3098,7 +3138,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$university_commission_setting=model('UniversityCommissionSetting')::create([
+			$university_commission_setting=model('UniCommissionSetting')::create([
 				'commission_type_id' => $auth_uni->commission_type_id,
 				'uni_id' => $auth_uni->id,
 				'intake_id' => $req->intake_id,
@@ -3132,7 +3172,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$university_commission_setting = model('UniversityCommissionSetting')::find($req->id);
+			$university_commission_setting = model('UniCommissionSetting')::find($req->id);
 			
 			$university_commission_setting->update([
 				'commission_type_id' => $auth_uni->commission_type_id,
@@ -3170,7 +3210,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$university_commission_setting=model('UniversityCommissionSetting')::create([
+			$university_commission_setting=model('UniCommissionSetting')::create([
 				'commission_type_id' => $auth_uni->commission_type_id,
 				'uni_id' => $auth_uni->id,
 				'intake_id' => $req->intake_id,
@@ -3208,7 +3248,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$university_commission_setting = model('UniversityCommissionSetting')::find($req->id);
+			$university_commission_setting = model('UniCommissionSetting')::find($req->id);
 			
 			$university_commission_setting->update([
 				'commission_type_id' => $auth_uni->commission_type_id,
@@ -3248,7 +3288,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$university_commission_setting=model('UniversityCommissionSetting')::create([
+			$university_commission_setting=model('UniCommissionSetting')::create([
 				'commission_type_id' => $auth_uni->commission_type_id,
 				'uni_id' => $auth_uni->id,
 				'intake_id' => $req->intake_id,
@@ -3287,7 +3327,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$university_commission_setting = model('UniversityCommissionSetting')::find($req->id);
+			$university_commission_setting = model('UniCommissionSetting')::find($req->id);
 			
 			$university_commission_setting->update([
 				'commission_type_id' => $auth_uni->commission_type_id,

@@ -4,9 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class UniversityCourseLevel extends Model
-{
-    protected $table = 'uni_course_levels';
+class UniCourseLevel extends Model{
+
     protected $guarded = ['id'];
 
     public function university()

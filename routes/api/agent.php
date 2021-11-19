@@ -8,6 +8,10 @@ Route::post(
 	'auth/signup', 'AuthController@signup'
 )->name('auth.signup');
 
+Route::post(
+	'auth/logout', 'AuthController@logout'
+)->name('auth.logout');
+
 Route::get(
 	'auth/get_agent_invitation_data_by_signup_token', 'AuthController@signup_token_verification'
 )->name('auth.signup_token_verification');

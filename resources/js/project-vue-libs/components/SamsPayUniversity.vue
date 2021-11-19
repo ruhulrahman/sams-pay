@@ -46,7 +46,7 @@ const store=new Vuex.Store({
       },
       university:{
         logo_url:'#',
-        commission_type_id: null
+        commission_type_id: ''
       },
       countries:[]
     }

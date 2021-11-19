@@ -115366,7 +115366,7 @@ var Commissionvue_type_template_id_76df6b9f_scoped_true_staticRenderFns = []
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getUniversityCommissionType: async function () {
+        getUniCommissionType: async function () {
             var ref=this;
             var jq=ref.jq();
             try {
@@ -115515,7 +115515,7 @@ var Commissionvue_type_template_id_76df6b9f_scoped_true_staticRenderFns = []
     },
     mounted: function(){
         feather_default.a.replace();
-        this.getUniversityCommissionType();
+        this.getUniCommissionType();
         this.getIntakeList();
         this.getCourseLevelList();
         this.getFaltCommissionList();
