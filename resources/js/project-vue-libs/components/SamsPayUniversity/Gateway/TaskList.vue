@@ -1,0 +1,539 @@
+<template>
+<section class="root">
+    <main-layout>
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Task</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Gateway</router-link></li>
+                                <li class="breadcrumb-item active">Task List</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-1 as-list-req">
+            <div class="card-header d-inline">
+
+                <div class="row">
+                    <div class="col">
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-primary hand" v-on:click="getTaskListData()">
+                                Total - <span v-html="taskListDataCount.total"></span>
+                            </span>
+                        </div>
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-warning hand" v-on:click="getTaskListDataByStatus('pending')">
+                                Pending - <span v-html="taskListDataCount.pending"></span>
+                            </span>
+                        </div>
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-info hand" v-on:click="getTaskListDataByStatus('on_going')">
+                                On Going - <span v-html="taskListDataCount.on_going"></span>
+                            </span>
+                        </div>
+                        <div class="d-inline mr-1">
+                            <span class="badge badge-pill badge-light-success hand" v-on:click="getTaskListDataByStatus('completed')">
+                                Complted - <span v-html="taskListDataCount.completed"  ></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col text-right">
+                        <!-- <button class="btn btn-sm btn-primary" v-on:click="toggle_list_request_form()">
+                            <i class="fa fa-plus-square-o mr-25"></i>
+                            Add New
+                        </button> -->
+                    </div>
+                </div>
+
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th width="2%">#</th>
+                                <th>Title</th>
+                                <!-- <th>Description</th> -->
+                                <th>Responsible</th>
+                                <th>Priority</th>
+                                <!-- <th>Tagged</th> -->
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="taskListData && taskListData.length > 0">
+                            <tr v-for="(item, index) in taskListData" :key="index">
+                                <td v-html="index + pagination.slOffset"></td>
+                                <td>
+                                    <span v-html="item.title"></span>
+                                <!-- </td>
+                                <td>
+                                    <span v-html="item.description"></span>
+                                </td> -->
+                                <td>
+                                    <!-- <span class="badge badge-pill badge-light-primary" v-if="item.task_responsible" v-html="item.task_responsible.user.name"></span> -->
+                                    <div class="avatar-wrapper align-center" v-if="item.task_responsible" v-tooltip="item.task_responsible.user.name">
+                                        <div class="avatar bg-light-primary">
+                                            <small class="avatar-content" v-html="avatarText(item.task_responsible.user.name)" ></small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span :class="'text-' + priority_status_color(item)" v-if="item.priority" v-html="item.priority.name"></span>
+                                </td>
+                                <!-- <td>
+                                    <div v-for="(tagged, index2) in item.task_tagged" :key="index2">
+                                        <span class="badge badge-pill badge-light-primary" v-if="tagged.user" v-html="tagged.user.name"></span>
+                                    </div>
+                                </td> -->
+                                <td>
+                                    <span v-html="dDate(item.due_date)"></span>
+                                </td>
+                                <td>
+                                    <div v-if="item.status == 0">
+                                        <span class="badge badge-light-warning">Pending</span>
+                                        <i v-if="warningIconShow(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Due date already over'"></i>
+                                    </div>
+                                    <span v-if="item.status == 1" class="badge badge-light-info">On Going</span>
+                                    <div v-if="item.status == 2">
+                                        <span class="badge badge-light-success">Completed</span><br>
+                                        <span v-html="dDate(item.finish_time)"></span>
+                                    </div>
+                                    <!-- <span v-show="item.status=='Open'" class="badge badge-pill badge-light-warning hand" v-on:click="update_list_req_status(item)">Open</span> -->
+                                    <!-- <span v-show="item.status=='Closed'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(item)">Closed</span> -->
+                                </td>
+                                <td class="text-center">
+                                    <i class="fa fa-search hand" v-on:click="show_view_data(item)"></i>
+                                </td>
+                            </tr>
+                            <!-- <tr v-show="!list.as_list_requests.data.length">
+                                <td colspan="8" class="text-center">
+                                    <strong>
+                                        <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
+                                        You have no Communications here.
+                                    </strong>
+                                </td>
+                            </tr> -->
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="8" class="text-center">
+                                    <span v-if="taskListData === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        You have no Communications here.
+                                    </span>
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <b-pagination
+                    class="mt-1 mr-1"
+                    align="right"
+                    v-model="pagination.currentPage"
+                    pills
+                    :per-page="pagination.perPage"
+                    :total-rows="pagination.totalRows"
+                    @input="getTaskListData()"
+                    >
+                </b-pagination>
+            </div>
+        </div>
+
+    <sidebar-form
+      :show_sidebar="flag.show_assign_task_modal"
+      v-on:toggle-sidebar="show_modal()"
+    >
+      <div>
+        <div class="modal_form_heading">
+          <h5>
+            Task For
+            <span class="badge badge-pill badge-light-secondary" v-if="editItem.agent_student_list" v-html="editItem.agent_student_list.list_code"></span>
+          </h5>
+        </div>
+
+        <div class="tab_section">
+                <!-- <template #title>
+                    New Task
+                </template> -->
+                <div class="row wait_me_insert_form">
+                    <div class="col-12">
+                        <div class="form-group row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="title">Title <span class="text-danger">*</span></label>
+                                    <input type="text" disabled v-model="editItem.title" class="form-control" id="title" placeholder="Enter titles">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="user_id">Responsible <span class="text-danger">*</span></label>
+                                    <treeselect  disabled v-model="editItem.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="user_id">Tag <span class="text-danger">*</span></label>
+                                    <treeselect  disabled multiple v-model="editItem.tagged_user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_end_date">Due Date <span class="text-danger">*</span></label>
+                                        <flat-pickr
+                                            disabled
+                                            id="edit_end_date"
+                                            v-model="editItem.due_date"
+                                            :config="configs.flatpickr"
+                                            class="form-control"
+                                            placeholder="Select date"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="status_priority_id">Priority <span class="text-danger">*</span></label>
+                                    <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <!-- <div class="col-12">
+                                <div class="form-group">
+                                    <label for="remarks">Remarks <span class="text-danger"></span></label>
+                                    <input type="text" v-model="editItem_remarks.remarks" class="form-control" id="remarks" placeholder="Enter remarks">
+                                </div>
+                            </div> -->
+                            <div class="col-12">
+                                <label for="description">Description <span class="text-danger"></span></label>
+                                <p v-html="editItem.description" style="background: #F9F9F9; border-radius: 5px; border: 1px solid lightgray; padding: 10px;"></p>
+                                <!-- <textarea disabled id="description" class="form-control" v-model="editItem.description" placeholder="Enter description"></textarea> -->
+                                <!-- <vue-editor disabled id="description editor1" :editor-toolbar="bodyContentCustomToolbar" v-model="editItem.description" placeholder="Enter description"></vue-editor> -->
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="status">Status <span class="text-danger">*</span></label>
+                                    <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="remarks">Remarks <span class="text-danger">*</span></label>
+                                <textarea :disabled="editItemFixed.status == 2 ? true : false" id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
+                            </div>
+                            <div class="col-12 mt-5" v-if="editItemFixed.status != 2">
+                                <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="updateFormData()">Update</button>
+                                <!-- <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearFormData()">Clear</button> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+      </div>
+
+    </sidebar-form>
+
+    </main-layout>
+</section>
+</template>
+
+<script>
+
+import MainLayout from '../MainLayout.vue';
+import SidebarForm from '../../SidebarForm.vue';
+import feather from 'feather-icons';
+import { BPagination } from 'bootstrap-vue';
+import Treeselect from '@riophae/vue-treeselect';
+// import { VueEditor } from "vue2-editor";
+// import { BTabs, BTab} from 'bootstrap-vue';
+// import Swal from 'sweetalert2';
+import moment from 'moment';
+
+export default{
+    name: 'TaskList',
+    components:{
+        MainLayout, BPagination,
+        // BTabs, BTab,
+        SidebarForm,
+        Treeselect,
+        // VueEditor
+    },
+    data:()=>{
+        return {
+            taskListData: null,
+            priorityStatuses: [],
+            priorityStatusesTreeselect: [],
+            userList: [],
+            bodyContentCustomToolbar: [
+                ["bold", "italic", "underline", "link"],
+                [{ list: "ordered" }, { list: "bullet" }],
+            ],
+            configs: {
+                flatpickr: {
+                    dateFormat: 'd M Y',
+                    maxDate: new Date()
+                },        
+                flatpickr2: {
+                    dateFormat: 'd M Y',
+                    mode: "range"
+                }        
+            },
+            form: {
+                list_req_status:{
+                    id:'',
+                    status:''
+                },
+            },
+            flag:{
+                show_list_req_comments: false,
+                show_new_req_form: false,
+                show_assign_task_modal: false,
+            },
+            editItemFixed: {},
+            editItem: {
+                user_id: null,
+                tagged_user_id: []
+            },
+            taskListDataCount: {}
+        };
+    },
+    methods:{
+        warningIconShow: function(item){
+            // var todayDate = new Date()
+            var today = new Date();
+            var todayDate = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+            if (item.due_date < todayDate) {
+                console.log('true')
+                return true
+            } else {
+                console.log('false')
+                return false
+            }
+        },
+        show_view_data: function(item){
+            const ref = this;
+            this.editItemFixed = ref.clone(item)
+            this.editItem = ref.clone(item)
+            this.editItem.tagged_user_id = []
+
+            this.editItem.user_id = this.editItem.task_responsible ? this.editItem.task_responsible.user.id : null;
+            this.editItem.remarks = this.editItem.task_remark ? this.editItem.task_remark.remarks : '';
+            if (this.editItem.task_tagged) {
+                this.editItem.task_tagged.map(data => {
+                    ref.editItem.tagged_user_id.push(data.user.id)
+                })
+            }
+            this.editItem.due_date = moment(this.editItem.due_date).format("DD MMM YYYY");
+
+            this.show_modal()
+        },
+        show_modal: function(){
+            this.flag.show_assign_task_modal = !this.flag.show_assign_task_modal;
+        },
+        // init_data: async function(){
+
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     var url=ref.url('api/v1/university/ajax/get_as_list_req_init_data');
+
+        //     try{
+        //         ref.wait_me('.as-list-req');
+        //         var res=await jq.get(url);
+        //         ref.info.list_req_counter=res.data.list_req_counter;
+        //         ref.list.list_req_types=res.data.list_req_types;
+        //     }catch(err){
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }finally{
+        //         ref.wait_me('.as-list-req', 'hide');
+        //     }
+
+        // },
+        getTaskListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
+
+            try{
+                ref.wait_me('.as-list-req');
+                var res=await jq.get(ref.url('api/v1/university/ajax/get_task_list_data_with_pagination'), params);
+                ref.taskListData = res.data.list.data.map(item => {
+                    item.priority = item.priority ? Object.assign({}, item.priority, JSON.parse(item.priority.data)) : ''
+                    return Object.assign({}, item)
+                });
+                this.paginationData(res.data.list)
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.as-list-req', 'hide');
+            }
+        },
+        getTaskListDataByStatus: async function(status){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status })
+
+            try{
+                ref.wait_me('.as-list-req');
+                var res=await jq.get(ref.url('api/v1/university/ajax/get_task_list_data_with_pagination'), params);
+                ref.taskListData = res.data.list.data.map(item => {
+                    item.priority = item.priority ? Object.assign({}, item.priority, JSON.parse(item.priority.data)) : ''
+                    return Object.assign({}, item)
+                });
+                this.paginationData(res.data.list)
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.as-list-req', 'hide');
+            }
+        },
+        getTaskListDataCount: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try{
+                ref.wait_me('.as-list-req');
+                var res=await jq.get(ref.url('api/v1/university/ajax/get_task_list_data_count'));
+                ref.taskListDataCount = res.data;
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.as-list-req', 'hide');
+            }
+        },
+        priority_status_color: function(row){
+
+            const status =  this.priorityStatuses.find(item=>{
+                if (item.id == row.status_priority_id) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'secondary'
+            } else {
+                return status.color
+            }
+
+        },
+        getPriorityStatuses: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'task_priorty' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.priorityStatuses = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+                
+                this.priorityStatusesTreeselect = this.priorityStatuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getUsersList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_users_by_institute'))
+                this.userList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.wait_me_insert_form');
+                const params = Object.assign({}, this.editItem )
+                var res = await jq.post(ref.url('api/v1/university/ajax/assign_task_data_update'), params);
+                this.getTaskListData()
+                ref.alert(res.msg);
+                this.editItem = {}
+                this.show_modal()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_insert_form', 'hide');
+            }
+        },
+    },
+    computed: {
+        treeselect_req_types: function(){
+
+            return this.list.list_req_types.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            });
+
+        }
+    },
+    created: async function(){
+        this.setup_urls();
+        // console.log('this.editItem.tagged_user_id', this.editItem.tagged_user_id)
+        // this.init_data();
+    },
+    mounted: function(){
+        feather.replace();
+        this.getTaskListDataCount();
+        this.getTaskListData();
+        this.getPriorityStatuses();
+        this.getUsersList();
+    }
+}
+</script>
+
+<style scoped>
+.comment-block{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
+}
+
+.attachment-list{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  /* margin-top: 8px; */
+  border-radius: 25px;
+}
+
+.badge-border{
+    border: 2px solid;    
+}
+.quillWrapper{
+    height: 6rem;
+}
+</style>

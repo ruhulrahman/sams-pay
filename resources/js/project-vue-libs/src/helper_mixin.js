@@ -71,6 +71,11 @@ export default {
 				{ id: 'Sponsored', label: 'Sponsored' },
 				{ id: 'Self Funded', label: 'Self Funded' },
 			],
+			taskStatusList: [
+				{ id: 0, label: 'Pending' },
+				{ id: 1, label: 'On Going' },
+				{ id: 2, label: 'Completed' }
+			],
 		}
 	},
 	methods:{

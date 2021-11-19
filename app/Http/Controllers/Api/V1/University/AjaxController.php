@@ -2219,12 +2219,59 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_task_list_data"){
 
-			$task = model('Task')::with('task_remark', 'task_users', 'task_users.responsible')
+			$task = model('Task')::with('task_remark', 'task_tagged.user', 'task_responsible.user')
 									->where('as_list_id', $req->list_id)
 									->latest()->get();
 
 			return res_msg('Task list.', 200, [
 				'list'=> $task
+			]);
+
+		} else if($name=="get_task_list_data_with_pagination"){
+
+			$task_ids = model('TaskUser')::where([
+				'user_id' => $auth_user->id
+			])->pluck('task_id');
+
+			$query = model('Task')::with('agent_student_list', 'priority', 'task_remark', 'task_tagged.user', 'task_responsible.user')
+									->whereIn('id', $task_ids)
+									->orderBy('status', 'asc')
+									->orderBy('id', 'desc');
+
+			if ($req->status == 'pending') {
+				$query->where('status', 0);
+			}
+
+			if ($req->status == 'on_going') {
+				$query->where('status', 1);
+			}
+
+			if ($req->status == 'completed') {
+				$query->where('status', 2);
+			}
+
+			$taskList = $query->paginate($default_per_page);
+
+			return res_msg('Task list.', 200, [
+				'list'=> $taskList
+			]);
+
+		} else if($name=="get_task_list_data_count"){
+
+			$task_ids = model('TaskUser')::where([
+				'user_id' => $auth_user->id
+			])->pluck('task_id');
+
+			$total = model('Task')::whereIn('id', $task_ids)->count();
+			$pending = model('Task')::where('status', 0)->whereIn('id', $task_ids)->count();
+			$on_going = model('Task')::where('status', 1)->whereIn('id', $task_ids)->count();
+			$completed = model('Task')::where('status', 2)->whereIn('id', $task_ids)->count();
+
+			return res_msg('Task list.', 200, [
+				'total'=> $total,
+				'pending'=> $pending,
+				'on_going'=> $on_going,
+				'completed'=> $completed,
 			]);
 
 		}
@@ -5401,18 +5448,34 @@ class AjaxController extends Controller{
 				'as_list_id' => $req->list_id,
 			]);
 
-			$task = model('TaskRemark')::create([
+			$taskRemark = model('TaskRemark')::create([
 				'task_id' => $task->id,
-				'remarks' => $req->remarks,
+				// 'remarks' => $req->remarks,
+				// 'created_by' => $auth_user->id,
+				// 'created_at' => now(),
+			]);
+
+			model('TaskUser')::create([
+				'task_id' => $task->id,
+				'type' => 'responsible',
+				'user_id' => $req->user_id,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			model('TaskUser')::create([
+				'task_id' => $task->id,
+				'type' => 'creator',
+				'user_id' => $auth_user->id,
 				'created_by' => $auth_user->id,
 				'created_at' => now(),
 			]);
 			
-			foreach($req->user_id as $key => $value) {
+			foreach($req->tagged_user_id as $key => $value) {
 
-				$task = model('TaskUser')::create([
+				model('TaskUser')::create([
 					'task_id' => $task->id,
-					'type' => 'responsible',
+					'type' => 'tagged',
 					'user_id' => $value,
 					'created_by' => $auth_user->id,
 					'created_at' => now(),
@@ -5421,6 +5484,38 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Task inserted successfully!.');
+
+		} else if($name=="assign_task_data_update"){
+
+			$validator = Validator::make($req->all(), [
+				'status' => 'required',
+				// 'remarks' => 'required',
+			], [
+				'status.required'=>'Please select the status filed',
+				// 'remarks.required'=>'Please fill the remarks filed.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$task = model('Task')::find($req->id);
+			$task->update([
+				'status' => $req->status,
+				'finish_time' => $req->status == 2 ? now() : NULL,
+			]);
+
+			$taskRemark = model('TaskRemark')::find($req->id);
+
+			$taskRemark->update([
+				'remarks' => $req->remarks,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			return res_msg('Task updated successfully!.');
 
 		}
 

@@ -14,7 +14,7 @@ class TaskUser extends Model
         return $this->belongsTo(Task::class, 'task_id');
     }
         
-    public function responsible()
+    public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
