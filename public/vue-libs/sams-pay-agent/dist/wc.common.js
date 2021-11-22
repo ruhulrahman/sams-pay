@@ -83940,6 +83940,11 @@ var base_url=process.env.VUE_APP_API_URL;
 				{ id: 'Sponsored', label: 'Sponsored' },
 				{ id: 'Self Funded', label: 'Self Funded' },
 			],
+			taskStatusList: [
+				{ id: 0, label: 'Pending' },
+				{ id: 1, label: 'Ongoing' },
+				{ id: 2, label: 'Completed' }
+			],
 		}
 	},
 	methods:{
