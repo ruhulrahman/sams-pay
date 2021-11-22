@@ -2267,6 +2267,79 @@ class AjaxController extends Controller{
 				'list'=> $task
 			]);
 
+		}elseif($name=="dashboard_init_data"){
+
+			$status_inactive=get_status('uni_agent_status_inactive');
+			$status_suspended =get_status('uni_agent_status_suspended');
+			$status_active=get_status('uni_agent_status_approved');
+			$status_new=get_status('uni_agent_status_pending');
+
+			$total_agents= $auth_uni->agent_companies()->count();
+
+			$total_agent_signed_up=$auth_uni->agent_companies()->where(
+				'uni_status_id', $status_active->id
+			)->count();
+
+			$inactive_agents=$auth_uni->agent_companies()->whereNotNull(
+				'signed_up_at'
+			)->whereIn(
+				'uni_status_id', [$status_inactive->id, $status_suspended->id]
+			)->count();
+
+			$newly_signed_agents=$auth_uni->agent_companies()->where(
+				'uni_status_id', $status_new->id
+			)->count();
+
+			$teminated_agents=$auth_uni->agent_companies()->whereIn(
+				'uni_status_id', [$status_inactive->id]
+			)->count();
+
+			$suspended_agents=$auth_uni->agent_companies()->whereIn(
+				'uni_status_id', [$status_suspended->id]
+			)->count();
+
+			$intake_ids=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->pluck('id');
+
+			$asl_qb=model('AgentStudentList')::whereIn(
+				'intake_id', $intake_ids
+			);
+
+			$as_list_ids=(clone $asl_qb)->pluck('id');
+
+			$agents_submitted=(clone $asl_qb)->where('agent_submitted', 1)->count();
+			$agent_due_to_submit=(clone $asl_qb)->where('agent_submitted', 0)->count();
+
+			$status_as_submitted=get_status('as_submission_submitted');
+
+			$students_submitted=model('AgentStudent')::whereIn(
+				'list_id', $as_list_ids
+			)->where([
+				'submission_status_id'=>$status_as_submitted->id
+			])->count();
+
+			
+
+	    return res_msg('Agency list count', 200, [
+				'total_agents'=>$total_agents,
+				'total_agent_signed_up'=>$total_agent_signed_up,
+				'inactive_agents'=>$inactive_agents,
+				'newly_signed_agents'=>$newly_signed_agents,
+				'agent_statistics_series'=>[
+					$total_agent_signed_up,
+					$newly_signed_agents,
+					$teminated_agents,
+					$suspended_agents
+				],
+				'submission_statistics'=>[
+					'agents_submitted'=>$agents_submitted,
+					'agent_due_to_submit'=>$agent_due_to_submit,
+					'students_submitted'=>$students_submitted,
+					'projected_commission'=>rand(100, 250)
+				]
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
