@@ -14446,13 +14446,6 @@ module.exports = mapCacheSet;
 
 /***/ }),
 
-/***/ "215f":
-/***/ (function(module, exports, __webpack_require__) {
-
-// extracted by mini-css-extract-plugin
-
-/***/ }),
-
 /***/ "2236":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -30817,6 +30810,17 @@ if (typeof this !== 'undefined' && this.Sweetalert2){  this.swal = this.sweetAle
     return ta;
 
 })));
+
+
+/***/ }),
+
+/***/ "3e66":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AssignTask_vue_vue_type_style_index_0_id_37bedb4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("c695");
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AssignTask_vue_vue_type_style_index_0_id_37bedb4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AssignTask_vue_vue_type_style_index_0_id_37bedb4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* unused harmony reexport * */
 
 
 /***/ }),
@@ -61630,17 +61634,6 @@ module.exports = setToArray;
 
 /***/ }),
 
-/***/ "b03c":
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AssignTask_vue_vue_type_style_index_0_id_6a9f9946_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("215f");
-/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AssignTask_vue_vue_type_style_index_0_id_6a9f9946_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AssignTask_vue_vue_type_style_index_0_id_6a9f9946_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* unused harmony reexport * */
-
-
-/***/ }),
-
 /***/ "b047":
 /***/ (function(module, exports) {
 
@@ -70851,6 +70844,13 @@ function cacheHas(cache, key) {
 
 module.exports = cacheHas;
 
+
+/***/ }),
+
+/***/ "c695":
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
 
 /***/ }),
 
@@ -120365,12 +120365,12 @@ var StudentListRequest_component = normalizeComponent(
 )
 
 /* harmony default export */ var StudentListRequest = (StudentListRequest_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"238802f2-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Partials/AssignTask.vue?vue&type=template&id=6a9f9946&scoped=true&
-var AssignTaskvue_type_template_id_6a9f9946_scoped_true_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"root"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_assign_task_modal},on:{"toggle-sidebar":function($event){return _vm.show_modal()}}},[_c('div',{},[_c('div',{staticClass:"mb-1 modal_form_heading"},[_c('h5',[_vm._v(" Task For "),(_vm.agentStudentListInfo)?_c('span',{staticClass:"badge badge-pill badge-light-secondary",domProps:{"innerHTML":_vm._s(_vm.agentStudentListInfo.list_code)}}):_vm._e()])]),_c('div',{staticClass:"tab_section mt-3"},[_c('b-tabs',[_c('b-tab',{attrs:{"active":""},scopedSlots:_vm._u([{key:"title",fn:function(){return [_c('grid-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" New Task ")]},proxy:true}])},[_c('div',{staticClass:"row wait_me_insert_form"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"title"}},[_vm._v("Title "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.task.title),expression:"form.task.title"}],staticClass:"form-control",attrs:{"type":"text","id":"title","placeholder":"Enter titles"},domProps:{"value":(_vm.form.task.title)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.task, "title", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"user_id"}},[_vm._v("Responsible "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.userList,"placeholder":"Select user","id":"user_id","autocomplete":"off"},model:{value:(_vm.form.task_users.user_id),callback:function ($$v) {_vm.$set(_vm.form.task_users, "user_id", $$v)},expression:"form.task_users.user_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"user_id"}},[_vm._v("Tag "),_c('span',{staticClass:"text-danger"})]),_c('treeselect',{attrs:{"multiple":"","options":_vm.userList,"placeholder":"Select user","id":"user_id","autocomplete":"off"},model:{value:(_vm.form.task_users.tagged_user_id),callback:function ($$v) {_vm.$set(_vm.form.task_users, "tagged_user_id", $$v)},expression:"form.task_users.tagged_user_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_vm._v("Due Date "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select date"},model:{value:(_vm.form.task.due_date),callback:function ($$v) {_vm.$set(_vm.form.task, "due_date", $$v)},expression:"form.task.due_date"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status_priority_id"}},[_vm._v("Priority "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.priorityStatusesTreeselect,"placeholder":"Select priority","id":"status_priority_id","autocomplete":"off"},model:{value:(_vm.form.task.status_priority_id),callback:function ($$v) {_vm.$set(_vm.form.task, "status_priority_id", $$v)},expression:"form.task.status_priority_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('label',{attrs:{"for":"description"}},[_vm._v("Description "),_c('span',{staticClass:"text-danger"})]),_c('vue-editor',{attrs:{"id":"description editor1","editor-toolbar":_vm.bodyContentCustomToolbar,"placeholder":"Enter description"},model:{value:(_vm.form.task.description),callback:function ($$v) {_vm.$set(_vm.form.task, "description", $$v)},expression:"form.task.description"}})],1),_c('div',{staticClass:"col-12 mt-5"},[_c('button',{staticClass:"btn btn-primary mr-1 waves-effect waves-float waves-light float-right",on:{"click":function($event){return _vm.insertFormData()}}},[_vm._v("Save")]),_c('button',{staticClass:"btn btn-outline-secondary waves-effect float-right mr-2",on:{"click":function($event){return _vm.clearFormData()}}},[_vm._v("Clear")])])])])])]),_c('b-tab',{scopedSlots:_vm._u([{key:"title",fn:function(){return [_c('align-justify-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Task Lists ")]},proxy:true}])},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"table-responsive user-role-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("Responsible")]),_c('th',[_vm._v("Title")]),_c('th',[_vm._v("Tagged")]),_c('th',{staticClass:"text-center"},[_vm._v("Status")])])]),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',[(item.task_responsible)?_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(item.task_responsible.user.name)}}):_vm._e()]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.title)}})]),_c('td',_vm._l((item.task_tagged),function(tagged,index2){return _c('div',{key:index2},[(tagged.user)?_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(tagged.user.name)}}):_vm._e()])}),0),_c('td',{staticClass:"text-center"},[(item.status == 0)?_c('span',{staticClass:"badge badge-light-warning"},[_vm._v("Pending")]):_vm._e()])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"4"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no data. ")])])])])])])])])])],1)],1)])])],1)}
-var AssignTaskvue_type_template_id_6a9f9946_scoped_true_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"238802f2-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Partials/AssignTask.vue?vue&type=template&id=37bedb4b&scoped=true&
+var AssignTaskvue_type_template_id_37bedb4b_scoped_true_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"root"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_assign_task_modal},on:{"toggle-sidebar":function($event){return _vm.show_modal()}}},[_c('div',{},[_c('div',{staticClass:"mb-1 modal_form_heading"},[_c('h5',[_vm._v(" Task For "),(_vm.agentStudentListInfo)?_c('span',{staticClass:"badge badge-pill badge-light-secondary",domProps:{"innerHTML":_vm._s(_vm.agentStudentListInfo.list_code)}}):_vm._e()])]),_c('div',{staticClass:"tab_section mt-3"},[_c('b-tabs',[_c('b-tab',{attrs:{"active":""},scopedSlots:_vm._u([{key:"title",fn:function(){return [_c('grid-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" New Task ")]},proxy:true}])},[_c('div',{staticClass:"row wait_me_insert_form"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"title"}},[_vm._v("Title "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.task.title),expression:"form.task.title"}],staticClass:"form-control",attrs:{"type":"text","id":"title","placeholder":"Enter titles"},domProps:{"value":(_vm.form.task.title)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.task, "title", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"user_id"}},[_vm._v("Responsible "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.userList,"placeholder":"Select user","id":"user_id","autocomplete":"off"},model:{value:(_vm.form.task_users.user_id),callback:function ($$v) {_vm.$set(_vm.form.task_users, "user_id", $$v)},expression:"form.task_users.user_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"user_id"}},[_vm._v("Tag "),_c('span',{staticClass:"text-danger"})]),_c('treeselect',{attrs:{"multiple":"","options":_vm.userList,"placeholder":"Select user","id":"user_id","autocomplete":"off"},model:{value:(_vm.form.task_users.tagged_user_id),callback:function ($$v) {_vm.$set(_vm.form.task_users, "tagged_user_id", $$v)},expression:"form.task_users.tagged_user_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_vm._v("Due Date "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select date"},model:{value:(_vm.form.task.due_date),callback:function ($$v) {_vm.$set(_vm.form.task, "due_date", $$v)},expression:"form.task.due_date"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status_priority_id"}},[_vm._v("Priority "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.priorityStatusesTreeselect,"placeholder":"Select priority","id":"status_priority_id","autocomplete":"off"},model:{value:(_vm.form.task.status_priority_id),callback:function ($$v) {_vm.$set(_vm.form.task, "status_priority_id", $$v)},expression:"form.task.status_priority_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('label',{attrs:{"for":"description"}},[_vm._v("Description "),_c('span',{staticClass:"text-danger"})]),_c('vue-editor',{attrs:{"id":"description editor1","editor-toolbar":_vm.bodyContentCustomToolbar,"placeholder":"Enter description"},model:{value:(_vm.form.task.description),callback:function ($$v) {_vm.$set(_vm.form.task, "description", $$v)},expression:"form.task.description"}})],1),_c('div',{staticClass:"col-12 mt-5"},[_c('button',{staticClass:"btn btn-primary mr-1 waves-effect waves-float waves-light float-right",on:{"click":function($event){return _vm.insertFormData()}}},[_vm._v("Save")]),_c('button',{staticClass:"btn btn-outline-secondary waves-effect float-right mr-2",on:{"click":function($event){return _vm.clearFormData()}}},[_vm._v("Clear")])])])])])]),_c('b-tab',{scopedSlots:_vm._u([{key:"title",fn:function(){return [_c('align-justify-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Task Lists ")]},proxy:true}])},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"table-responsive user-role-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("Responsible")]),_c('th',[_vm._v("Title")]),_c('th',[_vm._v("Tagged")]),_c('th',{staticClass:"text-center"},[_vm._v("Status")])])]),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',[(item.task_responsible)?_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(item.task_responsible.user.name)}}):_vm._e()]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.title)}})]),_c('td',_vm._l((item.task_tagged),function(tagged,index2){return _c('div',{key:index2},[(tagged.user)?_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(tagged.user.name)}}):_vm._e()])}),0),_c('td',{staticClass:"text-center"},[(item.status == 0)?_c('span',{staticClass:"badge badge-light-warning"},[_vm._v("Pending")]):_vm._e()])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"4"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no data. ")])])])])])])])])])],1)],1)])])],1)}
+var AssignTaskvue_type_template_id_37bedb4b_scoped_true_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUniversity/Partials/AssignTask.vue?vue&type=template&id=6a9f9946&scoped=true&
+// CONCATENATED MODULE: ./components/SamsPayUniversity/Partials/AssignTask.vue?vue&type=template&id=37bedb4b&scoped=true&
 
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/stable-sort.js
 /*
@@ -121499,7 +121499,7 @@ var BTab = /*#__PURE__*/vue_runtime_esm["default"].extend({
         configs: {
             flatpickr: {
                 dateFormat: 'd M Y',
-                maxDate: new Date()
+                minDate: new Date()
             },        
             flatpickr2: {
                 dateFormat: 'd M Y',
@@ -121646,8 +121646,8 @@ var BTab = /*#__PURE__*/vue_runtime_esm["default"].extend({
 
 // CONCATENATED MODULE: ./components/SamsPayUniversity/Partials/AssignTask.vue?vue&type=script&lang=js&
  /* harmony default export */ var Partials_AssignTaskvue_type_script_lang_js_ = (AssignTaskvue_type_script_lang_js_); 
-// EXTERNAL MODULE: ./components/SamsPayUniversity/Partials/AssignTask.vue?vue&type=style&index=0&id=6a9f9946&scoped=true&lang=css&
-var AssignTaskvue_type_style_index_0_id_6a9f9946_scoped_true_lang_css_ = __webpack_require__("b03c");
+// EXTERNAL MODULE: ./components/SamsPayUniversity/Partials/AssignTask.vue?vue&type=style&index=0&id=37bedb4b&scoped=true&lang=css&
+var AssignTaskvue_type_style_index_0_id_37bedb4b_scoped_true_lang_css_ = __webpack_require__("3e66");
 
 // CONCATENATED MODULE: ./components/SamsPayUniversity/Partials/AssignTask.vue
 
@@ -121660,11 +121660,11 @@ var AssignTaskvue_type_style_index_0_id_6a9f9946_scoped_true_lang_css_ = __webpa
 
 var AssignTask_component = normalizeComponent(
   Partials_AssignTaskvue_type_script_lang_js_,
-  AssignTaskvue_type_template_id_6a9f9946_scoped_true_render,
-  AssignTaskvue_type_template_id_6a9f9946_scoped_true_staticRenderFns,
+  AssignTaskvue_type_template_id_37bedb4b_scoped_true_render,
+  AssignTaskvue_type_template_id_37bedb4b_scoped_true_staticRenderFns,
   false,
   null,
-  "6a9f9946",
+  "37bedb4b",
   null
   
 )

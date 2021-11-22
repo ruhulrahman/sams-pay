@@ -237,7 +237,7 @@ export default {
         configs: {
             flatpickr: {
                 dateFormat: 'd M Y',
-                maxDate: new Date()
+                minDate: new Date()
             },        
             flatpickr2: {
                 dateFormat: 'd M Y',
