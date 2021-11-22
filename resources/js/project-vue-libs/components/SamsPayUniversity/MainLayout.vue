@@ -367,6 +367,13 @@ export default{
                                 url:'/gateway/communications',
                                 icon_type: 'fontawesome',
                                 icon: 'fa fa-comments-o'
+                            },
+                            {
+                                id: 'task_list',
+                                label: 'Task List',
+                                url:'/gateway/task-list',
+                                icon_type: 'fontawesome',
+                                icon: 'fa fa-check-square-o'
                             }
                         ]
                     },{

@@ -213,7 +213,12 @@
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
                                         </td>
                                         <td class="text-center" :key="'item7' + index2">
-                                            <i class="fa fa-list-ul mr-25" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
+
+                                            <div class="position-relative d-inline-block  mr-50">
+                                                <i class="fa fa-list-ul" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
+                                                <span v-show="item.as_requirements" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements"></span>
+                                            </div>
+                                            
                                             <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                         </td>
                                         <td class="text-center" :key="'item8' + index2">

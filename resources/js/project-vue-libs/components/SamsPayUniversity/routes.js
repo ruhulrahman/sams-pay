@@ -40,6 +40,7 @@ import AddEditRole from './Settings/AddEditRole.vue';
 import AccessRoles from './Settings/AccessRoles.vue';
 
 import AsListReq from './Gateway/AsListReq.vue';
+import TaskList from './Gateway/TaskList.vue';
 
 export default [
   { 
@@ -203,5 +204,10 @@ export default [
     path: '/gateway/dispute-list',
     component: DisputedStudentList,
     name: 'DisputedStudentList'
+  },
+  {
+    path: '/gateway/task-list',
+    component: TaskList,
+    name: 'TaskList'
   }
 ]

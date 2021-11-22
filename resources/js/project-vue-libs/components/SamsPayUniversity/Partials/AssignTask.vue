@@ -30,7 +30,13 @@
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="user_id">Responsible <span class="text-danger">*</span></label>
-                                    <treeselect multiple v-model="form.task_users.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                    <treeselect v-model="form.task_users.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="user_id">Tag <span class="text-danger">*</span></label>
+                                    <treeselect multiple v-model="form.task_users.tagged_user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -50,12 +56,12 @@
                                     <treeselect v-model="form.task.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="col-12">
+                            <!-- <div class="col-12">
                                 <div class="form-group">
                                     <label for="remarks">Remarks <span class="text-danger"></span></label>
                                     <input type="text" v-model="form.task_remarks.remarks" class="form-control" id="remarks" placeholder="Enter remarks">
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-12">
                                 <label for="description">Description <span class="text-danger"></span></label>
                                 <vue-editor id="description editor1" :editor-toolbar="bodyContentCustomToolbar" v-model="form.task.description" placeholder="Enter description"></vue-editor>
@@ -70,7 +76,7 @@
             </b-tab>
             <b-tab>
                 <template #title>
-                    <align-justify-icon size="1.5x" class="custom-class"></align-justify-icon> Previous Task
+                    <align-justify-icon size="1.5x" class="custom-class"></align-justify-icon> Task Lists
                 </template>
                 <div class="row">
                     <div class="col-12">
@@ -81,6 +87,7 @@
                                 <th>SL</th>
                                 <th>Responsible</th>
                                 <th>Title</th>
+                                <th>Tagged</th>
                                 <th class="text-center">Status</th>
                             </tr>
                         </thead>
@@ -88,12 +95,25 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
-                                    <div v-for="(user, index2) in item.task_users" :key="index2">
-                                        <span class="badge badge-pill badge-light-primary" v-if="user.responsible" v-html="user.responsible.name"></span>
-                                    </div>
+                                    <span class="badge badge-pill badge-light-primary" v-if="item.task_responsible" v-html="item.task_responsible.user.name"></span>
+                                    <!-- <div class="avatar-wrapper align-center" v-if="item.task_responsible" v-tooltip="item.task_responsible.user.name">
+                                        <div class="avatar bg-light-primary">
+                                            <small class="avatar-content" v-html="avatarText(item.task_responsible.user.name)" ></small>
+                                        </div>
+                                    </div> -->
                                 </td>
                                 <td>
                                     <span v-html="item.title"></span>
+                                </td>
+                                <td>
+                                    <div v-for="(tagged, index2) in item.task_tagged" :key="index2">
+                                        <span class="badge badge-pill badge-light-primary" v-if="tagged.user" v-html="tagged.user.name"></span>
+                                        <!-- <div class="avatar-wrapper align-center mt-25" v-if="tagged.user">
+                                            <div class="avatar bg-light-primary">
+                                                <small class="avatar-content dispute_avater" v-html="avatarText(tagged.user.name)" v-tooltip="tagged.user.name"></small>
+                                            </div>
+                                        </div> -->
+                                    </div>
                                 </td>
                                 <td class="text-center">
                                     <span v-if="item.status == 0" class="badge badge-light-warning">Pending</span>
@@ -118,6 +138,68 @@
             </b-tab>
         </b-tabs>
         </div>
+
+        <!-- <div class="details_view_section" v-if="editItemFixed">
+                <div class="row wait_me_insert_form">
+                    <div class="col-12">
+                        <div class="form-group row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="title">Title <span class="text-danger">*</span></label>
+                                    <input type="text" disabled v-model="editItem.title" class="form-control" id="title" placeholder="Enter titles">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="user_id">Responsible <span class="text-danger">*</span></label>
+                                    <treeselect  disabled v-model="editItem.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="user_id">Tag <span class="text-danger">*</span></label>
+                                    <treeselect  disabled multiple v-model="editItem.tagged_user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_end_date">Due Date <span class="text-danger">*</span></label>
+                                        <flat-pickr
+                                            disabled
+                                            id="edit_end_date"
+                                            v-model="editItem.due_date"
+                                            :config="configs.flatpickr"
+                                            class="form-control"
+                                            placeholder="Select date"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="status_priority_id">Priority <span class="text-danger">*</span></label>
+                                    <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="description">Description <span class="text-danger"></span></label>
+                                <p v-html="editItem.description" style="background: #F9F9F9; border-radius: 5px; border: 1px solid lightgray; padding: 10px;"></p>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="status">Status <span class="text-danger">*</span></label>
+                                    <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="remarks">Remarks <span class="text-danger">*</span></label>
+                                <textarea :disabled="editItemFixed.status == 2 ? true : false" id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
+                            </div>
+                            <div class="col-12 mt-5" v-if="editItemFixed.status != 2">
+                                <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="updateFormData()">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div> -->
 
       </div>
 
@@ -177,6 +259,7 @@ export default {
             },
             task_users:{
                 user_id: null,
+                tagged_user_id: null,
             },
         },
         flag: {
@@ -185,6 +268,8 @@ export default {
         priorityStatuses: [],
         priorityStatusesTreeselect: [],
         userList: [],
+        editItem: {},
+        editItemFixed: {}
     };
   },
   created: function () {
@@ -209,11 +294,10 @@ export default {
         this.form.task.status_priority_id = null
         this.form.task.task_type =  ''
 
-        this.form.task_remarks.task_id = ''
         this.form.task_remarks.remarks = ''
 
-        this.form.task_users.task_id = ''
         this.form.task_users.user_id = null
+        this.form.task_users.tagged_user_id = null
     },
     getPriorityStatuses: async function(){
 
@@ -318,7 +402,7 @@ export default {
 
 .modal_form_heading {
   background: #F8F8F8;
-  padding: 10px;
+  padding: 10px 10px 5px 10px;
   top: 0px;
   left: 0px;
   position: absolute;
@@ -330,5 +414,12 @@ export default {
 } */
 .quillWrapper{
     height: 6rem;
+}
+
+.dispute_avater {
+    width: 25px !important;
+    height: 25px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
 }
 </style>
