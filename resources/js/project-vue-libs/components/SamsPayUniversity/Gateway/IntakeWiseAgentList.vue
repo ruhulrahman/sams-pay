@@ -226,7 +226,13 @@
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
                                     <i class="fa fa-comments-o mr-50" v-on:click="open_list_request_form(item)"></i>
                                     <list-icon class="mr-50" v-on:click="open_agent_student_list_activity_log(item)"></list-icon>
-                                    <check-square-icon size="1.5x" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"  class="custom-class"></check-square-icon>
+
+                                    <div class="position-relative d-inline-block">
+                                        <!-- <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon> -->
+                                        <check-square-icon size="1.5x" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"  class="custom-class"></check-square-icon>
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
+                                    </div>
+                                    
 
                                     <div v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'IO'"></b>

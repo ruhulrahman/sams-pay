@@ -483,6 +483,8 @@ class AjaxController extends Controller{
 
 	        foreach($qbd as $row){
 
+				$total_task_count = model('Task')::where('as_list_id', $row->id)->count();
+
 				$agent_country_code=NULL;
 
 				if(cn($row, 'agent_company.country.iso_3166_2', NULL)){
@@ -556,6 +558,7 @@ class AjaxController extends Controller{
 				$tmp['total_dispute'] = (int) $total_dispute;
 				$tmp['total_fo_approved'] = (int) $total_fo_approved;
 				$tmp['total_cl_approved'] = (int) $total_cl_approved;
+				$tmp['total_task_count'] = (int) $total_task_count;
 	            array_push($result, $tmp);
 
 	        }
@@ -5653,17 +5656,20 @@ class AjaxController extends Controller{
 				'created_by' => $auth_user->id,
 				'created_at' => now(),
 			]);
+
+			if ($req->tagged_user_id) {
 			
-			foreach($req->tagged_user_id as $key => $value) {
+				foreach($req->tagged_user_id as $key => $value) {
 
-				model('TaskUser')::create([
-					'task_id' => $task->id,
-					'type' => 'tagged',
-					'user_id' => $value,
-					'created_by' => $auth_user->id,
-					'created_at' => now(),
-				]);
+					model('TaskUser')::create([
+						'task_id' => $task->id,
+						'type' => 'tagged',
+						'user_id' => $value,
+						'created_by' => $auth_user->id,
+						'created_at' => now(),
+					]);
 
+				}
 			}
 
 			return res_msg('Task inserted successfully!.');
