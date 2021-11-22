@@ -269,7 +269,7 @@
                                 <textarea id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
                             </div>
                             <div class="col-12 mt-1">
-                                <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="saveRemarksData()">Save Remarks</button>
+                                <button class="btn btn-primary btn-sm mr-1 waves-effect waves-float waves-light float-right" @click="saveRemarksData()">Save Remarks</button>
                             </div>
                             <div class="col-sm-12 student_remarks_list">
                             <h4>Remarks</h4>
