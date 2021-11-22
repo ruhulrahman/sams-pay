@@ -2460,6 +2460,18 @@ class AjaxController extends Controller{
 				'list'=> $taskRemark
 			]);
 
+		} else if($name=="get_agent_student_list_visitor_information"){
+
+			$agentStudentListVisitor = model('AgentStudentListVisitor')::with('visitor')
+									->where('as_list_id', $req->list_id)
+									->orderBy('visiting_time', 'desc')
+									->limit(5)
+									->get();
+
+			return res_msg('Agent Student List Visitor list.', 200, [
+				'list'=> $agentStudentListVisitor
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -5736,6 +5748,19 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Remarks added successfully!.');
+
+		} else if($name=="store_agent_student_list_visitor_information"){
+
+			if ($req->list_id) {
+				model('AgentStudentListVisitor')::updateOrCreate([
+					'as_list_id' => $req->list_id,
+					'visitor_id' => $auth_user->id,
+				], [
+					'visiting_time' => now(),
+				]);
+
+				return res_msg('New visitor added or updated successfully!.');
+			}
 
 		}
 

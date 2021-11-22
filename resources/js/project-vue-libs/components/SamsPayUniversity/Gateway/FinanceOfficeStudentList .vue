@@ -67,12 +67,14 @@
                 </div> -->
 
                 <h6 class="ml-1 mt-25">
-                    <div class="avatar bg-light-primary mr-25">
-                        <small class="avatar-content" v-html="avatarText('DU')" v-tooltip="'Dhaka University'"></small>
+                    <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
+                        <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
+                            <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
+                        </div>
                     </div>
-                    <div class="avatar bg-light-primary mr-25">
+                    <!-- <div class="avatar bg-light-primary mr-25">
                         <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
-                    </div>
+                    </div> -->
                 </h6>
 
             </div>
@@ -468,7 +470,7 @@ import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['userTreeselect'],
+    props: ['userTreeselect', 'asVisitorListInfo'],
     components:{
         BPagination,
         BDropdown,
