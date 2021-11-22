@@ -14,6 +14,7 @@ use App\Imports\BulkAgentStudentImport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 use phpDocumentor\Reflection\Types\Null_;
+use Illuminate\Support\Facades\Notification;
 
 class AjaxController extends Controller{
 	
@@ -5671,6 +5672,17 @@ class AjaxController extends Controller{
 
 				}
 			}
+
+			$as_list = model('AgentStudentList')::find($req->list_id);
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			Notification::send(
+				$task_users,
+				new \App\Notifications\TaskNotification(
+					$as_list, $auth_user->name
+				)
+			);
 
 			return res_msg('Task inserted successfully!.');
 

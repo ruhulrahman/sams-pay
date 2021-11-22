@@ -63,8 +63,8 @@
                             </div>
                         </li>
                         <li class="scrollable-container media-list" v-if="list.bell_notifications.length">
-                            <a class="d-flex" href="javascript:void(0)" v-for="(row, index) in list.bell_notifications" :key="index" v-on:click="goto_comms()">
-                                <div class="media d-flex align-items-start">
+                            <a class="d-flex" v-for="(row, index) in list.bell_notifications" :key="index">
+                                <div v-on:click="goto_url(row)" class="media d-flex align-items-start">
                                     <div class="media-left">
                                         <div class="avatar bg-light-primary">
                                             <div class="avatar-content" v-html="avatarText(row.creator)"></div>
@@ -593,8 +593,10 @@ export default{
             }
 
         },
-        goto_comms: function(){
-            this.$router.push('/gateway/communications');
+        goto_url: function(row){
+            if (row.url) {
+                window.location.href = row.url;
+            }
         }
     },
     computed:{
