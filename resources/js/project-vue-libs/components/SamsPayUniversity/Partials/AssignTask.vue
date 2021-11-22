@@ -139,6 +139,68 @@
         </b-tabs>
         </div>
 
+        <!-- <div class="details_view_section" v-if="editItemFixed">
+                <div class="row wait_me_insert_form">
+                    <div class="col-12">
+                        <div class="form-group row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="title">Title <span class="text-danger">*</span></label>
+                                    <input type="text" disabled v-model="editItem.title" class="form-control" id="title" placeholder="Enter titles">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="user_id">Responsible <span class="text-danger">*</span></label>
+                                    <treeselect  disabled v-model="editItem.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="user_id">Tag <span class="text-danger">*</span></label>
+                                    <treeselect  disabled multiple v-model="editItem.tagged_user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_end_date">Due Date <span class="text-danger">*</span></label>
+                                        <flat-pickr
+                                            disabled
+                                            id="edit_end_date"
+                                            v-model="editItem.due_date"
+                                            :config="configs.flatpickr"
+                                            class="form-control"
+                                            placeholder="Select date"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="status_priority_id">Priority <span class="text-danger">*</span></label>
+                                    <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="description">Description <span class="text-danger"></span></label>
+                                <p v-html="editItem.description" style="background: #F9F9F9; border-radius: 5px; border: 1px solid lightgray; padding: 10px;"></p>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="status">Status <span class="text-danger">*</span></label>
+                                    <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="remarks">Remarks <span class="text-danger">*</span></label>
+                                <textarea :disabled="editItemFixed.status == 2 ? true : false" id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
+                            </div>
+                            <div class="col-12 mt-5" v-if="editItemFixed.status != 2">
+                                <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="updateFormData()">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div> -->
+
       </div>
 
     </sidebar-form>
@@ -206,6 +268,8 @@ export default {
         priorityStatuses: [],
         priorityStatusesTreeselect: [],
         userList: [],
+        editItem: {},
+        editItemFixed: {}
     };
   },
   created: function () {

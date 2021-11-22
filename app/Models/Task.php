@@ -9,6 +9,11 @@ class Task extends Model
     protected $guarded = ['id'];
     public $timestamps = false;
                 
+    public function task_remarks()
+    {
+        return $this->hasMany(TaskRemark::class, 'task_id');
+    }
+                
     public function task_remark()
     {
         return $this->hasOne(TaskRemark::class, 'task_id');
@@ -37,5 +42,10 @@ class Task extends Model
     public function agent_student_list()
     {
         return $this->belongsTo(AgentStudentList::class, 'as_list_id');
+    }
+
+    public function created_by()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }

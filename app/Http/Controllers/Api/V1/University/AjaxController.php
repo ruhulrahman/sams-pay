@@ -2259,7 +2259,7 @@ class AjaxController extends Controller{
 			
 		} else if($name=="get_task_list_data"){
 
-			$task = model('Task')::with('task_remark', 'task_tagged.user', 'task_responsible.user')
+			$task = model('Task')::with('agent_student_list', 'agent_student_list.agent_company', 'priority', 'task_remarks', 'task_remarks.created_by', 'task_tagged.user', 'task_responsible.user')
 									->where('as_list_id', $req->list_id)
 									->latest()->get();
 
@@ -2273,10 +2273,64 @@ class AjaxController extends Controller{
 				'user_id' => $auth_user->id
 			])->pluck('task_id');
 
-			$query = model('Task')::with('agent_student_list', 'priority', 'task_remark', 'task_tagged.user', 'task_responsible.user')
+			$query = model('Task')::with('agent_student_list', 'agent_student_list.agent_company', 'priority', 'task_remarks', 'task_remarks.created_by', 'task_tagged.user', 'task_responsible.user')
 									->whereIn('id', $task_ids)
 									->orderBy('status', 'asc')
 									->orderBy('id', 'desc');
+
+			if ($req->list_code) {
+				$as_list = model('AgentStudentList')::where('list_code', $req->list_code)->first();
+				if ($as_list) {
+					$query->where('as_list_id', $as_list->id);
+				} else {
+					$query->where('as_list_id', 0);
+				}
+			}
+
+			if ($req->due_date) {
+				$query->where('due_date', new Carbon($req->due_date));
+			}
+
+			if ($req->user_id) {
+				$task_ids = model('TaskUser')::where([
+					'user_id' => $req->user_id,
+					'type' => 'responsible'
+				])->pluck('task_id');
+
+				if ($task_ids) {
+					$query->whereIn('id', $task_ids);
+				} else {
+					$query->where('id', 0);
+				}
+			}
+
+			if ($req->tagged_user_id) {
+				$task_ids = model('TaskUser')::where([
+					'user_id' => $req->tagged_user_id,
+					'type' => 'tagged'
+				])->pluck('task_id');
+
+				if ($task_ids) {
+					$query->whereIn('id', $task_ids);
+				} else {
+					$query->where('id', 0);
+				}
+			}
+
+			if ($req->agent_code) {
+				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+				$as_list = model('AgentStudentList')::where('agent_company_id', $agentCompany->id)->first();
+				
+				if ($as_list) {
+					$query->where('as_list_id', $as_list->id);
+				} else {
+					$query->where('as_list_id', 0);
+				}
+			}
+
+			if ($req->status_priority_id) {
+				$query->where('status_priority_id', $req->status_priority_id);
+			}
 
 			if ($req->status == 'pending') {
 				$query->where('status', 0);
@@ -2312,6 +2366,17 @@ class AjaxController extends Controller{
 				'pending'=> $pending,
 				'on_going'=> $on_going,
 				'completed'=> $completed,
+			]);
+
+		} else if($name=="get_task_remarks_list_data"){
+
+			$taskRemark = model('TaskRemark')::with('created_by')
+									->where('task_id', $req->id)
+									->orderBy('id', 'desc')
+									->get();
+
+			return res_msg('Task Remarks list.', 200, [
+				'list'=> $taskRemark
 			]);
 
 		}
@@ -5484,16 +5549,17 @@ class AjaxController extends Controller{
 				'due_date' => new Carbon($req->due_date),
 				'status_priority_id' => $req->status_priority_id,
 				'task_type' => $req->task_type,
+				'created_by' => $auth_user->id,
 				'created_at' => now(),
 				'as_list_id' => $req->list_id,
 			]);
 
-			$taskRemark = model('TaskRemark')::create([
-				'task_id' => $task->id,
-				// 'remarks' => $req->remarks,
-				// 'created_by' => $auth_user->id,
-				// 'created_at' => now(),
-			]);
+			// $taskRemark = model('TaskRemark')::create([
+			// 	'task_id' => $task->id,
+			// 	// 'remarks' => $req->remarks,
+			// 	// 'created_by' => $auth_user->id,
+			// 	// 'created_at' => now(),
+			// ]);
 
 			model('TaskUser')::create([
 				'task_id' => $task->id,
@@ -5547,15 +5613,34 @@ class AjaxController extends Controller{
 				'finish_time' => $req->status == 2 ? now() : NULL,
 			]);
 
-			$taskRemark = model('TaskRemark')::find($req->id);
+			return res_msg('Task updated successfully!.');
 
-			$taskRemark->update([
-				'remarks' => $req->remarks,
-				'created_by' => $auth_user->id,
-				'created_at' => now(),
+		} else if($name=="save_task_remarks_data"){
+
+			$validator = Validator::make($req->all(), [
+				'remarks' => 'required',
+			], [
+				'remarks.required'=>'Please fill the remarks filed.',
 			]);
 
-			return res_msg('Task updated successfully!.');
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$task = model('Task')::find($req->id);
+
+			if ($req->remarks) {
+				model('TaskRemark')::create([
+					'task_id' => $task->id,
+					'remarks' => $req->remarks,
+					'created_by' => $auth_user->id,
+					'created_at' => now(),
+				]);
+			}
+
+			return res_msg('Remarks added successfully!.');
 
 		}
 

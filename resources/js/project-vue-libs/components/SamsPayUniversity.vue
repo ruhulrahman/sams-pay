@@ -345,4 +345,8 @@ export default {
 .dropdown-item.active, .dropdown-item:active {
     background-color: rgb(4, 126, 175) !important;
 }
+.horizontal-menu .header-navbar.navbar-horizontal ul#main-menu-navigation > li > .dropdown-menu a:hover {
+    color: #ffa8a8 !important;
+    /* color: purple !important; */
+}
 </style>

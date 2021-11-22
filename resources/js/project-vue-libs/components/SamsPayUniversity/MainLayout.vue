@@ -370,7 +370,7 @@ export default{
                             },
                             {
                                 id: 'task_list',
-                                label: 'TaskList',
+                                label: 'Task List',
                                 url:'/gateway/task-list',
                                 icon_type: 'fontawesome',
                                 icon: 'fa fa-check-square-o'

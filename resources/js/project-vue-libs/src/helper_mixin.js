@@ -73,7 +73,7 @@ export default {
 			],
 			taskStatusList: [
 				{ id: 0, label: 'Pending' },
-				{ id: 1, label: 'On Going' },
+				{ id: 1, label: 'Ongoing' },
 				{ id: 2, label: 'Completed' }
 			],
 		}

@@ -20,6 +20,44 @@
 
         <div class="card mt-1 as-list-req">
             <div class="card-header d-inline">
+                <div class="row">
+                    <div class="col">
+                        <button @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light pull-right"><i data-feather='filter'></i></button>
+                    </div>
+                </div>
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.list_code" class="form-control" id="list_id" placeholder="List Ref">
+                    </div>
+                    <div class="col-md-2">
+                        <flat-pickr
+                            id="due_date"
+                            v-model="search.due_date"
+                            :config="configs.flatpickr"
+                            class="form-control"
+                            placeholder="Select Deadline"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.user_id" :options="userList" placeholder="Select Responsible" id="user_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner Code">
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select Priority" id="status_priority_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.tagged_user_id" :options="userList" placeholder="Select Tagged To" id="user_id" autocomplete="off"/>
+                    </div>
+                </div>
+
+                <div class="form-row px-2 mb-2"  v-show="flag.show_filter">
+                    <div class="col text-right">
+                        <button class="btn btn-outline-danger mr-50" @click="clearSearchData()"><i data-feather='x'></i> Clear</button>
+                        <button class="btn btn-primary" @click="getTaskListData()"><i data-feather='search'></i>Search</button>
+                    </div>
+                </div>
 
                 <div class="row">
                     <div class="col">
@@ -35,12 +73,12 @@
                         </div>
                         <div class="d-inline mr-1">
                             <span class="badge badge-pill badge-light-info hand" v-on:click="getTaskListDataByStatus('on_going')">
-                                On Going - <span v-html="taskListDataCount.on_going"></span>
+                                Ongoing - <span v-html="taskListDataCount.on_going"></span>
                             </span>
                         </div>
                         <div class="d-inline mr-1">
                             <span class="badge badge-pill badge-light-success hand" v-on:click="getTaskListDataByStatus('completed')">
-                                Complted - <span v-html="taskListDataCount.completed"  ></span>
+                                Completed - <span v-html="taskListDataCount.completed"  ></span>
                             </span>
                         </div>
                     </div>
@@ -59,32 +97,42 @@
                         <thead>
                             <tr>
                                 <th width="2%">#</th>
-                                <th>Title</th>
+                                <th width="10%">List Ref</th>
+                                <th width="40%">Title</th>
                                 <!-- <th>Description</th> -->
-                                <th>Responsible</th>
-                                <th>Priority</th>
+                                <th width="5%" class="text-center">Responsible</th>
+                                <th width="15%">Due Date</th>
+                                <th width="5%">Priority</th>
                                 <!-- <th>Tagged</th> -->
-                                <th>Due Date</th>
-                                <th>Status</th>
-                                <th>View</th>
+                                <th width="5%">Status</th>
+                                <th width="5%">View</th>
                             </tr>
                         </thead>
                         <tbody v-if="taskListData && taskListData.length > 0">
                             <tr v-for="(item, index) in taskListData" :key="index">
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
+                                    <span v-if="item.agent_student_list" v-html="item.agent_student_list.list_code"></span><br>
+                                    <!-- <span v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.name"></span><br> -->
+                                    <span class="badge badge-pill badge-light-primary" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.agent_code"></span>
+                                </td>
+                                <td>
                                     <span v-html="item.title"></span>
                                 <!-- </td>
                                 <td>
                                     <span v-html="item.description"></span>
                                 </td> -->
-                                <td>
+                                <td class="text-center">
                                     <!-- <span class="badge badge-pill badge-light-primary" v-if="item.task_responsible" v-html="item.task_responsible.user.name"></span> -->
                                     <div class="avatar-wrapper align-center" v-if="item.task_responsible" v-tooltip="item.task_responsible.user.name">
                                         <div class="avatar bg-light-primary">
                                             <small class="avatar-content" v-html="avatarText(item.task_responsible.user.name)" ></small>
                                         </div>
                                     </div>
+                                </td>
+                                <td>
+                                    <span v-html="dDate(item.due_date)" :class="warningIconShow(item) && item.status < 2 ? 'text-warning' : ''"></span>
+                                    <i v-if="item.status < 2 && warningIconShow(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Due date already over'"></i>
                                 </td>
                                 <td>
                                     <span :class="'text-' + priority_status_color(item)" v-if="item.priority" v-html="item.priority.name"></span>
@@ -95,14 +143,11 @@
                                     </div>
                                 </td> -->
                                 <td>
-                                    <span v-html="dDate(item.due_date)"></span>
-                                </td>
-                                <td>
                                     <div v-if="item.status == 0">
                                         <span class="badge badge-light-warning">Pending</span>
-                                        <i v-if="warningIconShow(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Due date already over'"></i>
+                                        <!-- <i v-if="warningIconShow(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Due date already over'"></i> -->
                                     </div>
-                                    <span v-if="item.status == 1" class="badge badge-light-info">On Going</span>
+                                    <span v-if="item.status == 1" class="badge badge-light-info">Ongoing</span>
                                     <div v-if="item.status == 2">
                                         <span class="badge badge-light-success">Completed</span><br>
                                         <span v-html="dDate(item.finish_time)"></span>
@@ -162,9 +207,6 @@
         </div>
 
         <div class="tab_section">
-                <!-- <template #title>
-                    New Task
-                </template> -->
                 <div class="row wait_me_insert_form">
                     <div class="col-12">
                         <div class="form-group row">
@@ -204,12 +246,6 @@
                                     <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
                                 </div>
                             </div>
-                            <!-- <div class="col-12">
-                                <div class="form-group">
-                                    <label for="remarks">Remarks <span class="text-danger"></span></label>
-                                    <input type="text" v-model="editItem_remarks.remarks" class="form-control" id="remarks" placeholder="Enter remarks">
-                                </div>
-                            </div> -->
                             <div class="col-12">
                                 <label for="description">Description <span class="text-danger"></span></label>
                                 <p v-html="editItem.description" style="background: #F9F9F9; border-radius: 5px; border: 1px solid lightgray; padding: 10px;"></p>
@@ -222,13 +258,32 @@
                                     <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="col-12">
-                                <label for="remarks">Remarks <span class="text-danger">*</span></label>
-                                <textarea :disabled="editItemFixed.status == 2 ? true : false" id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
-                            </div>
-                            <div class="col-12 mt-5" v-if="editItemFixed.status != 2">
+                            <div class="col-12" v-if="editItemFixed.status != 2">
                                 <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="updateFormData()">Update</button>
                                 <!-- <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearFormData()">Clear</button> -->
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-12">
+                                <label for="remarks">Remarks <span class="text-danger">*</span></label>
+                                <textarea id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
+                            </div>
+                            <div class="col-12 mt-1">
+                                <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="saveRemarksData()">Save Remarks</button>
+                            </div>
+                            <div class="col-sm-12 student_remarks_list">
+                            <h4>Remarks</h4>
+                            <div class="media align-items-center mt-1" v-for="(item, index) in taskRemarksListData" :key="index">
+                                    <div class="avatar bg-light-danger mr-50" v-if="item.created_by">
+                                        <div class="avatar-content" v-html="avatarText(item.created_by.name)" v-tooltip="item.created_by.name"></div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h6 class="mb-0">
+                                            <small>{{ dNow(item.created_at) }}</small>
+                                        </h6>
+                                        <p class="mb-0" v-html="item.remarks"></p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -267,6 +322,7 @@ export default{
     data:()=>{
         return {
             taskListData: null,
+            taskRemarksListData: [],
             priorityStatuses: [],
             priorityStatusesTreeselect: [],
             userList: [],
@@ -291,28 +347,45 @@ export default{
                 },
             },
             flag:{
-                show_list_req_comments: false,
-                show_new_req_form: false,
                 show_assign_task_modal: false,
+                show_filter: false,
             },
             editItemFixed: {},
             editItem: {
                 user_id: null,
                 tagged_user_id: []
             },
-            taskListDataCount: {}
+            taskListDataCount: {},
+            search: {
+                list_code: '',
+                due_date: '',
+                user_id: null,
+                agent_code: '',
+                status_priority_id: null,
+                tagged_user_id: null,
+            },
         };
     },
     methods:{
+        clearSearchData(){
+            this.search.list_code = ''
+            this.search.due_date = ''
+            this.search.user_id = null
+            this.search.agent_code = ''
+            this.search.status_priority_id = null
+            this.search.tagged_user_id = null
+            this.getTaskListData()
+        },
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
         warningIconShow: function(item){
             // var todayDate = new Date()
             var today = new Date();
             var todayDate = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
             if (item.due_date < todayDate) {
-                console.log('true')
                 return true
             } else {
-                console.log('false')
                 return false
             }
         },
@@ -323,13 +396,14 @@ export default{
             this.editItem.tagged_user_id = []
 
             this.editItem.user_id = this.editItem.task_responsible ? this.editItem.task_responsible.user.id : null;
-            this.editItem.remarks = this.editItem.task_remark ? this.editItem.task_remark.remarks : '';
+            // this.editItem.remarks = this.editItem.task_remarks ? this.editItem.task_remarks : [];
             if (this.editItem.task_tagged) {
                 this.editItem.task_tagged.map(data => {
                     ref.editItem.tagged_user_id.push(data.user.id)
                 })
             }
             this.editItem.due_date = moment(this.editItem.due_date).format("DD MMM YYYY");
+            this.getTaskRemarksList()
 
             this.show_modal()
         },
@@ -359,7 +433,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
+            const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
 
             try{
                 ref.wait_me('.as-list-req');
@@ -380,7 +454,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status })
+            const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status })
 
             try{
                 ref.wait_me('.as-list-req');
@@ -474,6 +548,7 @@ export default{
                 const params = Object.assign({}, this.editItem )
                 var res = await jq.post(ref.url('api/v1/university/ajax/assign_task_data_update'), params);
                 this.getTaskListData()
+                this.getTaskListDataCount()
                 ref.alert(res.msg);
                 this.editItem = {}
                 this.show_modal()
@@ -483,6 +558,35 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_insert_form', 'hide');
+            }
+        },
+        saveRemarksData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = Object.assign({}, this.editItem )
+                var res = await jq.post(ref.url('api/v1/university/ajax/save_task_remarks_data'), params);
+                this.editItem.remarks = ''
+                this.getTaskRemarksList()
+                ref.alert(res.msg);
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getTaskRemarksList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            const params = Object.assign({}, this.editItem)
+
+            try{
+                var res=await jq.get(ref.url('api/v1/university/ajax/get_task_remarks_list_data'), params);
+                ref.taskRemarksListData = res.data.list
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
     },
