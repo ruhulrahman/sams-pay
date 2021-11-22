@@ -14,6 +14,7 @@ use App\Imports\BulkAgentStudentImport;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 use phpDocumentor\Reflection\Types\Null_;
+use Illuminate\Support\Facades\Notification;
 
 class AjaxController extends Controller{
 	
@@ -2546,6 +2547,18 @@ class AjaxController extends Controller{
 
 			return res_msg('Gateway statistics', 200, [
 				'gateway_statistics'=>$result
+			]);
+			
+		} else if($name=="get_agent_student_list_visitor_information"){
+
+			$agentStudentListVisitor = model('AgentStudentListVisitor')::with('visitor')
+									->where('as_list_id', $req->list_id)
+									->orderBy('visiting_time', 'desc')
+									->limit(5)
+									->get();
+
+			return res_msg('Agent Student List Visitor list.', 200, [
+				'list'=> $agentStudentListVisitor
 			]);
 
 		}
@@ -5761,6 +5774,17 @@ class AjaxController extends Controller{
 				}
 			}
 
+			$as_list = model('AgentStudentList')::find($req->list_id);
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			Notification::send(
+				$task_users,
+				new \App\Notifications\TaskNotification(
+					$as_list, $auth_user->name
+				)
+			);
+
 			return res_msg('Task inserted successfully!.');
 
 		} else if($name=="assign_task_data_update"){
@@ -5813,6 +5837,19 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Remarks added successfully!.');
+
+		} else if($name=="store_agent_student_list_visitor_information"){
+
+			if ($req->list_id) {
+				model('AgentStudentListVisitor')::updateOrCreate([
+					'as_list_id' => $req->list_id,
+					'visitor_id' => $auth_user->id,
+				], [
+					'visiting_time' => now(),
+				]);
+
+				return res_msg('New visitor added or updated successfully!.');
+			}
 
 		}
 

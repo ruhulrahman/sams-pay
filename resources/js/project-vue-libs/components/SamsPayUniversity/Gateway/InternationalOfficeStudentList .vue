@@ -68,12 +68,14 @@
                 </div> -->
 
                 <h6 class="ml-1 mt-25">
-                    <div class="avatar bg-light-primary mr-25">
-                        <small class="avatar-content" v-html="avatarText('DU')" v-tooltip="'Dhaka University'"></small>
+                    <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
+                        <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
+                            <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
+                        </div>
                     </div>
-                    <div class="avatar bg-light-primary mr-25">
+                    <!-- <div class="avatar bg-light-primary mr-25">
                         <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
-                    </div>
+                    </div> -->
                     <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
                         <img class="rounded-circle" :src="country.flag_url" height="20"/>
                     </div> -->
@@ -477,7 +479,7 @@ import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['userTreeselect'],
+    props: ['userTreeselect', 'asVisitorListInfo'],
     components:{
         BPagination,
         BDropdown,
@@ -1561,5 +1563,8 @@ export default{
     background-color: #047EAF;
     border-radius: 10px;
     background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
+}
+.overlap_avatar {
+    margin-left: -10px;
 }
 </style>

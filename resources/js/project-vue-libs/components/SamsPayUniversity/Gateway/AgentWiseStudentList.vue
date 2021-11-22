@@ -99,15 +99,28 @@
 
                             </div>
                             <div id="international-office" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <international-office-student-list ref="io_student_list" :userTreeselect="userTreeselectList" :list_id="list_id"></international-office-student-list>
+                                <international-office-student-list ref="io_student_list"
+                                    :asVisitorListInfo="asVisitorListInfo"
+                                    :userTreeselect="userTreeselectList"
+                                    :list_id="list_id">
+                                </international-office-student-list>
                             </div>
 
                             <div id="finance-office" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <finance-office-student-list ref="fo_student_list" :userTreeselect="userTreeselectList" :list_id="list_id" v-on:s-confirm="getAgentListInfoByListId"></finance-office-student-list>
+                                <finance-office-student-list ref="fo_student_list"
+                                    :asVisitorListInfo="asVisitorListInfo"
+                                    :userTreeselect="userTreeselectList"
+                                    :list_id="list_id"
+                                    v-on:s-confirm="getAgentListInfoByListId">
+                                </finance-office-student-list>
                             </div>
 
                             <div id="admin-step" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <confirmed-student-list ref="confirm_student_list" :userTreeselect="userTreeselectList" :list_id="list_id"></confirmed-student-list>
+                                <confirmed-student-list ref="confirm_student_list"
+                                    :asVisitorListInfo="asVisitorListInfo"
+                                    :userTreeselect="userTreeselectList"
+                                    :list_id="list_id">
+                                </confirmed-student-list>
                             </div>
 
                         </div>
@@ -149,6 +162,7 @@ export default{
             intake_id: null,
             activeItem: 'one',
             userTreeselectList: [],
+            asVisitorListInfo: [],
             agentStudentListItem: {},
             agentListInfo: {},
             ss_counter:{
@@ -209,6 +223,14 @@ export default{
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                await jq.post(ref.url('api/v1/university/ajax/store_agent_student_list_visitor_information'), params);
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
         },
         getAgentListInfoByListId: async function(){
 
@@ -219,6 +241,20 @@ export default{
                 const params = Object.assign({}, { list_id: this.list_id })
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                 this.agentListInfo = res.data.data
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getAgentStudentListVisitorList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_student_list_visitor_information'), params);
+                this.asVisitorListInfo = res.data.list
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -273,6 +309,7 @@ export default{
         this.getAgentStudentListCodeByListId()
         this.gateway_count_student_by_statuses();
         this.getUniversityUsers();
+        this.getAgentStudentListVisitorList();
         // this.getAgentListInfoByListId()
     }
 }

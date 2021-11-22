@@ -28,10 +28,10 @@
             <div class="col-xl-8 col-md-6 col-12">
                 <div class="card card-statistics">
                     <div class="card-header">
-                        <!-- <h4 class="card-title">September 2021</h4>
-                        <div class="d-flex align-items-center">
-                            <p class="card-text font-small-2 mr-25 mb-0">10 Oct 2021 - 20 Oct 2021</p>
-                        </div> -->
+											<h4 class="card-title">September 2021</h4>
+											<div class="d-flex align-items-center">
+													<p class="card-text font-small-2 mr-25 mb-0">10 Oct 2021 - 20 Oct 2021</p>
+											</div>
                     </div>
                     <div class="card-body statistics-body">
                         <div class="row">
