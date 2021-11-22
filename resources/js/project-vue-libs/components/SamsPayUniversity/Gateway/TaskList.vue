@@ -583,10 +583,13 @@ export default{
             const params = Object.assign({}, this.editItem)
 
             try{
+                ref.wait_me('.student_remarks_list',);
                 var res=await jq.get(ref.url('api/v1/university/ajax/get_task_remarks_list_data'), params);
                 ref.taskRemarksListData = res.data.list
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.student_remarks_list', 'hide');
             }
         },
     },
