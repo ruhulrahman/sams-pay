@@ -2335,9 +2335,8 @@ class AjaxController extends Controller{
 				'newly_signed_agents'=>$newly_signed_agents,
 				'agent_statistics_series'=>[
 					$total_agent_signed_up,
-					$newly_signed_agents,
-					$teminated_agents,
-					$suspended_agents
+					//$newly_signed_agents,
+					$teminated_agents+$suspended_agents
 				],
 				'submission_statistics'=>[
 					'agents_submitted'=>$agents_submitted,
@@ -2457,6 +2456,96 @@ class AjaxController extends Controller{
 
 			return res_msg('Task Remarks list.', 200, [
 				'list'=> $taskRemark
+			]);
+
+		}elseif($name=="dashboard_gateway_statistics"){
+
+			$chart_layout=[
+				'label'=>'',
+				'options'=>[
+					'grid'=>[
+						'show'=>false,
+						'padding'=>[
+							'left'=>-15,
+							'right'=>-15,
+							'top'=>-12,
+							'bottom'=>-15
+						]
+					],
+					'plotOptions'=>[
+						'radialBar'=>[
+							'hollow'=>[
+								'size'=>'22%'
+							],
+							'track'=>[
+								'background'=>'#EBEBEB'
+							],
+							'dataLabels'=>[
+								'showOn'=>'always',
+								'name'=>[
+									'show'=>false
+								],
+								'value'=>[
+									'show'=>false
+								]
+							]
+						]
+					],
+					'legend'=>[
+							'show'=>false
+					],
+					'dataLabels'=>[
+							'enabled'=>false
+					],
+					//labels=>['Active', 'New', 'Terminated', 'Suspended'],
+					'colors'=>['#047EAF'],
+					'stroke'=>[
+						'lineCap'=>'round'
+					],
+					'tooltip'=>[
+						'enabled'=>false
+					]
+				]
+			];
+
+			$statistics=[
+				[
+					'label'=>'Completed',
+					'colors'=>['#6610f2'],
+					'series'=>30
+				], [
+					'label'=>'Dispute',
+					'colors'=>['#ff9f43'],
+					'series'=>40
+				], [
+					'label'=>'On Hold',
+					'colors'=>['#82868b'],
+					'series'=>60
+				], [
+					'label'=>'Declined',
+					'colors'=>['#00cfe8'],
+					'series'=>10
+				], [
+					'label'=>'Approved',
+					'colors'=>['#28c76f'],
+					'series'=>40
+				]
+			];
+
+			$result=[];
+
+			foreach($statistics as $row){
+
+				$t=$chart_layout;
+				$t['label']=$row['label'];
+				$t['options']['colors']=$row['colors'];
+				$t['series']=$row['series'];
+				array_push($result, $t);
+
+			}
+
+			return res_msg('Gateway statistics', 200, [
+				'gateway_statistics'=>$result
 			]);
 
 		}

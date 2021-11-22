@@ -8,7 +8,7 @@
                 <div class="card earnings-card">
                     <div class="card-body">
                         <div class="row">
-                            <div class="col-5">
+                            <div class="col-7">
                                 <h4 class="card-title mb-1">Agents Statistics</h4>
                                 <div class="font-small-2">Total Agent</div>
                                 <h5 class="mb-1" v-html="cn(info, 'total_agents', 0)"></h5>
@@ -16,8 +16,8 @@
                                     <span class="font-weight-bolder" v-html="cn(info, 'newly_signed_agents', 0)">7</span><span> agents joined recently</span>
                                 </p>
                             </div>
-                            <div class="col-7">
-                                <vue-apex-charts id="earnings-chart" width="250" type="donut" :options="agent_statistics.options" :series="agent_statistics.series"></vue-apex-charts>
+                            <div class="col-5 text-center">
+                                <vue-apex-charts id="earnings-chart" type="donut" :options="agent_statistics.options" :series="agent_statistics.series"></vue-apex-charts>
                             </div>
                         </div>
                     </div>
@@ -103,26 +103,32 @@
                         <h4 class="card-title">Gateway Statistics</h4>
                         <p class="card-text font-small-2">September 2021</p>
                     </div>
-                    <div class="dropdown chart-dropdown">
+										<b-dropdown  variant="link" toggle-class="text-decoration-none" no-caret size="sm">
+											<template #button-content>
+												<i data-feather="more-vertical" class="font-medium-3 cursor-pointer"></i>
+											</template>
+											<b-dropdown-item v-for="row in info.g_statistics_periods" href="javascript:void(0);" :key="row.id" :active="row.active">{{ row.label }}</b-dropdown-item>
+										</b-dropdown>
+                    <!-- <div class="dropdown chart-dropdown">
                         <i data-feather="more-vertical" class="font-medium-3 cursor-pointer" data-toggle="dropdown"></i>
                         <div class="dropdown-menu dropdown-menu-right">
                             <a class="dropdown-item" href="javascript:void(0);">Last 28 Days</a>
                             <a class="dropdown-item" href="javascript:void(0);">Last Month</a>
                             <a class="dropdown-item" href="javascript:void(0);">Last Year</a>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="card-body">
-                    <div class="browser-states">
+                    <div class="browser-states" v-for="(row, index) in gateway_statistics" :key="index">
                         <div class="media"> 
-                            <h6 class="align-self-center mb-0">Completed</h6>
+                            <h6 class="align-self-center mb-0" v-html="row.label"></h6>
                         </div>
-                        <div class="d-flex align-items-center">
-                            <div class="font-weight-bold text-body-heading mr-1">54.4%</div>
-                                <vue-apex-charts width="40" type="radialBar" :options="gateway_statistics.options" :series="gateway_statistics.series"></vue-apex-charts>
+                        <div class="d-flex align-items-center mt-1">
+                            <div class="font-weight-bold text-body-heading mr-1" v-html="row.series+'%'"></div>
+                                <vue-apex-charts width="40" type="radialBar" :options="row.options" :series="[row.series]"></vue-apex-charts>
                         </div>
                     </div>
-                    <div class="browser-states">
+                    <!-- <div class="browser-states">
                         <div class="media"> 
                             <h6 class="align-self-center mb-0">Dispute</h6>
                         </div>
@@ -157,7 +163,7 @@
                             <div class="font-weight-bold text-body-heading mr-1">8%</div>
                             <vue-apex-charts width="40" type="radialBar" :options="gateway_statistics.options" :series="gateway_statistics.series"></vue-apex-charts>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>
@@ -169,9 +175,9 @@
                     <h4 class="card-title">Auto Verify</h4>
                     <i data-feather="help-circle" class="font-medium-3 text-muted cursor-pointer"></i>
                 </div>
-                <div class="card-body p-0 text-center">
+                <div class="card-body p-0">
                     <!-- <div id="goal-overview-radial-bar-chart" class="my-2"></div> -->
-                    <vue-apex-charts type="radialBar" :options="auto_verified_statistics.options" :series="auto_verified_statistics.series"></vue-apex-charts>
+                    <vue-apex-charts height="245" type="radialBar" :options="auto_verified_statistics.options" :series="auto_verified_statistics.series"></vue-apex-charts>
                     <div class="row border-top text-center mx-0">
                         <div class="col-6 border-right py-1">
                             <p class="card-text text-muted mb-0">Total Submitted</p>
@@ -194,7 +200,7 @@
                     <i data-feather="help-circle" class="font-medium-3 text-muted cursor-pointer"></i>
                 </div>
                 <div class="card-body p-0">
-                    <vue-apex-charts type="radialBar" :options="conversion_statistics.options" :series="conversion_statistics.series"></vue-apex-charts>
+                    <vue-apex-charts height="245" type="radialBar" :options="conversion_statistics.options" :series="conversion_statistics.series"></vue-apex-charts>
                     <div class="row border-top text-center mx-0">
                         <div class="col-6 border-right py-1">
                             <p class="card-text text-muted mb-0">Total Submitted</p>
@@ -220,18 +226,25 @@
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 import VueApexCharts from 'vue-apexcharts';
+import { BDropdown, BDropdownItem } from 'bootstrap-vue';
 
 export default{
 	name: 'Dashbaord',
 	components:{
 		MainLayout,
-		VueApexCharts
+		VueApexCharts,
+		BDropdown, BDropdownItem
 	},
 	data:()=>{
 		return {
 			info:{
 				total_agents:0,
-				newly_signed_agents:0
+				newly_signed_agents:0,
+				g_statistics_periods:[
+					{id:'last_30_days', label:'Last 30 Days', active: true},
+					{id:'last_month', label:'Last Month', active: false},
+					{id:'last_year', label:'Last Year', active: false}
+				]
 			},
 			submission_statistics:{
 				agents_submitted: 0,
@@ -240,128 +253,246 @@ export default{
 				projected_commission: 0
 			},
 			agent_statistics:{
-					options: {
-						plotOptions: {},
-						legend: {
-								show: false
-						},
-						show: true,
-						labels: ['Active', 'New', 'Terminated', 'Suspended'],
-						colors: ['#28c76f', '#00cfe8', '#95e5b1', '#ffc107']
+				options:{
+					toolbar: {
+						show: false
 					},
-					series: []
+					dataLabels: {
+					enabled: false
+					},
+					plotOptions: {
+						pie: {
+							startAngle: -10,
+							donut: {
+								labels: {
+									show: true,
+									name: {
+										offsetY: 15
+									},
+									value: {
+										offsetY: -15,
+										formatter: function (val, m) {
+											
+											var total=0;
+
+											m.config.series.forEach(row_val=>{
+												total+=row_val;
+											});
+
+											if(total){
+												return parseInt((val/total)*100)+'%';
+											}else{
+												return '0%';
+											}
+
+										}
+									},
+									total: {
+										show: true,
+										offsetY: 15,
+										label: 'Active',
+										formatter: function(m){
+
+											var total=0;
+											var active=0;
+
+											m.config.series.forEach(val=>{
+												total+=val;
+											});
+
+											active=m.config.series[0];
+
+											if(active){
+												return parseInt((active/total)*100)+'%';
+											}else{
+												return '0%';
+											}
+
+										}
+									}
+								}
+							}
+						}
+					},
+					/* responsive: [
+						{
+							breakpoint: 1325,
+							options: {
+								chart: {
+									height: 100
+								}
+							}
+						},
+						{
+							breakpoint: 1200,
+							options: {
+								chart: {
+									height: 120
+								}
+							}
+						},
+						{
+							breakpoint: 1045,
+							options: {
+								chart: {
+									height: 100
+								}
+							}
+						},
+						{
+							breakpoint: 992,
+							options: {
+								chart: {
+									height: 120
+								}
+							}
+						}
+					], */
+					legend: { show: false },
+					comparedResult: [2, -3, 8],
+					labels: ['Active', 'Inactive'],
+					stroke: { width: 0 },
+					colors: ['#28c76f', '#efd30d'],
+					grid: {
+						padding: {
+							right: -20,
+							bottom: -8,
+							left: -20
+						}
+					}
+				},
+				series: [0, 0]
 			},
+			gateway_statistics: [],
 			auto_verified_statistics:{
 				options:{
-					plotOptions: {
-							radialBar: {
-								hollow: {
-										margin: 15,
-										size: "80%"
-								},							
-								dataLabels: {
-										showOn: "always",
-										name: {
-										offsetY: -10,
-										show: true,
-										color: "#888",
-										fontSize: "13px"
-										},
-										value: {
-										color: "#111",
-										fontSize: "30px",
-										show: true
-										}
-								}
-							}
-					},
-					labels: ["Auto Verify"],
-					stroke: {
-							lineCap: "round",
-					},
-				},
-				series: [55]
-
-			},
-			conversion_statistics:{
-					
-				options:{
-					plotOptions: {
-							radialBar: {
-								hollow: {
-										margin: 15,
-										size: "80%"
-								},							
-								dataLabels: {
-										showOn: "always",
-										name: {
-										offsetY: -10,
-										show: true,
-										color: "#888",
-										fontSize: "13px"
-										},
-										value: {
-										color: "#111",
-										fontSize: "30px",
-										show: true
-										}
-								}
-							}
-					},
-					labels: ["Conversion"],
-					stroke: {
-							lineCap: "round",
-					},
-				},
-				series: [45]
-
-			},
-			gateway_statistics:{
-					options: {
-						grid: {
-							show: false,
-							padding: {
-								left: -15,
-								right: -15,
-								top: -12,
-								bottom: -15
-							}
+					chart:{
+						sparkline: {
+							enabled: true
 						},
-						plotOptions: {
+						dropShadow: {
+							enabled: true,
+							blur: 3,
+							left: 1,
+							top: 1,
+							opacity: 0.1
+						}
+					},
+					plotOptions: {
 							radialBar: {
+								offsetY: -10,
+								startAngle: -150,
+								endAngle: 150,
 								hollow: {
-									size: '22%'
+										//margin: 15,
+										size: "77%"
 								},
 								track: {
-									background: '#EBEBEB'
+									background: '#ebe9f1',
+									strokeWidth: '50%'
 								},
 								dataLabels: {
-									showOn: 'always',
 									name: {
 										show: false
 									},
 									value: {
-										show: false
+										color: '#5e5873',
+										fontSize: '2.86rem',
+										fontWeight: '600'
 									}
 								}
 							}
-						},
-						legend: {
-								show: false
-						},
-						dataLabels: {
-								enabled: false
-						},
-						//labels: ['Active', 'New', 'Terminated', 'Suspended'],
-						colors: ['#00cfe8', '#EEEEEE'],
-						stroke: {
-							lineCap: 'round'
-						},
-						tooltip:{
-							enabled: false
+					},
+					grid: {
+						padding: {
+							bottom: 30
 						}
 					},
-					series: [50]
+					stroke: {
+							lineCap: "round",
+					},
+					fill: {
+						type: 'gradient',
+						gradient: {
+							shade: 'dark',
+							type: 'horizontal',
+							shadeIntensity: 0.5,
+							gradientToColors: ['#28c76f'],
+							inverseColors: true,
+							opacityFrom: 1,
+							opacityTo: 1,
+							stops: [0, 100]
+						}
+					},
+					labels: ["Auto Verify"],
+				},
+				series: [55]
+			},
+			conversion_statistics:{
+					
+				options:{
+					chart:{
+						sparkline: {
+							enabled: true
+						},
+						dropShadow: {
+							enabled: true,
+							blur: 3,
+							left: 1,
+							top: 1,
+							opacity: 0.1
+						}
+					},
+					plotOptions: {
+							radialBar: {
+								offsetY: -10,
+								startAngle: -150,
+								endAngle: 150,
+								hollow: {
+										//margin: 15,
+										size: "77%"
+								},
+								track: {
+									background: '#ebe9f1',
+									strokeWidth: '50%'
+								},
+								dataLabels: {
+									name: {
+										show: false
+									},
+									value: {
+										color: '#5e5873',
+										fontSize: '2.86rem',
+										fontWeight: '600'
+									}
+								}
+							}
+					},
+					grid: {
+						padding: {
+							bottom: 30
+						}
+					},
+					stroke: {
+							lineCap: "round",
+					},
+					fill: {
+						type: 'gradient',
+						gradient: {
+							shade: 'dark',
+							type: 'horizontal',
+							shadeIntensity: 0.5,
+							gradientToColors: ['#28c76f'],
+							inverseColors: true,
+							opacityFrom: 1,
+							opacityTo: 1,
+							stops: [0, 100]
+						}
+					},
+					labels: ["Auto Verify"],
+				},
+				series: [80]
+
 			}
 		};
 	},
@@ -383,9 +514,19 @@ export default{
 			}
 
 		},
-		gateway_statistics: function(){
-			//var chart_config=this.clone(this.gateway_statistics);
-			
+		dashboard_gateway_statistics: async function(){
+
+			var ref=this;
+			var jq=ref.jq();
+			var url=ref.url('api/v1/university/ajax/dashboard_gateway_statistics');
+
+			try{
+				var res=await jq.get(url);
+				ref.gateway_statistics=res.data.gateway_statistics;
+			}catch(error){
+				console.log(error);
+			}
+
 		}
 	},
 	created: function(){
@@ -394,6 +535,7 @@ export default{
 	mounted: function(){
 		feather.replace();
 		this.dashboard_init_data();
+		this.dashboard_gateway_statistics();
 	}
 }
 </script>
