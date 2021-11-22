@@ -35,7 +35,7 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="user_id">Tag <span class="text-danger">*</span></label>
+                                    <label for="user_id">Tag <span class="text-danger"></span></label>
                                     <treeselect multiple v-model="form.task_users.tagged_user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
                                 </div>
                             </div>
@@ -251,7 +251,7 @@ export default {
                 due_date:'',
                 status:'',
                 finish_time: '',
-                status_priority_id: null,
+                status_priority_id: 83,
                 task_type: '',
             },
             task_remarks:{
@@ -291,7 +291,7 @@ export default {
         this.form.task.due_date = ''
         this.form.task.status = ''
         this.form.task.finish_time = ''
-        this.form.task.status_priority_id = null
+        this.form.task.status_priority_id = 83
         this.form.task.task_type =  ''
 
         this.form.task_remarks.remarks = ''
