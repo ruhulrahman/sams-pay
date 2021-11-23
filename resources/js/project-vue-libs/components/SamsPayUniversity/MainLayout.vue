@@ -408,7 +408,22 @@ export default{
                                 label:'Email Settings',
                                 icon:'mail',
                                 url:'/settings/email-settings'
-                            },{
+                            },
+                            {
+                                id:'marketing_suite_list',
+                                label:'Marketing Suite List',
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-briefcase',
+                                url:'/settings/marketing-suite-list'
+                            },
+                            // {
+                            //     id:'marketing_suite',
+                            //     label:'Marketing Suite',
+                            //     icon_type: 'fontawesome',
+                            //     icon:'fa fa-briefcase',
+                            //     url:'/settings/marketing-suite'
+                            // },
+                            {
                                 id:'intake',
                                 label:'Intake',
                                 icon:'linkedin',
@@ -423,7 +438,8 @@ export default{
                                 label:'Commissions',
                                 icon:'percent',
                                 url:'/settings/commissions'
-                            },{
+                            },
+                            {
                                 id:'region_list',
                                 label:'Region List',
                                 icon:'map-pin',

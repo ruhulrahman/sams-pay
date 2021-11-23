@@ -14,11 +14,12 @@ class TaskNotification extends Notification
 {
     use Queueable;
 
-    protected $as_list, $creator;
+    protected $as_list, $creator, $notification_msg;
 
-    public function __construct(AgentStudentList $as_list, $creator){
-        $this->as_list=$as_list;
-        $this->creator=$creator;
+    public function __construct(AgentStudentList $as_list, $creator, $notification_msg = ''){
+        $this->as_list = $as_list;
+        $this->creator = $creator;
+        $this->notification_msg = $notification_msg;
     }
 
     /**
@@ -57,12 +58,12 @@ class TaskNotification extends Notification
         $intake=cn($this->as_list, 'intake', NULL);
         $uni=cn($intake, 'university', NULL);
 
-        $msg="New task created on Student list {$this->as_list->list_code}";
+        $msg = $this->notification_msg ? $this->notification_msg : "New task created on Student list {$this->as_list->list_code}";
 
         $url="{$uni->samspay_url_for_university}/#/gateway/task-list/";
 
         return [
-            'subject'=>'Task Created On Agent Student List',
+            'subject'=> $this->notification_msg ? $this->notification_msg : 'Task Created On Agent Student List',
             'model'=>get_class($this->as_list),
             'model_id'=>$this->as_list->id,
             'url'=>$url,

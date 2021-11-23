@@ -2561,6 +2561,26 @@ class AjaxController extends Controller{
 				'list'=> $agentStudentListVisitor
 			]);
 
+		} else if($name=="get_agent_company_list_by_intake_id"){
+
+			$agentStudentList = model('AgentStudentList')::with('agent_company')
+									->where('intake_id', $req->intake_id)
+									->get();
+
+			return res_msg('Agent Student List by intake id.', 200, [
+				'list'=> $agentStudentList
+			]);
+
+		} else if($name=="get_marketing_suite_list_data"){
+
+			$query = model('marketingSuiteEmail')::with('receiver', 'receiver.agent_company', 'intake', 'created_by');
+
+			$marketingSuiteEmailList = $query->paginate($default_per_page);
+
+			return res_msg('Agent Student List by intake id.', 200, [
+				'list'=> $marketingSuiteEmailList
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -5775,7 +5795,7 @@ class AjaxController extends Controller{
 			}
 
 			$as_list = model('AgentStudentList')::find($req->list_id);
-			$user_ids = model('TaskUser')::where('task_id', $task->id)->pluck('user_id');
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('type', '!=', 'creator')->pluck('user_id');
 			$task_users = model('User')::whereIn('id', $user_ids)->get();
 
 			Notification::send(
@@ -5784,6 +5804,24 @@ class AjaxController extends Controller{
 					$as_list, $auth_user->name
 				)
 			);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="New task assign on student list ref " . $as_list->list_code;
+
+			$status_msg = 'Pending';
+
+			foreach($task_users as $user){
+
+				$mail_view = new \App\Mail\University\TaskEmail($as_list, 0, $status_msg);
+	
+				$html_body = $mail_view->with([
+					'mail_to'=>$user->email
+				])->render();
+	
+				postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+
+			}
 
 			return res_msg('Task inserted successfully!.');
 
@@ -5808,6 +5846,52 @@ class AjaxController extends Controller{
 				'status' => $req->status,
 				'finish_time' => $req->status == 2 ? now() : NULL,
 			]);
+
+			
+
+			$as_list = model('AgentStudentList')::find($task->as_list_id);
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('user_id', '!=', $auth_user->id)->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			$status_msg = '';
+			if ($req->status == 1) {
+				$status_msg = 'Ongoing';
+			} else if ($req->status == 2) {
+				$status_msg = 'Completed';
+			} else {
+				$status_msg = 'Pending';
+			}
+
+			Notification::send(
+				$task_users,
+				new \App\Notifications\TaskNotification(
+					$as_list, $auth_user->name, "Task {$status_msg} on Agent Student list ref {$as_list->list_code}"
+				)
+			);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Task {$status_msg} on Agent Student list ref " . $as_list->list_code;
+
+			
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('type', '!=', 'tagged')->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			if ($req->status == 2) {
+
+				foreach($task_users as $user){
+	
+					$mail_view = new \App\Mail\University\TaskEmail($as_list, $req->status, $status_msg);
+		
+					$html_body = $mail_view->with([
+						'mail_to'=>$user->email
+					])->render();
+		
+					postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+					// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+	
+				}
+
+			}
 
 			return res_msg('Task updated successfully!.');
 
@@ -5850,6 +5934,81 @@ class AjaxController extends Controller{
 
 				return res_msg('New visitor added or updated successfully!.');
 			}
+
+		} else if($name=="draft_marketing_suite_data"){
+
+			$validator = Validator::make($req->all(), [
+				'subject' => 'required',
+				'intake_id' => 'required',
+				'agent_company_id' => 'required',
+			], [
+				'subject.required'=>'Please fill the Subject filed.',
+				'intake_id.required'=>'Please select Intake.',
+				'agent_company_id.required'=>'Please select Agent Compnay.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			
+			$section_validator = Validator::make($req->all(), [
+				'sections' => 'required|array',
+				'sections.*.title' => 'required',
+				'sections.*.body_text' => 'required',
+				'sections.*.btn' => 'required',
+				'sections.*.url' => 'required',
+			], [
+				'sections.*.title.required'=>'Please fill the Title filed.',
+				'sections.*.body_text.required'=>'Please fill the Email Body filed.',
+				'sections.*.btn.required'=>'Please fill the Button Text filed.',
+				'sections.*.url.required'=>'Please fill the Button Url filed.',
+			]);
+
+			if ($section_validator->fails()) {
+
+				$errors = $section_validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$msEmail = model('MarketingSuiteEmail')::create([
+				'subject' => $req->subject,
+				'intake_id' => $req->intake_id,
+				'total_receiver' => $req->total_receiver,
+				'draft_at' => now(),
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			foreach($req->agent_company_id as $key => $value) {
+
+				$agentCompany = model('AgentCompany')::find($value);
+
+				model('MarketingSuiteEmailReceiver')::create([
+					'ms_email_id' => $msEmail->id,
+					'model' => get_class($agentCompany),
+					'model_id' => $agentCompany->id,
+					'name' => $agentCompany->name,
+					'email' => $agentCompany->email,
+					'created_at' => now(),
+				]);
+			}
+
+			foreach($req->sections as $item) {
+
+				model('MarketingSuiteEmailSection')::create([
+					'ms_email_id' => $msEmail->id,
+					'title' => $item['title'],
+					'btn' => $item['btn'],
+					'url' => $item['url'],
+					'body_text' => $item['body_text'],
+					'created_at' => now(),
+				]);
+			}
+
+			return res_msg('Marketing Suite Email Drafted successfully!.');
 
 		}
 
