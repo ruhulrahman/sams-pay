@@ -1114,7 +1114,7 @@ class AjaxController extends Controller{
 				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
-			])->latest()->get()->toArray();
+			])->oldest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
 
@@ -2511,27 +2511,42 @@ class AjaxController extends Controller{
 
 			$statistics=[
 				[
+					'id'=>'completed',
 					'label'=>'Completed',
 					'colors'=>['#6610f2'],
 					'series'=>30
 				], [
+					'id'=>'dispute',
 					'label'=>'Dispute',
 					'colors'=>['#ff9f43'],
 					'series'=>40
 				], [
+					'id'=>'on_hold',
 					'label'=>'On Hold',
 					'colors'=>['#82868b'],
 					'series'=>60
 				], [
+					'id'=>'declined',
 					'label'=>'Declined',
 					'colors'=>['#00cfe8'],
 					'series'=>10
 				], [
+					'id'=>'approved',
 					'label'=>'Approved',
 					'colors'=>['#28c76f'],
 					'series'=>40
 				]
 			];
+
+			$intake_ids=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->pluck('id');
+
+			$as_list_ids=model('AgentStudentList')::whereIn(
+				'intake_id', $intake_ids
+			)->pluck('id');
+
+			$as_qb=model('AgentStudent')::whereIn('list_id', $as_list_ids);
 
 			$result=[];
 
@@ -4754,13 +4769,14 @@ class AjaxController extends Controller{
 				//'list_id' => 'required',
 				//'attachment'=>'nullable|file',
 				'attachments'=>'nullable|array',
-				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
+				'attachments.*.file'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
 				//'req_type_id'=>'required'
 			], [
-				'visible_type.required' => 'Please select user type.',
-				'attachments.*.file'=>'Add vaild file format for attachments',
-				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
-				'attachments.*.mimes'=>'Please upload permitted file type only'
+				//'visible_type.required' => 'Please select user type.',
+				'attachments.*.file.required'=>'Add vaild file format for attachments',
+				'attachments.*.file.file'=>'Add vaild file format for attachments',
+				'attachments.*.file.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.file.mimes'=>'Please upload permitted file type only'
 			]);
 
 			if ($validator->fails()) {
@@ -4802,11 +4818,12 @@ class AjaxController extends Controller{
 			$attachments = $req->attachments;
 
 			if ($attachments) {
-				foreach($attachments as $key=>$attachment){
+				foreach($attachments as $row){
 
-					upload_aws_media($attachment, [
+					upload_aws_media($row['file'], [
 						'model'=>get_class($as_list_req),
-						'model_id'=>$as_list_req->id
+						'model_id'=>$as_list_req->id,
+						'note'=>empty($row['remarks'])?NULL:$row['remarks']
 					]);
 
 				}
@@ -5030,12 +5047,13 @@ class AjaxController extends Controller{
 				'comment' => 'required',
 				//'attachment'=>'nullable|file',
 				'attachments'=>'nullable|array',
-				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
+				'attachments.*.file'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
 			], [
 				//'visible_type.required' => 'Please select user type.',
-				'attachments.*.file'=>'Add vaild file format for attachments',
-				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
-				'attachments.*.mimes'=>'Please upload permitted file type only'
+				'attachments.*.file.required'=>'Add vaild file format for attachments',
+				'attachments.*.file.file'=>'Add vaild file format for attachments',
+				'attachments.*.file.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.file.mimes'=>'Please upload permitted file type only'
 			]);
 
 			if($v->fails()){
@@ -5062,11 +5080,12 @@ class AjaxController extends Controller{
 
 			if($attachments){
 
-				foreach($attachments as $key=>$attachment){
+				foreach($attachments as $row){
 
-					upload_aws_media($attachment, [
+					upload_aws_media($row['file'], [
 						'model'=>get_class($comment),
-						'model_id'=>$comment->id
+						'model_id'=>$comment->id,
+						'note'=>empty($row['remarks'])?NULL:$row['remarks']
 					]);
 	
 				}

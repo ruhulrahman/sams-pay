@@ -97,14 +97,17 @@
           </div>
 
           <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
-            <div>
+            <div class="mr-50">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x text-info"></i>
                 <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
               </span>
-              <span v-html="attachment.name"></span>
+              <!-- <span v-html="attachment.name"></span> -->
             </div>
-            <div>
+            <div class="flex-grow-1">
+              <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Add remarks here)'" v-model="attachment.remarks"/>
+            </div>
+            <div class="ml-50">
               <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
             </div>
           </div>
@@ -181,11 +184,11 @@
           </div> -->
           <div class="card-body px-1 py-50">
               <span v-html="info.active_list_req.message"></span>
-              <div v-if="info.active_list_req.attachments.length">
+              <!-- <div v-if="info.active_list_req.attachments.length">
                 <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
                     <i class="fa fa-paperclip" aria-hidden="true"></i>
                 </a>
-              </div>
+              </div> -->
           </div>
           <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
 
@@ -203,6 +206,63 @@
           </div>
         </div>
 
+        <div class="form-row" v-if="info.active_list_req.attachments.length">
+          <div class="col">
+            <a  v-for="(attachment, index) in info.active_list_req.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
+              <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
+              <span class="fa-stack mr-25">
+                <i class="fa fa-circle fa-stack-2x"></i>
+                <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+              </span>
+              <span v-if="attachment.note" v-html="attachment.note"></span>
+              <span v-else v-html="attachment.original_name"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="req-comments-section">
+
+          <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
+            <div class="comment-block">
+              <div class="d-flex justify-content-left align-items-center">
+                <div class="avatar-wrapper">
+                  <div class="avatar  bg-light-primary  mr-1">
+                    <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
+                  </div>
+                </div>
+                <div class="d-flex flex-column">
+                    <small class="font-weight-bold" v-html="row.comment"></small>
+                    <small class="emp_post text-muted">
+
+                      <!-- <a class="mr-25" v-for="(attachment, index) in row.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                          <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
+                      </a> -->
+
+                      <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                      <i v-else class="fa fa-university mx-25"></i>
+                      <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
+
+                      <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
+                      <span v-html="row.created_at_date"></span>
+                      <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
+                      <span v-html="row.created_at"></span>
+                    </small>
+                </div>
+              </div>
+            </div>
+            <a  v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
+              <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
+              <span class="fa-stack mr-25">
+                <i class="fa fa-circle fa-stack-2x"></i>
+                <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+              </span>              
+              <span v-if="attachment.note" v-html="attachment.note"></span>
+              <span v-else v-html="attachment.original_name"></span>
+            </a>
+          </div>
+
+        </div>
+
         <div class="row" v-show="info.active_list_req.status=='Open'">
           <div class="col text-right mt-50">
             <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
@@ -217,14 +277,17 @@
           </div>
 
           <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
-            <div>
+            <div class="mr-50">
               <span class="fa-stack fa-lg">
                 <i class="fa fa-circle fa-stack-2x text-info"></i>
                 <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
               </span>
-              <span v-html="attachment.name"></span>
+              <!-- <span v-html="attachment.name"></span> -->
             </div>
-            <div>
+            <div class="flex-grow-1">
+              <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Add remarks here)'" v-model="attachment.remarks"/>
+            </div>
+            <div class="ml-50">
               <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
             </div>
           </div>
@@ -257,38 +320,6 @@
               </button>
             </div>
           </div>
-        </div>
-
-        <div class="req-comments-section">
-
-          <div class="comment-block" v-for="row in list.list_req_comments" :key="row.id">
-            <div class="d-flex justify-content-left align-items-center">
-              <div class="avatar-wrapper">
-                <div class="avatar  bg-light-primary  mr-1">
-                  <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
-                </div>
-              </div>
-              <div class="d-flex flex-column">
-                  <small class="font-weight-bold" v-html="row.comment"></small>
-                  <small class="emp_post text-muted">
-
-                    <a class="mr-25" v-for="(attachment, index) in row.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
-                        <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
-                    </a>
-
-                    <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
-                    <i v-else class="fa fa-university mx-25"></i>
-                    <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
-
-                    <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
-                    <span v-html="row.created_at_date"></span>
-                    <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                    <span v-html="row.created_at"></span>
-                  </small>
-              </div>
-            </div>
-          </div>
-
         </div>
 
       </div>
@@ -414,8 +445,9 @@ export default {
 
         var form_data=new FormData();
 
-        ref.form.attachments.forEach(attach=>{
-          form_data.append('attachments[]', attach);
+        ref.form.attachments.forEach((row, index)=>{
+          form_data.append('attachments['+index+'][file]', row.file);
+          form_data.append('attachments['+index+'][remarks]', row.remarks);
         });
 
         form_data.append(
@@ -581,8 +613,9 @@ export default {
 
       var form_data=new FormData();
 
-      ref.form.attachments.forEach(attach=>{
-        form_data.append('attachments[]', attach);
+      ref.form.attachments.forEach((row, index)=>{
+        form_data.append('attachments['+index+'][file]', row.file);
+        form_data.append('attachments['+index+'][remarks]', row.remarks);
       });
 
       form_data.append(
@@ -672,7 +705,10 @@ export default {
 
       setTimeout(function(){
         e.target.value='';
-        ref.form.attachments.push(file_input);
+        ref.form.attachments.push({
+          file: file_input,
+          remarks: ''
+        });
       }, 1000);
       
         
@@ -715,5 +751,33 @@ export default {
   box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
   /* margin-top: 8px; */
   border-radius: 25px;
+}
+
+.download-attachment{
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 3px;
+  margin-right: 5px;
+  /* padding: 1px 1px; */
+  padding: 1px;
+  padding-right: 6px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 16px;
+}
+
+.download-comment-attachment{
+  font-size: 10px;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 3px;
+  margin-left: 5px;
+  /* padding: 1px 1px; */
+  padding: 1px;
+  padding-right: 6px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 16px;
 }
 </style>
