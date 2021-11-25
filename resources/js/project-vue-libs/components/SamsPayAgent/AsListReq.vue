@@ -75,7 +75,7 @@
                                 <th width="2%">#</th>
                                 <th>List Ref</th>
                                 <th class="text-center">Student Ref</th>
-                                <th width="20%">Title</th>
+                                <th width="40%">Title</th>
                                 <th class="text-center">Type</th>
                                 <th width="20%">Last Reply</th>
                                 <th>Status</th>
@@ -94,12 +94,21 @@
                                     <span v-else>-</span>
                                 </td>
                                 <td>
-                                    <span class="m-0" v-html="limit_str(row.message, 100)"></span>
-                                    <div v-if="cn(row, 'attachments.length', 0)">
+                                    <span class="m-0" v-html="limit_str(row.message, 100)"></span><br>
+                                    <!-- <div v-if="cn(row, 'attachments.length', 0)">
                                         <a class="mr-25" v-for="(attachment, index) in row.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
                                             <i class="fa fa-paperclip" aria-hidden="true"></i>
                                         </a>
-                                    </div>
+                                    </div> -->
+                                    <a  v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
+                                    <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
+                                    <span class="fa-stack mr-25">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                                    </span>              
+                                    <span v-if="attachment.note" v-html="attachment.note"></span>
+                                    <span v-else v-html="attachment.original_name"></span>
+                                    </a>
                                 </td>
                                 <td class="text-center">
                                     <span v-if="row.request_type" v-html="row.request_type.name" class="badge badge-pill" :class="'badge-light-'+row.request_type.parsed_data.color"></span>
@@ -122,6 +131,14 @@
                                     <i class="fa fa-search hand" v-on:click="toggle_list_req_comments(true, row)"></i>
                                 </td>
                             </tr>
+                            <!-- <tr v-show="!list.as_list_requests.data.length">
+                                <td colspan="8" class="text-center">
+                                    <strong>
+                                        <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
+                                        You have no Communications here.
+                                    </strong>
+                                </td>
+                            </tr> -->
                         </tbody>
                         <tbody v-else>
                             <tr>
@@ -160,22 +177,56 @@
             </div>
 
             <div class="card">
+
                 <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
+
                     <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
+
+                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Open</span>
+                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Closed</span>
+
                 </div>
+
+                <!-- Change communication status within details  -->
+                <div class="card-body border-bottom p-50" v-if="info.active_list_req.change_status">
+                    <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'open_'+info.active_list_req.id" value="Open" v-model="form.list_req_status.status">
+                        <label class="form-check-label text-warning" :for="'open_'+info.active_list_req.id">
+                            Open
+                        </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'closed_'+info.active_list_req.id" value="Closed" v-model="form.list_req_status.status">
+                        <label class="form-check-label text-success" :for="'closed_'+info.active_list_req.id">
+                            Closed
+                        </label>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 mr-1">
+                        <textarea rows="1" type="text" class="form-control form-control-sm" v-model="form.list_req_status.status_remarks" placeholder="Enter status remarks (Optional)"></textarea>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_details_status()">
+                        Update
+                    </button>
+                    </div>
+                </div>
+                <!-- /Change communication status within details -->
+
                 <div class="card-body py-50">
                     <span v-html="info.active_list_req.message"></span>
 
-                    <div v-if="cn(info.active_list_req, 'attachments.length', 0)">
+                    <!-- <div v-if="cn(info.active_list_req, 'attachments.length', 0)">
                         <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
                             <i class="fa fa-paperclip" aria-hidden="true"></i>
                         </a>
-                    </div>
+                    </div> -->
 
                 </div>
                 <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
-                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
-                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span>
+                    <!-- <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
+                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span> -->
 
                     <small>
                     <i v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
@@ -184,6 +235,60 @@
                     <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
                     <span v-html="info.active_list_req.created_at_diff"></span>
                     </small>
+                </div>
+            </div>
+
+            <div class="form-row" v-if="cn(info.active_list_req, 'attachments.length', null)">
+            <div class="col">
+                <a  v-for="(attachment, index) in info.active_list_req.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
+                <span class="fa-stack mr-25">
+                    <i class="fa fa-circle fa-stack-2x"></i>
+                    <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                </span>
+                <span v-if="attachment.note" v-html="attachment.note"></span>
+                <span v-else v-html="attachment.original_name"></span>
+                </a>
+            </div>
+            </div>
+
+            <div class="req-comments-section">
+                <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
+                    <div class="comment-block">
+                        <div class="d-flex justify-content-left align-items-center">
+                        <div class="avatar-wrapper">
+                            <div class="avatar  bg-light-primary  mr-1">
+                            <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column">
+                            <small class="font-weight-bold" v-html="row.comment"></small>
+                            <small class="emp_post text-muted">
+
+                                <!-- <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                                    <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
+                                </a> -->
+
+                                <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                                <i v-else class="fa fa-university mx-25"></i>
+                                <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
+
+                                <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
+                                <span v-html="row.created_at_date"></span>
+                                <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
+                                <span v-html="row.created_at"></span>
+                            </small>
+                        </div>
+                        </div>
+                    </div>
+                    <a  v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
+                    <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
+                    <span class="fa-stack mr-25">
+                        <i class="fa fa-circle fa-stack-2x"></i>
+                        <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                    </span>              
+                    <span v-if="attachment.note" v-html="attachment.note"></span>
+                    <span v-else v-html="attachment.original_name"></span>
+                    </a>
                 </div>
             </div>
 
@@ -201,15 +306,18 @@
                 </div>
 
                 <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
-                    <div>
+                    <div class="mr-50">
                     <span class="fa-stack fa-lg">
                         <i class="fa fa-circle fa-stack-2x text-info"></i>
                         <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
                     </span>
-                    <span v-html="attachment.name"></span>
+                    <!-- <span v-html="attachment.name"></span> -->
                     </div>
-                    <div>
-                    <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
+                    <div class="flex-grow-1">
+                    <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Change file name)'" v-model="attachment.remarks"/>
+                    </div>
+                    <div class="ml-50">
+                        <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
                     </div>
                 </div>
 
@@ -243,37 +351,14 @@
                 </div>
             </div>
 
-            <div class="req-comments-section">
 
-            <div class="comment-block" v-for="row in list.list_req_comments" :key="row.id">
-                <div class="d-flex justify-content-left align-items-center">
-                <div class="avatar-wrapper">
-                    <div class="avatar  bg-light-primary  mr-1">
-                    <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
-                    </div>
-                </div>
-                <div class="d-flex flex-column">
-                    <small class="font-weight-bold" v-html="row.comment"></small>
-                    <small class="emp_post text-muted">
 
-                        <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
-                            <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
-                        </a>
 
-                        <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
-                        <i v-else class="fa fa-university mx-25"></i>
-                        <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
 
-                        <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
-                        <span v-html="row.created_at_date"></span>
-                        <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                        <span v-html="row.created_at"></span>
-                    </small>
-                </div>
-                </div>
-            </div>
 
-            </div>
+
+
+
         </sidebar-form>
 
         <sidebar-form
@@ -399,7 +484,8 @@ export default{
                 },
                 list_req_status:{
                     id:'',
-                    status:''
+                    status:'',
+                    status_remarks:''
                 },
                 attachments:[],
                 comm_filter:{
@@ -608,8 +694,9 @@ export default{
 
             var form_data=new FormData();
 
-            ref.form.attachments.forEach(attach=>{
-                form_data.append('attachments[]', attach);
+            ref.form.attachments.forEach((row, index)=>{
+                form_data.append('attachments['+index+'][file]', row.file);
+                form_data.append('attachments['+index+'][remarks]', row.remarks);
             });
 
             form_data.append(
@@ -656,36 +743,67 @@ export default{
         },
         update_list_req_status: async function(row){
 
+            var jq=this.jq();
+
             var swal_confirm = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success mr-1',
                     cancelButton: 'btn btn-light'
                 },
                 buttonsStyling: false
-            })
-
-            var { value: status } = await swal_confirm.fire({
-            title: 'Update communication Status',
-            input: 'radio',
-            inputValue: row.status,
-            inputOptions: this.list.list_req_statuses,
-            showCancelButton: true,
-            inputValidator: (value) => {
-                if (!value) {
-                    return 'Please select a status'
-                }
-            }
             });
 
-            if(status){
+            var status_open_checked='';
+            var status_closed_checked='';
+
+            if(row.status=='Open'){
+                status_open_checked="checked";
+            }else status_closed_checked="checked";
+
+            var status_note='';
+
+            if(row.status_note){
+                status_note=row.status_note;
+            }
+
+            var input_html='<div class="d-inline mr-1"><input type="radio" class="mr-25 form-check-input" id="comms_status_open" name="comms_status" value="Open" '+status_open_checked+'/><label class="mr-2 text-warning form-check-label" for="comms_status_open">Open</label></div>';
+
+            input_html+='<div class="d-inline"><input type="radio" class="mr-25 form-check-input" id="comms_status_closed" name="comms_status" value="Closed" '+status_closed_checked+'/><label for="comms_status_closed" class="text-success form-check-label">Closed</label></div>';
+
+            input_html+='<textarea rows="2" type="text" id="comms_status_remarks" class="form-control mt-1" name="status_remarks" placeholder="Status remarks">'+status_note+'</textarea>';
+
+            var { value: formValues } = await swal_confirm.fire({
+                title: 'Update communication Status',
+                html: input_html,
+                /* input: 'radio',
+                inputValue: row.status,
+                inputOptions: this.list.list_req_statuses, */
+                showCancelButton: true,
+                /* inputValidator: (value) => {
+                    if (!value) {
+                        return 'Please select a status'
+                    }
+                }, */
+                preConfirm:()=>{
+                    return {
+                        status: jq("input[name='comms_status']:checked").val(),
+                        status_remarks: document.getElementById('comms_status_remarks').value
+                    }
+                }
+            });
+
+            if(formValues){
+
+                console.log(formValues);
 
                 var ref=this;
-                var jq=ref.jq();
-                var url=ref.url('api/v1/agent/ajax/update_list_req_status');
+                //var jq=ref.jq();
+                var url=ref.url('api/v1/university/ajax/update_list_req_status');
 
                 var form_data={
                     id: row.id,
-                    status: status
+                    status: formValues.status,
+                    status_remarks: formValues.status_remarks
                 };
 
                 try{
@@ -711,7 +829,10 @@ export default{
 
             setTimeout(function(){
                 e.target.value='';
-                ref.form.attachments.push(file_input);
+                ref.form.attachments.push({
+                    file: file_input,
+                    remarks: ''
+                });
             }, 1000);
 
         },
@@ -748,6 +869,53 @@ export default{
             }
 
             ref.get_as_list_requests();
+
+        },
+        toggle_change_list_status: function(row){
+
+            //alert('working...');
+
+            var ref=this;
+            var form=ref.form.list_req_status;
+            var change_status=row.change_status;
+            ref.list.as_list_requests.data.forEach(row=>row.change_status=false);
+
+            row.change_status=!change_status;
+
+            if(row.change_status){
+                form.id=row.id;
+                form.status=row.status;
+                form.status_remarks=row.status_note;
+            }else{
+                form.id='';
+                form.status='';
+                form.status_remarks='';
+            }
+
+        },
+        update_list_req_details_status: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/update_list_req_status');
+
+            try{
+            ref.wait_me('.sidebar-form');
+            var res=await jq.post(url, ref.form.list_req_status);
+            ref.alert(res.msg);
+            ref.get_as_list_requests();
+
+            if(ref.info.active_list_req){
+                ref.info.active_list_req.status=ref.form.list_req_status.status;
+                ref.info.active_list_req.status_note=ref.form.list_req_status.status_remarks;
+                ref.info.active_list_req.change_status=false;
+            }
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.sidebar-form', 'hide');
+            }
 
         }
     },
@@ -793,5 +961,33 @@ export default{
 
 .badge-border{
     border: 2px solid;    
+}
+
+.download-attachment{
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 3px;
+  margin-right: 5px;
+  /* padding: 1px 1px; */
+  padding: 1px;
+  padding-right: 6px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 16px;
+}
+
+.download-comment-attachment{
+  font-size: 10px;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 3px;
+  margin-left: 5px;
+  /* padding: 1px 1px; */
+  padding: 1px;
+  padding-right: 6px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 16px;
 }
 </style>

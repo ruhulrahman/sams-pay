@@ -48,21 +48,28 @@
                   </tr>
                   <tr v-show="row.change_status">
                     <td colspan="5">
-                      <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'open_'+row.id" value="Open" v-model="form.list_req_status.status">
-                        <label class="form-check-label" :for="'open_'+row.id">
-                          Open
-                        </label>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                          <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'open_'+row.id" value="Open" v-model="form.list_req_status.status">
+                            <label class="form-check-label text-warning" :for="'open_'+row.id">
+                              Open
+                            </label>
+                          </div>
+                          <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'closed_'+row.id" value="Closed" v-model="form.list_req_status.status">
+                            <label class="form-check-label text-success" :for="'closed_'+row.id">
+                              Closed
+                            </label>
+                          </div>
+                        </div>
+                        <div class="flex-grow-1 mr-1">
+                          <textarea rows="2" type="text" class="form-control form-control-sm" v-model="form.list_req_status.status_remarks" placeholder="Enter status remarks (Optional)"></textarea>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_status()">
+                          Update
+                        </button>
                       </div>
-                      <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'closed_'+row.id" value="Closed" v-model="form.list_req_status.status">
-                        <label class="form-check-label" :for="'closed_'+row.id">
-                          Closed
-                        </label>
-                      </div>
-                      <span class="badge badge-primary hand float-right" v-on:click="update_list_req_status()">
-                        Update
-                      </span>
                     </td>
                   </tr>
                 </tbody>
@@ -105,7 +112,7 @@
               <!-- <span v-html="attachment.name"></span> -->
             </div>
             <div class="flex-grow-1">
-              <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Add remarks here)'" v-model="attachment.remarks"/>
+              <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Change file name)'" v-model="attachment.remarks"/>
             </div>
             <div class="ml-50">
               <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
@@ -166,7 +173,38 @@
         <div class="card">
           <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
               <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
+
+              <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Open</span>
+              <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Closed</span>
           </div>
+
+          <!-- Change communication status within details  -->
+          <div class="card-body border-bottom p-50" v-if="info.active_list_req.change_status">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'open_'+info.active_list_req.id" value="Open" v-model="form.list_req_status.status">
+                  <label class="form-check-label text-warning" :for="'open_'+info.active_list_req.id">
+                    Open
+                  </label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'closed_'+info.active_list_req.id" value="Closed" v-model="form.list_req_status.status">
+                  <label class="form-check-label text-success" :for="'closed_'+info.active_list_req.id">
+                    Closed
+                  </label>
+                </div>
+              </div>
+              <div class="flex-grow-1 mr-1">
+                <textarea rows="2" type="text" class="form-control form-control-sm" v-model="form.list_req_status.status_remarks" placeholder="Enter status remarks (Optional)"></textarea>
+              </div>
+              <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_status()">
+                Update
+              </button>
+            </div>
+          </div>
+          <!-- /Change communication status within details -->
+
           <!-- <div class="card-header p-1">
             <strong v-html="info.active_list_req.message"></strong>
           </div>
@@ -191,9 +229,6 @@
               </div> -->
           </div>
           <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
-
-              <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
-              <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span>
 
               <small>
                 <i v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
@@ -285,7 +320,7 @@
               <!-- <span v-html="attachment.name"></span> -->
             </div>
             <div class="flex-grow-1">
-              <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Add remarks here)'" v-model="attachment.remarks"/>
+              <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Change file name)'" v-model="attachment.remarks"/>
             </div>
             <div class="ml-50">
               <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
@@ -367,7 +402,8 @@ export default {
         },
         list_req_status:{
           id:'',
-          status:''
+          status:'',
+          status_remarks:''
         },
         //file_form_data:null,
         attachments:[]
@@ -672,10 +708,12 @@ export default {
 
       if(row.change_status){
         form.id=row.id;
-        form.status=row.status
+        form.status=row.status;
+        form.status_remarks=row.status_note;
       }else{
         form.id='';
         form.status='';
+        form.status_remarks='';
       }
 
     },
@@ -686,10 +724,17 @@ export default {
         var url=ref.url('api/v1/university/ajax/update_list_req_status');
 
         try{
-            ref.wait_me('.sidebar-form');
-            var res=await jq.post(url, ref.form.list_req_status);
-            ref.alert(res.msg);
-            ref.get_student_list_requests();
+          ref.wait_me('.sidebar-form');
+          var res=await jq.post(url, ref.form.list_req_status);
+          ref.alert(res.msg);
+          ref.get_student_list_requests();
+
+          if(ref.info.active_list_req){
+            ref.info.active_list_req.status=ref.form.list_req_status.status;
+            ref.info.active_list_req.status_note=ref.form.list_req_status.status_remarks;
+            ref.info.active_list_req.change_status=false;
+          }
+
         }catch(err){
             ref.alert(ref.err_msg(err), 'error');
         }finally{

@@ -1825,14 +1825,16 @@ class AjaxController extends Controller{
 					tmp_aws_media($attchment);
 				}
 
+				$row->change_status=false;
+
 			}
 
-	        return laravel_paginate_array(
-	            $total_row,
-	            $per_page,
-	            $current_page,
-	            $qbd->toArray()
-	        );
+			return laravel_paginate_array(
+					$total_row,
+					$per_page,
+					$current_page,
+					$qbd->toArray()
+			);
 
 		} else if($name=="get_finance_office_student_total_comission_amount"){
 
@@ -5488,7 +5490,8 @@ class AjaxController extends Controller{
 
 			$v=Validator::make($req->all(), [
 				'id' => 'required|exists:student_list_requests',
-				'status' => 'required|string|in:Open,Closed'
+				'status' => 'required|string|in:Open,Closed',
+				'status_remarks'=>'nullable|string|max:255'
 			]);
 
 			if($v->fails()) {
@@ -5500,7 +5503,8 @@ class AjaxController extends Controller{
 			$comment=model('StudentListRequest')::where([
 				'id'=>$req->id
 			])->update([
-				'status'=>$req->status
+				'status'=>$req->status,
+				'status_note'=>$req->status_remarks
 			]);
 
 			/* $uni_users=model('User')::where([

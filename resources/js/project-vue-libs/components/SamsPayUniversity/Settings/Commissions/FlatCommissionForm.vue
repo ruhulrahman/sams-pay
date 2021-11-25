@@ -5,10 +5,10 @@
 	</p>
 
 	<div class="form-row">
-		<div class="col-5 form-group">
+		<!-- <div class="col-5 form-group">
 			<label class="form-label" for="">Select Intake</label>
 			<treeselect v-model="form.flat_commission.intake_id" :options="treeselect_intakes" placeholder="Select intake" id="course_level" autocomplete="off"/>
-		</div>
+		</div> -->
 		<div class="col form-group">
 			<label for="">Percentage</label>
 			<input type="text" class="form-control" v-model="form.flat_commission.percentage" placeholder="Enter percentage"/>
@@ -30,13 +30,13 @@
 </template>
 
 <script>
-import Treeselect from '@riophae/vue-treeselect';
+//import Treeselect from '@riophae/vue-treeselect';
 
 export default {
 	name: 'FlatCommissionForm',
 	props:['args'],
 	components:{
-		Treeselect
+		//Treeselect
 	},
 	data:()=>{
 		return {
@@ -58,14 +58,14 @@ export default {
 		}
 	},
 	computed:{
-			treeselect_intakes: function(){
-					return this.args.intakes.map(row=>{
-							return {
-									id: row.id,
-									label: row.name
-							}
-					});
-			}
+		treeselect_intakes: function(){
+			return this.args.intakes.map(row=>{
+				return {
+					id: row.id,
+					label: row.name
+				}
+			});
+		}
 	}
 }
 </script>

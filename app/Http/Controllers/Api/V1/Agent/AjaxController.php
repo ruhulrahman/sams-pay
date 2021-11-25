@@ -707,7 +707,7 @@ class AjaxController extends Controller
 				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
-			])->latest()->get()->toArray();
+			])->oldest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
 
@@ -1059,6 +1059,8 @@ class AjaxController extends Controller
 				foreach($row->attachments as $attchment){
 					tmp_aws_media($attchment);
 				}
+
+				$row->change_status=false;
 
 			}
 
@@ -2286,12 +2288,12 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'message' => 'required|string',
 				'attachments'=>'nullable|array',
-				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
+				'attachments.*.file'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
 			], [
-				'visible_type.required' => 'Please select user type.',
-				'attachments.*.file'=>'Add vaild file format for attachments',
-				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
-				'attachments.*.mimes'=>'Please upload permitted file type only'
+				'attachments.*.file.required'=>'Add vaild file format for attachments',
+				'attachments.*.file.file'=>'Add vaild file format for attachments',
+				'attachments.*.file.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.file.mimes'=>'Please upload permitted file type only'
 			]);
 
 			if ($validator->fails()) {
@@ -2327,11 +2329,12 @@ class AjaxController extends Controller
 
 			if($attachments){
 
-				foreach($attachments as $key=>$attachment){
+				foreach($attachments as $row){
 
-					upload_aws_media($attachment, [
+					upload_aws_media($row['file'], [
 						'model'=>get_class($as_list_req),
-						'model_id'=>$as_list_req->id
+						'model_id'=>$as_list_req->id,
+						'note'=>empty($row['remarks'])?NULL:$row['remarks']
 					]);
 	
 				}
@@ -2357,11 +2360,12 @@ class AjaxController extends Controller
 				'list_request_id'=>'required',
 				'comment' => 'required',
 				'attachments'=>'nullable|array',
-				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
+				'attachments.*.file'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
 			], [
-				'attachments.*.file'=>'Add vaild file format for attachments',
-				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
-				'attachments.*.mimes'=>'Please upload permitted file type only'
+				'attachments.*.file.required'=>'Add vaild file format for attachments',
+				'attachments.*.file.file'=>'Add vaild file format for attachments',
+				'attachments.*.file.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.file.mimes'=>'Please upload permitted file type only'
 			]);
 
 			if($v->fails()){
@@ -2381,11 +2385,12 @@ class AjaxController extends Controller
 
 			if($attachments){
 
-				foreach($attachments as $key=>$attachment){
+				foreach($attachments as $row){
 
-					upload_aws_media($attachment, [
+					upload_aws_media($row['file'], [
 						'model'=>get_class($comment),
-						'model_id'=>$comment->id
+						'model_id'=>$comment->id,
+						'note'=>empty($row['remarks'])?NULL:$row['remarks']
 					]);
 	
 				}
@@ -2411,7 +2416,8 @@ class AjaxController extends Controller
 
 			$v=Validator::make($req->all(), [
 				'id' => 'required|exists:student_list_requests',
-				'status' => 'required|string|in:Open,Closed'
+				'status' => 'required|string|in:Open,Closed',
+				'status_remarks'=>'nullable|string|max:255'
 			]);
 
 			if($v->fails()) {
@@ -2424,7 +2430,8 @@ class AjaxController extends Controller
 			$comment=model('StudentListRequest')::where([
 				'id'=>$req->id
 			])->update([
-				'status'=>$req->status
+				'status'=>$req->status,
+				'status_note'=>$req->status_remarks
 			]);
 
 			return res_msg('Student list request status updated.');

@@ -8,11 +8,11 @@
 		<div class="col">
 			<strong>Do you want to set commission level-wise:</strong>
 			<div class="custom-control custom-control-success custom-radio d-inline ml-1">
-					<input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-yes" value="1">
+					<input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-yes" :value="1" v-model="form.incremental_comm.level_wise_comm">
 					<label class="custom-control-label" for="level-wise-comm-yes">Yes</label>
 			</div>
 			<div class="custom-control custom-control-danger custom-radio d-inline ml-1">
-					<input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-no" value="2">
+					<input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-no" :value="0" v-model="form.incremental_comm.level_wise_comm">
 					<label class="custom-control-label" for="level-wise-comm-no">No</label>
 			</div>
 		</div>
@@ -22,9 +22,9 @@
 		<table class="table table-bordered table-sm">
 			<thead>
 				<tr class="bg-light-info">
-					<td width="25%" class="align-middle">Intake</td>
-					<td width="25%" class="align-middle">Student Range</td>
-					<td class="align-middle">Level</td>
+					<!-- <td width="25%" class="align-middle">Intake</td> -->
+					<td width="32%" class="align-middle">Student Range</td>
+					<td class="align-middle" :class="is_level_wise_comm.class">Level</td>
 					<td class="align-middle">Percentage</td>
 					<td class="text-center align-middle">
 						<button
@@ -37,24 +37,24 @@
 			</thead>
 			<tbody>
 				<tr v-for="(row, index) in form.incremental_comm.details" :key="index">
-					<td>
+					<!-- <td>
 						<treeselect v-model="row.intake_id" :options="treeselect_intakes" placeholder="Select intake" autocomplete="off"/>
-					</td>
+					</td> -->
 					<td>
 						<div class="form-row">
 							<div class="col">
-								<input type="text" class="form-control" v-model="row.stu_range_from" placeholder="From"/>
+								<input type="text" class="form-control text-right" v-model="row.stu_range_from" placeholder="From"/>
 							</div>
 							<div class="col">
-								<input type="text" class="form-control" v-model="row.stu_range_to" placeholder="To"/>
+								<input type="text" class="form-control text-right" v-model="row.stu_range_to" placeholder="To"/>
 							</div>
 						</div>
 					</td>
-					<td>
-						<treeselect v-model="row.levels" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple/>
+					<td :class="is_level_wise_comm.class">
+						<treeselect v-model="row.levels" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple :disabled="!is_level_wise_comm.state"/>
 					</td>
 					<td>
-						<input type="text" class="form-control" v-model="row.percentage" placeholder="Percentage"/>
+						<input type="text" class="form-control text-right" v-model="row.percentage" placeholder="%"/>
 					</td>
 					<td>
 						<button v-if="index>0" class="btn btn-sm btn-outline-danger" v-on:click="remove_incremental_comm_details(index)">
@@ -90,9 +90,9 @@ export default {
 			form:{
 				incremental_comm:{
 					comm_type_id:'',
-					level_wise_comm: '',
+					level_wise_comm: 0,
 					details:[{
-						intake_id:null,
+						//intake_id:null,
 						stu_range_from:'',
 						stu_range_to:'',
 						levels:null,
@@ -102,7 +102,7 @@ export default {
 			},
 			info:{
 				incremental_comm_form_placeholder:{
-					intake_id:null,
+					//intake_id:null,
 					stu_range_from:'',
 					stu_range_to:'',
 					levels:null,
@@ -152,6 +152,19 @@ export default {
 									label: row.course_level.name
 							}
 					});
+			},
+			is_level_wise_comm: function(){
+				if(this.form.incremental_comm.level_wise_comm){
+					return {
+						state: true,
+						class: ''
+					}
+				}else{
+					return {
+						state: false,
+						class: 'd-none'
+					}
+				}
 			}
 	}
 }

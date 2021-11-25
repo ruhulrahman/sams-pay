@@ -24,7 +24,7 @@
 					<div class="card comm-types">
 						<div class="card-header d-flex p-1">
 							<h3>Commission Types</h3>
-							<button class="btn btn-primary btn-sm" v-on:click="toggle_new_comm_type_form()">Add New</button>				
+							<button class="btn btn-primary btn-sm" v-on:click="open_add_edit_comm()">Add New</button>				
 						</div>
 						<div class="card-body table-responsive p-0 mb-0">
 							<table class="table table-bordered">
@@ -75,125 +75,7 @@
 			</div><!--end of content body main row-->
 		</div>
 
-		<sidebar-form 
-			:show_sidebar="flag.new_comm_type_form"
-			v-on:toggle-sidebar="toggle_new_comm_type_form()"
-			title="Add Commission Type"
-		>
-
-			<div class="mb-1">
-				<h5 class="">
-					<span class="align-middle">Add Commission Type</span>
-				</h5>
-			</div>
-
-			<!-- <p>
-				<strong>Select Commission Type</strong>				
-			</p> -->
-
-			<div class="form-row">
-				<div class="col-4" v-for="(row, index) in list.comm_types" :key="index" v-on:click="add_comm_form_select_comm(row)">
-					<div class="comm-type-info-card" :class="form.new_comm_type.id==row.id?'comm-active':''" v-html="row.name"></div>
-				</div>
-			</div>
-
-			<template	v-if="form.new_comm_type.id==1">
-				<flat-commission-form :args="info.args"></flat-commission-form>
-			</template>
-
-			<template	v-if="form.new_comm_type.id==4">
-				<incremental-comm-form :args="info.args"></incremental-comm-form>
-			</template>
-
-			<template	v-if="form.new_comm_type.id==5">
-				<incremental-comm-form :args="info.args"></incremental-comm-form>
-			</template>
-
-			<template	v-if="form.new_comm_type.id==6">
-				<region-wise-comm-form :args="info.args"></region-wise-comm-form>
-			</template>
-			
-			<template	v-if="form.new_comm_type.id==7">
-				<country-wise-comm-form :args="info.args"></country-wise-comm-form>
-			</template>
-
-			<template	v-if="form.new_comm_type.id==8">
-				<agent-wise-comm-form :args="info.args"></agent-wise-comm-form>
-			</template>
-
-		</sidebar-form>
-
-		<!-- <sidebar-form 
-				:show_sidebar="flag.show_modal_form"
-				v-on:toggle-sidebar="toggle_modal_form()"
-				title="Add Regional Supervisor"
-				>
-				<div class="mb-1">
-						<h5 class="">
-								<span class="align-middle">Edit Commission</span>
-						</h5>
-				</div>
-				<div class="flex-grow-1 wait_me_edit_form">
-						<div class="row">
-								<div class="col-12">
-										<div class="form-group">
-												<label for="intake">Intake name</label>
-												<treeselect v-model="editItem.intake_id" :options="intakeList" placeholder="Select intake name" id="intake" autocomplete="off"/>
-										</div>
-								</div>
-								
-								<div class="col-12">
-										<div class="form-group">
-												<label for="course_level">Course level</label>
-												<treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select course level" id="course_level" autocomplete="off"/>
-										</div>
-								</div>
-								<div class="col-12">
-										<div class="form-group">
-												<label for="percentage">Percentage</label>
-												<input type="text" v-model="editItem.percentage" class="form-control" id="percentage" placeholder="Enter percentage">
-										</div>
-								</div>
-								<div class="col-12">
-										<div class="form-group">
-												<label for="progression_percentage">Progression percentage</label>
-												<input type="text" v-model="editItem.progression_percentage" class="form-control" id="progression_percentage" placeholder="Enter progression percentage">
-										</div>
-								</div>
-								<div class="col-12" v-if="commissionTypeId == 2 || commissionTypeId == 3">
-										<div class="form-group">
-												<label for="student_min">Student Minimum</label>
-												<input type="text" v-model="editItem.student_min" class="form-control" id="student_min" placeholder="Enter student minimum">
-										</div>
-								</div>
-								<div class="col-12" v-if="commissionTypeId == 2 || commissionTypeId == 3">
-										<div class="form-group">
-												<label for="student_max">Student Maximum</label>
-												<input type="text" v-model="editItem.student_max" class="form-control" id="student_max" placeholder="Enter student maximum">
-										</div>
-								</div>
-								<div class="col-12" v-if="commissionTypeId == 3">
-										<div class="form-group">
-												<label for="edit_flat_percentage">Flat percentage</label>
-												<b-form-checkbox
-														v-model="editItem.flat_percentage"
-														id="edit_flat_percentage"
-														class="custom-control-success"
-														name="edit_flat_percentage"
-														switch
-												/>
-										</div>
-								</div>
-								
-								<div class="col-12">
-										<button type="button" v-if="commissionTypeId == 1" class="btn btn-success mr-1" @click.prevent="updateFlatCommissionData()">Update</button>
-										<button type="button" v-else-if="commissionTypeId == 2" class="btn btn-success mr-1" @click.prevent="updateConditionalCommissionData()">Update</button>
-										<button type="button" v-else class="btn btn-success mr-1" @click.prevent="updateMultiConditionalCommissionData()">Update</button>
-										<button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
-								</div>
-						</div>
-				</div>
-		</sidebar-form> -->
+		<add-edit-commission ref="add_edit_commission" :args="list"></add-edit-commission>
 
   </main-layout>
 </section>
@@ -203,33 +85,13 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-//import Treeselect from '@riophae/vue-treeselect';
-import SidebarForm from '../../SidebarForm.vue';
-import swal from 'bootstrap-sweetalert';
-//import { EditIcon,  XIcon } from 'vue-feather-icons';
-import moment from 'moment';
-//import { BFormCheckbox } from 'bootstrap-vue';
-
-import FlatCommissionForm from './Commissions/FlatCommissionForm.vue';
-import IncrementalCommForm from './Commissions/IncrementalCommForm.vue';
-import RegionWiseCommForm from './Commissions/RegionWiseCommForm.vue';
-import CountryWiseCommForm from './Commissions/CountryWiseCommForm.vue';
-import AgentWiseCommForm from './Commissions/AgentWiseCommForm.vue';
+import AddEditCommission from './Commissions/AddEditCommission.vue';
 
 export default{
   name: 'CommissionSetup',
 	components:{
 		MainLayout,
-		//Treeselect,
-		SidebarForm,
-		//BFormCheckbox,
-		// EditIcon,
-		//XIcon,
-		FlatCommissionForm,
-		IncrementalCommForm,
-		RegionWiseCommForm,
-		CountryWiseCommForm,
-		AgentWiseCommForm
+		AddEditCommission
 	},
   data:()=>{
     return {
@@ -242,430 +104,53 @@ export default{
 				countries:[],
 				agents:[]
 			},
-			info:{
-				args:{
-					commission_type_id:'',
-					comm_types:[],
-					intakes:[],
-					course_levels:[],
-					regions:[],
-					countries:[],
-					agents:[]
-				}
-			},
-      saveData: true,
-      showModal: false,
-      commissionTypeId: '',
-      icon: 'edit',
-      flag:{
-        show_modal_form:false,
-				new_comm_type_form: false
-      },
-			form: {
-				new_comm_type:{
-					id:''
-				},
-				flat_commission: {
-						intake_id: null,
-						course_level_id: null,
-						percentage: '',
-						progression_percentage: '',
-				},
-				conditional_commission: {
-						intake_id: null,
-						course_level_id: null,
-						percentage: '',
-						progression_percentage: '',
-						student_min: '',
-						student_max: '',
-				},
-				multi_conditional_commission: {
-						intake_id: null,
-						course_level_id: null,
-						percentage: '',
-						progression_percentage: '',
-						student_min: '',
-						student_max: '',
-						flat_percentage: false,
-				}
-			},
-			configs: {
-					flatpickr: {
-							dateFormat: 'd M Y',
-					}        
-			},
-			editItem: {},
-			commissionListData: [],
-			flatCommissionListData: [],
-			conditionalCommissionListData: [],
-			multiConditionalCommissionListData: [],
-			intakeList: [],
-			courseLevelList: [],
+			info:{},
+      flag:{},
+			form:{}
       };
     },
-    methods:{
-			init_data: async function(){
+  methods:{
+		init_data: async function(){
 
-				var ref=this;
-				var jq=ref.jq();
-				var url=ref.url('api/v1/university/ajax/commission_type_init_data');
+			var ref=this;
+			var jq=ref.jq();
+			var url=ref.url('api/v1/university/ajax/commission_type_init_data');
 
-				try{
-					ref.wait_me('.comm-types');
-					ref.list.selected_comm_types=null;
-					var res=await jq.get(url);
-					ref.list.comm_types=res.data.comm_types;
-					ref.list.selected_comm_types=res.data.selected_comm_types;
-					ref.info.args.comm_types=res.data.comm_types;
-					ref.list.intakes=res.data.intakes;
-					ref.info.args.intakes=res.data.intakes;
-					ref.list.course_levels=res.data.course_levels;
-					ref.info.args.course_levels=res.data.course_levels;
-					ref.list.regions=res.data.regions;
-					ref.info.args.regions=res.data.regions;
-					ref.list.countries=res.data.countries;
-					ref.info.args.countries=res.data.countries;
-					ref.list.agents=res.data.agents;
-					ref.info.args.agents=res.data.agents;
-				}catch(err){
-					console.log(ref.err_msg(err));
-					ref.list.selected_comm_types=[];
-				}finally{
-					ref.wait_me('.comm-types', 'hide');
-				}
+			try{
+				ref.wait_me('.comm-types');
+				ref.list.selected_comm_types=null;
+				var res=await jq.get(url);
+				ref.list.comm_types=res.data.comm_types;
+				ref.list.selected_comm_types=res.data.selected_comm_types;
+				ref.list.intakes=res.data.intakes;
+				ref.list.course_levels=res.data.course_levels;
+				ref.list.regions=res.data.regions;
+				ref.list.countries=res.data.countries;
+				ref.list.agents=res.data.agents;
+			}catch(err){
+				console.log(ref.err_msg(err));
+				ref.list.selected_comm_types=[];
+			}finally{
+				ref.wait_me('.comm-types', 'hide');
+			}
 
-			},
-        insert_reset: function () {
-            this.form.flat_commission.intake_id = null
-            this.form.flat_commission.course_level_id = null
-            this.form.flat_commission.percentage = ''
-            this.form.flat_commission.progression_percentage = ''
-
-            this.form.conditional_commission.intake_id = null
-            this.form.conditional_commission.course_level_id = null
-            this.form.conditional_commission.percentage = ''
-            this.form.conditional_commission.progression_percentage = ''
-            this.form.conditional_commission.student_min = ''
-            this.form.conditional_commission.student_max = ''
-
-            this.form.multi_conditional_commission.intake_id = null
-            this.form.multi_conditional_commission.course_level_id = null
-            this.form.multi_conditional_commission.percentage = ''
-            this.form.multi_conditional_commission.progression_percentage = ''
-            this.form.multi_conditional_commission.student_min = ''
-            this.form.multi_conditional_commission.student_max = ''
-            this.form.multi_conditional_commission.flat_percentage = ''
-        },
-        update_reset: function () {
-            this.editItem = {};
-            this.flag.show_modal_form = false;
-        },
-        toggle_modal_form: function(){
-            this.flag.show_modal_form = !this.flag.show_modal_form;
-        },
-        formClose: function() {
-            this.flag.show_modal_form = !this.flag.show_modal_form;
-        },
-        editData: function(item) {
-            this.editItem = this.clone(item);
-            this.editItem.start_date = moment(this.editItem.start_date).format("DD MMM YYYY");
-            this.editItem.end_date = moment(this.editItem.end_date).format("DD MMM YYYY");
-            this.flag.show_modal_form = !this.flag.show_modal_form;
-        },
-        deleteData: async function (item, index) {
-            swal({
-                title: "Are you sure to delete?",
-                text: "Press Yes to confirm or Cancel",
-                type: "warning",
-                showCancelButton: true,
-                cancelButtonClass: "btn-light",
-                confirmButtonClass: "btn-danger",
-                confirmButtonText: "Yes",
-                cancelButtonText: "Cancel",
-            }, (isConfirm)=>{
-                if(!isConfirm) return;
-                this.deleteDataConfirm(item, index)
-            });
-        },
-        deleteDataConfirm: async function (item, index) {
-            var ref=this;
-                var jq=ref.jq();
-                try {
-                    var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
-                     this.flatCommissionListData.splice(index, 1)
-                    ref.alert(res.msg)
-                } catch (err) {
-                    ref.alert(ref.err_msg(err), 'error');
-                }
-        },
-        getIntakeList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
-                this.intakeList = res.data.list.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getCourseLevelList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_course_level_with_uni_course_list'));
-                this.courseLevelList = res.data.list.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getFaltCommissionList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_flat_commission'));
-                this.flatCommissionListData = res.data.list
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getConditionalCommissionList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_course_level_with_uni_course_list'));
-                this.conditionalCommissionListData = res.data.list
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getMultiConditionalCommissionList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_course_level_with_uni_course_list'));
-                this.multiConditionalCommissionListData = res.data.list
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getUniCommissionType: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_commission_type'));
-                this.commissionListData = res.data.list
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        commissionSet: async function (commission) {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.wait_me_insert_form');
-                const params = {
-                    uni_id: this.$store.state.site.auth_user.university.id,
-                    commission_type_id: commission.id
-                }
-                var res = await jq.post(ref.url('api/v1/university/ajax/setup_university_commission_type'), params);
-                this.commissionTypeId = res.data.university.commission_type_id
-                ref.$store.commit('siteInfo', {
-                    key: 'university',
-                    val: res.data.university
-                });
-                ref.alert(res.msg);
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_insert_form', 'hide');
-            }
-        },
-        insertFlatCommissionData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/store_flat_commission'), ref.form.flat_commission);
-                this.insert_reset()
-                this.getFaltCommissionList()
-                ref.alert(res.msg);
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_insert_form', 'hide');
-            }
-        },
-        updateFlatCommissionData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.wait_me_edit_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_flat_commission'), ref.editItem);
-                this.getFaltCommissionList()
-                this.formClose()
-                ref.alert(res.msg);
-                this.update_reset()
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_edit_form', 'hide');
-            }
-        },
-        insertConditionalCommissionData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/store_conditional_commission'), ref.form.conditional_commission);
-                this.insert_reset()
-                this.getFaltCommissionList()
-                ref.alert(res.msg);
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_insert_form', 'hide');
-            }
-        },
-        updateConditionalCommissionData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.wait_me_edit_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_conditional_commission'), ref.editItem);
-                this.getFaltCommissionList()
-                this.formClose()
-                ref.alert(res.msg);
-                this.update_reset()
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_edit_form', 'hide');
-            }
-        },
-        insertMultiConditionalCommissionData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/store_multiple_conditional_commission'), ref.form.multi_conditional_commission);
-                this.insert_reset()
-                this.getFaltCommissionList()
-                ref.alert(res.msg);
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_insert_form', 'hide');
-            }
-        },
-        updateMultiConditionalCommissionData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.wait_me_edit_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_multiple_conditional_commission'), ref.editItem);
-                this.getFaltCommissionList()
-                this.formClose()
-                ref.alert(res.msg);
-                this.update_reset()
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_edit_form', 'hide');
-            }
-        },
-				toggle_new_comm_type_form: function(){
-
-					var ref=this;
-					var form=ref.form.new_comm_type;
-
-					ref.flag.new_comm_type_form=!ref.flag.new_comm_type_form;
-
-					if(!ref.flag.new_comm_type_form){
-						form.id='';
-						ref.info.args.commission_type_id='';
-					}
-
-				},
-				add_comm_form_select_comm: function(row){
-
-					var ref=this;
-					ref.form.new_comm_type.id=row.id;
-					ref.info.args.commission_type_id=row.id;
-
-				}
-    },
-    computed: {
-        store_countries: function(){
-            
-            return this.$store.state.site.countries
-
-        },
-        treeselect_countries: function(){
-            return this.store_countries.map(each=>{
-                    return {
-                        id: each.id,
-                        label: each.name
-                    }
-                });
-        },
-        store_uni: function(){
-            return this.$store.state.site.university;
-        }
-    },
-    created(){
-        
-      this.setup_urls();
-        
-    },
-    mounted: function(){
-
-      //this.commissionTypeId = this.cn(this.store_uni, 'commission_type_id', 0);
-
-			feather.replace();
-			this.getUniCommissionType();
-			this.getIntakeList();
-			this.getCourseLevelList();
-			this.getFaltCommissionList();
-			this.getConditionalCommissionList();
-			this.getMultiConditionalCommissionList();
-				
-			this.init_data();
-
-    },
-    beforeUpdate(){
-        this.commissionTypeId = this.store_uni.commission_type_id;
-    }
+		},
+		open_add_edit_comm: function(uni_comm_id=null){
+			this.$refs.add_edit_commission.toggle_comm_form(uni_comm_id);
+		}
+  },
+  computed: {},
+	created(){			
+		this.setup_urls();			
+	},
+	mounted: function(){
+		//this.commissionTypeId = this.cn(this.store_uni, 'commission_type_id', 0);
+		feather.replace();				
+		this.init_data();
+	},
+	beforeUpdate(){
+		//this.commissionTypeId = this.store_uni.commission_type_id;
+	}
 }
 </script>
 
