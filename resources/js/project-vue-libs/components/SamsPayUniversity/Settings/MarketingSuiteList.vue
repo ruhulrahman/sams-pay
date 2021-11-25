@@ -29,13 +29,23 @@
                             <i data-feather="plus-square"></i>
                             Add New Marketing Suite
                         </button>
-                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-intake">
-                            <i data-feather="plus-square"></i>
-                            Add New Region
-                        </router-link> -->
                     </div>
                 </div>
             </div>
+
+        <b-modal ref="receiver_list_modal">
+            <template #modal-title>
+                <span class="text-uclan">Receiver Agent Companies</span>
+            </template>
+            <ul class="list-group">
+                <li class="list-group-item" v-for="(receiver, index) in receiverAgentCompanyList" :key="index" v-html="index + 1 + '. ' +receiver.name"></li>
+            </ul>
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.receiver_list_modal.hide()">Close</button>
+                <!-- <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="send_invitation_email()">Yes</button> -->
+            </template>
+        </b-modal>
+            
             <div class="card-body p-0">
                 <div class="table-responsive intake-list-table">
                     <table class="table table-hover">
@@ -43,9 +53,9 @@
                             <tr>
                                 <th width="1%">#</th>
                                 <th width="40%">Subject</th>
-                                <th width="10%">Receivers</th>
-                                <th width="10%">Draft At</th>
-                                <th width="10%">Sent At</th>
+                                <th width="10%" class="text-center">Receivers</th>
+                                <th width="10%" class="text-center">Draft At</th>
+                                <th width="10%" class="text-center">Sent At</th>
                                 <th width="20%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -55,20 +65,28 @@
                                 <td>
                                     <span v-html="item.subject"></span>
                                 </td>
-                                <td>
+                                <td class="text-center">
                                     <span v-html="item.total_receiver"></span>
+                                    <i class="fa fa-list ml-1" @click="showAgentCompanyListModal(item)"></i>
+                                    
                                 </td>
-                                <td>
-                                    <span v-html="dDate(item.draft_at)"></span>
+                                <td class="text-center">
+                                    <span v-html="dDate(item.draft_at)"></span><br>
+                                    <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
                                 </td>
-                                <td class="total-agents text-center">-</td>
-                                <td class="text-right">
+                                <td class="text-center">
+                                    <div v-if="item.sent_at">
+                                        <span v-html="dDate(item.sent_at)"></span><br>
+                                        <small class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent(item)">Resend Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
+                                    </div>
+                                </td>
+                                <td class="text-center">
 
                                     <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
                                         <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
                                     </button>
 
-                                    <button @click="editData()" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>                                                
 
@@ -76,9 +94,9 @@
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
 
-                                    <button @click="intake_email(item)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
-                                        <mail-icon size="1.5x" class="custom-class"></mail-icon>
-                                    </button>
+                                    <!-- <button @click="goToEmailSamplePage(item)" class="btn btn-outline-primary btn-sm"  style="margin-right: 5px;">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                    </button> -->
                                 </td>
                             </tr>
                         </tbody>
@@ -116,91 +134,42 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import { EditIcon, Trash2Icon, UserCheckIcon, MailIcon} from 'vue-feather-icons'
-import { BPagination } from 'bootstrap-vue';
+import { BPagination, BModal } from 'bootstrap-vue';
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import swal from 'bootstrap-sweetalert';
 
 export default{
-    name: 'IntakeList',
+    name: 'MarketingSuiteList',
     components:{
         MainLayout,
         EditIcon,
         Trash2Icon,
         UserCheckIcon,
         MailIcon,
-        BPagination
+        BPagination,
+        BModal
     },
     data:()=>{
         return {
             saveData: true,
-            filterCountData: {},
+            receiverAgentCompanyList: [],
             flag:{
                 show_add_intake_form:false
             },
-            form: {
-                intake: {
-                    id: '',
-                    uni_id: null,
-                    status: null,
-                    name: '',
-                    intake_month: null,
-                    start_date: '',
-                    end_date: '',
-                    year: '',
-                    month: '',
-                }
-            },
-            statusTreeSlectList: [],
-            configs: {
-                flatpickr: {
-                    dateFormat: 'd M Y',
-                }        
-            },
-            intakeCountryList: [],
             listData: null,
-            statusList:[]
         };
     },
     computed: {
-        intakeExcludedCountry: function () {
-            var ref = this;
-            if (ref.cn(ref.form.intake, 'id', null)) {
-                var country_ids = []
-                ref.listData.forEach(item => {
-                    if (item.id == ref.form.intake.id) {
-                        return ;
-                    }
-
-                    item.intake_countries.forEach(country => {
-                        country_ids.push(country.country_id);
-                    })
-                })
-                return this.countryList.filter(item => {
-                    return !country_ids.includes(item.id);
-                })
-            } else {
-                return this.countryList
-            }
-        },
-        store_countries: function(){
-            
-            return this.$store.state.site.countries
-
-        },
-        treeselect_countries: function(){
-            return this.store_countries.map(each=>{
-                    return {
-                        id: each.id,
-                        label: each.name
-                    }
-                });
-        }
     },
     created: async function(){
         this.setup_urls();
     },
     methods:{
+        showAgentCompanyListModal: function (item) {
+            this.receiverAgentCompanyList = item.receivers
+            this.$refs.receiver_list_modal.show()
+        },
         async searchData () {
             this.getListData()
         },
@@ -242,8 +211,17 @@ export default{
         add_new_marketing_suite: function () {
             this.$router.push('/settings/marketing-suite')
         },
-        editData: function () {
-            this.$router.push('/settings/marketing-suite')
+        editData: function (item) {
+            // this.$router.push('/settings/marketing-suite')
+            this.$router.push({ name: 'MarketingSuiteAddAndUpdate', params: { 
+                id: this.hash_id(item.id),
+            }})
+        },
+        goToEmailSamplePage: function (item) {
+            // this.$router.push('/settings/marketing-suite')
+            this.$router.push({ name: 'MarketingSuiteEmailSample', params: { 
+                id: this.hash_id(item.id),
+            }})
         },
         deleteData: async function (item, index) {
             // swal({
@@ -271,7 +249,7 @@ export default{
 
             swalWithBootstrapButtons.fire({
                 title: 'Delete!',
-                html: "Are you sure to delete <b>"+ this.dMonth(item.intake_month) + "</b>?",
+                html: "Are you sure to delete this email suite?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
@@ -287,14 +265,14 @@ export default{
             var ref=this;
                 var jq=ref.jq();
                 try {
-                    var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
+                    var res = await jq.post(ref.url('api/v1/university/ajax/delete_marketing_suite_data'), item);
                     this.listData.splice(index, 1)
                     ref.alert(res.msg)
                 } catch (err) {
                     ref.alert(ref.err_msg(err), 'error');
                 }
         },
-        intake_email: async function(item){
+        send_mail_to_suite_agent: async function(item){
 
             var ref=this;
             var jq=ref.jq();
@@ -302,10 +280,10 @@ export default{
             ref.wait_me('.table-responsive');
 
             try {
-                const params = Object.assign({}, { intake_id: item.id });
-                var response = await jq.post(ref.url('api/v1/university/ajax/intake_email'), params);
+                const params = Object.assign({}, item );
+                var response = await jq.post(ref.url('api/v1/university/ajax/send_mail_to_marketing_suite_receivers'), params);
                 this.getListData();
-                swal("Intake Email Send!", response.msg, "success")
+                swal("Marketing Suite Email Send!", response.msg, "success")
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

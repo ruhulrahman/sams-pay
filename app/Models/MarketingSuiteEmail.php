@@ -8,9 +8,14 @@ class MarketingSuiteEmail extends Model
 {
     protected $guarded = ['id'];
                 
-    public function receiver()
+    public function receivers()
     {
         return $this->hasMany(MarketingSuiteEmailReceiver::class, 'ms_email_id');
+    }
+                
+    public function email_sectoins()
+    {
+        return $this->hasMany(MarketingSuiteEmailSection::class, 'ms_email_id');
     }
 
     public function intake()

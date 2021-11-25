@@ -34,7 +34,7 @@ class AjaxController extends Controller{
 		} else if ($name == "get_region_countries_list") {
 
 			return res_msg('Region Country data list', 200, [
-				'regionCountryList' => model('RegionsCountry')::all()
+				'regionCountryList' => model('RegionsCountry')::with('country')->get()
 			]);
 		} else if ($name == "get_region_list") {
 
@@ -2573,12 +2573,30 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_marketing_suite_list_data"){
 
-			$query = model('marketingSuiteEmail')::with('receiver', 'receiver.agent_company', 'intake', 'created_by');
+			$query = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'intake', 'created_by');
 
 			$marketingSuiteEmailList = $query->paginate($default_per_page);
 
-			return res_msg('Agent Student List by intake id.', 200, [
+			return res_msg('Marketing Suite List.', 200, [
 				'list'=> $marketingSuiteEmailList
+			]);
+
+		} else if($name=="get_marketing_suite_data_by_id"){
+
+			$marketingSuiteEmail = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->ms_email_id)->first();
+
+			return res_msg('Marketing Suite data by id.', 200, [
+				'data' => $marketingSuiteEmail
+			]);
+
+		} else if($name=="get_agent_company_list_by_auth_university"){
+
+			$agentCompnay = model('UniAgentCompany')::with('agent_company')
+									->where('uni_id', $auth_uni->id)
+									->get();
+
+			return res_msg('Agent Student List by intake id.', 200, [
+				'list'=> $agentCompnay
 			]);
 
 		}
@@ -5847,8 +5865,6 @@ class AjaxController extends Controller{
 				'finish_time' => $req->status == 2 ? now() : NULL,
 			]);
 
-			
-
 			$as_list = model('AgentStudentList')::find($task->as_list_id);
 			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('user_id', '!=', $auth_user->id)->pluck('user_id');
 			$task_users = model('User')::whereIn('id', $user_ids)->get();
@@ -5939,12 +5955,101 @@ class AjaxController extends Controller{
 
 			$validator = Validator::make($req->all(), [
 				'subject' => 'required',
+				'agent_company_ids' => 'required',
+			], [
+				'subject.required'=>'Please fill the Subject filed.',
+				'agent_company_ids.required'=>'Please select Recipients.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$msEmail = model('MarketingSuiteEmail')::create([
+				'subject' => $req->subject,
+				'total_receiver' => $req->total_receiver,
+				'filter_query' => json_encode([
+					'region_ids' => $req->region_ids,
+					'country_ids' => $req->country_ids,
+				]),
+				'draft_at' => now(),
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			foreach($req->agent_company_ids as $key => $value) {
+
+				$agentCompany = model('AgentCompany')::find($value);
+
+				model('MarketingSuiteEmailReceiver')::create([
+					'ms_email_id' => $msEmail->id,
+					'model' => get_class($agentCompany),
+					'model_id' => $agentCompany->id,
+					'name' => $agentCompany->name,
+					'email' => $agentCompany->email,
+					'created_at' => now(),
+				]);
+			}
+
+			return res_msg('Marketing suite email drafted successfully!.', 200, [
+				'data' => $msEmail
+			]);
+
+		} else if($name=="draft_marketing_suite_email_section_data"){
+
+			$section_validator = Validator::make($req->all(), [
+				// 'sections' => 'required|array',
+				// 'sections.*.title' => 'required',
+				// 'sections.*.image_file' => 'required',
+				'sections.*.body_text' => 'required',
+				// 'sections.*.btn' => 'required',
+				// 'sections.*.url' => 'required',
+			], [
+				// 'sections.*.title.required'=>'Please fill the Title filed.',
+				// 'sections.*.image_file.required'=>'Please upload email image.',
+				'sections.*.body_text.required'=>'Please fill the Email Body filed.',
+				// 'sections.*.btn.required'=>'Please fill the Button Text filed.',
+				// 'sections.*.url.required'=>'Please fill the Button Url filed.',
+			]);
+
+			if ($section_validator->fails()) {
+
+				$errors = $section_validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$msEmail = model('MarketingSuiteEmail')::find($req->ms_email_id);
+
+			foreach($req->sections as $item) {
+				if ($item['attachment']) {
+					$aws_media = upload_aws_media($item['attachment']);
+				}
+				model('MarketingSuiteEmailSection')::create([
+					'ms_email_id' => $msEmail->id,
+					'title' => $item['title'],
+					'btn' => $item['btn'],
+					'url' => $item['url'],
+					'img_id' => empty($aws_media) ? NULL : $aws_media->id,
+					'body_text' => $item['body_text'],
+					'footer_text' => $item['footer_text'],
+					'created_at' => now(),
+				]);
+			}
+
+			return res_msg('Marketing suite email section drafted successfully!.');
+
+		} else if($name=="update_marketing_suite_data"){
+
+			$validator = Validator::make($req->all(), [
+				'subject' => 'required',
 				'intake_id' => 'required',
-				'agent_company_id' => 'required',
+				'agent_company_ids' => 'required',
 			], [
 				'subject.required'=>'Please fill the Subject filed.',
 				'intake_id.required'=>'Please select Intake.',
-				'agent_company_id.required'=>'Please select Agent Compnay.',
+				'agent_company_ids.required'=>'Please select Agent Compnay.',
 			]);
 
 			if ($validator->fails()) {
@@ -5973,16 +6078,20 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$msEmail = model('MarketingSuiteEmail')::create([
+			$msEmail = model('MarketingSuiteEmail')::find($req->id);
+
+			$msEmail->update([
 				'subject' => $req->subject,
 				'intake_id' => $req->intake_id,
 				'total_receiver' => $req->total_receiver,
-				'draft_at' => now(),
-				'created_by' => $auth_user->id,
-				'created_at' => now(),
+				'updated_by' => $auth_user->id,
+				'updated_at' => now(),
 			]);
 
-			foreach($req->agent_company_id as $key => $value) {
+			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailReceiver->delete();
+
+			foreach($req->agent_company_ids as $key => $value) {
 
 				$agentCompany = model('AgentCompany')::find($value);
 
@@ -5996,6 +6105,9 @@ class AjaxController extends Controller{
 				]);
 			}
 
+			$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailSection->delete();
+
 			foreach($req->sections as $item) {
 
 				model('MarketingSuiteEmailSection')::create([
@@ -6008,7 +6120,47 @@ class AjaxController extends Controller{
 				]);
 			}
 
-			return res_msg('Marketing Suite Email Drafted successfully!.');
+			return res_msg('Marketing suite email updated successfully!.');
+
+		} else if($name=="delete_marketing_suite_data"){			
+
+			model('MarketingSuiteEmail')::find($req->id)->delete();
+
+			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailReceiver->delete();
+
+			$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailSection->delete();
+
+			return res_msg('Marketing suite email deleted successfully!.');
+
+		} else if($name=="send_mail_to_marketing_suite_receivers"){			
+
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->id)->first();
+			$marketingSuiteEmail->update([
+				'sent_at' => now(),
+			]);
+
+			$receivers = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id)->get();
+			$email_sections = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id)->get();
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Marketing Email Suite";
+
+			foreach($receivers as $user){
+
+				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections);
+	
+				$html_body = $mail_view->with([
+					'mail_to'=>$user->email
+				])->render();
+	
+				postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+
+			}
+
+			return res_msg('Marketing suite email has been sent successfully!.');
 
 		}
 

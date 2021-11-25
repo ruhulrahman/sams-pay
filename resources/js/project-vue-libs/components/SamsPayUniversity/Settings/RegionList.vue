@@ -96,8 +96,8 @@
                         <treeselect v-model="form.region.uni_user_id" :options="usersList" id="uni_user_id" placeholder="Select user" autocomplete="off"/>
                     </div>
                     
-                    <button type="submit" class="btn btn-success pull-right" v-if="saveData" @click.prevent="addRegion()">Save</button>
-                    <button type="submit" class="btn btn-success pull-right" v-if="!saveData" @click.prevent="updateRegion()">Update</button>
+                    <button type="submit" class="btn btn-success pull-right" v-if="!form.region.id" @click.prevent="addRegion()">Save</button>
+                    <button type="submit" class="btn btn-success pull-right" v-if="form.region.id" @click.prevent="updateRegion()">Update</button>
                     <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
                 </div>
             </div>
@@ -267,6 +267,7 @@ export default{
             }
         },
         editData: function (region) {
+            this.form.region = {}
             this.toggle_add_region_form()
             this.saveData = false
             const editItem = {

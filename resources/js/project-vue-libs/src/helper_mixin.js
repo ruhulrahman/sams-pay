@@ -316,6 +316,27 @@ export default {
 		},
 		img_on_error: function(ev){
 			ev.target.src = 'https://via.placeholder.com/150?text=No+Image';
+		},
+		imageRenderer: function (inputEl, callback) {
+			const inputImageRenderer = () => {
+				const file = inputEl.value.files[0]
+				const reader = new FileReader()
+			
+				reader.addEventListener(
+				'load',
+				() => {
+					callback(reader.result)
+				},
+				false,
+				)
+			
+				if (file) {
+				reader.readAsDataURL(file)
+				}
+			}
+			return {
+				inputImageRenderer,
+			}
 		}
 	} //End of method
 }

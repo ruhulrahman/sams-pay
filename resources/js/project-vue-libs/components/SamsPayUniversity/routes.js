@@ -40,6 +40,7 @@ import AddEditRole from './Settings/AddEditRole.vue';
 import AccessRoles from './Settings/AccessRoles.vue';
 import MarketingSuiteAddAndUpdate from './Settings/MarketingSuiteAddAndUpdate.vue';
 import MarketingSuiteList from './Settings/MarketingSuiteList.vue';
+import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue';
 
 import AsListReq from './Gateway/AsListReq.vue';
 import TaskList from './Gateway/TaskList.vue';
@@ -221,5 +222,10 @@ export default [
     path: '/settings/marketing-suite-list',
     component: MarketingSuiteList,
     name: 'MarketingSuiteList'
+  },
+  {
+    path: '/settings/marketing-suite-email-sample/:id',
+    component: MarketingSuiteEmailSample,
+    name: 'MarketingSuiteEmailSample'
   },
 ]
