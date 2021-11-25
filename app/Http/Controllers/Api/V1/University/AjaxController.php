@@ -6022,6 +6022,11 @@ class AjaxController extends Controller{
 
 			$msEmail = model('MarketingSuiteEmail')::find($req->ms_email_id);
 
+			$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $msEmail->id);
+			if ($MarketingSuiteEmailSection) {
+				$MarketingSuiteEmailSection->delete();
+			}
+
 			foreach($req->sections as $item) {
 				if ($item['attachment']) {
 					$aws_media = upload_aws_media($item['attachment']);
@@ -6044,37 +6049,15 @@ class AjaxController extends Controller{
 
 			$validator = Validator::make($req->all(), [
 				'subject' => 'required',
-				'intake_id' => 'required',
 				'agent_company_ids' => 'required',
 			], [
 				'subject.required'=>'Please fill the Subject filed.',
-				'intake_id.required'=>'Please select Intake.',
 				'agent_company_ids.required'=>'Please select Agent Compnay.',
 			]);
 
 			if ($validator->fails()) {
 
 				$errors = $validator->errors()->all();
-				return response(['msg' => $errors[0]], 422);
-			}
-			
-			
-			$section_validator = Validator::make($req->all(), [
-				'sections' => 'required|array',
-				'sections.*.title' => 'required',
-				'sections.*.body_text' => 'required',
-				'sections.*.btn' => 'required',
-				'sections.*.url' => 'required',
-			], [
-				'sections.*.title.required'=>'Please fill the Title filed.',
-				'sections.*.body_text.required'=>'Please fill the Email Body filed.',
-				'sections.*.btn.required'=>'Please fill the Button Text filed.',
-				'sections.*.url.required'=>'Please fill the Button Url filed.',
-			]);
-
-			if ($section_validator->fails()) {
-
-				$errors = $section_validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
 
@@ -6105,22 +6088,9 @@ class AjaxController extends Controller{
 				]);
 			}
 
-			$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id);
-			$MarketingSuiteEmailSection->delete();
-
-			foreach($req->sections as $item) {
-
-				model('MarketingSuiteEmailSection')::create([
-					'ms_email_id' => $msEmail->id,
-					'title' => $item['title'],
-					'btn' => $item['btn'],
-					'url' => $item['url'],
-					'body_text' => $item['body_text'],
-					'created_at' => now(),
-				]);
-			}
-
-			return res_msg('Marketing suite email updated successfully!.');
+			return res_msg('Marketing suite email updated successfully!.', 200, [
+				'data' => $msEmail
+			]);
 
 		} else if($name=="delete_marketing_suite_data"){			
 

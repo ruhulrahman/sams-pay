@@ -392,9 +392,12 @@ export default{
             this.getAgentCompanyList(value)
         },
         'form.suite_email.country_ids': function (value) {
-            if (value) {
-                this.form.selectAll = false
-                this.form.suite_email.agent_company_ids = []
+            console.log('watch country_ids', value)
+            if (value != null || value != undefined) {
+                if (value != undefined && value.length) {
+                    this.form.selectAll = false
+                    this.form.suite_email.agent_company_ids = []
+                }
             } else {
                 this.agentCompanyTreeSelectList = this.agentCompanyList
             }
@@ -557,6 +560,24 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_marketing_suite_data_by_id'), params);
                 console.log('res data by id ', res.data.data)
                 ref.form.suite_email = res.data.data
+
+                const filter_query = JSON.parse(res.data.data.filter_query)
+                console.log('filter_query ', filter_query)
+                ref.form.suite_email.region_ids = []
+                if (filter_query.region_ids && filter_query.region_ids.length) {
+                    filter_query.region_ids.map(item => {
+                        ref.form.suite_email.region_ids.push(item)
+                    })
+                }
+                
+                // ref.form.suite_email.country_ids = []
+                // if (filter_query.country_ids != null && filter_query.country_ids.length) {
+                //     filter_query.country_ids.map(item => {
+                //         console.log('country_ids ', item)
+                //         ref.form.suite_email.country_ids.push(item)
+                //     })
+                // }
+                
                 ref.form.suite_email.agent_company_ids = []
                 res.data.data.receivers.map(item => {
                     ref.form.suite_email.agent_company_ids.push(item.model_id)
@@ -637,8 +658,9 @@ export default{
                 ref.wait_me('.wait_me_edit_form');
                 const params = Object.assign({}, this.form.suite_email, { sections: this.form.suite_email_sections, total_receiver: this.form.suite_email.agent_company_ids.length })
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_marketing_suite_data'), params);
-                ref.alert(res.msg);
-                this.$router.push('/settings/marketing-suite-list')
+                // ref.alert(res.msg);
+                this.draftFileUploadByFormData(res.data.data.id)
+                // this.$router.push('/settings/marketing-suite-list')
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

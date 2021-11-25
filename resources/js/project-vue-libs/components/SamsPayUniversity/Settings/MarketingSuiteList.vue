@@ -179,7 +179,11 @@ export default{
             try {
                 ref.wait_me('.intake-list-table');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_marketing_suite_list_data'));
-                this.listData = res.data.list.data
+                this.listData = res.data.list.data.map(item => {
+                    item.filter_query = item.filter_query ? Object.assign({}, JSON.parse(item.filter_query)) : ''
+                    return Object.assign({}, item)
+                });
+                console.log('this.listData', this.listData)
                 this.paginationData(res.data.list)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
