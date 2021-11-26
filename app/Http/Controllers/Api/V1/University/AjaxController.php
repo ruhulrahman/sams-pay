@@ -2573,7 +2573,7 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_marketing_suite_list_data"){
 
-			$query = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'intake', 'created_by');
+			$query = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'intake', 'created_by')->orderBy('id', 'desc');
 
 			$marketingSuiteEmailList = $query->paginate($default_per_page);
 
@@ -2586,7 +2586,7 @@ class AjaxController extends Controller{
 			$marketingSuiteEmail = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->ms_email_id)->first();
 
 			return res_msg('Marketing Suite data by id.', 200, [
-				'data' => $marketingSuiteEmail
+				'msEmail' => $marketingSuiteEmail
 			]);
 
 		} else if($name=="get_agent_company_list_by_auth_university"){
@@ -5971,8 +5971,12 @@ class AjaxController extends Controller{
 				'subject' => $req->subject,
 				'total_receiver' => $req->total_receiver,
 				'filter_query' => json_encode([
-					'region_ids' => $req->region_ids,
-					'country_ids' => $req->country_ids,
+					'region_ids' => collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}),
+					'country_ids' => collect($req->country_ids)->map(function($v) {
+						return (int) $v;
+					}),
 				]),
 				'draft_at' => now(),
 				'created_by' => $auth_user->id,
@@ -6022,28 +6026,56 @@ class AjaxController extends Controller{
 
 			$msEmail = model('MarketingSuiteEmail')::find($req->ms_email_id);
 
-			$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $msEmail->id);
-			if ($MarketingSuiteEmailSection) {
-				$MarketingSuiteEmailSection->delete();
-			}
+			// $MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $msEmail->id);
+			// if ($MarketingSuiteEmailSection) {
+			// 	$image_ids = (clone $MarketingSuiteEmailSection)->pluck('img_id');
+			// 	foreach($image_ids as $image_id) {
+
+			// 		delete_aws_media($image_id);
+			// 	}
+
+			// 	$MarketingSuiteEmailSection->delete();
+			// }
 
 			foreach($req->sections as $item) {
-				if ($item['attachment']) {
-					$aws_media = upload_aws_media($item['attachment']);
+				info($item);
+				if ($item['id']) {
+					$section = model('MarketingSuiteEmailSection')::find($item['id']);
+
+					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
+						$aws_media = upload_aws_media($item['attachment']);
+						$section->img_id = $aws_media->id;
+					}
+
+					$section->fill([
+						'title' => $item['title'],
+						'btn' => $item['btn'],
+						'url' => $item['url'],
+						'body_text' => $item['body_text'],
+						'footer_text' => $item['footer_text'],
+						'updated_at' => now(),
+					]);
+					$section->save();
+
+				} else {
+					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
+						$aws_media = upload_aws_media($item['attachment']);
+					}
+					model('MarketingSuiteEmailSection')::create([
+						'ms_email_id' => $msEmail->id,
+						'title' => $item['title'],
+						'btn' => $item['btn'],
+						'url' => $item['url'],
+						'img_id' => empty($aws_media) ? NULL : $aws_media->id,
+						'body_text' => $item['body_text'],
+						'footer_text' => $item['footer_text'],
+						'created_at' => now(),
+					]);
+
 				}
-				model('MarketingSuiteEmailSection')::create([
-					'ms_email_id' => $msEmail->id,
-					'title' => $item['title'],
-					'btn' => $item['btn'],
-					'url' => $item['url'],
-					'img_id' => empty($aws_media) ? NULL : $aws_media->id,
-					'body_text' => $item['body_text'],
-					'footer_text' => $item['footer_text'],
-					'created_at' => now(),
-				]);
 			}
 
-			return res_msg('Marketing suite email section drafted successfully!.');
+			return res_msg('Marketing suite email section saved successfully!.');
 
 		} else if($name=="update_marketing_suite_data"){
 
@@ -6065,8 +6097,15 @@ class AjaxController extends Controller{
 
 			$msEmail->update([
 				'subject' => $req->subject,
-				'intake_id' => $req->intake_id,
 				'total_receiver' => $req->total_receiver,
+				'filter_query' => json_encode([
+					'region_ids' => collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}),
+					'country_ids' => collect($req->country_ids)->map(function($v) {
+						return (int) $v;
+					}),
+				]),
 				'updated_by' => $auth_user->id,
 				'updated_at' => now(),
 			]);
@@ -6107,9 +6146,11 @@ class AjaxController extends Controller{
 		} else if($name=="send_mail_to_marketing_suite_receivers"){			
 
 			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->id)->first();
-			$marketingSuiteEmail->update([
-				'sent_at' => now(),
-			]);
+			if ($marketingSuiteEmail) {
+				$marketingSuiteEmail->update([
+					'sent_at' => now(),
+				]);
+			}
 
 			$receivers = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id)->get();
 			$email_sections = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id)->get();
@@ -6119,7 +6160,7 @@ class AjaxController extends Controller{
 
 			foreach($receivers as $user){
 
-				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections);
+				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections, $auth_uni);
 	
 				$html_body = $mail_view->with([
 					'mail_to'=>$user->email

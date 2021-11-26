@@ -72,12 +72,12 @@
                                 </td>
                                 <td class="text-center">
                                     <span v-html="dDate(item.draft_at)"></span><br>
-                                    <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
+                                    <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
                                 </td>
                                 <td class="text-center">
                                     <div v-if="item.sent_at">
                                         <span v-html="dDate(item.sent_at)"></span><br>
-                                        <small class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent(item)">Resend Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
+                                        <small class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Resend Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
                                     </div>
                                 </td>
                                 <td class="text-center">
@@ -183,7 +183,7 @@ export default{
                     item.filter_query = item.filter_query ? Object.assign({}, JSON.parse(item.filter_query)) : ''
                     return Object.assign({}, item)
                 });
-                console.log('this.listData', this.listData)
+                // console.log('this.listData', this.listData)
                 this.paginationData(res.data.list)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -276,7 +276,7 @@ export default{
                     ref.alert(ref.err_msg(err), 'error');
                 }
         },
-        send_mail_to_suite_agent: async function(item){
+        send_mail_to_suite_agent_companies: async function(item){
 
             var ref=this;
             var jq=ref.jq();

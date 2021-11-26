@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MarketingSuiteEmail extends Model
 {
     protected $guarded = ['id'];
+    protected $appends = ['parsed_filter_query'];
                 
     public function receivers()
     {
@@ -26,5 +27,14 @@ class MarketingSuiteEmail extends Model
     public function created_by()
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function getParsedFilterQueryAttribute()
+    {
+        if (empty($this->filter_query)) {
+            return [];
+        } else {
+            return json_decode($this->filter_query);
+        }
     }
 }

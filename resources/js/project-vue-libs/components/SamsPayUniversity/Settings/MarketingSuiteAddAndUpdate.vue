@@ -59,7 +59,7 @@
                         </div>
                         <div class="">
                             <div id="email_campaign" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <div class="row wait_me_edit_form">
+                                <div class="row wait_me_form">
                                     <div class="col-sm-12">
                                         <div class="card">
                                             <div class="card-header">
@@ -102,7 +102,6 @@
                                                             <label for="agent_company_ids">Recipients <span class="text-danger">*</span></label>
                                                             <div class="d-flex">
                                                                 <treeselect multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
-                                                                <!-- <button class="btn btn-primary" @click="treeSelectAllAgentCompany()">Select All</button> -->
                                                                 <b-form-checkbox
                                                                     v-if="agentCompanyList.length"
                                                                     class="ml-1"
@@ -130,7 +129,7 @@
                             <div id="email_section" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
                                 <div class="row justify-content-center">
                                     <div class="col-sm-6">
-                                        <div class="form-row mb-1"  v-for="(row, index) in form.suite_email_sections" :key="index">
+                                        <div class="form-row mb-1" v-for="(row, index) in form.suite_email_sections" :key="index">
                                             <div class="col-12">
                                                 <div class="card">
                                                     <div class="text-right">
@@ -150,6 +149,9 @@
                                                             </div>
                                                             <div class="col-12">
                                                                 <div class="form-group">
+                                                                    <div v-if="row.image_url">
+                                                                        <img :src="row.image_url" width="100%" alt="">
+                                                                    </div>
                                                                     <label for="image_file">Email Image <span class="text-danger"></span></label>
                                                                     <!-- <b-form-file
                                                                         :ref="'image_file'+index"
@@ -206,7 +208,7 @@
                                                             <div class="col-12 text-right">
                                                                 <!-- <i class="fa fa-plus-circle text-info fs-30 cursor-pointer mr-1" @click="add_suite_email_seciton_form_row()" aria-hidden="true"></i> -->
                                                                 <button class="btn btn-primary mr-1" @click="setActive('one')">Previous</button>
-                                                                <button class="btn btn-primary" @click="setActive('three')">Next</button>
+                                                                <button class="btn btn-primary" @click="setActivePreview('three')">Next</button>
                                                                 <!-- <button type="button" class="btn btn-outline-success btn-sm mr-1" @click.prevent="updateFormData()" v-if="suiteId">Update</button>
                                                                 <button type="button" class="btn btn-outline-warning btn-sm mr-1" @click.prevent="draftFormData()" v-else>Save as draft</button>
                                                                 <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_invitation_email()">Send Mail</button> -->
@@ -220,9 +222,34 @@
                                 </div>
                             </div>
 
-                            <div id="admin-step" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <div class="row">
-                                    <div class="col-sm-12">
+                            <div id="email_preview_section" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
+                                <div class="row wait_me_form justify-content-center">
+                                    <div class="col-sm-6">
+                                        <div class="form-row mb-1" v-for="(row, index) in form.suite_email_sections" :key="index">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-body wait_me_insert_form">
+                                                        <div class="form-row">
+                                                            <div class="col-12">
+                                                                <h3 class="text-center" v-html="row.title"></h3>
+                                                                <div v-if="row.image_url">
+                                                                    <img :src="row.image_url" width="100%" alt="">
+                                                                </div>
+                                                                <p class="mt-1" v-html="row.body_text"></p>
+                                                                <div class="text-center" v-if="row.btn">
+                                                                    <a :href="row.url" target="_blank" class="btn btn-outline-primary" v-html="row.btn"></a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="text-center mt-1">
+                                                    <p v-html="row.footer_text"></p>
+                                                </div>
+                                            </div>
+                                        </div>
                                         <div class="form-row">
                                             <div class="col-12">
                                                 <div class="card">
@@ -235,7 +262,7 @@
                                                                 <button class="btn btn-primary mr-1" @click="setActive('two')">Previous</button>
                                                                 <button type="button" class="btn btn-outline-success btn-sm mr-1" @click.prevent="updateFormData()" v-if="suiteId">Update</button>
                                                                 <button type="button" class="btn btn-outline-warning btn-sm mr-1" @click.prevent="draftFormData()" v-else>Save as draft</button>
-                                                                <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_invitation_email()">Send Mail</button>
+                                                                <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_mail_to_suite_agent_companies()">Send Mail</button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -291,6 +318,7 @@ export default{
         return {
             saveData: true,
             showModal: false,
+            msEmail: {},
             university: {},
             suiteId: '',
             icon: 'edit',
@@ -308,17 +336,20 @@ export default{
                     agent_company_ids: null,
                 },
                 suite_email_sections: [{
+                    id: '',
                     title: '',
                     body_text: '',
                     footer_text: '',
                     btn: '',
                     url: '',
                     image_file: '',
+                    image_url: '',
                     preview_photo: '',
                     img_id: '',
                 }],
             },
             row: [{
+                id: '',
                 title: '',
                 body_text: '',
                 footer_text: '',
@@ -346,7 +377,8 @@ export default{
     },
     computed: {
         countryTreeSelectList: function () {
-            if (this.form.suite_email.region_ids) {
+            console.log('this.form.suite_email.region_ids', this.form.suite_email.region_ids)
+            if (this.form.suite_email.region_ids && this.form.suite_email.region_ids.length) {
                 let selectedRegions = this.regionList.filter(item => {
                     return this.form.suite_email.region_ids.includes(item.id)
                 })
@@ -367,9 +399,9 @@ export default{
             }
         },
         agentCompanyTreeSelectList: function () {
-            if (this.form.suite_email.country_ids) {
+            if (this.form.suite_email.country_ids && this.form.suite_email.country_ids.length != 0) {
                 return this.agentCompanyList.filter(item => {
-                    return this.form.suite_email.country_ids.includes(item.id)
+                    return this.form.suite_email.country_ids.includes(item.country_id)
                 })
             } else {
                 return this.agentCompanyList
@@ -388,20 +420,6 @@ export default{
         }
     },
     watch: {
-        'form.suite_email.intake_id': function (value) {
-            this.getAgentCompanyList(value)
-        },
-        'form.suite_email.country_ids': function (value) {
-            console.log('watch country_ids', value)
-            if (value != null || value != undefined) {
-                if (value != undefined && value.length) {
-                    this.form.selectAll = false
-                    this.form.suite_email.agent_company_ids = []
-                }
-            } else {
-                this.agentCompanyTreeSelectList = this.agentCompanyList
-            }
-        }
     },
     methods:{
         setActive: function (menuItem) {
@@ -415,51 +433,87 @@ export default{
 
             this.activeItem = menuItem // no need for Vue.set()
         },
+        setActivePreview: function (menuItem) {
+            if (!this.form.suite_email_sections) {
+                this.alert('Please email section', 'error')
+                return;
+            }
+            this.form.suite_email_sections.map(item => {
+                if (!item.body_text) {
+                    this.alert('Please fill the email body field', 'error')
+                    return;
+                }
+
+                this.activeItem = menuItem // no need for Vue.set()
+            })
+        },
         isActive: function (menuItem) {
             return this.activeItem === menuItem
         },
         add_attachment: function (e, row) {
             
-            var file_input=e.target.files[0];
+            var file_input = e.target.files[0];
 
-            row.image_file = file_input
-        },
-        image_file_upload_event: function (e, index) {
-            let file = e.value.files[0];
             let reader = new FileReader();
-            console.log(file);
-            console.log('index', index);
-            if(file['size'] < 2097152){
+            console.log('file_input', file_input);
+            if(file_input['size'] < 2097152){
                 reader.onloadend = () => {
-                    this.form.suite_email_sections.map((item, itemIndex) => {
-                        if (itemIndex == index) {
-                            item.preview_photo = reader.result;
-                        }
-                    })
+                    row.image_url = reader.result;
                 }
-                reader.readAsDataURL(file);
+                reader.readAsDataURL(file_input);
+                row.image_file = file_input
             }else{
                 swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: 'File size more than 2MB!',
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'File size more than 2MB!',
                 })
             }
-
-            console.log('this.form.suite_email_sections', this.form.suite_email_sections)
         },
+        // image_file_upload_event: function (e, index) {
+        //     let file = e.value.files[0];
+        //     let reader = new FileReader();
+        //     console.log(file);
+        //     console.log('index', index);
+        //     if(file['size'] < 2097152){
+        //         reader.onloadend = () => {
+        //             this.form.suite_email_sections.map((item, itemIndex) => {
+        //                 if (itemIndex == index) {
+        //                     item.preview_photo = reader.result;
+        //                 }
+        //             })
+        //         }
+        //         reader.readAsDataURL(file);
+        //     }else{
+        //         swal.fire({
+        //         icon: 'error',
+        //         title: 'Oops...',
+        //         text: 'File size more than 2MB!',
+        //         })
+        //     }
+
+        //     console.log('this.form.suite_email_sections', this.form.suite_email_sections)
+        // },
         treeSelectAllAgentCompany: function () {
             this.form.suite_email.agent_company_ids = []
             if (this.form.selectAll) {
-                this.agentCompanyList.map(item => {
-                    this.form.suite_email.agent_company_ids.push(item.id)
-                })
+                if (this.form.suite_email.country_ids) {
+                    return this.agentCompanyList.filter(item => {
+                        return this.form.suite_email.country_ids.includes(item.country_id)
+                        // this.form.suite_email.agent_company_ids.push(item.id)
+                    })
+                } else {
+                    this.agentCompanyList.map(item => {
+                        this.form.suite_email.agent_company_ids.push(item.id)
+                    })
+                }
             } else {
                 this.form.suite_email.agent_company_ids = []
             }
         },
        suite_email_seciton_form_row: function () {
             this.form.suite_email_sections = {
+                id: '',
                 suite_email_id: '',
                 title: '',
                 img_id: '',
@@ -520,22 +574,6 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getAgentCompanyList: async function (intakeId) {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { intake_id: intakeId }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_company_list_by_intake_id'), params);
-                this.agentCompanyList = res.data.list.map(item => {
-                    return {
-                        id: item.agent_company ? item.agent_company.id : '',
-                        label: item.agent_company ? item.agent_company.name : '',
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         getRecipientList: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -545,6 +583,7 @@ export default{
                     return {
                         id: item.agent_company ? item.agent_company.id : null,
                         label: item.agent_company ? item.agent_company.name : null,
+                        country_id: item.agent_company ? item.agent_company.country_id : null,
                     }
                 })
             } catch (err) {
@@ -558,31 +597,21 @@ export default{
                 ref.wait_me('.wait_me_insert_form');
                 const params = { ms_email_id: SuiteId }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_marketing_suite_data_by_id'), params);
-                console.log('res data by id ', res.data.data)
-                ref.form.suite_email = res.data.data
+                this.msEmail = res.data.msEmail
+                ref.form.suite_email = res.data.msEmail
 
-                const filter_query = JSON.parse(res.data.data.filter_query)
-                console.log('filter_query ', filter_query)
-                ref.form.suite_email.region_ids = []
-                if (filter_query.region_ids && filter_query.region_ids.length) {
-                    filter_query.region_ids.map(item => {
-                        ref.form.suite_email.region_ids.push(item)
-                    })
+                if (ref.cn(res, 'data.msEmail.parsed_filter_query.region_ids', null)) {
+                    ref.form.suite_email.region_ids = res.data.msEmail.parsed_filter_query.region_ids
+                }
+                if (ref.cn(res, 'data.msEmail.parsed_filter_query.country_ids', null)) {
+                    ref.form.suite_email.country_ids = res.data.msEmail.parsed_filter_query.country_ids
                 }
                 
-                // ref.form.suite_email.country_ids = []
-                // if (filter_query.country_ids != null && filter_query.country_ids.length) {
-                //     filter_query.country_ids.map(item => {
-                //         console.log('country_ids ', item)
-                //         ref.form.suite_email.country_ids.push(item)
-                //     })
-                // }
-                
                 ref.form.suite_email.agent_company_ids = []
-                res.data.data.receivers.map(item => {
+                res.data.msEmail.receivers.map(item => {
                     ref.form.suite_email.agent_company_ids.push(item.model_id)
                 })
-                ref.form.suite_email_sections = res.data.data.email_sectoins
+                this.form.suite_email_sections = res.data.msEmail.email_sectoins
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -590,35 +619,62 @@ export default{
                 ref.wait_me('.wait_me_insert_form', 'hide');
             }
         },
+        send_mail_to_suite_agent_companies: function() {
+            if (this.msEmail.id) {
+                this.updateFormData()
+                // this.send_mail(this.msEmail)
+            }else {
+                this.draftFormData()
+            }
+                this.send_mail(this.msEmail)
+        },
+        send_mail: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            ref.wait_me('.table-responsive');
+
+            try {
+                const params = Object.assign({}, item );
+                var response = await jq.post(ref.url('api/v1/university/ajax/send_mail_to_marketing_suite_receivers'), params);
+                swal("Marketing Suite Email Send!", response.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.table-responsive', 'hide');
+            }
+
+        },
         draftFormData: async function () {
 
             var ref=this;
             var jq=ref.jq();
 
             try{
-                ref.wait_me('.wait_me_edit_form');
+                ref.wait_me('.wait_me_form');
                 const params = Object.assign({}, this.form.suite_email, { total_receiver: this.form.suite_email.agent_company_ids.length })
-                // console.log('params', params)
                 var res = await jq.post(ref.url('api/v1/university/ajax/draft_marketing_suite_data'), params);
                 // ref.alert(res.msg);
+                this.msEmail = res.data.data
                 this.draftFileUploadByFormData(res.data.data.id)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.wait_me_edit_form', 'hide');
+                ref.wait_me('.wait_me_form', 'hide');
             }
         },
         draftFileUploadByFormData: async function (ms_email_id) {
             var ref=this;
             var jq=ref.jq();
 
-            console.log('ref.form.suite_email_sections', ref.form.suite_email_sections)
-
             var form_data = new FormData();
             
             ref.form.suite_email_sections.forEach((item, index) => {
+                form_data.append('sections['+ index +'][id]', item.id);
                 form_data.append('sections['+ index +'][attachment]', item.image_file);
                 form_data.append('sections['+ index +'][title]', item.title);
                 form_data.append('sections['+ index +'][body_text]', item.body_text);
@@ -630,9 +686,7 @@ export default{
 
             form_data.append('ms_email_id', ms_email_id)
 
-            ref.wait_me('.wait_me_edit_form');
-
-            console.log('form_data', form_data)
+            ref.wait_me('.wait_me_form');
 
             jq.ajax({
                 url: ref.url('api/v1/university/ajax/draft_marketing_suite_email_section_data'),
@@ -648,25 +702,32 @@ export default{
                 }
             }).fail(
                 err=>ref.alert(ref.err_msg(err), 'error')
-            ).always(()=>ref.wait_me('.wait_me_edit_form', 'hide'));
+            ).always(()=>ref.wait_me('.wait_me_form', 'hide'));
         },
         updateFormData: async function () {
 
             var ref=this;
             var jq=ref.jq();
             try{
-                ref.wait_me('.wait_me_edit_form');
-                const params = Object.assign({}, this.form.suite_email, { sections: this.form.suite_email_sections, total_receiver: this.form.suite_email.agent_company_ids.length })
+                ref.wait_me('.wait_me_form');
+                const suite_email = {
+                    id: this.form.suite_email.id,
+                    subject: this.form.suite_email.subject,
+                    region_ids: this.form.suite_email.region_ids,
+                    country_ids: this.form.suite_email.country_ids,
+                    agent_company_ids: this.form.suite_email.agent_company_ids,
+                }
+                const params = Object.assign({}, suite_email, { total_receiver: this.form.suite_email.agent_company_ids.length })
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_marketing_suite_data'), params);
                 // ref.alert(res.msg);
                 this.draftFileUploadByFormData(res.data.data.id)
-                // this.$router.push('/settings/marketing-suite-list')
+                this.msEmail = res.data.data
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.wait_me_edit_form', 'hide');
+                ref.wait_me('.wait_me_form', 'hide');
             }
         },
     },
