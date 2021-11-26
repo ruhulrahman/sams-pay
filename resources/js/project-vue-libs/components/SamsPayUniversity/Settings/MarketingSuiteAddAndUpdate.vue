@@ -152,7 +152,7 @@
                                                                     <div v-if="row.image_url">
                                                                         <img :src="row.image_url" width="100%" alt="">
                                                                     </div>
-                                                                    <label for="image_file">Email Image <span class="text-danger"></span></label>
+                                                                    <label for="image_file">Email Image (Allowed File Type: jpg/jpeg/png/gif)<span class="text-danger"></span></label>
                                                                     <!-- <b-form-file
                                                                         :ref="'image_file'+index"
                                                                         :id="'image_file'+index"
@@ -452,22 +452,26 @@ export default{
         },
         add_attachment: function (e, row) {
             
-            var file_input = e.target.files[0];
+            let file_input = e.target.files[0];
+            let file_input_path = e.target.value;
 
             let reader = new FileReader();
             console.log('file_input', file_input);
-            if(file_input['size'] < 2097152){
+            if(file_input['size'] < 5242880){
+                let allowedExtensions = /(\.jpg|\.jpeg|\.bmp|\.gif|\.png)$/i;
+              
+                if (!allowedExtensions.exec(file_input_path)) {
+                    this.alert('File type should be jpg/jpeg/png/gif!', 'error')
+                    return false;
+                }
+
                 reader.onloadend = () => {
                     row.image_url = reader.result;
                 }
                 reader.readAsDataURL(file_input);
                 row.image_file = file_input
-            }else{
-                swal.fire({
-                    icon: 'error',
-                    title: 'Oops...',
-                    text: 'File size more than 2MB!',
-                })
+            } else {
+                this.alert('File size should be maximus 5MB!', 'error')
             }
         },
         treeSelectAllAgentCompany: function () {
