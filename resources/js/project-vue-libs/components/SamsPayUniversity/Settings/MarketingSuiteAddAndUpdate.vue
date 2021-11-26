@@ -470,37 +470,12 @@ export default{
                 })
             }
         },
-        // image_file_upload_event: function (e, index) {
-        //     let file = e.value.files[0];
-        //     let reader = new FileReader();
-        //     console.log(file);
-        //     console.log('index', index);
-        //     if(file['size'] < 2097152){
-        //         reader.onloadend = () => {
-        //             this.form.suite_email_sections.map((item, itemIndex) => {
-        //                 if (itemIndex == index) {
-        //                     item.preview_photo = reader.result;
-        //                 }
-        //             })
-        //         }
-        //         reader.readAsDataURL(file);
-        //     }else{
-        //         swal.fire({
-        //         icon: 'error',
-        //         title: 'Oops...',
-        //         text: 'File size more than 2MB!',
-        //         })
-        //     }
-
-        //     console.log('this.form.suite_email_sections', this.form.suite_email_sections)
-        // },
         treeSelectAllAgentCompany: function () {
             this.form.suite_email.agent_company_ids = []
             if (this.form.selectAll) {
                 if (this.form.suite_email.country_ids) {
                     return this.agentCompanyList.filter(item => {
                         return this.form.suite_email.country_ids.includes(item.country_id)
-                        // this.form.suite_email.agent_company_ids.push(item.id)
                     })
                 } else {
                     this.agentCompanyList.map(item => {
@@ -622,11 +597,10 @@ export default{
         send_mail_to_suite_agent_companies: function() {
             if (this.msEmail.id) {
                 this.updateFormData()
-                // this.send_mail(this.msEmail)
             }else {
                 this.draftFormData()
             }
-                this.send_mail(this.msEmail)
+            this.send_mail(this.msEmail)
         },
         send_mail: async function(item){
 

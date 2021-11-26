@@ -621,8 +621,6 @@ class AjaxController extends Controller{
 
 			$agentStudentList = model('AgentStudentList')::find($req->list_id);
 
-			info($agentStudentList);
-
 			$qb = model('BulkAgentStudent')::with('intake', 'university', 'added_by')->orderBy('id', 'DESC');
 			
 			$list_count=(clone $qb)->count();
@@ -1922,8 +1920,6 @@ class AjaxController extends Controller{
 				'list_id' => $req->list_id,
 				'io_status' => $io_status_completed->id
 			])->count();
-
-			info($fo_status);
 
 			$fo_status_completed_data =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
@@ -4690,7 +4686,7 @@ class AjaxController extends Controller{
 				}
 
 			}catch (\Exception $ex){
-				info($ex->getMessage());
+				$ex->getMessage();
 			}
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
@@ -5585,8 +5581,6 @@ class AjaxController extends Controller{
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
 			$io_status_declined = get_status('student_io_status_declined');
 
-			info($req->group_students);
-
 			foreach($req->group_students as $item) {
 				$data = model('AgentStudent')::where('id', $item['id'])
 									->where('id', '!=', $req->id)
@@ -6038,7 +6032,6 @@ class AjaxController extends Controller{
 			// }
 
 			foreach($req->sections as $item) {
-				info($item);
 				if ($item['id']) {
 					$section = model('MarketingSuiteEmailSection')::find($item['id']);
 
