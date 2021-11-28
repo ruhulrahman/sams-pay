@@ -143,6 +143,7 @@
             <div class="card-datatable table-responsive pt-0">
                 <div class="form-row" style="margin-top: 15px;">
                     <div class="col-md-5 pl-2">
+                        <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small>
                         <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-7">
@@ -498,6 +499,7 @@ export default{
                 slOffset: 1
             },
             agentStudentListData: null,
+            totalAgentStudent: 0,
             totalCommissionAmount: 0,
             agentStudentData: [],
             agentListInfo: [],
@@ -899,8 +901,9 @@ export default{
 
                     // this.completeButtonShow = this.agentStudentListData.every(item => item.fo_status_code == 'student_fo_status_completed')
                 }
-                
-                // console.log('this.agentStudentListData', this.agentStudentListData)
+                if (res.total) {
+                    this.totalAgentStudent = res.total
+                }
                 this.paginationData(res)
                 // console.log('listData', this.listData)
 

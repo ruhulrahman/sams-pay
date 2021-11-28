@@ -470,6 +470,14 @@ class AjaxController extends Controller{
 			if ($req->status == 'ir_status') {
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status');
 			}
+			
+			if ($req->status == 'ip_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status');
+			}
+			
+			if ($req->status == 'pd_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
+			}
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1202,6 +1210,18 @@ class AjaxController extends Controller{
 				$qb->where('last_name', 'like', "{$req->last_name}%");
 			}
 
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
@@ -1280,7 +1300,7 @@ class AjaxController extends Controller{
 	            $total_row,
 	            $per_page,
 	            $current_page,
-	            $result
+	            $result,
 	        );
 
 		} elseif($name=="get_finance_office_student_list"){
@@ -1617,7 +1637,7 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_agent_info_by_list_id"){
 
-	        $data = model('AgentStudentList')::with(
+	        $agentStudentList = model('AgentStudentList')::with(
 				'agent_company', 
 				'agent_company.account_manager',
 				'agent_company.supervisor',
@@ -1627,8 +1647,33 @@ class AjaxController extends Controller{
 	            'id', $req->list_id
 	        )->first();
 
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+	        $total_students = model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+			])->count();
+
+	        $total_student_tagged = model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+				'agent_tagged_status' => $agent_tagged_status->id,
+			])->count();
+
+	        $total_student_not_tagged = model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+				'agent_tagged_status' => $agent_not_tagged_status->id,
+			])->count();
+
+	        $total_student_untagged = model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+			])->whereNull('agent_tagged_status')->count();
+
 			return res_msg('Student list comments history', 200, [
-				'data' => $data
+				'data' => $agentStudentList,
+				'total_students' => $total_students,
+				'total_student_tagged' => $total_student_tagged,
+				'total_student_not_tagged' => $total_student_not_tagged,
+				'total_student_untagged' => $total_student_untagged,
 			]);
 
 		}elseif($name=="get_bell_notifications"){
@@ -2006,6 +2051,8 @@ class AjaxController extends Controller{
 	        $total_cl_status = (clone $qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
 	        $total_in_status = (clone $qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNotNull('cl_status')->count();
 	        $total_ir_status = (clone $qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->count();
+	        $total_ip_status = (clone $qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->count();
+	        $total_pd_status = (clone $qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status')->count();
 
 	        return res_msg('data count list', 200, [
 				'total_list_data' => $total_list_data,
@@ -2014,6 +2061,8 @@ class AjaxController extends Controller{
 				'total_cl_status' => $total_cl_status,
 				'total_in_status' => $total_in_status,
 				'total_ir_status' => $total_ir_status,
+				'total_ip_status' => $total_ip_status,
+				'total_pd_status' => $total_pd_status,
 			]);
 
 		} else if ($name == "get_disputed_agent_student_list") {
@@ -2593,6 +2642,27 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent Student List by intake id.', 200, [
 				'list'=> $agentCompnay
+			]);
+
+		} else if($name=="get_agent_company_by_id"){
+
+			$agentCompnay = model('AgentCompany')::with(
+				'country',
+				'region_country',
+				'region_country.region',
+				'supervisor',
+				'supervisor.user',
+				'account_manager',
+				'uni_status',
+				'profile',
+				'contact_person_country',
+				'office',
+			)
+			->where('id', $req->id)
+			->first();
+
+			return res_msg('Agent Student List by intake id.', 200, [
+				'agent_company'=> $agentCompnay
 			]);
 
 		}

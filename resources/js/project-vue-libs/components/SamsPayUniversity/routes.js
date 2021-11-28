@@ -44,6 +44,7 @@ import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue'
 
 import AsListReq from './Gateway/AsListReq.vue';
 import TaskList from './Gateway/TaskList.vue';
+import AgentProfile from './AgentProfile.vue';
 
 export default [
   { 
@@ -227,5 +228,10 @@ export default [
     path: '/settings/marketing-suite-email-sample/:id',
     component: MarketingSuiteEmailSample,
     name: 'MarketingSuiteEmailSample'
+  },
+  {
+    path: '/agent-profile/:id',
+    component: AgentProfile,
+    name: 'AgentProfile'
   },
 ]

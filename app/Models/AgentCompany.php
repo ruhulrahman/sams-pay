@@ -17,6 +17,11 @@ class AgentCompany extends Model
        return $this->belongsTo(Country::class, 'country_id', 'id');
     }
  
+    public function contact_person_country()
+    {
+       return $this->belongsTo(Country::class, 'contact_number_country_id', 'id');
+    }
+ 
     public function region_country()
     {
        return $this->belongsTo(RegionsCountry::class, 'country_id', 'country_id');
