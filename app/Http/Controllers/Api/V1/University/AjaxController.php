@@ -2259,7 +2259,6 @@ class AjaxController extends Controller{
 
 			return res_msg('Commission setup initial values.', 200, [
 				'comm_types'=>$comm_types,
-				'selected_comm_types'=>[],
 				'intakes'=>$uni_intakes,
 				'course_levels'=>$course_levels,
 				'regions'=>$regions,
@@ -2576,6 +2575,57 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent Student List Visitor list.', 200, [
 				'list'=> $agentStudentListVisitor
+			]);
+
+		}elseif($name=="get_uni_comm_configs"){
+
+			return res_msg('Uiversity commission configuration list', 200, [
+				'uni_comm_configs'=>model('UniCommissionConfig')::with(
+					'intake', 'comm_type', 'sub_comm_type', 'creator'
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->get()
+			]);
+
+		}elseif($name=="get_uni_comm_data_to_edit"){
+
+			$uc_config=model('UniCommissionConfig')::find($req->id);
+
+			if(empty($uc_config)){
+				return res_msg('Invalid commission configuration', 403);
+			}
+
+			$pcc=$uc_config->parsed_comm_configs;
+
+			$uni_comm=$uc_config->only(
+				'id',
+				'intake_id',
+				'comm_type_id',
+				'sub_comm_type_id'
+			);
+
+			$uni_comm['flat_percentage']=$pcc->flat_percentage;
+			$uni_comm['flat_progression_percentage']=$pcc->flat_progression_percentage;
+			$uni_comm['region_ids']=$pcc->region_ids;
+			$uni_comm['country_ids']=$pcc->country_ids;
+			$uni_comm['agent_ids']=$pcc->agent_ids;
+			$uni_comm['level_wise_comm']=$pcc->level_wise_comm;
+			$uni_comm['level_ids']=$pcc->level_ids;
+			$uni_comm['all_levels']=(bool) $pcc->all_levels;	
+			$uni_comm['details']=[];		
+
+			if(empty($pcc->details)){
+				array_push($uni_comm['details'], [
+					'stu_range_from'=>'',
+					'stu_range_to'=>'',
+					'percentage'=>'',
+				]);
+			}else{
+				$uni_comm['details']=$pcc->details;
+			}
+
+			return res_msg('University commission configuration to edit', 200, [
+				'uni_comm'=>$uni_comm
 			]);
 
 		}
@@ -5873,6 +5923,167 @@ class AjaxController extends Controller{
 
 				return res_msg('New visitor added or updated successfully!.');
 			}
+
+		}elseif($name=="save_uni_commission"){
+
+			//info($req->all());
+
+			$comm_configs=[
+				'flat_percentage'=>0,
+				'flat_progression_percentage'=>0,
+				'level_wise_comm'=>0,
+				'all_levels'=>0,
+				'level_ids'=>NULL,
+				'country_ids'=>NULL,
+				'region_ids'=>NULL,
+				'agent_ids'=>NULL,
+				'details'=>NULL
+			];
+
+			$v=validate_ajax([
+				'id'=>'nullable|exists:uni_commission_configs',
+				'intake_id'=>'required|exists:uni_intakes,id',
+				'comm_type_id'=>'required|exists:uni_commission_types,id',
+				'sub_comm_type_id'=>'nullable|exists:uni_commission_types,id',
+			]);
+
+			if($v->error) return $v->msg;
+
+			if($req->sub_comm_type_id){
+				if($req->sub_comm_type_id==6){
+					if(empty($req->region_ids)){
+						return res_msg('Please select at least one region for region wise commission.', 422);
+					}else{
+						$comm_configs['region_ids']=collect($req->region_ids)->map(function($v){
+							return (Int) $v;
+						});
+					}
+				}elseif($req->sub_comm_type_id==7){
+					if(empty($req->country_ids)){
+						return res_msg('Please select at least one country for country wise commission.', 422);
+					}else{
+						$comm_configs['country_ids']=collect($req->country_ids)->map(function($v){
+							return (Int) $v;
+						});
+					}
+				}elseif($req->sub_comm_type_id==8){
+					if(empty($req->agent_ids)){
+						return res_msg('Please select at least one agent for agent wise commission.', 422);
+					}else{
+						$comm_configs['agent_ids']=collect($req->agent_ids)->map(function($v){
+							return (Int) $v;
+						});
+					}
+				}else{
+					return res_msg('Selected sub commission type do not match with our records.', 422);
+				}
+			}
+
+			if($req->comm_type_id==1){
+
+				$v=validate_ajax([
+					'flat_percentage'=>'required|integer',
+					'flat_progression_percentage'=>'nullable|integer'
+				]);
+	
+				if($v->error) return $v->msg;
+
+				$comm_configs['flat_percentage']=(Int) $req->flat_percentage;
+				$comm_configs['flat_progression_percentage']=(Int) $req->flat_progression_percentage;
+
+			}elseif(in_array($req->comm_type_id, [4, 5])){
+
+				if($req->level_wise_comm==1 && $req->all_levels=='true'){
+
+					$comm_configs['level_wise_comm']=1;
+					$comm_configs['all_levels']=1;
+					$comm_configs['level_ids']=NULL;
+
+				}elseif($req->level_wise_comm==1){
+
+					if(empty($req->level_ids)){
+						return res_msg('Please select at least one course level.', 422);
+					}
+
+					$comm_configs['level_wise_comm']=1;
+					$comm_configs['all_levels']=0;
+					$comm_configs['level_ids']=collect($req->level_ids)->map(function($v){
+						return (Int) $v;
+					});
+
+				}
+
+				$v=validate_ajax([
+					'details'=>'required|array',
+					'details.*.stu_range_from'=>'required|integer',
+					'details.*.stu_range_to'=>'required|integer',
+					'details.*.percentage'=>'required|integer',
+				], [
+					'details.*.stu_range_from.required'=>'Please insert all student range from value.',
+					'details.*.stu_range_from.integer'=>'Please insert all student range from value as an integer.',
+					'details.*.stu_range_to.required'=>'Please insert all student range to value.',
+					'details.*.stu_range_to.integer'=>'Please insert all student range to value as an integer.',
+					'details.*.percentage.required'=>'Please insert all percentage  value.',
+					'details.*.percentage.integer'=>'Please insert all percentage value as an integer.',
+				]);
+	
+				if($v->error) return $v->msg;
+
+				$casted_details=[];
+
+				foreach($req->details as $key=>$row){
+
+					$overlapped=FALSE;
+
+					foreach($req->details as $inner_key=>$inner_row){
+
+						if($key!=$inner_key){
+							if($row['stu_range_from'] > $inner_row['stu_range_from'] && $row['stu_range_from'] < $inner_row['stu_range_to']){
+								$overlapped=TRUE;
+							}elseif($row['stu_range_to'] > $inner_row['stu_range_from'] && $row['stu_range_to'] < $inner_row['stu_range_to']){
+								$overlapped=TRUE;
+							}
+						}
+
+						if($overlapped){
+							return res_msg('Student\'s inserted from and to range value overlapping with multiple rows.', 422);
+						}
+
+					}
+
+					array_push($casted_details, [
+						'stu_range_from'=>(Int) $row['stu_range_from'],
+						'stu_range_to'=>(Int) $row['stu_range_to'],
+						'percentage'=>(Int) $row['percentage']
+					]);
+
+				} //End of outer foreach
+
+				$comm_configs['details']=$casted_details;
+
+			} //End of incremental and cumulative commission type.
+
+			if($req->id){
+				$uni_comm_configs=model('UniCommissionConfig')::find($req->id);
+				$uni_comm_configs->editor_id=$auth_user->id;
+				$msg="Selected commission configuration updated successfully.";
+			}else{
+				$uni_comm_configs=new \App\Models\UniCommissionConfig;
+				$uni_comm_configs->uni_id=$auth_uni->id;
+				$uni_comm_configs->creator_id=$auth_user->id;
+				$msg="New commission configuration added successfully.";
+			}
+
+			$uni_comm_configs->fill($req->only(
+				'intake_id',
+				'comm_type_id',
+				'sub_comm_type_id'
+			));
+
+			$uni_comm_configs->comm_configs=json_encode($comm_configs);
+			$uni_comm_configs->save();
+
+			return res_msg($msg);
 
 		}
 

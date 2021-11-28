@@ -21,7 +21,7 @@
 		<div class="content-body">
 			<div class="row">
 				<div class="col-md-4">
-					<div class="card comm-types">
+					<div class="card uni-comm-configs">
 						<div class="card-header d-flex p-1">
 							<h3>Commission Types</h3>
 							<button class="btn btn-primary btn-sm" v-on:click="open_add_edit_comm()">Add New</button>				
@@ -30,22 +30,35 @@
 							<table class="table table-bordered">
 								<thead>
 									<tr>
-										<th>Commission Type</th>
-										<th>Active</th>
-										<th>Actions</th>
+										<th class="px-1">Commission Type</th>
+										<th class="px-1 text-center">Active</th>
+										<th class="px-1 text-center">Actions</th>
 									</tr>
 								</thead>
-								<tbody v-if="list.selected_comm_types && list.selected_comm_types.length">
-									<tr>
-										<td></td>
-										<td></td>
-										<td></td>
+								<tbody v-if="list.uni_comm_configs && list.uni_comm_configs.length">
+									<tr v-for="(row, index) in list.uni_comm_configs" :key="index">
+										<td class="px-1">
+											<small v-html="row.comm_type.name"></small>
+											<span class="badge badge-pill badge-light-secondary" v-html="row.intake.name"></span>
+										</td>
+										<td class="px-1 text-center">
+											<span v-if="row.active" class="badge badge-light-success badge-pill">Yes</span>
+											<span v-else class="badge badge-light-danger badge-pill">No</span>
+										</td>
+										<td class="px-1 text-center">
+											<button class="btn btn-outline-secondary btn-sm p-50 mr-25" v-on:click="show_comm_details(row)">
+												<i class="fa fa-search"></i>
+											</button>
+											<button class="btn btn-outline-info btn-sm p-50" v-on:click="open_add_edit_comm(row.id)">
+												<i class="fa fa-pencil"></i>
+											</button>
+										</td>
 									</tr>
 								</tbody>
 								<tbody v-else>
 									<tr>
 										<th colspan="3" class="text-center">
-											<span v-if="list.selected_comm_types===null">
+											<span v-if="list.uni_comm_configs===null">
 												Processing...
 											</span>
 											<span v-else>
@@ -60,7 +73,8 @@
 					</div>
 				</div>
 				<div class="col-md-8">
-					<div class="card">
+					<uni-comm-details :active_comm="info.active_comm" :args="list"></uni-comm-details>
+					<!-- <div class="card">
 						<div class="card-header p-1 border-bottom">
 							<h3>Commission Details</h3>
 						</div>
@@ -70,12 +84,12 @@
 								Please select a commission type first.
 							</h4>
 						</div>
-					</div>
+					</div> -->
 				</div>
 			</div><!--end of content body main row-->
 		</div>
 
-		<add-edit-commission ref="add_edit_commission" :args="list"></add-edit-commission>
+		<add-edit-commission ref="add_edit_commission" :args="list" v-on:comm_config_saved="get_uni_comm_configs()"></add-edit-commission>
 
   </main-layout>
 </section>
@@ -86,29 +100,33 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import AddEditCommission from './Commissions/AddEditCommission.vue';
+import UniCommDetails from './Commissions/UniCommDetails.vue';
 
 export default{
   name: 'CommissionSetup',
 	components:{
 		MainLayout,
-		AddEditCommission
+		AddEditCommission,
+		UniCommDetails
 	},
   data:()=>{
     return {
 			list:{
 				comm_types: [],
-				selected_comm_types:null,
 				intakes: [],
 				course_levels:[],
 				regions: [],
 				countries:[],
-				agents:[]
+				agents:[],
+				uni_comm_configs:null
 			},
-			info:{},
+			info:{
+				active_comm: null
+			},
       flag:{},
 			form:{}
-      };
-    },
+    };
+	},
   methods:{
 		init_data: async function(){
 
@@ -117,11 +135,8 @@ export default{
 			var url=ref.url('api/v1/university/ajax/commission_type_init_data');
 
 			try{
-				ref.wait_me('.comm-types');
-				ref.list.selected_comm_types=null;
 				var res=await jq.get(url);
 				ref.list.comm_types=res.data.comm_types;
-				ref.list.selected_comm_types=res.data.selected_comm_types;
 				ref.list.intakes=res.data.intakes;
 				ref.list.course_levels=res.data.course_levels;
 				ref.list.regions=res.data.regions;
@@ -129,14 +144,36 @@ export default{
 				ref.list.agents=res.data.agents;
 			}catch(err){
 				console.log(ref.err_msg(err));
-				ref.list.selected_comm_types=[];
-			}finally{
-				ref.wait_me('.comm-types', 'hide');
 			}
 
 		},
-		open_add_edit_comm: function(uni_comm_id=null){
-			this.$refs.add_edit_commission.toggle_comm_form(uni_comm_id);
+		open_add_edit_comm: function(edit_comm_id=null){
+			this.$refs.add_edit_commission.toggle_comm_form(edit_comm_id);
+		},
+		get_uni_comm_configs: async function(){
+
+			var ref=this;
+			var jq=ref.jq();
+			var url=ref.url('api/v1/university/ajax/get_uni_comm_configs');
+			ref.info.active_comm=null;
+			
+			try{
+				ref.wait_me('.uni-comm-configs');
+				var res=await jq.get(url);
+				ref.list.uni_comm_configs=res.data.uni_comm_configs;
+			}catch(err){
+				console.log(ref.err_msg(err));
+				ref.list.uni_comm_configs=[];
+			}finally{
+				ref.wait_me('.uni-comm-configs', 'hide');
+			}
+
+		},
+		show_comm_details: function(row){
+			if(this.info.active_comm && this.info.active_comm.id==row.id){
+				this.info.active_comm=null;
+			}else this.info.active_comm=row;
+			
 		}
   },
   computed: {},
@@ -147,6 +184,7 @@ export default{
 		//this.commissionTypeId = this.cn(this.store_uni, 'commission_type_id', 0);
 		feather.replace();				
 		this.init_data();
+		this.get_uni_comm_configs();
 	},
 	beforeUpdate(){
 		//this.commissionTypeId = this.store_uni.commission_type_id;

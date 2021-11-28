@@ -186,7 +186,9 @@ export default {
     };
   },
   methods:{
-		toggle_comm_form: function(){
+		toggle_comm_form: function(edit_comm_id=null){
+      
+      //console.log('COMM ID:', edit_comm_id);
 
 			var ref=this;
 
@@ -194,7 +196,9 @@ export default {
 
 			if(!ref.flag.comm_form){
 				ref.reset_comm_form();
-			}
+			}else if(edit_comm_id){
+        ref.get_comm_data_to_edit(edit_comm_id);
+      }
 
 		},
 		add_comm_details: function(){
@@ -215,6 +219,8 @@ export default {
         intake_id: null,
         comm_type_id: null,
         sub_comm_type_id: null,
+        flat_percentage:'',
+        flat_progression_percentage:'',
         region_ids: null,
         country_ids: null,
         agent_ids: null,
@@ -245,6 +251,30 @@ export default {
         ref.wait_me('.sidebar-form');
         var res=await jq.post(url, ref.form.comm);
         ref.alert(res.msg);
+        ref.toggle_comm_form();
+        ref.$emit('comm_config_saved');
+        
+      }catch(err){
+        ref.alert(ref.err_msg(err), 'error');
+      }finally{
+        ref.wait_me('.sidebar-form', 'hide');
+      }
+
+    },
+    get_comm_data_to_edit: async function(edit_comm_id){
+
+      var ref=this;
+      var jq=ref.jq();
+      var url=ref.url('api/v1/university/ajax/get_uni_comm_data_to_edit');
+      var qstr={
+        id: edit_comm_id
+      }
+
+      try {
+
+        ref.wait_me('.sidebar-form');
+        var res=await jq.get(url, qstr);
+        ref.form.comm=res.data.uni_comm;
         
       }catch(err){
         ref.alert(ref.err_msg(err), 'error');
