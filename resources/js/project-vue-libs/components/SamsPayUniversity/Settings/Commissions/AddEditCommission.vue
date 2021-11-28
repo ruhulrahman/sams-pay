@@ -76,8 +76,8 @@
   <section v-else-if="[4, 5].includes(form.comm.comm_type_id)" class="incremental-and-cumulative-commission-form-section">
 
     <div class="form-row mb-1">
-      <div class="col">
-        <strong>Do you want to set commission level-wise:</strong>
+      <div class="col-8">
+        <strong>Set level-wise commission:</strong>
         <div class="custom-control custom-control-success custom-radio d-inline ml-1">
             <input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-yes" :value="1" v-model="form.comm.level_wise_comm">
             <label class="custom-control-label" for="level-wise-comm-yes">Yes</label>
@@ -87,9 +87,14 @@
             <label class="custom-control-label" for="level-wise-comm-no">No</label>
         </div>
       </div>
+      <div class="col text-right">
+        <button class="btn btn-sm btn-outline-info" v-show="is_level_wise_comm.state" v-on:click="add_lw_details()">
+          Add Levels
+        </button>
+      </div>
     </div>
 
-    <div class="form-row mb-1" v-if="is_level_wise_comm.state">
+    <!-- <div class="form-row mb-1" v-if="is_level_wise_comm.state">
       <div class="col">
         <treeselect v-model="form.comm.level_ids" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple :disabled="form.comm.all_levels"/>
       </div>
@@ -101,9 +106,82 @@
           </label>
         </div>
       </div>
+
+    </div> -->
+
+    <div class="level-wise-percentage-distribution mb-1" v-if="is_level_wise_comm.state">
+      <p v-show="!form.comm.level_wise_details.length" class="text-warning text-center">
+        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+        Please add levels for level wise percentage distribution.
+      </p>
+      <div class="level-wise-details-row mt-50" v-for="(lw_detail, lw_index) in form.comm.level_wise_details" :key="lw_index">
+        <div class="form-row">
+          <div class="col">
+            <div class="form-check mt-75">
+              <input class="form-check-input" type="checkbox" :id="'all-levels-'+lw_index" v-model="lw_detail.all_levels"/>
+              <label class="form-check-label" :for="'all-levels-'+lw_index">
+                <strong>Apply for all level</strong>
+              </label>
+            </div>
+          </div>
+          <div class="col-2">
+            <button class="btn btn-outline-danger btn-block" v-on:click="remove_lw_details(lw_index)">
+              <i class="fa fa-times" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-row mt-50" v-if="!lw_detail.all_levels">
+          <div class="col">
+            <treeselect v-model="lw_detail.level_ids" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple :disabled="form.comm.all_levels"/>
+          </div>
+        </div>
+        <div class="form-row mt-50">
+          <div class="col">
+            <table class="table table-bordered table-sm mb-0">
+              <thead>
+                <tr class="bg-light-info">
+                  <!-- <td width="25%" class="align-middle">Intake</td> -->
+                  <td width="50%" class="align-middle">Student Range</td>
+                  <!-- <td width="40%" class="align-middle">Level</td> -->
+                  <td class="align-middle">Percentage</td>
+                  <td class="text-center align-middle">
+                    <button
+                      class="btn btn-sm btn-outline-info" v-on:click="add_lw_details_pd(lw_detail.percentage_distributions)"
+                    >
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(pd, pd_index) in lw_detail.percentage_distributions" :key="pd_index">
+                  <td>
+                    <div class="form-row">
+                      <div class="col">
+                        <input type="text" class="form-control form-control-sm text-right" v-model="pd.stu_range_from" placeholder="From"/>
+                      </div>
+                      <div class="col">
+                        <input type="text" class="form-control form-control-sm text-right" v-model="pd.stu_range_to" placeholder="To"/>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control form-control-sm text-right" v-model="pd.percentage" placeholder="Percentage"/>
+                  </td>
+                  <td>
+                    <button v-if="pd_index>0" class="btn btn-sm btn-outline-danger" v-on:click="remove_lw_details_pd(lw_detail.percentage_distributions, pd_index)">
+                      <i class="fa fa-times" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div>
+    <div class="none-lw-details" v-else>
       <table class="table table-bordered table-sm">
         <thead>
           <tr class="bg-light-info">
@@ -224,14 +302,15 @@ export default {
         region_ids: null,
         country_ids: null,
         agent_ids: null,
-        level_wise_comm: 1,
-        level_ids:null,
-        all_levels: false,
+        level_wise_comm: 0,
+        //level_ids:null,
+        //all_levels: false,
         details:[{
           stu_range_from:'',
           stu_range_to:'',
           percentage:''
-        }]
+        }],
+        level_wise_details:[]
       }
 
     },
@@ -282,6 +361,34 @@ export default {
         ref.wait_me('.sidebar-form', 'hide');
       }
 
+    },
+    add_lw_details: function(){
+      this.form.comm.level_wise_details.push({
+        level_ids:null,
+        all_levels: false,
+        percentage_distributions:[{
+					stu_range_from:'',
+					stu_range_to:'',
+					percentage:''
+				}]
+      });
+    },
+    remove_lw_details: function(index){
+			this.remove_row(
+				this.form.comm.level_wise_details,
+				index
+			);
+    },
+    add_lw_details_pd: function(pds){
+      pds.push(
+        this.clone(this.info.comm_details_placeholder)
+      );
+    },
+    remove_lw_details_pd: function(pds, index){
+			this.remove_row(
+				pds,
+				index
+			);
     }
   },
   computed: {
@@ -371,3 +478,11 @@ export default {
   }
 }
 </script>
+
+<style>
+.level-wise-details-row{
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 5px;
+}
+</style>

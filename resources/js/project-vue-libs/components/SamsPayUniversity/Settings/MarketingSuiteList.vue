@@ -1,0 +1,305 @@
+<template>
+<section class="intake-list">
+    <main-layout>
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-9 col-12 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <h2 class="content-header-title float-left mb-0">Settings</h2>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item active">Marketing Suite List</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>Marketing Suite List</h3>
+                    </div>
+                    <div class="col-6 text-right">
+                        <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="add_new_marketing_suite()">
+                            <i data-feather="plus-square"></i>
+                            Add New Marketing Suite
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        <b-modal ref="receiver_list_modal">
+            <template #modal-title>
+                <span class="text-uclan">Receiver Agent Companies</span>
+            </template>
+            <ul class="list-group">
+                <li class="list-group-item" v-for="(receiver, index) in receiverAgentCompanyList" :key="index" v-html="index + 1 + '. ' +receiver.name"></li>
+            </ul>
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.receiver_list_modal.hide()">Close</button>
+                <!-- <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="send_invitation_email()">Yes</button> -->
+            </template>
+        </b-modal>
+            
+            <div class="card-body p-0">
+                <div class="table-responsive intake-list-table">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="1%">#</th>
+                                <th width="40%">Subject</th>
+                                <th width="10%" class="text-center">Receivers</th>
+                                <th width="10%" class="text-center">Draft At</th>
+                                <th width="10%" class="text-center">Sent At</th>
+                                <th width="20%" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="listData && listData.length > 0">
+                            <tr v-for="(item, index) in listData" :key="index">
+                                <td v-html="index + 1"></td>
+                                <td>
+                                    <span v-html="item.subject"></span>
+                                </td>
+                                <td class="text-center">
+                                    <span v-html="item.total_receiver"></span>
+                                    <i class="fa fa-list ml-1" @click="showAgentCompanyListModal(item)"></i>
+                                    
+                                </td>
+                                <td class="text-center">
+                                    <span v-html="dDate(item.draft_at)"></span><br>
+                                    <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
+                                </td>
+                                <td class="text-center">
+                                    <div v-if="item.sent_at">
+                                        <span v-html="dDate(item.sent_at)"></span><br>
+                                        <small class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Resend Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+
+                                    <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
+                                        <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
+                                    </button>
+
+                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                        <edit-icon size="1.5x" class="custom-class"></edit-icon>
+                                    </button>                                                
+
+                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
+                                    </button>
+
+                                    <!-- <button @click="goToEmailSamplePage(item)" class="btn btn-outline-primary btn-sm"  style="margin-right: 5px;">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                    </button> -->
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="10" class="text-center">
+                                    <span v-if="listData === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no intake data.
+                                    </span>
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
+                </div>
+            </div>
+        </div>
+    </main-layout>
+</section>
+</template>
+
+<script>
+
+import MainLayout from '../MainLayout.vue';
+import feather from 'feather-icons';
+import { EditIcon, Trash2Icon, UserCheckIcon, MailIcon} from 'vue-feather-icons'
+import { BPagination, BModal } from 'bootstrap-vue';
+// import swal from 'bootstrap-sweetalert';
+import Swal from 'sweetalert2'
+import swal from 'bootstrap-sweetalert';
+
+export default{
+    name: 'MarketingSuiteList',
+    components:{
+        MainLayout,
+        EditIcon,
+        Trash2Icon,
+        UserCheckIcon,
+        MailIcon,
+        BPagination,
+        BModal
+    },
+    data:()=>{
+        return {
+            saveData: true,
+            receiverAgentCompanyList: [],
+            flag:{
+                show_add_intake_form:false
+            },
+            listData: null,
+        };
+    },
+    computed: {
+    },
+    created: async function(){
+        this.setup_urls();
+    },
+    methods:{
+        showAgentCompanyListModal: function (item) {
+            this.receiverAgentCompanyList = item.receivers
+            this.$refs.receiver_list_modal.show()
+        },
+        async searchData () {
+            this.getListData()
+        },
+        getListData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.intake-list-table');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_marketing_suite_list_data'));
+                this.listData = res.data.list.data.map(item => {
+                    item.filter_query = item.filter_query ? Object.assign({}, JSON.parse(item.filter_query)) : ''
+                    return Object.assign({}, item)
+                });
+                // console.log('this.listData', this.listData)
+                this.paginationData(res.data.list)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.intake-list-table', 'hide');
+            }
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
+                const params = Object.assign({}, ref.form.intake, { year: yearData.label })
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_university_intake'), params);
+                this.getListData()
+                ref.alert(res.msg);
+                this.update_reset()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
+            }
+        },
+        add_new_marketing_suite: function () {
+            this.$router.push('/settings/marketing-suite')
+        },
+        editData: function (item) {
+            // this.$router.push('/settings/marketing-suite')
+            this.$router.push({ name: 'MarketingSuiteAddAndUpdate', params: { 
+                id: this.hash_id(item.id),
+            }})
+        },
+        goToEmailSamplePage: function (item) {
+            // this.$router.push('/settings/marketing-suite')
+            this.$router.push({ name: 'MarketingSuiteEmailSample', params: { 
+                id: this.hash_id(item.id),
+            }})
+        },
+        deleteData: async function (item, index) {
+            // swal({
+            //     title: "Are you sure to delete?",
+            //     // text: "Press Yes to confirm or Cancel",
+            //     html: "Press Yes to delete <b>" + this.dMonth(item.intake_month) + "</b>",
+            //     type: "warning",
+            //     showCancelButton: true,
+            //     cancelButtonClass: "btn-light",
+            //     confirmButtonClass: "btn-danger",
+            //     confirmButtonText: "Yes",
+            //     cancelButtonText: "Cancel",
+            // }, (isConfirm)=>{
+            //     if(!isConfirm) return;
+            //     this.deleteDataConfirm(item, index)
+            // });
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Delete!',
+                html: "Are you sure to delete this email suite?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteDataConfirm(item, index)
+                }
+            })
+        },
+        deleteDataConfirm: async function (item, index) {
+            var ref=this;
+                var jq=ref.jq();
+                try {
+                    var res = await jq.post(ref.url('api/v1/university/ajax/delete_marketing_suite_data'), item);
+                    this.listData.splice(index, 1)
+                    ref.alert(res.msg)
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+        },
+        send_mail_to_suite_agent_companies: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            ref.wait_me('.table-responsive');
+
+            try {
+                const params = Object.assign({}, item );
+                var response = await jq.post(ref.url('api/v1/university/ajax/send_mail_to_marketing_suite_receivers'), params);
+                this.getListData();
+                swal("Marketing Suite Email Send!", response.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                ref.wait_me('.table-responsive', 'hide');
+            }
+
+        }
+    },
+    mounted: function(){
+        feather.replace();
+        this.getListData();
+    }
+}
+</script>

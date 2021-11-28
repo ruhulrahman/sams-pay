@@ -90,7 +90,7 @@
                 </div>     
 
                 <div class="table-responsive">
-                    <table class="table table-hover" style="width:100%;">
+                    <table class="table" style="width:100%;">
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
@@ -106,14 +106,14 @@
                             </tr>
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
-                            <template v-for="student_item in studentList">
+                            <template v-for="(student_item, index) in studentList">
                                 <!-- <tr :key="student_item.uni_ref_no">
                                     <td :rowspan="studentList.length">
                                         <small class="badge badge-pill badge-light-primary" v-html="student_item.uni_ref_no"></small>
                                     </td>
                                 </tr> -->
                                 <template v-for="(item, index2) in student_item.agent_students">
-                                    <tr :key="item.id" >
+                                    <tr :key="item.id" :class="index % 2 ? 'bg-light-primary' : ''">
                                         <td v-if="index2 == 0" :rowspan="student_item.agent_students.length" class="border">
                                             <small class="badge badge-pill badge-light-primary" v-html="student_item.uni_ref_no"></small>
                                         </td>

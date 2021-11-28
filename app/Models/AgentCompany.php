@@ -47,6 +47,11 @@ class AgentCompany extends Model
         return $this->hasOne(AgentOffice::class);
     }
     
+    public function uni_agent_company ()
+    {
+        return $this->hasOne(UniAgentCompany::class, 'agent_company_id');
+    }
+    
     public function profile ()
     {
       return $this->hasOne(AgentCompanyProfile::class);

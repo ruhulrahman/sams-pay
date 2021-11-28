@@ -34,7 +34,7 @@ class AjaxController extends Controller{
 		} else if ($name == "get_region_countries_list") {
 
 			return res_msg('Region Country data list', 200, [
-				'regionCountryList' => model('RegionsCountry')::all()
+				'regionCountryList' => model('RegionsCountry')::with('country')->get()
 			]);
 		} else if ($name == "get_region_list") {
 
@@ -620,8 +620,6 @@ class AjaxController extends Controller{
 	        /*End of Pagination insilization code*/
 
 			$agentStudentList = model('AgentStudentList')::find($req->list_id);
-
-			info($agentStudentList);
 
 			$qb = model('BulkAgentStudent')::with('intake', 'university', 'added_by')->orderBy('id', 'DESC');
 			
@@ -1925,8 +1923,6 @@ class AjaxController extends Controller{
 				'io_status' => $io_status_completed->id
 			])->count();
 
-			info($fo_status);
-
 			$fo_status_completed_data =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
@@ -2610,9 +2606,10 @@ class AjaxController extends Controller{
 			$uni_comm['country_ids']=$pcc->country_ids;
 			$uni_comm['agent_ids']=$pcc->agent_ids;
 			$uni_comm['level_wise_comm']=$pcc->level_wise_comm;
-			$uni_comm['level_ids']=$pcc->level_ids;
-			$uni_comm['all_levels']=(bool) $pcc->all_levels;	
-			$uni_comm['details']=[];		
+			//$uni_comm['level_ids']=$pcc->level_ids;
+			//$uni_comm['all_levels']=(bool) $pcc->all_levels;	
+			$uni_comm['details']=[];
+			$uni_comm['level_wise_details']=$pcc->level_wise_details;
 
 			if(empty($pcc->details)){
 				array_push($uni_comm['details'], [
@@ -2626,6 +2623,44 @@ class AjaxController extends Controller{
 
 			return res_msg('University commission configuration to edit', 200, [
 				'uni_comm'=>$uni_comm
+			]);
+			
+		} else if($name=="get_agent_company_list_by_intake_id"){
+
+			$agentStudentList = model('AgentStudentList')::with('agent_company')
+									->where('intake_id', $req->intake_id)
+									->get();
+
+			return res_msg('Agent Student List by intake id.', 200, [
+				'list'=> $agentStudentList
+			]);
+
+		} else if($name=="get_marketing_suite_list_data"){
+
+			$query = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'intake', 'created_by')->orderBy('id', 'desc');
+
+			$marketingSuiteEmailList = $query->paginate($default_per_page);
+
+			return res_msg('Marketing Suite List.', 200, [
+				'list'=> $marketingSuiteEmailList
+			]);
+
+		} else if($name=="get_marketing_suite_data_by_id"){
+
+			$marketingSuiteEmail = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->ms_email_id)->first();
+
+			return res_msg('Marketing Suite data by id.', 200, [
+				'msEmail' => $marketingSuiteEmail
+			]);
+
+		} else if($name=="get_agent_company_list_by_auth_university"){
+
+			$agentCompnay = model('UniAgentCompany')::with('agent_company')
+									->where('uni_id', $auth_uni->id)
+									->get();
+
+			return res_msg('Agent Student List by intake id.', 200, [
+				'list'=> $agentCompnay
 			]);
 
 		}
@@ -4719,7 +4754,7 @@ class AjaxController extends Controller{
 				}
 
 			}catch (\Exception $ex){
-				info($ex->getMessage());
+				$ex->getMessage();
 			}
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
@@ -5620,8 +5655,6 @@ class AjaxController extends Controller{
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
 			$io_status_declined = get_status('student_io_status_declined');
 
-			info($req->group_students);
-
 			foreach($req->group_students as $item) {
 				$data = model('AgentStudent')::where('id', $item['id'])
 									->where('id', '!=', $req->id)
@@ -5848,7 +5881,7 @@ class AjaxController extends Controller{
 			}
 
 			$as_list = model('AgentStudentList')::find($req->list_id);
-			$user_ids = model('TaskUser')::where('task_id', $task->id)->pluck('user_id');
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('type', '!=', 'creator')->pluck('user_id');
 			$task_users = model('User')::whereIn('id', $user_ids)->get();
 
 			Notification::send(
@@ -5857,6 +5890,24 @@ class AjaxController extends Controller{
 					$as_list, $auth_user->name
 				)
 			);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="New task assign on student list ref " . $as_list->list_code;
+
+			$status_msg = 'Pending';
+
+			foreach($task_users as $user){
+
+				$mail_view = new \App\Mail\University\TaskEmail($as_list, 0, $status_msg);
+	
+				$html_body = $mail_view->with([
+					'mail_to'=>$user->email
+				])->render();
+	
+				postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+
+			}
 
 			return res_msg('Task inserted successfully!.');
 
@@ -5881,6 +5932,50 @@ class AjaxController extends Controller{
 				'status' => $req->status,
 				'finish_time' => $req->status == 2 ? now() : NULL,
 			]);
+
+			$as_list = model('AgentStudentList')::find($task->as_list_id);
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('user_id', '!=', $auth_user->id)->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			$status_msg = '';
+			if ($req->status == 1) {
+				$status_msg = 'Ongoing';
+			} else if ($req->status == 2) {
+				$status_msg = 'Completed';
+			} else {
+				$status_msg = 'Pending';
+			}
+
+			Notification::send(
+				$task_users,
+				new \App\Notifications\TaskNotification(
+					$as_list, $auth_user->name, "Task {$status_msg} on Agent Student list ref {$as_list->list_code}"
+				)
+			);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Task {$status_msg} on Agent Student list ref " . $as_list->list_code;
+
+			
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('type', '!=', 'tagged')->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			if ($req->status == 2) {
+
+				foreach($task_users as $user){
+	
+					$mail_view = new \App\Mail\University\TaskEmail($as_list, $req->status, $status_msg);
+		
+					$html_body = $mail_view->with([
+						'mail_to'=>$user->email
+					])->render();
+		
+					postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+					// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+	
+				}
+
+			}
 
 			return res_msg('Task updated successfully!.');
 
@@ -5932,12 +6027,13 @@ class AjaxController extends Controller{
 				'flat_percentage'=>0,
 				'flat_progression_percentage'=>0,
 				'level_wise_comm'=>0,
-				'all_levels'=>0,
-				'level_ids'=>NULL,
+				//'all_levels'=>0,
+				//'level_ids'=>NULL,
 				'country_ids'=>NULL,
 				'region_ids'=>NULL,
 				'agent_ids'=>NULL,
-				'details'=>NULL
+				'details'=>NULL,
+				'level_wise_details'=>NULL
 			];
 
 			$v=validate_ajax([
@@ -5993,7 +6089,7 @@ class AjaxController extends Controller{
 
 			}elseif(in_array($req->comm_type_id, [4, 5])){
 
-				if($req->level_wise_comm==1 && $req->all_levels=='true'){
+				/* if($req->level_wise_comm==1 && $req->all_levels=='true'){
 
 					$comm_configs['level_wise_comm']=1;
 					$comm_configs['all_levels']=1;
@@ -6011,55 +6107,146 @@ class AjaxController extends Controller{
 						return (Int) $v;
 					});
 
-				}
+				} */
 
-				$v=validate_ajax([
-					'details'=>'required|array',
-					'details.*.stu_range_from'=>'required|integer',
-					'details.*.stu_range_to'=>'required|integer',
-					'details.*.percentage'=>'required|integer',
-				], [
-					'details.*.stu_range_from.required'=>'Please insert all student range from value.',
-					'details.*.stu_range_from.integer'=>'Please insert all student range from value as an integer.',
-					'details.*.stu_range_to.required'=>'Please insert all student range to value.',
-					'details.*.stu_range_to.integer'=>'Please insert all student range to value as an integer.',
-					'details.*.percentage.required'=>'Please insert all percentage  value.',
-					'details.*.percentage.integer'=>'Please insert all percentage value as an integer.',
-				]);
-	
-				if($v->error) return $v->msg;
+				if($req->level_wise_comm==1){
 
-				$casted_details=[];
+					$comm_configs['level_wise_comm']=1;
 
-				foreach($req->details as $key=>$row){
-
-					$overlapped=FALSE;
-
-					foreach($req->details as $inner_key=>$inner_row){
-
-						if($key!=$inner_key){
-							if($row['stu_range_from'] > $inner_row['stu_range_from'] && $row['stu_range_from'] < $inner_row['stu_range_to']){
-								$overlapped=TRUE;
-							}elseif($row['stu_range_to'] > $inner_row['stu_range_from'] && $row['stu_range_to'] < $inner_row['stu_range_to']){
-								$overlapped=TRUE;
-							}
-						}
-
-						if($overlapped){
-							return res_msg('Student\'s inserted from and to range value overlapping with multiple rows.', 422);
-						}
-
-					}
-
-					array_push($casted_details, [
-						'stu_range_from'=>(Int) $row['stu_range_from'],
-						'stu_range_to'=>(Int) $row['stu_range_to'],
-						'percentage'=>(Int) $row['percentage']
+					$v=validate_ajax([
+						'level_wise_details'=>'required|array',
+						'level_wise_details.*.all_levels'=>'required|string|in:true,false',
+						'level_wise_details.*.level_ids'=>'nullable',
+						'level_wise_details.*.percentage_distributions'=>'required|array',
 					]);
+		
+					if($v->error) return $v->msg;
 
-				} //End of outer foreach
+					$lw_details=$req->level_wise_details;
 
-				$comm_configs['details']=$casted_details;
+					$comm_configs['level_wise_details']=[];
+
+					foreach($lw_details as $lw_detail){
+
+						if($lw_detail['all_levels']=='false' && empty($lw_detail['level_ids'])){
+							return res_msg('Please select at least one level for level wise commission.', 422);
+						}
+
+						$v=Validator::make($lw_detail, [
+							'percentage_distributions.*.stu_range_from'=>'required|integer',
+							'percentage_distributions.*.stu_range_to'=>'required|integer',
+							'percentage_distributions.*.percentage'=>'required|integer',
+						], [
+							'percentage_distributions.*.stu_range_from.required'=>'Please insert all student range from value.',
+							'percentage_distributions.*.stu_range_from.integer'=>'Please insert all student range from value as an integer.',
+							'percentage_distributions.*.stu_range_to.required'=>'Please insert all student range to value.',
+							'percentage_distributions.*.stu_range_to.integer'=>'Please insert all student range to value as an integer.',
+							'percentage_distributions.*.percentage.required'=>'Please insert all percentage  value.',
+							'percentage_distributions.*.percentage.integer'=>'Please insert all percentage value as an integer.',
+						]);
+			
+						if($v->fails()){			
+							$errors = $v->errors()->all();
+							return response(['msg' => $errors[0]], 422);
+						}
+
+						$casted_pds=[];
+	
+						foreach($lw_detail['percentage_distributions'] as $key=>$row){
+		
+							$overlapped=FALSE;
+		
+							foreach($lw_detail['percentage_distributions'] as $inner_key=>$inner_row){
+		
+								if($key!=$inner_key){
+									if($row['stu_range_from'] > $inner_row['stu_range_from'] && $row['stu_range_from'] < $inner_row['stu_range_to']){
+										$overlapped=TRUE;
+									}elseif($row['stu_range_to'] > $inner_row['stu_range_from'] && $row['stu_range_to'] < $inner_row['stu_range_to']){
+										$overlapped=TRUE;
+									}
+								}
+		
+								if($overlapped){
+									return res_msg('Student\'s inserted from and to range value overlapping with multiple rows.', 422);
+								}
+		
+							}
+		
+							array_push($casted_pds, [
+								'stu_range_from'=>(Int) $row['stu_range_from'],
+								'stu_range_to'=>(Int) $row['stu_range_to'],
+								'percentage'=>(Int) $row['percentage']
+							]);
+
+						}
+
+						$level_ids=NULL;
+
+						if(!empty($lw_detail['level_ids'])){
+							$level_ids=collect($lw_detail['level_ids'])->map(function($v){
+								return (Int) $v;
+							});
+						}
+
+						array_push($comm_configs['level_wise_details'], [
+							'all_levels'=>$lw_detail['all_levels']=='true'?TRUE:FALSE,
+							'level_ids'=>$level_ids,
+							'percentage_distributions'=>$casted_pds
+						]);
+
+					} //$lw_details validation foreach
+
+				}else{ //end of $req->level_wise_comm==1
+
+					$v=validate_ajax([
+						'details'=>'required|array',
+						'details.*.stu_range_from'=>'required|integer',
+						'details.*.stu_range_to'=>'required|integer',
+						'details.*.percentage'=>'required|integer',
+					], [
+						'details.*.stu_range_from.required'=>'Please insert all student range from value.',
+						'details.*.stu_range_from.integer'=>'Please insert all student range from value as an integer.',
+						'details.*.stu_range_to.required'=>'Please insert all student range to value.',
+						'details.*.stu_range_to.integer'=>'Please insert all student range to value as an integer.',
+						'details.*.percentage.required'=>'Please insert all percentage  value.',
+						'details.*.percentage.integer'=>'Please insert all percentage value as an integer.',
+					]);
+		
+					if($v->error) return $v->msg;
+	
+					$casted_details=[];
+	
+					foreach($req->details as $key=>$row){
+	
+						$overlapped=FALSE;
+	
+						foreach($req->details as $inner_key=>$inner_row){
+	
+							if($key!=$inner_key){
+								if($row['stu_range_from'] > $inner_row['stu_range_from'] && $row['stu_range_from'] < $inner_row['stu_range_to']){
+									$overlapped=TRUE;
+								}elseif($row['stu_range_to'] > $inner_row['stu_range_from'] && $row['stu_range_to'] < $inner_row['stu_range_to']){
+									$overlapped=TRUE;
+								}
+							}
+	
+							if($overlapped){
+								return res_msg('Student\'s inserted from and to range value overlapping with multiple rows.', 422);
+							}
+	
+						}
+	
+						array_push($casted_details, [
+							'stu_range_from'=>(Int) $row['stu_range_from'],
+							'stu_range_to'=>(Int) $row['stu_range_to'],
+							'percentage'=>(Int) $row['percentage']
+						]);
+	
+					} //End of outer foreach
+	
+					$comm_configs['details']=$casted_details;
+					
+				}
 
 			} //End of incremental and cumulative commission type.
 
@@ -6084,6 +6271,262 @@ class AjaxController extends Controller{
 			$uni_comm_configs->save();
 
 			return res_msg($msg);
+
+		} else if($name=="draft_marketing_suite_data"){
+
+			$validator = Validator::make($req->all(), [
+				'subject' => 'required',
+				'agent_company_ids' => 'required',
+			], [
+				'subject.required'=>'Please fill the Subject filed.',
+				'agent_company_ids.required'=>'Please select Recipients.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$msEmail = model('MarketingSuiteEmail')::create([
+				'subject' => $req->subject,
+				'total_receiver' => $req->total_receiver,
+				'filter_query' => json_encode([
+					'region_ids' => collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}),
+					'country_ids' => collect($req->country_ids)->map(function($v) {
+						return (int) $v;
+					}),
+				]),
+				'draft_at' => now(),
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			foreach($req->agent_company_ids as $key => $value) {
+
+				$agentCompany = model('AgentCompany')::find($value);
+
+				model('MarketingSuiteEmailReceiver')::create([
+					'ms_email_id' => $msEmail->id,
+					'model' => get_class($agentCompany),
+					'model_id' => $agentCompany->id,
+					'name' => $agentCompany->name,
+					'email' => $agentCompany->email,
+					'created_at' => now(),
+				]);
+			}
+
+			return res_msg('Marketing suite email drafted successfully!.', 200, [
+				'data' => $msEmail
+			]);
+
+		} else if($name=="draft_marketing_suite_email_section_data"){
+
+			$section_validator = Validator::make($req->all(), [
+				// 'sections' => 'required|array',
+				// 'sections.*.title' => 'required',
+				// 'sections.*.image_file' => 'required',
+				'sections.*.body_text' => 'required',
+				// 'sections.*.btn' => 'required',
+				// 'sections.*.url' => 'required',
+			], [
+				// 'sections.*.title.required'=>'Please fill the Title filed.',
+				// 'sections.*.image_file.required'=>'Please upload email image.',
+				'sections.*.body_text.required'=>'Please fill the Email Body filed.',
+				// 'sections.*.btn.required'=>'Please fill the Button Text filed.',
+				// 'sections.*.url.required'=>'Please fill the Button Url filed.',
+			]);
+
+			if ($section_validator->fails()) {
+
+				$errors = $section_validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$msEmail = model('MarketingSuiteEmail')::find($req->ms_email_id);
+
+			// $MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $msEmail->id);
+			// if ($MarketingSuiteEmailSection) {
+			// 	$image_ids = (clone $MarketingSuiteEmailSection)->pluck('img_id');
+			// 	foreach($image_ids as $image_id) {
+
+			// 		delete_aws_media($image_id);
+			// 	}
+
+			// 	$MarketingSuiteEmailSection->delete();
+			// }
+
+			foreach($req->sections as $item) {
+				if ($item['id']) {
+					$section = model('MarketingSuiteEmailSection')::find($item['id']);
+
+					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
+						$aws_media = upload_aws_media($item['attachment']);
+						$section->img_id = $aws_media->id;
+					}
+
+					$section->fill([
+						'title' => $item['title'],
+						'btn' => $item['btn'],
+						'url' => $item['url'],
+						'body_text' => $item['body_text'],
+						'footer_text' => $item['footer_text'],
+						'updated_at' => now(),
+					]);
+					$section->save();
+
+				} else {
+					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
+						$aws_media = upload_aws_media($item['attachment']);
+					}
+					model('MarketingSuiteEmailSection')::create([
+						'ms_email_id' => $msEmail->id,
+						'title' => $item['title'],
+						'btn' => $item['btn'],
+						'url' => $item['url'],
+						'img_id' => empty($aws_media) ? NULL : $aws_media->id,
+						'body_text' => $item['body_text'],
+						'footer_text' => $item['footer_text'],
+						'created_at' => now(),
+					]);
+
+				}
+			}
+
+			return res_msg('Marketing suite email section saved successfully!.');
+
+		} else if($name=="update_marketing_suite_data"){
+
+			$validator = Validator::make($req->all(), [
+				'subject' => 'required',
+				'agent_company_ids' => 'required',
+			], [
+				'subject.required'=>'Please fill the Subject filed.',
+				'agent_company_ids.required'=>'Please select Agent Compnay.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$msEmail = model('MarketingSuiteEmail')::find($req->id);
+
+			$msEmail->update([
+				'subject' => $req->subject,
+				'total_receiver' => $req->total_receiver,
+				'filter_query' => json_encode([
+					'region_ids' => collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}),
+					'country_ids' => collect($req->country_ids)->map(function($v) {
+						return (int) $v;
+					}),
+				]),
+				'updated_by' => $auth_user->id,
+				'updated_at' => now(),
+			]);
+
+			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailReceiver->delete();
+
+			foreach($req->agent_company_ids as $key => $value) {
+
+				$agentCompany = model('AgentCompany')::find($value);
+
+				model('MarketingSuiteEmailReceiver')::create([
+					'ms_email_id' => $msEmail->id,
+					'model' => get_class($agentCompany),
+					'model_id' => $agentCompany->id,
+					'name' => $agentCompany->name,
+					'email' => $agentCompany->email,
+					'created_at' => now(),
+				]);
+			}
+
+			return res_msg('Marketing suite email updated successfully!.', 200, [
+				'data' => $msEmail
+			]);
+
+		} else if($name=="delete_marketing_suite_data"){			
+
+			model('MarketingSuiteEmail')::find($req->id)->delete();
+
+			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailReceiver->delete();
+
+			$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailSection->delete();
+
+			return res_msg('Marketing suite email deleted successfully!.');
+
+		} else if($name=="send_mail_to_marketing_suite_receivers"){			
+
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->id)->first();
+			if ($marketingSuiteEmail) {
+				$marketingSuiteEmail->update([
+					'sent_at' => now(),
+				]);
+			}
+
+			$receivers = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id)->get();
+			$email_sections = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id)->get();
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Marketing Email Suite";
+
+			foreach($receivers as $user){
+
+				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections, $auth_uni);
+	
+				$html_body = $mail_view->with([
+					'mail_to'=>$user->email
+				])->render();
+	
+				postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+
+			}
+
+			return res_msg('Marketing suite email has been sent successfully!.');
+
+		}elseif($name=="update_uni_comm_active_status"){
+
+			$v=validate_ajax([
+				'id'=>'required|exists:uni_commission_configs',
+				'active_status'=>'required|string|in:yes,no'
+			]);
+
+			if($v->error) return $v->msg;
+
+			$uc_config=model('UniCommissionConfig')::find($req->id);
+			$uc_config->editor_id=$auth_user->id;
+			$uc_config->updated_at=now()->toDateTimeString();
+
+			if($req->active_status=='yes'){
+
+				$active_comm_exists=model('UniCommissionConfig')::where([
+					['id', '!=', $uc_config->id],
+					'intake_id'=>$uc_config->intake_id,
+					'active'=>1
+				])->exists();
+
+				if($active_comm_exists){
+					return res_msg('An active university commission configuration already exists under this intake. Please de-activate those commission configuration first.', 403);
+				}
+
+				$uc_config->active=1;
+
+			}else $uc_config->active=0;
+
+			if($uc_config->update()){
+				return res_msg('Commission configuration active status updated successfully!.');
+			}else{
+				return res_msg('Failed to process this request try again later.');
+			}
 
 		}
 

@@ -14,4 +14,9 @@ class UniAgentCompany extends Model
     {
         return $this->belongsTo(University::class, 'uni_id');
     }
+        
+    public function agent_company()
+    {
+        return $this->belongsTo(AgentCompany::class, 'agent_company_id');
+    }
 }

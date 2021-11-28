@@ -42,8 +42,8 @@
 											<span class="badge badge-pill badge-light-secondary" v-html="row.intake.name"></span>
 										</td>
 										<td class="px-1 text-center">
-											<span v-if="row.active" class="badge badge-light-success badge-pill">Yes</span>
-											<span v-else class="badge badge-light-danger badge-pill">No</span>
+											<span v-if="row.active" class="badge badge-light-success badge-pill hand" v-on:click="update_uni_comm_active_status(row)">Yes</span>
+											<span v-else class="badge badge-light-danger badge-pill hand" v-on:click="update_uni_comm_active_status(row)">No</span>
 										</td>
 										<td class="px-1 text-center">
 											<button class="btn btn-outline-secondary btn-sm p-50 mr-25" v-on:click="show_comm_details(row)">
@@ -101,6 +101,7 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import AddEditCommission from './Commissions/AddEditCommission.vue';
 import UniCommDetails from './Commissions/UniCommDetails.vue';
+import Swal from 'sweetalert2';
 
 export default{
   name: 'CommissionSetup',
@@ -174,6 +175,54 @@ export default{
 				this.info.active_comm=null;
 			}else this.info.active_comm=row;
 			
+		},
+		update_uni_comm_active_status: async function(row){
+
+			var swal_confirm = Swal.mixin({
+					customClass: {
+							confirmButton: 'btn btn-success mr-1',
+							cancelButton: 'btn btn-light'
+					},
+					buttonsStyling: false
+			});
+
+			var { value: active_status } = await swal_confirm.fire({
+					title: 'Update commission active Status',
+					input: 'radio',
+					inputValue: row.active?'yes':'no',
+					inputOptions: {
+						'yes':'Active',
+						'no':'Inactive'
+					},
+					showCancelButton: true,
+					inputValidator:(value)=>{
+						if (!value) {
+							return 'Please select an active status'
+						}
+					}
+			});
+
+			if(active_status){
+
+					var ref=this;
+					var jq=ref.jq();
+					var url=ref.url('api/v1/university/ajax/update_uni_comm_active_status');
+
+					var form_data={
+							id: row.id,
+							active_status: active_status
+					};
+
+					try{
+							var res=await jq.post(url, form_data);
+							//ref.get_uni_comm_configs();
+							row.active=active_status=='yes'?1:0;
+							ref.alert(res.msg);
+					}catch(err){
+							ref.alert(ref.err_msg(err), 'error');
+					}
+
+			}
 		}
   },
   computed: {},

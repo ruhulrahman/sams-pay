@@ -60,7 +60,54 @@
             <span v-for="agent in computed_selected_agents" :key="agent.id" class="badge badge-light-info badge-pill mr-25 mt-25" v-html="agent.label"></span>
         </div>
       </div><!--End of info row-->
-      <div class="form-row mt-2" v-if="[4, 5].includes(active_comm.comm_type_id)">
+
+      <div class="lw-comm-details" v-if="active_comm.parsed_comm_configs.level_wise_comm">
+
+          <div class="form-row mt-2" v-for="(lw_detail, lw_index) in active_comm.parsed_comm_configs.level_wise_details" :key="lw_index">
+            <div class="col">
+
+              <table class="table table-sm table-bordered">
+                <thead>
+                  <tr>
+                    <th class="bg-light-primary" colspan="3">
+                      <span v-html="lw_index+1"></span>.
+                      Levels wise percentage distribution
+                    </th>
+                  </tr>
+                  <tr>
+                    <td colspan="3" v-show="lw_detail.all_levels">
+                      <strong>Applied for all level:</strong>                      
+                      <span class="badge badge-pill badge-light-success ml-25">Yes</span>
+                    </td>
+                    <td colspan="3" v-show="!lw_detail.all_levels">
+                      <strong>Applied Levels:</strong>
+                      <span class="badge badge-pill badge-light-info ml-25" v-for="level_id in lw_detail.level_ids" :key="level_id" v-html="get_level(level_id).course_level.name"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th width="5%" class="text-center">#</th>
+                    <th width="50%" class="text-center">From - To</th>
+                    <th class="text-center">Percentage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(lw_pd, lw_pd_index) in lw_detail.percentage_distributions" :key="lw_pd_index">
+                    <td class="text-center" v-html="lw_pd_index+1"></td>
+                    <td class="text-center">
+                      <span v-html="lw_pd.stu_range_from"></span> - <span v-html="lw_pd.stu_range_to"></span> Student
+                    </td>
+                    <td class="text-center">
+                      <span v-html="lw_pd.percentage"></span>%
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+      </div> <!--End of lw-comm-details-->
+
+      <div class="form-row mt-2" v-else>
         <div class="col">
           <table class="table table-sm table-bordered">
             <thead>
@@ -109,6 +156,11 @@ export default {
   props:['active_comm', 'args'],
   data:()=>{
     return {};
+  },
+  methods:{
+    get_level: function(level_id){
+      return this.args.course_levels.find(row=>row.course_level.id==level_id);
+    }
   },
   computed:{
     computed_selected_levels: function(){

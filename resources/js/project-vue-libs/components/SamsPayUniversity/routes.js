@@ -38,6 +38,9 @@ import UserRole from './Settings/UserRole.vue';
 import Permits from './Settings/Permits.vue';
 import AddEditRole from './Settings/AddEditRole.vue';
 import AccessRoles from './Settings/AccessRoles.vue';
+import MarketingSuiteAddAndUpdate from './Settings/MarketingSuiteAddAndUpdate.vue';
+import MarketingSuiteList from './Settings/MarketingSuiteList.vue';
+import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue';
 
 import AsListReq from './Gateway/AsListReq.vue';
 import TaskList from './Gateway/TaskList.vue';
@@ -209,5 +212,20 @@ export default [
     path: '/gateway/task-list',
     component: TaskList,
     name: 'TaskList'
-  }
+  },
+  {
+    path: '/settings/marketing-suite/:id?',
+    component: MarketingSuiteAddAndUpdate,
+    name: 'MarketingSuiteAddAndUpdate'
+  },
+  {
+    path: '/settings/marketing-suite-list',
+    component: MarketingSuiteList,
+    name: 'MarketingSuiteList'
+  },
+  {
+    path: '/settings/marketing-suite-email-sample/:id',
+    component: MarketingSuiteEmailSample,
+    name: 'MarketingSuiteEmailSample'
+  },
 ]
