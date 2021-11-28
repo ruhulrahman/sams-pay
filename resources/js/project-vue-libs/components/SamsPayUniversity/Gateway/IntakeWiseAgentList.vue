@@ -49,11 +49,12 @@
                             <!-- <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span> -->
                         </p>
                         <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + info.total_agents"></small>
-                        <small @click="getStatusWiseListData('io_status')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'IO - ' + total_io_status"></small>
-                        <small @click="getStatusWiseListData('fo_status')" class="cursor-pointer badge badge-pill badge-light-info mr-1" v-html="'FO - ' + total_fo_status"></small>
+                        <small @click="getStatusWiseListData('io_status')" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IO - ' + total_io_status"></small>
+                        <small @click="getStatusWiseListData('fo_status')" class="cursor-pointer badge badge-pill badge-light-warning mr-1" v-html="'FO - ' + total_fo_status"></small>
                         <small @click="getStatusWiseListData('cl_status')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
-                        <small @click="getStatusWiseListData('in_status')" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IN - ' + total_in_status"></small>
-                        <small @click="getStatusWiseListData('ir_status')" class="cursor-pointer badge badge-pill badge-light text-primary mr-1" v-html="'IR - ' + total_ir_status"></small>
+                        <small @click="getStatusWiseListData('in_status')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'WI - ' + total_in_status"></small>
+                        <small @click="getStatusWiseListData('ir_status')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'IR - ' + total_ir_status"></small>
+                        <small @click="getStatusWiseListData('ip_status')" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
                     </div>
                     <div class="col-md-6  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -115,7 +116,7 @@
                                 <th class="px-1">Students</th>
                                 <!-- <th class="text-center">Auto Verified</th> -->
                                 <!-- <th>Dispute</th> -->
-                                <th>Projected Comm</th>
+                                <th class="text-center">Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
                                 <th class="text-center">Actions</th>
                                 <!-- <th>Accepted</th>
@@ -189,18 +190,17 @@
                                 </td>
 
                                 <td class="total-students">
-                                    <span v-html="item.student_total" class="badge badge-light-secondary"></span>
+                                    <span style="font-size: 14px" v-html="item.student_total" class="badge badge-light-secondary"></span>
 
-                                    <div class="d-inline" v-if="item.total_io_approved && !item.total_fo_approved">
+                                    <!-- <div class="d-inline" v-if="item.total_io_approved && !item.total_fo_approved">
                                         <strong class="ml-50 text-uclan-b" v-html="'IO - ' + item.total_io_approved"></strong>
-                                        <!-- <small class="text-success">IO Approved</small> -->
                                     </div>
                                     <div class="d-inline" v-if="item.total_fo_approved && !item.total_cl_approved">
                                         <strong class="ml-50 text-info" v-html="'FO - ' + item.total_fo_approved"></strong>
                                     </div>
                                     <div class="d-inline" v-if="item.total_cl_approved">
                                         <strong class="ml-50 text-success" v-html="'CL - ' + item.total_cl_approved"></strong>
-                                    </div>
+                                    </div> -->
                                     <!-- <div class="d-inline mr-1" v-if="item.total_dispute">
                                         <strong class="mr-25 text-danger" v-html="item.total_dispute"></strong>
                                         <small class="text-danger">Dispute</small>
@@ -218,7 +218,7 @@
                                     <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
                                 </td> -->
                                 <!-- <td class="text-center dispute">-</td> -->
-                                <td class="projected-comm">
+                                <td class="projected-comm text-center">
                                     &#163; <span v-html="float2(random_number(15000))"></span>
                                 </td>
                                 <td class="text-center">
@@ -234,20 +234,23 @@
                                     </div>
                                     
 
-                                    <div v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
+                                    <div v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'IO'"></b>
                                     </div>
-                                    <div v-on:click="gotoAgentWiseStudentListPageFoTab(item)" class="b-avatar badge badge-light-info rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
+                                    <div v-on:click="gotoAgentWiseStudentListPageFoTab(item)" class="b-avatar badge badge-light-warning rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'FO'"></b>
                                     </div>
                                     <div v-on:click="gotoAgentWiseStudentListPageClTab(item)" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'CL'"></b>
                                     </div>
-                                    <div class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
-                                        <b class="avatar-content" v-html="'IN'"></b>
+                                    <div class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
+                                        <b class="avatar-content" v-html="'WI'"></b>
                                     </div>
-                                    <div class="b-avatar badge badge-light text-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.cl_status != null && item.in_status != null">
+                                    <div class="b-avatar badge badge-light-danger rounded ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null">
                                         <b class="avatar-content" v-html="'IR'"></b>
+                                    </div>
+                                    <div class="b-avatar badge badge-light-blue rounded ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null && item.ir_status != null">
+                                        <b class="avatar-content" v-html="'IP'"></b>
                                     </div>
                                     <!-- <div class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
                                         <b class="avatar-content" v-html="'IR'"></b>
@@ -353,6 +356,7 @@ export default{
             total_cl_status: 0,
             total_in_status: 0,
             total_ir_status: 0,
+            total_ip_status: 0,
             activityItem: {},
             activityLogs: [],
             agentStudentActivitylog: [],
@@ -623,6 +627,7 @@ export default{
                         ref.total_cl_status = counter_res.data.total_cl_status
                         ref.total_in_status = counter_res.data.total_in_status
                         ref.total_ir_status = counter_res.data.total_ir_status
+                        ref.total_ip_status = counter_res.data.total_ip_status
 
                         this.gen_download_url();
                     }catch(err){

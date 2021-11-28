@@ -143,30 +143,37 @@
 
         <!-- <div class="card" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id"> -->
         <div class="card">
-            <div class="card-datatable table-responsive pt-0"> 
-                <div class="d-flex align-items-center float-right mb-1" style="margin-top: 15px;">
-                    <!-- <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a> -->
-                    <!-- <button v-show="disabled" class="btn btn-info waves-effect waves-float waves-light mr-1" v-on:click="submit_to_finance_office()">
-                        <i data-feather="send"></i>
-                        Send to Finance Office
-                    </button> -->
-                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
-                        <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
-                        <i class="fa fa-comments-o" style="font-size: 18px"></i>
-                    </span>
+            <div class="card-datatable table-responsive pt-0">
+                <div class="row-form mt-1">
+                    <div class="col-md-6 mb-1 text-left float-left">
+                        <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
+                        <small @click="getStatusWiseListData('tagged')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
+                        <small @click="getStatusWiseListData('not_tagged')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Not Tagged - ' + agentListStudentCount.total_student_not_tagged"></small>
+                    </div>
+                    <div class="col-md-6 mb-1 text-right float-right">
+                        <!-- <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a> -->
+                        <!-- <button v-show="disabled" class="btn btn-info waves-effect waves-float waves-light mr-1" v-on:click="submit_to_finance_office()">
+                            <i data-feather="send"></i>
+                            Send to Finance Office
+                        </button> -->
+                        <span class="mr-1 font-medium-2 hand" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
+                            <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
+                            <i class="fa fa-comments-o" style="font-size: 18px"></i>
+                        </span>
 
-                    <!-- <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
-                        <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                    </span> -->
+                        <!-- <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
+                            <span style="height: 18px; width: 18px;" data-feather="mail"></span>
+                        </span> -->
 
-                    <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
-                        <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                    </span>
+                        <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
+                            <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                        </span>
 
-                    <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
-                        <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
-                    </span>
-                        
+                        <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
+                            <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
+                        </span>
+                            
+                    </div>
                 </div>
                     
                 <table class="user-list-table table"> 
@@ -514,6 +521,13 @@ export default{
             agentStudentListActivitylog: [],
             agentStudentActivitylog: [],
             agentStudentListData: null,
+            totalAgentStudent: 0,
+            agentListStudentCount: {
+                total_students: 0,
+                total_student_tagged: 0,
+                total_student_not_tagged: 0,
+                total_student_untagged: 0,
+            },
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,
@@ -890,12 +904,11 @@ export default{
                         const params = Object.assign({}, { list_id: this.list_id })
                         var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                         this.agentListInfo = response.data.data
+                        this.agentListStudentCount = response.data
                         this.agentListInfo.list_id = response.data.data.id
                         if (this.agentListInfo.io_status) {
                             this.disabled = true
                         }
-                        console.log('agentListInfo form finance office', this.agentListInfo)
-
                     } catch (err) {
                         ref.alert(ref.err_msg(err), 'error');
                     }
@@ -921,12 +934,43 @@ export default{
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
                 });
+                if (res.total) {
+                    this.totalAgentStudent = res.total
+                }
                 // this.completeButtonShow = this.agentStudentListData.every(item => item.io_status_code == 'student_io_status_completed' || item.io_status_code == 'student_io_status_declined')
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res);
                 this.gen_download_url();
                 // console.log('listData', this.listData)
 
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        getStatusWiseListData: async function(status){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, this.search, 
+                { 
+                    page: this.pagination.currentPage, 
+                    per_page: this.pagination.perPage, 
+                    list_id: this.list_id,
+                    status: status,
+                })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/gat_international_office_agent_student_list'), params);
+                this.agentStudentListData = res.data.map(item => {
+                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                    return Object.assign({}, item)
+                });
+                this.paginationData(res);
+                this.gen_download_url();
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

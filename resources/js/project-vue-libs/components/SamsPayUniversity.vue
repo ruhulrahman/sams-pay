@@ -351,4 +351,8 @@ export default {
     color: #ffa8a8 !important;
     /* color: purple !important; */
 }
+.badge.badge-light-blue {
+    background-color: rgba(0, 4, 255, 0.103);
+    color: #002fff !important;
+}
 </style>
