@@ -238,9 +238,9 @@
                 </div>
             </div>
 
-            <div class="form-row" v-if="cn(info.active_list_req, 'attachments.length', null)">
+            <div class="form-row mt-25" v-if="cn(info.active_list_req, 'attachments.length', null)">
             <div class="col">
-                <a  v-for="(attachment, index) in info.active_list_req.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
+                <a style="font-size: 13px" v-for="(attachment, index) in info.active_list_req.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
                 <span class="fa-stack mr-25">
                     <i class="fa fa-circle fa-stack-2x"></i>
                     <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
@@ -253,7 +253,7 @@
 
             <div class="req-comments-section">
                 <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
-                    <div class="comment-block">
+                    <div class="comment-block mt-1 mb-25 p-2">
                         <div class="d-flex justify-content-left align-items-center">
                         <div class="avatar-wrapper">
                             <div class="avatar  bg-light-primary  mr-1">
@@ -261,8 +261,8 @@
                             </div>
                         </div>
                         <div class="d-flex flex-column">
-                            <small class="font-weight-bold" v-html="row.comment"></small>
-                            <small class="emp_post text-muted">
+                            <small class="font-weight-bold text-justify" v-html="row.comment"></small>
+                            <small class="emp_post text-muted mt-1">
 
                                 <!-- <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
                                     <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
@@ -280,7 +280,7 @@
                         </div>
                         </div>
                     </div>
-                    <a  v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
+                    <a style="font-size: 13px" v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
                     <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
                     <span class="fa-stack mr-25">
                         <i class="fa fa-circle fa-stack-2x"></i>
