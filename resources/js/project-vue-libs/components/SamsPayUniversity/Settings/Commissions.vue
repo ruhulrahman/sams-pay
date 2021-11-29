@@ -31,7 +31,7 @@
 								<thead>
 									<tr>
 										<th class="px-1">Commission Type</th>
-										<th class="px-1 text-center">Active</th>
+										<th class="px-1 text-center">Status</th>
 										<th class="px-1 text-center">Actions</th>
 									</tr>
 								</thead>
@@ -42,8 +42,8 @@
 											<span class="badge badge-pill badge-light-secondary" v-html="row.intake.name"></span>
 										</td>
 										<td class="px-1 text-center">
-											<span v-if="row.active" class="badge badge-light-success badge-pill hand" v-on:click="update_uni_comm_active_status(row)">Yes</span>
-											<span v-else class="badge badge-light-danger badge-pill hand" v-on:click="update_uni_comm_active_status(row)">No</span>
+											<span v-if="row.active" class="badge badge-light-success badge-pill hand" v-on:click="update_uni_comm_active_status(row)">Active</span>
+											<span v-else class="badge badge-light-danger badge-pill hand" v-on:click="update_uni_comm_active_status(row)">Inactive</span>
 										</td>
 										<td class="px-1 text-center">
 											<button class="btn btn-outline-secondary btn-sm p-50 mr-25" v-on:click="show_comm_details(row)">

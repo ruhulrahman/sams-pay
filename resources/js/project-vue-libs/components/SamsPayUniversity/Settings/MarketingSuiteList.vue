@@ -19,10 +19,10 @@
         </div>
 
         <div class="card">
-            <div class="card-header d-block">
+            <div class="card-header d-block p-1">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>All marketing campaign list</h3>
+                        <h3 class="m-0 mt-50">All marketing campaign list</h3>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="add_new_marketing_suite()">
@@ -37,9 +37,14 @@
             <template #modal-title>
                 <span class="text-uclan">Target Recipients</span>
             </template>
-            <ul class="list-group">
+            <!-- <ul class="list-group">
                 <li class="list-group-item" v-for="(receiver, index) in receiverAgentCompanyList" :key="index" v-html="index + 1 + '. ' +receiver.name"></li>
-            </ul>
+            </ul> -->
+            <div class="recipents-badges">
+                <span class="badge badge-pill badge-light-info m-25" v-for="(receiver, index) in receiverAgentCompanyList" :key="index">
+                    <span v-html="receiver.name"></span>
+                </span>
+            </div>
             <template #modal-footer>
                 <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.receiver_list_modal.hide()">Close</button>
                 <!-- <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="send_invitation_email()">Yes</button> -->
@@ -48,13 +53,15 @@
             
             <div class="card-body p-0">
                 <div class="table-responsive intake-list-table">
-                    <table class="table table-hover">
+                    <table class="table table-hover table-sm">
                         <thead>
                             <tr>
                                 <th width="1%">#</th>
-                                <th width="40%">Subject</th>
-                                <th width="10%" class="text-center">Receivers</th>
-                                <th width="10%" class="text-center">Last updated on</th>
+                                <th width="30%">Subject</th>
+                                <th>Analytics</th>
+                                <th width="10%" class="text-center">Recipients</th>
+                                <th width="15%" class="text-center">Last updated on</th>
+                                <th>Status</th>
                                 <th width="10%" class="text-center">Delivered on</th>
                                 <th width="20%" class="text-center">Action</th>
                             </tr>
@@ -65,6 +72,7 @@
                                 <td>
                                     <span v-html="item.subject"></span>
                                 </td>
+                                <td></td>
                                 <td class="text-center">
                                     <span v-html="item.total_receiver"></span>
                                     <i class="fa fa-list ml-1" @click="showAgentCompanyListModal(item)"></i>
@@ -75,6 +83,10 @@
 
                                     <!-- <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
                                 </td>
+                                <td>
+                                    <span v-if="!item.sent_at && item.draft_at" class="badge badge-pill badge-light-warning">Draft</span>
+                                    <span v-if="item.sent_at" class="badge badge-pill badge-light-success">Sent</span>
+                                </td>
                                 <td class="text-center">
                                     <div v-if="item.sent_at">
                                         <span v-html="dDate(item.sent_at)"></span><br>
@@ -82,6 +94,11 @@
                                     </div>
                                 </td>
                                 <td class="text-center">
+
+                                    <button @click="send_mail_to_suite_agent_companies(item)" v-tooltip="'Send Mail'" class="btn btn-outline-success btn-sm"  style="margin-right: 5px;">
+                                        Send
+                                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                                    </button>
 
                                     <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
                                         <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
@@ -95,9 +112,9 @@
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
 
-                                    <button @click="send_mail_to_suite_agent_companies(item)" v-tooltip="'Send Mail'" class="btn btn-outline-success btn-sm"  style="margin-right: 5px;">
-                                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
-                                    </button>   
+                                    <button v-tooltip="'Log History'" class="btn btn-outline-info btn-sm">
+                                        <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                    </button>  
 
                                     <!-- <button @click="goToEmailSamplePage(item)" class="btn btn-outline-primary btn-sm"  style="margin-right: 5px;">
                                         <i class="fa fa-eye" aria-hidden="true"></i>
@@ -334,3 +351,11 @@ export default{
     }
 }
 </script>
+
+<style>
+.recipents-badges{
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 3px;
+}
+</style>

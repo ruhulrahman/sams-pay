@@ -6628,7 +6628,7 @@ class AjaxController extends Controller{
 				}
 			}
 
-			return res_msg('Marketing suite email section saved successfully!.');
+			return res_msg("{$msEmail->subject} campaign data saved successfully!.");
 
 		} else if($name=="update_marketing_suite_data"){
 
@@ -6680,7 +6680,7 @@ class AjaxController extends Controller{
 				]);
 			}
 
-			return res_msg('Marketing suite email updated successfully!.', 200, [
+			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
 				'data' => $msEmail
 			]);
 

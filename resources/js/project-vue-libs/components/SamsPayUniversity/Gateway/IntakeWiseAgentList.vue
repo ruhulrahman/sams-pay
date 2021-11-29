@@ -28,13 +28,13 @@
             </div>
         </div>
 
-        <div v-show="is_intake_after_end_date()" class="card wait_me_list_data mb-1">
+        <!-- <div v-show="is_intake_after_end_date()" class="card wait_me_list_data mb-1">
             <div class="card-body p-0">
                 <div class="alert alert-warning text-center m-1 p-1" role="alert">
                     The deadline for this intake was <span v-html="dDate(info.intake.end_date)"></span>. If you submit list now, University may assess this list and can decide based on their policy whether to accept or reject this list.
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <div v-if="!is_intake_before_start_date()" class="card wait_me_list_data">
             <div class="card-header d-block">
