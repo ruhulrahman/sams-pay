@@ -522,6 +522,7 @@
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     <!-- <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon> -->
                                     <list-icon v-on:click="showActiviyLog()" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon>
+                                    <i @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
                                     <i @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
                                 </td>
                             </tr>

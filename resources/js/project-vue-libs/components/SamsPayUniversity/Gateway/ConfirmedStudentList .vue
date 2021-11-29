@@ -422,6 +422,7 @@ export default{
             agentStudentActivitylog: [],
             agentListInfo: [],
             agentStudentListData: null,
+            totalCommissionAmount: 0,
             agentStudentListItem: {},
             flag: {
                 show_agent_form:false,
@@ -848,6 +849,15 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+            
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_confirmed_student_total_comission_amount'), params);
+                this.totalCommissionAmount = commission_response.data.total_commission
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         toggle_list_comment_form: async function(){

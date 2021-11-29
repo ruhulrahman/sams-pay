@@ -149,6 +149,7 @@
                         <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
                         <small @click="getStatusWiseListData('tagged')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
                         <small @click="getStatusWiseListData('not_tagged')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Not Tagged - ' + agentListStudentCount.total_student_not_tagged"></small>
+                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-6 mb-1 text-right float-right">
                         <!-- <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a> -->
@@ -522,6 +523,7 @@ export default{
             agentStudentActivitylog: [],
             agentStudentListData: null,
             totalAgentStudent: 0,
+            totalCommissionAmount: 0,
             agentListStudentCount: {
                 total_students: 0,
                 total_student_tagged: 0,
@@ -929,7 +931,7 @@ export default{
                 // console.log('list_id', list_id)
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gat_international_office_agent_student_list'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_international_office_agent_student_list'), params);
                 this.agentStudentListData = res.data.map(item => {
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
@@ -948,6 +950,15 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+            
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_international_office_student_total_comission_amount'), params);
+                this.totalCommissionAmount = commission_response.data.total_commission
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         getStatusWiseListData: async function(status){

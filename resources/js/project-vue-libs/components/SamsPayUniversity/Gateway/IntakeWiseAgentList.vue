@@ -55,6 +55,7 @@
                         <small @click="getStatusWiseListData('in_status')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'WI - ' + total_in_status"></small>
                         <small @click="getStatusWiseListData('ir_status')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'IR - ' + total_ir_status"></small>
                         <small @click="getStatusWiseListData('ip_status')" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
+                        <small class="mr-1" v-html="'Projected Commission - ' + float2(random_number(15000))"></small>
                     </div>
                     <div class="col-md-6  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -81,7 +82,10 @@
                         <input type="text" v-model="search.agent_name" class="form-control" id="agent_name" placeholder="Agency name">
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                        <treeselect v-model="search.region_id" :options="regionTreeSelectList" placeholder="Select Region" id="region_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.country_id" :options="countryTreeSelectList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="uni ref no">
@@ -89,12 +93,12 @@
                     <div class="col-md-2">
                         <input type="text" v-model="search.list_id" class="form-control" id="list_id" placeholder="list id">
                     </div>
-                    <div class="col-md-2">
-                        <treeselect v-model="search.account_manager_id" :options="accountManagerList" placeholder="Select Account Manager" id="country_id" autocomplete="off"/>
-                    </div>
                 </div>
 
                 <div class="form-row px-2 mb-2"  v-show="flag.show_filter">
+                    <div class="col-md-2">
+                        <treeselect v-model="search.account_manager_id" :options="accountManagerList" placeholder="Select Account Manager" id="country_id" autocomplete="off"/>
+                    </div>
                     <div class="col text-right">
                         <button class="btn btn-outline-danger mr-50" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
                         <button class="btn btn-primary" @click="searchData()"><i data-feather='search'></i>Search</button>
@@ -366,6 +370,7 @@ export default{
             search: {
                 agent_code: '',
                 agent_name: '',
+                region_id: null,
                 country_id: null,
                 account_manager_id: null,
                 uni_ref_no: '',
@@ -400,7 +405,9 @@ export default{
                 total_agents:0,
                 total_students:0,
                 download_url:'#',
-            }
+            },
+            regionTreeSelectList: [],
+            regionList: []
         };
     },
     methods:{
@@ -783,8 +790,52 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getRegionList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_account_managers'));
+                this.regionTreeSelectList = res.data.regions
+                this.regionList = res.data.regions
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
+        countryTreeSelectList: function () {
+            if (this.search.region_id) {
+                var region= this.regionList.find(row=>{
+                    return row.id == this.search.region_id;
+                });
+
+                return region.countries;
+            } else {
+                return this.countryList
+            }
+        },
+        // countryTreeSelectList: function () {
+        //     console.log('this.form.suite_email.region_ids', this.form.suite_email.region_ids)
+        //     if (this.search.region_id) {
+        //         let selectedRegions = this.regionList.filter(item => {
+        //             return this.form.suite_email.region_ids.includes(item.id)
+        //         })
+
+        //         let regionCountryIds = []
+
+        //         selectedRegions.forEach((data) => {
+        //             data.region_countries.forEach(item => {
+        //                 regionCountryIds.push(item.country_id)
+        //             })
+        //         })
+
+        //         return this.countryList.filter(item => {
+        //             return regionCountryIds.includes(item.id)
+        //         })
+        //     } else {
+        //         return this.countryList
+        //     }
+        // },
         store_countries: function(){
             
             return this.$store.state.site.countries
@@ -812,7 +863,7 @@ export default{
         getCLTotal: function () {
             const data = this.listData.filter(item => item.io_status != null && item.fo_status != null && item.cl_status == null)
             return data.length
-        }
+        },
     },
     created: async function(){
         this.setup_urls();
@@ -829,6 +880,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.getListData();
+        this.getRegionList()
     }
 }
 </script>
