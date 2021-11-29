@@ -247,7 +247,7 @@
                             </td>
                             <td class="px-1">
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
+                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
                                 </span>
                                 <br />
                                 <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
@@ -921,6 +921,49 @@ export default{
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getStatusWiseListData: async function(status){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            if (status == 'student_name') {
+                this.studentNameAsc = !this.studentNameAsc
+            }
+            
+            if (status == 'student_name_desc') {
+                this.studentNameAsc = !this.studentNameAsc
+            }
+
+            if (status == 'course_name') {
+                this.courseNameAsc = !this.courseNameAsc
+            }
+
+            if (status == 'course_name_desc') {
+                this.courseNameAsc = !this.courseNameAsc
+            }
+
+            try {
+                const params = Object.assign({}, this.search, 
+                { 
+                    page: this.pagination.currentPage, 
+                    per_page: this.pagination.perPage, 
+                    list_id: this.list_id,
+                    status: status,
+                })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_total_comission_amount'), params);
+                this.agentStudentListData = res.data.map(item => {
+                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                    return Object.assign({}, item)
+                });
+                this.paginationData(res);
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
         reviewFinanceOfficeStudentList: async function(){

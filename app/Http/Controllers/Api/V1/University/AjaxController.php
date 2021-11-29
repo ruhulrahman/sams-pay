@@ -1191,9 +1191,7 @@ class AjaxController extends Controller{
 				)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $req->list_id,
-			])->orderBy(
-	            'id', 'DESC'
-	        );
+			])->latest();
 
 			if ($req->country_id) {
 				$qb->where('country_id', $req->country_id);
@@ -1239,6 +1237,34 @@ class AjaxController extends Controller{
 			if ($req->status == 'not_tagged') {
 				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
 			}
+
+			if ($req->status == 'student_name') {
+				$qb->orderBy(
+					'first_name', 'ASC'
+				);
+			}
+
+			if ($req->status == 'course_name') {
+				$qb->orderBy(
+					'course_level_id', 'ASC'
+				);
+			}
+
+			if ($req->status == 'student_name_desc') {
+				$qb->orderBy(
+					'first_name', 'DESC'
+				);
+			}
+
+			if ($req->status == 'course_name_desc') {
+				$qb->orderBy(
+					'course_level_id', 'DESC'
+				);
+			}
+
+			// $qb->orderBy(
+	        //     'id', 'DESC'
+	        // );
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1398,6 +1424,28 @@ class AjaxController extends Controller{
 
 				if ($req->last_name) {
 					$qb->where('last_name', 'like', "{$req->last_name}%");
+				}			if ($req->status == 'student_name') {
+					$qb->orderBy(
+						'first_name', 'ASC'
+					);
+				}
+	
+				if ($req->status == 'course_name') {
+					$qb->orderBy(
+						'course_level_id', 'ASC'
+					);
+				}
+	
+				if ($req->status == 'student_name_desc') {
+					$qb->orderBy(
+						'first_name', 'DESC'
+					);
+				}
+	
+				if ($req->status == 'course_name_desc') {
+					$qb->orderBy(
+						'course_level_id', 'DESC'
+					);
 				}
 
 				$total_row=(clone $qb)->count();
@@ -1565,6 +1613,28 @@ class AjaxController extends Controller{
 	
 				if ($req->last_name) {
 					$qb->where('last_name', 'like', "{$req->last_name}%");
+				}			if ($req->status == 'student_name') {
+					$qb->orderBy(
+						'first_name', 'ASC'
+					);
+				}
+	
+				if ($req->status == 'course_name') {
+					$qb->orderBy(
+						'course_level_id', 'ASC'
+					);
+				}
+	
+				if ($req->status == 'student_name_desc') {
+					$qb->orderBy(
+						'first_name', 'DESC'
+					);
+				}
+	
+				if ($req->status == 'course_name_desc') {
+					$qb->orderBy(
+						'course_level_id', 'DESC'
+					);
 				}
 	
 				$total_row=(clone $qb)->count();
@@ -2796,8 +2866,8 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
-			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
-			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+			$fo_status_completed = get_status('student_fo_status_completed');
+			$agentStudentList = model('AgentStudentList')::where('fo_status', $fo_status_completed->id)->first();
 
 			$total_commission = 0;
 
@@ -2805,7 +2875,7 @@ class AjaxController extends Controller{
 				$agentStudent =model('AgentStudent')::where([
 					'agent_company_id' => $list_code_info->agent_company_id,
 					'list_id' => $list_code_info->id,
-					'io_status' => $io_status_completed->id
+					'finance_office_status' => $fo_status_completed->id
 				])->get();
 
 				foreach($agentStudent as $item){

@@ -108,38 +108,30 @@
         </div>
 
         <div class="card">
-            <div class="card-datatable table-responsive pt-0"> 
-                <div class="d-flex align-items-center col-actions float-right  mb-1" style="margin-top: 15px;">
-                    <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
-                        <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
-                        <i class="fa fa-comments-o" style="font-size: 18px"></i>
-                    </span>
+            <div class="card-datatable table-responsive pt-0">
 
-                        <!-- <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
-                            <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                        </span> -->
+                <div class="form-row" style="margin-top: 15px;">
+                    <div class="col-md-5 pl-2">
+                        <!-- <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small> -->
+                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="d-flex align-items-center float-right  mb-1">
+                            <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
+                                <i class="fa fa-comments-o" style="font-size: 18px"></i>
+                            </span>
 
-                        <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
-                            <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                        </span>
+                            <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
+                                <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
+                            </span>
 
-                    <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
-                        <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
-                    </span>
+                            <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
+                                <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <!-- <table class="approved-review-list-table table">
-                    <thead class="thead-light">
-                        <tr>
-                            <th>#</th>
-                            <th>Student Details</th>
-                            <th>COURSE Details</th>
-                            <th>Status</th>
-                            <th>Fees/Comm </th> 
-                            <th>Approved</th>  
-                            <th></th>
-                        </tr>
-                    </thead>
-                </table> -->
+
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
@@ -207,7 +199,7 @@
                             </td>
                             <td class="px-1">
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
+                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
                                 </span>
                                 <br />
                                 <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
