@@ -188,8 +188,19 @@
                     <thead class="thead-light">
                         <tr>
                             <th class="px-1" width="2%">#</th>
-                            <th class="px-1"  width="25%">Student Details</th>
-                            <th class="px-1"  width="25%">COURSE Details</th>
+                            <th class="px-1"  width="25%">
+                                Student Details
+                                <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
+                            </th>
+                            
+                            <th class="px-1" width="25%">
+                                COURSE Details
+                                <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
+                            </th>
                             <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
                             <th class="px-1"  width="7%">Payment</th>  
@@ -487,6 +498,8 @@ export default{
     },
     data:()=>{
         return {
+            studentNameAsc: 'student_unsort',
+            courseNameAsc: 'course_unsort',
             list:{
                 user_types:[]
             },
@@ -928,20 +941,28 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
+             if (status == 'student_unsort') {
+                this.studentNameAsc = 'student_name'
+            }
+
             if (status == 'student_name') {
-                this.studentNameAsc = !this.studentNameAsc
+                this.studentNameAsc = 'student_name_desc'
             }
             
             if (status == 'student_name_desc') {
-                this.studentNameAsc = !this.studentNameAsc
+                this.studentNameAsc = 'student_unsort'
+            }
+
+            if (status == 'course_unsort') {
+                this.courseNameAsc = 'course_name'
             }
 
             if (status == 'course_name') {
-                this.courseNameAsc = !this.courseNameAsc
+                this.courseNameAsc = 'course_name_desc'
             }
 
             if (status == 'course_name_desc') {
-                this.courseNameAsc = !this.courseNameAsc
+                this.courseNameAsc = 'course_unsort'
             }
 
             try {
@@ -953,11 +974,18 @@ export default{
                     status: status,
                 })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_total_comission_amount'), params);
-                this.agentStudentListData = res.data.map(item => {
-                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
-                    return Object.assign({}, item)
-                });
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
+                if (res.data) {
+                    this.agentStudentListData = res.data.map(item => {
+                        item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                        return Object.assign({}, item)
+                    });
+
+                    // this.completeButtonShow = this.agentStudentListData.every(item => item.fo_status_code == 'student_fo_status_completed')
+                }
+                if (res.total) {
+                    this.totalAgentStudent = res.total
+                }
                 this.paginationData(res);
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

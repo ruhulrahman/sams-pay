@@ -136,8 +136,20 @@
                     <thead class="thead-light">
                         <tr>
                             <th class="px-1" width="2%">#</th>
-                            <th class="px-1" width="30%">Student Details</th>
-                            <th class="px-1" width="30%">COURSE Details</th>
+                            
+                            <th class="px-1"  width="30%">
+                                Student Details
+                                <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
+                            </th>
+                            
+                            <th class="px-1" width="30%">
+                                COURSE Details
+                                <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
+                            </th>
                             <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
                             <!-- <th class="px-1">Status</th> -->
@@ -398,6 +410,8 @@ export default{
     },
     data:()=>{
         return {
+            studentNameAsc: 'student_unsort',
+            courseNameAsc: 'course_unsort',
             list:{
                 user_types:[]
             },
@@ -850,6 +864,64 @@ export default{
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getStatusWiseListData: async function(status){
+
+            var ref=this;
+            var jq=ref.jq();
+
+             if (status == 'student_unsort') {
+                this.studentNameAsc = 'student_name'
+            }
+
+            if (status == 'student_name') {
+                this.studentNameAsc = 'student_name_desc'
+            }
+            
+            if (status == 'student_name_desc') {
+                this.studentNameAsc = 'student_unsort'
+            }
+
+            if (status == 'course_unsort') {
+                this.courseNameAsc = 'course_name'
+            }
+
+            if (status == 'course_name') {
+                this.courseNameAsc = 'course_name_desc'
+            }
+
+            if (status == 'course_name_desc') {
+                this.courseNameAsc = 'course_unsort'
+            }
+
+            try {
+                const params = Object.assign({}, this.search, 
+                { 
+                    page: this.pagination.currentPage, 
+                    per_page: this.pagination.perPage, 
+                    list_id: this.list_id,
+                    status: status,
+                })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_confirmed_student_list'), params);
+                if (res.data) {
+                    this.agentStudentListData = res.data.map(item => {
+                        item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                        return Object.assign({}, item)
+                    });
+
+                    // this.completeButtonShow = this.agentStudentListData.every(item => item.fo_status_code == 'student_fo_status_completed')
+                }
+                if (res.total) {
+                    this.totalAgentStudent = res.total
+                }
+                this.paginationData(res);
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
         toggle_list_comment_form: async function(){

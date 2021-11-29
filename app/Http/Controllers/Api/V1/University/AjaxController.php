@@ -1191,7 +1191,7 @@ class AjaxController extends Controller{
 				)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $req->list_id,
-			])->latest();
+			]);
 
 			if ($req->country_id) {
 				$qb->where('country_id', $req->country_id);
@@ -1262,9 +1262,9 @@ class AjaxController extends Controller{
 				);
 			}
 
-			// $qb->orderBy(
-	        //     'id', 'DESC'
-	        // );
+			$qb->orderBy(
+				'id', 'DESC'
+			);
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1389,9 +1389,7 @@ class AjaxController extends Controller{
 					'agent_company_id' => $list_code_info->agent_company_id,
 					'list_id' => $list_code_info->id,
 					'io_status' => $io_status_completed->id
-				])->orderBy(
-					'id', 'DESC'
-				);
+				]);
 				
 				if ($req->country_id) {
 					$qb->where('country_id', $req->country_id);
@@ -1447,6 +1445,10 @@ class AjaxController extends Controller{
 						'course_level_id', 'DESC'
 					);
 				}
+
+				$qb->orderBy(
+					'id', 'DESC'
+				);
 
 				$total_row=(clone $qb)->count();
 				$qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1578,9 +1580,7 @@ class AjaxController extends Controller{
 					'agent_company_id' => $list_code_info->agent_company_id,
 					'list_id' => $list_code_info->id,
 					'finance_office_status' => $fo_status_completed->id
-				])->orderBy(
-					'id', 'DESC'
-				);
+				]);
 
 				if ($req->country_id) {
 					$qb->where('country_id', $req->country_id);
@@ -1636,6 +1636,10 @@ class AjaxController extends Controller{
 						'course_level_id', 'DESC'
 					);
 				}
+
+				$qb->orderBy(
+					'id', 'DESC'
+				);
 	
 				$total_row=(clone $qb)->count();
 				$qbd=$qb->skip($skip)->take($per_page)->get();
