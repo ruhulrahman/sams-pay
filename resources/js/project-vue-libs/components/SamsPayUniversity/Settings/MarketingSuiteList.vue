@@ -85,6 +85,7 @@
                                 </td>
                                 <td>
                                     <span v-if="!item.sent_at && item.draft_at" class="badge badge-pill badge-light-warning">Draft</span>
+                                    <span v-if="item.sent_at" class="badge badge-pill badge-light-success">Sent</span>
                                 </td>
                                 <td class="text-center">
                                     <div v-if="item.sent_at">
