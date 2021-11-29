@@ -411,7 +411,7 @@ export default{
                             },
                             {
                                 id:'marketing_suite_list',
-                                label:'Marketing Suite List',
+                                label:'Marketing Suite',
                                 icon_type: 'fontawesome',
                                 icon:'fa fa-briefcase',
                                 url:'/settings/marketing-suite-list'

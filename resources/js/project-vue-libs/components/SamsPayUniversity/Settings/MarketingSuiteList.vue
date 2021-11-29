@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Marketing Suite List</li>
+                                <li class="breadcrumb-item active">Marketing Suite</li>
                             </ol>
                         </div>
                     </div>
@@ -22,12 +22,12 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Marketing Suite List</h3>
+                        <h3>All marketing campaign list</h3>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="add_new_marketing_suite()">
                             <i data-feather="plus-square"></i>
-                            Add New Marketing Suite
+                            Add new email campaign
                         </button>
                     </div>
                 </div>
@@ -35,7 +35,7 @@
 
         <b-modal ref="receiver_list_modal">
             <template #modal-title>
-                <span class="text-uclan">Receiver Agent Companies</span>
+                <span class="text-uclan">Target Recipients</span>
             </template>
             <ul class="list-group">
                 <li class="list-group-item" v-for="(receiver, index) in receiverAgentCompanyList" :key="index" v-html="index + 1 + '. ' +receiver.name"></li>
@@ -54,8 +54,8 @@
                                 <th width="1%">#</th>
                                 <th width="40%">Subject</th>
                                 <th width="10%" class="text-center">Receivers</th>
-                                <th width="10%" class="text-center">Draft At</th>
-                                <th width="10%" class="text-center">Sent At</th>
+                                <th width="10%" class="text-center">Last updated on</th>
+                                <th width="10%" class="text-center">Delivered on</th>
                                 <th width="20%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -72,12 +72,13 @@
                                 </td>
                                 <td class="text-center">
                                     <span v-html="dDate(item.draft_at)"></span><br>
-                                    <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
+
+                                    <!-- <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
                                 </td>
                                 <td class="text-center">
                                     <div v-if="item.sent_at">
                                         <span v-html="dDate(item.sent_at)"></span><br>
-                                        <small class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Resend Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small>
+                                        <!-- <small class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Resend Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
                                     </div>
                                 </td>
                                 <td class="text-center">
@@ -88,11 +89,15 @@
 
                                     <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
-                                    </button>                                                
+                                    </button>                                              
 
                                     <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
+
+                                    <button @click="send_mail_to_suite_agent_companies(item)" v-tooltip="'Send Mail'" class="btn btn-outline-success btn-sm"  style="margin-right: 5px;">
+                                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                                    </button>   
 
                                     <!-- <button @click="goToEmailSamplePage(item)" class="btn btn-outline-primary btn-sm"  style="margin-right: 5px;">
                                         <i class="fa fa-eye" aria-hidden="true"></i>
@@ -106,7 +111,7 @@
                                     <span v-if="listData === null" >Processing...</span>
                                     <span v-else >
                                         <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                        Found no intake data.
+                                        Found no email campaigns.
                                     </span>
                                 </th>
                             </tr>
@@ -133,7 +138,8 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { EditIcon, Trash2Icon, UserCheckIcon, MailIcon} from 'vue-feather-icons'
+// import { EditIcon, Trash2Icon, UserCheckIcon, MailIcon} from 'vue-feather-icons'
+import { EditIcon, Trash2Icon, UserCheckIcon} from 'vue-feather-icons'
 import { BPagination, BModal } from 'bootstrap-vue';
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
@@ -146,7 +152,7 @@ export default{
         EditIcon,
         Trash2Icon,
         UserCheckIcon,
-        MailIcon,
+        // MailIcon,
         BPagination,
         BModal
     },
@@ -277,6 +283,31 @@ export default{
                 }
         },
         send_mail_to_suite_agent_companies: async function(item){
+            
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Send Mail!',
+                html: "Do you want to send mail?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.send_mail_to_suite_agent_companies_confirm(item)
+                }
+            })
+        },
+        send_mail_to_suite_agent_companies_confirm: async function(item){
 
             var ref=this;
             var jq=ref.jq();

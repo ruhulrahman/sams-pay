@@ -424,6 +424,24 @@ class AjaxController extends Controller{
 				$qb->whereIn('agent_company_id', $agent_company_ids);
 			}
 			
+			if ($req->region_id) {
+				$countryIds = model('RegionsCountry')::where([
+					'region_id' => $req->region_id,
+					'uni_id' => $auth_uni->id,
+				])->pluck('country_id');
+
+				if ($countryIds) {
+					$agentCompanyIds = model('AgentCompany')::whereIn('country_id', $countryIds)->pluck('id');
+					if ($agentCompanyIds) {
+						$qb->whereIn('agent_company_id', $agentCompanyIds);
+					} else {
+						$qb->where('id', NULL);
+					}
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
 			if ($req->country_id) {
 				$agentCompanyIds = model('AgentCompany')::where('country_id', $req->country_id)->pluck('id');
 				if ($agentCompanyIds) {
@@ -1141,7 +1159,7 @@ class AjaxController extends Controller{
 			return res_msg('List request related comments.', 200, [
 				'list_req_comments'=>$comments
 			]);
-		} else if($name=="gat_international_office_agent_student_list"){
+		} else if($name=="get_international_office_agent_student_list"){
 
 			$list_code_info=model('AgentStudentList')::where(
 				'id', $req->list_id
@@ -2731,6 +2749,77 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent Student List by intake id.', 200, [
 				'agent_company'=> $agentCompnay
+			]);
+
+		} else if($name=="get_international_office_student_total_comission_amount"){
+
+			$list_code_info=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list id.', 403);
+			}
+
+			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
+			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+
+			$total_commission = 0;
+
+			if ($agentStudentList) {
+				$agentStudent =model('AgentStudent')::where([
+					'agent_company_id' => $list_code_info->agent_company_id,
+					'list_id' => $list_code_info->id,
+				])->get();
+
+				foreach($agentStudent as $item){
+					$total_commission += $item->commission;					
+				}
+
+			} else {
+				return res_msg('Data not found', 200, [
+					'total_commission' => $total_commission
+				]);
+			}
+
+			return res_msg('Total Commission', 200, [
+				'total_commission' => $total_commission
+			]);
+
+		} else if($name=="get_confirmed_student_total_comission_amount"){
+
+			$list_code_info=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list id.', 403);
+			}
+
+			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
+			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+
+			$total_commission = 0;
+
+			if ($agentStudentList) {
+				$agentStudent =model('AgentStudent')::where([
+					'agent_company_id' => $list_code_info->agent_company_id,
+					'list_id' => $list_code_info->id,
+					'io_status' => $io_status_completed->id
+				])->get();
+
+				foreach($agentStudent as $item){
+					$total_commission += $item->commission;					
+				}
+
+			} else {
+				return res_msg('Data not found', 200, [
+					'total_commission' => $total_commission
+				]);
+			}
+
+			return res_msg('Total Commission', 200, [
+				'total_commission' => $total_commission
 			]);
 
 		}
@@ -6388,7 +6477,7 @@ class AjaxController extends Controller{
 				]);
 			}
 
-			return res_msg('Marketing suite email drafted successfully!.', 200, [
+			return res_msg(`{$msEmail->subject} campaign data saved successfully!.`, 200, [
 				'data' => $msEmail
 			]);
 
