@@ -39,7 +39,7 @@
         <div v-if="!is_intake_before_start_date()" class="card wait_me_list_data">
             <div class="card-header d-block">
                 <div class="row">
-                    <div class="col-6 col-md-6">
+                    <div class="col-md-7">
                         <p>
                             <strong>
                                 <span v-html="info.intake.name" class="h3"></span>
@@ -57,7 +57,7 @@
                         <small @click="getStatusWiseListData('ip_status')" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
                         <small class="mr-1" v-html="'Projected Commission - ' + float2(random_number(15000))"></small>
                     </div>
-                    <div class="col-md-6  text-right">
+                    <div class="col-md-5  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
                             <i data-feather="plus-square"></i>
                             Import Agent student

@@ -181,8 +181,18 @@
                     <thead class="thead-light">
                         <tr>
                             <th class="px-1">#</th>
-                            <th class="px-1" width="30%">Student Details</th>
-                            <th class="px-1" width="30%">COURSE Details</th>
+                            <th class="px-1" width="30%">
+                                Student Details
+                                <!-- <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
+                            </th>
+                            <th class="px-1" width="30%">
+                                COURSE Details
+                                <!-- <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
+                            </th>
                             <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
                             <th class="px-1" width="7%">Agent</th>
@@ -251,7 +261,7 @@
                             </td>
                             <td class="px-1">
                                 <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
+                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
                                 </span>
                                 <br />
 
@@ -506,6 +516,8 @@ export default{
     },
     data:()=>{
         return {
+            studentNameAsc: 'student_unsort',
+            courseNameAsc: 'course_unsort',
             list:{
                 user_types:[]
             },
@@ -966,6 +978,30 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
+            if (status == 'student_unsort') {
+                this.studentNameAsc = 'student_name'
+            }
+
+            if (status == 'student_name') {
+                this.studentNameAsc = 'student_name_desc'
+            }
+            
+            if (status == 'student_name_desc') {
+                this.studentNameAsc = 'student_unsort'
+            }
+
+            if (status == 'course_unsort') {
+                this.courseNameAsc = 'course_name'
+            }
+
+            if (status == 'course_name') {
+                this.courseNameAsc = 'course_name_desc'
+            }
+
+            if (status == 'course_name_desc') {
+                this.courseNameAsc = 'course_unsort'
+            }
+
             try {
                 const params = Object.assign({}, this.search, 
                 { 
@@ -975,7 +1011,7 @@ export default{
                     status: status,
                 })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gat_international_office_agent_student_list'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_international_office_agent_student_list'), params);
                 this.agentStudentListData = res.data.map(item => {
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
