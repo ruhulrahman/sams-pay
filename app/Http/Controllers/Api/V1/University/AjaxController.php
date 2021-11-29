@@ -2704,7 +2704,7 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_marketing_suite_list_data"){
 
-			$query = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'intake', 'created_by')->orderBy('id', 'desc');
+			$query = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'intake', 'created_by')->orderBy('id', 'desc');
 
 			$marketingSuiteEmailList = $query->paginate($default_per_page);
 
@@ -2714,7 +2714,7 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_marketing_suite_data_by_id"){
 
-			$marketingSuiteEmail = model('marketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->ms_email_id)->first();
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->ms_email_id)->first();
 
 			return res_msg('Marketing Suite data by id.', 200, [
 				'msEmail' => $marketingSuiteEmail
