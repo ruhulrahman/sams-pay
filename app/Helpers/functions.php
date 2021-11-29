@@ -1,27 +1,49 @@
 <?php
 
-function dDate($date=NULL, $format='d M Y', $default='N/A'){
+$helpers=[
+	'dDate',
+	'crud_log',
+	'cn',
+	'no_img',
+	'model',
+	'default_avatar',
+	'get_commission'
+];
 
-	if(empty($format)) $format='d M Y';
+$helper_exists=FALSE;
 
-	if(empty($date)) return $default;
-	return date($format, strtotime($date));
+foreach($helpers as $helper){
 
-}
-
-function crud_log($module_type, $summary, $action_type, $module_id, $login_record){
-
-	\App\Models\CrudOperation::create([
-		'module_type'=>$module_type,
-		'summary'=>$summary,
-		'action_type'=>$action_type,
-		'module_id'=>$module_id,
-		'login_record'=>$login_record
-	]);
+	$helper_exists=function_exists($helper);
+	if($helper_exists) break;
 
 }
 
-function cn($object, $string, $if_false="N/A"){
+if($helper_exists) die("Defined helper function {$helper} already exists.");
+else{
+
+	function dDate($date=NULL, $format='d M Y', $default='N/A'){
+
+		if(empty($format)) $format='d M Y';
+	
+		if(empty($date)) return $default;
+		return date($format, strtotime($date));
+	
+	}
+
+	function crud_log($module_type, $summary, $action_type, $module_id, $login_record){
+
+		\App\Models\CrudOperation::create([
+			'module_type'=>$module_type,
+			'summary'=>$summary,
+			'action_type'=>$action_type,
+			'module_id'=>$module_id,
+			'login_record'=>$login_record
+		]);
+	
+	}
+
+	function cn($object, $string, $if_false="N/A"){
 
     $properties=explode('.', $string);
 
@@ -37,21 +59,65 @@ function cn($object, $string, $if_false="N/A"){
     if(empty($object)) return $if_false;
     return $object;
 
-}
+	}
 
-function no_img($url='static/img/no_img_v2.png'){
-	return asset($url);
-}
+	function no_img($url='static/img/no_img_v2.png'){
+		return asset($url);
+	}
 
-function model($name){
+	function model($name){
 
-	return "\\App\\Models\\{$name}";
+		return "\\App\\Models\\{$name}";
+	
+	}
 
-}
+	function default_avatar($path="static/img/default_avatar.png"){
 
-function default_avatar($path="static/img/default_avatar.png"){
+		return asset($path);
+	
+	}
 
-	return asset($path);
+	function get_commission($intake_id, $agent_id){
+
+		$intake=model('UniversityIntake')::find($intake_id);
+		$agent=model('AgentCompany')::find($agent_id);
+
+		if(empty($intake) || empty($agent)){
+			return 0.00;
+		}
+
+		$comm_config=model('UniCommissionConfig')::where([
+			'intake_id'=>$intake->id,
+			'active'=>1
+		])->first();
+
+		if(empty($comm_config)) return 0.00;
+
+		info($comm_config);
+
+		$comm_type_id=$comm_config->comm_type_id;
+		$sub_comm_type_id=$comm_config->sub_comm_type_id;
+		$parsed_cd=$comm_config->parsed_comm_configs;
+
+		if($comm_type_id==1){ //Flat Commission
+
+			if(empty($sub_comm_type_id)){
+				return cn($parsed_cd, 'flat_percentage', 0.00);
+			}elseif($sub_comm_type_id==6){
+				return 0.00;
+			}elseif($sub_comm_type_id==7){
+				return 0.00;
+			}elseif($sub_comm_type_id==8){
+				return 0.00;
+			}
+
+		}elseif($comm_type_id==4){ //Incremental Commission
+
+		}elseif($comm_type_id==5){ //Incremental Commission
+
+		}
+	
+	}
 
 }
 
@@ -881,3 +947,4 @@ function get_statuses($group_code){
 	})->orderBy('serial')->get();
 
 }
+

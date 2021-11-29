@@ -61,7 +61,7 @@
         </div>
       </div><!--End of info row-->
 
-      <div class="lw-comm-details" v-if="active_comm.parsed_comm_configs.level_wise_comm">
+      <div class="lw-comm-details" v-if="[4, 5].includes(active_comm.comm_type_id) && active_comm.parsed_comm_configs.level_wise_comm">
 
           <div class="form-row mt-2" v-for="(lw_detail, lw_index) in active_comm.parsed_comm_configs.level_wise_details" :key="lw_index">
             <div class="col">
@@ -107,7 +107,7 @@
 
       </div> <!--End of lw-comm-details-->
 
-      <div class="form-row mt-2" v-else>
+      <div class="form-row mt-2" v-if="[4, 5].includes(active_comm.comm_type_id) && ! active_comm.parsed_comm_configs.level_wise_comm">
         <div class="col">
           <table class="table table-sm table-bordered">
             <thead>
