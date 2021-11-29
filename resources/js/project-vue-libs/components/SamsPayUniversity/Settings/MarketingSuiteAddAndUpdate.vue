@@ -102,7 +102,7 @@
                                                             <label for="agent_company_ids">Recipients <span class="text-danger">*</span></label>
                                                             <div class="d-flex">
                                                                 <treeselect multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
-                                                                <b-form-checkbox
+                                                                <!-- <b-form-checkbox
                                                                     v-if="agentCompanyList.length"
                                                                     class="ml-1"
                                                                     id="checkbox-1"
@@ -110,14 +110,14 @@
                                                                     @change="treeSelectAllAgentCompany()"
                                                                     >
                                                                     All
-                                                                    </b-form-checkbox>
+                                                                    </b-form-checkbox> -->
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="form-row">
                                                     <div class="col-12 text-right">
-                                                        <button class="btn btn-primary" @click="setActive('two')">Next</button>
+                                                        <button class="btn btn-outline-primary btn-sm" @click="setActive('two')">Next</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -143,8 +143,8 @@
                                                         <div class="form-row">
                                                             <div class="col-12">
                                                                 <div class="form-group">
-                                                                    <label for="title">Title <span class="text-danger"></span></label>
-                                                                    <input type="text" v-model="row.title" class="form-control" id="title" placeholder="Enter title">
+                                                                    <label for="title">Header <span class="text-danger"></span></label>
+                                                                    <input type="text" v-model="row.title" class="form-control" id="title" placeholder="Enter header">
                                                                 </div>
                                                             </div>
                                                             <div class="col-12">
@@ -203,12 +203,12 @@
                                         <div class="form-row">
                                             <div class="col-12">
                                                 <div class="card">
-                                                    <div class="card-body">
+                                                    <div class="card-body p-50">
                                                         <div class="form-row">
                                                             <div class="col-12 text-right">
                                                                 <!-- <i class="fa fa-plus-circle text-info fs-30 cursor-pointer mr-1" @click="add_suite_email_seciton_form_row()" aria-hidden="true"></i> -->
-                                                                <button class="btn btn-primary mr-1" @click="setActive('one')">Previous</button>
-                                                                <button class="btn btn-primary" @click="setActivePreview('three')">Next</button>
+                                                                <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('one')">Previous</button>
+                                                                <button class="btn btn-outline-primary btn-sm" @click="setActivePreview('three')">Next</button>
                                                                 <!-- <button type="button" class="btn btn-outline-success btn-sm mr-1" @click.prevent="updateFormData()" v-if="suiteId">Update</button>
                                                                 <button type="button" class="btn btn-outline-warning btn-sm mr-1" @click.prevent="draftFormData()" v-else>Save as draft</button>
                                                                 <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_invitation_email()">Send Mail</button> -->
@@ -225,7 +225,37 @@
                             <div id="email_preview_section" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
                                 <div class="row wait_me_form justify-content-center">
                                     <div class="col-sm-6">
-                                        <div class="form-row mb-1" v-for="(row, index) in form.suite_email_sections" :key="index">
+
+                                        <div class="form-row">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-body p-50">
+                                                        <div class="form-row">
+                                                            <div class="col-3">
+                                                                <h5 class="mt-25 mb-0">Email Preview</h5>
+                                                            </div>
+                                                            <div class="col text-right">
+                                                                <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('two')">Previous</button>
+                                                                <button type="button" class="btn btn-outline-success btn-sm mr-50" @click.prevent="updateFormData()" v-if="suiteId">
+                                                                    <i class="fa fa-floppy-o" aria-hidden="true"></i>
+                                                                    Update
+                                                                </button>
+                                                                <button type="button" class="btn btn-outline-warning btn-sm mr-50" @click.prevent="draftFormData()" v-else>
+                                                                    <i class="fa fa-floppy-o" aria-hidden="true"></i>
+                                                                    Save as draft
+                                                                </button>
+                                                                <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_mail_to_suite_agent_companies()">
+                                                                    <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                                                                    Send Mail
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row mb-1 mt-1" v-for="(row, index) in form.suite_email_sections" :key="index">
                                             <div class="col-12">
                                                 <div class="card">
                                                     <div class="card-body wait_me_insert_form">
@@ -247,25 +277,6 @@
                                             <div class="col-12">
                                                 <div class="text-center mt-1">
                                                     <p v-html="row.footer_text"></p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-row">
-                                            <div class="col-12">
-                                                <div class="card">
-                                                    <div class="card-body">
-                                                        <div class="form-row">
-                                                            <div class="col-6">
-                                                                <span>Email Body Section</span>
-                                                            </div>
-                                                            <div class="col-6 text-right">
-                                                                <button class="btn btn-primary mr-1" @click="setActive('two')">Previous</button>
-                                                                <button type="button" class="btn btn-outline-success btn-sm mr-1" @click.prevent="updateFormData()" v-if="suiteId">Update</button>
-                                                                <button type="button" class="btn btn-outline-warning btn-sm mr-1" @click.prevent="draftFormData()" v-else>Save as draft</button>
-                                                                <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_mail_to_suite_agent_companies()">Send Mail</button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -300,7 +311,7 @@ import feather from 'feather-icons';
 import { VueEditor } from "vue2-editor";
 import Treeselect from '@riophae/vue-treeselect';
 // import { BFormCheckbox, BFormFile } from 'bootstrap-vue'
-import { BFormCheckbox } from 'bootstrap-vue'
+//import { BFormCheckbox } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
 // import { EditIcon } from 'vue-feather-icons'
 
@@ -310,7 +321,7 @@ export default{
         MainLayout,
         VueEditor,
         Treeselect,
-        BFormCheckbox,
+        //BFormCheckbox,
         // BFormFile
         // EditIcon,
     },
