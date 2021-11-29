@@ -61,6 +61,7 @@
                                 <th>Analytics</th>
                                 <th width="10%" class="text-center">Recipients</th>
                                 <th width="15%" class="text-center">Last updated on</th>
+                                <th>Status</th>
                                 <th width="10%" class="text-center">Delivered on</th>
                                 <th width="20%" class="text-center">Action</th>
                             </tr>
@@ -82,6 +83,9 @@
 
                                     <!-- <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
                                 </td>
+                                <td>
+                                    <span v-if="!item.sent_at && item.draft_at" class="badge badge-pill badge-light-warning">Draft</span>
+                                </td>
                                 <td class="text-center">
                                     <div v-if="item.sent_at">
                                         <span v-html="dDate(item.sent_at)"></span><br>
@@ -89,6 +93,11 @@
                                     </div>
                                 </td>
                                 <td class="text-center">
+
+                                    <button @click="send_mail_to_suite_agent_companies(item)" v-tooltip="'Send Mail'" class="btn btn-outline-success btn-sm"  style="margin-right: 5px;">
+                                        Send
+                                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                                    </button>
 
                                     <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
                                         <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
@@ -100,10 +109,6 @@
 
                                     <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
-                                    </button>
-
-                                    <button @click="send_mail_to_suite_agent_companies(item)" v-tooltip="'Send Mail'" class="btn btn-outline-success btn-sm"  style="margin-right: 5px;">
-                                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
                                     </button>
 
                                     <button v-tooltip="'Log History'" class="btn btn-outline-info btn-sm">

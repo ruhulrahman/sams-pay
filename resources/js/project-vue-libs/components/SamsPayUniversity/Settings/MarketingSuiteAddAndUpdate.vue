@@ -30,7 +30,7 @@
                                 <button type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Email Campaign</span>
+                                        <span class="bs-stepper-title">Target Audience</span>
                                     </span>
                                 </button>
                             </div>
@@ -41,7 +41,7 @@
                                 <button type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Email Section</span>
+                                        <span class="bs-stepper-title">Design Template</span>
                                     </span>
                                 </button>
                             </div>
@@ -52,7 +52,7 @@
                                 <button type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Email Preview</span>
+                                        <span class="bs-stepper-title">Preview &amp; Send</span>
                                     </span>
                                 </button>
                             </div>
