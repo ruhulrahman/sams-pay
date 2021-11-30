@@ -149,7 +149,7 @@
                         <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
                         <small @click="getStatusWiseListData('tagged')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
                         <small @click="getStatusWiseListData('not_tagged')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Not Tagged - ' + agentListStudentCount.total_student_not_tagged"></small>
-                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-6 mb-1 text-right float-right">
                         <!-- <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a> -->

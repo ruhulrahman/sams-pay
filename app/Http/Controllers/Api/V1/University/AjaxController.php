@@ -1246,7 +1246,7 @@ class AjaxController extends Controller{
 
 			if ($req->status == 'course_name') {
 				$qb->orderBy(
-					'course_level_id', 'ASC'
+					'subject', 'ASC'
 				);
 			}
 
@@ -1258,7 +1258,7 @@ class AjaxController extends Controller{
 
 			if ($req->status == 'course_name_desc') {
 				$qb->orderBy(
-					'course_level_id', 'DESC'
+					'subject', 'DESC'
 				);
 			}
 
@@ -1430,7 +1430,7 @@ class AjaxController extends Controller{
 	
 				if ($req->status == 'course_name') {
 					$qb->orderBy(
-						'course_level_id', 'ASC'
+						'subject', 'ASC'
 					);
 				}
 	
@@ -1442,7 +1442,7 @@ class AjaxController extends Controller{
 	
 				if ($req->status == 'course_name_desc') {
 					$qb->orderBy(
-						'course_level_id', 'DESC'
+						'subject', 'DESC'
 					);
 				}
 
@@ -1621,7 +1621,7 @@ class AjaxController extends Controller{
 	
 				if ($req->status == 'course_name') {
 					$qb->orderBy(
-						'course_level_id', 'ASC'
+						'subject', 'ASC'
 					);
 				}
 	
@@ -1633,7 +1633,7 @@ class AjaxController extends Controller{
 	
 				if ($req->status == 'course_name_desc') {
 					$qb->orderBy(
-						'course_level_id', 'DESC'
+						'subject', 'DESC'
 					);
 				}
 
@@ -2778,7 +2778,13 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_marketing_suite_list_data"){
 
-			$query = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'created_by')->orderBy('id', 'desc');
+			$query = model('MarketingSuiteEmail')::with(
+				'receivers',
+				'receivers.agent_company',
+				'email_sectoins',
+				'created_by',
+				'created_by.university',
+			)->orderBy('id', 'desc');
 
 			$marketingSuiteEmailList = $query->paginate($default_per_page);
 

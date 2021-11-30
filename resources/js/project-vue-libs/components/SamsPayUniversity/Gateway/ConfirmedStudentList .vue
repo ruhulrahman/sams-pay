@@ -113,7 +113,7 @@
                 <div class="form-row" style="margin-top: 15px;">
                     <div class="col-md-5 pl-2">
                         <!-- <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small> -->
-                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-7">
                         <div class="d-flex align-items-center float-right  mb-1">

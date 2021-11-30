@@ -5,7 +5,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\Agent\AgentStudentExport;
 use App\Exports\University\IntakeWiseAgentExport;
 use App\Exports\University\InternationalOfficeStudentExport;
-
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DownloadController extends Controller{
@@ -81,11 +81,16 @@ class DownloadController extends Controller{
                 abort(404);
             }
 
-
             $intake=model('UniversityIntake')::where([
 				'id'=>$args[0],
 				'uni_id'=>$args[1]
 			])->first();
+
+			$searchingData = new \stdClass;
+			$searchingData->agent_code = $req->agent_code;
+			$searchingData->agent_name = $req->agent_name;
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->list_id = $req->list_id;
 
 	        /*Pagination insilization code*/
 
@@ -99,6 +104,101 @@ class DownloadController extends Controller{
 				$agent_company_ids = model('AgentCompany')::where('agent_code', $req->agent_code)->pluck('id');
 
 				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+			
+			if ($req->list_id) {
+				$qb->where('list_code', $req->list_id);
+			}
+			
+			if ($req->agent_name) {
+				$agent_company_ids = model('AgentCompany')::where('name', 'like', '%'.$req->agent_name.'%')->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+			
+			if ($req->region_id) {
+				
+				$region = model('Region')::find($req->region_id);
+				$searchingData->region = $region->title;
+
+				$countryIds = model('RegionsCountry')::where([
+					'region_id' => $req->region_id,
+					'uni_id' => $intake->uni_id,
+				])->pluck('country_id');
+
+				if ($countryIds) {
+					$agentCompanyIds = model('AgentCompany')::whereIn('country_id', $countryIds)->pluck('id');
+					if ($agentCompanyIds) {
+						$qb->whereIn('agent_company_id', $agentCompanyIds);
+					} else {
+						$qb->where('id', NULL);
+					}
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->country_id) {
+
+				$country = model('Country')::find($req->country_id);
+				$searchingData->country = $country->name;
+
+				$agentCompanyIds = model('AgentCompany')::where('country_id', $req->country_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->account_manager_id) {
+
+				$acc_manager = model('AgentAccountManager')::find($req->account_manager_id);
+				$searchingData->acc_manager = $acc_manager->given_name. ' ' .$acc_manager->family_name;
+
+				$agentCompanyIds = model('AgentCompany')::where('account_manager_id', $req->account_manager_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->uni_ref_no) {
+				$agentStudentListIds = model('AgentStudent')::where('uni_ref_no', $req->uni_ref_no)->pluck('list_id');
+				if ($agentStudentListIds) {
+					$qb->whereIn('id', $agentStudentListIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->status == 'io_status') {
+				$qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->status == 'fo_status') {
+				$qb->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->status == 'cl_status') {
+				$qb->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->status == 'in_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('cl_status');
+			}
+			
+			if ($req->status == 'ir_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status');
+			}
+			
+			if ($req->status == 'ip_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status');
+			}
+			
+			if ($req->status == 'pd_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
 			}
 
 	        $qbd=$qb->get();
@@ -128,6 +228,8 @@ class DownloadController extends Controller{
 				
 	        	$verifiedStudentsCount=$verifiedStudents->count();
 
+				$auth_user = model('User')::find($req->auth_id);
+
 	        	/* if(empty($students)){
 	        		$students=[];
 	        	} */
@@ -151,11 +253,13 @@ class DownloadController extends Controller{
 				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
 				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
+				$tmp['generated_at'] = date("d-m-Y H:i:s");
+				$tmp['generated_by'] = $auth_user ? $auth_user->name : '';
 	            array_push($result, $tmp);
 
 	        }
 
-            return Excel::download(new IntakeWiseAgentExport($result), 'agents.xlsx');
+            return Excel::download(new IntakeWiseAgentExport($result, date("d M Y H:i:s a"), $auth_user->name, $searchingData), 'intake_wise_agents-'.date("d-m-Y-H:i:s").'.xlsx');
 
         }elseif($name =="international_office_student_list"){
             if(empty($args[0]) && empty($args[1])){

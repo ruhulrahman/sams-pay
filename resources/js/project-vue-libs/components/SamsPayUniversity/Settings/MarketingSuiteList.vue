@@ -56,18 +56,21 @@
                 <span class="text-uclan">Sample View</span>
             </template>
             <div class="form-row  justify-content-center mb-1 mt-1" v-for="(row, index) in emailSectionList" :key="index">
-                <div class="col-10">
+                <div class="col-9">
                     <div class="card">
-                        <div class="card-body wait_me_insert_form">
+                        <div class="card-body wait_me_insert_form sameple_content">
                             <div class="form-row">
                                 <div class="col-12">
-                                    <h3 class="text-center" v-html="row.title"></h3>
+                                    <div v-if="createdByItem" class="text-center mb-2">
+                                        <img :src="createdByItem.university.logo_url" width="150px" alt="logo">
+                                    </div>
+                                    <h3 class="text-center title" v-html="row.title"></h3>
                                     <div v-if="row.image_url">
                                         <img :src="row.image_url" width="100%" alt="">
                                     </div>
-                                    <p class="mt-1" v-html="row.body_text"></p>
+                                    <p class="mt-1 body_text" v-html="row.body_text"></p>
                                     <div class="text-center" v-if="row.btn">
-                                        <a :href="row.url" target="_blank" class="btn btn-outline-primary" v-html="row.btn"></a>
+                                        <a :href="row.url" target="_blank" class="btn btn-outline-primary button" v-html="row.btn"></a>
                                     </div>
                                 </div>
                             </div>
@@ -76,7 +79,11 @@
                 </div>
                 <div class="col-12">
                     <div class="text-center mt-1">
-                        <p v-html="row.footer_text"></p>
+                        <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at  because it is officially registered  with the University Finance office</p>
+                        <p class="footer_text" v-html="row.footer_text"></p>
+                        <div v-if="createdByItem" class="text-center mt-2 mb-5">
+                            <img :src="createdByItem.university.logo_url" width="150px" alt="logo">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -231,6 +238,7 @@ export default{
         },
         showEmailTemplateSampleModal: function (item) {
             this.emailSectionList = item.email_sectoins
+            this.createdByItem = item.created_by
             this.$refs.email_template_sample_modal.show()
         },
         async searchData () {
@@ -397,5 +405,42 @@ export default{
     border: 1px solid #eee;
     border-radius: 5px;
     padding: 3px;
+}
+.sameple_content {
+
+}
+.sameple_content .title {
+    padding: 30px;
+    background: #F0F0FB;
+    color: #000;
+    margin: 0;
+    font-size: 16px;
+}
+.sameple_content .body_text {
+    margin-bottom: 60px;
+}
+.sameple_content .button {
+    display:inline-block;
+    background:#ffffff;
+    color:#047eaf;
+    font-family:Ubuntu, Helvetica, Arial, sans-serif;
+    font-size:22px;
+    font-weight:normal;
+    line-height:120%;
+    margin:0;
+    text-decoration:none;
+    text-transform:none;
+    padding:10px 25px;
+    border-radius:25px;
+}
+.sameple_content .footer_text {
+    font-family:Ubuntu, Helvetica, Arial, sans-serif;
+    line-height:20px;
+    text-align:center;
+    color:#999;
+    font-family:'open sans',
+    sans-serif;
+    font-size:11px;
+    font-weight:bold;
 }
 </style>
