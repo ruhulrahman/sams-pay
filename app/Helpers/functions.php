@@ -7,6 +7,50 @@ $helpers=[
 	'no_img',
 	'model',
 	'default_avatar',
+	'agent_avatar',
+	'nf',
+	'flag_url',
+	'die_log',
+	'fDate',
+	'upload_media',
+	'delete_media',
+	'media_url',
+	'months',
+	'active',
+	'auth_user',
+	'auth_company',
+	'convert_title_case',
+	'sorten_string',
+	'upload_aws_media',
+	'delete_aws_media',
+	'aws_media_url',
+	'named_aws_media',
+	'download_aws_media',
+	'update_aws_media',
+	'gen_agent_code',
+	'gen_student_code',
+	'gen_agent_student_list_code',
+	'act_log',
+	'validate_ajax',
+	'name_initials',
+	'get_status',
+	'act_logs',
+	'postmark_tsn_email',
+	'get_statuses',
+	'diff_in_days',
+	'public_file_exists',
+	'ltz_carbon',
+	'local_tz',
+	'utc_to_local',
+	'countries_timezone',
+	'get_country_from_timezone',
+	'convert_tz',
+	'res_msg',
+	'aws_media_exists',
+	'media_exists',
+	'tmp_aws_media',
+	'laravel_paginate_array',
+	'phone_with_code',
 	'get_commission'
 ];
 
@@ -77,314 +121,267 @@ else{
 	
 	}
 
-	function get_commission($intake_id, $agent_id){
+	function agent_avatar(\App\Models\Agent $agent){
 
-		$intake=model('UniversityIntake')::find($intake_id);
-		$agent=model('AgentCompany')::find($agent_id);
-
-		if(empty($intake) || empty($agent)){
-			return 0.00;
+		if(cn($agent, 'agent_info.profile_picture', FALSE)){
+	
+			$file=strtolower($agent->agent_info->profile_picture);
+	
+			return public_file_exists("uploads/files/profile/{$file}", default_avatar());
+	
 		}
-
-		$comm_config=model('UniCommissionConfig')::where([
-			'intake_id'=>$intake->id,
-			'active'=>1
-		])->first();
-
-		if(empty($comm_config)) return 0.00;
-
-		info($comm_config);
-
-		$comm_type_id=$comm_config->comm_type_id;
-		$sub_comm_type_id=$comm_config->sub_comm_type_id;
-		$parsed_cd=$comm_config->parsed_comm_configs;
-
-		if($comm_type_id==1){ //Flat Commission
-
-			if(empty($sub_comm_type_id)){
-				return cn($parsed_cd, 'flat_percentage', 0.00);
-			}elseif($sub_comm_type_id==6){
-				return 0.00;
-			}elseif($sub_comm_type_id==7){
-				return 0.00;
-			}elseif($sub_comm_type_id==8){
-				return 0.00;
+	
+		return default_avatar();
+	
+	}
+	
+	function nf($value, $decimal=2){
+			if(empty($value)) $value=0.00;
+			return number_format($value, $decimal);
+	}
+	
+	function flag_url($code, $size='1x1'){
+		//alt size 4x3
+		return asset("static/flags/{$size}/".strtolower($code).".svg");
+	}
+	
+	function die_log($value){
+		die(\Log::info($value));
+	}
+	
+	function fDate($date, $format='d-m-Y'){
+		if(empty($date)) return '';
+		return \Carbon\Carbon::parse($date)->format($format);
+	}
+	
+	function upload_media(\Illuminate\Http\UploadedFile $file, $args=[]){
+	
+		$attr=[
+			'model'=>NULL,
+			'model_id'=>NULL
+		];
+	
+		$attr=array_merge($attr, $args);
+		$media=\App\Models\Media::create($attr);
+		$media->original_name=$file->getClientOriginalName();
+		$media->extension=$file->getClientOriginalExtension();
+		$media->type=$file->getMimeType();
+		$media->size=$file->getSize();
+	
+		do{
+				$filename=uniqid($media->id).'.'.$media->extension;
+		}while(\Storage::disk('media')->exists($filename));
+	
+		$media->file=$filename;
+		$media->save();
+	
+		$file->storeAs(NULL, $media->file, 'media');
+	
+		//\Storage::disk('media')->put($media->file, $file->getRealPath());
+	
+		return $media;
+	
+	}
+	
+	function delete_media($id_or_file){
+	
+		$media=NULL;
+	
+		if(is_int($id_or_file)){
+	
+			$media=\App\Models\Media::find($id_or_file);
+	
+		}elseif(is_string($id_or_file)){
+	
+			$media=\App\Models\Media::Where('file', $id_or_file)->first();
+	
+		}
+	
+		if(empty($media)) return FALSE;
+	
+		if(\Storage::disk('media')->exists($media->file)){
+	
+			\Storage::disk('media')->delete($media->file);
+	
+		}
+	
+		if($media->delete()) return TRUE;
+		return FALSE;
+	
+	}
+	
+	function media_url($id_or_file){
+	
+		$media=NULL;
+	
+		if(is_int($id_or_file)){
+	
+			$media=\App\Models\Media::find($id_or_file);
+	
+		}elseif(is_string($id_or_file)){
+	
+			$media=\App\Models\Media::Where('file', $id_or_file)->first();
+	
+		}
+	
+		if(empty($media)) return FALSE;
+		return asset("media/{$media->file}");
+	
+	}
+	
+	function months($month_format='F'){
+	
+			$months=[];
+	
+			for($i=1; $i<=12; $i++){
+					$months[$i] = date($month_format, mktime(0, 0, 0, $i, 1));
 			}
-
-		}elseif($comm_type_id==4){ //Incremental Commission
-
-		}elseif($comm_type_id==5){ //Incremental Commission
-
-		}
+	
+			return $months;
 	
 	}
 
-}
+	function active($url, $active_class="active", $inactive_class = false){
 
-function agent_avatar(\App\Models\Agent $agent){
-
-	if(cn($agent, 'agent_info.profile_picture', FALSE)){
-
-		$file=strtolower($agent->agent_info->profile_picture);
-
-		return public_file_exists("uploads/files/profile/{$file}", default_avatar());
-
+		$current_url=url()->current();
+	
+		if(is_string($url) && $current_url==$url){
+	
+			return $active_class;
+	
+		}elseif(is_array($url) && in_array($current_url, $url)){
+	
+			return $active_class;
+	
+		}elseif ($inactive_class) {
+	
+			return $inactive_class;
+			
+		}
+	
 	}
-
-	return default_avatar();
-
-}
-
-function nf($value, $decimal=2){
-    if(empty($value)) $value=0.00;
-    return number_format($value, $decimal);
-}
-
-function flag_url($code, $size='1x1'){
-	//alt size 4x3
-	return asset("static/flags/{$size}/".strtolower($code).".svg");
-}
-
-function die_log($value){
-	die(\Log::info($value));
-}
-
-function fDate($date, $format='d-m-Y'){
-	if(empty($date)) return '';
-	return \Carbon\Carbon::parse($date)->format($format);
-}
-
-function upload_media(\Illuminate\Http\UploadedFile $file, $args=[]){
-
-	$attr=[
-		'model'=>NULL,
-		'model_id'=>NULL
-	];
-
-	$attr=array_merge($attr, $args);
-	$media=\App\Models\Media::create($attr);
-	$media->original_name=$file->getClientOriginalName();
-	$media->extension=$file->getClientOriginalExtension();
-	$media->type=$file->getMimeType();
-	$media->size=$file->getSize();
-
-	do{
-    	$filename=uniqid($media->id).'.'.$media->extension;
-	}while(\Storage::disk('media')->exists($filename));
-
-	$media->file=$filename;
-	$media->save();
-
-	$file->storeAs(NULL, $media->file, 'media');
-
-	//\Storage::disk('media')->put($media->file, $file->getRealPath());
-
-	return $media;
-
-}
-
-function delete_media($id_or_file){
-
-	$media=NULL;
-
-	if(is_int($id_or_file)){
-
-		$media=\App\Models\Media::find($id_or_file);
-
-	}elseif(is_string($id_or_file)){
-
-		$media=\App\Models\Media::Where('file', $id_or_file)->first();
-
+	
+	function auth_user($guard='agent'){
+		return \Auth::guard($guard)->user();
 	}
-
-	if(empty($media)) return FALSE;
-
-	if(\Storage::disk('media')->exists($media->file)){
-
-		\Storage::disk('media')->delete($media->file);
-
+	
+	function auth_company(){
+	
+		$agent=\Auth::guard('agent')->user();
+	
+		if($agent){
+			return \App\Models\Company::find($agent->company_id);
+		}
+	
+		return NULL;
+	
+	} 
+	
+	function convert_title_case($str){
+		return ucwords(str_replace(['_', '-', ','], ' ', $str));
 	}
-
-	if($media->delete()) return TRUE;
-	return FALSE;
-
-}
-
-function media_url($id_or_file){
-
-	$media=NULL;
-
-	if(is_int($id_or_file)){
-
-		$media=\App\Models\Media::find($id_or_file);
-
-	}elseif(is_string($id_or_file)){
-
-		$media=\App\Models\Media::Where('file', $id_or_file)->first();
-
+	
+	function sorten_string($string, $length=20){
+	
+		if(strlen($string) > $length){
+	
+				return substr($string, 0, $length).'...';
+	
+		}else return $string;
+	
+	
 	}
-
-	if(empty($media)) return FALSE;
-	return asset("media/{$media->file}");
-
-}
-
-function months($month_format='F'){
-
-    $months=[];
-
-    for($i=1; $i<=12; $i++){
-        $months[$i] = date($month_format, mktime(0, 0, 0, $i, 1));
-    }
-
-    return $months;
-
-}
-
-function active($url, $active_class="active", $inactive_class = false){
-
-	$current_url=url()->current();
-
-	if(is_string($url) && $current_url==$url){
-
-		return $active_class;
-
-	}elseif(is_array($url) && in_array($current_url, $url)){
-
-		return $active_class;
-
-	}elseif ($inactive_class) {
-
-		return $inactive_class;
-		
+	
+	function upload_aws_media(
+		\Illuminate\Http\UploadedFile $file,
+		$args=[],
+		string $folder_path=NULL
+	){
+	
+		if(empty($folder_path)) $folder_path='aws_media';
+		else $folder_path=trim($folder_path, '/');
+	
+		$attr=[
+			'model'=>NULL,
+			'model_id'=>NULL,
+			'folder_path'=>$folder_path
+		];
+	
+		if($args) $attr=array_merge($attr, $args);
+	
+		$aws_media=\App\Models\AwsMedia::create($attr);
+		$aws_media->original_name=$file->getClientOriginalName();
+		$aws_media->extension=$file->getClientOriginalExtension();
+		$aws_media->type=$file->getMimeType();
+		$aws_media->size=$file->getSize();
+	
+		do{
+				$filename=uniqid($aws_media->id).'.'.$aws_media->extension;
+		}while(\Storage::disk('s3')->exists($folder_path.'/'.$filename));
+	
+		$aws_media->file=$filename;
+		$aws_media->save();
+	
+		$file->storeAs($folder_path, $filename, 's3');
+	
+		//\Storage::disk('media')->put($media->file, $file->getRealPath());
+	
+		return $aws_media;
+	
 	}
-
-}
-
-function auth_user($guard='agent'){
-	return \Auth::guard($guard)->user();
-}
-
-function auth_company(){
-
-	$agent=\Auth::guard('agent')->user();
-
-	if($agent){
-		return \App\Models\Company::find($agent->company_id);
+	
+	function delete_aws_media($id_or_file){
+	
+		$aws_media=NULL;
+	
+		if(is_int($id_or_file)){
+	
+			$aws_media=\App\Models\AwsMedia::find($id_or_file);
+	
+		}elseif(is_string($id_or_file)){
+	
+			$aws_media=\App\Models\AwsMedia::Where('file', $id_or_file)->first();
+	
+		}
+	
+		if(empty($aws_media)) return FALSE;
+	
+		if(empty($aws_media->folder_path)) $folder_path='aws_media';
+		else $folder_path=$aws_media->folder_path;
+	
+		if(\Storage::disk('s3')->exists($folder_path.'/'.$aws_media->file)){
+	
+			\Storage::disk('s3')->delete($folder_path.'/'.$aws_media->file);
+	
+		}
+	
+		if($aws_media->delete()) return TRUE;
+		return FALSE;
+	
 	}
-
-	return NULL;
-
-} 
-
-function convert_title_case($str){
-	return ucwords(str_replace(['_', '-', ','], ' ', $str));
-}
-
-function sorten_string($string, $length=20){
-
-	if(strlen($string) > $length){
-
-	    return substr($string, 0, $length).'...';
-
-	}else return $string;
-
-
-}
-
-function upload_aws_media(
-	\Illuminate\Http\UploadedFile $file,
-	$args=[],
-	string $folder_path=NULL
-){
-
-	if(empty($folder_path)) $folder_path='aws_media';
-	else $folder_path=trim($folder_path, '/');
-
-	$attr=[
-		'model'=>NULL,
-		'model_id'=>NULL,
-		'folder_path'=>$folder_path
-	];
-
-	if($args) $attr=array_merge($attr, $args);
-
-	$aws_media=\App\Models\AwsMedia::create($attr);
-	$aws_media->original_name=$file->getClientOriginalName();
-	$aws_media->extension=$file->getClientOriginalExtension();
-	$aws_media->type=$file->getMimeType();
-	$aws_media->size=$file->getSize();
-
-	do{
-    	$filename=uniqid($aws_media->id).'.'.$aws_media->extension;
-	}while(\Storage::disk('s3')->exists($folder_path.'/'.$filename));
-
-	$aws_media->file=$filename;
-	$aws_media->save();
-
-	$file->storeAs($folder_path, $filename, 's3');
-
-	//\Storage::disk('media')->put($media->file, $file->getRealPath());
-
-	return $aws_media;
-
-}
-
-function delete_aws_media($id_or_file){
-
-	$aws_media=NULL;
-
-	if(is_int($id_or_file)){
-
-		$aws_media=\App\Models\AwsMedia::find($id_or_file);
-
-	}elseif(is_string($id_or_file)){
-
-		$aws_media=\App\Models\AwsMedia::Where('file', $id_or_file)->first();
-
+	
+	function aws_media_url($id_or_file){
+	
+		$aws_media=NULL;
+	
+		if(is_int($id_or_file)){
+	
+			$aws_media=\App\Models\AwsMedia::find($id_or_file);
+	
+		}elseif(is_string($id_or_file)){
+	
+			$aws_media=\App\Models\AwsMedia::Where('file', $id_or_file)->first();
+	
+		}
+	
+		if(empty($aws_media)) return FALSE;
+	
+		if(empty($aws_media->folder_path)) $folder_path='aws_media';
+		else $folder_path=$aws_media->folder_path;
+	
+		return \Storage::disk('s3')->url($folder_path.'/'.$aws_media->file);
+	
 	}
-
-	if(empty($aws_media)) return FALSE;
-
-	if(empty($aws_media->folder_path)) $folder_path='aws_media';
-	else $folder_path=$aws_media->folder_path;
-
-	if(\Storage::disk('s3')->exists($folder_path.'/'.$aws_media->file)){
-
-		\Storage::disk('s3')->delete($folder_path.'/'.$aws_media->file);
-
-	}
-
-	if($aws_media->delete()) return TRUE;
-	return FALSE;
-
-}
-
-function aws_media_url($id_or_file){
-
-	$aws_media=NULL;
-
-	if(is_int($id_or_file)){
-
-		$aws_media=\App\Models\AwsMedia::find($id_or_file);
-
-	}elseif(is_string($id_or_file)){
-
-		$aws_media=\App\Models\AwsMedia::Where('file', $id_or_file)->first();
-
-	}
-
-	if(empty($aws_media)) return FALSE;
-
-	if(empty($aws_media->folder_path)) $folder_path='aws_media';
-	else $folder_path=$aws_media->folder_path;
-
-	return \Storage::disk('s3')->url($folder_path.'/'.$aws_media->file);
-
-}
-
-
-if(!function_exists('named_aws_media')){
 
 	function named_aws_media(\App\Models\AwsMedia $aws_media, $suffix=NULL){
 
@@ -405,85 +402,229 @@ if(!function_exists('named_aws_media')){
 
 	}
 
-}
+	function download_aws_media($aws_media_id, string $suffix=NULL){
 
-
-function download_aws_media($aws_media_id, string $suffix=NULL){
-
-	$aws_media=\App\Models\AwsMedia::find($aws_media_id);
-
-	if(empty($aws_media)) return abort(404);
-
-	$file_exists=\Storage::disk('s3')->exists($aws_media->folder_path.'/'.$aws_media->file);
-
-	if(!$file_exists) return abort(404);
-
-	/*$new_filename='download_'.uniqid();
-	$lead=$aws_media->lead;
-
-	if($lead){
-
-		$new_filename=str_slug("{$lead->given_name}_{$lead->family_name}_{$aws_media->document_type}", "_");
-
+		$aws_media=\App\Models\AwsMedia::find($aws_media_id);
+	
+		if(empty($aws_media)) return abort(404);
+	
+		$file_exists=\Storage::disk('s3')->exists($aws_media->folder_path.'/'.$aws_media->file);
+	
+		if(!$file_exists) return abort(404);
+	
+		/*$new_filename='download_'.uniqid();
+		$lead=$aws_media->lead;
+	
+		if($lead){
+	
+			$new_filename=str_slug("{$lead->given_name}_{$lead->family_name}_{$aws_media->document_type}", "_");
+	
+		}
+	
+		if($suffix){
+	
+			$new_filename.='_'.str_slug($suffix, '_').'.'.$aws_media->extension;
+	
+		}else $new_filename.='.'.$aws_media->extension;*/
+	
+		$new_filename=named_aws_media($aws_media, $suffix);
+	
+			$headers=[];
+	
+			return \Storage::disk('s3')->download(
+					$aws_media->folder_path.'/'.$aws_media->file,
+					$new_filename,
+					$headers
+			);
+	
+	}
+	
+	function update_aws_media(
+		$aws_media_id,
+		\Illuminate\Http\UploadedFile $new_file
+	){
+	
+		$aws_media=\App\Models\AwsMedia::find($aws_media_id);
+	
+		if(empty($aws_media)) return FALSE;
+	
+		if(empty($aws_media->folder_path)) $folder_path='aws_media';
+		else $folder_path=$aws_media->folder_path;
+	
+		$old_file=$folder_path.'/'.$aws_media->file;
+	
+		$aws_media->original_name=$new_file->getClientOriginalName();
+		$aws_media->extension=$new_file->getClientOriginalExtension();
+		$aws_media->type=$new_file->getMimeType();
+		$aws_media->size=$new_file->getSize();
+	
+		do{
+				$filename=uniqid($aws_media->id).'.'.$aws_media->extension;
+		}while(\Storage::disk('s3')->exists($folder_path.'/'.$filename));
+	
+		$aws_media->file=$filename;
+		$aws_media->save();
+	
+		$new_file->storeAs($folder_path, $filename, 's3');
+	
+		if(\Storage::disk('s3')->exists($old_file)){
+	
+			\Storage::disk('s3')->delete($old_file);
+	
+		}
+	
+		return $aws_media;
+	
 	}
 
-	if($suffix){
+	function gen_agent_code($uni_id, $agent_company_id){
 
-		$new_filename.='_'.str_slug($suffix, '_').'.'.$aws_media->extension;
-
-	}else $new_filename.='.'.$aws_media->extension;*/
-
-	$new_filename=named_aws_media($aws_media, $suffix);
-
-    $headers=[];
-
-    return \Storage::disk('s3')->download(
-        $aws_media->folder_path.'/'.$aws_media->file,
-        $new_filename,
-        $headers
-    );
-
-}
-
-function update_aws_media(
-	$aws_media_id,
-	\Illuminate\Http\UploadedFile $new_file
-){
-
-	$aws_media=\App\Models\AwsMedia::find($aws_media_id);
-
-	if(empty($aws_media)) return FALSE;
-
-	if(empty($aws_media->folder_path)) $folder_path='aws_media';
-	else $folder_path=$aws_media->folder_path;
-
-	$old_file=$folder_path.'/'.$aws_media->file;
-
-	$aws_media->original_name=$new_file->getClientOriginalName();
-	$aws_media->extension=$new_file->getClientOriginalExtension();
-	$aws_media->type=$new_file->getMimeType();
-	$aws_media->size=$new_file->getSize();
-
-	do{
-    	$filename=uniqid($aws_media->id).'.'.$aws_media->extension;
-	}while(\Storage::disk('s3')->exists($folder_path.'/'.$filename));
-
-	$aws_media->file=$filename;
-	$aws_media->save();
-
-	$new_file->storeAs($folder_path, $filename, 's3');
-
-	if(\Storage::disk('s3')->exists($old_file)){
-
-		\Storage::disk('s3')->delete($old_file);
-
+		$count_agent=\App\Models\AgentCompany::count();
+			return 'A'.$uni_id.$agent_company_id.str_pad(++$count_agent, 6, '0', STR_PAD_LEFT);
+			 
 	}
 
-	return $aws_media;
-
-}
-
-if(!function_exists('diff_in_days')){
+	function gen_student_code($agent_student_id){
+	
+			return 'S'.str_pad($agent_student_id, 6, '0', STR_PAD_LEFT);
+			 
+	}
+	
+	function gen_agent_student_list_code($agent_id, $intake_id){
+		$agent = model('AgentCompany')::find($agent_id);
+		$intake = model('UniversityIntake')::find($intake_id);
+		$intake_year_month = \Carbon\Carbon::parse($intake->month)->format('Ym');
+	
+		return strtolower($intake_year_month.$agent->agent_code);
+	}
+	
+	function act_log(Array $args){
+	
+		$log_code=\App\Models\Status::where([
+			'active'=>1,
+			'code'=>empty($args['code'])?NULL:$args['code']
+		])->first();
+	
+		return \App\Models\ActivityLog::create([
+			'model'=>empty($args['model'])?NULL:get_class($args['model']),
+			'model_id'=>empty($args['model'])?NULL:$args['model']->id,
+			'log_type_id'=>$log_code?$log_code->id:NULL,
+			'action'=>empty($args['action'])? 'General' : $args['action'],
+			'data'=>empty($args['data'])? NULL : json_encode($args['data']),
+			'subject'=>empty($args['subject'])?'Not Specified':$args['subject'],
+			'description'=>empty($args['desc'])?NULL:$args['desc'],
+			'creator_id'=>empty($args['user'])?NULL:$args['user']->id,
+			'value'=>empty($args['value'])?NULL:$args['value']
+		]);
+	
+	}
+	
+	function validate_ajax(array $rules, array $msg=[]){
+	
+		$validator=\Validator::make(request()->all(), $rules, $msg);
+	
+		if($validator->fails()){
+	
+			$errors=$validator->errors()->all();
+	
+			$result=[
+				'error'=>TRUE,
+				'msg'=>response(['msg'=>$errors[0]], 422)
+			];            
+	
+		}else{
+	
+			$result=[
+				'error'=>FALSE,
+				'msg'=>NULL
+			];
+	
+		}
+	
+		return (Object) $result;
+		
+	
+	}
+	
+	function name_initials($name){
+	
+			$nameParts=explode(' ', trim($name));
+			$firstName=array_shift($nameParts);
+			$lastName=array_pop($nameParts);
+		return strtoupper(mb_substr($firstName, 0, 1) . mb_substr($lastName, 0, 1));
+	
+	}
+	
+	function get_status($args){
+	
+		$qb=\App\Models\Status::where('active', 1);
+	
+		if(is_string($args)) $qb->where('code', $args);
+		elseif(is_int($args)) $qb->where('id', $args);
+		else return new \App\Models\Status;
+	
+		return $qb->first();
+	
+	}
+	
+	function act_logs(Object $model, $log_code=NULL){
+	
+		$qb=\App\Models\ActivityLog::where([
+			'model'=>get_class($model),
+			'model_id'=>$model->id
+		]);
+	
+		if($log_code){
+			$qb->where('log_type_id', get_status('act_log_bulk_as_verified')->id);
+		}
+	
+		return $qb;
+	
+	}
+	
+	function postmark_tsn_email($from, $to, $subject, $body){
+	
+		$postmark_api_token=config('postmark.api_token');
+	
+		if(empty($postmark_api_token)){
+	
+			throw new \Exception('Postmark api credential is missing.');
+		}else{
+			$postmark_client=new \App\Helpers\Postmark\PostmarkClient($postmark_api_token);
+		}
+	
+		try{
+	
+			$sendResult = $postmark_client->sendEmail(
+				$from, 
+				$to, 
+				$subject,
+				$body
+			);
+	
+			return (Object) [
+				'status'=>true, 
+				'message'=>$sendResult->MessageID, 
+			];
+	
+		}catch(\App\Helpers\Postmark\PostmarkException $ex){
+	
+			return (Object) [
+				'status'=>false, 
+				'message'=>$ex->message, 
+			];
+		}
+	}
+	
+	function get_statuses($group_code){
+	
+		return \App\Models\Status::where([
+			'active'=>1
+		])->whereHas('group', function($q)use($group_code){
+			$q->where('code', $group_code);
+		})->orderBy('serial')->get();
+	
+	}
 
 	function diff_in_days($sd, $ed){
 
@@ -498,10 +639,6 @@ if(!function_exists('diff_in_days')){
 
 	}
 
-}
-
-if(!function_exists('public_file_exists')){
-
 	function public_file_exists($path, $default_file="assets/img/placeholder_new.png"){
 
 		$path=ltrim($path, '/');
@@ -513,10 +650,6 @@ if(!function_exists('public_file_exists')){
 	    return NULL;
 
 	}
-
-}
-
-if(!function_exists('ltz_carbon')){
 
 	function ltz_carbon(\App\Models\Agent $agent=NULL){
 
@@ -535,10 +668,6 @@ if(!function_exists('ltz_carbon')){
 
 	}
 
-}
-
-if(!function_exists('local_tz')){
-
 	function local_tz(\App\Models\Agent $agent=NULL, $default='UTC'){
 
 		if(empty($agent)) $agent=\Auth::guard('agent')->user();		
@@ -551,10 +680,6 @@ if(!function_exists('local_tz')){
 
 	}
 
-}
-
-if(!function_exists('utc_to_local')){
-
 	function utc_to_local($tz, $time_str, $format='d M Y g:i A'){
 
 		return \Carbon\Carbon::parse(
@@ -562,10 +687,6 @@ if(!function_exists('utc_to_local')){
 		)->setTimezone($tz)->format($format);
 
 	}
-
-}
-
-if(!function_exists('countries_timezone')){
 
 	function countries_timezone($country_code, $first=TRUE){
 
@@ -583,10 +704,6 @@ if(!function_exists('countries_timezone')){
 		}else return $timezones;
 
 	}
-
-}
-
-if(!function_exists('get_country_from_timezone')){
 
 	function get_country_from_timezone($timezone, $args=NULL){
 
@@ -607,10 +724,6 @@ if(!function_exists('get_country_from_timezone')){
 
 	}
 
-}
-
-if(!function_exists('convert_tz')){
-
 	function convert_tz(
 		$from_tz='UTC', $to_tz, $time_str
 	){
@@ -621,17 +734,10 @@ if(!function_exists('convert_tz')){
 
 	}
 
-}
-
-if(!function_exists('res_msg')){
-
 	function res_msg(String $msg, Int $code=200, Array $data=NULL){
 
 		return response(['msg'=>$msg, 'data'=>$data], $code);
 	}
-}
-
-if(!function_exists('aws_media_exists')){
 
 	function aws_media_exists($media_id){
 
@@ -652,10 +758,6 @@ if(!function_exists('aws_media_exists')){
 
 	}
 
-}
-
-if(!function_exists('media_exists')){
-
 	function media_exists($media_id){
 
 		$media=\App\Models\Media::find($media_id);
@@ -670,11 +772,7 @@ if(!function_exists('media_exists')){
 
 	}
 
-}
-
-if(!function_exists('tmp_aws_media')){
-
-   function tmp_aws_media($aws_media){
+  function tmp_aws_media($aws_media){
 
    		if(is_int($aws_media)){
    			$aws_media=\App\Models\AwsMedia::find($aws_media);
@@ -697,11 +795,7 @@ if(!function_exists('tmp_aws_media')){
  
         return $url; 
 
-   }
-
-}
-
-if(!function_exists('laravel_paginate_array')){
+  }
 
 	function laravel_paginate_array($total, $per_page, $current_page=NULL, $array_data){
 
@@ -780,9 +874,6 @@ if(!function_exists('laravel_paginate_array')){
 	    ];
 
 	}
-}
-
-if(!function_exists('phone_code')){
 
 	function phone_with_code($country, $pn){
 
@@ -795,156 +886,50 @@ if(!function_exists('phone_code')){
 
 	}
 
-}
-function gen_agent_code($uni_id, $agent_company_id){
+	function get_commission(
+		\App\Models\UniversityIntake $intake,
+		\App\Models\AgentCompany $agent
+	){
 
-	$count_agent=\App\Models\AgentCompany::count();
-    return 'A'.$uni_id.$agent_company_id.str_pad(++$count_agent, 6, '0', STR_PAD_LEFT);
-     
-}
-function gen_student_code($agent_student_id){
+		$comm_config=model('UniCommissionConfig')::where([
+			'intake_id'=>$intake->id,
+			'active'=>1
+		])->first();
 
-    return 'S'.str_pad($agent_student_id, 6, '0', STR_PAD_LEFT);
-     
-}
+		if(empty($comm_config)) return 0.00;
 
-// function gen_agent_student_list_code($agent_id, $intake_id){
-// 	return 'ASL'.str_pad($agent_id, 3, '0', STR_PAD_LEFT).str_pad($intake_id, 3, '0', STR_PAD_LEFT);
-// }
+		$comm_type_id=$comm_config->comm_type_id;
+		$sub_comm_type_id=$comm_config->sub_comm_type_id;
+		$parsed_cd=$comm_config->parsed_comm_configs;
 
-function gen_agent_student_list_code($agent_id, $intake_id){
-	$agent = model('AgentCompany')::find($agent_id);
-	$intake = model('UniversityIntake')::find($intake_id);
-	$intake_year_month = \Carbon\Carbon::parse($intake->month)->format('Ym');
+		$agent_sub_comm_check=NULL;
 
-	return strtolower($intake_year_month.$agent->agent_code);
-}
+		if($sub_comm_type_id==6){ //region wise commission			
+				
+			$agent_sub_comm_check=\DB::table(
+				'regions_countries'
+			)->where([
+				'uni_id'=>$intake->uni_id,
+				'country_id'=>$agent->country_id
+			])->whereIn(
+				'region_id', $parsed_cd->region_ids
+			)->exists();
 
-function act_log(Array $args){
+		}elseif($sub_comm_type_id==7){ //country wise commission			
+			//return 0.00;
+		}elseif($sub_comm_type_id==8){ //agent wise commission
+			//return 0.00;
+		}
 
-	$log_code=\App\Models\Status::where([
-		'active'=>1,
-		'code'=>empty($args['code'])?NULL:$args['code']
-	])->first();
-
-	return \App\Models\ActivityLog::create([
-		'model'=>empty($args['model'])?NULL:get_class($args['model']),
-		'model_id'=>empty($args['model'])?NULL:$args['model']->id,
-		'log_type_id'=>$log_code?$log_code->id:NULL,
-		'action'=>empty($args['action'])? 'General' : $args['action'],
-		'data'=>empty($args['data'])? NULL : json_encode($args['data']),
-		'subject'=>empty($args['subject'])?'Not Specified':$args['subject'],
-		'description'=>empty($args['desc'])?NULL:$args['desc'],
-		'creator_id'=>empty($args['user'])?NULL:$args['user']->id,
-		'value'=>empty($args['value'])?NULL:$args['value']
-	]);
-
-}
-
-function validate_ajax(array $rules, array $msg=[]){
-
-	$validator=\Validator::make(request()->all(), $rules, $msg);
-
-	if($validator->fails()){
-
-		$errors=$validator->errors()->all();
-
-		$result=[
-			'error'=>TRUE,
-			'msg'=>response(['msg'=>$errors[0]], 422)
-		];            
-
-	}else{
-
-		$result=[
-			'error'=>FALSE,
-			'msg'=>NULL
-		];
-
-	}
-
-	return (Object) $result;
+		if($comm_type_id==1){ //Flat Commission
+			return 0.00;
+		}elseif($comm_type_id==4){ //Incremental Commission
+			return 0.00;
+		}elseif($comm_type_id==5){ //Incremental Commission
+			return 0.00;
+		}
 	
-
-}
-
-function name_initials($name){
-
-    $nameParts=explode(' ', trim($name));
-    $firstName=array_shift($nameParts);
-    $lastName=array_pop($nameParts);
-	return strtoupper(mb_substr($firstName, 0, 1) . mb_substr($lastName, 0, 1));
-
-}
-
-function get_status($args){
-
-	$qb=\App\Models\Status::where('active', 1);
-
-	if(is_string($args)) $qb->where('code', $args);
-	elseif(is_int($args)) $qb->where('id', $args);
-	else return new \App\Models\Status;
-
-	return $qb->first();
-
-}
-
-function act_logs(Object $model, $log_code=NULL){
-
-	$qb=\App\Models\ActivityLog::where([
-		'model'=>get_class($model),
-		'model_id'=>$model->id
-	]);
-
-	if($log_code){
-		$qb->where('log_type_id', get_status('act_log_bulk_as_verified')->id);
 	}
-
-	return $qb;
-
-}
-
-function postmark_tsn_email($from, $to, $subject, $body){
-
-	$postmark_api_token=config('postmark.api_token');
-
-	if(empty($postmark_api_token)){
-
-	  throw new \Exception('Postmark api credential is missing.');
-	}else{
-	  $postmark_client=new \App\Helpers\Postmark\PostmarkClient($postmark_api_token);
-	}
-
-	try{
-
-		$sendResult = $postmark_client->sendEmail(
-			$from, 
-			$to, 
-			$subject,
-			$body
-		);
-
-		return (Object) [
-			'status'=>true, 
-			'message'=>$sendResult->MessageID, 
-		];
-
-	}catch(\App\Helpers\Postmark\PostmarkException $ex){
-
-		return (Object) [
-			'status'=>false, 
-			'message'=>$ex->message, 
-		];
-	}
-}
-
-function get_statuses($group_code){
-
-	return \App\Models\Status::where([
-		'active'=>1
-	])->whereHas('group', function($q)use($group_code){
-		$q->where('code', $group_code);
-	})->orderBy('serial')->get();
 
 }
 
