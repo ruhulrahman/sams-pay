@@ -8,13 +8,24 @@ class HomeController extends Controller{
 
     public function __construct(){
 
-        $this->middleware('auth', ['except'=>['test_emails','index']]);
+        $this->middleware('auth', ['except'=>['test_emails','index', 'test']]);
 
     }
 
     public function index(){
 
         return view('home');
+
+    }
+
+    public function test(){
+        
+        $intake=model('UniversityIntake')::find(9);
+        $agent=model('AgentCompany')::find(58);
+
+        return res_msg('Agent commission percentage', 200, [
+            'percentage'=>get_commission($intake, $agent)
+        ]);
 
     }
 
