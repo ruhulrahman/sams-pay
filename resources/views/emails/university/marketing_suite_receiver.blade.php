@@ -130,7 +130,8 @@
                                                         <tr>
                                                             <td style="width:600px;">
 
-                                                                <img height="auto" src="{{ asset('static/img/uclan_email_banner.jpg') }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" />
+                                                                {{-- <img height="auto" src="{{ asset('static/img/uclan_email_banner.jpg') }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" /> --}}
+                                                                <img height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" />
 
                                                             </td>
                                                         </tr>
