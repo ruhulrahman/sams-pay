@@ -2896,6 +2896,14 @@ class AjaxController extends Controller{
 				'total_commission' => $total_commission
 			]);
 
+		} else if($name=="get_auth_university_info"){
+
+			$auth_university = model('University')::where('id', $auth_uni->id)->first();
+
+			return res_msg('Auth University Data', 200, [
+				'auth_university' => $auth_university
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -6709,8 +6717,8 @@ class AjaxController extends Controller{
 			$receivers = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id)->get();
 			$email_sections = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id)->get();
 
-			$mail_from='newsletter@samsglobal.co.uk';
-			$subject="Marketing Email Suite";
+			$mail_from = 'newsletter@samsglobal.co.uk';
+			$subject = $marketingSuiteEmail->subject;
 
 			foreach($receivers as $user){
 
