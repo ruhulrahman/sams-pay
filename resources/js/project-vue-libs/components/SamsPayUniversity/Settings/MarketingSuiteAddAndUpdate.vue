@@ -378,6 +378,7 @@ export default{
                 ["bold", "italic", "underline", "link"],
             ],
             editItem: {},
+            authUniversityInfo: {},
             listData: [],
             regionTreeSelectList: [],
             regionList: [],
@@ -428,6 +429,8 @@ export default{
         this.suiteId = this.hash_id(this.$route.params.id, false)[0]
         if (this.suiteId) {
             this.getMarketingSuiteDataById(this.suiteId)
+        } else {
+            this.getAuthUniversityData();
         }
     },
     watch: {
@@ -501,22 +504,33 @@ export default{
                 this.form.suite_email.agent_company_ids = []
             }
         },
-       suite_email_seciton_form_row: function () {
-            this.form.suite_email_sections = {
-                id: '',
-                suite_email_id: '',
+        add_suite_email_seciton_form_row: function () {
+            const sectionItem = {
                 title: '',
-                img_id: '',
+                body_text: '',
+                footer_text: this.authUniversityInfo.name + this.authUniversityInfo.address,
                 btn: '',
                 url: '',
-                body_text: '',
+                image_file: '',
+                image_url: '',
+                preview_photo: '',
+                img_id: '',
             }
-        },
-        add_suite_email_seciton_form_row: function () {
-            this.form.suite_email_sections.push(this.suite_email_seciton_form_row)
+            this.form.suite_email_sections.push(sectionItem)
         },
         remove_suite_email_seciton_form_row: function (index) {
             this.form.suite_email_sections.splice(index, 1);
+        },
+        getAuthUniversityData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_auth_university_info'));
+                this.authUniversityInfo = res.data.auth_university
+                this.form.suite_email_sections[0].footer_text = this.authUniversityInfo.name + this.authUniversityInfo.address
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
         },
         getRegionList: async function () {
             var ref=this;
@@ -664,7 +678,7 @@ export default{
             
             ref.form.suite_email_sections.forEach((item, index) => {
                 form_data.append('sections['+ index +'][id]', item.id);
-                form_data.append('sections['+ index +'][attachment]', item.image_file);
+                form_data.append('sections['+ index +'][attachment]', item.image_file ? item.image_file : '');
                 form_data.append('sections['+ index +'][title]', item.title);
                 form_data.append('sections['+ index +'][body_text]', item.body_text);
                 form_data.append('sections['+ index +'][footer_text]', item.footer_text);

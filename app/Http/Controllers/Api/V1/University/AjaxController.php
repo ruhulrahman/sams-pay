@@ -1191,7 +1191,7 @@ class AjaxController extends Controller{
 				)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $req->list_id,
-			])->latest();
+			]);
 
 			if ($req->country_id) {
 				$qb->where('country_id', $req->country_id);
@@ -1262,9 +1262,9 @@ class AjaxController extends Controller{
 				);
 			}
 
-			// $qb->orderBy(
-	        //     'id', 'DESC'
-	        // );
+			$qb->orderBy(
+				'id', 'DESC'
+			);
 
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1389,9 +1389,7 @@ class AjaxController extends Controller{
 					'agent_company_id' => $list_code_info->agent_company_id,
 					'list_id' => $list_code_info->id,
 					'io_status' => $io_status_completed->id
-				])->orderBy(
-					'id', 'DESC'
-				);
+				]);
 				
 				if ($req->country_id) {
 					$qb->where('country_id', $req->country_id);
@@ -1447,6 +1445,10 @@ class AjaxController extends Controller{
 						'course_level_id', 'DESC'
 					);
 				}
+
+				$qb->orderBy(
+					'id', 'DESC'
+				);
 
 				$total_row=(clone $qb)->count();
 				$qbd=$qb->skip($skip)->take($per_page)->get();
@@ -1578,9 +1580,7 @@ class AjaxController extends Controller{
 					'agent_company_id' => $list_code_info->agent_company_id,
 					'list_id' => $list_code_info->id,
 					'finance_office_status' => $fo_status_completed->id
-				])->orderBy(
-					'id', 'DESC'
-				);
+				]);
 
 				if ($req->country_id) {
 					$qb->where('country_id', $req->country_id);
@@ -1636,6 +1636,10 @@ class AjaxController extends Controller{
 						'course_level_id', 'DESC'
 					);
 				}
+
+				$qb->orderBy(
+					'id', 'DESC'
+				);
 	
 				$total_row=(clone $qb)->count();
 				$qbd=$qb->skip($skip)->take($per_page)->get();
@@ -2890,6 +2894,14 @@ class AjaxController extends Controller{
 
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
+			]);
+
+		} else if($name=="get_auth_university_info"){
+
+			$auth_university = model('University')::where('id', $auth_uni->id)->first();
+
+			return res_msg('Auth University Data', 200, [
+				'auth_university' => $auth_university
 			]);
 
 		}
@@ -6547,7 +6559,7 @@ class AjaxController extends Controller{
 				]);
 			}
 
-			return res_msg(`{$msEmail->subject} campaign data saved successfully!.`, 200, [
+			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
 				'data' => $msEmail
 			]);
 
@@ -6556,13 +6568,13 @@ class AjaxController extends Controller{
 			$section_validator = Validator::make($req->all(), [
 				// 'sections' => 'required|array',
 				// 'sections.*.title' => 'required',
-				// 'sections.*.image_file' => 'required',
+				// 'sections.*.attachment' => 'nullable|file',
 				'sections.*.body_text' => 'required',
 				// 'sections.*.btn' => 'required',
 				// 'sections.*.url' => 'required',
 			], [
 				// 'sections.*.title.required'=>'Please fill the Title filed.',
-				// 'sections.*.image_file.required'=>'Please upload email image.',
+				// 'sections.*.attachment.required'=>'Please upload email image.',
 				'sections.*.body_text.required'=>'Please fill the Email Body filed.',
 				// 'sections.*.btn.required'=>'Please fill the Button Text filed.',
 				// 'sections.*.url.required'=>'Please fill the Button Url filed.',
@@ -6588,12 +6600,13 @@ class AjaxController extends Controller{
 			// }
 
 			foreach($req->sections as $item) {
-				if ($item['id']) {
-					$section = model('MarketingSuiteEmailSection')::find($item['id']);
-
+				$section = model('MarketingSuiteEmailSection')::find($item['id']);
+				if ($section) {
 					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
 						$aws_media = upload_aws_media($item['attachment']);
-						$section->img_id = $aws_media->id;
+						if ($aws_media) {
+							$section->img_id = $aws_media->id;
+						}
 					}
 
 					$section->fill([
@@ -6604,9 +6617,10 @@ class AjaxController extends Controller{
 						'footer_text' => $item['footer_text'],
 						'updated_at' => now(),
 					]);
-					$section->save();
 
+					$section->save();
 				} else {
+					
 					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
 						$aws_media = upload_aws_media($item['attachment']);
 					}
@@ -6620,7 +6634,6 @@ class AjaxController extends Controller{
 						'footer_text' => $item['footer_text'],
 						'created_at' => now(),
 					]);
-
 				}
 			}
 
@@ -6704,8 +6717,8 @@ class AjaxController extends Controller{
 			$receivers = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id)->get();
 			$email_sections = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id)->get();
 
-			$mail_from='newsletter@samsglobal.co.uk';
-			$subject="Marketing Email Suite";
+			$mail_from = 'newsletter@samsglobal.co.uk';
+			$subject = $marketingSuiteEmail->subject;
 
 			foreach($receivers as $user){
 
