@@ -513,7 +513,18 @@ export default{
             }
         },
         add_suite_email_seciton_form_row: function () {
-            this.form.suite_email_sections.push(this.suite_email_seciton_form_row)
+            const sectionItem = {
+                title: '',
+                body_text: '',
+                footer_text: '',
+                btn: '',
+                url: '',
+                image_file: '',
+                image_url: '',
+                preview_photo: '',
+                img_id: '',
+            }
+            this.form.suite_email_sections.push(sectionItem)
         },
         remove_suite_email_seciton_form_row: function (index) {
             this.form.suite_email_sections.splice(index, 1);
@@ -664,7 +675,7 @@ export default{
             
             ref.form.suite_email_sections.forEach((item, index) => {
                 form_data.append('sections['+ index +'][id]', item.id);
-                form_data.append('sections['+ index +'][attachment]', item.image_file);
+                form_data.append('sections['+ index +'][attachment]', item.image_file ? item.image_file : '');
                 form_data.append('sections['+ index +'][title]', item.title);
                 form_data.append('sections['+ index +'][body_text]', item.body_text);
                 form_data.append('sections['+ index +'][footer_text]', item.footer_text);

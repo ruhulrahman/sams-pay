@@ -6551,7 +6551,7 @@ class AjaxController extends Controller{
 				]);
 			}
 
-			return res_msg(`{$msEmail->subject} campaign data saved successfully!.`, 200, [
+			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
 				'data' => $msEmail
 			]);
 
@@ -6560,13 +6560,13 @@ class AjaxController extends Controller{
 			$section_validator = Validator::make($req->all(), [
 				// 'sections' => 'required|array',
 				// 'sections.*.title' => 'required',
-				// 'sections.*.image_file' => 'required',
+				// 'sections.*.attachment' => 'nullable|file',
 				'sections.*.body_text' => 'required',
 				// 'sections.*.btn' => 'required',
 				// 'sections.*.url' => 'required',
 			], [
 				// 'sections.*.title.required'=>'Please fill the Title filed.',
-				// 'sections.*.image_file.required'=>'Please upload email image.',
+				// 'sections.*.attachment.required'=>'Please upload email image.',
 				'sections.*.body_text.required'=>'Please fill the Email Body filed.',
 				// 'sections.*.btn.required'=>'Please fill the Button Text filed.',
 				// 'sections.*.url.required'=>'Please fill the Button Url filed.',
@@ -6592,12 +6592,13 @@ class AjaxController extends Controller{
 			// }
 
 			foreach($req->sections as $item) {
-				if ($item['id']) {
-					$section = model('MarketingSuiteEmailSection')::find($item['id']);
-
+				$section = model('MarketingSuiteEmailSection')::find($item['id']);
+				if ($section) {
 					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
 						$aws_media = upload_aws_media($item['attachment']);
-						$section->img_id = $aws_media->id;
+						if ($aws_media) {
+							$section->img_id = $aws_media->id;
+						}
 					}
 
 					$section->fill([
@@ -6608,9 +6609,10 @@ class AjaxController extends Controller{
 						'footer_text' => $item['footer_text'],
 						'updated_at' => now(),
 					]);
-					$section->save();
 
+					$section->save();
 				} else {
+					
 					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
 						$aws_media = upload_aws_media($item['attachment']);
 					}
@@ -6624,7 +6626,6 @@ class AjaxController extends Controller{
 						'footer_text' => $item['footer_text'],
 						'created_at' => now(),
 					]);
-
 				}
 			}
 
