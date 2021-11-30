@@ -50,6 +50,41 @@
                 <!-- <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="send_invitation_email()">Yes</button> -->
             </template>
         </b-modal>
+
+        <b-modal size="lg" ref="email_template_sample_modal">
+            <template #modal-title>
+                <span class="text-uclan">Sample View</span>
+            </template>
+            <div class="form-row  justify-content-center mb-1 mt-1" v-for="(row, index) in emailSectionList" :key="index">
+                <div class="col-10">
+                    <div class="card">
+                        <div class="card-body wait_me_insert_form">
+                            <div class="form-row">
+                                <div class="col-12">
+                                    <h3 class="text-center" v-html="row.title"></h3>
+                                    <div v-if="row.image_url">
+                                        <img :src="row.image_url" width="100%" alt="">
+                                    </div>
+                                    <p class="mt-1" v-html="row.body_text"></p>
+                                    <div class="text-center" v-if="row.btn">
+                                        <a :href="row.url" target="_blank" class="btn btn-outline-primary" v-html="row.btn"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="text-center mt-1">
+                        <p v-html="row.footer_text"></p>
+                    </div>
+                </div>
+            </div>
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.email_template_sample_modal.hide()">Close</button>
+                <!-- <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="send_invitation_email()">Yes</button> -->
+            </template>
+        </b-modal>
             
             <div class="card-body p-0">
                 <div class="table-responsive intake-list-table">
@@ -70,7 +105,7 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
-                                    <span v-html="item.subject"></span>
+                                    <span v-html="item.subject"></span> <i class="fa fa-eye text-primary" @click="showEmailTemplateSampleModal(item)" v-tooltip="'View Sample'"></i>
                                 </td>
                                 <td></td>
                                 <td class="text-center">
@@ -176,6 +211,7 @@ export default{
     data:()=>{
         return {
             saveData: true,
+            emailSectionList: [],
             receiverAgentCompanyList: [],
             flag:{
                 show_add_intake_form:false
@@ -192,6 +228,10 @@ export default{
         showAgentCompanyListModal: function (item) {
             this.receiverAgentCompanyList = item.receivers
             this.$refs.receiver_list_modal.show()
+        },
+        showEmailTemplateSampleModal: function (item) {
+            this.emailSectionList = item.email_sectoins
+            this.$refs.email_template_sample_modal.show()
         },
         async searchData () {
             this.getListData()

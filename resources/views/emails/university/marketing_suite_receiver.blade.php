@@ -128,9 +128,10 @@
                                                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
                                                     <tbody>
                                                         <tr>
-                                                            <td style="width:600px;">
+                                                            <td style="width:150px;">
 
-                                                                <img height="auto" src="{{ asset('static/img/uclan_email_banner.jpg') }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" />
+                                                                {{-- <img height="auto" src="{{ asset('static/img/uclan_email_banner.jpg') }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" /> --}}
+                                                                <img height="auto" src="{{ $uni->logo_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="150" />
 
                                                             </td>
                                                         </tr>
