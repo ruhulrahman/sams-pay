@@ -966,7 +966,7 @@ export default{
             }
             
             try {
-                const params = Object.assign({}, { list_id: this.list_id })
+                const params = Object.assign({}, this.search, { list_id: this.list_id })
                 var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_international_office_student_total_comission_amount'), params);
                 this.totalCommissionAmount = commission_response.data.total_commission
 
@@ -1026,6 +1026,15 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+
+            try {
+                const params = Object.assign({}, this.search, { list_id: this.list_id })
+                var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_international_office_student_total_comission_amount'), params);
+                this.totalCommissionAmount = commission_response.data.total_commission
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         getEnrollStatuses: async function(){
@@ -1636,32 +1645,6 @@ export default{
     background-color: #ddd;
 }
 
-.student_remarks_list {
-    width: 100% !important;
-    height: 258px !important;
-    overflow-y: scroll !important;
-    /* overflow-x: hidden; */
-}
-
-.student_remarks_list::-webkit-scrollbar-track
-{
-    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
-    background-color: #F5F5F5;
-    border-radius: 10px;
-}
-
-.student_remarks_list::-webkit-scrollbar
-{
-    width: 10px;
-    background-color: #F5F5F5;
-}
-
-.student_remarks_list::-webkit-scrollbar-thumb
-{
-    background-color: #047EAF;
-    border-radius: 10px;
-    background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
-}
 .overlap_avatar {
     margin-left: -10px;
 }

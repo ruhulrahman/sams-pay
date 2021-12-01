@@ -1,12 +1,14 @@
 <?php
 
 namespace App\Http\Controllers;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\Agent\AgentStudentExport;
 use App\Exports\University\IntakeWiseAgentExport;
+use App\Exports\University\ConfirmedStudentExport;
+use App\Exports\University\FinanceOfficeStudentExport;
 use App\Exports\University\InternationalOfficeStudentExport;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 class DownloadController extends Controller{
 
@@ -267,20 +269,26 @@ class DownloadController extends Controller{
 
             return Excel::download(new IntakeWiseAgentExport($result, $searchingData), 'intake_wise_agents-'.date("d-m-Y-H:i:s").'.xlsx');
 
-        }elseif($name =="international_office_student_list"){
+        } else if($name =="international_office_student_list"){
             if(empty($args[0]) && empty($args[1])){
                 abort(404);
             }
 
-			$list_code_info=model('AgentStudentList')::where(
-				'id', $args[0]
-			)->first();
+			$list_code_info = model('AgentStudentList')::with('agent_company', 'intake')->where('id', $args[0])->first();
 
 			if(empty($list_code_info)){
 				abort(404);
 			}
 
-	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data','related_tagged_status','related_student_enrollment_status','related_io_status')->where([
+	        $qb = model('AgentStudent')::with(
+				'approval_status',
+				'course_level_data',
+				'related_tagged_status',
+				'related_student_enrollment_status',
+				'related_io_status',
+				'payment_status_data',
+				'finance_office_status_data',
+			)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $args[0],
 			]);
@@ -294,6 +302,10 @@ class DownloadController extends Controller{
 			$searchingData->funding_source = '';
 			$searchingData->tagged = '';
 			$searchingData->total_commission = 0;
+			$searchingData->intake_name = $list_code_info->intake ? $list_code_info->intake->name : '';
+			$searchingData->agent_name = $list_code_info->agent_company ? $list_code_info->agent_company->name : '';
+			$searchingData->agent_code = $list_code_info->agent_company ? $list_code_info->agent_company->agent_code : '';
+			$searchingData->list_code = $list_code_info->list_code;
 
 			if ($req->country_id) {
 				$searchingData->country = model('Country')::find($req->country_id)->name;
@@ -410,6 +422,318 @@ class DownloadController extends Controller{
 			$searchingData->university = $university->name;
 
             return Excel::download(new InternationalOfficeStudentExport($result, $searchingData), 'international_office_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
+        } else if($name =="finance_office_student_list"){
+            if(empty($args[0]) && empty($args[1])){
+                abort(404);
+            }
+
+			$list_code_info = model('AgentStudentList')::with('agent_company', 'intake')->where('id', $args[0])->first();
+
+			if(empty($list_code_info)){
+				abort(404);
+			}
+
+			$io_status_completed = get_status('student_io_status_completed');
+
+	        $qb = model('AgentStudent')::with(
+				'approval_status',
+				'course_level_data',
+				'related_tagged_status',
+				'related_student_enrollment_status',
+				'related_io_status',
+				'payment_status_data',
+				'finance_office_status_data',
+			)->where([
+	            'agent_company_id' => $list_code_info->agent_company_id,
+	            'list_id' => $args[0],
+				'io_status' => $io_status_completed->id
+			]);
+
+			$searchingData = new \stdClass;
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->first_name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->funding_source = '';
+			$searchingData->total_commission = 0;
+			$searchingData->intake_name = $list_code_info->intake ? $list_code_info->intake->name : '';
+			$searchingData->agent_name = $list_code_info->agent_company ? $list_code_info->agent_company->name : '';
+			$searchingData->agent_code = $list_code_info->agent_company ? $list_code_info->agent_company->agent_code : '';
+			$searchingData->list_code = $list_code_info->list_code;
+
+			if ($req->country_id) {
+				$searchingData->country = model('Country')::find($req->country_id)->name;
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$searchingData->course_level = model('CourseLevel')::find($req->course_level_id)->name;
+
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				if ($req->funding_source == 'Sponsored') {
+					$searchingData->funding_source = 'Sponsored';
+				} else if ($req->funding_source == 'Self Funded') {
+					$searchingData->funding_source = 'Self Funded';
+				}
+
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			// $agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			// $agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			// if ($req->status == 'tagged') {
+			// 	$searchingData->tagged = 'Yes';
+			// 	$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			// }
+
+			// if ($req->status == 'not_tagged') {
+			// 	$searchingData->tagged = 'No';
+			// 	$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			// }
+
+			$qbd = $qb->orderBy('id', 'DESC')->get();
+
+	        $result=[];
+
+	        foreach($qbd as $row){
+
+				$student=[];
+				$student['id']= $row->id;
+				$student['student_name']= $row->first_name.' '.$row->last_name;
+				$student['first_name']= $row->first_name;
+				$student['last_name']= $row->last_name;
+				$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+				$student['dob'] = $row->dob;
+				$student['country_id']=$row->country_id;
+				$student['student_code'] = $row->student_no;
+				$student['funding_source']=$row->funding_source;
+				$student['subject']=$row->subject;
+				$student['tuition_fee']=$row->tuition_fee;
+				$student['scholarship']=$row->scholarship;
+				$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
+				$student['commission_percentage']=$row->commission_percentage;
+				$student['commission']=$row->commission;
+				$student['approval_status']=$row->approval_status;
+				$student['course_level']=$row->course_level_data;
+				$student['course_level_id']=$row->course_level_id;
+				$student['agent_company']=$row->agent_company;
+				$student['progression']=$row->progression;
+				$student['commission_type_id']=$row->commission_type_id;
+				$student['submission_status_id']=$row->submission_status_id;
+				$student['uni_approval_status_id']=$row->uni_approval_status_id;
+				$student['agent_tagged_status']=$row->agent_tagged_status;
+				$student['student_enrollment_status']=$row->student_enrollment_status;
+				$student['io_status']=$row->io_status;
+				$student['payment_status']=$row->payment_status;
+				$student['finance_office_status']=$row->finance_office_status;
+				$student['verified_at']=$row->verified_at;
+				$student['student_date']=$row->student_date;
+				$student['student_reason']=$row->student_reason;
+				$student['uni_ref_no']=$row->uni_ref_no;
+				$student['intake_id']=$row->intake_id;
+				$student['list_id']=$row->list_id;
+				$student['related_tagged_status']=$row->related_tagged_status;
+				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
+				$student['related_io_status']=$row->related_io_status;
+				$student['payment_status_data']=$row->payment_status_data;
+				$student['finance_office_status_data']=$row->finance_office_status_data;
+
+				$searchingData->total_commission += $row->commission;
+	            array_push($result, $student);
+
+	        }
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new FinanceOfficeStudentExport($result, $searchingData), 'finance_office_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
+        } else if($name =="confirmed_student_list"){
+            if(empty($args[0]) && empty($args[1])){
+                abort(404);
+            }
+
+			$list_code_info = model('AgentStudentList')::with('agent_company', 'intake')->where('id', $args[0])->first();
+
+			if(empty($list_code_info)){
+				abort(404);
+			}
+
+			$io_status_completed = get_status('student_io_status_completed');
+
+			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
+
+	        $qb = model('AgentStudent')::with(
+				'approval_status',
+				'course_level_data',
+				'related_tagged_status',
+				'related_student_enrollment_status',
+				'related_io_status',
+				'payment_status_data',
+				'finance_office_status_data',
+			)->where([
+	            'agent_company_id' => $list_code_info->agent_company_id,
+	            'list_id' => $args[0],
+				'finance_office_status' => $fo_status_completed->id
+			]);
+
+			$searchingData = new \stdClass;
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->first_name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->funding_source = '';
+			$searchingData->total_commission = 0;
+			$searchingData->intake_name = $list_code_info->intake ? $list_code_info->intake->name : '';
+			$searchingData->agent_name = $list_code_info->agent_company ? $list_code_info->agent_company->name : '';
+			$searchingData->agent_code = $list_code_info->agent_company ? $list_code_info->agent_company->agent_code : '';
+			$searchingData->list_code = $list_code_info->list_code;
+
+			if ($req->country_id) {
+				$searchingData->country = model('Country')::find($req->country_id)->name;
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$searchingData->course_level = model('CourseLevel')::find($req->course_level_id)->name;
+
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				if ($req->funding_source == 'Sponsored') {
+					$searchingData->funding_source = 'Sponsored';
+				} else if ($req->funding_source == 'Self Funded') {
+					$searchingData->funding_source = 'Self Funded';
+				}
+
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			// $agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			// $agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			// if ($req->status == 'tagged') {
+			// 	$searchingData->tagged = 'Yes';
+			// 	$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			// }
+
+			// if ($req->status == 'not_tagged') {
+			// 	$searchingData->tagged = 'No';
+			// 	$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			// }
+
+			$qbd = $qb->orderBy('id', 'DESC')->get();
+
+	        $result=[];
+
+	        foreach($qbd as $row){
+
+				$student=[];
+				$student['id']= $row->id;
+				$student['student_name']= $row->first_name.' '.$row->last_name;
+				$student['first_name']= $row->first_name;
+				$student['last_name']= $row->last_name;
+				$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+				$student['dob'] = $row->dob;
+				$student['country_id']=$row->country_id;
+				$student['student_code'] = $row->student_no;
+				$student['funding_source']=$row->funding_source;
+				$student['subject']=$row->subject;
+				$student['tuition_fee']=$row->tuition_fee;
+				$student['scholarship']=$row->scholarship;
+				$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
+				$student['commission_percentage']=$row->commission_percentage;
+				$student['commission']=$row->commission;
+				$student['approval_status']=$row->approval_status;
+				$student['course_level']=$row->course_level_data;
+				$student['course_level_id']=$row->course_level_id;
+				$student['agent_company']=$row->agent_company;
+				$student['progression']=$row->progression;
+				$student['commission_type_id']=$row->commission_type_id;
+				$student['submission_status_id']=$row->submission_status_id;
+				$student['uni_approval_status_id']=$row->uni_approval_status_id;
+				$student['agent_tagged_status']=$row->agent_tagged_status;
+				$student['student_enrollment_status']=$row->student_enrollment_status;
+				$student['io_status']=$row->io_status;
+				$student['payment_status']=$row->payment_status;
+				$student['finance_office_status']=$row->finance_office_status;
+				$student['verified_at']=$row->verified_at;
+				$student['student_date']=$row->student_date;
+				$student['student_reason']=$row->student_reason;
+				$student['uni_ref_no']=$row->uni_ref_no;
+				$student['intake_id']=$row->intake_id;
+				$student['list_id']=$row->list_id;
+				$student['related_tagged_status']=$row->related_tagged_status;
+				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
+				$student['related_io_status']=$row->related_io_status;
+
+				$searchingData->total_commission += $row->commission;
+	            array_push($result, $student);
+
+	        }
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new ConfirmedStudentExport($result, $searchingData), 'confirmed_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         }
         
     }
