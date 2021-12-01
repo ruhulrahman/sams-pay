@@ -1189,9 +1189,9 @@ class AjaxController extends Controller{
 				'fo_status_remarks',
 				'payment_remarks',
 				)->where([
-	            'agent_company_id' => $list_code_info->agent_company_id,
-	            'list_id' => $req->list_id,
-			]);
+					'agent_company_id' => $list_code_info->agent_company_id,
+					'list_id' => $req->list_id,
+				]);
 
 			if ($req->country_id) {
 				$qb->where('country_id', $req->country_id);

@@ -89,8 +89,11 @@ class DownloadController extends Controller{
 			$searchingData = new \stdClass;
 			$searchingData->agent_code = $req->agent_code;
 			$searchingData->agent_name = $req->agent_name;
+			$searchingData->region = '';
+			$searchingData->country = '';
 			$searchingData->uni_ref_no = $req->uni_ref_no;
 			$searchingData->list_id = $req->list_id;
+			$searchingData->acc_manager = '';
 
 	        /*Pagination insilization code*/
 
@@ -228,8 +231,6 @@ class DownloadController extends Controller{
 				
 	        	$verifiedStudentsCount=$verifiedStudents->count();
 
-				$auth_user = model('User')::find($req->auth_id);
-
 	        	/* if(empty($students)){
 	        		$students=[];
 	        	} */
@@ -253,19 +254,23 @@ class DownloadController extends Controller{
 				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
 				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
-				$tmp['generated_at'] = date("d-m-Y H:i:s");
-				$tmp['generated_by'] = $auth_user ? $auth_user->name : '';
 	            array_push($result, $tmp);
 
 	        }
 
-            return Excel::download(new IntakeWiseAgentExport($result, date("d M Y H:i:s a"), $auth_user->name, $searchingData), 'intake_wise_agents-'.date("d-m-Y-H:i:s").'.xlsx');
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new IntakeWiseAgentExport($result, $searchingData), 'intake_wise_agents-'.date("d-m-Y-H:i:s").'.xlsx');
 
         }elseif($name =="international_office_student_list"){
             if(empty($args[0]) && empty($args[1])){
                 abort(404);
             }
-
 
 			$list_code_info=model('AgentStudentList')::where(
 				'id', $args[0]
@@ -275,17 +280,83 @@ class DownloadController extends Controller{
 				abort(404);
 			}
 
-
 	        $qb=model('AgentStudent')::with('approval_status', 'course_level_data','related_tagged_status','related_student_enrollment_status','related_io_status')->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $args[0],
-			])->orderBy(
-	            'id', 'DESC'
-	        )->get();
+			]);
+
+			$searchingData = new \stdClass;
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->first_name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->funding_source = '';
+			$searchingData->tagged = '';
+			$searchingData->total_commission = 0;
+
+			if ($req->country_id) {
+				$searchingData->country = model('Country')::find($req->country_id)->name;
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$searchingData->course_level = model('CourseLevel')::find($req->course_level_id)->name;
+
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				if ($req->funding_source == 'Sponsored') {
+					$searchingData->funding_source = 'Sponsored';
+				} else if ($req->funding_source == 'Self Funded') {
+					$searchingData->funding_source = 'Self Funded';
+				}
+
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+			// $agent_not_tagged_status = model('Status')::where('code', 'agent_tagged_status_not_tagged')->first();
+
+			if ($req->status == 'tagged') {
+				$searchingData->tagged = 'Yes';
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$searchingData->tagged = 'No';
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			$qbd = $qb->orderBy('id', 'DESC')->get();
 
 	        $result=[];
 
-	        foreach($qb as $row){
+	        foreach($qbd as $row){
 
 				$student=[];
 				$student['id']= $row->id;
@@ -296,7 +367,7 @@ class DownloadController extends Controller{
 				$student['dob'] = $row->dob;
 				$student['country_id']=$row->country_id;
 				$student['student_code'] = $row->student_no;
-				$student['student_funding_source']=$row->funding_source;
+				$student['funding_source']=$row->funding_source;
 				$student['subject']=$row->subject;
 				$student['tuition_fee']=$row->tuition_fee;
 				$student['scholarship']=$row->scholarship;
@@ -307,7 +378,6 @@ class DownloadController extends Controller{
 				$student['course_level']=$row->course_level_data;
 				$student['course_level_id']=$row->course_level_id;
 				$student['agent_company']=$row->agent_company;
-				$student['tuition_fee']=$row->tuition_fee;
 				$student['progression']=$row->progression;
 				$student['commission_type_id']=$row->commission_type_id;
 				$student['submission_status_id']=$row->submission_status_id;
@@ -326,12 +396,20 @@ class DownloadController extends Controller{
 				$student['related_tagged_status']=$row->related_tagged_status;
 				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
 				$student['related_io_status']=$row->related_io_status;
+
+				$searchingData->total_commission += $row->commission;
 	            array_push($result, $student);
 
 	        }
 
-            return Excel::download(new InternationalOfficeStudentExport($result), 'international_office_student_list.xlsx');
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
 
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new InternationalOfficeStudentExport($result, $searchingData), 'international_office_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         }
         
     }

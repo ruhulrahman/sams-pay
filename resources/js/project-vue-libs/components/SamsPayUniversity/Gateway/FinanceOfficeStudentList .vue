@@ -591,6 +591,7 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+            this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
             this.$refs.assign_task_modal.getListData(agent_student_list);

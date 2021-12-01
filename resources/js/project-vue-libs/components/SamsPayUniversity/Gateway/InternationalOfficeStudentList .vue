@@ -146,7 +146,7 @@
             <div class="card-datatable table-responsive pt-0">
                 <div class="row-form mt-1">
                     <div class="col-md-6 mb-1 text-left float-left">
-                        <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
+                        <small @click="getStatusWiseListData('')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
                         <small @click="getStatusWiseListData('tagged')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
                         <small @click="getStatusWiseListData('not_tagged')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Not Tagged - ' + agentListStudentCount.total_student_not_tagged"></small>
                         <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></span>
@@ -628,6 +628,7 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+            this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
             this.$refs.assign_task_modal.getListData(agent_student_list);
@@ -977,6 +978,8 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
+
+            this.search.status = status
 
             if (status == 'student_unsort') {
                 this.studentNameAsc = 'student_name'
@@ -1518,9 +1521,13 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
+            var jq=this.jq();
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/international_office_student_list/'+hash_ids.encode(this.list_id, institute_id));
+            this.search.auth_id = ref.store_auth_user.id
+            var search_query = jq.param(this.search)
+            ref.info.download_url += '?' + search_query
 
         },
         get_fo_review_reason: async function(){
