@@ -87,7 +87,7 @@ class DownloadController extends Controller{
 				'id'=>$args[0],
 				'uni_id'=>$args[1]
 			])->first();
-
+			
 			$searchingData = new \stdClass;
 			$searchingData->agent_code = $req->agent_code;
 			$searchingData->agent_name = $req->agent_name;
@@ -96,6 +96,7 @@ class DownloadController extends Controller{
 			$searchingData->uni_ref_no = $req->uni_ref_no;
 			$searchingData->list_id = $req->list_id;
 			$searchingData->acc_manager = '';
+			$searchingData->intake_name = $intake->name;
 
 	        /*Pagination insilization code*/
 

@@ -19,6 +19,11 @@
             <span>University Name: {{ $searchingData->university }}</span>
         </td>
     </tr>
+    <tr>
+        <td colspan="7" style="text-align: center;">
+            <span>Intake Name: {{ $searchingData->intake_name }}</span>
+        </td>
+    </tr>
 </table>
 
 
