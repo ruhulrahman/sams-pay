@@ -3108,11 +3108,7 @@ class AjaxController extends Controller{
 			$cl_status_confirmed = get_status('cl_status_confirmed');
 			$fo_status_completed = get_status('student_fo_status_completed');
 
-			$intakes = model('UniversityIntake')::latest()->take(14)->get();
-
-			// info($intakes);
-
-			// $agentStudentList = [];
+			$intakes = model('UniversityIntake')::latest()->take(8)->get();
 			
 			$intake_names = [];
 			$students_numbers = [];

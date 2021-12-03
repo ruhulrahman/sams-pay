@@ -221,7 +221,7 @@
                                             <!-- echart -->
                                             <vue-apex-charts
                                                     ref="intake_wise_students_appex_chart"
-                                                    type="line"
+                                                    type="area"
                                                     height="350"
                                                     :options="lineChartSimple.chartOptions"
                                                     :series="lineChartSimple.series"
