@@ -3125,6 +3125,7 @@ class AjaxController extends Controller{
 					'cl_status' => $cl_status_confirmed->id
 				])->first();
 
+				$confirmed_student_count = 0;
 				if ($agentStudentList) {
 					$confirmed_student_count = model('AgentStudent')::where([
 						'list_id' => $agentStudentList->id,
