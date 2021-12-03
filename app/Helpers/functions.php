@@ -886,7 +886,7 @@ else{
 
 	}
 
-	function get_commission(
+	/* function get_commission(
 		\App\Models\UniversityIntake $intake,
 		\App\Models\AgentCompany $agent
 	){
@@ -916,19 +916,39 @@ else{
 			)->exists();
 
 		}elseif($sub_comm_type_id==7){ //country wise commission			
-			//return 0.00;
+			$agent_sub_comm_check=in_array($agent->country_id, $parsed_cd->country_ids);			
 		}elseif($sub_comm_type_id==8){ //agent wise commission
-			//return 0.00;
+			$agent_sub_comm_check=in_array($agent->id, $parsed_cd->agent_ids);
 		}
 
-		if($comm_type_id==1){ //Flat Commission
-			return 0.00;
-		}elseif($comm_type_id==4){ //Incremental Commission
-			return 0.00;
-		}elseif($comm_type_id==5){ //Incremental Commission
-			return 0.00;
+		//ID 1=Flat Commission
+		//ID 4=Incremental Commission
+		//ID 5=Incremental Commission
+
+		if($comm_type_id==1){ 
+			
+			if(is_null($agent_sub_comm_check)){
+				return $parsed_cd->flat_percentage;
+			}elseif($agent_sub_comm_check){
+				return $parsed_cd->flat_percentage;
+			}else return 0.00;
+
+		}elseif(in_array($comm_type_id, [4, 5])){
+
+			if($parsed_cd->level_wise_comm){
+
+			}else{
+
+			}
 		}
 	
+	} */
+
+	function get_commission(
+		\App\Models\UniversityIntake $intake,
+		\App\Models\AgentCompany $agent
+	){
+		return 0.00;
 	}
 
 }

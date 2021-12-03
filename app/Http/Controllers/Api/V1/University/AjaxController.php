@@ -2701,22 +2701,21 @@ class AjaxController extends Controller{
 			$uni_comm=$uc_config->only(
 				'id',
 				'intake_id',
-				'comm_type_id',
-				'sub_comm_type_id'
+				'comm_type_id'
 			);
 
-			$uni_comm['flat_percentage']=$pcc->flat_percentage;
-			$uni_comm['flat_progression_percentage']=$pcc->flat_progression_percentage;
-			$uni_comm['region_ids']=$pcc->region_ids;
-			$uni_comm['country_ids']=$pcc->country_ids;
-			$uni_comm['agent_ids']=$pcc->agent_ids;
-			$uni_comm['level_wise_comm']=$pcc->level_wise_comm;
+			//$uni_comm['flat_percentage']=$pcc->flat_percentage;
+			//$uni_comm['flat_progression_percentage']=$pcc->flat_progression_percentage;
+			//$uni_comm['region_ids']=$pcc->region_ids;
+			//$uni_comm['country_ids']=$pcc->country_ids;
+			//$uni_comm['agent_ids']=$pcc->agent_ids;
+			//$uni_comm['level_wise_comm']=$pcc->level_wise_comm;
 			//$uni_comm['level_ids']=$pcc->level_ids;
 			//$uni_comm['all_levels']=(bool) $pcc->all_levels;	
-			$uni_comm['details']=[];
-			$uni_comm['level_wise_details']=$pcc->level_wise_details;
+			//$uni_comm['details']=[];
+			//$uni_comm['level_wise_details']=$pcc->level_wise_details;
 
-			if(empty($pcc->details)){
+			/* if(empty($pcc->details)){
 				array_push($uni_comm['details'], [
 					'stu_range_from'=>'',
 					'stu_range_to'=>'',
@@ -2724,7 +2723,9 @@ class AjaxController extends Controller{
 				]);
 			}else{
 				$uni_comm['details']=$pcc->details;
-			}
+			} */
+
+			$uni_comm['config_types']=$pcc->config_types;
 
 			return res_msg('University commission configuration to edit', 200, [
 				'uni_comm'=>$uni_comm
@@ -3229,7 +3230,9 @@ class AjaxController extends Controller{
 				'subject'=> $req->title .' region '.count($req->country_ids).' countries added successfully.',
 				'user'=>$auth_user,
 			]);
+
 			return res_msg('Region created successfully!');
+
 		} else if ($name == "update_region") {
 			$validator = \Validator::make(
 				$req->all(),
@@ -5017,6 +5020,7 @@ class AjaxController extends Controller{
             postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 			return res_msg('Password has been reset successfully!');
+
 		} else if ($name == "add_user_role") {
 
 			$validator = Validator::make($req->all(), [
@@ -5041,6 +5045,7 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('User role created successfully!');
+
 		} else if ($name == "update_user_role") {
 
 			$validator = Validator::make($req->all(), [
@@ -6517,7 +6522,8 @@ class AjaxController extends Controller{
 
 		}elseif($name=="save_uni_commission"){
 
-			//info($req->all());
+			info($req->all());
+			return res_msg('Working....', 403);
 
 			$comm_configs=[
 				'flat_percentage'=>0,
@@ -7023,6 +7029,36 @@ class AjaxController extends Controller{
 				return res_msg('Commission configuration active status updated successfully!.');
 			}else{
 				return res_msg('Failed to process this request try again later.');
+			}
+
+		}elseif($name=="save_uni_commission_v2"){
+
+			//info($req->all());
+
+			try{
+
+				$process_comm=new \App\Helpers\ProcessCommission(
+					$req->intake_id, $req->comm_type_id
+				);
+
+				if($req->id){
+					$process_comm->setId($req->id);
+					$msg="Selected commission configuration updated successfully.";
+				}else{
+					$msg="New commission configuration added successfully.";
+				}
+
+				$process_comm->setConfigTypes($req->config_types);
+
+				if($process_comm->saveUniComm($auth_user)){
+					return res_msg($msg);
+				}else{
+					return res_msg('Request submission failed please try again later.', 403);
+				}
+				
+			}catch(\Exception $ex){
+				info($ex->getLine());
+				return res_msg($ex->getMessage(), 403);
 			}
 
 		}
