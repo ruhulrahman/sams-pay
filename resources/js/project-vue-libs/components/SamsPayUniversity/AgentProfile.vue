@@ -337,11 +337,7 @@ export default{
                 const params = { id: agent_id }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_agent_students_by_agent_company_id'), params);
                 this.intakeStudnetList = res.data.list
-                console.log('res.data.list', res.data.list)
-                console.log('this.lineChartSimple.series', this.lineChartSimple.series)
-                console.log('this.lineChartSimple.chartOptions.xaxis.categories', this.lineChartSimple.chartOptions.xaxis.categories)
-                // this.lineChartSimple.series[0].data = res.data.students_numbers
-                // this.lineChartSimple.chartOptions.xaxis.categories = res.data.intake_names
+
                 this.$refs.intake_wise_students_appex_chart.updateSeries([
                     {
                         data: res.data.students_numbers,
@@ -352,12 +348,6 @@ export default{
                         categories: res.data.intake_names,
                     }
                 })
-                // this.$refs.intake_wise_students_appex_chart.updateOptions()
-                // res.data.list.map(item => {
-                //     // this.lineChartSimple.series[0].data.push(item.students_number) 
-                //     this.lineChartSimple.series = (item.students_number) 
-                //     this.lineChartSimple.chartOptions.xaxis.categories.push(item.intake_name) 
-                // })
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -381,21 +371,15 @@ export default{
             }
         })
         this.agent_id = this.hash_id(this.$route.params.id, false)[0]
-        console.log('this.agent_id', this.agent_id)
         if (this.agent_id) {
             this.getAgentItemDataById(this.agent_id)
+            this.getIntakeWiseStudentsByAgentId(this.agent_id);
         } else {
             this.$router.push('/agency-list')
         }
     },
     mounted: function(){
         feather.replace();
-        this.agent_id = this.hash_id(this.$route.params.id, false)[0]
-        if (this.agent_id) {
-            this.getIntakeWiseStudentsByAgentId(this.agent_id);
-        } else {
-            this.$router.push('/agency-list')
-        }
     }
 }
 </script>

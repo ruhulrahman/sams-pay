@@ -3122,7 +3122,6 @@ class AjaxController extends Controller{
 					'cl_status' => $cl_status_confirmed->id
 				])->get();
 			}
-			info($agentStudentList);
 
 			$intake_names = [];
 			$students_numbers = [];
@@ -3134,7 +3133,7 @@ class AjaxController extends Controller{
 					'intake_id' => $item->intake_id,
 					'finance_office_status' => $fo_status_completed->id,
 				])->count();
-				
+
 				array_push($intake_names, $item->intake ? $item->intake->name : '');
 				array_push($students_numbers, $confirmed_student_count);
 
