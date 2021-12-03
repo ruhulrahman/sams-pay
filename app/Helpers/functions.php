@@ -886,7 +886,7 @@ else{
 
 	}
 
-	function get_commission(
+	/* function get_commission(
 		\App\Models\UniversityIntake $intake,
 		\App\Models\AgentCompany $agent
 	){
@@ -942,6 +942,13 @@ else{
 			}
 		}
 	
+	} */
+
+	function get_commission(
+		\App\Models\UniversityIntake $intake,
+		\App\Models\AgentCompany $agent
+	){
+		return 0.00;
 	}
 
 }

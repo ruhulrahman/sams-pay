@@ -99,7 +99,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import AddEditCommission from './Commissions/AddEditCommission.vue';
+import AddEditCommission from './Commissions/AddEditCommission_v2.vue';
 import UniCommDetails from './Commissions/UniCommDetails.vue';
 import Swal from 'sweetalert2';
 

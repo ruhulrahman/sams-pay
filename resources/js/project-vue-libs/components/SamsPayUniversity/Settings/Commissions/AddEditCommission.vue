@@ -7,7 +7,7 @@
 
   <div class="mb-1">
     <h5 class="">
-      <span class="align-middle">Add Commission Type</span>
+      <span class="align-middle">Add/Edit Commission configuration</span>
     </h5>
   </div>
 
@@ -20,208 +20,212 @@
       <label class="form-label" for="">Select Intake</label>
       <treeselect v-model="form.comm.intake_id" :options="treeselect_intakes" placeholder="Select intake" autocomplete="off"/>
     </div>
-  </div>
-
-  <div class="form-row">
     <div class="col form-group">
       <label class="form-label" for="">Select Commission Type</label>
       <treeselect v-model="form.comm.comm_type_id" :options="treeselect_comm_types" placeholder="Select commission type" autocomplete="off"/>
     </div>
-    <div class="col form-group">
-      <label class="form-label" for="">Commission Sub Type (Optional)</label>
-      <treeselect v-model="form.comm.sub_comm_type_id" :options="treeselect_sub_comm_types" placeholder="Commission sub type" autocomplete="off" v-on:select="reset_sub_comm_selects()"/>
-    </div>
   </div>
 
-  <div class="form-row" v-if="form.comm.comm_type_id">
-    <div class="col">
-      <p v-if="form.comm.comm_type_id==1" class="text-muted my-25">Set Flat Commission Details</p>
-      <p v-else-if="form.comm.comm_type_id==4" class="text-muted my-25">Set Incremental Commission Details</p>
-      <p v-else-if="form.comm.comm_type_id==5" class="text-muted my-25">Set Cumulative Commission Details</p>
-    </div>
-  </div>
+  <section class="sub-commission-structure">
 
-  <div class="form-row" v-if="form.comm.sub_comm_type_id==6">
-    <div class="col form-group">
-      <label for="">Select Region</label>
-      <treeselect v-model="form.comm.region_ids" :options="treeselect_regions" placeholder="Select regions" multiple autocomplete="off"/>
-    </div>
-  </div>
-
-  <div class="form-row" v-else-if="form.comm.sub_comm_type_id==7">
-    <div class="col form-group">
-      <label for="">Select Country</label>
-      <treeselect v-model="form.comm.country_ids" :options="treeselect_countries" placeholder="Select countries" multiple autocomplete="off"/>
-    </div>
-  </div>
-
-  <div class="form-row" v-else-if="form.comm.sub_comm_type_id==8">
-    <div class="col form-group">
-      <label for="">Select Agent</label>
-      <treeselect v-model="form.comm.agent_ids" :options="args.agents" placeholder="Select agent" multiple autocomplete="off"/>
-    </div>
-  </div>
-
-  <div class="form-row flat-comm-form-section" v-if="form.comm.comm_type_id==1">
-    <div class="col form-group">
-      <label for="">Percentage</label>
-      <input type="text" class="form-control" v-model="form.comm.flat_percentage" placeholder="Enter percentage"/>
-    </div>
-    <div class="col form-group">
-      <label for="">Progression Percentage</label>
-      <input type="text" class="form-control" v-model="form.comm.flat_progression_percentage" placeholder="Enter percentage"/>
-    </div>
-  </div>
-
-  <section v-else-if="[4, 5].includes(form.comm.comm_type_id)" class="incremental-and-cumulative-commission-form-section">
-
-    <div class="form-row mb-1">
-      <div class="col-8">
-        <strong>Set level-wise commission:</strong>
-        <div class="custom-control custom-control-success custom-radio d-inline ml-1">
-            <input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-yes" :value="1" v-model="form.comm.level_wise_comm">
-            <label class="custom-control-label" for="level-wise-comm-yes">Yes</label>
-        </div>
-        <div class="custom-control custom-control-danger custom-radio d-inline ml-1">
-            <input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-no" :value="0" v-model="form.comm.level_wise_comm">
-            <label class="custom-control-label" for="level-wise-comm-no">No</label>
-        </div>
-      </div>
-      <div class="col text-right">
-        <button class="btn btn-sm btn-outline-info" v-show="is_level_wise_comm.state" v-on:click="add_lw_details()">
-          Add Levels
-        </button>
+    <div class="form-row">
+      <div class="col form-group">
+        <label class="form-label" for="">Commission Sub Type (Optional)</label>
+        <treeselect v-model="form.comm.sub_comm_type_id" :options="treeselect_sub_comm_types" placeholder="Commission sub type" autocomplete="off" v-on:select="reset_sub_comm_selects()"/>
       </div>
     </div>
 
-    <!-- <div class="form-row mb-1" v-if="is_level_wise_comm.state">
+    <div class="form-row" v-if="form.comm.comm_type_id">
       <div class="col">
-        <treeselect v-model="form.comm.level_ids" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple :disabled="form.comm.all_levels"/>
-      </div>
-      <div class="col-2">
-        <div class="form-check mt-25">
-          <input class="form-check-input" type="checkbox" id="all-levels" v-model="form.comm.all_levels"/>
-          <label class="form-check-label" for="all-levels">
-            All Levels
-          </label>
-        </div>
-      </div>
-
-    </div> -->
-
-    <div class="level-wise-percentage-distribution mb-1" v-if="is_level_wise_comm.state">
-      <p v-show="!form.comm.level_wise_details.length" class="text-warning text-center">
-        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-        Please add levels for level wise percentage distribution.
-      </p>
-      <div class="level-wise-details-row mt-50" v-for="(lw_detail, lw_index) in form.comm.level_wise_details" :key="lw_index">
-        <div class="form-row">
-          <div class="col">
-            <div class="form-check mt-75">
-              <input class="form-check-input" type="checkbox" :id="'all-levels-'+lw_index" v-model="lw_detail.all_levels"/>
-              <label class="form-check-label" :for="'all-levels-'+lw_index">
-                <strong>Apply for all level</strong>
-              </label>
-            </div>
-          </div>
-          <div class="col-2">
-            <button class="btn btn-outline-danger btn-block" v-on:click="remove_lw_details(lw_index)">
-              <i class="fa fa-times" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-        <div class="form-row mt-50" v-if="!lw_detail.all_levels">
-          <div class="col">
-            <treeselect v-model="lw_detail.level_ids" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple :disabled="form.comm.all_levels"/>
-          </div>
-        </div>
-        <div class="form-row mt-50">
-          <div class="col">
-            <table class="table table-bordered table-sm mb-0">
-              <thead>
-                <tr class="bg-light-info">
-                  <!-- <td width="25%" class="align-middle">Intake</td> -->
-                  <td width="50%" class="align-middle">Student Range</td>
-                  <!-- <td width="40%" class="align-middle">Level</td> -->
-                  <td class="align-middle">Percentage</td>
-                  <td class="text-center align-middle">
-                    <button
-                      class="btn btn-sm btn-outline-info" v-on:click="add_lw_details_pd(lw_detail.percentage_distributions)"
-                    >
-                      <i class="fa fa-plus" aria-hidden="true"></i>
-                    </button>
-                  </td>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(pd, pd_index) in lw_detail.percentage_distributions" :key="pd_index">
-                  <td>
-                    <div class="form-row">
-                      <div class="col">
-                        <input type="text" class="form-control form-control-sm text-right" v-model="pd.stu_range_from" placeholder="From"/>
-                      </div>
-                      <div class="col">
-                        <input type="text" class="form-control form-control-sm text-right" v-model="pd.stu_range_to" placeholder="To"/>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <input type="text" class="form-control form-control-sm text-right" v-model="pd.percentage" placeholder="Percentage"/>
-                  </td>
-                  <td>
-                    <button v-if="pd_index>0" class="btn btn-sm btn-outline-danger" v-on:click="remove_lw_details_pd(lw_detail.percentage_distributions, pd_index)">
-                      <i class="fa fa-times" aria-hidden="true"></i>
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <p v-if="form.comm.comm_type_id==1" class="text-muted my-25">Set Flat Commission Details</p>
+        <p v-else-if="form.comm.comm_type_id==4" class="text-muted my-25">Set Incremental Commission Details</p>
+        <p v-else-if="form.comm.comm_type_id==5" class="text-muted my-25">Set Cumulative Commission Details</p>
       </div>
     </div>
 
-    <div class="none-lw-details" v-else>
-      <table class="table table-bordered table-sm">
-        <thead>
-          <tr class="bg-light-info">
-            <!-- <td width="25%" class="align-middle">Intake</td> -->
-            <td width="50%" class="align-middle">Student Range</td>
-            <!-- <td width="40%" class="align-middle">Level</td> -->
-            <td class="align-middle">Percentage</td>
-            <td class="text-center align-middle">
-              <button
-                class="btn btn-sm btn-outline-info" v-on:click="add_comm_details()"
-              >
-                <i class="fa fa-plus" aria-hidden="true"></i>
-              </button>
-            </td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(row, index) in form.comm.details" :key="index">
-            <td>
-              <div class="form-row">
-                <div class="col">
-                  <input type="text" class="form-control form-control-sm text-right" v-model="row.stu_range_from" placeholder="From"/>
-                </div>
-                <div class="col">
-                  <input type="text" class="form-control form-control-sm text-right" v-model="row.stu_range_to" placeholder="To"/>
-                </div>
+    <div class="form-row" v-if="form.comm.sub_comm_type_id==6">
+      <div class="col form-group">
+        <label for="">Select Region</label>
+        <treeselect v-model="form.comm.region_ids" :options="treeselect_regions" placeholder="Select regions" multiple autocomplete="off"/>
+      </div>
+    </div>
+
+    <div class="form-row" v-else-if="form.comm.sub_comm_type_id==7">
+      <div class="col form-group">
+        <label for="">Select Country</label>
+        <treeselect v-model="form.comm.country_ids" :options="treeselect_countries" placeholder="Select countries" multiple autocomplete="off"/>
+      </div>
+    </div>
+
+    <div class="form-row" v-else-if="form.comm.sub_comm_type_id==8">
+      <div class="col form-group">
+        <label for="">Select Agent</label>
+        <treeselect v-model="form.comm.agent_ids" :options="args.agents" placeholder="Select agent" multiple autocomplete="off"/>
+      </div>
+    </div>
+
+    <div class="form-row flat-comm-form-section" v-if="form.comm.comm_type_id==1">
+      <div class="col form-group">
+        <label for="">Percentage</label>
+        <input type="text" class="form-control" v-model="form.comm.flat_percentage" placeholder="Enter percentage"/>
+      </div>
+      <div class="col form-group">
+        <label for="">Progression Percentage</label>
+        <input type="text" class="form-control" v-model="form.comm.flat_progression_percentage" placeholder="Enter percentage"/>
+      </div>
+    </div>
+
+    <section v-else-if="[4, 5].includes(form.comm.comm_type_id)" class="incremental-and-cumulative-commission-form-section">
+
+      <div class="form-row mb-1">
+        <div class="col-8">
+          <strong>Set level-wise commission:</strong>
+          <div class="custom-control custom-control-success custom-radio d-inline ml-1">
+              <input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-yes" :value="1" v-model="form.comm.level_wise_comm">
+              <label class="custom-control-label" for="level-wise-comm-yes">Yes</label>
+          </div>
+          <div class="custom-control custom-control-danger custom-radio d-inline ml-1">
+              <input type="radio" name="is_level_wise_comm" class="custom-control-input" id="level-wise-comm-no" :value="0" v-model="form.comm.level_wise_comm">
+              <label class="custom-control-label" for="level-wise-comm-no">No</label>
+          </div>
+        </div>
+        <div class="col text-right">
+          <button class="btn btn-sm btn-outline-info" v-show="is_level_wise_comm.state" v-on:click="add_lw_details()">
+            Add Levels
+          </button>
+        </div>
+      </div>
+
+      <!-- <div class="form-row mb-1" v-if="is_level_wise_comm.state">
+        <div class="col">
+          <treeselect v-model="form.comm.level_ids" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple :disabled="form.comm.all_levels"/>
+        </div>
+        <div class="col-2">
+          <div class="form-check mt-25">
+            <input class="form-check-input" type="checkbox" id="all-levels" v-model="form.comm.all_levels"/>
+            <label class="form-check-label" for="all-levels">
+              All Levels
+            </label>
+          </div>
+        </div>
+
+      </div> -->
+
+      <div class="level-wise-percentage-distribution mb-1" v-if="is_level_wise_comm.state">
+        <p v-show="!form.comm.level_wise_details.length" class="text-warning text-center">
+          <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+          Please add levels for level wise percentage distribution.
+        </p>
+        <div class="level-wise-details-row mt-50" v-for="(lw_detail, lw_index) in form.comm.level_wise_details" :key="lw_index">
+          <div class="form-row">
+            <div class="col">
+              <div class="form-check mt-75">
+                <input class="form-check-input" type="checkbox" :id="'all-levels-'+lw_index" v-model="lw_detail.all_levels"/>
+                <label class="form-check-label" :for="'all-levels-'+lw_index">
+                  <strong>Apply for all level</strong>
+                </label>
               </div>
-            </td>
-            <td>
-              <input type="text" class="form-control form-control-sm text-right" v-model="row.percentage" placeholder="Percentage"/>
-            </td>
-            <td>
-              <button v-if="index>0" class="btn btn-sm btn-outline-danger" v-on:click="remove_comm_details(index)">
+            </div>
+            <div class="col-2">
+              <button class="btn btn-outline-danger btn-block" v-on:click="remove_lw_details(lw_index)">
                 <i class="fa fa-times" aria-hidden="true"></i>
               </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+            </div>
+          </div>
+          <div class="form-row mt-50" v-if="!lw_detail.all_levels">
+            <div class="col">
+              <treeselect v-model="lw_detail.level_ids" :options="treeselect_course_levels" placeholder="Course Levels" autocomplete="off" multiple :disabled="form.comm.all_levels"/>
+            </div>
+          </div>
+          <div class="form-row mt-50">
+            <div class="col">
+              <table class="table table-bordered table-sm mb-0">
+                <thead>
+                  <tr class="bg-light-info">
+                    <!-- <td width="25%" class="align-middle">Intake</td> -->
+                    <td width="50%" class="align-middle">Student Range</td>
+                    <!-- <td width="40%" class="align-middle">Level</td> -->
+                    <td class="align-middle">Percentage</td>
+                    <td class="text-center align-middle">
+                      <button
+                        class="btn btn-sm btn-outline-info" v-on:click="add_lw_details_pd(lw_detail.percentage_distributions)"
+                      >
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(pd, pd_index) in lw_detail.percentage_distributions" :key="pd_index">
+                    <td>
+                      <div class="form-row">
+                        <div class="col">
+                          <input type="text" class="form-control form-control-sm text-right" v-model="pd.stu_range_from" placeholder="From"/>
+                        </div>
+                        <div class="col">
+                          <input type="text" class="form-control form-control-sm text-right" v-model="pd.stu_range_to" placeholder="To"/>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <input type="text" class="form-control form-control-sm text-right" v-model="pd.percentage" placeholder="Percentage"/>
+                    </td>
+                    <td>
+                      <button v-if="pd_index>0" class="btn btn-sm btn-outline-danger" v-on:click="remove_lw_details_pd(lw_detail.percentage_distributions, pd_index)">
+                        <i class="fa fa-times" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="none-lw-details" v-else>
+        <table class="table table-bordered table-sm">
+          <thead>
+            <tr class="bg-light-info">
+              <!-- <td width="25%" class="align-middle">Intake</td> -->
+              <td width="50%" class="align-middle">Student Range</td>
+              <!-- <td width="40%" class="align-middle">Level</td> -->
+              <td class="align-middle">Percentage</td>
+              <td class="text-center align-middle">
+                <button
+                  class="btn btn-sm btn-outline-info" v-on:click="add_comm_details()"
+                >
+                  <i class="fa fa-plus" aria-hidden="true"></i>
+                </button>
+              </td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(row, index) in form.comm.details" :key="index">
+              <td>
+                <div class="form-row">
+                  <div class="col">
+                    <input type="text" class="form-control form-control-sm text-right" v-model="row.stu_range_from" placeholder="From"/>
+                  </div>
+                  <div class="col">
+                    <input type="text" class="form-control form-control-sm text-right" v-model="row.stu_range_to" placeholder="To"/>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <input type="text" class="form-control form-control-sm text-right" v-model="row.percentage" placeholder="Percentage"/>
+              </td>
+              <td>
+                <button v-if="index>0" class="btn btn-sm btn-outline-danger" v-on:click="remove_comm_details(index)">
+                  <i class="fa fa-times" aria-hidden="true"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </section>
 
   <div class="row" v-if="form.comm.comm_type_id">
@@ -259,7 +263,8 @@ export default {
         comm_form: false
       },
       form: {
-				comm: null
+				comm: null,
+        comm_v2: null
 			}
     };
   },
@@ -398,12 +403,12 @@ export default {
 
 		},
 		treeselect_countries: function(){
-				return this.store_countries.map(each=>{
-								return {
-										id: each.id,
-										label: each.name
-								}
-						});
+      return this.args.countries.map(each=>{
+        return {
+          id: each.id,
+          label: each.name
+        }
+      });
 		},
 		store_uni: function(){
 				return this.$store.state.site.university;
