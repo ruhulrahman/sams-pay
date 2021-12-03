@@ -3108,10 +3108,11 @@ class AjaxController extends Controller{
 			$cl_status_confirmed = get_status('cl_status_confirmed');
 			$fo_status_completed = get_status('student_fo_status_completed');
 
-			$intakes = model('UniversityIntake')::latest()->take(8)->get();
+			$intakes = model('UniversityIntake')::orderBy('intake_month', 'ASC')->take(8)->get();
 			
 			$intake_names = [];
 			$students_numbers = [];
+			$commission_amount_paid = [];
 
 			foreach($intakes as $intake) {
 				$agentStudentList = model('AgentStudentList')::with('intake', 'agent_confirmed_students')
@@ -3133,11 +3134,13 @@ class AjaxController extends Controller{
 
 				array_push($intake_names, $intake->name);
 				array_push($students_numbers, $confirmed_student_count);
+				array_push($commission_amount_paid, $confirmed_student_count + 10);
 			}
 
 			return res_msg('Intake agent students by agent company id.', 200, [
 				'intake_names'=> $intake_names,
 				'students_numbers'=> $students_numbers,
+				'commission_amount_paid'=> $commission_amount_paid,
 			]);
 
 		}

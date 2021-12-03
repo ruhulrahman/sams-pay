@@ -587,82 +587,95 @@ class AjaxController extends Controller
 		} else if ($name == "get_confirm_agent_student_list_by_list_id") {
 
 			$fo_status_completed = get_status('student_fo_status_completed');
+			$cl_status_confirmed = get_status('cl_status_confirmed');
 
-			// info($fo_status_completed);
+			$agentStudentList = model('AgentStudentList')::where([
+				'id' => $req->list_id,
+				'cl_status' => $cl_status_confirmed->id,
+				])->first();
 
-			$query=model('AgentStudent')::with(
-				'country',
-				'course_level', 
-				'submission_status', 
-				'intake',
-				'agent_accept_remarks',
-				)->where([
-					'agent_company_id' => $agent_company->id,
-					'finance_office_status' => $fo_status_completed->id,
-					'list_id' => $req->list_id,
-				])
-				->orderBy('id', 'desc');
 
-			if ($req->country_id) {
-				$query->where('country_id', $req->country_id);
-			}
-
-			if ($req->intake_id) {
-				$query->where('intake_id', $req->intake_id);
-			}
-
-			if ($req->course_level_id) {
-				$query->where('course_level_id', $req->course_level_id);
-			}
-
-			if ($req->submission_status_id) {
-				$query->where('submission_status_id', $req->submission_status_id);
-			}
-
-			if ($req->uni_ref_no) {
-				$query->where('uni_ref_no', $req->uni_ref_no);
-			}
-
-			if ($req->name) {
-				$query->where('first_name', 'like', "{$req->name}%")
-					->orwhere('last_name', 'like', "{$req->name}%");
-			}
-
-			if ($req->last_name) {
-				$query->where('last_name', 'like', "{$req->last_name}%");
-			}
-
-			if ($req->start_date) {
-				$date_range = explode('to', $req->start_date);
-
-				$intake = model('UniversityIntake')::whereBetween(
-					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
-				)->first();
-
-				if ($intake) {
-					$query->where('intake_id', $intake->id);
-				} else {
-					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+			if ($agentStudentList) {
+				$query=model('AgentStudent')::with(
+					'country',
+					'course_level', 
+					'submission_status', 
+					'intake',
+					'agent_accept_remarks',
+					)->where([
+						'agent_company_id' => $agent_company->id,
+						'finance_office_status' => $fo_status_completed->id,
+						'list_id' => $req->list_id,
+					])
+					->orderBy('id', 'desc');
+	
+				if ($req->country_id) {
+					$query->where('country_id', $req->country_id);
 				}
-			}
-
-			$studentList = $query->paginate($default_per_page);
-
-			foreach($studentList as $student){
-
-				$country_code=NULL;
-
-				if(cn($student, 'country.iso_3166_2', NULL)){
-					$country_code=$student->country->iso_3166_2;
+	
+				if ($req->intake_id) {
+					$query->where('intake_id', $req->intake_id);
 				}
-
-				$student->flag_url=flag_url($country_code);
-				
+	
+				if ($req->course_level_id) {
+					$query->where('course_level_id', $req->course_level_id);
+				}
+	
+				if ($req->submission_status_id) {
+					$query->where('submission_status_id', $req->submission_status_id);
+				}
+	
+				if ($req->uni_ref_no) {
+					$query->where('uni_ref_no', $req->uni_ref_no);
+				}
+	
+				if ($req->name) {
+					$query->where('first_name', 'like', "{$req->name}%")
+						->orwhere('last_name', 'like', "{$req->name}%");
+				}
+	
+				if ($req->last_name) {
+					$query->where('last_name', 'like', "{$req->last_name}%");
+				}
+	
+				if ($req->start_date) {
+					$date_range = explode('to', $req->start_date);
+	
+					$intake = model('UniversityIntake')::whereBetween(
+						'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+					)->first();
+	
+					if ($intake) {
+						$query->where('intake_id', $intake->id);
+					} else {
+						$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+					}
+				}
+	
+				$studentList = $query->paginate($default_per_page);
+	
+				foreach($studentList as $student){
+	
+					$country_code=NULL;
+	
+					if(cn($student, 'country.iso_3166_2', NULL)){
+						$country_code=$student->country->iso_3166_2;
+					}
+	
+					$student->flag_url=flag_url($country_code);
+					
+				}
+	
+				return res_msg('Agent student data list', 200, [
+					'studentList' => $studentList
+				]);
+			} else {
+				return res_msg('Agent student data list', 200, [
+					'studentList' => []
+				]);
 			}
 
-			return res_msg('Agent student data list', 200, [
-				'studentList' => $studentList
-			]);
+			
 
 		} else if ($name == "get_intake_by_id") {
 			$intake = model('UniversityIntake')::find($req->intake_id);

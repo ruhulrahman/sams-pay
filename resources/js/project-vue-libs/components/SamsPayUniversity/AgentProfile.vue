@@ -138,12 +138,22 @@
                                 <div class="col-12 order-lg-1">
                                     <div class="card">
                                         <div class="card-body">
-                                            <h5 class="mb-1">Bank Details ***</h5>
-                                            <p class="card-text" v-html="'Bank Name'"></p>
+                                            <h5 class="mb-1">Bank Details (Multiple) ***</h5>
+                                            <p class="card-text">Bank Name <i class="fa fa-check ml-1 text-success" v-tooltip="'Verified'"></i></p>
                                             <p class="card-text" v-html="'Account Name'"></p>
                                             <p class="card-text" v-html="'Account Number'"></p>
                                             <p class="card-text" v-html="'Routing Number/SWIFT CODE'"></p>
                                             <p class="card-text" v-html="'Country'"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-12 order-lg-1">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="mb-1">Which stage show ***</h5>
+                                            <p class="card-text" v-html="'Which stage show Name'"></p>
                                         </div>
                                     </div>
                                 </div>
@@ -172,7 +182,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <h6>Origin:</h6>
+                                                        <h6>Primary market:</h6>
                                                         <div v-if="agentCompany.region_country">
                                                             <p class="card-text" v-if="agentCompany.region_country.region">
                                                                 {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
@@ -227,6 +237,18 @@
                                                     :series="lineChartSimple.series"
                                                 />
 
+                                            <div class="invoice_list">
+                                                <h5>Invoice List</h5>
+                                                <ul>
+                                                    <li>
+                                                        <router-link to=""><span>Invoicing list with Status</span></router-link>
+                                                    </li>
+                                                    <li>
+                                                        <router-link to=""><span>Invoicing list with Status</span></router-link>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -264,7 +286,11 @@ export default{
             lineChartSimple: {
                 series: [
                     {
-                        name: 'Confirmed Students Count',
+                        name: 'Confirmed Students',
+                        data: [],
+                    },
+                    {
+                        name: 'Commission Amount Paid',
                         data: [],
                     },
                 ],
@@ -283,7 +309,7 @@ export default{
                         strokeColors: [$themeColors.light],
                         colors: [$themeColors.warning],
                     },
-                    colors: [$themeColors.primary],
+                    colors: [$themeColors.primary, $themeColors.success],
                     dataLabels: {
                         enabled: false,
                     },
@@ -298,13 +324,13 @@ export default{
                             },
                         },
                     },
-                    tooltip: {
-                        custom(data) {
-                            return `${'<div class="px-1 py-50"><span>'}${
-                                data.series[data.seriesIndex][data.dataPointIndex]
-                            } students</span></div>`
-                        },
-                    },
+                    // tooltip: {
+                    //     custom(data) {
+                    //         return `${'<div class="px-1 py-50"><span>'}${
+                    //             data.series[data.seriesIndex][data.dataPointIndex]
+                    //         } students</span></div>`
+                    //     },
+                    // },
                     xaxis: {
                         labels: {
                             rotate: -45
@@ -351,7 +377,12 @@ export default{
 
                 this.$refs.intake_wise_students_appex_chart.updateSeries([
                     {
+                        name: 'Confirmed Students',
                         data: res.data.students_numbers,
+                    },
+                    {
+                        name: 'Commission Amount Paid',
+                        data: res.data.commission_amount_paid,
                     },
                 ])
                 this.$refs.intake_wise_students_appex_chart.updateOptions({

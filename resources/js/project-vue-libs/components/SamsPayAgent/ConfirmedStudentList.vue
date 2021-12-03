@@ -10,11 +10,11 @@
                     </div>
                     <div class="col-md-6 text-right">
 
-                        <!-- <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
+                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
                             <b-dropdown-item download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
-                        </b-dropdown> -->
+                        </b-dropdown>
                         <button @click="submitToInvoicing()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Start Invoicing
                         </button>
@@ -244,8 +244,7 @@
 <script>
 
 import feather from 'feather-icons';
-// import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
-import { BPagination } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
@@ -261,7 +260,7 @@ export default{
     props: ['list_info'],
     components:{
         BPagination,
-        // BDropdown, BDropdownItem,
+        BDropdown, BDropdownItem,
         Treeselect,
         SidebarForm,
         flatPickr,
@@ -477,9 +476,11 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
+            this.search.auth_id = ref.store_auth_user.id
             var qstr = new URLSearchParams(this.search).toString()
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
-            ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
+            var institute_id = ref.store_auth_user.institute_id;
+            ref.info.download_url = ref.url('download/confirmed_student_list_from_agent_side/' + hash_ids.encode(institute_id)+ '?'+ qstr);
         },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
