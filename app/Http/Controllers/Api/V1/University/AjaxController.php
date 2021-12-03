@@ -3125,9 +3125,6 @@ class AjaxController extends Controller{
 					'cl_status' => $cl_status_confirmed->id
 				])->first();
 
-				info($agentStudentList);
-
-				// array_push($agentStudentList, $agentStudentData);
 				if ($agentStudentList) {
 					$confirmed_student_count = model('AgentStudent')::where([
 						'list_id' => $agentStudentList->id,
@@ -3140,20 +3137,6 @@ class AjaxController extends Controller{
 				array_push($intake_names, $intake->name);
 				array_push($students_numbers, $confirmed_student_count);
 			}
-
-
-			// foreach($agentStudentList as $item) {
-			// 	$confirmed_student_count = model('AgentStudent')::where([
-			// 		'list_id' => $item->id,
-			// 		'agent_company_id' => $item->agent_company_id,
-			// 		'intake_id' => $item->intake_id,
-			// 		'finance_office_status' => $fo_status_completed->id,
-			// 	])->count();
-
-			// 	array_push($intake_names, $item->intake ? $item->intake->name : '');
-			// 	array_push($students_numbers, $confirmed_student_count);
-
-			// }
 
 			return res_msg('Intake agent students by agent company id.', 200, [
 				'intake_names'=> $intake_names,
