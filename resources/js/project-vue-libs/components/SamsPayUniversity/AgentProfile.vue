@@ -104,11 +104,11 @@
                                                     {{ cn(agentCompany, 'country.name') }}
                                                 </address>
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="d-flex" v-if="agentCompany.agent_mobile">
                                                 <i class="fa fa-phone mr-1 mt-25" aria-hidden="true"></i>
                                                 <p v-html="'+' + cn(agentCompany, 'country.calling_code') + agentCompany.agent_mobile"></p>
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="d-flex" v-if="agentCompany.email">
                                                 <i class="fa fa-envelope mr-1 mt-25" aria-hidden="true"></i>
                                                 <a :href="'mailto:' + agentCompany.email" v-html="agentCompany.email"></a>
                                             </div>
@@ -122,11 +122,11 @@
                                         <div class="card-body">
                                             <h5 class="mb-1">Contact Person</h5>
                                             <h6 v-html="agentCompany.contact_person"></h6>
-                                            <div class="d-flex">
+                                            <div class="d-flex" v-if="agentCompany.contact_number">
                                                 <i class="fa fa-phone mr-1 mt-25" aria-hidden="true"></i>
                                                 <p v-html="'+' + cn(agentCompany, 'country.calling_code') + agentCompany.contact_number"></p>
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="d-flex" v-if="agentCompany.contact_email">
                                                 <i class="fa fa-envelope mr-1 mt-25" aria-hidden="true"></i>
                                                 <a :href="'mailto:' + agentCompany.contact_email" v-html="agentCompany.contact_email"></a>
                                             </div>
