@@ -3107,12 +3107,14 @@ class AjaxController extends Controller{
 			$cl_status_confirmed = get_status('cl_status_confirmed');
 			$fo_status_completed = get_status('student_fo_status_completed');
 
-			$intakes = model('UniversityIntake')::where('status', $status_active->id)->latest()->take(14)->get();
+			$intakes = model('UniversityIntake')::latest()->take(14)->get();
 
+			// info($intakes);
+
+			// $agentStudentList = [];
 			
-			// return;
-
-			$agentStudentList = [];
+			$intake_names = [];
+			$students_numbers = [];
 
 			foreach($intakes as $intake) {
 				$agentStudentList = model('AgentStudentList')::with('intake', 'agent_confirmed_students')
@@ -3120,24 +3122,37 @@ class AjaxController extends Controller{
 					'agent_company_id' => $req->id,
 					'intake_id' => $intake->id,
 					'cl_status' => $cl_status_confirmed->id
-				])->get();
-			}
+				])->first();
 
-			$intake_names = [];
-			$students_numbers = [];
+				info($agentStudentList);
 
-			foreach($agentStudentList as $item) {
-				$confirmed_student_count = model('AgentStudent')::where([
-					'list_id' => $item->id,
-					'agent_company_id' => $item->agent_company_id,
-					'intake_id' => $item->intake_id,
-					'finance_office_status' => $fo_status_completed->id,
-				])->count();
+				// array_push($agentStudentList, $agentStudentData);
+				if ($agentStudentList) {
+					$confirmed_student_count = model('AgentStudent')::where([
+						'list_id' => $agentStudentList->id,
+						'agent_company_id' => $agentStudentList->agent_company_id,
+						'intake_id' => $intake->id,
+						'finance_office_status' => $fo_status_completed->id,
+					])->count();
+				}
 
-				array_push($intake_names, $item->intake ? $item->intake->name : '');
+				array_push($intake_names, $intake->name);
 				array_push($students_numbers, $confirmed_student_count);
-
 			}
+
+
+			// foreach($agentStudentList as $item) {
+			// 	$confirmed_student_count = model('AgentStudent')::where([
+			// 		'list_id' => $item->id,
+			// 		'agent_company_id' => $item->agent_company_id,
+			// 		'intake_id' => $item->intake_id,
+			// 		'finance_office_status' => $fo_status_completed->id,
+			// 	])->count();
+
+			// 	array_push($intake_names, $item->intake ? $item->intake->name : '');
+			// 	array_push($students_numbers, $confirmed_student_count);
+
+			// }
 
 			return res_msg('Intake agent students by agent company id.', 200, [
 				'intake_names'=> $intake_names,

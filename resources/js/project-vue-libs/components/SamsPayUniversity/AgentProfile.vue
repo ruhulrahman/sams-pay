@@ -264,16 +264,17 @@ export default{
             lineChartSimple: {
                 series: [
                     {
+                        name: 'Confirmed Students Count',
                         data: [],
                     },
                 ],
                 chartOptions: {
                     chart: {
                         zoom: {
-                        enabled: false,
+                            enabled: false,
                         },
                         toolbar: {
-                        show: false,
+                            show: false,
                         },
                     },
                     markers: {
@@ -288,26 +289,36 @@ export default{
                     },
                     stroke: {
                         curve: 'straight',
+                        width: 2
                     },
                     grid: {
                         xaxis: {
-                        lines: {
-                            show: true,
-                        },
+                            lines: {
+                                show: true,
+                            },
                         },
                     },
                     tooltip: {
                         custom(data) {
-                        return `${'<div class="px-1 py-50"><span>'}${
-                            data.series[data.seriesIndex][data.dataPointIndex]
-                        }%</span></div>`
+                            return `${'<div class="px-1 py-50"><span>'}${
+                                data.series[data.seriesIndex][data.dataPointIndex]
+                            } students</span></div>`
                         },
                     },
                     xaxis: {
+                        labels: {
+                            rotate: -45
+                        },
                         categories: [],
+                        title: {
+                            text: 'Intake'
+                        },
+                        tickPlacement: 'on'
                     },
                     yaxis: {
-                        // opposite: isRtl,
+                        title: {
+                            text: 'Confimred Students',
+                        },
                     },
                 },
             },
@@ -345,7 +356,11 @@ export default{
                 ])
                 this.$refs.intake_wise_students_appex_chart.updateOptions({
                     xaxis: {
+                        labels: {
+                            rotate: -45
+                        },
                         categories: res.data.intake_names,
+                        tickPlacement: 'on'
                     }
                 })
             } catch (err) {
