@@ -283,7 +283,7 @@ export default{
                         strokeColors: [$themeColors.light],
                         colors: [$themeColors.warning],
                     },
-                    colors: [$themeColors.warning],
+                    colors: [$themeColors.primary],
                     dataLabels: {
                         enabled: false,
                     },
