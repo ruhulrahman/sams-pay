@@ -198,3 +198,32 @@ export default{
     }
 }
 </script>
+
+<style>
+.student_remarks_list {
+    width: 100% !important;
+    height: 258px !important;
+    overflow-y: scroll !important;
+    /* overflow-x: hidden; */
+}
+
+.student_remarks_list::-webkit-scrollbar-track
+{
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+    background-color: #F5F5F5;
+    border-radius: 10px;
+}
+
+.student_remarks_list::-webkit-scrollbar
+{
+    width: 10px;
+    background-color: #F5F5F5;
+}
+
+.student_remarks_list::-webkit-scrollbar-thumb
+{
+    background-color: #047EAF;
+    border-radius: 10px;
+    background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
+}
+</style>

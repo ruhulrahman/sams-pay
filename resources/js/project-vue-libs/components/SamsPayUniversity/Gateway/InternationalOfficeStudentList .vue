@@ -146,10 +146,10 @@
             <div class="card-datatable table-responsive pt-0">
                 <div class="row-form mt-1">
                     <div class="col-md-6 mb-1 text-left float-left">
-                        <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
+                        <small @click="getStatusWiseListData('')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
                         <small @click="getStatusWiseListData('tagged')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
                         <small @click="getStatusWiseListData('not_tagged')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Not Tagged - ' + agentListStudentCount.total_student_not_tagged"></small>
-                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-6 mb-1 text-right float-right">
                         <!-- <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a> -->
@@ -628,6 +628,7 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+            this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
             this.$refs.assign_task_modal.getListData(agent_student_list);
@@ -965,7 +966,7 @@ export default{
             }
             
             try {
-                const params = Object.assign({}, { list_id: this.list_id })
+                const params = Object.assign({}, this.search, { list_id: this.list_id })
                 var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_international_office_student_total_comission_amount'), params);
                 this.totalCommissionAmount = commission_response.data.total_commission
 
@@ -977,6 +978,8 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
+
+            this.search.status = status
 
             if (status == 'student_unsort') {
                 this.studentNameAsc = 'student_name'
@@ -1023,6 +1026,15 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+
+            try {
+                const params = Object.assign({}, this.search, { list_id: this.list_id })
+                var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_international_office_student_total_comission_amount'), params);
+                this.totalCommissionAmount = commission_response.data.total_commission
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         getEnrollStatuses: async function(){
@@ -1518,9 +1530,13 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
+            var jq=this.jq();
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/international_office_student_list/'+hash_ids.encode(this.list_id, institute_id));
+            this.search.auth_id = ref.store_auth_user.id
+            var search_query = jq.param(this.search)
+            ref.info.download_url += '?' + search_query
 
         },
         get_fo_review_reason: async function(){
@@ -1629,32 +1645,6 @@ export default{
     background-color: #ddd;
 }
 
-.student_remarks_list {
-    width: 100% !important;
-    height: 258px !important;
-    overflow-y: scroll !important;
-    /* overflow-x: hidden; */
-}
-
-.student_remarks_list::-webkit-scrollbar-track
-{
-    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
-    background-color: #F5F5F5;
-    border-radius: 10px;
-}
-
-.student_remarks_list::-webkit-scrollbar
-{
-    width: 10px;
-    background-color: #F5F5F5;
-}
-
-.student_remarks_list::-webkit-scrollbar-thumb
-{
-    background-color: #047EAF;
-    border-radius: 10px;
-    background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
-}
 .overlap_avatar {
     margin-left: -10px;
 }

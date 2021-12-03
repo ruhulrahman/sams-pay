@@ -104,7 +104,7 @@ export default{
 
     .scrollbar_design::-webkit-scrollbar-thumb
     {
-        background-color: #3366FF;
+        background-color: #047EAF;
         border-radius: 10px;
         background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
     }

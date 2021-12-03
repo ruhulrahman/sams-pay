@@ -36,6 +36,17 @@ class AgentStudentList extends Model{
     //   return $this->hasMany(AgentCompany::class);
     // }
 
+    public function agent_students()
+    {
+      return $this->hasMany(AgentStudent::class, 'list_id');
+    }
+
+    public function agent_confirmed_students()
+    {
+      $fo_status_completed = get_status('student_fo_status_completed');
+      return $this->hasMany(AgentStudent::class, 'list_id')->where('finance_office_status', $fo_status_completed);
+    }
+
     public function intake(){
       return $this->belongsTo(UniversityIntake::class, 'intake_id');
     }

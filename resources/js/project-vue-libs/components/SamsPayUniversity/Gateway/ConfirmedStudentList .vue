@@ -51,7 +51,7 @@
             </div>
             <div class="col-md-6 d-flex">
                 <div class="col-md-9">
-                    <button type="button" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</button>
+                    <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
                     <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
                     <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
                     <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_agent()">
@@ -113,7 +113,7 @@
                 <div class="form-row" style="margin-top: 15px;">
                     <div class="col-md-5 pl-2">
                         <!-- <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small> -->
-                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + float2(totalCommissionAmount)"></span>
+                        <span v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></span>
                     </div>
                     <div class="col-md-7">
                         <div class="d-flex align-items-center float-right  mb-1">
@@ -392,6 +392,7 @@ import StudentListRequest from '../Partials/StudentListRequest.vue';
 import { ListIcon} from 'vue-feather-icons';
 import ActivityLog from '../Partials/ActivityLog.vue';
 import AssignTask from '../Partials/AssignTask.vue';
+import Hashids from 'hashids';
 
 export default{
     name: 'InternationalOfficeStudentList',
@@ -496,6 +497,7 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+            this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
             this.$refs.assign_task_modal.getListData(agent_student_list);
@@ -602,6 +604,7 @@ export default{
         },
         async searchData () {
             this.getConfirmedListData()
+            this.gen_download_url()
         },
         setActive: function (menuItem) {
             this.activeItem = menuItem // no need for Vue.set()
@@ -858,7 +861,7 @@ export default{
             }
             
             try {
-                const params = Object.assign({}, { list_id: this.list_id })
+                const params = Object.assign({}, this.search, { list_id: this.list_id })
                 var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_confirmed_student_total_comission_amount'), params);
                 this.totalCommissionAmount = commission_response.data.total_commission
 
@@ -871,7 +874,9 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-             if (status == 'student_unsort') {
+            this.search.status = status
+
+            if (status == 'student_unsort') {
                 this.studentNameAsc = 'student_name'
             }
 
@@ -922,6 +927,15 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_list_data', 'hide');
+            }
+            
+            try {
+                const params = Object.assign({}, this.search, { list_id: this.list_id })
+                var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_confirmed_student_total_comission_amount'), params);
+                this.totalCommissionAmount = commission_response.data.total_commission
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
         toggle_list_comment_form: async function(){
@@ -1022,13 +1036,24 @@ export default{
         },
         toggle_modal_agent_student_activity_log: function(){
             this.flag.show_modal_agent_student_activity_log = !this.flag.show_modal_agent_student_activity_log;
+        },
+        gen_download_url: function () {
+            var ref=this;
+            var jq=this.jq();
+            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var institute_id = ref.store_auth_user.institute_id;
+            ref.info.download_url = ref.url('download/confirmed_student_list/'+hash_ids.encode(this.list_id, institute_id));
+            this.search.auth_id = ref.store_auth_user.id
+            var search_query = jq.param(this.search)
+            ref.info.download_url += '?' + search_query
         }
     },
     computed: {
+        store_auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
+        },
         store_countries: function(){
-            
             return this.$store.state.site.countries
-
         },
         treeselect_countries: function(){
             return this.store_countries.map(each=>{
@@ -1075,6 +1100,7 @@ export default{
                 label: item.name
             }
         });
+        this.gen_download_url()
         // this.$refs.student_remarks_component.getStudentRemarksListData()
     }
 }

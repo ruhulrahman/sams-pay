@@ -15,9 +15,10 @@
     "@riophae/vue-treeselect": "^0.4.0",
     "@vue/cli-service": "^4.5.13",
     "@vue/cli-service-global": "^4.5.13",
-    "apexcharts": "^3.30.0",
+    "apexcharts": "^3.31.0",
     "bootstrap-sweetalert": "^1.0.1",
     "bootstrap-vue": "^2.21.2",
+    "echarts": "^5.2.2",
     "feather-icons": "^4.28.0",
     "filepond-plugin-image-preview": "^4.6.6",
     "flatpickr": "^4.6.9",
@@ -41,6 +42,7 @@
     "vue": "^2.6.14",
     "vue-apexcharts": "^1.6.2",
     "vue-custom-element": "^3.3.0",
+    "vue-echarts": "^6.0.0",
     "vue-feather-icons": "^5.1.0",
     "vue-flatpickr-component": "^8.1.7",
     "vue-router": "^3.5.2",
@@ -66,5 +68,8 @@
       ],
       "extensions": "js,vue"
     }
+  },
+  "devDependencies": {
+    "@vue/composition-api": "^1.4.1"
   }
 }

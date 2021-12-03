@@ -55,7 +55,7 @@
                         <small @click="getStatusWiseListData('in_status')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'WI - ' + total_in_status"></small>
                         <small @click="getStatusWiseListData('ir_status')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'IR - ' + total_ir_status"></small>
                         <small @click="getStatusWiseListData('ip_status')" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
-                        <small class="mr-1" v-html="'Projected Commission - ' + float2(random_number(15000))"></small>
+                        <b class="mr-1" v-html="'Projected Commission - £ ' + integer(random_number(15000))"></b>
                     </div>
                     <div class="col-md-5  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -120,7 +120,7 @@
                                 <th class="px-1">Students</th>
                                 <!-- <th class="text-center">Auto Verified</th> -->
                                 <!-- <th>Dispute</th> -->
-                                <th class="text-center">Projected Comm</th>
+                                <th class="text-right">Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
                                 <th class="text-center">Actions</th>
                                 <!-- <th>Accepted</th>
@@ -222,7 +222,7 @@
                                     <small class="text-danger" v-html="item.student_total_dispute + ' Dispute'"></small>
                                 </td> -->
                                 <!-- <td class="text-center dispute">-</td> -->
-                                <td class="projected-comm text-center">
+                                <td class="projected-comm text-right">
                                     &#163; <span v-html="float2(random_number(15000))"></span>
                                 </td>
                                 <td class="text-center">
@@ -436,6 +436,7 @@ export default{
 
             this.search.agent_code= '';
             this.search.agent_name= '';
+            this.search.region_id= null;
             this.search.country_id= null;
             this.search.account_manager_id= null;
             this.search.uni_ref_no= '';
@@ -711,9 +712,13 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
+            var jq=this.jq();
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/intake_wise_agent_list/'+hash_ids.encode(ref.info.intake.id, institute_id));
+            this.search.auth_id = ref.store_auth_user.id
+            var search_query = jq.param(this.search)
+            ref.info.download_url += '?' + search_query
 
         },
         is_intake_within_deadline: function(){
@@ -781,8 +786,8 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_account_managers'));
                 this.accountManagerList = res.data.managers.map(item => {
                     return {
-                        id: item.id,
-                        label: item.family_name + item.given_name
+                        id: item ? item.id : '',
+                        label: item ? item.given_name + ' ' + item.family_name : ''
                     }
                 })
 
