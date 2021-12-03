@@ -275,6 +275,7 @@ export default {
 			var ref=this;
 
 			ref.flag.comm_form=!ref.flag.comm_form;
+      ref.flag.disable_submit=false;
 
 			if(!ref.flag.comm_form){
 				ref.reset_comm_form();
@@ -342,9 +343,9 @@ export default {
         
       }catch(err){
         ref.alert(ref.err_msg(err), 'error');
-        ref.flag.disable_submit=false;
       }finally{
         ref.wait_me('.sidebar-form', 'hide');
+        ref.flag.disable_submit=false;
       }
 
     },
