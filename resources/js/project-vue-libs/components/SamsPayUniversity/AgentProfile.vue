@@ -32,7 +32,8 @@
                                 <!-- profile picture -->
                                 <div class="profile-img-container d-flex align-items-center">
                                     <div class="profile-img">
-                                        <img :src="url('static/img/agent/avatar-2.png')" class="rounded img-fluid" alt="Card image" />
+                                        <!-- <img :src="url('static/img/agent/avatar-2.png')" class="rounded img-fluid" alt="Card image" /> -->
+                                        <img :src="cn(agentCompany, 'contact_person_country.flag_url')" class="rounded img-fluid" alt="Card image" />
                                     </div>
                                     <!-- profile title -->
                                     <div class="profile-title ml-3">
@@ -83,165 +84,158 @@
                 </div>
                 <!--/ profile header -->
 
-                
-
-                    <!-- profile info section -->
-                    <section id="profile-info">
-                        <div class="row">
-                            <div class="col-lg-3 col-12 order-2 order-lg-1">
-                                <!-- about -->
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h5 class="mb-75">About Company</h5>
-                                        <!-- <p class="card-text">
-                                            Tart I love sugar plum I love oat cake. Sweet ⭐️ roll caramels I love jujubes. Topping cake wafer.
-                                        </p> -->
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Active At:</h5>
-                                            <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Address 1:</h5>
-                                            <div v-if="agentCompany.office">
-                                                <p class="card-text" v-html="agentCompany.office.address_one"></p>
+                <!-- profile info section -->
+                <section id="profile-info">
+                    <div class="row">
+                        <div class="col-lg-4 col-12">
+                            <div class="row">
+                                <div class="col-12 order-2 order-lg-1">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="mb-1">Company Details</h5>
+                                            <h6 v-html="agentCompany.name"></h6>
+                                            <div class="d-flex">
+                                                <i class="fa fa-map-marker mr-1 mt-25"></i>
+                                                <address>
+                                                    {{ cn(agentCompany, 'office.address_one') }} {{ cn(agentCompany, 'office.address_one') ? ', ': '' }}
+                                                    {{ cn(agentCompany, 'office.address_two') }} {{ cn(agentCompany, 'office.address_two') ? ', ': '' }}
+                                                    {{ cn(agentCompany, 'office.state') }} {{ cn(agentCompany, 'office.state') ? ', ': '' }}
+                                                    {{ cn(agentCompany, 'office.city') }} {{ cn(agentCompany, 'office.city') ? ', ': '' }}
+                                                    {{ cn(agentCompany, 'country.name') }}
+                                                </address>
                                             </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Address 2:</h5>
-                                            <div v-if="agentCompany.office">
-                                                <p class="card-text" v-html="agentCompany.office.address_two"></p>
+                                            <div class="d-flex">
+                                                <i class="fa fa-phone mr-1 mt-25" aria-hidden="true"></i>
+                                                <p v-html="'+' + cn(agentCompany, 'country.calling_code') + agentCompany.agent_mobile"></p>
                                             </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">State:</h5>
-                                            <div v-if="agentCompany.office">
-                                                <p class="card-text" v-html="agentCompany.office.state"></p>
-                                            </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">City:</h5>
-                                            <div v-if="agentCompany.office">
-                                                <p class="card-text" v-html="agentCompany.office.city"></p>
-                                            </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Zipcode:</h5>
-                                            <div v-if="agentCompany.office">
-                                                <p class="card-text" v-html="agentCompany.office.zipcode"></p>
-                                            </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Country:</h5>
-                                            <div class="avatar-wrapper" v-if="agentCompany.country">
-                                                <div class="avatar mr-1" v-tooltip="agentCompany.country.name">
-                                                    <img :src="agentCompany.country.flag_url" alt="Avatar" height="32" width="32">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Email:</h5>
-                                            <p class="card-text" v-html="agentCompany.email"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Mobile:</h5>
-                                            <p class="card-text" v-html="agentCompany.agent_mobile"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Region:</h5>
-                                            <div v-if="agentCompany.region_country">
-                                                <p class="card-text" v-if="agentCompany.region_country.region" v-html="agentCompany.region_country.region.title"></p>
-                                            </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Agreement Expiry:</h5>
-                                            <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Agreement Renewable:</h5>
-                                            <p class="card-text" v-html="agentCompany.agreement_renewable"></p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!--/ about -->
-                            </div>
-                            <div class="col-lg-3 col-12 order-2 order-lg-1">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h5 class="mb-75">Contact Person</h5>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Name:</h5>
-                                            <p class="card-text" v-html="agentCompany.contact_person"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Designation:</h5>
-                                            <p class="card-text" v-html="agentCompany.contact_person_designation"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Email:</h5>
-                                            <p class="card-text" v-html="agentCompany.contact_email"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Mobile:</h5>
-                                            <p class="card-text" v-html="agentCompany.contact_number"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Country:</h5>
-                                            <div class="avatar-wrapper" v-if="agentCompany.contact_person_country">
-                                                <div class="avatar mr-1" v-tooltip="agentCompany.contact_person_country.name">
-                                                    <img :src="agentCompany.contact_person_country.flag_url" alt="Avatar" height="32" width="32">
-                                                </div>
+                                            <div class="d-flex">
+                                                <i class="fa fa-envelope mr-1 mt-25" aria-hidden="true"></i>
+                                                <a :href="'mailto:' + agentCompany.email" v-html="agentCompany.email"></a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-12 order-2 order-lg-1">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h5 class="mb-75">Account Manager</h5>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Name:</h5>
-                                            <p class="card-text" v-if="agentCompany.account_manager" v-html="agentCompany.account_manager.family_name + ' ' + agentCompany.account_manager.given_name"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Designation:</h5>
-                                            <p class="card-text" v-if="agentCompany.account_manager" v-html="agentCompany.account_manager.designation"></p>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Email:</h5>
-                                            <p class="card-text" v-if="agentCompany.account_manager" v-html="agentCompany.account_manager.email"></p>
+                            <div class="row mt-1">
+                                <div class="col-12 order-lg-1">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="mb-1">Contact Person</h5>
+                                            <h6 v-html="agentCompany.contact_person"></h6>
+                                            <div class="d-flex">
+                                                <i class="fa fa-phone mr-1 mt-25" aria-hidden="true"></i>
+                                                <p v-html="'+' + cn(agentCompany, 'country.calling_code') + agentCompany.contact_number"></p>
+                                            </div>
+                                            <div class="d-flex">
+                                                <i class="fa fa-envelope mr-1 mt-25" aria-hidden="true"></i>
+                                                <a :href="'mailto:' + agentCompany.contact_email" v-html="agentCompany.contact_email"></a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-12 order-2 order-lg-1">
-                                <div class="card">
-                                    <div class="card-body">
-                                        <h5 class="mb-75">Supervisor</h5>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Name:</h5>
-                                            <div v-if="agentCompany.supervisor">
-                                                <p class="card-text" v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></p>
-                                            </div>
-                                        </div>
-                                        <div class="mt-2">
-                                            <h5 class="mb-75">Email:</h5>
-                                            
-                                            <div v-if="agentCompany.supervisor">
-                                                <p class="card-text" v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.email"></p>
-                                            </div>
+                            <div class="row mt-1">
+                                <div class="col-12 order-lg-1">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="mb-1">Bank Details ***</h5>
+                                            <p class="card-text" v-html="'Bank Name'"></p>
+                                            <p class="card-text" v-html="'Account Name'"></p>
+                                            <p class="card-text" v-html="'Account Number'"></p>
+                                            <p class="card-text" v-html="'Routing Number/SWIFT CODE'"></p>
+                                            <p class="card-text" v-html="'Country'"></p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </section>
-                    <!--/ profile info section -->
+                        <div class="col-lg-8 col-12">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="mb-75">Agent's Account Summary</h5>
+                                            <div class="row">
+                                                <div class="col-6 border-right">
+                                                    <div class="mt-1">
+                                                        <h6>Banner Code:</h6>
+                                                        <p class="card-text" v-html="agentCompany.agent_code"></p>
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <h6>Account Manager: <i class="fa fa-calendar cursor-pointer pull-right" v-tooltip="'Account Manager History'"></i></h6>
+                                                        <p class="card-text" v-if="agentCompany.account_manager" v-html="agentCompany.account_manager.family_name + ' ' + agentCompany.account_manager.given_name"></p>
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <h6 class="mb-75">Regional Manager:</h6>
+                                                        <div v-if="agentCompany.supervisor">
+                                                            <p class="card-text" v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <h6>Origin:</h6>
+                                                        <div v-if="agentCompany.region_country">
+                                                            <p class="card-text" v-if="agentCompany.region_country.region">
+                                                                {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="mt-1">
+                                                        <h6>Expiry:</h6>
+                                                        <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p>
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <h6>Renewal:</h6>
+                                                        <p class="card-text" v-html="agentCompany.agreement_renewable + ' times'"></p>
+                                                    </div>
+                                                    <div class="mt-1">
+                                                        <h6>Active since:</h6>
+                                                        <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-12">
+                                    <div class="card wait_me_apex_chart">
+                                        <div class="card-body">
+                                            <h5>Joined Students</h5>
+                                            <!-- <div class="d-flex justify-content-between flex-wrap">
+                                                <div class="mb-1 mb-sm-0">
+                                                    <span class="text-muted">Commercial networks and enterprises</span>
+                                                </div>
+                                                <div class="d-flex align-content-center mb-1 mb-sm-0">
+                                                    <h1 class="font-weight-bolder ">$ 183,382</h1>
+                                                    <div class="pt-25 ml-75">
+                                                    <div class="badge badge-light-secondary">
+                                                        <span class="font-weight-bolder align-middle"> 24%</span>
+                                                    </div>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+
+                                            <!-- echart -->
+                                            <vue-apex-charts
+                                                    ref="intake_wise_students_appex_chart"
+                                                    type="line"
+                                                    height="350"
+                                                    :options="lineChartSimple.chartOptions"
+                                                    :series="lineChartSimple.series"
+                                                />
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </div>
-
         </div>
-
-
     </main-layout>
 </section>
 </template>
@@ -250,17 +244,73 @@
 
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
+import VueApexCharts from 'vue-apexcharts'
+import apexChatData from './Partials/apexChartData'
+import { $themeColors } from './Partials/themeConfig'
 
 export default{
     name: 'AgentProfile',
     components:{
         MainLayout,
+        VueApexCharts,
     },
     data:()=>{
         return {
+            apexChatData,
             agent_id: {},
             agentCompany: {},
-            countryList: []
+            countryList: [],
+            intakeStudnetList: [],
+            lineChartSimple: {
+                series: [
+                    {
+                        data: [],
+                    },
+                ],
+                chartOptions: {
+                    chart: {
+                        zoom: {
+                        enabled: false,
+                        },
+                        toolbar: {
+                        show: false,
+                        },
+                    },
+                    markers: {
+                        strokeWidth: 7,
+                        strokeOpacity: 1,
+                        strokeColors: [$themeColors.light],
+                        colors: [$themeColors.warning],
+                    },
+                    colors: [$themeColors.warning],
+                    dataLabels: {
+                        enabled: false,
+                    },
+                    stroke: {
+                        curve: 'straight',
+                    },
+                    grid: {
+                        xaxis: {
+                        lines: {
+                            show: true,
+                        },
+                        },
+                    },
+                    tooltip: {
+                        custom(data) {
+                        return `${'<div class="px-1 py-50"><span>'}${
+                            data.series[data.seriesIndex][data.dataPointIndex]
+                        }%</span></div>`
+                        },
+                    },
+                    xaxis: {
+                        categories: [],
+                    },
+                    yaxis: {
+                        // opposite: isRtl,
+                    },
+                },
+            },
         };
     },
     methods:{
@@ -277,6 +327,42 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me', 'hide');
+            }
+        },
+        getIntakeWiseStudentsByAgentId: async function (agent_id) {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.wait_me_apex_chart');
+                const params = { id: agent_id }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_agent_students_by_agent_company_id'), params);
+                this.intakeStudnetList = res.data.list
+                console.log('res.data.list', res.data.list)
+                console.log('this.lineChartSimple.series', this.lineChartSimple.series)
+                console.log('this.lineChartSimple.chartOptions.xaxis.categories', this.lineChartSimple.chartOptions.xaxis.categories)
+                // this.lineChartSimple.series[0].data = res.data.students_numbers
+                // this.lineChartSimple.chartOptions.xaxis.categories = res.data.intake_names
+                this.$refs.intake_wise_students_appex_chart.updateSeries([
+                    {
+                        data: res.data.students_numbers,
+                    },
+                ])
+                this.$refs.intake_wise_students_appex_chart.updateOptions({
+                    xaxis: {
+                        categories: res.data.intake_names,
+                    }
+                })
+                // this.$refs.intake_wise_students_appex_chart.updateOptions()
+                // res.data.list.map(item => {
+                //     // this.lineChartSimple.series[0].data.push(item.students_number) 
+                //     this.lineChartSimple.series = (item.students_number) 
+                //     this.lineChartSimple.chartOptions.xaxis.categories.push(item.intake_name) 
+                // })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_apex_chart', 'hide');
             }
         },
     },
@@ -304,6 +390,12 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.agent_id = this.hash_id(this.$route.params.id, false)[0]
+        if (this.agent_id) {
+            this.getIntakeWiseStudentsByAgentId(this.agent_id);
+        } else {
+            this.$router.push('/agency-list')
+        }
     }
 }
 </script>

@@ -3101,6 +3101,50 @@ class AjaxController extends Controller{
 				'auth_university' => $auth_university
 			]);
 
+		} else if($name=="get_intake_agent_students_by_agent_company_id"){
+
+			$status_active = get_status('intake_status_published');
+			$cl_status_confirmed = get_status('cl_status_confirmed');
+			$fo_status_completed = get_status('student_fo_status_completed');
+
+			$intakes = model('UniversityIntake')::where('status', $status_active->id)->latest()->take(14)->get();
+
+			
+			// return;
+
+			$agentStudentList = [];
+
+			foreach($intakes as $intake) {
+				$agentStudentList = model('AgentStudentList')::with('intake', 'agent_confirmed_students')
+				->where([
+					'agent_company_id' => $req->id,
+					'intake_id' => $intake->id,
+					'cl_status' => $cl_status_confirmed->id
+				])->get();
+			}
+			info($agentStudentList);
+
+			$intake_names = [];
+			$students_numbers = [];
+
+			foreach($agentStudentList as $item) {
+				$confirmed_student_count = model('AgentStudent')::where([
+					'list_id' => $item->id,
+					'agent_company_id' => $item->agent_company_id,
+					'intake_id' => $item->intake_id,
+					'finance_office_status' => $fo_status_completed->id,
+				])->count();
+				
+				array_push($intake_names, $item->intake ? $item->intake->name : '');
+				array_push($students_numbers, $confirmed_student_count);
+
+			}
+
+			return res_msg('Intake agent students by agent company id.', 200, [
+				'intake_names'=> $intake_names,
+				'students_numbers'=> $students_numbers,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
