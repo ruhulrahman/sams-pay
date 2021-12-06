@@ -42,7 +42,7 @@
             </ul> -->
             <div class="recipents-badges">
                 <span class="badge badge-pill badge-light-info m-25" v-for="(receiver, index) in receiverAgentCompanyList" :key="index">
-                    <span v-html="receiver.name"></span>
+                    <span @click="gotoAgentProfilePage(receiver)" class="cursor-pointer" v-html="receiver.name"></span>
                 </span>
             </div>
             <template #modal-footer>
@@ -232,6 +232,11 @@ export default{
         this.setup_urls();
     },
     methods:{
+        gotoAgentProfilePage: function (item) {
+            if (item.agent_company) {
+                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
+            }
+        },
         showAgentCompanyListModal: function (item) {
             this.receiverAgentCompanyList = item.receivers
             this.$refs.receiver_list_modal.show()

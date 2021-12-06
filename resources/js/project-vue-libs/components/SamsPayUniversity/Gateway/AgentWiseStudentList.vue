@@ -102,6 +102,7 @@
                                 <international-office-student-list ref="io_student_list"
                                     :asVisitorListInfo="asVisitorListInfo"
                                     :userTreeselect="userTreeselectList"
+                                    :statusGroupList="statusGroupList"
                                     :list_id="list_id">
                                 </international-office-student-list>
                             </div>
@@ -161,6 +162,7 @@ export default{
             list_id: null,
             intake_id: null,
             activeItem: 'one',
+            statusGroupList: [],
             userTreeselectList: [],
             asVisitorListInfo: [],
             agentStudentListItem: {},
@@ -294,6 +296,19 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getStatusesByGroup: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_status_groups_with_statuses'));
+                this.statusGroupList = res.data.status_groups
+                // console.log('this.statusGroupList', this.statusGroupList)
+                // this.ioStatuses = res.data
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
     },
@@ -303,6 +318,7 @@ export default{
         if (this.$route.params.active_tab) {
             this.activeItem = this.$route.params.active_tab
         }
+        this.getStatusesByGroup()
     },
     mounted: function(){
         feather.replace();

@@ -33,7 +33,8 @@
                                 <div class="profile-img-container d-flex align-items-center">
                                     <div class="profile-img">
                                         <!-- <img :src="url('static/img/agent/avatar-2.png')" class="rounded img-fluid" alt="Card image" /> -->
-                                        <img :src="cn(agentCompany, 'contact_person_country.flag_url')" class="rounded img-fluid" alt="Card image" />
+                                        <!-- <img :src="cn(agentCompany, 'contact_person_country.flag_url')" class="rounded img-fluid" alt="Card image" /> -->
+                                        <img :src="agentCompany.logo_url" class="rounded img-fluid" style="width: 100%; height: 100%" alt="Card image" />
                                     </div>
                                     <!-- profile title -->
                                     <div class="profile-title ml-3">

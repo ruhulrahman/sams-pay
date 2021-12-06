@@ -186,7 +186,7 @@
                                             </span>
                                             </div>
                                             <small class="text-truncate align-middle cursor-pointer">
-                                                <small class="badge badge-pill badge-light-primary" v-html="item.agent_code"></small>
+                                                <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary" v-html="item.agent_code"></small>
                                             </small>
                                         </div>
                                     </div>
@@ -411,6 +411,9 @@ export default{
         };
     },
     methods:{
+        gotoAgentProfilePage: function (item) {
+            this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+        },
         gotoDisputeListPage: function () {
             this.$router.push('/gateway/dispute-list')
         },
@@ -627,7 +630,6 @@ export default{
                         var counter_res = await jq.get(ref.url('api/v1/university/ajax/intake_wise_agent_student_list_count'), {
                             intake_id: intake_id
                         });
-                        console.log('counter_res', counter_res)
 
                         ref.total_list_data = counter_res.data.total_list_data
                         ref.total_io_status = counter_res.data.total_io_status

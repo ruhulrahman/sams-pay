@@ -63,7 +63,7 @@
                                 <div class="tab-content" style="padding:15px;">
                                     <!-- general tab -->
                                     <div class="tab-pane" :class="{ active: active_tab === 'general' }" id="account-vertical-general">
-                                        <!-- <div class="media">
+                                        <!-- <div class="media mb-2">
                                                 <div style="height: 150px; width: 200px">
                                                     <vue-upload-avatar class="company-logo-uploader" :init_img="info.company.logo_url" v-on:confirmedUpload="upload_company_logo"></vue-upload-avatar>
                                                 </div>

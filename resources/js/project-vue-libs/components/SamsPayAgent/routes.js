@@ -15,6 +15,7 @@ import ChangePassword from './ChangePassword.vue';
 import ConfirmedStudentList from './ConfirmedStudentList.vue';
 import IntakeWiseStudentList from './IntakeWiseStudentList.vue';
 import AsListReq from './AsListReq.vue';
+import GeneralSettings from './GeneralSettings.vue';
 
 export default [
     {
@@ -85,9 +86,15 @@ export default [
       path: '/intake-wise-student-list/:list_id/:intake_id/:active_tab?',
       component: IntakeWiseStudentList,
       name: 'IntakeWiseStudentList'
-    },{
+    },
+    {
       path: '/communications',
       component: AsListReq,
       name: 'AsListReq'
-    }
+    },
+    {
+      path: '/general-settings',
+      component: GeneralSettings,
+      name: 'GeneralSettings'
+    },
 ]

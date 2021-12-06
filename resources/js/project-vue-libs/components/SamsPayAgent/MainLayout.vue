@@ -352,15 +352,15 @@ export default{
                         url:'/communications',
                         expand:false,
                         children: null
-                    }
-                    // {
-                    //     id:'confirm_list',
-                    //     label:'Confirm List',
-                    //     icon:'mail',
-                    //     url:null,
-                    //     expand:false,
-                    //     children: null
-                    // },
+                    },
+                    {
+                        id:'general_information_setting',
+                        label:'Settings',
+                        icon:'settings',
+                        url:'/general-settings',
+                        expand:false,
+                        children: null
+                    },
                     /* {
                         id:'invoices',
                         label:'Invoices',

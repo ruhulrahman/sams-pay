@@ -3143,6 +3143,14 @@ class AjaxController extends Controller{
 				'commission_amount_paid'=> $commission_amount_paid,
 			]);
 
+		} else if ($name == "get_status_groups_with_statuses") {
+
+			$status_groups = model('StatusGroup')::with('statuses')->get();
+
+			return res_msg('Statuse groups data', 200, [
+				'status_groups' => $status_groups
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
