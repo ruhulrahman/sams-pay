@@ -301,7 +301,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="enroll_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentEnrollStatuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
                                                 <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
                                             </b-dropdown-item>
                                     </b-dropdown>
@@ -321,7 +321,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="io_status_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentIoStatuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -1159,7 +1159,7 @@ export default{
         enroll_name: function(row){
 
             var ref=this;
-            const status =  ref.enroll_statuses.find(item=>{
+            const status =  ref.studentEnrollStatuses.find(item=>{
                 if (item.id == row.student_enrollment_status) {
                     return item
                 }
@@ -1176,7 +1176,7 @@ export default{
         enroll_status_color: function(row){
 
             var ref=this;
-            const status =  ref.enroll_statuses.find(item=>{
+            const status =  ref.studentEnrollStatuses.find(item=>{
                 if (item.id == row.student_enrollment_status) {
                     return item
                 }
@@ -1192,7 +1192,7 @@ export default{
         io_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_io_statuses.find(item=>{
+            const status =  ref.studentIoStatuses.find(item=>{
                 if (item.id == row.io_status) {
                     return item
                 }
@@ -1209,7 +1209,7 @@ export default{
         io_status_color: function(row){
 
             var ref=this;
-            const status =  ref.student_io_statuses.find(item=>{
+            const status =  ref.studentIoStatuses.find(item=>{
                 if (item.id == row.io_status) {
                     return item
                 }
@@ -1603,17 +1603,37 @@ export default{
         },
         agentTaggedStatuses: function() {
             const agentTaggedStatusGroup = this.statusGroupList.find(item => item.code == 'agent_tagged_statuses')
-            console.log('agentTaggedStatusGroup', agentTaggedStatusGroup)
             return agentTaggedStatusGroup.statuses.map(item => {
                         return Object.assign({}, item, JSON.parse(item.data))
                     })
+        },
+        studentEnrollStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_enroll_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
+        studentIoStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_international_office_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
+        student_io_statuses_treeselect: function() {
+            const filterData = this.studentIoStatuses.filter(item => item.code != 'student_io_status_on_hold')
+                return filterData.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
         }
     },
     created: function(){
         this.setup_urls();
-        this.getIOStatuses();
-        this.getEnrollStatuses();
-        this.getStudentIOstatuses();
+        // this.getIOStatuses();
+        // this.getEnrollStatuses();
+        // this.getStudentIOstatuses();
         this.gen_download_url();
     },
     mounted: async function() {

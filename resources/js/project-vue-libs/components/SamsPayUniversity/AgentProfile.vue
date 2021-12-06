@@ -52,31 +52,6 @@
                                         <i data-feather="align-justify" class="font-medium-5"></i>
                                     </button>
 
-                                    <!-- collapse  -->
-                                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                                        <div class="profile-tabs d-flex justify-content-between flex-wrap mt-1 mt-md-0">
-                                            <ul class="nav nav-pills mb-0">
-                                                <li class="nav-item">
-                                                    <a class="nav-link font-weight-bold active" href="javascript:void(0)">
-                                                        <span class="d-none d-md-block">About</span>
-                                                        <i data-feather="rss" class="d-block d-md-none"></i>
-                                                    </a>
-                                                </li>
-                                                <!-- <li class="nav-item">
-                                                    <a class="nav-link font-weight-bold" href="javascript:void(0)">
-                                                        <span class="d-none d-md-block">About</span>
-                                                        <i data-feather="info" class="d-block d-md-none"></i>
-                                                    </a>
-                                                </li> -->
-                                            </ul>
-                                            <!-- edit button -->
-                                            <!-- <button class="btn btn-primary">
-                                                <i data-feather="edit" class="d-block d-md-none"></i>
-                                                <span class="font-weight-bold d-none d-md-block">Edit</span>
-                                            </button> -->
-                                        </div>
-                                    </div>
-                                    <!--/ collapse  -->
                                 </nav>
                                 <!--/ navbar -->
                             </div>

@@ -280,7 +280,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="payment_status_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_payment_statuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentPaymentStatuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -296,7 +296,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="fo_status_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentfoStatuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -1162,7 +1162,7 @@ export default{
         fo_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_fo_statuses.find(item=>{
+            const status =  ref.studentfoStatuses.find(item=>{
                 if (item.id == row.finance_office_status) {
                     return item
                 }
@@ -1179,7 +1179,7 @@ export default{
         fo_status_color: function(row){
 
             var ref=this;
-            const status =  ref.student_fo_statuses.find(item=>{
+            const status =  ref.studentfoStatuses.find(item=>{
                 if (item.id == row.finance_office_status) {
                     return item
                 }
@@ -1195,7 +1195,7 @@ export default{
         payment_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_payment_statuses.find(item=>{
+            const status =  ref.studentPaymentStatuses.find(item=>{
                 if (item.id == row.payment_status) {
                     return item
                 }
@@ -1212,7 +1212,7 @@ export default{
         payment_status_color: function(row){
 
             var ref=this;
-            const status =  ref.student_payment_statuses.find(item=>{
+            const status =  ref.studentPaymentStatuses.find(item=>{
                 if (item.id == row.payment_status) {
                     return item
                 }
@@ -1497,12 +1497,24 @@ export default{
         },
         commission_calculate: function () {
             return this.commissionable_tuition_fee_calculate * (parseFloat(this.editItem.commission_percentage) / 100)
-        }
+        },
+        studentPaymentStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_payment_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
+        studentfoStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_finance_office_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
     },
     created: function(){
         this.setup_urls();
-        this.getStudentIOstatuses();
-        this.getStudentFOstatuses();
+        // this.getStudentIOstatuses();
+        // this.getStudentFOstatuses();
     },
     mounted: async function(){
         feather.replace();

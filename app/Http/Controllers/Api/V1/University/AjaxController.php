@@ -3145,7 +3145,7 @@ class AjaxController extends Controller{
 
 		} else if ($name == "get_status_groups_with_statuses") {
 
-			$status_groups = model('StatusGroup')::with('statuses')->get();
+			$status_groups = model('StatusGroup')::with('statuses')->where('active', 1)->get();
 
 			return res_msg('Statuse groups data', 200, [
 				'status_groups' => $status_groups
