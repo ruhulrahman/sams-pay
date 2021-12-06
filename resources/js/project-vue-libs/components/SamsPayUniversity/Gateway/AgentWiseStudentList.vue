@@ -314,7 +314,7 @@ export default{
                         label: item.course_level.name
                     }
                 });
-                // console.log('this.courseLevelList', res.data.list)
+                console.log('this.courseLevelList', this.courseLevelList)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -350,6 +350,7 @@ export default{
         this.gateway_count_student_by_statuses();
         this.getUniversityUsers();
         this.getAgentStudentListVisitorList();
+        this.getCourseLevelList()
         // this.getAgentListInfoByListId()
     }
 }
