@@ -103,6 +103,7 @@
                                     :asVisitorListInfo="asVisitorListInfo"
                                     :userTreeselect="userTreeselectList"
                                     :statusGroupList="statusGroupList"
+                                    :courseLevelList="courseLevelList"
                                     :list_id="list_id">
                                 </international-office-student-list>
                             </div>
@@ -111,6 +112,8 @@
                                 <finance-office-student-list ref="fo_student_list"
                                     :asVisitorListInfo="asVisitorListInfo"
                                     :userTreeselect="userTreeselectList"
+                                    :statusGroupList="statusGroupList"
+                                    :courseLevelList="courseLevelList"
                                     :list_id="list_id"
                                     v-on:s-confirm="getAgentListInfoByListId">
                                 </finance-office-student-list>
@@ -120,6 +123,8 @@
                                 <confirmed-student-list ref="confirm_student_list"
                                     :asVisitorListInfo="asVisitorListInfo"
                                     :userTreeselect="userTreeselectList"
+                                    :statusGroupList="statusGroupList"
+                                    :courseLevelList="courseLevelList"
                                     :list_id="list_id">
                                 </confirmed-student-list>
                             </div>
@@ -163,6 +168,7 @@ export default{
             intake_id: null,
             activeItem: 'one',
             statusGroupList: [],
+            courseLevelList: [],
             userTreeselectList: [],
             asVisitorListInfo: [],
             agentStudentListItem: {},
@@ -291,6 +297,24 @@ export default{
                         label: item.name,
                     }
                 })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getCourseLevelList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_course_level_list'));
+                this.courseLevelList = res.data.list.map(item => {
+                    return {
+                        id: item.course_level.id,
+                        label: item.course_level.name
+                    }
+                });
+                // console.log('this.courseLevelList', res.data.list)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

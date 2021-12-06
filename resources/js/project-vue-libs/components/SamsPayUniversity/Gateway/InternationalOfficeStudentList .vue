@@ -497,7 +497,7 @@ import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList'],
+    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
     components:{
         BPagination,
         BDropdown,
@@ -575,7 +575,6 @@ export default{
             },
             selected: [],
             editItem: {},
-            courseLevelList: [],
             approvalStudentIds: [],
             info:{
                 intake:{
@@ -1639,7 +1638,7 @@ export default{
     mounted: async function() {
         feather.replace();
         this.getInternationListData()
-        this.getCourseLevelList()
+        // this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {

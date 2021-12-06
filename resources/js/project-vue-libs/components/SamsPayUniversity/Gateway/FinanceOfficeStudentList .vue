@@ -483,7 +483,7 @@ import Hashids from 'hashids';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList'],
+    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
     components:{
         BPagination,
         BDropdown,
@@ -546,7 +546,6 @@ export default{
             agentStudentActivitylog: [],
             selected: [],
             editItem: {},
-            courseLevelList: [],
             approvalStudentIds: [],
             student_fo_statuses: [],
             student_fo_statuses_treeslect: [],
@@ -1520,7 +1519,7 @@ export default{
         feather.replace();
         this.getFinanceOfficeListData()
         // this.getTotalCommissionAmount()
-        this.getCourseLevelList()
+        // this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {
