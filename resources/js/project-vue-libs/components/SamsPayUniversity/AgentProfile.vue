@@ -45,16 +45,6 @@
                             </div>
 
                             <!-- tabs pill -->
-                            <div class="profile-header-nav">
-                                <!-- navbar -->
-                                <nav class="navbar navbar-expand-md navbar-light justify-content-end justify-content-md-between w-100">
-                                    <button class="btn btn-icon navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                                        <i data-feather="align-justify" class="font-medium-5"></i>
-                                    </button>
-
-                                </nav>
-                                <!--/ navbar -->
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -482,4 +472,10 @@ export default{
   #user-profile .profile-header .profile-img-container .profile-title h2 {
     font-size: 1.5rem; } }
 
+#user-profile .profile-header .profile-img-container[data-v-463e724c] {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 2;
+}
 </style>
