@@ -586,7 +586,6 @@ export default{
             ioStatuses:[],
             enroll_statuses:[],
             student_io_statuses:[],
-            student_io_statuses_treeselect:[],
             configs: {
                 flatpickr: {
                     dateFormat: 'd M Y',
@@ -1034,89 +1033,6 @@ export default{
                 const params = Object.assign({}, this.search, { list_id: this.list_id })
                 var commission_response = await jq.get(ref.url('api/v1/university/ajax/get_international_office_student_total_comission_amount'), params);
                 this.totalCommissionAmount = commission_response.data.total_commission
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getEnrollStatuses: async function(){
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_enroll_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.enroll_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                this.treeselectStatusList = res.data.statuses.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getIOStatuses: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'agent_tagged_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.ioStatuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                this.treeselectStatusList = res.data.statuses.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getCourseLevelList: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_course_level_list'));
-                this.courseLevelList = res.data.list.map(item => {
-                    return {
-                        id: item.course_level.id,
-                        label: item.course_level.name
-                    }
-                });
-                // console.log('this.courseLevelList', res.data.list)
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getStudentIOstatuses: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_international_office_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_io_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-                
-                const filterData = res.data.statuses.filter(item => item.code != 'student_io_status_on_hold')
-                this.student_io_statuses_treeselect = filterData.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -1630,15 +1546,11 @@ export default{
     },
     created: function(){
         this.setup_urls();
-        // this.getIOStatuses();
-        // this.getEnrollStatuses();
-        // this.getStudentIOstatuses();
         this.gen_download_url();
     },
     mounted: async function() {
         feather.replace();
         this.getInternationListData()
-        // this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {

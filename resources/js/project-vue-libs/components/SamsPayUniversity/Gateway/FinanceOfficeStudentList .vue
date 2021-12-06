@@ -547,9 +547,6 @@ export default{
             selected: [],
             editItem: {},
             approvalStudentIds: [],
-            student_fo_statuses: [],
-            student_fo_statuses_treeslect: [],
-            student_payment_statuses: [],
             info:{
                 intake:{
                     name: ''
@@ -1098,27 +1095,6 @@ export default{
             }
 
         },
-        getStudentIOstatuses: async function(){
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_finance_office_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_fo_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                const filterData = res.data.statuses.filter(item => item.code != 'student_fo_status_on_hold')
-                this.student_fo_statuses_treeslect = filterData.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         getCourseLevelList: async function(){
             var ref=this;
             var jq=ref.jq();
@@ -1131,28 +1107,6 @@ export default{
                     }
                 });
                 // console.log('this.courseLevelList', res.data.list)
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getStudentFOstatuses: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_payment_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_payment_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                this.treeselectStatusList = res.data.statuses.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -1512,14 +1466,11 @@ export default{
     },
     created: function(){
         this.setup_urls();
-        // this.getStudentIOstatuses();
-        // this.getStudentFOstatuses();
     },
     mounted: async function(){
         feather.replace();
         this.getFinanceOfficeListData()
         // this.getTotalCommissionAmount()
-        // this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {
