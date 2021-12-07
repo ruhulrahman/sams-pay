@@ -100,16 +100,23 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mt-1">
+                            <div class="row mt-1 bank_account_info">
                                 <div class="col-12 order-lg-1">
                                     <div class="card">
                                         <div class="card-body">
                                             <h5 class="mb-1">Bank Details (Multiple) ***</h5>
-                                            <p class="card-text">Bank Name <i class="fa fa-check ml-1 text-success" v-tooltip="'Verified'"></i></p>
-                                            <p class="card-text" v-html="'Account Name'"></p>
-                                            <p class="card-text" v-html="'Account Number'"></p>
-                                            <p class="card-text" v-html="'Routing Number/SWIFT CODE'"></p>
-                                            <p class="card-text" v-html="'Country'"></p>
+                                            <div v-if="agentCompany.banks">
+                                                <div class="mb-3" v-for="(bank, index) in agentCompany.banks" :key="index">
+                                                    <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p>
+                                                    <p class="card-text" v-html="'Account Name: ' + bank.beneficiary_name"></p>
+                                                    <p class="card-text" v-html="'Account Number: ' + bank.account_number"></p>
+                                                    <p class="card-text">
+                                                        {{ 'Iban Number/Sort Code/Swift Code: ' + bank.iban_number + ' / ' + bank.sort_code + ' / ' + bank.swift_code}}
+                                                    </p>
+                                                    <p class="card-text" v-html="'Address: ' + bank.address"></p>
+                                                    <p class="card-text" v-html="'Country: ' + bank.country.name"></p>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -245,7 +252,7 @@ export default{
     data:()=>{
         return {
             apexChatData,
-            agent_id: {},
+            agent_id: '',
             agentCompany: {},
             countryList: [],
             intakeStudnetList: [],
@@ -323,7 +330,7 @@ export default{
             try {
                 ref.wait_me('.wait_me');
                 const params = { id: agent_id }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_company_by_id'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_company_details_by_id'), params);
                 this.agentCompany = res.data.agent_company
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -365,6 +372,31 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_apex_chart', 'hide');
+            }
+        },
+        verify_agent_bank_data: async function (item, index) {
+            console.log('item', item)
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.bank_account_info');
+                var res = await jq.post(ref.url('api/v1/university/ajax/verify_agent_bank_account_information'), item);
+                ref.alert(res.msg);
+                this.getAgentItemDataById(this.agent_id)
+                // this.agentCompany.banks.map((bankItem, bankIndex) => { 
+                //     if (bankIndex == index) {
+                //         bankItem = res.data.bank_item_data
+                //     }
+                // })
+                console.log('index', index)
+                // this.getListData()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.bank_account_info', 'hide');
             }
         },
     },

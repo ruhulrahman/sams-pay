@@ -238,7 +238,8 @@
                         <ul class="dropdown-menu" v-if="row.children">
                             <li v-for="inner_row in row.children" :key="inner_row.id">
                                 <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
-                                    <i :data-feather="inner_row.icon"></i>
+                                    <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
+                                    <i v-if="inner_row.icon_type=='fontawesome'" :class="inner_row.icon"></i>
                                     <span v-html="inner_row.label"></span>
                                 </router-link>
                                 <a v-else class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
@@ -356,10 +357,25 @@ export default{
                     {
                         id:'general_information_setting',
                         label:'Settings',
-                        icon:'settings',
-                        url:'/general-settings',
+                        icon_type: 'fontawesome',
+                        icon:'fa fa-cogs',
+                        url: null,
                         expand:false,
-                        children: null
+                        children: [
+                            {
+                                id:'general_account',
+                                label:'General Setting',
+                                url:'/settings/general-settings',
+                                icon:'settings'
+                            },
+                            {
+                                id:'bank_account',
+                                label:'Bank Account',
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-university',
+                                url:'/settings/bank-list',
+                            }
+                        ]
                     },
                     /* {
                         id:'invoices',

@@ -9,7 +9,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
-                                <li class="breadcrumb-item active">General Account Info</li>
+                                <li class="breadcrumb-item active">General Setting</li>
                             </ol>
                         </div>
                     </div>
@@ -257,8 +257,8 @@
 </template>
 
 <script>
-import MainLayout from './MainLayout.vue';
-import VueUploadAvatar from '../VueUploadAvatar.vue'
+import MainLayout from '../MainLayout.vue';
+import VueUploadAvatar from '../../VueUploadAvatar.vue'
 import Treeselect from '@riophae/vue-treeselect';
 import feather from 'feather-icons';
 // import { LinkIcon } from 'vue-feather-icons'

@@ -2775,7 +2775,7 @@ class AjaxController extends Controller{
 				'list'=> $agentCompnay
 			]);
 
-		} else if($name=="get_agent_company_by_id"){
+		} else if($name=="get_agent_company_details_by_id"){
 
 			$agentCompnay = model('AgentCompany')::with(
 				'country',
@@ -2788,6 +2788,8 @@ class AjaxController extends Controller{
 				'profile',
 				'contact_person_country',
 				'office',
+				'banks',
+				'banks.country',
 			)
 			->where('id', $req->id)
 			->first();
@@ -7052,6 +7054,18 @@ class AjaxController extends Controller{
 				return res_msg($ex->getMessage(), 403);
 			}
 
+		} else if ($name == "verify_agent_bank_account_information") {
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'verified_by' => $auth_user->id,
+				'verified_at' => $carbon->now()
+			]);
+
+			return res_msg('Agent Bank account verified successfully!', 200, [
+				'bank_item_data' => $bankAccountInformation
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

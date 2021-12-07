@@ -85,5 +85,10 @@ class AgentCompany extends Model
       }else return no_img();
 
     }
+        
+    public function banks ()
+    {
+      return $this->hasMany(BankAccountInformation::class)->where('active', 1);
+    }
 
 }

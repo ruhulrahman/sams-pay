@@ -15,7 +15,8 @@ import ChangePassword from './ChangePassword.vue';
 import ConfirmedStudentList from './ConfirmedStudentList.vue';
 import IntakeWiseStudentList from './IntakeWiseStudentList.vue';
 import AsListReq from './AsListReq.vue';
-import GeneralSettings from './GeneralSettings.vue';
+import GeneralSettings from './settings/GeneralSettings.vue';
+import BankAccountList from './settings/BankAccountList.vue';
 
 export default [
     {
@@ -93,8 +94,13 @@ export default [
       name: 'AsListReq'
     },
     {
-      path: '/general-settings',
+      path: '/settings/general-settings',
       component: GeneralSettings,
       name: 'GeneralSettings'
+    },
+    {
+      path: '/settings/bank-list',
+      component: BankAccountList,
+      name: 'BankAccountList'
     },
 ]

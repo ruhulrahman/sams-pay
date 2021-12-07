@@ -1131,6 +1131,16 @@ class AjaxController extends Controller
 				'list'=> $studentRemark
 			]);
 
+		} else if($name=="get_bank_account_informations"){
+
+			$bankAccountInformation = model('BankAccountInformation')::with('agent_company', 'country', 'created_by')->where([
+				'agent_company_id' => $auth_user->id,
+			])->latest()->get();
+
+			return res_msg('get bank account information list.', 200, [
+				'list'=> $bankAccountInformation
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2670,6 +2680,128 @@ class AjaxController extends Controller
 
 			return res_msg('Student remarks added successfully!.');
 
+		} else if ($name == "add_bank_account_information") {
+
+			$validator = Validator::make($req->all(), [
+				'bank_name' => 'required',
+				'beneficiary_name' => 'required',
+				'account_number' => 'required',
+				'iban_number' => 'required',
+				'sort_code' => 'required',
+				'country_id' => 'required',
+				'address' => 'required',
+			], [
+				'bank_name.required' => 'Please fill the bank name field',
+				'beneficiary_name.required' => 'Please fill the beneficiary name field',
+				'account_number.required' => 'Please fill the account number field',
+				'iban_number.required' => 'Please fill the iban number field',
+				'sort_code.required' => 'Please fill the sort code field',
+				'country_id.required' => 'Please select the country from country dropdown field',
+				'address.required' => 'Please fill the address field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$bankAccountInformation = model('BankAccountInformation')::where('agent_company_id', $auth_user->id)->first();
+
+			model('BankAccountInformation')::create([
+				'agent_company_id' => $auth_user->institute_id,
+				'bank_name' => $req->bank_name,
+				'beneficiary_name' => $req->beneficiary_name,
+				'account_number' => $req->account_number,
+				'iban_number' => $req->iban_number,
+				'swift_code' => $req->swift_code,
+				'sort_code' => $req->sort_code,
+				'country_id' => $req->country_id,
+				'address' => $req->address,
+				'is_primary' => empty($bankAccountInformation) ? 1 : 0,
+				'active' => empty($bankAccountInformation) ? 1 : 0,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account information added successfully!');
+		} else if ($name == "update_bank_account_information") {
+
+			$validator = Validator::make($req->all(), [
+				'bank_name' => 'required',
+				'beneficiary_name' => 'required',
+				'account_number' => 'required',
+				'iban_number' => 'required',
+				'sort_code' => 'required',
+				'country_id' => 'required',
+				'address' => 'required',
+			], [
+				'bank_name.required' => 'Please fill the bank name field',
+				'beneficiary_name.required' => 'Please fill the beneficiary name field',
+				'account_number.required' => 'Please fill the account number field',
+				'iban_number.required' => 'Please fill the iban number field',
+				'sort_code.required' => 'Please fill the sort code field',
+				'country_id.required' => 'Please select the country from country dropdown field',
+				'address.required' => 'Please fill the address field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'bank_name' => $req->bank_name,
+				'beneficiary_name' => $req->beneficiary_name,
+				'account_number' => $req->account_number,
+				'iban_number' => $req->iban_number,
+				'swift_code' => $req->swift_code,
+				'sort_code' => $req->sort_code,
+				'country_id' => $req->country_id,
+				'address' => $req->address,
+				'active' => $req->active == 'true' ? 1: 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account information updated successfully!');
+		} else if ($name == "delete_bank_account_information") {
+			
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+			$bankAccountInformation->delete();
+
+			return res_msg('Bank account deleted successfully!');
+
+		} else if ($name == "active_inactive_bank_account_information") {
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'active' => $req->active == 'true' ? 1: 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account active status updated successfully!');
+		} else if ($name == "update_bank_account_information_is_primary") {
+
+			model('BankAccountInformation')::where([
+				'agent_company_id' => $req->agent_company_id
+			])
+			->update([
+				'is_primary' => 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'is_primary' => 1,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account primary status updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
