@@ -1134,7 +1134,7 @@ class AjaxController extends Controller
 		} else if($name=="get_bank_account_informations"){
 
 			$bankAccountInformation = model('BankAccountInformation')::with('agent_company', 'country', 'created_by')->where([
-				'agent_company_id' => $auth_user->id,
+				'agent_company_id' => $auth_user->institute_id,
 			])->latest()->get();
 
 			return res_msg('get bank account information list.', 200, [
@@ -2706,7 +2706,7 @@ class AjaxController extends Controller
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$bankAccountInformation = model('BankAccountInformation')::where('agent_company_id', $auth_user->id)->first();
+			$bankAccountInformation = model('BankAccountInformation')::where('agent_company_id', $auth_user->institute_id)->first();
 
 			model('BankAccountInformation')::create([
 				'agent_company_id' => $auth_user->institute_id,

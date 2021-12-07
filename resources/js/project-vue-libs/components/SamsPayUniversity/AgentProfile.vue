@@ -242,6 +242,7 @@ import feather from 'feather-icons';
 import VueApexCharts from 'vue-apexcharts'
 import apexChatData from './Partials/apexChartData'
 import { $themeColors } from './Partials/themeConfig'
+import Swal from 'sweetalert2'
 
 export default{
     name: 'AgentProfile',
@@ -375,6 +376,29 @@ export default{
             }
         },
         verify_agent_bank_data: async function (item, index) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Account Verify',
+                html: "Do you want to verify this bank account?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.verify_agent_bank_data_confirmed(item, index)
+                }
+            })
+        },
+        verify_agent_bank_data_confirmed: async function (item, index) {
             console.log('item', item)
 
             var ref=this;

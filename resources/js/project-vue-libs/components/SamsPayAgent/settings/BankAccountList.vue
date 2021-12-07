@@ -309,6 +309,29 @@ export default{
             }
         },
         updateIsPrimaryStatus: async function (item) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Make Primary Account',
+                html: "Do you want to make this bank account as primary account?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.updateIsPrimaryStatusConfirmed(item)
+                }
+            })
+        },
+        updateIsPrimaryStatusConfirmed: async function (item) {
 
             var ref=this;
             var jq=ref.jq();
@@ -325,6 +348,30 @@ export default{
                 ref.wait_me('.wait_me_edit_form', 'hide');
             }
         },
+        // updateActiveStatus: async function (item) {
+            
+        //     const swalWithBootstrapButtons = Swal.mixin({
+        //         customClass: {
+        //             confirmButton: 'btn btn-success',
+        //             cancelButton: 'btn btn-danger ml-2'
+        //         },
+        //         buttonsStyling: false
+        //     })
+
+        //     swalWithBootstrapButtons.fire({
+        //         title: 'Active Status Change',
+        //         html: "Do you want to change active status of this bank account?",
+        //         icon: 'warning',
+        //         showCancelButton: true,
+        //         confirmButtonText: 'Yes',
+        //         cancelButtonText: 'No',
+        //         // reverseButtons: true
+        //     }).then((result) => {
+        //         if (result.isConfirmed) {
+        //             this.updateActiveStatusConfirmed(item)
+        //         }
+        //     })
+        // },
         updateActiveStatus: async function (item) {
             console.log('item', item)
 
