@@ -948,7 +948,10 @@ else{
 		\App\Models\UniversityIntake $intake,
 		\App\Models\AgentCompany $agent
 	){
-		return 0.00;
+
+		$uni_comm=\App\Helpers\ProcessCommission::init($intake, $agent);
+		return $uni_comm->getCommission();
+
 	}
 
 }
