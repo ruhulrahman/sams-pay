@@ -319,7 +319,7 @@ export default{
 
             swalWithBootstrapButtons.fire({
                 title: 'Make Primary Account',
-                html: "Do you want to make this bank account as primary account?",
+                html: "Do you want to make " + item.bank_name + '-' + item.account_number + " this account as your primary bank account for receiving commissions?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
@@ -328,6 +328,12 @@ export default{
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.updateIsPrimaryStatusConfirmed(item)
+                } else {
+                    if (item.is_primary) {
+                        item.is_primary = false
+                    } else {
+                        item.is_primary = true
+                    }
                 }
             })
         },
@@ -348,31 +354,37 @@ export default{
                 ref.wait_me('.wait_me_edit_form', 'hide');
             }
         },
-        // updateActiveStatus: async function (item) {
-            
-        //     const swalWithBootstrapButtons = Swal.mixin({
-        //         customClass: {
-        //             confirmButton: 'btn btn-success',
-        //             cancelButton: 'btn btn-danger ml-2'
-        //         },
-        //         buttonsStyling: false
-        //     })
-
-        //     swalWithBootstrapButtons.fire({
-        //         title: 'Active Status Change',
-        //         html: "Do you want to change active status of this bank account?",
-        //         icon: 'warning',
-        //         showCancelButton: true,
-        //         confirmButtonText: 'Yes',
-        //         cancelButtonText: 'No',
-        //         // reverseButtons: true
-        //     }).then((result) => {
-        //         if (result.isConfirmed) {
-        //             this.updateActiveStatusConfirmed(item)
-        //         }
-        //     })
-        // },
         updateActiveStatus: async function (item) {
+            
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Active Status Change',
+                html: "Do you want to change active status of this bank account?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.updateActiveStatusConfirmed(item)
+                } else {
+                    if (item.active) {
+                        item.active = false
+                    } else {
+                        item.active = true
+                    }
+                }
+            })
+        },
+        updateActiveStatusConfirmed: async function (item) {
             console.log('item', item)
 
             var ref=this;

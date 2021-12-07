@@ -313,6 +313,10 @@ export default {
     color: rgb(4, 126, 175) !important;
     font-weight: 500;
 }
+.text-uclan-b {
+    color: rgb(4, 126, 175) !important;
+    font-weight: 800;
+}
 .text-primary{
     color: rgb(4, 126, 175) !important;
 }

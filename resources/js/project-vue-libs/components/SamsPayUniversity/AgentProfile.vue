@@ -59,7 +59,7 @@
                                     <div class="card">
                                         <div class="card-body">
                                             <h5 class="mb-1">Company Details</h5>
-                                            <h6 v-html="agentCompany.name"></h6>
+                                            <h6 v-html="agentCompany.name" class="mb-1"></h6>
                                             <div class="d-flex">
                                                 <i class="fa fa-map-marker mr-1 mt-25"></i>
                                                 <address>
@@ -141,40 +141,72 @@
                                             <div class="row">
                                                 <div class="col-6 border-right">
                                                     <div class="mt-1">
-                                                        <h6>Banner Code:</h6>
-                                                        <p class="card-text" v-html="agentCompany.agent_code"></p>
+                                                        <!-- <h6>Banner Code:</h6> -->
+                                                        <p class="card-text">
+                                                            <b>Banner Code: </b>
+                                                            <span v-html="agentCompany.agent_code"></span>
+                                                        </p>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <h6>Account Manager: <i class="fa fa-calendar cursor-pointer pull-right" v-tooltip="'Account Manager History'"></i></h6>
-                                                        <p class="card-text" v-if="agentCompany.account_manager" v-html="agentCompany.account_manager.family_name + ' ' + agentCompany.account_manager.given_name"></p>
+                                                        <!-- <h6>Account Manager: <i class="fa fa-calendar cursor-pointer pull-right" v-tooltip="'Account Manager History'"></i></h6> -->
+                                                        <p class="card-text">
+                                                            <b>Account Manager: </b>
+                                                            <span v-if="agentCompany.account_manager">
+                                                                <span v-html="agentCompany.account_manager.family_name + ' ' + agentCompany.account_manager.given_name"></span>
+                                                                <i class="fa fa-calendar cursor-pointer ml-2" v-tooltip="'Account Manager History'"></i>
+                                                            </span>
+                                                        </p>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <h6 class="mb-75">Regional Manager:</h6>
-                                                        <div v-if="agentCompany.supervisor">
-                                                            <p class="card-text" v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></p>
-                                                        </div>
+                                                        <!-- <h6 class="mb-75">Regional Manager:</h6> -->
+                                                            <!-- <p class="card-text" v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></p> -->
+                                                        <p class="card-text">
+                                                            <b>Regional Manager: </b>
+                                                            <span v-if="agentCompany.supervisor">
+                                                                <span v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></span>
+                                                            </span>
+                                                        </p>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <h6>Primary market:</h6>
-                                                        <div v-if="agentCompany.region_country">
-                                                            <p class="card-text" v-if="agentCompany.region_country.region">
+                                                        <div>
+                                                            <!-- <p class="card-text" v-if="agentCompany.region_country.region">
                                                                 {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
+                                                            </p> -->
+                                                            <p class="card-text">
+                                                                <b>Primary market: </b>
+                                                                <span v-if="agentCompany.region_country">
+                                                                    <span v-if="agentCompany.region_country.region">
+                                                                        {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
+                                                                    </span>
+                                                                </span>
                                                             </p>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="mt-1">
-                                                        <h6>Expiry:</h6>
-                                                        <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p>
+                                                        <!-- <h6>Expiry:</h6>
+                                                        <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p> -->
+                                                        <p class="card-text">
+                                                            <b>Expiry: </b>
+                                                            <span v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></span>
+                                                        </p>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <h6>Renewal:</h6>
-                                                        <p class="card-text" v-html="agentCompany.agreement_renewable + ' times'"></p>
+                                                        <!-- <h6>Renewal:</h6>
+                                                        <p class="card-text" v-html="agentCompany.agreement_renewable + ' times'"></p> -->
+                                                        <p class="card-text">
+                                                            <b>Renewal: </b>
+                                                            <span v-html="agentCompany.agreement_renewable + ' times'"></span>
+                                                        </p>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <h6>Active since:</h6>
-                                                        <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p>
+                                                        <!-- <h6>Active since:</h6>
+                                                        <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
+                                                        <p class="card-text">
+                                                            <b>Active since: </b>
+                                                            <span v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></span>
+                                                        </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -528,7 +560,7 @@ export default{
   #user-profile .profile-header .profile-img-container .profile-title h2 {
     font-size: 1.5rem; } }
 
-#user-profile .profile-header .profile-img-container[data-v-463e724c] {
+#user-profile .profile-header .profile-img-container {
     position: absolute;
     bottom: 1rem;
     left: 1rem;
