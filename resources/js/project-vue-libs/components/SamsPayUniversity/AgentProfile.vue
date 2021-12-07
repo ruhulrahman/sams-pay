@@ -104,7 +104,7 @@
                                 <div class="col-12 order-lg-1">
                                     <div class="card">
                                         <div class="card-body">
-                                            <h5 class="mb-1">Bank Details (Multiple) ***</h5>
+                                            <h5 class="mb-1">Bank Details</h5>
                                             <div v-if="agentCompany.banks">
                                                 <div class="mb-3" v-for="(bank, index) in agentCompany.banks" :key="index">
                                                     <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p>
