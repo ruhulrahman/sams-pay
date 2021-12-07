@@ -26,30 +26,15 @@ class ProcessCommission{
       'config_types'=>[]
     ];
 
-  public function __construct($intake_id, $comm_type_id){
+  public function __construct($intake_id=NULL, $comm_type_id=NULL){
 
-    $this->intake=UniversityIntake::with('university')->find($intake_id);
-    $this->comm_type=UniCommissionType::find($comm_type_id);
-
-    if(empty($this->intake) || empty($this->comm_type)){
-      throw new Exception("Please select valid intake and commission type.");
+    if($intake_id){
+      $this->intake=UniversityIntake::with('university')->find($intake_id);
     }
 
-    $this->uni=$this->intake->university;
-
-  }
-
-  public static function init(UniversityIntake $intake, AgentCompany $agent){
-
-    if(is_null(self::$instance)){
-      self::$instance=new self;
+    if($comm_type_id){
+      $this->comm_type=UniCommissionType::find($comm_type_id);
     }
-
-    self::$instance->intake=$intake;
-    self::$instance->agent=$agent;
-    self::$instance->uni=$intake->university;
-
-    return self::$instance;
 
   }
 
@@ -251,6 +236,12 @@ class ProcessCommission{
 
   public function saveUniComm(User $auth_user){
 
+    if(empty($this->intake) || empty($this->comm_type)){
+      throw new Exception("Please select valid intake and commission type.");
+    }
+
+    $this->uni=$this->intake->university;
+
     if($this->id){
       $ucc=UniCommissionConfig::find($this->id);
       $ucc->editor_id=$auth_user->id;
@@ -266,6 +257,83 @@ class ProcessCommission{
 
     if($this->id) return $ucc->update();
     else return $ucc->save();
+
+  }
+
+  public static function init(UniversityIntake $intake, AgentCompany $agent){
+
+    if(is_null(self::$instance)){
+      self::$instance=new self;
+    }
+
+    self::$instance->intake=$intake;
+    self::$instance->agent=$agent;
+    self::$instance->uni=$intake->university;
+
+    return self::$instance;
+
+  }
+
+  public function getCommission(){
+
+    $this->uni_comm_config=UniCommissionConfig::where([
+      'uni_id'=>$this->uni->id,
+      'intake_id'=>$this->intake->id,
+      'active'=>1
+    ])->with('comm_type')->first();
+
+    if(empty($this->uni_comm_config)){
+      return 0.00;
+    }else{
+      $this->comm_type=$this->uni_comm_config->comm_type;
+
+      if($this->comm_type->id==1){ //Flat commission
+        return $this->processFlatComm();
+      }elseif($this->comm_type->id==4){ //incremental commission
+        return $this->processIncrementalComm();
+      }elseif($this->comm_type->id==5){
+        return $this->processCumulativeComm();
+      }else return 0.00;
+    }
+
+  }
+
+  protected function checkRegionWiseComm(){
+
+
+
+  }
+
+  protected function processFlatComm(){
+
+    $config_types=$this->uni_comm_config->parsed_comm_configs->config_types;
+    $default_percentage=0.00;
+    $special_percentage=0.00;
+
+    foreach($config_types as $ct){
+
+      if($ct->code=='default'){
+
+        if($ct->sub_comm_type_id){
+
+          if($ct->sub_comm_type_id==6){ //region wise commission
+
+          }elseif($ct->sub_comm_type_id==7){ //country wise commission
+
+          }elseif($ct->sub_comm_type_id==8){ //agent wise commission
+
+          }
+
+        }else  $default_percentage=$ct->flat_percentage;
+
+      }elseif($ct->code=='special'){
+
+      }
+
+    }
+
+
+    return $special_percentage?$special_percentage:$default_percentage;
 
   }
 
