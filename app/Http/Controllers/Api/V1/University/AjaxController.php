@@ -2775,7 +2775,7 @@ class AjaxController extends Controller{
 				'list'=> $agentCompnay
 			]);
 
-		} else if($name=="get_agent_company_by_id"){
+		} else if($name=="get_agent_company_details_by_id"){
 
 			$agentCompnay = model('AgentCompany')::with(
 				'country',
@@ -2788,6 +2788,8 @@ class AjaxController extends Controller{
 				'profile',
 				'contact_person_country',
 				'office',
+				'banks',
+				'banks.country',
 			)
 			->where('id', $req->id)
 			->first();
@@ -3108,10 +3110,11 @@ class AjaxController extends Controller{
 			$cl_status_confirmed = get_status('cl_status_confirmed');
 			$fo_status_completed = get_status('student_fo_status_completed');
 
-			$intakes = model('UniversityIntake')::latest()->take(8)->get();
+			$intakes = model('UniversityIntake')::orderBy('intake_month', 'ASC')->take(8)->get();
 			
 			$intake_names = [];
 			$students_numbers = [];
+			$commission_amount_paid = [];
 
 			foreach($intakes as $intake) {
 				$agentStudentList = model('AgentStudentList')::with('intake', 'agent_confirmed_students')
@@ -3133,11 +3136,21 @@ class AjaxController extends Controller{
 
 				array_push($intake_names, $intake->name);
 				array_push($students_numbers, $confirmed_student_count);
+				array_push($commission_amount_paid, $confirmed_student_count + 10);
 			}
 
 			return res_msg('Intake agent students by agent company id.', 200, [
 				'intake_names'=> $intake_names,
 				'students_numbers'=> $students_numbers,
+				'commission_amount_paid'=> $commission_amount_paid,
+			]);
+
+		} else if ($name == "get_status_groups_with_statuses") {
+
+			$status_groups = model('StatusGroup')::with('statuses')->where('active', 1)->get();
+
+			return res_msg('Statuse groups data', 200, [
+				'status_groups' => $status_groups
 			]);
 
 		}
@@ -7041,6 +7054,18 @@ class AjaxController extends Controller{
 				return res_msg($ex->getMessage(), 403);
 			}
 
+		} else if ($name == "verify_agent_bank_account_information") {
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'verified_by' => $auth_user->id,
+				'verified_at' => $carbon->now()
+			]);
+
+			return res_msg('Agent Bank account verified successfully!', 200, [
+				'bank_item_data' => $bankAccountInformation
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

@@ -22,7 +22,7 @@
                             <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
                             <!-- <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p> -->
                             <p>
-                                Banner Code: <span v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                Banner Code: <span @click="gotoAgentProfilePage(agentListInfo)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
                                 List Code: <span v-html="agentListInfo.list_code"></span>
                             </p>
                         </div>
@@ -280,7 +280,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="payment_status_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_payment_statuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentPaymentStatuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -296,7 +296,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="fo_status_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_fo_statuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentfoStatuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -483,7 +483,7 @@ import Hashids from 'hashids';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['userTreeselect', 'asVisitorListInfo'],
+    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
     components:{
         BPagination,
         BDropdown,
@@ -546,11 +546,7 @@ export default{
             agentStudentActivitylog: [],
             selected: [],
             editItem: {},
-            courseLevelList: [],
             approvalStudentIds: [],
-            student_fo_statuses: [],
-            student_fo_statuses_treeslect: [],
-            student_payment_statuses: [],
             info:{
                 intake:{
                     name: ''
@@ -582,6 +578,9 @@ export default{
         };
     },
     methods:{
+        gotoAgentProfilePage: function (item) {
+            this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+        },
         ClearSearchData () {
             this.search.course_level_id = null
             this.search.country_id = null
@@ -1096,27 +1095,6 @@ export default{
             }
 
         },
-        getStudentIOstatuses: async function(){
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_finance_office_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_fo_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                const filterData = res.data.statuses.filter(item => item.code != 'student_fo_status_on_hold')
-                this.student_fo_statuses_treeslect = filterData.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         getCourseLevelList: async function(){
             var ref=this;
             var jq=ref.jq();
@@ -1134,32 +1112,10 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getStudentFOstatuses: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_payment_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_payment_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                this.treeselectStatusList = res.data.statuses.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         fo_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_fo_statuses.find(item=>{
+            const status =  ref.studentfoStatuses.find(item=>{
                 if (item.id == row.finance_office_status) {
                     return item
                 }
@@ -1176,7 +1132,7 @@ export default{
         fo_status_color: function(row){
 
             var ref=this;
-            const status =  ref.student_fo_statuses.find(item=>{
+            const status =  ref.studentfoStatuses.find(item=>{
                 if (item.id == row.finance_office_status) {
                     return item
                 }
@@ -1192,7 +1148,7 @@ export default{
         payment_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_payment_statuses.find(item=>{
+            const status =  ref.studentPaymentStatuses.find(item=>{
                 if (item.id == row.payment_status) {
                     return item
                 }
@@ -1209,7 +1165,7 @@ export default{
         payment_status_color: function(row){
 
             var ref=this;
-            const status =  ref.student_payment_statuses.find(item=>{
+            const status =  ref.studentPaymentStatuses.find(item=>{
                 if (item.id == row.payment_status) {
                     return item
                 }
@@ -1494,18 +1450,27 @@ export default{
         },
         commission_calculate: function () {
             return this.commissionable_tuition_fee_calculate * (parseFloat(this.editItem.commission_percentage) / 100)
-        }
+        },
+        studentPaymentStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_payment_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
+        studentfoStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_finance_office_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
     },
     created: function(){
         this.setup_urls();
-        this.getStudentIOstatuses();
-        this.getStudentFOstatuses();
     },
     mounted: async function(){
         feather.replace();
         this.getFinanceOfficeListData()
         // this.getTotalCommissionAmount()
-        this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {

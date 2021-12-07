@@ -25,7 +25,7 @@
                     <div class="col-12">
                         <div class="card profile-header mb-2">
                             <!-- profile cover photo -->
-                            <img class="card-img-top" :src="url('static/img/agent/timeline.jpg')" alt="User Profile Image" />
+                            <img class="card-img-top" :src="url('static/img/agent/agent_profile_background.png')" alt="Agent Profile background Image" />
                             <!--/ profile cover photo -->
 
                             <div class="position-relative">
@@ -33,7 +33,8 @@
                                 <div class="profile-img-container d-flex align-items-center">
                                     <div class="profile-img">
                                         <!-- <img :src="url('static/img/agent/avatar-2.png')" class="rounded img-fluid" alt="Card image" /> -->
-                                        <img :src="cn(agentCompany, 'contact_person_country.flag_url')" class="rounded img-fluid" alt="Card image" />
+                                        <!-- <img :src="cn(agentCompany, 'contact_person_country.flag_url')" class="rounded img-fluid" alt="Card image" /> -->
+                                        <img :src="agentCompany.logo_url" class="rounded img-fluid" style="width: 100%; height: 100%" alt="Agent Profile Image" />
                                     </div>
                                     <!-- profile title -->
                                     <div class="profile-title ml-3">
@@ -44,41 +45,6 @@
                             </div>
 
                             <!-- tabs pill -->
-                            <div class="profile-header-nav">
-                                <!-- navbar -->
-                                <nav class="navbar navbar-expand-md navbar-light justify-content-end justify-content-md-between w-100">
-                                    <button class="btn btn-icon navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                                        <i data-feather="align-justify" class="font-medium-5"></i>
-                                    </button>
-
-                                    <!-- collapse  -->
-                                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                                        <div class="profile-tabs d-flex justify-content-between flex-wrap mt-1 mt-md-0">
-                                            <ul class="nav nav-pills mb-0">
-                                                <li class="nav-item">
-                                                    <a class="nav-link font-weight-bold active" href="javascript:void(0)">
-                                                        <span class="d-none d-md-block">About</span>
-                                                        <i data-feather="rss" class="d-block d-md-none"></i>
-                                                    </a>
-                                                </li>
-                                                <!-- <li class="nav-item">
-                                                    <a class="nav-link font-weight-bold" href="javascript:void(0)">
-                                                        <span class="d-none d-md-block">About</span>
-                                                        <i data-feather="info" class="d-block d-md-none"></i>
-                                                    </a>
-                                                </li> -->
-                                            </ul>
-                                            <!-- edit button -->
-                                            <!-- <button class="btn btn-primary">
-                                                <i data-feather="edit" class="d-block d-md-none"></i>
-                                                <span class="font-weight-bold d-none d-md-block">Edit</span>
-                                            </button> -->
-                                        </div>
-                                    </div>
-                                    <!--/ collapse  -->
-                                </nav>
-                                <!--/ navbar -->
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -134,16 +100,33 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row mt-1 bank_account_info">
+                                <div class="col-12 order-lg-1">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="mb-1">Bank Details</h5>
+                                            <div v-if="agentCompany.banks">
+                                                <div class="mb-3" v-for="(bank, index) in agentCompany.banks" :key="index">
+                                                    <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p>
+                                                    <p class="card-text" v-html="'Account Name: ' + bank.beneficiary_name"></p>
+                                                    <p class="card-text" v-html="'Account Number: ' + bank.account_number"></p>
+                                                    <p class="card-text">
+                                                        {{ 'Iban Number/Sort Code/Swift Code: ' + bank.iban_number + ' / ' + bank.sort_code + ' / ' + bank.swift_code}}
+                                                    </p>
+                                                    <p class="card-text" v-html="'Address: ' + bank.address"></p>
+                                                    <p class="card-text" v-html="'Country: ' + bank.country.name"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row mt-1">
                                 <div class="col-12 order-lg-1">
                                     <div class="card">
                                         <div class="card-body">
-                                            <h5 class="mb-1">Bank Details ***</h5>
-                                            <p class="card-text" v-html="'Bank Name'"></p>
-                                            <p class="card-text" v-html="'Account Name'"></p>
-                                            <p class="card-text" v-html="'Account Number'"></p>
-                                            <p class="card-text" v-html="'Routing Number/SWIFT CODE'"></p>
-                                            <p class="card-text" v-html="'Country'"></p>
+                                            <h5 class="mb-1">Which stage show ***</h5>
+                                            <p class="card-text" v-html="'Which stage show Name'"></p>
                                         </div>
                                     </div>
                                 </div>
@@ -172,7 +155,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="mt-1">
-                                                        <h6>Origin:</h6>
+                                                        <h6>Primary market:</h6>
                                                         <div v-if="agentCompany.region_country">
                                                             <p class="card-text" v-if="agentCompany.region_country.region">
                                                                 {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
@@ -227,6 +210,18 @@
                                                     :series="lineChartSimple.series"
                                                 />
 
+                                            <div class="invoice_list">
+                                                <h5>Invoice List</h5>
+                                                <ul>
+                                                    <li>
+                                                        <router-link to=""><span>Invoicing list with Status</span></router-link>
+                                                    </li>
+                                                    <li>
+                                                        <router-link to=""><span>Invoicing list with Status</span></router-link>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -257,14 +252,18 @@ export default{
     data:()=>{
         return {
             apexChatData,
-            agent_id: {},
+            agent_id: '',
             agentCompany: {},
             countryList: [],
             intakeStudnetList: [],
             lineChartSimple: {
                 series: [
                     {
-                        name: 'Confirmed Students Count',
+                        name: 'Confirmed Students',
+                        data: [],
+                    },
+                    {
+                        name: 'Commission Amount Paid',
                         data: [],
                     },
                 ],
@@ -283,7 +282,7 @@ export default{
                         strokeColors: [$themeColors.light],
                         colors: [$themeColors.warning],
                     },
-                    colors: [$themeColors.primary],
+                    colors: [$themeColors.primary, $themeColors.success],
                     dataLabels: {
                         enabled: false,
                     },
@@ -298,13 +297,13 @@ export default{
                             },
                         },
                     },
-                    tooltip: {
-                        custom(data) {
-                            return `${'<div class="px-1 py-50"><span>'}${
-                                data.series[data.seriesIndex][data.dataPointIndex]
-                            } students</span></div>`
-                        },
-                    },
+                    // tooltip: {
+                    //     custom(data) {
+                    //         return `${'<div class="px-1 py-50"><span>'}${
+                    //             data.series[data.seriesIndex][data.dataPointIndex]
+                    //         } students</span></div>`
+                    //     },
+                    // },
                     xaxis: {
                         labels: {
                             rotate: -45
@@ -331,7 +330,7 @@ export default{
             try {
                 ref.wait_me('.wait_me');
                 const params = { id: agent_id }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_company_by_id'), params);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_company_details_by_id'), params);
                 this.agentCompany = res.data.agent_company
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -351,7 +350,12 @@ export default{
 
                 this.$refs.intake_wise_students_appex_chart.updateSeries([
                     {
+                        name: 'Confirmed Students',
                         data: res.data.students_numbers,
+                    },
+                    {
+                        name: 'Commission Amount Paid',
+                        data: res.data.commission_amount_paid,
                     },
                 ])
                 this.$refs.intake_wise_students_appex_chart.updateOptions({
@@ -368,6 +372,31 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_apex_chart', 'hide');
+            }
+        },
+        verify_agent_bank_data: async function (item, index) {
+            console.log('item', item)
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.bank_account_info');
+                var res = await jq.post(ref.url('api/v1/university/ajax/verify_agent_bank_account_information'), item);
+                ref.alert(res.msg);
+                this.getAgentItemDataById(this.agent_id)
+                // this.agentCompany.banks.map((bankItem, bankIndex) => { 
+                //     if (bankIndex == index) {
+                //         bankItem = res.data.bank_item_data
+                //     }
+                // })
+                console.log('index', index)
+                // this.getListData()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.bank_account_info', 'hide');
             }
         },
     },
@@ -475,4 +504,10 @@ export default{
   #user-profile .profile-header .profile-img-container .profile-title h2 {
     font-size: 1.5rem; } }
 
+#user-profile .profile-header .profile-img-container[data-v-463e724c] {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 2;
+}
 </style>

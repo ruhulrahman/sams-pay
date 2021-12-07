@@ -184,7 +184,7 @@
                                                     >
                                                         <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                                     </div>
-                                                    <small class="text-truncate align-middle cursor-pointer">
+                                                    <small @click="gotoAgentProfilePage(item)" class="text-truncate align-middle cursor-pointer">
                                                         <small class="badge badge-pill badge-light-primary" v-html="item.agent_company.agent_code"></small>
                                                     </small>
                                                 </div>
@@ -393,6 +393,11 @@ export default{
     watch: {
     },
     methods:{
+        gotoAgentProfilePage: function (item) {
+            if (item.agent_company) {
+                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
+            }
+        },
         open_list_req_with_student: function(agent_student){
             this.$refs.student_list_request.open_list_req_with_student(agent_student);
         },

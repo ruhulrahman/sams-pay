@@ -587,82 +587,95 @@ class AjaxController extends Controller
 		} else if ($name == "get_confirm_agent_student_list_by_list_id") {
 
 			$fo_status_completed = get_status('student_fo_status_completed');
+			$cl_status_confirmed = get_status('cl_status_confirmed');
 
-			// info($fo_status_completed);
+			$agentStudentList = model('AgentStudentList')::where([
+				'id' => $req->list_id,
+				'cl_status' => $cl_status_confirmed->id,
+				])->first();
 
-			$query=model('AgentStudent')::with(
-				'country',
-				'course_level', 
-				'submission_status', 
-				'intake',
-				'agent_accept_remarks',
-				)->where([
-					'agent_company_id' => $agent_company->id,
-					'finance_office_status' => $fo_status_completed->id,
-					'list_id' => $req->list_id,
-				])
-				->orderBy('id', 'desc');
 
-			if ($req->country_id) {
-				$query->where('country_id', $req->country_id);
-			}
-
-			if ($req->intake_id) {
-				$query->where('intake_id', $req->intake_id);
-			}
-
-			if ($req->course_level_id) {
-				$query->where('course_level_id', $req->course_level_id);
-			}
-
-			if ($req->submission_status_id) {
-				$query->where('submission_status_id', $req->submission_status_id);
-			}
-
-			if ($req->uni_ref_no) {
-				$query->where('uni_ref_no', $req->uni_ref_no);
-			}
-
-			if ($req->name) {
-				$query->where('first_name', 'like', "{$req->name}%")
-					->orwhere('last_name', 'like', "{$req->name}%");
-			}
-
-			if ($req->last_name) {
-				$query->where('last_name', 'like', "{$req->last_name}%");
-			}
-
-			if ($req->start_date) {
-				$date_range = explode('to', $req->start_date);
-
-				$intake = model('UniversityIntake')::whereBetween(
-					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
-				)->first();
-
-				if ($intake) {
-					$query->where('intake_id', $intake->id);
-				} else {
-					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+			if ($agentStudentList) {
+				$query=model('AgentStudent')::with(
+					'country',
+					'course_level', 
+					'submission_status', 
+					'intake',
+					'agent_accept_remarks',
+					)->where([
+						'agent_company_id' => $agent_company->id,
+						'finance_office_status' => $fo_status_completed->id,
+						'list_id' => $req->list_id,
+					])
+					->orderBy('id', 'desc');
+	
+				if ($req->country_id) {
+					$query->where('country_id', $req->country_id);
 				}
-			}
-
-			$studentList = $query->paginate($default_per_page);
-
-			foreach($studentList as $student){
-
-				$country_code=NULL;
-
-				if(cn($student, 'country.iso_3166_2', NULL)){
-					$country_code=$student->country->iso_3166_2;
+	
+				if ($req->intake_id) {
+					$query->where('intake_id', $req->intake_id);
 				}
-
-				$student->flag_url=flag_url($country_code);
-				
+	
+				if ($req->course_level_id) {
+					$query->where('course_level_id', $req->course_level_id);
+				}
+	
+				if ($req->submission_status_id) {
+					$query->where('submission_status_id', $req->submission_status_id);
+				}
+	
+				if ($req->uni_ref_no) {
+					$query->where('uni_ref_no', $req->uni_ref_no);
+				}
+	
+				if ($req->name) {
+					$query->where('first_name', 'like', "{$req->name}%")
+						->orwhere('last_name', 'like', "{$req->name}%");
+				}
+	
+				if ($req->last_name) {
+					$query->where('last_name', 'like', "{$req->last_name}%");
+				}
+	
+				if ($req->start_date) {
+					$date_range = explode('to', $req->start_date);
+	
+					$intake = model('UniversityIntake')::whereBetween(
+						'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+					)->first();
+	
+					if ($intake) {
+						$query->where('intake_id', $intake->id);
+					} else {
+						$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+					}
+				}
+	
+				$studentList = $query->paginate($default_per_page);
+	
+				foreach($studentList as $student){
+	
+					$country_code=NULL;
+	
+					if(cn($student, 'country.iso_3166_2', NULL)){
+						$country_code=$student->country->iso_3166_2;
+					}
+	
+					$student->flag_url=flag_url($country_code);
+					
+				}
+	
+				return res_msg('Agent student data list', 200, [
+					'studentList' => $studentList
+				]);
+			} else {
+				return res_msg('Agent student data list', 200, [
+					'studentList' => []
+				]);
 			}
 
-			return res_msg('Agent student data list', 200, [
-				'studentList' => $studentList
-			]);
+			
 
 		} else if ($name == "get_intake_by_id") {
 			$intake = model('UniversityIntake')::find($req->intake_id);
@@ -1116,6 +1129,16 @@ class AjaxController extends Controller
 
 			return res_msg('Student Remarks list.', 200, [
 				'list'=> $studentRemark
+			]);
+
+		} else if($name=="get_bank_account_informations"){
+
+			$bankAccountInformation = model('BankAccountInformation')::with('agent_company', 'country', 'created_by')->where([
+				'agent_company_id' => $auth_user->id,
+			])->latest()->get();
+
+			return res_msg('get bank account information list.', 200, [
+				'list'=> $bankAccountInformation
 			]);
 
 		}
@@ -2657,6 +2680,128 @@ class AjaxController extends Controller
 
 			return res_msg('Student remarks added successfully!.');
 
+		} else if ($name == "add_bank_account_information") {
+
+			$validator = Validator::make($req->all(), [
+				'bank_name' => 'required',
+				'beneficiary_name' => 'required',
+				'account_number' => 'required',
+				'iban_number' => 'required',
+				'sort_code' => 'required',
+				'country_id' => 'required',
+				'address' => 'required',
+			], [
+				'bank_name.required' => 'Please fill the bank name field',
+				'beneficiary_name.required' => 'Please fill the beneficiary name field',
+				'account_number.required' => 'Please fill the account number field',
+				'iban_number.required' => 'Please fill the iban number field',
+				'sort_code.required' => 'Please fill the sort code field',
+				'country_id.required' => 'Please select the country from country dropdown field',
+				'address.required' => 'Please fill the address field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$bankAccountInformation = model('BankAccountInformation')::where('agent_company_id', $auth_user->id)->first();
+
+			model('BankAccountInformation')::create([
+				'agent_company_id' => $auth_user->institute_id,
+				'bank_name' => $req->bank_name,
+				'beneficiary_name' => $req->beneficiary_name,
+				'account_number' => $req->account_number,
+				'iban_number' => $req->iban_number,
+				'swift_code' => $req->swift_code,
+				'sort_code' => $req->sort_code,
+				'country_id' => $req->country_id,
+				'address' => $req->address,
+				'is_primary' => empty($bankAccountInformation) ? 1 : 0,
+				'active' => empty($bankAccountInformation) ? 1 : 0,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account information added successfully!');
+		} else if ($name == "update_bank_account_information") {
+
+			$validator = Validator::make($req->all(), [
+				'bank_name' => 'required',
+				'beneficiary_name' => 'required',
+				'account_number' => 'required',
+				'iban_number' => 'required',
+				'sort_code' => 'required',
+				'country_id' => 'required',
+				'address' => 'required',
+			], [
+				'bank_name.required' => 'Please fill the bank name field',
+				'beneficiary_name.required' => 'Please fill the beneficiary name field',
+				'account_number.required' => 'Please fill the account number field',
+				'iban_number.required' => 'Please fill the iban number field',
+				'sort_code.required' => 'Please fill the sort code field',
+				'country_id.required' => 'Please select the country from country dropdown field',
+				'address.required' => 'Please fill the address field',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'bank_name' => $req->bank_name,
+				'beneficiary_name' => $req->beneficiary_name,
+				'account_number' => $req->account_number,
+				'iban_number' => $req->iban_number,
+				'swift_code' => $req->swift_code,
+				'sort_code' => $req->sort_code,
+				'country_id' => $req->country_id,
+				'address' => $req->address,
+				'active' => $req->active == 'true' ? 1: 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account information updated successfully!');
+		} else if ($name == "delete_bank_account_information") {
+			
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+			$bankAccountInformation->delete();
+
+			return res_msg('Bank account deleted successfully!');
+
+		} else if ($name == "active_inactive_bank_account_information") {
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'active' => $req->active == 'true' ? 1: 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account active status updated successfully!');
+		} else if ($name == "update_bank_account_information_is_primary") {
+
+			model('BankAccountInformation')::where([
+				'agent_company_id' => $req->agent_company_id
+			])
+			->update([
+				'is_primary' => 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'is_primary' => 1,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account primary status updated successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

@@ -114,7 +114,7 @@
                                 <td>
                                     <span v-if="item.agent_student_list" v-html="item.agent_student_list.list_code"></span><br>
                                     <!-- <span v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.name"></span><br> -->
-                                    <span class="badge badge-pill badge-light-primary" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.agent_code"></span>
+                                    <span @click="gotoAgentProfilePage(item.agent_student_list)" class="badge badge-pill badge-light-primary cursor-pointer" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.agent_code"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.title"></span>
@@ -367,6 +367,11 @@ export default{
         };
     },
     methods:{
+        gotoAgentProfilePage: function (item) {
+            if (item.agent_company) {
+                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
+            }
+        },
         clearSearchData(){
             this.search.list_code = ''
             this.search.due_date = ''

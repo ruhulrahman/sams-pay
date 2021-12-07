@@ -22,7 +22,7 @@
                             <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
                             <!-- <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p> -->
                             <p>
-                                Banner Code: <span v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                Banner Code: <span @click="gotoAgentProfilePage(agentListInfo)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
                                 List Code: <span v-html="agentListInfo.list_code"></span>
                             </p>
                         </div>
@@ -285,7 +285,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="agent_status_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in ioStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in agentTaggedStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
                                                 <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -301,7 +301,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="enroll_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in enroll_statuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentEnrollStatuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
                                                 <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
                                             </b-dropdown-item>
                                     </b-dropdown>
@@ -321,7 +321,7 @@
                                         <template #button-content>
                                             <small style="font-size: 10px; font-weight: 700" v-html="io_status_name(item)"></small>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in student_io_statuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentIoStatuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
                                             <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -497,7 +497,7 @@ import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
-    props: ['userTreeselect', 'asVisitorListInfo'],
+    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
     components:{
         BPagination,
         BDropdown,
@@ -575,7 +575,6 @@ export default{
             },
             selected: [],
             editItem: {},
-            courseLevelList: [],
             approvalStudentIds: [],
             info:{
                 intake:{
@@ -587,7 +586,6 @@ export default{
             ioStatuses:[],
             enroll_statuses:[],
             student_io_statuses:[],
-            student_io_statuses_treeselect:[],
             configs: {
                 flatpickr: {
                     dateFormat: 'd M Y',
@@ -618,6 +616,9 @@ export default{
         };
     },
     methods:{
+        gotoAgentProfilePage: function (item) {
+            this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+        },
         ClearSearchData () {
             this.search.course_level_id = null
             this.search.country_id = null
@@ -1037,93 +1038,10 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getEnrollStatuses: async function(){
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_enroll_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.enroll_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                this.treeselectStatusList = res.data.statuses.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getIOStatuses: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'agent_tagged_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.ioStatuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-
-                this.treeselectStatusList = res.data.statuses.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getCourseLevelList: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_course_level_list'));
-                this.courseLevelList = res.data.list.map(item => {
-                    return {
-                        id: item.course_level.id,
-                        label: item.course_level.name
-                    }
-                });
-                // console.log('this.courseLevelList', res.data.list)
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getStudentIOstatuses: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                const params = { group_code: 'student_international_office_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                this.student_io_statuses = res.data.statuses.map(item => {
-                    return Object.assign({}, item, JSON.parse(item.data))
-                })
-                
-                const filterData = res.data.statuses.filter(item => item.code != 'student_io_status_on_hold')
-                this.student_io_statuses_treeselect = filterData.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name
-                    }
-                })
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         agent_status_name: function(row){
 
             var ref=this;
-            const status =  ref.ioStatuses.find(item=>{
+            const status =  ref.agentTaggedStatuses.find(item=>{
                 if (item.id == row.agent_tagged_status) {
                     return item
                 }
@@ -1140,7 +1058,7 @@ export default{
         agent_status_color: function(row){
 
             var ref=this;
-            const status =  ref.ioStatuses.find(item=>{
+            const status =  ref.agentTaggedStatuses.find(item=>{
                 if (item.id == row.agent_tagged_status) {
                     return item
                 }
@@ -1156,7 +1074,7 @@ export default{
         enroll_name: function(row){
 
             var ref=this;
-            const status =  ref.enroll_statuses.find(item=>{
+            const status =  ref.studentEnrollStatuses.find(item=>{
                 if (item.id == row.student_enrollment_status) {
                     return item
                 }
@@ -1173,7 +1091,7 @@ export default{
         enroll_status_color: function(row){
 
             var ref=this;
-            const status =  ref.enroll_statuses.find(item=>{
+            const status =  ref.studentEnrollStatuses.find(item=>{
                 if (item.id == row.student_enrollment_status) {
                     return item
                 }
@@ -1189,7 +1107,7 @@ export default{
         io_status_name: function(row){
 
             var ref=this;
-            const status =  ref.student_io_statuses.find(item=>{
+            const status =  ref.studentIoStatuses.find(item=>{
                 if (item.id == row.io_status) {
                     return item
                 }
@@ -1206,7 +1124,7 @@ export default{
         io_status_color: function(row){
 
             var ref=this;
-            const status =  ref.student_io_statuses.find(item=>{
+            const status =  ref.studentIoStatuses.find(item=>{
                 if (item.id == row.io_status) {
                     return item
                 }
@@ -1597,19 +1515,42 @@ export default{
         },
         store_auth_user:function(){
             return this.cn(this.$store.state, 'site.auth_user', null);
+        },
+        agentTaggedStatuses: function() {
+            const agentTaggedStatusGroup = this.statusGroupList.find(item => item.code == 'agent_tagged_statuses')
+            return agentTaggedStatusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
+        studentEnrollStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_enroll_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
+        studentIoStatuses: function() {
+            const statusGroup = this.statusGroupList.find(item => item.code == 'student_international_office_statuses')
+            return statusGroup.statuses.map(item => {
+                        return Object.assign({}, item, JSON.parse(item.data))
+                    })
+        },
+        student_io_statuses_treeselect: function() {
+            const filterData = this.studentIoStatuses.filter(item => item.code != 'student_io_status_on_hold')
+                return filterData.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
         }
     },
     created: function(){
         this.setup_urls();
-        this.getIOStatuses();
-        this.getEnrollStatuses();
-        this.getStudentIOstatuses();
         this.gen_download_url();
     },
     mounted: async function() {
         feather.replace();
         this.getInternationListData()
-        this.getCourseLevelList()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {

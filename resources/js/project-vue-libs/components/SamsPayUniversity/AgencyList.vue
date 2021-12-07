@@ -413,7 +413,7 @@
                                     <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
                                 </td>
                                 <td>
-                                    <small v-html="item.agent_code"></small>
+                                    <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
                                 </td>
                                 <td>
                                     <div @click="editData(item)" class="d-flex justify-content-left align-items-center">

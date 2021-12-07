@@ -12,7 +12,7 @@
                             <b-dropdown-item download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
-                        </b-dropdown>                        
+                        </b-dropdown>
 
                         <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" :to="`/add-student/${hash_id(this.search.intake_id)}`">
                             <i data-feather="plus-square"></i>

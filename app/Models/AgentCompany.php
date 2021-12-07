@@ -11,6 +11,7 @@ use App\Models\AwsMedia;
 class AgentCompany extends Model
 {
     protected $guarded = ['id'];
+    protected $appends = ['logo_url'];
  
     public function country()
     {
@@ -75,6 +76,19 @@ class AgentCompany extends Model
 
     public function logo_media(){
       return $this->belongsTo(AwsMedia::class, 'logo_media_id');
+    }
+
+    public function getLogoUrlAttribute(){
+
+      if($this->logo_media_id){
+        return tmp_aws_media($this->logo_media);
+      }else return no_img();
+
+    }
+        
+    public function banks ()
+    {
+      return $this->hasMany(BankAccountInformation::class)->where('active', 1);
     }
 
 }
