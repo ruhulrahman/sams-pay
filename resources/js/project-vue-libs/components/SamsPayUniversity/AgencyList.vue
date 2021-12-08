@@ -152,6 +152,12 @@
                                         </div>
                                     </div> -->
                                     <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="territory_id">Territory</label>
+                                            <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
                                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                                         <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
@@ -630,6 +636,7 @@ export default{
             treeselectStatusList: [],
             accountManagerList: [],
             regionList: [],
+            territoryList: [],
             agentAgreementHisotryList: [],
             regionCountryList: [],
             countryList: [],
@@ -707,7 +714,7 @@ export default{
             this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.id) } })
         },
         editData: function (item) {
-            this.editItem = item
+            this.editItem = JSON.parse(JSON.stringify(item))
             this.flag.show_modal_form = !this.flag.show_modal_form;
             // console.log('edit data', item)
         },
@@ -895,6 +902,17 @@ export default{
                 }
             })
             this.regionData = res.data.regionList
+        },
+        getTerritoryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_active_territory_list_data'));
+            this.territoryList = res.data.list.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
         },
         getAgentAgreementHistoryData: async function () {
             var ref=this;
@@ -1214,6 +1232,7 @@ export default{
         // this.getNewlySignedUpCountCount();
         this.getListData();
         this.getRegionList()
+        this.getTerritoryList()
         this.getAgentAgreementHistoryData()
         feather.replace();
     }

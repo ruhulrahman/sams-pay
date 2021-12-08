@@ -110,7 +110,7 @@
                                                     <!-- <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p> -->
                                                     <h6 class="mb-1 text-dark font-weight-bold">
                                                         <i class="fa fa-university"></i> {{ bank.bank_name }} 
-                                                        <i class="fa fa-check-square-o cursor-pointer ml-1 text-warning" @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" v-tooltip="'Verify Bank Acount'"></i>
+                                                        <i class="fa fa-square-o cursor-pointer ml-1 text-warning" @click="verify_agent_bank_data(bank)" v-if="!bank.verified_at" v-tooltip="'Verify Bank Acount'"></i>
                                                         <i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i>
                                                         <small class="badge badge-light-success pull-right" v-if="bank.is_primary">Primary</small>
                                                     </h6>
@@ -237,6 +237,58 @@
                             </div>
                             <div class="row mt-1">
                                 <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="mb-75">Primary market <i @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="mt-1">
+                                                        <div class="table-responsive">
+                                                            <!-- <p class="card-text" v-if="agentCompany.region_country.region">
+                                                                {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
+                                                            </p> -->
+                                                            <table class="table table-hover table-sm">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Territory Name</th>
+                                                                        <th>Region</th>
+                                                                        <th>Countries</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody v-if="agentCompany.territory">
+                                                                    <tr>
+                                                                        <td>
+                                                                            <span class="badge badge-light-secondary mt-1" v-html="agentCompany.territory.name"></span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span v-for="regions_country in agentCompany.territory.regions_countries" :key="regions_country.id" class="badge badge-light-info mr-1 mt-1" v-html="regions_country.region.title"></span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span v-for="map in agentCompany.territory.maps" :key="map.id" class="badge badge-light-primary mr-1 mt-1" v-html="map.country.name"></span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                                <tbody v-else>
+                                                                    <tr>
+                                                                        <th colspan="3" class="text-center">
+                                                                            <span>
+                                                                                <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                                                                Found no territory.
+                                                                            </span>
+                                                                        </th>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-12">
                                     <div class="card wait_me_apex_chart">
                                         <div class="card-body">
                                             <h5>Joined Students</h5>
@@ -257,7 +309,7 @@
                                             <!-- echart -->
                                             <vue-apex-charts
                                                     ref="intake_wise_students_appex_chart"
-                                                    type="area"
+                                                    type="line"
                                                     height="350"
                                                     :options="lineChartSimple.chartOptions"
                                                     :series="lineChartSimple.series"
@@ -318,7 +370,7 @@
                                                         <tbody v-else>
                                                             <tr>
                                                                 <th colspan="8" class="text-center">
-                                                                    <span v-if="listData === null" >Processing...</span>
+                                                                    <span v-if="agentCompany.agent_student_list_invoices === null" >Processing...</span>
                                                                     <span v-else >
                                                                         <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
                                                                         Invoice data not found.
@@ -339,6 +391,84 @@
                 </section>
             </div>
         </div>
+
+        <div class="row" v-if="this.editItem">
+            <div class="col-md-6"></div>
+            <div class="col-md-6">
+                <sidebar-form 
+                    :show_sidebar="flag.show_modal_form"
+                    v-on:toggle-sidebar="toggle_modal_form()"
+                    title="Edit Student"
+                    >
+                    <div class="mb-1">
+                        <h5 class="">
+                            <span class="align-middle">Edit Agent</span>
+                        </h5>
+                    </div>
+                    <div class="flex-grow-1 wait_me_edit_form">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_name">Business Name <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_email">Email <span class="text-danger">*</span></label>
+                                    <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="country_id">Country</label>
+                                    <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_contact_person">Key Contact Person <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_contact_email">Key Contact Email <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_contact_number">Key Contact Number <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
+                                </div>
+                            </div>
+                            <!-- <div class="col-12">
+                                <div class="form-group">
+                                    <label for="edit_end_date">Date of Birth</label>
+                                        <flat-pickr
+                                            id="edit_end_date"
+                                            v-model="editItem.dob"
+                                            :config="configs.flatpickr"
+                                            class="form-control"
+                                            placeholder="Select end date"/>
+                                </div>
+                            </div> -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="territory_id">Territory</label>
+                                    <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                                <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                            </div>
+                        </div>
+                    </div>
+                </sidebar-form>
+            </div>
+        </div>
     </main-layout>
 </section>
 </template>
@@ -351,12 +481,16 @@ import VueApexCharts from 'vue-apexcharts'
 import apexChatData from './Partials/apexChartData'
 import { $themeColors } from './Partials/themeConfig'
 import Swal from 'sweetalert2'
+import SidebarForm from '../SidebarForm';
+import Treeselect from '@riophae/vue-treeselect';
 
 export default{
     name: 'AgentProfile',
     components:{
         MainLayout,
         VueApexCharts,
+        SidebarForm,
+        Treeselect
     },
     data:()=>{
         return {
@@ -365,6 +499,14 @@ export default{
             agentCompany: {},
             countryList: [],
             intakeStudnetList: [],
+            territoryList: [],
+            flag:{
+                show_agent_form:false,
+                show_modal_form:false,
+                show_agreement_modal_form:false,
+                show_modal_activity_log:false,
+            },
+            editItem: {},
             lineChartSimple: {
                 series: [
                     {
@@ -393,13 +535,19 @@ export default{
                         strokeColors: [$themeColors.light],
                         colors: [$themeColors.warning],
                     },
+                    // colors: [$themeColors.primary, $themeColors.success],
                     colors: [$themeColors.primary, $themeColors.success],
                     dataLabels: {
                         enabled: false,
                     },
                     stroke: {
                         curve: 'straight',
-                        width: 2,
+                        width: [2, 3],
+                    },
+                    plotOptions: {
+                        bar: {
+                            columnWidth: "50%"
+                        }
                     },
                     grid: {
                         xaxis: {
@@ -430,19 +578,41 @@ export default{
                             title: {
                                 text: 'Confimred Students',
                             },
+                            axisBorder: {
+                                show: true,
+                            },
                         },
-                        // {
-                        //     opposite: true,
-                        //     title: {
-                        //         text: 'Commission Amount Paid'
-                        //     }
-                        // }
+                        {
+                            opposite: true,
+                            seriesName: 'Line C',
+                            axisTicks: {
+                                show: true
+                            },
+                            title: {
+                                text: 'Commission Amount Paid',
+                            },
+                            axisBorder: {
+                                show: true,
+                            },
+                        }
                     ],
+                    legend: {
+                        horizontalAlign: "left",
+                        offsetX: 40
+                    }
                 },
             },
         };
     },
     methods:{
+        toggle_modal_form: function(){
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+        },
+        editData: function (item) {
+            this.editItem = JSON.parse(JSON.stringify(item))
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+            // console.log('edit data', item)
+        },
         gotoAgentWiseStudentListPage: function (item) {
             this.$router.push({ name: 'AgentWiseStudentList', params: { 
                 id: this.hash_id(item.id),
@@ -501,7 +671,7 @@ export default{
                 ref.wait_me('.wait_me_apex_chart', 'hide');
             }
         },
-        verify_agent_bank_data: async function (item, index) {
+        verify_agent_bank_data: async function (item) {
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',
@@ -511,8 +681,8 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Account Verify',
-                html: "Do you want to verify this bank account?",
+                title: 'Verify Bank Details',
+                html: "Are you sure to allow this bank information to be used as verified bank details for invoice payouts?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
@@ -520,12 +690,11 @@ export default{
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.verify_agent_bank_data_confirmed(item, index)
+                    this.verify_agent_bank_data_confirmed(item)
                 }
             })
         },
-        verify_agent_bank_data_confirmed: async function (item, index) {
-            console.log('item', item)
+        verify_agent_bank_data_confirmed: async function (item) {
 
             var ref=this;
             var jq=ref.jq();
@@ -533,20 +702,49 @@ export default{
                 ref.wait_me('.bank_account_info');
                 var res = await jq.post(ref.url('api/v1/university/ajax/verify_agent_bank_account_information'), item);
                 ref.alert(res.msg);
+                console.log('res.data.bank_item_data', res.data.bank_item_data)
                 this.getAgentItemDataById(this.agent_id)
-                // this.agentCompany.banks.map((bankItem, bankIndex) => { 
-                //     if (bankIndex == index) {
-                //         bankItem = res.data.bank_item_data
+                // this.agentCompany.banks.map(bankItem => {
+                //     if (bankItem.id == item.id) {
+                //         console.log('bankItem.id',bankItem.id)
+                //         console.log('item.id',item.id)
+                //         return bankItem = res.data.bank_item_data
                 //     }
                 // })
-                console.log('index', index)
-                // this.getListData()
-
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
                 ref.wait_me('.bank_account_info', 'hide');
+            }
+        },
+        getTerritoryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_active_territory_list_data'));
+            this.territoryList = res.data.list.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_info'), ref.editItem);
+                this.getAgentItemDataById(this.agent_id)
+                // this.toggle_modal_form()
+                this.flag.show_modal_form = false
+                ref.alert(res.msg);
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
             }
         },
     },
@@ -574,6 +772,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.getTerritoryList()
     }
 }
 </script>

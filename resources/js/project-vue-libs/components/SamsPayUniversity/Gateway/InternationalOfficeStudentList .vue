@@ -454,6 +454,7 @@
                                 <div class="form-group">
                                     <label for="commission_percentage">Commission Percentage (%) <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.commission_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage">
+                                    <!-- <input type="text" v-model="editItem.uni_comm_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage"> -->
                                 </div>
                             </div>
                             <div class="col-12">

@@ -1279,6 +1279,8 @@ class AjaxController extends Controller{
 					$country_code = $row->country->iso_3166_2;
 				}
 
+				$universityIntake = model('UniversityIntake')::find($row->intake_id);
+
 				$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
 					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
 					$io_status = model('Status')::find($row->io_status);
@@ -1299,7 +1301,8 @@ class AjaxController extends Controller{
 					$student['tuition_fee']=$row->tuition_fee;
 					$student['scholarship']=$row->scholarship;
 					$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
-					$student['commission_percentage']=$row->commission_percentage;
+					// $student['commission_percentage']= $row->commission_percentage ? $row->commission_percentage : get_commission($universityIntake, $row->agent_company);
+					$student['commission_percentage']= $row->commission_percentage;
 					$student['commission']=$row->commission;
 					$student['approval_status']=$row->approval_status;
 					$student['course_level']=$row->course_level_data;
@@ -1336,6 +1339,7 @@ class AjaxController extends Controller{
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status']=$row->dispute_status;
+					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
 	            array_push($result, $student);
 
 	        }
@@ -2788,9 +2792,13 @@ class AjaxController extends Controller{
 				'office',
 				'banks.country',
 				'agent_student_list_invoices.intake',
+				'territory.maps.region',
+				'territory.maps.country'
 			)
 			->where('id', $req->id)
 			->first();
+
+    		$agentCompnay->territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $agentCompnay->territory->maps->pluck('country_id'))->get()->unique('region_id');
 
 			return res_msg('Agent Student List by intake id.', 200, [
 				'agent_company'=> $agentCompnay
@@ -3151,7 +3159,36 @@ class AjaxController extends Controller{
 				'status_groups' => $status_groups
 			]);
 
-		}
+		} else if ($name == "get_territory_list_data") {
+
+			$territories = model('Territory')::with(
+				'university',
+				'created_by',
+				'maps.region',
+				'maps.country'
+			)->where('uni_id', $auth_uni->id)
+			->get();
+
+			foreach($territories as $territory) {
+				$territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $territory->maps->pluck('country_id'))->get()->unique('region_id');
+			}
+
+			return res_msg('Territory list data!', 200, [
+				'list' => $territories
+			]);
+
+		} else if ($name == "get_active_territory_list_data") {
+
+			$territories = model('Territory')::where([
+				'uni_id' => $auth_uni->id,
+				'active' => 1
+			])->get();
+
+			return res_msg('Territory list data!', 200, [
+				'list' => $territories
+			]);
+
+		} 
 
 		return response(['msg' => 'Name argument not specified.'], 403);
 
@@ -4794,6 +4831,7 @@ class AjaxController extends Controller{
 				'name' => $req->name,
 				'email' => $req->email,
 				'country_id' => $req->country_id,
+				'territory_id' => $req->territory_id,
 				// 'dob' => new Carbon($req->dob),
 				'contact_person' => $req->contact_person,
 				'contact_email' => $req->contact_email,
@@ -7054,7 +7092,7 @@ class AjaxController extends Controller{
 
 		} else if ($name == "verify_agent_bank_account_information") {
 
-			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+			$bankAccountInformation = model('BankAccountInformation')::with('country')->find($req->id);
 
 			$bankAccountInformation->update([
 				'verified_by' => $auth_user->id,
@@ -7064,6 +7102,103 @@ class AjaxController extends Controller{
 			return res_msg('Agent Bank account verified successfully!', 200, [
 				'bank_item_data' => $bankAccountInformation
 			]);
+		} else if ($name == "store_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					// 'maps' => 'required|array',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory_exist = model('Territory')::where(['name' => $req->name, 'uni_id' => $auth_uni->id])->first();
+
+			if ($territory_exist) {
+				return res_msg('Territory name already exists', 403);
+			}
+
+			$territory = model('Territory')::create([
+				'uni_id' => $auth_uni->id,
+				'name' => $req->name,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry->region_id,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory created successfully!');
+
+		} else if ($name == "update_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory = model('Territory')::find($req->id);
+
+			$territory->update([
+				'name' => $req->name,
+				'updated_at' => $carbon->now()
+			]);
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry->region_id,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory updated successfully!');
+
+		} else if ($name == "delete_territory_data") {
+
+			$territory = model('Territory')::find($req->id);
+			$territory->delete();
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			return res_msg('Territory deleted successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

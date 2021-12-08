@@ -96,5 +96,15 @@ class AgentCompany extends Model
         $cl_status_confirmed = get_status('cl_status_confirmed');
         return $this->hasMany(AgentStudentList::class)->where('cl_status', $cl_status_confirmed->id);
     }
+        
+    public function territories ()
+    {
+        return $this->hasOne(AgentTerritory::class);
+    }
+        
+    public function territory ()
+    {
+        return $this->belongsTo(Territory::class);
+    }
 
 }

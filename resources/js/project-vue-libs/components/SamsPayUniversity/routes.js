@@ -41,6 +41,7 @@ import AccessRoles from './Settings/AccessRoles.vue';
 import MarketingSuiteAddAndUpdate from './Settings/MarketingSuiteAddAndUpdate.vue';
 import MarketingSuiteList from './Settings/MarketingSuiteList.vue';
 import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue';
+import TerritoryList from './Settings/TerritoryList.vue';
 
 import AsListReq from './Gateway/AsListReq.vue';
 import TaskList from './Gateway/TaskList.vue';
@@ -233,5 +234,10 @@ export default [
     path: '/agent-profile/:id',
     component: AgentProfile,
     name: 'AgentProfile'
+  },
+  {
+    path: '/settings/territory-list',
+    component: TerritoryList,
+    name: 'TerritoryList'
   },
 ]

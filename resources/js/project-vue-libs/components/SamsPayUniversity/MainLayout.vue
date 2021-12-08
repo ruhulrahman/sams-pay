@@ -444,7 +444,14 @@ export default{
                                 label:'Region List',
                                 icon:'map-pin',
                                 url:'/settings/region-list'
-                            },{
+                            },
+                            {
+                                id:'territory_list',
+                                label:'Territory List',
+                                icon:'map-pin',
+                                url:'/settings/territory-list'
+                            },
+                            {
                                 id:'course_level',
                                 label:'Course Level List',
                                 icon:'tag',

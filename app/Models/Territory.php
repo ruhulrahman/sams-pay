@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Territory extends Model
+{
+    protected $table = 'territories';
+    protected $guarded=['id'];
+    public $timestamps = false;
+
+    public function university ()
+    {
+        return $this->belongsTo(University::class, 'uni_id');
+    }
+
+    public function created_by()
+    {
+       return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function maps()
+    {
+       return $this->hasMany(TerritoryMap::class, 'territory_id');
+    }
+}
