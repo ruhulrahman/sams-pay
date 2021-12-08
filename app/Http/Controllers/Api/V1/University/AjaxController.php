@@ -2779,17 +2779,15 @@ class AjaxController extends Controller{
 
 			$agentCompnay = model('AgentCompany')::with(
 				'country',
-				'region_country',
 				'region_country.region',
-				'supervisor',
 				'supervisor.user',
 				'account_manager',
 				'uni_status',
 				'profile',
 				'contact_person_country',
 				'office',
-				'banks',
 				'banks.country',
+				'agent_student_list_invoices.intake',
 			)
 			->where('id', $req->id)
 			->first();

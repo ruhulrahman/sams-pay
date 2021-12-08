@@ -87,7 +87,7 @@
                                     <div class="card">
                                         <div class="card-body">
                                             <h5 class="mb-1">Contact Person</h5>
-                                            <h6 v-html="agentCompany.contact_person"></h6>
+                                            <h6 class="mb-1" v-html="agentCompany.contact_person"></h6>
                                             <div class="d-flex" v-if="agentCompany.contact_number">
                                                 <i class="fa fa-phone mr-1 mt-25" aria-hidden="true"></i>
                                                 <p v-html="'+' + cn(agentCompany, 'country.calling_code') + agentCompany.contact_number"></p>
@@ -106,8 +106,14 @@
                                         <div class="card-body">
                                             <h5 class="mb-1">Bank Details</h5>
                                             <div v-if="agentCompany.banks">
-                                                <div class="mb-3" v-for="(bank, index) in agentCompany.banks" :key="index">
-                                                    <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p>
+                                                <div class="mb-2" :class="bank.verified_at ? 'bank_block_verified' : 'bank_block'" v-for="(bank, index) in agentCompany.banks" :key="index">
+                                                    <!-- <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p> -->
+                                                    <h6 class="mb-1 text-dark font-weight-bold">
+                                                        <i class="fa fa-university"></i> {{ bank.bank_name }} 
+                                                        <i class="fa fa-check-square-o cursor-pointer ml-1 text-warning" @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" v-tooltip="'Verify Bank Acount'"></i>
+                                                        <i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i>
+                                                        <small class="badge badge-light-success pull-right" v-if="bank.is_primary">Primary</small>
+                                                    </h6>
                                                     <p class="card-text" v-html="'Account Name: ' + bank.beneficiary_name"></p>
                                                     <p class="card-text" v-html="'Account Number: ' + bank.account_number"></p>
                                                     <p class="card-text">
@@ -116,6 +122,12 @@
                                                     <p class="card-text" v-html="'Address: ' + bank.address"></p>
                                                     <p class="card-text" v-html="'Country: ' + bank.country.name"></p>
                                                 </div>
+                                            </div>
+                                            <div v-else>
+                                                <span>
+                                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                                    Bank data not found.
+                                                </span>
                                             </div>
                                         </div>
                                     </div>
@@ -208,6 +220,15 @@
                                                             <span v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></span>
                                                         </p>
                                                     </div>
+                                                    <div class="mt-1">
+                                                        <!-- <h6>Active since:</h6>
+                                                        <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
+                                                        <p class="card-text">
+                                                            <b>Commission Rate: </b>
+                                                            <span v-html="'0'"></span>
+                                                            <!-- <p>Note: if in special commission then a star icon/badge will be there</p> -->
+                                                        </p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -242,16 +263,71 @@
                                                     :series="lineChartSimple.series"
                                                 />
 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body p-0">
                                             <div class="invoice_list">
-                                                <h5>Invoice List</h5>
-                                                <ul>
-                                                    <li>
-                                                        <router-link to=""><span>Invoicing list with Status</span></router-link>
-                                                    </li>
-                                                    <li>
-                                                        <router-link to=""><span>Invoicing list with Status</span></router-link>
-                                                    </li>
-                                                </ul>
+                                                <h5 class="p-2">Invoice List</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="1%">#</th>
+                                                                <th width="5%">List ID</th>
+                                                                <th width="10%">Intake</th>
+                                                                <th>Submitted</th>
+                                                                <th>Amount</th>
+                                                                <th>Status</th>
+                                                                <th>Paid</th>
+                                                                <th class="text-center" width="30%">Action</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody v-if="agentCompany.agent_student_list_invoices && agentCompany.agent_student_list_invoices.length > 0">
+                                                            <tr v-for="(item, index) in agentCompany.agent_student_list_invoices" :key="index">
+                                                                <td v-html="index + 1"></td>
+                                                                <td width="5%">
+                                                                    <small v-on:click="gotoAgentWiseStudentListPage(item)" class="badge badge-light-primary" v-html="item.list_code"></small>
+                                                                </td>
+                                                                <td width="5%">
+                                                                    <small v-html="item.intake.name"></small>
+                                                                </td>
+                                                                <td>
+                                                                    <small v-html="dDate(item.submitted_at)"></small>
+                                                                </td>
+                                                                <td>
+                                                                    <small v-html="'£ 5445'"></small>
+                                                                </td>
+                                                                <td>
+                                                                    <small v-html="''"></small>
+                                                                </td>
+                                                                <td>
+                                                                    <small v-html="''"></small>
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    <i @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
+                                                                    <i @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
+                                                                    <i @click="downloadInvoice(item)" class="fa fa-cloud-download text-info ml-1" v-tooltip="'Download Invoice'"></i>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tbody v-else>
+                                                            <tr>
+                                                                <th colspan="8" class="text-center">
+                                                                    <span v-if="listData === null" >Processing...</span>
+                                                                    <span v-else >
+                                                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                                                        Invoice data not found.
+                                                                    </span>
+                                                                </th>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
 
                                         </div>
@@ -293,10 +369,12 @@ export default{
                 series: [
                     {
                         name: 'Confirmed Students',
+                        type: 'column',
                         data: [],
                     },
                     {
                         name: 'Commission Amount Paid',
+                        type: 'line',
                         data: [],
                     },
                 ],
@@ -306,7 +384,7 @@ export default{
                             enabled: false,
                         },
                         toolbar: {
-                            show: false,
+                            show: true,
                         },
                     },
                     markers: {
@@ -321,7 +399,7 @@ export default{
                     },
                     stroke: {
                         curve: 'straight',
-                        width: 2
+                        width: 2,
                     },
                     grid: {
                         xaxis: {
@@ -330,13 +408,13 @@ export default{
                             },
                         },
                     },
-                    // tooltip: {
-                    //     custom(data) {
-                    //         return `${'<div class="px-1 py-50"><span>'}${
-                    //             data.series[data.seriesIndex][data.dataPointIndex]
-                    //         } students</span></div>`
-                    //     },
-                    // },
+                    tooltip: {
+                        // custom(data) {
+                        //     return `${'<div class="px-1 py-50"><span>'}${
+                        //         data.series[data.seriesIndex][data.dataPointIndex]
+                        //     } students</span></div>`
+                        // },
+                    },
                     xaxis: {
                         labels: {
                             rotate: -45
@@ -347,16 +425,30 @@ export default{
                         },
                         tickPlacement: 'on'
                     },
-                    yaxis: {
-                        title: {
-                            text: 'Confimred Students',
+                    yaxis: [
+                        {
+                            title: {
+                                text: 'Confimred Students',
+                            },
                         },
-                    },
+                        // {
+                        //     opposite: true,
+                        //     title: {
+                        //         text: 'Commission Amount Paid'
+                        //     }
+                        // }
+                    ],
                 },
             },
         };
     },
     methods:{
+        gotoAgentWiseStudentListPage: function (item) {
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.id),
+                intake_id: this.hash_id(item.intake.id) ,
+            }})
+        },
         getAgentItemDataById: async function (agent_id) {
             var ref=this;
             var jq=ref.jq();
@@ -384,10 +476,12 @@ export default{
                 this.$refs.intake_wise_students_appex_chart.updateSeries([
                     {
                         name: 'Confirmed Students',
+                        type: 'column',
                         data: res.data.students_numbers,
                     },
                     {
                         name: 'Commission Amount Paid',
+                        type: 'line',
                         data: res.data.commission_amount_paid,
                     },
                 ])
@@ -565,5 +659,19 @@ export default{
     bottom: 1rem;
     left: 1rem;
     z-index: 2;
+}
+.bank_block {
+    /* border: 2px solid #3BAAFF;
+    background: #F6FCFF; */
+    border: 2px solid #acacac;
+    background: #F3F2F7;
+    padding: 15px;
+    border-radius: 10px;
+}
+.bank_block_verified {
+    border: 2px solid #28C76F;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f6fff8;
 }
 </style>
