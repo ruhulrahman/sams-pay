@@ -40,7 +40,7 @@
                                 <th>SL</th>
                                 <th>Role</th>
                                 <th>Role Code</th>
-                                <th>Related Permits</th>
+                                <!-- <th>Permissions</th> -->
                                 <th>Active</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
@@ -54,13 +54,18 @@
                                 <td>
                                     <span v-html="item.role_code"></span>
                                 </td>
-                                <td>
+                                <!-- <td>
                                     <div v-if="item.permits">
-                                        <span  class="badge badge-light-primary mr-1 mt-1" v-for="(item2, index2) in item.permits" :key="index2">
+                                        <span class="font-weight-bold" v-if="getRelatedPermissions(item.permits).length">Pages</span><br/>
+                                        <span class="badge badge-light-info mr-1 mt-1" v-for="(item2, index2) in getRelatedPermissions(item.permits)" :key="index2">
+                                            <span v-if="item2.permit" v-html="item2.permit.permit_title"></span>
+                                        </span><br/><br/>
+                                        <span class="font-weight-bold pt-1" v-if="getRelatedPermissions(item.permits, 86).length">Operations</span><br/>
+                                        <span class="badge badge-light-primary mr-1 mt-1" v-for="(item2, index2) in getRelatedPermissions(item.permits, 86)" :key="index2">
                                             <span v-if="item2.permit" v-html="item2.permit.permit_title"></span>
                                         </span>
                                     </div>
-                                </td>
+                                </td> -->
                                 <td>
                                     <b-form-checkbox
                                         v-model="item.active"
@@ -303,6 +308,12 @@ export default{
                 } catch (err) {
                     ref.alert(ref.err_msg(err), 'error');
                 }
+        },
+        getRelatedPermissions: function (permissions, type_id = 87) {
+            console.log('permissions', permissions)
+            return permissions.filter(item => {
+                return item.permit.type_id == type_id
+            })
         },
     },
     mounted: function(){

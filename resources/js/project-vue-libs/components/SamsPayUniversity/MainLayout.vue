@@ -444,7 +444,14 @@ export default{
                                 label:'Region List',
                                 icon:'map-pin',
                                 url:'/settings/region-list'
-                            },{
+                            },
+                            {
+                                id:'territory_list',
+                                label:'Territory List',
+                                icon:'map-pin',
+                                url:'/settings/territory-list'
+                            },
+                            {
                                 id:'course_level',
                                 label:'Course Level List',
                                 icon:'tag',
@@ -468,9 +475,9 @@ export default{
                                 url:'/settings/access-roles'
                             }, {
                                 id: 'user_role',
-                                label: 'User Role',
+                                label: 'Users',
                                 icon: 'square',
-                                url:'/settings/user-role'
+                                url:'/settings/users'
                             },
                             // {
                             //     id: 'role_permit',

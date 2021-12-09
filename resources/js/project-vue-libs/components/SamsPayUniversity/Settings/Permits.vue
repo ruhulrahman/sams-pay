@@ -27,7 +27,7 @@
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
                             <i data-feather="plus-square"></i>
-                            Add New Permit
+                            Add New Permission
                         </button>
                         <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-permits">
                             <i data-feather="plus-square"></i>
@@ -42,11 +42,11 @@
                         <thead>
                             <tr>
                                 <th>SL</th>
-                                <th>User Type</th>
-                                <th>Permit Name</th>
-                                <th>Permit Code</th>
+                                <th>Type</th>
+                                <th>Title</th>
+                                <th>Code</th>
                                 <th>Parent</th>
-                                <th>Status</th>
+                                <th>Active</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
                         </thead>
@@ -54,7 +54,7 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
-                                    <span v-if="item.user_type" v-html="item.user_type.name"></span>
+                                    <span v-if="item.type" v-html="item.type.name"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.permit_title"></span>
@@ -111,23 +111,23 @@
         >
             
             <div class="card-body">
-                <h5 class="card-title text-primary" v-if="!form.permits.id">Add Permit</h5>
-                <h5 class="card-title text-primary" v-if="form.permits.id">Edit Permit</h5>
+                <h5 class="card-title text-primary" v-if="!form.permits.id">Add Permission</h5>
+                <h5 class="card-title text-primary" v-if="form.permits.id">Edit Permission</h5>
                 <div class="add_permits_form">
                     <div class="form-group">
-                        <label for="permit_title">Permit Title <span class="text-danger">*</span></label>
-                        <input type="text" v-model="form.permits.permit_title" class="form-control" id="permit_title" placeholder="Enter permit title">
+                        <label for="permit_title">Title <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.permits.permit_title" class="form-control" id="permit_title" placeholder="Enter title">
                     </div>
-                    <div class="form-group">
+                    <!-- <div class="form-group">
                         <label for="permit_code">Permit Code <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.permits.permit_code" class="form-control" id="permit_code" placeholder="Enter permit code">
+                    </div> -->
+                    <div class="form-group">
+                        <label for="type_id">Type <span class="text-danger">*</span></label>
+                        <treeselect v-model="form.permits.type_id" :options="permissionTypes" placeholder="Select type" id="type_id" autocomplete="off"/>
                     </div>
                     <div class="form-group">
-                        <label for="user_type_id">User Type <span class="text-danger">*</span></label>
-                        <treeselect v-model="form.permits.user_type_id" :options="userTypes" placeholder="Select user type" id="user_type_id" autocomplete="off"/>
-                    </div>
-                    <div class="form-group">
-                        <label for="parent_id">Permit Parent</label>
+                        <label for="parent_id">Parent</label>
                         <treeselect v-model="form.permits.parent_id" :options="parentList.filter(item => item.id != form.permits.id)" placeholder="Select parent" id="parent_id" autocomplete="off"/>
                     </div>
                     <!-- <div class="form-group">
@@ -185,7 +185,7 @@ export default{
             form: {
                 permits: {
                     id: '',
-                    user_type_id: null,
+                    type_id: null,
                     parent_id: null,
                     permit_title: '',
                     permit_code: '',
@@ -194,6 +194,7 @@ export default{
             },
             listData: null,
             userTypes:[],
+            permissionTypes:[],
             parentList:[]
         };
     },
@@ -239,20 +240,19 @@ export default{
                 ref.wait_me('.user-role-table', 'hide');
             }
         },
-        getUserTypeList: async function () {
+        getPermissionTypeList: async function () {
             var ref=this;
             var jq=ref.jq();
             try {
-                const params = { group_code: 'role_user_types' }
+                const params = { group_code: 'permission_type' }
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
 
-                this.userTypes = res.data.statuses.map(item => {
+                this.permissionTypes = res.data.statuses.map(item => {
                     return {
                         id: item.id,
                         label: item.name,
                     }
                 })
-                this.userTypes.shift()
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -353,7 +353,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getUserTypeList();
+        this.getPermissionTypeList();
         this.getListData();
     }
 }

@@ -924,6 +924,14 @@ class AjaxController extends Controller{
 				'list' => $userRole
 			]);
 
+		} elseif($name=="get_university_role_list"){
+
+			$role = model('Role')::where('uni_id', $auth_uni->id)->get();
+
+	        return res_msg('User role list', 200, [
+				'list' => $role
+			]);
+
 		} elseif($name=="delete_user_role"){
 
 			$userRole = model('UserRole')::find($req->id);
@@ -933,7 +941,7 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_permits_list"){
 
-			$permit = model('Permit')::with('user_type', 'parent')->orderBy('id', 'desc')->get();
+			$permit = model('Permit')::with('type', 'user_type', 'parent')->orderBy('id', 'desc')->get();
 
 	        return res_msg('Permit list', 200, [
 				'list' => $permit
@@ -949,10 +957,12 @@ class AjaxController extends Controller{
 		} elseif($name=="get_role_permit_list"){
 
 			// $rolePermit = model('RolePermit')::with('role', 'permit')->get();
-			$role = model('Role')::with('permits.permit')->get();
+			$roles = model('Role')::with(
+				'permits.permit',
+			)->where('uni_id', $auth_uni->id)->get();
 
 	        return res_msg('Permit list', 200, [
-				'list' => $role
+				'list' => $roles
 			]);
 
 		} elseif($name=="delete_role_permit"){
@@ -990,12 +1000,15 @@ class AjaxController extends Controller{
 
 		}elseif($name=="get_permits_by_user_type"){
 
+			$user_type_university = get_status('user_type_university');
+
 			$permits=model('Permit')::with(
 				'childs'
 			)->whereNull(
 				'parent_id'
 			)->where([
-				'user_type_id'=>$req->user_type_id
+				'user_type_id' => $user_type_university->id,
+				'active' => 1,
 			])->get();
 
 			function format_nasted_permit($permit) {
@@ -1279,6 +1292,8 @@ class AjaxController extends Controller{
 					$country_code = $row->country->iso_3166_2;
 				}
 
+				$universityIntake = model('UniversityIntake')::find($row->intake_id);
+
 				$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
 					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
 					$io_status = model('Status')::find($row->io_status);
@@ -1299,7 +1314,8 @@ class AjaxController extends Controller{
 					$student['tuition_fee']=$row->tuition_fee;
 					$student['scholarship']=$row->scholarship;
 					$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
-					$student['commission_percentage']=$row->commission_percentage;
+					// $student['commission_percentage']= $row->commission_percentage ? $row->commission_percentage : get_commission($universityIntake, $row->agent_company);
+					$student['commission_percentage']= $row->commission_percentage;
 					$student['commission']=$row->commission;
 					$student['approval_status']=$row->approval_status;
 					$student['course_level']=$row->course_level_data;
@@ -1336,6 +1352,7 @@ class AjaxController extends Controller{
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status']=$row->dispute_status;
+					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
 	            array_push($result, $student);
 
 	        }
@@ -2779,20 +2796,24 @@ class AjaxController extends Controller{
 
 			$agentCompnay = model('AgentCompany')::with(
 				'country',
-				'region_country',
 				'region_country.region',
-				'supervisor',
 				'supervisor.user',
 				'account_manager',
 				'uni_status',
 				'profile',
 				'contact_person_country',
 				'office',
-				'banks',
 				'banks.country',
+				'agent_student_list_invoices.intake',
+				'territory.maps.region',
+				'territory.maps.country'
 			)
 			->where('id', $req->id)
 			->first();
+
+			if ($agentCompnay->territory) {
+				$agentCompnay->territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $agentCompnay->territory->maps->pluck('country_id'))->get()->unique('region_id');
+			}
 
 			return res_msg('Agent Student List by intake id.', 200, [
 				'agent_company'=> $agentCompnay
@@ -3104,6 +3125,14 @@ class AjaxController extends Controller{
 				'auth_university' => $auth_university
 			]);
 
+		} else if($name=="get_auth_user_info_with_univesity_data"){
+
+			$auth_user = model('User')::with('university')->where('id', $auth_user->id)->first();
+
+			return res_msg('Auth University Data', 200, [
+				'auth_user' => $auth_user
+			]);
+
 		} else if($name=="get_intake_agent_students_by_agent_company_id"){
 
 			$status_active = get_status('intake_status_published');
@@ -3167,6 +3196,43 @@ class AjaxController extends Controller{
 				'comm_details'=>$uni_comm
 			]);
 
+		} else if ($name == "get_territory_list_data") {
+
+			$territories = model('Territory')::with(
+				'university',
+				'created_by',
+				'maps.region',
+				'maps.country'
+			)->where('uni_id', $auth_uni->id)
+			->get();
+
+			foreach($territories as $territory) {
+				$territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $territory->maps->pluck('country_id'))->get()->unique('region_id');
+			}
+
+			return res_msg('Territory list data!', 200, [
+				'list' => $territories
+			]);
+
+		} else if ($name == "get_active_territory_list_data") {
+
+			$territories = model('Territory')::where([
+				'uni_id' => $auth_uni->id,
+				'active' => 1
+			])->get();
+
+			return res_msg('Territory list data!', 200, [
+				'list' => $territories
+			]);
+
+		} else if ($name == "get_uni_user_role_list") {
+
+			return res_msg('University users data list', 200, [
+				'list' => model('User')::with('user_role.role', 'user_permissions')->where([
+					'user_type' => 'university',
+					'institute_id' => $auth_uni->id,
+				])->get()
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -4810,6 +4876,7 @@ class AjaxController extends Controller{
 				'name' => $req->name,
 				'email' => $req->email,
 				'country_id' => $req->country_id,
+				'territory_id' => $req->territory_id,
 				// 'dob' => new Carbon($req->dob),
 				'contact_person' => $req->contact_person,
 				'contact_email' => $req->contact_email,
@@ -5028,13 +5095,17 @@ class AjaxController extends Controller{
 
 			return res_msg('Password has been reset successfully!');
 
-		} else if ($name == "add_user_role") {
+		} else if ($name == "add_user_with_role") {
 
 			$validator = Validator::make($req->all(), [
-				'user_id' => 'required',
+				'name' => 'required',
+				'email' => 'required|email|unique:users',
+				'password' => 'required|min:8',
 				'role_id' => 'required',
 			], [
-				'user_id.required' => 'Please select user from user dropdown',
+				'name.required' => 'Please fill the name filed',
+				'email.required' => 'Please fill the email filed',
+				'password.required' => 'Please fill the password filed',
 				'role_id.required' => 'Please select role from role dropdown',
 			]);
 
@@ -5044,22 +5115,52 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$user = model('User')::create([
+				'name' => $req->name,
+				'email' => $req->email,
+				'password' => Hash::make($req->password),
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
+			]);
+
 			model('UserRole')::create([
-				'user_id' => $req->user_id,
+				'user_id' => $user->id,
 				'role_id' => $req->role_id,
-				// 'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
-			return res_msg('User role created successfully!');
+			$permissions = model('RolePermit')::where('role_id', $req->role_id)->get();
 
-		} else if ($name == "update_user_role") {
+			foreach($permissions as $permission) {
+
+				model('UserPermission')::create([
+					'user_id' => $user->id,
+					'permission_id' => $permission->id,
+				]);
+
+			}
+			
+			act_log([
+				'code'=>'user_type_university_user',
+				'model'=> $user,
+				'action'=>'Add',
+				'subject'=> 'User created in university.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('User created successfully!');
+
+		} else if ($name == "update_user_with_role") {
 
 			$validator = Validator::make($req->all(), [
-				'user_id' => 'required',
+				'name' => 'required',
+				'email' => 'required|email|unique:users,email,'.$req->id,
+				// 'password' => 'required|min:8',
 				'role_id' => 'required',
 			], [
-				'user_id.required' => 'Please select user from user dropdown',
+				'name.required' => 'Please fill the name filed',
+				'email.required' => 'Please fill the email filed',
+				// 'password.required' => 'Please fill the password filed',
 				'role_id.required' => 'Please select role from role dropdown',
 			]);
 
@@ -5068,27 +5169,47 @@ class AjaxController extends Controller{
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
-			
-			$userRole = model('UserRole')::find($req->id);
 
-			$userRole->update([
-				'user_id' => $req->user_id,
-				'role_id' => $req->role_id,
-				// 'added_by' => $auth_user->id,
-				'updated_at' => $carbon->now()
+			$user = model('User')::find($req->id);
+
+			$user->update([
+				'name' => $req->name,
+				'email' => $req->email,
+				'password' => Hash::make($req->password),
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
 			]);
 
-			return res_msg('User role updated successfully!');
+			$userRole = model('UserRole')::where('user_id', $req->id)->first();
+
+			$userRole->update([
+				'user_id' => $user->id,
+				'role_id' => $req->role_id,
+			]);
+
+			model('UserPermission')::where(['user_id' => $user->id])->delete();
+
+			$permissions = model('RolePermit')::where('role_id', $req->role_id)->get();
+			
+			foreach($permissions as $permission) {
+
+				model('UserPermission')::create([
+					'user_id' => $user->id,
+					'permission_id' => $permission->id,
+				]);
+
+			}
+
+			return res_msg('User updated successfully!');
+			
 		} else if ($name == "add_permits") {
 
 			$validator = Validator::make($req->all(), [
-				'user_type_id' => 'required',
+				'type_id' => 'required',
 				'permit_title' => 'required',
-				'permit_code' => 'required',
 			], [
-				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'type_id.required' => 'Please select type',
 				'permit_title.required' => 'Please fill the permit title field',
-				'permit_code.required' => 'Please fill the permit code field',
 			]);
 
 			if ($validator->fails()) {
@@ -5097,27 +5218,27 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('Permit')::create([
-				'user_type_id' => $req->user_type_id,
+			$user_type_university = get_status('user_type_university');
+
+			$permit = model('Permit')::create([
+				'user_type_id' => $user_type_university->id,
+				'type_id' => $req->type_id,
 				'parent_id' => $req->parent_id,
 				'permit_title' => $req->permit_title,
-				'permit_code' => $req->permit_code,
-				// 'active' => $req->active,
-				// 'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
+			$permit->permit_code = 'uni_'.$permit->id;
+			$permit->save();
 
-			return res_msg('Permit created successfully!');
+			return res_msg('Permision created successfully!');
 		} else if ($name == "update_permits") {
 
 			$validator = Validator::make($req->all(), [
-				'user_type_id' => 'required',
+				'type_id' => 'required',
 				'permit_title' => 'required',
-				'permit_code' => 'required',
 			], [
-				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'type_id.required' => 'Please select type',
 				'permit_title.required' => 'Please fill the permit title field',
-				'permit_code.required' => 'Please fill the permit code field',
 			]);
 
 			if ($validator->fails()) {
@@ -5130,12 +5251,12 @@ class AjaxController extends Controller{
 
 			$permit->update([
 				'user_type_id' => $req->user_type_id,
+				'type_id' => $req->type_id,
 				'parent_id' => $req->parent_id,
 				'permit_title' => $req->permit_title,
 				'permit_code' => $req->permit_code,
 				'active' => $req->active == 'true' ? 1 : 0,
-				// 'added_by' => $auth_user->id,
-				'created_at' => $carbon->now()
+				'updated_at' => $carbon->now()
 			]);
 
 			return res_msg('Permit updated successfully!');
@@ -5281,13 +5402,9 @@ class AjaxController extends Controller{
 
 			$validator = Validator::make($req->all(), [
 				'role_name' => 'required',
-				'role_code' => 'required',
-				'user_type_id' => 'required',
 				'permit_ids' => 'required|array',
 			], [
 				'role_name.required' => 'Please fill the role name field',
-				'role_code.required' => 'Please fill the role code field',
-				'user_type_id.required' => 'Please select user type from user type dropdown',
 				'permit_ids.required' => 'Please select permit from permit dropdown',
 			]);
 
@@ -5297,25 +5414,25 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			if($req->id){
+			// if($req->id){
 
-				$role_code_exists=model('Role')::where([
-					'user_type_id'=>$req->user_type_id,
-					'role_code'=>$req->role_code
-				])->where('id', '!=', $req->id)->exists();
+			// 	$role_code_exists=model('Role')::where([
+			// 		'user_type_id'=>$req->user_type_id,
+			// 		'role_code'=>$req->role_code
+			// 	])->where('id', '!=', $req->id)->exists();
 
-			}else{
+			// }else{
 
-				$role_code_exists=model('Role')::where([
-					'user_type_id'=>$req->user_type_id,
-					'role_code'=>$req->role_code
-				])->exists();
+			// 	$role_code_exists=model('Role')::where([
+			// 		'user_type_id'=>$req->user_type_id,
+			// 		'role_code'=>$req->role_code
+			// 	])->exists();
 
-			}
+			// }
 
-			if($role_code_exists){
-				return res_msg('Sorry, given role code already exists.', 403);
-			}
+			// if($role_code_exists){
+			// 	return res_msg('Sorry, given role code already exists.', 403);
+			// }
 
 
 			if($req->id){
@@ -5330,12 +5447,15 @@ class AjaxController extends Controller{
 				$msg="Access role created successfully!.";
 			}
 
+			
 			$role->fill($req->only(
-				'user_type_id',
-				'role_name',
-				'role_code'
+				'role_name'
 			));
 
+			$role->user_type_id = get_status('user_type_university')->id;
+			$role->uni_id = $auth_uni->id;
+			$role->save();
+			$role->role_code = 'uni_role_'.$role->id;
 			$role->save();
 
 			$role_permit_data=[];
@@ -5551,7 +5671,7 @@ class AjaxController extends Controller{
 					act_log([
 						'code'=> 'agent_student_list',
 						'model'=> $AgentStudentList,
-						'action'=>'Created',
+						'action'=>'Add',
 						'subject'=> 'List has been created.',
 						'user'=>$auth_user,
 					]);
@@ -6406,7 +6526,7 @@ class AjaxController extends Controller{
 
 			foreach($task_users as $user){
 
-				$mail_view = new \App\Mail\University\TaskEmail($as_list, 0, $status_msg);
+				$mail_view = new \App\Mail\University\TaskEmail($as_list, 0, $status_msg, $auth_user);
 	
 				$html_body = $mail_view->with([
 					'mail_to'=>$user->email
@@ -6990,7 +7110,7 @@ class AjaxController extends Controller{
 
 			foreach($receivers as $user){
 
-				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections, $auth_uni);
+				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections, $auth_uni, $auth_user);
 	
 				$html_body = $mail_view->with([
 					'mail_to'=>$user->email
@@ -7070,7 +7190,7 @@ class AjaxController extends Controller{
 
 		} else if ($name == "verify_agent_bank_account_information") {
 
-			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+			$bankAccountInformation = model('BankAccountInformation')::with('country')->find($req->id);
 
 			$bankAccountInformation->update([
 				'verified_by' => $auth_user->id,
@@ -7080,6 +7200,103 @@ class AjaxController extends Controller{
 			return res_msg('Agent Bank account verified successfully!', 200, [
 				'bank_item_data' => $bankAccountInformation
 			]);
+		} else if ($name == "store_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					// 'maps' => 'required|array',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory_exist = model('Territory')::where(['name' => $req->name, 'uni_id' => $auth_uni->id])->first();
+
+			if ($territory_exist) {
+				return res_msg('Territory name already exists', 403);
+			}
+
+			$territory = model('Territory')::create([
+				'uni_id' => $auth_uni->id,
+				'name' => $req->name,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry->region_id,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory created successfully!');
+
+		} else if ($name == "update_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory = model('Territory')::find($req->id);
+
+			$territory->update([
+				'name' => $req->name,
+				'updated_at' => $carbon->now()
+			]);
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry->region_id,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory updated successfully!');
+
+		} else if ($name == "delete_territory_data") {
+
+			$territory = model('Territory')::find($req->id);
+			$territory->delete();
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			return res_msg('Territory deleted successfully!');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

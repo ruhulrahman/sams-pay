@@ -34,13 +34,14 @@ import ResetPassword from './ResetPassword.vue';
 
 import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
 import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
-import UserRole from './Settings/UserRole.vue';
+import Users from './Settings/Users.vue';
 import Permits from './Settings/Permits.vue';
 import AddEditRole from './Settings/AddEditRole.vue';
 import AccessRoles from './Settings/AccessRoles.vue';
 import MarketingSuiteAddAndUpdate from './Settings/MarketingSuiteAddAndUpdate.vue';
 import MarketingSuiteList from './Settings/MarketingSuiteList.vue';
 import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue';
+import TerritoryList from './Settings/TerritoryList.vue';
 
 import AsListReq from './Gateway/AsListReq.vue';
 import TaskList from './Gateway/TaskList.vue';
@@ -175,9 +176,9 @@ export default [
     name: 'PasswordResetAfterLogin'
   },
   {
-    path: '/settings/user-role',
-    component: UserRole,
-    name: 'UserRole'
+    path: '/settings/users',
+    component: Users,
+    name: 'Users'
   },
   {
     path: '/settings/permits',
@@ -233,5 +234,10 @@ export default [
     path: '/agent-profile/:id',
     component: AgentProfile,
     name: 'AgentProfile'
+  },
+  {
+    path: '/settings/territory-list',
+    component: TerritoryList,
+    name: 'TerritoryList'
   },
 ]
