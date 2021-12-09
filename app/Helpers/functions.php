@@ -946,10 +946,12 @@ else{
 
 	function get_commission(
 		\App\Models\UniversityIntake $intake,
-		\App\Models\AgentCompany $agent
+		\App\Models\AgentCompany $agent,
+		\App\Models\AgentStudent $agent_stu=NULL
 	){
 
 		$uni_comm=\App\Helpers\ProcessCommission::init($intake, $agent);
+		if($agent_stu) $uni_comm->setAgentStudent($agent_stu);
 		return $uni_comm->getCommission();
 
 	}

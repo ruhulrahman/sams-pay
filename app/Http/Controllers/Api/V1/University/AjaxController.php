@@ -3153,6 +3153,20 @@ class AjaxController extends Controller{
 				'status_groups' => $status_groups
 			]);
 
+		}elseif($name=='fetch_student_uni_commission'){
+
+			
+			$intake=model('UniversityIntake')::find($req->intake_id);
+			$agent=model('AgentCompany')::find($req->agent_company_id);
+			$stu=model('AgentStudent')::find($req->student_id);
+			
+			$uni_comm=get_commission($intake, $agent, $stu);
+
+			return res_msg('Student\'s agent commission percentage', 200, [
+				'comm_percentage'=>$uni_comm->percentage,
+				'comm_details'=>$uni_comm
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
