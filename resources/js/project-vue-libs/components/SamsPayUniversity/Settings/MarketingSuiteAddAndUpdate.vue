@@ -206,6 +206,7 @@
                                                     <div class="card-body p-50">
                                                         <div class="form-row">
                                                             <div class="col-12 text-right">
+                                                                <i class="fa fa-plus-circle text-info cursor-pointer mr-1" @click="add_suite_email_seciton_form_row()" aria-hidden="true"></i>
                                                                 <!-- <i class="fa fa-plus-circle text-info fs-30 cursor-pointer mr-1" @click="add_suite_email_seciton_form_row()" aria-hidden="true"></i> -->
                                                                 <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('one')">Previous</button>
                                                                 <button class="btn btn-outline-primary btn-sm" @click="setActivePreview('three')">Next</button>
@@ -228,17 +229,14 @@
 
                                         <div class="form-row">
                                             <div class="col-12">
-                                                <div class="card">
-                                                    <div class="card-body p-50">
+                                                <div class="">
+                                                    <div class="p-50">
                                                         <div class="form-row">
-                                                            <div class="col-3">
-                                                                <h5 class="mt-25 mb-0">Email Preview</h5>
-                                                            </div>
                                                             <div class="col text-right">
                                                                 <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('two')">Previous</button>
                                                                 <button type="button" class="btn btn-outline-success btn-sm mr-50" @click.prevent="updateFormData()" v-if="suiteId">
                                                                     <i class="fa fa-floppy-o" aria-hidden="true"></i>
-                                                                    Update
+                                                                    Save & Exit
                                                                 </button>
                                                                 <button type="button" class="btn btn-outline-warning btn-sm mr-50" @click.prevent="draftFormData()" v-else>
                                                                     <i class="fa fa-floppy-o" aria-hidden="true"></i>
@@ -258,10 +256,13 @@
                                         <div class="form-row mb-1 mt-1" v-for="(row, index) in form.suite_email_sections" :key="index">
                                             <div class="col-12">
                                                 <div class="card">
-                                                    <div class="card-body wait_me_insert_form">
+                                                    <div class="card-body wait_me_insert_form sameple_content">
                                                         <div class="form-row">
                                                             <div class="col-12">
-                                                                <h3 class="text-center" v-html="row.title"></h3>
+                                                                <div v-if="authUserData.university" class="text-center mb-2">
+                                                                    <img :src="authUserData.university.logo_url" width="150px" alt="logo">
+                                                                </div>
+                                                                <h3 class="text-center title" v-html="row.title"></h3>
                                                                 <div v-if="row.image_url">
                                                                     <img :src="row.image_url" width="100%" alt="">
                                                                 </div>
@@ -273,10 +274,14 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div>                                            
                                             <div class="col-12">
                                                 <div class="text-center mt-1">
-                                                    <p v-html="row.footer_text"></p>
+                                                    <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at <a :href="'mailto:' + authUserData.email" v-html="authUserData.email"></a> because it is officially registered  with the University Finance office</p>
+                                                    <p class="footer_text" v-html="row.footer_text"></p>
+                                                    <div v-if="authUserData.university" class="text-center mt-2 mb-5">
+                                                        <img :src="authUserData.university.logo_url" width="150px" alt="logo">
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -379,6 +384,7 @@ export default{
             ],
             editItem: {},
             authUniversityInfo: {},
+            authUserData: {},
             listData: [],
             regionTreeSelectList: [],
             regionList: [],
@@ -432,6 +438,7 @@ export default{
         } else {
             this.getAuthUniversityData();
         }
+        this.getAuthUserDataData()
     },
     watch: {
     },
@@ -519,7 +526,9 @@ export default{
             this.form.suite_email_sections.push(sectionItem)
         },
         remove_suite_email_seciton_form_row: function (index) {
-            this.form.suite_email_sections.splice(index, 1);
+            if (index) {
+                this.form.suite_email_sections.splice(index, 1);
+            }
         },
         getAuthUniversityData: async function () {
             var ref=this;
@@ -528,6 +537,16 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_auth_university_info'));
                 this.authUniversityInfo = res.data.auth_university
                 this.form.suite_email_sections[0].footer_text = this.authUniversityInfo.name + this.authUniversityInfo.address
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getAuthUserDataData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_auth_user_info_with_univesity_data'));
+                this.authUserData = res.data.auth_user
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

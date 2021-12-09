@@ -2798,7 +2798,9 @@ class AjaxController extends Controller{
 			->where('id', $req->id)
 			->first();
 
-    		$agentCompnay->territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $agentCompnay->territory->maps->pluck('country_id'))->get()->unique('region_id');
+			if ($agentCompnay->territory) {
+				$agentCompnay->territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $agentCompnay->territory->maps->pluck('country_id'))->get()->unique('region_id');
+			}
 
 			return res_msg('Agent Student List by intake id.', 200, [
 				'agent_company'=> $agentCompnay
@@ -3108,6 +3110,14 @@ class AjaxController extends Controller{
 
 			return res_msg('Auth University Data', 200, [
 				'auth_university' => $auth_university
+			]);
+
+		} else if($name=="get_auth_user_info_with_univesity_data"){
+
+			$auth_user = model('User')::with('university')->where('id', $auth_user->id)->first();
+
+			return res_msg('Auth University Data', 200, [
+				'auth_user' => $auth_user
 			]);
 
 		} else if($name=="get_intake_agent_students_by_agent_company_id"){
@@ -6428,7 +6438,7 @@ class AjaxController extends Controller{
 
 			foreach($task_users as $user){
 
-				$mail_view = new \App\Mail\University\TaskEmail($as_list, 0, $status_msg);
+				$mail_view = new \App\Mail\University\TaskEmail($as_list, 0, $status_msg, $auth_user);
 	
 				$html_body = $mail_view->with([
 					'mail_to'=>$user->email
@@ -7012,7 +7022,7 @@ class AjaxController extends Controller{
 
 			foreach($receivers as $user){
 
-				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections, $auth_uni);
+				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections, $auth_uni, $auth_user);
 	
 				$html_body = $mail_view->with([
 					'mail_to'=>$user->email

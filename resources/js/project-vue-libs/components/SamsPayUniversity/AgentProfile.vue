@@ -105,7 +105,7 @@
                                     <div class="card">
                                         <div class="card-body">
                                             <h5 class="mb-1">Bank Details</h5>
-                                            <div v-if="agentCompany.banks">
+                                            <div v-if="agentCompany.banks.length">
                                                 <div class="mb-2" :class="bank.verified_at ? 'bank_block_verified' : 'bank_block'" v-for="(bank, index) in agentCompany.banks" :key="index">
                                                     <!-- <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p> -->
                                                     <h6 class="mb-1 text-dark font-weight-bold">
@@ -133,7 +133,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mt-1">
+                            <!-- <div class="row mt-1">
                                 <div class="col-12 order-lg-1">
                                     <div class="card">
                                         <div class="card-body">
@@ -142,7 +142,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                         <div class="col-lg-8 col-12">
                             <div class="row">

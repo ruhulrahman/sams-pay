@@ -79,9 +79,9 @@
                 </div>
                 <div class="col-12">
                     <div class="text-center mt-1">
-                        <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at  because it is officially registered  with the University Finance office</p>
+                        <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at  <a :href="'mailto:' + authUserData.email" v-html="authUserData.email"></a>  because it is officially registered  with the University Finance office</p>
                         <p class="footer_text" v-html="row.footer_text"></p>
-                        <div v-if="createdByItem" class="text-center mt-2 mb-5">
+                        <div v-if="createdByItem.university" class="text-center mt-2 mb-5">
                             <img :src="createdByItem.university.logo_url" width="150px" alt="logo">
                         </div>
                     </div>
@@ -100,7 +100,8 @@
                             <tr>
                                 <th width="1%">#</th>
                                 <th width="30%">Subject</th>
-                                <th>Analytics</th>
+                                <th width="5%">Preview</th>
+                                <!-- <th>Analytics</th> -->
                                 <th width="10%" class="text-center">Recipients</th>
                                 <th width="15%" class="text-center">Last updated on</th>
                                 <th>Status</th>
@@ -112,9 +113,12 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
-                                    <span v-html="item.subject"></span> <i class="fa fa-eye text-primary" @click="showEmailTemplateSampleModal(item)" v-tooltip="'View Sample'"></i>
+                                    <span v-html="item.subject"></span>
                                 </td>
-                                <td></td>
+                                <td  class="text-center">
+                                    <i class="fa fa-eye text-primary" @click="showEmailTemplateSampleModal(item)" v-tooltip="'View Sample'"></i>
+                                </td>
+                                <!-- <td></td> -->
                                 <td class="text-center">
                                     <span v-html="item.total_receiver"></span>
                                     <i class="fa fa-list ml-1" @click="showAgentCompanyListModal(item)"></i>
@@ -154,9 +158,9 @@
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
 
-                                    <button v-tooltip="'Log History'" class="btn btn-outline-info btn-sm">
+                                    <!-- <button v-tooltip="'Log History'" class="btn btn-outline-info btn-sm">
                                         <i class="fa fa-list-ul" aria-hidden="true"></i>
-                                    </button>  
+                                    </button>   -->
 
                                     <!-- <button @click="goToEmailSamplePage(item)" class="btn btn-outline-primary btn-sm"  style="margin-right: 5px;">
                                         <i class="fa fa-eye" aria-hidden="true"></i>
@@ -224,6 +228,7 @@ export default{
                 show_add_intake_form:false
             },
             listData: null,
+            authUserData: {}
         };
     },
     computed: {
@@ -234,7 +239,9 @@ export default{
     methods:{
         gotoAgentProfilePage: function (item) {
             if (item.agent_company) {
-                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
+                // let routeData = this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
+                let routeData = this.$router.resolve({name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) }});
+                    window.open(routeData.href, '_blank');
             }
         },
         showAgentCompanyListModal: function (item) {
@@ -396,11 +403,22 @@ export default{
                 ref.wait_me('.table-responsive', 'hide');
             }
 
-        }
+        },
+        getAuthUserDataData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_auth_user_info_with_univesity_data'));
+                this.authUserData = res.data.auth_user
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     mounted: function(){
         feather.replace();
         this.getListData();
+        this.getAuthUserDataData()
     }
 }
 </script>
