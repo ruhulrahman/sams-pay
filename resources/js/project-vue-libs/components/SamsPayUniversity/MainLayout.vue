@@ -475,9 +475,9 @@ export default{
                                 url:'/settings/access-roles'
                             }, {
                                 id: 'user_role',
-                                label: 'User Role',
+                                label: 'Users',
                                 icon: 'square',
-                                url:'/settings/user-role'
+                                url:'/settings/users'
                             },
                             // {
                             //     id: 'role_permit',

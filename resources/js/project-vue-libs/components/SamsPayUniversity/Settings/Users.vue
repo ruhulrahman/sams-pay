@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">User Role</li>
+                                <li class="breadcrumb-item active">Users</li>
                             </ol>
                         </div>
                     </div>
@@ -22,14 +22,14 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>User Role</h3>
+                        <h3>Users</h3>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
                             <i data-feather="plus-square"></i>
-                            Add New User Role
+                            Add New User
                         </button>
-                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-user_role">
+                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-user">
                             <i data-feather="plus-square"></i>
                             Add New Region
                         </router-link> -->
@@ -42,7 +42,8 @@
                         <thead>
                             <tr>
                                 <th>SL</th>
-                                <th>User</th>
+                                <th>Name</th>
+                                <th>Email</th>
                                 <th>Role</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
@@ -51,10 +52,13 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
-                                    <span v-if="item.user" v-html="item.user.name"></span>
+                                    <span v-html="item.name"></span>
                                 </td>
                                 <td>
-                                    <span v-if="item.role" v-html="item.role.role_name"></span>
+                                    <span v-html="item.email"></span>
+                                </td>
+                                <td>
+                                    <span v-if="item.user_role" v-html="item.user_role.role.role_name"></span>
                                 </td>
                                 <td class="text-center">
 
@@ -90,21 +94,29 @@
         >
             
             <div class="card-body">
-                <h5 class="card-title text-primary" v-if="!form.user_role.id">Add User Role</h5>
-                <h5 class="card-title text-primary" v-if="form.user_role.id">Edit User Role</h5>
-                <div class="add_user_role_form">
+                <h5 class="card-title text-primary" v-if="!form.user.id">Add User</h5>
+                <h5 class="card-title text-primary" v-if="form.user.id">Edit User</h5>
+                <div class="add_user_form">
                     <div class="form-group">
-                        <label for="user_id">User</label>
-                        <treeselect v-model="form.user_role.user_id" :options="usersList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                        <label for="name">Name <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.user.name" class="form-control" id="name" placeholder="Enter name">
                     </div>
                     <div class="form-group">
-                        <label for="role_id">Role</label>
-                        <treeselect v-model="form.user_role.role_id" :options="roleList" placeholder="Select role" id="role_id" autocomplete="off"/>
+                        <label for="email">Email <span class="text-danger">*</span></label>
+                        <input type="email" v-model="form.user.email" class="form-control" id="email" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password <span class="text-danger">*</span></label>
+                        <input type="password" v-model="form.user.password" class="form-control" id="password" placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label for="role_id">Role <span class="text-danger">*</span></label>
+                        <treeselect v-model="form.user.role_id" :options="roleList" placeholder="Select role" id="role_id" autocomplete="off"/>
                     </div>
                     
-                    <button type="submit" class="btn btn-success pull-right" v-if="!form.user_role.id" @click.prevent="insertFormData()">Save</button>
+                    <button type="submit" class="btn btn-success pull-right" v-if="!form.user.id" @click.prevent="insertFormData()">Save</button>
 
-                    <button type="submit" class="btn btn-success pull-right" v-if="form.user_role.id" @click.prevent="updateFormData()">Update</button>
+                    <button type="submit" class="btn btn-success pull-right" v-if="form.user.id" @click.prevent="updateFormData()">Update</button>
 
                     <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
                     
@@ -142,9 +154,11 @@ export default{
                 show_right_sidebar_form:false
             },
             form: {
-                user_role: {
+                user: {
                     id: '',
-                    user_id: null,
+                    name: '',
+                    email: '',
+                    password: '',
                     role_id: null,
                 }
             },
@@ -161,10 +175,10 @@ export default{
     methods:{
         toggle_right_sidebar_form: function(){
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
-            this.form.user_role = {}
+            this.form.user = {}
         },
         update_reset: function () {
-            this.form.user_role = {};
+            this.form.user = {};
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
         },
         formClose: function() {
@@ -175,7 +189,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_user_role_list'));
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_user_role_list'));
                 this.listData = res.data.list
                 // console.log('this.listData', this.listData)
             } catch (err) {
@@ -189,35 +203,17 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                const params = { group_code: 'role_user_types' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
-                const userTypeList = res.data.statuses.filter(item => item.code == 'role_user_type_university');
-
-                if(userTypeList[0] && userTypeList[0].roles){
-                    this.roleList = userTypeList[0].roles.map(item => {
-                        return {
-                            id: item.id,
-                            label: item.role_name,
-                        }
-                    });
-                }else{
-                    this.roleList = [];
-                }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_role_list'));
+                this.roleList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.role_name,
+                    }
+                });
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
-        },
-        getUsersList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
-            this.usersList = res.data.usersList.map(item => {
-                return {
-                    id: item.id,
-                    label: item.name
-                }
-            })
         },
         insertFormData: async function () {
 
@@ -225,7 +221,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_user_role'), ref.form.user_role);
+                var res = await jq.post(ref.url('api/v1/university/ajax/add_user_with_role'), ref.form.user);
                 this.getListData()
                 ref.alert(res.msg);
                 this.update_reset()
@@ -243,7 +239,7 @@ export default{
             var jq=ref.jq();
             try{
                 ref.wait_me('.wait_me_edit_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_user_role'), ref.form.user_role);
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_user_with_role'), ref.form.user);
                 this.getListData()
                 ref.alert(res.msg);
                 this.update_reset()
@@ -259,7 +255,14 @@ export default{
             this.toggle_right_sidebar_form()
             this.saveData = false
 
-            this.form.user_role = JSON.parse(JSON.stringify(item))
+            const editItem = {
+                id: item.id,
+                name: item.name,
+                email: item.email,
+                role_id: item.user_role ? item.user_role.role_id : null,
+            }
+
+            this.form.user = JSON.parse(JSON.stringify(editItem))
         },
         deleteData: async function (item, index) {
 
@@ -299,7 +302,6 @@ export default{
     },
     mounted: function(){
         feather.replace();
-        this.getUsersList();
         this.getRoleList();
         this.getListData();
     }

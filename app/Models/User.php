@@ -44,20 +44,24 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function university(){
-
-        return $this->belongsTo(
-            University::class, 'institute_id'
-        );
-
+    public function university()
+    {
+        return $this->belongsTo(University::class, 'institute_id');
     }
 
-    public function agent(){
+    public function agent()
+    {
+        return $this->belongsTo(AgentCompany::class, 'institute_id');
+    }
 
-        return $this->belongsTo(
-            AgentCompany::class, 'institute_id'
-        );
-        
+    public function user_role()
+    {
+        return $this->hasOne(UserRole::class);
+    }
+
+    public function user_permissions()
+    {
+        return $this->hasMany(UserPermission::class);
     }
 
 }

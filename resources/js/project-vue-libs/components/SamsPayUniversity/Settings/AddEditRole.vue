@@ -11,7 +11,7 @@
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item"><router-link to="/settings/access-roles">Access Roles</router-link></li>
-                                <li class="breadcrumb-item active">Add/Edit Role</li>
+                                <li class="breadcrumb-item active">{{ form.role.id ? 'Edit Role' : 'Add New Role' }}</li>
                             </ol>
                         </div>
                     </div>
@@ -27,7 +27,7 @@
                     <h5 class="card-title text-primary" v-if="form.role.id">Edit Role</h5>
                     <div class="form-row add_role_form">
 
-                        <div class="col">
+                        <div class="col-6">
                             <div class="form-group">
                                 <label for="role_name">
                                     Role Name
@@ -36,7 +36,7 @@
                                 <input type="text" v-model="form.role.role_name" class="form-control" id="role_name" placeholder="Enter role name">
                             </div>
                         </div>
-                        <div class="col">
+                        <!-- <div class="col">
                             <div class="form-group">
                                 <label for="role_code">
                                     Role Code
@@ -44,28 +44,21 @@
                                 </label>
                                 <input type="text" v-model="form.role.role_code" class="form-control" id="role_code" placeholder="Enter role code">
                             </div>
-                        </div>
-                        <div class="col">
+                        </div> -->
+                        <!-- <div class="col">
                             <div class="form-group">
                                 <label for="user_type_id">
                                     User Type<span class="text-danger">*</span>
                                 </label>
                                 <treeselect v-model="form.role.user_type_id" :options="userTypes" placeholder="Select user type" id="user_type_id" autocomplete="off" v-on:input="get_permits()"/>
                             </div>
-                        </div>
-                        <div class="col-md-2">
-
-                            <button type="submit" class="btn btn-primary btn-block mt-2" v-if="!form.role.id" @click.prevent="save_role()">Submit</button>
-
-                            <button type="submit" class="btn btn-primary btn-block mt-2" v-if="form.role.id" @click.prevent="save_role()">Update</button>
-
-                        </div>
+                        </div> -->
                     </div>
                     
                 </div>
             </div>
 
-            <div class="permits-cards" v-if="form.role.user_type_id">
+            <div class="permits-cards">
                 <div v-for="(permit, index) in list.permits" class="card mt-1" :key="index">
                     <div class="card-header border-bottom p-1">
                         <b-form-checkbox class="custom-control-primary"
@@ -83,8 +76,20 @@
                         </b-form-checkbox>
                     </div>
                     <div v-if="permit.childs.length" class="card-body p-1">
-                        <div class="row">
-                            <div class="col-md-3" v-for="child_permit in permit.childs" :key="child_permit.id">
+                        <h5 v-if="permit.childs.filter(item => item.type_id == 87).length">Page</h5>
+                        <div v-if="permit.childs.filter(item => item.type_id == 87).length" class="row border-bottom pb-1 mb-1">
+                            <div class="col-md-3" v-for="child_permit in permit.childs.filter(item => item.type_id == 87)" :key="child_permit.id">
+                                <b-form-checkbox class="custom-control-primary"
+                                    :value="child_permit.id"
+                                    v-model="form.role.permit_ids"
+                                >
+                                    <span v-html="child_permit.permit_title"></span>
+                                </b-form-checkbox>
+                            </div>
+                        </div>
+                        <h5 :class="permit.childs.filter(item => item.type_id == 87).length ? 'mt-1' : ''" v-if="permit.childs.filter(item => item.type_id == 86).length">Operation</h5>
+                        <div class="row" v-if="permit.childs.filter(item => item.type_id == 86).length">
+                            <div class="col-md-3" v-for="child_permit in permit.childs.filter(item => item.type_id == 86)" :key="child_permit.id">
                                 <b-form-checkbox class="custom-control-primary"
                                     :value="child_permit.id"
                                     v-model="form.role.permit_ids"
@@ -97,10 +102,16 @@
                 </div>
             </div>
 
-            <div v-else class="card mt-1">
-                <div class="card-body p-1">
-                    <div class="alert alert-warning text-center p-1 mb-0" role="alert">
-                        Please select an user type to assign role permissions.
+            <div class="card mt-1">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col text-right">
+
+                            <button type="submit" class="btn btn-primary" v-if="!form.role.id" @click.prevent="save_role()">Submit</button>
+
+                            <button type="submit" class="btn btn-primary" v-if="form.role.id" @click.prevent="save_role()">Update</button>
+
+                        </div>
                     </div>
                 </div>
             </div>
@@ -115,7 +126,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import Treeselect from '@riophae/vue-treeselect';
+// import Treeselect from '@riophae/vue-treeselect';
 // import SidebarForm from '../../SidebarForm.vue';
 // import { XIcon } from 'vue-feather-icons'
 // import swal from 'bootstrap-sweetalert';
@@ -126,7 +137,7 @@ export default{
     name: 'AddRole',
     components:{
         MainLayout,
-        Treeselect,
+        // Treeselect,
         BFormCheckbox,
         //BFormCheckboxGroup
         // SidebarForm,
@@ -190,13 +201,9 @@ export default{
             var jq=ref.jq();
             var url=ref.url('api/v1/university/ajax/get_permits_by_user_type');
 
-            var qstr={
-                user_type_id: ref.form.role.user_type_id
-            };
-
             try {
                 ref.wait_me('.permits-cards');
-                var res = await jq.get(url, qstr);
+                var res = await jq.get(url);
                 ref.list.permits=res.data.permits;
 
             } catch (err) {
@@ -299,6 +306,7 @@ export default{
         feather.replace();
         this.getUserTypeList();
         this.check_for_edit();
+        this.get_permits()
         //this.getParentPermitList();
     }
 }

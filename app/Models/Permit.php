@@ -8,6 +8,11 @@ class Permit extends Model
 {
     protected $guarded = ['id'];
 
+    public function type()
+    {
+        return $this->belongsTo(Status::class, 'type_id');
+    }
+
     public function user_type()
     {
         return $this->belongsTo(Status::class, 'user_type_id');

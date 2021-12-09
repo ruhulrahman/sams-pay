@@ -924,6 +924,14 @@ class AjaxController extends Controller{
 				'list' => $userRole
 			]);
 
+		} elseif($name=="get_university_role_list"){
+
+			$role = model('Role')::where('uni_id', $auth_uni->id)->get();
+
+	        return res_msg('User role list', 200, [
+				'list' => $role
+			]);
+
 		} elseif($name=="delete_user_role"){
 
 			$userRole = model('UserRole')::find($req->id);
@@ -933,7 +941,7 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_permits_list"){
 
-			$permit = model('Permit')::with('user_type', 'parent')->orderBy('id', 'desc')->get();
+			$permit = model('Permit')::with('type', 'user_type', 'parent')->orderBy('id', 'desc')->get();
 
 	        return res_msg('Permit list', 200, [
 				'list' => $permit
@@ -949,10 +957,12 @@ class AjaxController extends Controller{
 		} elseif($name=="get_role_permit_list"){
 
 			// $rolePermit = model('RolePermit')::with('role', 'permit')->get();
-			$role = model('Role')::with('permits.permit')->get();
+			$roles = model('Role')::with(
+				'permits.permit',
+			)->where('uni_id', $auth_uni->id)->get();
 
 	        return res_msg('Permit list', 200, [
-				'list' => $role
+				'list' => $roles
 			]);
 
 		} elseif($name=="delete_role_permit"){
@@ -990,12 +1000,15 @@ class AjaxController extends Controller{
 
 		}elseif($name=="get_permits_by_user_type"){
 
+			$user_type_university = get_status('user_type_university');
+
 			$permits=model('Permit')::with(
 				'childs'
 			)->whereNull(
 				'parent_id'
 			)->where([
-				'user_type_id'=>$req->user_type_id
+				'user_type_id' => $user_type_university->id,
+				'active' => 1,
 			])->get();
 
 			function format_nasted_permit($permit) {
@@ -3198,7 +3211,15 @@ class AjaxController extends Controller{
 				'list' => $territories
 			]);
 
-		} 
+		} else if ($name == "get_uni_user_role_list") {
+
+			return res_msg('University users data list', 200, [
+				'list' => model('User')::with('user_role.role', 'user_permissions')->where([
+					'user_type' => 'university',
+					'institute_id' => $auth_uni->id,
+				])->get()
+			]);
+		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
 
@@ -5060,13 +5081,17 @@ class AjaxController extends Controller{
 
 			return res_msg('Password has been reset successfully!');
 
-		} else if ($name == "add_user_role") {
+		} else if ($name == "add_user_with_role") {
 
 			$validator = Validator::make($req->all(), [
-				'user_id' => 'required',
+				'name' => 'required',
+				'email' => 'required|email|unique:users',
+				'password' => 'required|min:8',
 				'role_id' => 'required',
 			], [
-				'user_id.required' => 'Please select user from user dropdown',
+				'name.required' => 'Please fill the name filed',
+				'email.required' => 'Please fill the email filed',
+				'password.required' => 'Please fill the password filed',
 				'role_id.required' => 'Please select role from role dropdown',
 			]);
 
@@ -5076,22 +5101,52 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$user = model('User')::create([
+				'name' => $req->name,
+				'email' => $req->email,
+				'password' => Hash::make($req->password),
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
+			]);
+
 			model('UserRole')::create([
-				'user_id' => $req->user_id,
+				'user_id' => $user->id,
 				'role_id' => $req->role_id,
-				// 'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
-			return res_msg('User role created successfully!');
+			$permissions = model('RolePermit')::where('role_id', $req->role_id)->get();
 
-		} else if ($name == "update_user_role") {
+			foreach($permissions as $permission) {
+
+				model('UserPermission')::create([
+					'user_id' => $user->id,
+					'permission_id' => $permission->id,
+				]);
+
+			}
+			
+			act_log([
+				'code'=>'user_type_university_user',
+				'model'=> $user,
+				'action'=>'Add',
+				'subject'=> 'User created in university.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('User created successfully!');
+
+		} else if ($name == "update_user_with_role") {
 
 			$validator = Validator::make($req->all(), [
-				'user_id' => 'required',
+				'name' => 'required',
+				'email' => 'required|email|unique:users,email,'.$req->id,
+				// 'password' => 'required|min:8',
 				'role_id' => 'required',
 			], [
-				'user_id.required' => 'Please select user from user dropdown',
+				'name.required' => 'Please fill the name filed',
+				'email.required' => 'Please fill the email filed',
+				// 'password.required' => 'Please fill the password filed',
 				'role_id.required' => 'Please select role from role dropdown',
 			]);
 
@@ -5100,27 +5155,47 @@ class AjaxController extends Controller{
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
-			
-			$userRole = model('UserRole')::find($req->id);
 
-			$userRole->update([
-				'user_id' => $req->user_id,
-				'role_id' => $req->role_id,
-				// 'added_by' => $auth_user->id,
-				'updated_at' => $carbon->now()
+			$user = model('User')::find($req->id);
+
+			$user->update([
+				'name' => $req->name,
+				'email' => $req->email,
+				'password' => Hash::make($req->password),
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
 			]);
 
-			return res_msg('User role updated successfully!');
+			$userRole = model('UserRole')::where('user_id', $req->id)->first();
+
+			$userRole->update([
+				'user_id' => $user->id,
+				'role_id' => $req->role_id,
+			]);
+
+			model('UserPermission')::where(['user_id' => $user->id])->delete();
+
+			$permissions = model('RolePermit')::where('role_id', $req->role_id)->get();
+			
+			foreach($permissions as $permission) {
+
+				model('UserPermission')::create([
+					'user_id' => $user->id,
+					'permission_id' => $permission->id,
+				]);
+
+			}
+
+			return res_msg('User updated successfully!');
+			
 		} else if ($name == "add_permits") {
 
 			$validator = Validator::make($req->all(), [
-				'user_type_id' => 'required',
+				'type_id' => 'required',
 				'permit_title' => 'required',
-				'permit_code' => 'required',
 			], [
-				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'type_id.required' => 'Please select type',
 				'permit_title.required' => 'Please fill the permit title field',
-				'permit_code.required' => 'Please fill the permit code field',
 			]);
 
 			if ($validator->fails()) {
@@ -5129,27 +5204,27 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('Permit')::create([
-				'user_type_id' => $req->user_type_id,
+			$user_type_university = get_status('user_type_university');
+
+			$permit = model('Permit')::create([
+				'user_type_id' => $user_type_university->id,
+				'type_id' => $req->type_id,
 				'parent_id' => $req->parent_id,
 				'permit_title' => $req->permit_title,
-				'permit_code' => $req->permit_code,
-				// 'active' => $req->active,
-				// 'added_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
+			$permit->permit_code = 'uni_'.$permit->id;
+			$permit->save();
 
-			return res_msg('Permit created successfully!');
+			return res_msg('Permision created successfully!');
 		} else if ($name == "update_permits") {
 
 			$validator = Validator::make($req->all(), [
-				'user_type_id' => 'required',
+				'type_id' => 'required',
 				'permit_title' => 'required',
-				'permit_code' => 'required',
 			], [
-				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'type_id.required' => 'Please select type',
 				'permit_title.required' => 'Please fill the permit title field',
-				'permit_code.required' => 'Please fill the permit code field',
 			]);
 
 			if ($validator->fails()) {
@@ -5162,12 +5237,12 @@ class AjaxController extends Controller{
 
 			$permit->update([
 				'user_type_id' => $req->user_type_id,
+				'type_id' => $req->type_id,
 				'parent_id' => $req->parent_id,
 				'permit_title' => $req->permit_title,
 				'permit_code' => $req->permit_code,
 				'active' => $req->active == 'true' ? 1 : 0,
-				// 'added_by' => $auth_user->id,
-				'created_at' => $carbon->now()
+				'updated_at' => $carbon->now()
 			]);
 
 			return res_msg('Permit updated successfully!');
@@ -5313,13 +5388,9 @@ class AjaxController extends Controller{
 
 			$validator = Validator::make($req->all(), [
 				'role_name' => 'required',
-				'role_code' => 'required',
-				'user_type_id' => 'required',
 				'permit_ids' => 'required|array',
 			], [
 				'role_name.required' => 'Please fill the role name field',
-				'role_code.required' => 'Please fill the role code field',
-				'user_type_id.required' => 'Please select user type from user type dropdown',
 				'permit_ids.required' => 'Please select permit from permit dropdown',
 			]);
 
@@ -5329,25 +5400,25 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			if($req->id){
+			// if($req->id){
 
-				$role_code_exists=model('Role')::where([
-					'user_type_id'=>$req->user_type_id,
-					'role_code'=>$req->role_code
-				])->where('id', '!=', $req->id)->exists();
+			// 	$role_code_exists=model('Role')::where([
+			// 		'user_type_id'=>$req->user_type_id,
+			// 		'role_code'=>$req->role_code
+			// 	])->where('id', '!=', $req->id)->exists();
 
-			}else{
+			// }else{
 
-				$role_code_exists=model('Role')::where([
-					'user_type_id'=>$req->user_type_id,
-					'role_code'=>$req->role_code
-				])->exists();
+			// 	$role_code_exists=model('Role')::where([
+			// 		'user_type_id'=>$req->user_type_id,
+			// 		'role_code'=>$req->role_code
+			// 	])->exists();
 
-			}
+			// }
 
-			if($role_code_exists){
-				return res_msg('Sorry, given role code already exists.', 403);
-			}
+			// if($role_code_exists){
+			// 	return res_msg('Sorry, given role code already exists.', 403);
+			// }
 
 
 			if($req->id){
@@ -5362,12 +5433,15 @@ class AjaxController extends Controller{
 				$msg="Access role created successfully!.";
 			}
 
+			
 			$role->fill($req->only(
-				'user_type_id',
-				'role_name',
-				'role_code'
+				'role_name'
 			));
 
+			$role->user_type_id = get_status('user_type_university')->id;
+			$role->uni_id = $auth_uni->id;
+			$role->save();
+			$role->role_code = 'uni_role_'.$role->id;
 			$role->save();
 
 			$role_permit_data=[];
@@ -5583,7 +5657,7 @@ class AjaxController extends Controller{
 					act_log([
 						'code'=> 'agent_student_list',
 						'model'=> $AgentStudentList,
-						'action'=>'Created',
+						'action'=>'Add',
 						'subject'=> 'List has been created.',
 						'user'=>$auth_user,
 					]);

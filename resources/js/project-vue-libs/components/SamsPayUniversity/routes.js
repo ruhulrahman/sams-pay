@@ -34,7 +34,7 @@ import ResetPassword from './ResetPassword.vue';
 
 import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
 import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
-import UserRole from './Settings/UserRole.vue';
+import Users from './Settings/Users.vue';
 import Permits from './Settings/Permits.vue';
 import AddEditRole from './Settings/AddEditRole.vue';
 import AccessRoles from './Settings/AccessRoles.vue';
@@ -176,9 +176,9 @@ export default [
     name: 'PasswordResetAfterLogin'
   },
   {
-    path: '/settings/user-role',
-    component: UserRole,
-    name: 'UserRole'
+    path: '/settings/users',
+    component: Users,
+    name: 'Users'
   },
   {
     path: '/settings/permits',
