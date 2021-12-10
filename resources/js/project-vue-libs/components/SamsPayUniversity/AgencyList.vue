@@ -378,16 +378,16 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th class="align-middle"><span v-tooltip="'Account Manager'">AM</span></th>
-                                <th>Banner code</th>
-                                <th>Business Name</th>
-                                <th>Key Contact</th>
-                                <th>Region</th>
-                                <th class="text-center">Agreement Expiry</th>
+                                <th width="2%" class="px-1 align-middle"><span v-tooltip="'Account Manager'">AM</span></th>
+                                <th class="px-1" width="10%">Banner code</th>
+                                <th class="px-1" width="20%">Business Name</th>
+                                <th class="px-1" width="15%">Key Contact</th>
+                                <th class="px-1" width="10%">Region</th>
+                                <th width="15%" class="px-1 text-center">Agreement Expiry</th>
                                 <!-- <th>Registered</th>
                                 <th>Requested</th> -->
-                                <th>Status</th>
-                                <th>
+                                <th class="px-1" width="13%">Status</th>
+                                <th class="px-1 text-center" width="15%">
                                     <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.send_invitation.checked_all" v-on:change="check_all_invitaion(true)">
                                         <label class="custom-control-label" for="check-all-invitation"></label>
@@ -397,7 +397,7 @@
                         </thead>
                         <tbody v-if="agencyList && agencyList.length > 0">
                             <tr v-for="(item, index) in agencyList" :key="index">
-                                <td>
+                                <td class="px-1">
                                     <div class="d-flex" v-if="cn(item, 'account_manager.user.name', null)">
                                         <div class="avatar-wrapper align-center">
                                             <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
@@ -418,10 +418,10 @@
                                     </router-link>
                                     <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
                                 </td>
-                                <td>
+                                <td class="px-1">
                                     <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
                                 </td>
-                                <td>
+                                <td class="px-1">
                                     <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
                                         <!-- <div class="avatar-wrapper">
                                             <div class="avatar  bg-light-warning  mr-1">
@@ -458,17 +458,17 @@
                                     <span class="d-block" v-html="item.email"></span>
                                     <span v-if="item.agent_mobile" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td> -->
-                                <td>
+                                <td class="px-1">
                                     <small class="d-block" v-html="item.contact_person"></small>
                                     <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small><br>
                                     <small class="emp_post text-muted" v-html="item.contact_email" v-if="item.contact_email"></small>
                                 </td>
-                                <td>
+                                <td class="px-1">
                                     <div v-if="item.region_country">
                                         <small class="d-block" v-if="item.region_country.region" v-html="item.region_country.region.title"></small>
                                     </div>
                                 </td>
-                                <td class="text-center">
+                                <td class="text-center px-1">
                                     <div v-if="item.agreement_expiry" @click="editAgreementData(item)">
                                         <small>
                                             {{ dDate(item.agreement_expiry) }}
@@ -487,7 +487,7 @@
                                         <small v-html="dDate(item.last_invitation.created_at)"></small>
                                     </div>
                                 </td> -->
-                                <td>
+                                <td class="px-1">
                                     <!-- <div class="btn-group">
                                         <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Approved </button>
                                         <div class="dropdown-menu" style="">
@@ -511,7 +511,7 @@
                                     </b-dropdown>
                                     <i :class="'fa fa-info-circle ml-1 text-' + status_color(item)" v-if="item.uni_agent_status_reason" v-tooltip="item.uni_agent_status_reason"></i>
                                 </td>
-                                <td>
+                                <td class="px-1">
                                     <!-- <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
                                         <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
