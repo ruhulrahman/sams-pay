@@ -233,7 +233,7 @@
                     </div>
                 </div>
             
-                <div class="row">
+                <!-- <div class="row">
                     <div class="col-md-6"></div>
                     <div class="col-md-6">
                         <sidebar-form 
@@ -371,7 +371,7 @@
                             </div>
                         </sidebar-form>
                     </div>
-                </div>
+                </div> -->
 
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -803,12 +803,18 @@ export default{
             }
         },
         clearSearchData: function () {
-            this.search.country_id = null
-            // this.countryList = this.countryList
-            this.search.region_id = null
-            this.regionList = this.regionList
-            // this.countryList = this.countryList
-            this.search.name = ''
+            this.search = {
+                region_id: null,
+                country_id: null,
+                name: '',
+                agent_code: '',
+                contact_person: '',
+                contact_email: '',
+                supervisor_id: null,
+                account_manager_id: null,
+                uni_status_id: null,
+                signed_up_id: null,
+            },
             this.getListData()
         },
         async searchData () {
