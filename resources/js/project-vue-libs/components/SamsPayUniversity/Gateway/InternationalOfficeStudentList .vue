@@ -1499,7 +1499,7 @@ export default{
             try{
 
                 var res=await jq.get(url, qstr);
-                edit_data.commission_percentage=res.data.comm_percentage
+                edit_data.commission_percentage=res.data.comm_percentage;
                 
             }catch(err){
                 console.log(err);
@@ -1540,8 +1540,14 @@ export default{
         commissionable_tuition_fee_calculate: function () {
             return parseFloat(this.editItem.tuition_fee) - parseFloat(this.editItem.scholarship)
         },
-        commission_calculate: function () {
-            return this.commissionable_tuition_fee_calculate * (parseFloat(this.editItem.commission_percentage) / 100)
+        commission_calculate: function(){
+
+            var result=this.commissionable_tuition_fee_calculate * (parseFloat(this.editItem.commission_percentage) / 100);
+
+            if(isNaN(result)){
+                return 0.00;
+            }else return result.toFixed(2);
+            
         },
         store_auth_user:function(){
             return this.cn(this.$store.state, 'site.auth_user', null);
