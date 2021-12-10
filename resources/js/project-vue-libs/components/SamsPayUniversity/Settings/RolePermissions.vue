@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Access Roles</li>
+                                <li class="breadcrumb-item active">Role Permissions</li>
                             </ol>
                         </div>
                     </div>
@@ -22,7 +22,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Access Roles</h3>
+                        <h3>Role Permissions</h3>
                     </div>
                     <div class="col-6 text-right">
                         <router-link to="/settings/add-edit-role" type="button" class="btn btn-primary waves-effect waves-float waves-light">
@@ -119,7 +119,7 @@ import Swal from 'sweetalert2'
 import { BFormCheckbox } from 'bootstrap-vue'
 
 export default{
-    name: 'RoleList',
+    name: 'RolePermissions',
     components:{
         MainLayout,
         // Treeselect,

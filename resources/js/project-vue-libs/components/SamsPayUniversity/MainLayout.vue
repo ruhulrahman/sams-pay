@@ -465,18 +465,19 @@ export default{
                             },
                             {
                                 id: 'permits',
-                                label: 'Permits',
+                                label: 'Permission List',
                                 icon: 'key',
                                 url:'/settings/permits'
                             }, {
-                                id: 'access_roles',
-                                label: 'Access Roles',
+                                id: 'role_permissions',
+                                label: 'Role Permissions',
                                 icon: 'lock',
-                                url:'/settings/access-roles'
+                                url:'/settings/role-permissions'
                             }, {
                                 id: 'user_role',
                                 label: 'Users',
-                                icon: 'square',
+                                icon_type: 'fontawesome',
+                                icon: 'fa fa-users',
                                 url:'/settings/users'
                             },
                             // {

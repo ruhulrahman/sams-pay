@@ -37,7 +37,7 @@ import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
 import Users from './Settings/Users.vue';
 import Permits from './Settings/Permits.vue';
 import AddEditRole from './Settings/AddEditRole.vue';
-import AccessRoles from './Settings/AccessRoles.vue';
+import RolePermissions from './Settings/RolePermissions.vue';
 import MarketingSuiteAddAndUpdate from './Settings/MarketingSuiteAddAndUpdate.vue';
 import MarketingSuiteList from './Settings/MarketingSuiteList.vue';
 import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue';
@@ -191,9 +191,9 @@ export default [
     name: 'AddEditRole'
   },
   {
-    path: '/settings/access-roles',
-    component: AccessRoles,
-    name: 'AccessRoles'
+    path: '/settings/role-permissions',
+    component: RolePermissions,
+    name: 'RolePermissions'
   },
   {
     path: '/gateway/import-agent-multiple-student/:intake_id',
