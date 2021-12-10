@@ -123,8 +123,8 @@
             <div class="form-row">
               <div class="col">
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" :id="'all-levels-'+lw_index" v-model="lw_detail.all_levels"/>
-                  <label class="form-check-label" :for="'all-levels-'+lw_index">
+                  <input class="form-check-input" type="checkbox" :id="'all-levels-'+cfg_type_index+'-'+lw_index" v-model="lw_detail.all_levels"/>
+                  <label class="form-check-label" :for="'all-levels-'+cfg_type_index+'-'+lw_index">
                     <strong>Apply for all level</strong>
                   </label>
                 </div>

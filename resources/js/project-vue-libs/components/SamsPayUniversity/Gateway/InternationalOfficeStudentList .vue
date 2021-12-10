@@ -346,6 +346,7 @@
                             <td class="text-center px-1">
                                 <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
+                                <i class="fa fa-pencil-square-o hand mx-25" aria-hidden="true" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
                             </td>
                             <!-- <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -679,12 +680,17 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        editData: function (item) {
+        editData: async function (item) {
+            //console.log(item);
             if (!this.disabled) {
                 // console.log(item);
                 this.editItem = JSON.parse(JSON.stringify(item))
                 this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
                 this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
+
+                if(this.editItem.commission_percentage < 1){
+                    await this.fetch_student_uni_commission(this.editItem);
+                }
             }
         },
         toggle_modal_form: function(){
@@ -1477,6 +1483,29 @@ export default{
             }
 
         },
+        fetch_student_uni_commission: async function(edit_data){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/fetch_student_uni_commission');
+
+            var qstr={
+                student_id: edit_data.id,
+                intake_id: edit_data.intake_id,
+                agent_company_id: edit_data.agent_company.id,
+                //comm_percentage: edit_data.commission_percentage
+            };
+
+            try{
+
+                var res=await jq.get(url, qstr);
+                edit_data.commission_percentage=res.data.comm_percentage
+                
+            }catch(err){
+                console.log(err);
+            }
+
+        }
     },
     computed: {
         store_countries: function(){

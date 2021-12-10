@@ -20,7 +20,7 @@ class HomeController extends Controller{
 
     public function test(){
         
-        $intake=model('UniversityIntake')::find(9);
+        $intake=model('UniversityIntake')::find(10);
         $agent=model('AgentCompany')::find(58);
 
         return res_msg('Agent commission percentage', 200, [
