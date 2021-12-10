@@ -329,41 +329,42 @@
                                                     <table class="table table-hover">
                                                         <thead>
                                                             <tr>
-                                                                <th width="1%">#</th>
-                                                                <th width="5%">List ID</th>
-                                                                <th width="10%">Intake</th>
-                                                                <th>Submitted</th>
-                                                                <th>Amount</th>
-                                                                <th>Status</th>
-                                                                <th>Paid</th>
-                                                                <th class="text-center" width="30%">Action</th>
+                                                                <th class="px-1" width="5%">#</th>
+                                                                <th class="px-1" width="15%">List ID</th>
+                                                                <th class="px-1" width="15%">Intake</th>
+                                                                <th class="px-1" width="15%">Submitted</th>
+                                                                <th class="px-1" width="10%">Amount</th>
+                                                                <th class="px-1" width="10%">Status</th>
+                                                                <th class="px-1" width="10%">Paid</th>
+                                                                <th class="text-center px-1" width="30%">Action</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody v-if="agentCompany.agent_student_list_invoices && agentCompany.agent_student_list_invoices.length > 0">
                                                             <tr v-for="(item, index) in agentCompany.agent_student_list_invoices" :key="index">
-                                                                <td v-html="index + 1"></td>
-                                                                <td width="5%">
+                                                                <td class="px-1" v-html="'45545'"></td>
+                                                                <td class="px-1" width="5%">
                                                                     <small v-on:click="gotoAgentWiseStudentListPage(item)" class="badge badge-light-primary" v-html="item.list_code"></small>
                                                                 </td>
-                                                                <td width="5%">
+                                                                <td class="px-1" width="5%">
                                                                     <small v-html="item.intake.name"></small>
                                                                 </td>
-                                                                <td>
+                                                                <td class="px-1">
                                                                     <small v-html="dDate(item.submitted_at)"></small>
                                                                 </td>
-                                                                <td>
-                                                                    <small v-html="'£ 5445'"></small>
+                                                                <td class="px-1">
+                                                                    <small v-html="'£ ' + float2(5445)"></small>
                                                                 </td>
-                                                                <td>
+                                                                <td class="px-1">
                                                                     <small v-html="''"></small>
                                                                 </td>
-                                                                <td>
+                                                                <td class="px-1">
                                                                     <small v-html="''"></small>
                                                                 </td>
-                                                                <td class="text-center">
+                                                                <td class="text-center px-1">
                                                                     <i @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
                                                                     <i @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
                                                                     <i @click="downloadInvoice(item)" class="fa fa-cloud-download text-info ml-1" v-tooltip="'Download Invoice'"></i>
+                                                                    <!-- <i class="fa fa-list ml-1" aria-hidden="true"></i> -->
                                                                 </td>
                                                             </tr>
                                                         </tbody>
@@ -384,6 +385,11 @@
 
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-12">
+                                    <agent-remarks :agent_company_id="hash_id(this.$route.params.id, false)[0]" ref="agent_remarks_component"/>
                                 </div>
                             </div>
                         </div>
@@ -483,6 +489,7 @@ import { $themeColors } from './Partials/themeConfig'
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 import Treeselect from '@riophae/vue-treeselect';
+import AgentRemarks from './Partials/AgentRemarks.vue';
 
 export default{
     name: 'AgentProfile',
@@ -490,9 +497,10 @@ export default{
         MainLayout,
         VueApexCharts,
         SidebarForm,
-        Treeselect
+        Treeselect,
+        AgentRemarks
     },
-    data:()=>{
+    data:()=> {
         return {
             apexChatData,
             agent_id: '',
