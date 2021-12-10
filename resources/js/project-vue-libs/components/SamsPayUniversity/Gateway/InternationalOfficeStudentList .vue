@@ -1184,8 +1184,8 @@ export default{
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, item, { swal_input: swal_input, agent_tagged_status: dropdown.id, code: dropdown.code})
-                var res = await jq.post(ref.url('api/v1/university/ajax/io_student_agent_update'), params);
+                const params = Object.assign({}, item, { swal_input: swal_input, agent_tagged_status: dropdown.id, code: dropdown.code, list_id: this.list_id})
+                var res = await jq.post(ref.url('api/v1/university/ajax/io_student_agent_tagged_status_update'), params);
                 this.getInternationListData();
                 swal("Status Update", res.msg, "success")
 
