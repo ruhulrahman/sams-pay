@@ -3217,7 +3217,9 @@ class AjaxController extends Controller{
 				'list' => model('User')::with('user_role.role', 'user_permissions')->where([
 					'user_type' => 'university',
 					'institute_id' => $auth_uni->id,
-				])->get()
+				])
+				->where('email', '!=', 'dev@gmail.com')
+				->get()
 			]);
 		}
 
@@ -5168,10 +5170,19 @@ class AjaxController extends Controller{
 
 			$userRole = model('UserRole')::where('user_id', $req->id)->first();
 
-			$userRole->update([
-				'user_id' => $user->id,
-				'role_id' => $req->role_id,
-			]);
+			if ($userRole) {
+				
+				$userRole->update([
+					'user_id' => $user->id,
+					'role_id' => $req->role_id,
+				]);
+			} else {
+				model('UserRole')::create([
+					'user_id' => $user->id,
+					'role_id' => $req->role_id,
+					'created_at' => $carbon->now()
+				]);
+			}
 
 			model('UserPermission')::where(['user_id' => $user->id])->delete();
 
