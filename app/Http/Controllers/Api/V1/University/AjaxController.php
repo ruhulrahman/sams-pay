@@ -5831,7 +5831,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Communications reply submitted successfully!.');
 
-		}elseif($name == "io_student_agent_update"){
+		}elseif($name == "io_student_agent_tagged_status_update"){
 			$validator = Validator::make($req->all(), [
 				'id' => 'required',
 				'agent_tagged_status' => 'required',
@@ -5846,6 +5846,7 @@ class AjaxController extends Controller{
 
 			$agent_tagged_status_dispute = get_status('agent_tagged_status_dispute');
 			$student_io_status_tagged_dr = get_status('student_io_status_tagged_dr');
+			$agent_tagged_status_confirmed = get_status('agent_tagged_status_confirmed');
 
 			$data = model('AgentStudent')::find($req->id);
 			$data->agent_tagged_status = $req->agent_tagged_status;
@@ -5858,6 +5859,20 @@ class AjaxController extends Controller{
 				if ($data->dispute_status > 0) {
 					$data->dispute_status = 11;
 				}
+			}
+
+			if ($agent_tagged_status_confirmed->id == $req->agent_tagged_status) {
+				$agentStudentList=model('AgentStudentList')::where(
+					'id', $req->list_id
+				)->first();
+	
+				$agentStudentsCount = model('AgentStudent')::where([
+						'agent_company_id' => $agentStudentList->agent_company_id,
+						'list_id' => $req->list_id,
+						['commission_serial', '!=', 0],
+					])->count();
+
+				$data->commission_serial = $agentStudentsCount + 1;
 			}
 
 			$data->update();
