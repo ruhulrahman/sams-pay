@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UniCommissionConfig extends Model{
+
+    use SoftDeletes;
 
     protected $guarded = ['id'];
     protected $appends=['parsed_comm_configs'];

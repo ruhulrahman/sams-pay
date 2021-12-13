@@ -7323,6 +7323,26 @@ class AjaxController extends Controller{
 			model('TerritoryMap')::where('territory_id', $req->id)->delete();
 
 			return res_msg('Territory deleted successfully!');
+
+		}elseif($name=="delete_uni_comm_config"){
+
+			$v=validate_ajax([
+				'id'=>'required|exists:uni_commission_configs'
+			]);
+
+			if($v->error) return $v->msg;
+
+			$deleted=model('UniCommissionConfig')::where([
+				'id'=>$req->id,
+				'active'=>0
+			])->delete();
+
+			if($deleted){
+				return res_msg('Commission configuration deleted successfully!.');
+			}else{
+				return res_msg('Sorry! invalid delete request.', 403);
+			}
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
