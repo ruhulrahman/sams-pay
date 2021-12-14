@@ -27,6 +27,7 @@ import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
+import ImportAgentStudents from './Gateway/ImportAgentStudents.vue';
 // import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
 import DisputedStudentList from './Gateway/DisputedStudentList.vue';
 import ForgotPassword from './ForgotPassword.vue';
@@ -199,6 +200,11 @@ export default [
     path: '/gateway/import-agent-multiple-student/:intake_id',
     component: AddAgentMultipleStudent,
     name: 'AddAgentMultipleStudent'
+  },
+  {
+    path: '/gateway/import-agent-students/:intake_id',
+    component: ImportAgentStudents,
+    name: 'ImportAgentStudents'
   },
   {
     path: '/gateway/communications',

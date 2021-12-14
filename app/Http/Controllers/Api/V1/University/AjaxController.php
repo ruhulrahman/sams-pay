@@ -3235,6 +3235,16 @@ class AjaxController extends Controller{
 				->where('email', '!=', 'dev@gmail.com')
 				->get()
 			]);
+		} else if($name=="get_agent_remarks_data"){
+
+			$agentRemark = model('AgentRemark')::with('created_by')->where([
+				'agent_company_id' => $req->agent_company_id,
+			])->latest()->get();
+
+			return res_msg('Agent Remarks list.', 200, [
+				'list'=> $agentRemark
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -7342,6 +7352,31 @@ class AjaxController extends Controller{
 			}else{
 				return res_msg('Sorry! invalid delete request.', 403);
 			}
+
+		} else if($name=="store_agent_remarks"){
+
+			$validator = Validator::make($req->all(), [
+				'remarks' => 'required',
+				'agent_company_id' => 'required',
+			], [
+				'remarks.required'=>'Please enter remarks.',
+				'agent_company_id.required'=>'Agent compnay id not found'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('AgentRemark')::create([
+				'agent_company_id' => $req->agent_company_id,
+				'remarks' => $req->remarks,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			return res_msg('Agent remarks added successfully!.');
 
 		}
 
