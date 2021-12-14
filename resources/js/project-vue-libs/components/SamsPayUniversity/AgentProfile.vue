@@ -110,7 +110,7 @@
                                                     <!-- <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p> -->
                                                     <h6 class="mb-1 text-dark font-weight-bold">
                                                         <i class="fa fa-university"></i> {{ bank.bank_name }} 
-                                                        <i class="fa fa-square-o cursor-pointer ml-1 text-warning" @click="verify_agent_bank_data(bank)" v-if="!bank.verified_at" v-tooltip="'Verify Bank Acount'"></i>
+                                                        <i class="fa fa-square-o cursor-pointer ml-1 text-warning" @click="verify_agent_bank_data(bank)" v-if="!bank.verified_at && permission_check('agent_bank_verification')" v-tooltip="'Verify Bank Acount'"></i>
                                                         <i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i>
                                                         <small class="badge badge-light-success pull-right" v-if="bank.is_primary">Primary</small>
                                                     </h6>
@@ -179,11 +179,8 @@
                                                             </span>
                                                         </p>
                                                     </div>
-                                                    <div class="mt-1">
+                                                    <!-- <div class="mt-1">
                                                         <div>
-                                                            <!-- <p class="card-text" v-if="agentCompany.region_country.region">
-                                                                {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
-                                                            </p> -->
                                                             <p class="card-text">
                                                                 <b>Primary market: </b>
                                                                 <span v-if="agentCompany.region_country">
@@ -193,7 +190,7 @@
                                                                 </span>
                                                             </p>
                                                         </div>
-                                                    </div>
+                                                    </div> -->
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="mt-1">
@@ -239,7 +236,7 @@
                                 <div class="col-12">
                                     <div class="card">
                                         <div class="card-body">
-                                            <h5 class="mb-75">Primary market <i @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
+                                            <h5 class="mb-75">Primary market <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
                                             <div class="row">
                                                 <div class="col-12">
                                                     <div class="mt-1">
@@ -361,7 +358,7 @@
                                                                     <small v-html="''"></small>
                                                                 </td>
                                                                 <td class="text-center px-1">
-                                                                    <i @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
+                                                                    <i v-if="permission_check('agent_profile_invoice_edit')" @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
                                                                     <i @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
                                                                     <i @click="downloadInvoice(item)" class="fa fa-cloud-download text-info ml-1" v-tooltip="'Download Invoice'"></i>
                                                                     <!-- <i class="fa fa-list ml-1" aria-hidden="true"></i> -->
@@ -680,6 +677,9 @@ export default{
             }
         },
         verify_agent_bank_data: async function (item) {
+            if(!this.permission_check('agent_bank_verification')) {
+                return;
+            }
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',

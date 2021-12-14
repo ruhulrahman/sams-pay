@@ -42,7 +42,8 @@ const store=new Vuex.Store({
     //api_key:'',
     site:{
       auth_user:{
-        name: 'Unknown'
+        name: 'Unknown',
+        user_permissions: []
       },
       university:{
         logo_url:'#',

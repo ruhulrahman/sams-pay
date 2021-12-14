@@ -117,11 +117,11 @@
                     </div>
                     <div class="col-md-7">
                         <div class="d-flex align-items-center float-right  mb-1">
-                            <span class="mr-1 font-medium-2 hand" v-tooltip="'Add a remarks'" v-on:click="open_list_requests(agentListInfo)">
+                            <span class="mr-1 font-medium-2 hand" v-if="permission_check('communications')" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
                                 <i class="fa fa-comments-o" style="font-size: 18px"></i>
                             </span>
 
-                            <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
+                            <span class="mr-1 font-medium-2" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
                                 <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                             </span>
 
@@ -236,7 +236,7 @@
                                 <div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div>
                             </td> -->
                             <td class="px-1">
-                                <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                <i class="fa fa-comments-o hand mx-25" v-if="permission_check('communications')" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
                             </td>
@@ -488,7 +488,9 @@ export default{
     },
     methods:{
         gotoAgentProfilePage: function (item) {
-            this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+            if(this.permission_check('agent_profile')) {
+                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+            }
         },
         ClearSearchData () {
             this.search.course_level_id = null
@@ -503,12 +505,18 @@ export default{
             this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
+            if(!this.permission_check('task_add')) {
+                return;
+            }
             this.$refs.assign_task_modal.getListData(agent_student_list);
         },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
         },
         submit_to_agent: function(){
+            if(!this.permission_check('cl_completed_button')) {
+                return;
+            }
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -1029,9 +1037,15 @@ export default{
             }
         },
         open_list_requests: function(agent_student_list){
+            if(!this.permission_check('communications')) {
+                return;
+            }
             this.$refs.student_list_request.open_list_request_form(agent_student_list);
         },
         open_list_req_with_student: function(agent_student){
+            if(!this.permission_check('communications')) {
+                return;
+            }
             this.$refs.student_list_request.open_list_req_with_student(agent_student);
         },
         toggle_modal_agent_student_list_activity_log: function(){

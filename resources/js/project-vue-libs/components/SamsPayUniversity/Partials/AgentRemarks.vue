@@ -1,7 +1,7 @@
 <template>
     <div>
         <!-- Remarks start here -->
-        <div class="card wait_agent_remarks mt-2">
+        <div class="card wait_agent_remarks mt-2" v-if="permission_check('agent_remarks_view')">
             <!-- <div class="card-header">
                 <h4 class="card-title">Blockquotes styling <small class="text-muted">Default</small></h4>
             </div> -->
@@ -9,7 +9,7 @@
                 <b-tabs content-class="mt-3">
                     <b-tab title="Remarks" active>
                         <div class="row">
-                            <div class="col-6">
+                            <div class="col-6" v-if="permission_check('agent_remarks_add')">
                                 <div class="form-group row">
                                     <div class="col-sm-12">
                                         <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="agent_remarks.remarks" placeholder="Enter remarks"></vue-editor>
@@ -20,7 +20,7 @@
                                     <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearRemarks()">Clear</button>
                                 </div>
                             </div>
-                            <div class="col-6">
+                            <div class="col-6" v-if="permission_check('agent_remarks_view')">
                                 <div class="form-group row">
                                     <div class="col-sm-12 agent_remarks_list">
                                     <div class="media align-items-center mt-1" v-for="(item, index) in remarksListData" :key="index">

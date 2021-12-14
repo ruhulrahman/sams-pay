@@ -112,13 +112,15 @@
                                     <span :class="'badge badge-pill badge-light-' + verification_status_color(item)" v-html="cn(item, 'verification_status.name', 'N/A')"></span>
                                 </td> -->
                                 <td>
-                                    <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="badge badge-info mr-1" v-on:click="goto_bulk_import(item)">
-                                        <upload-icon size="1.5x" class="custom-class"></upload-icon> Import
-                                    </span>
-                                    
-                                    <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="badge badge-warning mr-1" v-on:click="verify_bulk_students(item)">
-                                        <user-check-icon size="1.5x" class="custom-class"></user-check-icon> Verify
-                                    </span>
+                                    <div v-if="permission_check('auto_verification_import_n_verify')">
+                                        <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="badge badge-info mr-1" v-on:click="goto_bulk_import(item)">
+                                            <upload-icon size="1.5x" class="custom-class"></upload-icon> Import
+                                        </span>
+                                        
+                                        <span v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="badge badge-warning mr-1" v-on:click="verify_bulk_students(item)">
+                                            <user-check-icon size="1.5x" class="custom-class"></user-check-icon> Verify
+                                        </span>
+                                    </div>
 
                                     <div v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'">
                                             <span  v-if="item.verified_at" class="badge badge-pill badge-light-success" v-tooltip="'Auto Verfided'">
@@ -126,6 +128,7 @@
                                             <i class="fa fa-check ml-1 text-success"></i>
                                         </span>
                                     </div>
+                                    
 
                                 </td>
                             </tr>
@@ -204,7 +207,9 @@ export default{
             this.getListData()
         },
         gotoIntakeWiseAgentListPage: function (item) {
-            this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
+            if (this.permission_check('intake_wise_agents')) {
+                this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
+            }
         },
         beforeStartCheck: function(currentDate, startDate){
             if (currentDate < startDate) {

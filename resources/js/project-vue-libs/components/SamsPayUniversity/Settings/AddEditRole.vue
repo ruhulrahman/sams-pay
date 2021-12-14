@@ -40,7 +40,7 @@
                             <div class="form-group">
                                 <label for="role_code">
                                     Role Code
-                                    <span class="text-danger">*</span>
+                                    <span class="text-danger"></span>
                                 </label>
                                 <input type="text" v-model="form.role.role_code" class="form-control" id="role_code" placeholder="Enter role code">
                             </div>
@@ -173,7 +173,7 @@ export default{
         this.setup_urls();
         if (this.$route.params.id) {
             this.roleId = this.hash_id(this.$route.params.id, false)[0]
-           this.getEditingData(this.roleId)
+        //    this.getEditingData(this.roleId)
         }
     },
     methods:{
@@ -215,24 +215,24 @@ export default{
 
 
         },
-        insertFormData: async function () {
+        // insertFormData: async function () {
 
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_role'), ref.form.role);
-                this.$router.push('/settings/role-permit-list')
-                ref.alert(res.msg);
-                this.update_reset()
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     try {
+        //         ref.wait_me('.wait_me_insert_form');
+        //         var res = await jq.post(ref.url('api/v1/university/ajax/add_role'), ref.form.role);
+        //         this.$router.push('/settings/role-permit-list')
+        //         ref.alert(res.msg);
+        //         this.update_reset()
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_insert_form', 'hide');
-            }
-        },
+        //     } catch (err) {
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }
+        //     finally {
+        //         ref.wait_me('.wait_me_insert_form', 'hide');
+        //     }
+        // },
         save_role: async function () {
 
             var ref=this;
@@ -242,7 +242,7 @@ export default{
             try{
                 ref.wait_me('.form-section');
                 var res = await jq.post(url, ref.form.role);
-                this.$router.push('/settings/access-roles')
+                this.$router.push('/settings/role-permissions')
                 ref.alert(res.msg);
                 //this.update_reset()
 

@@ -157,7 +157,7 @@
                             <i data-feather="send"></i>
                             Send to Finance Office
                         </button> -->
-                        <span class="mr-1 font-medium-2 hand" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
+                        <span class="mr-1 font-medium-2 hand" v-if="permission_check('communications')" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
                             <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                             <i class="fa fa-comments-o" style="font-size: 18px"></i>
                         </span>
@@ -166,7 +166,7 @@
                             <span style="height: 18px; width: 18px;" data-feather="mail"></span>
                         </span> -->
 
-                        <span class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
+                        <span v-if="permission_check('task_add')" class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
                             <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
                         </span>
 
@@ -344,9 +344,9 @@
                                 <input type="checkbox" v-model="selected" :value="item.id" number>
                             </td> -->
                             <td class="text-center px-1">
-                                <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                <i class="fa fa-comments-o hand mx-25" v-if="permission_check('communications')" v-on:click="open_list_req_with_student(item)"></i>
                                 <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
-                                <i class="fa fa-pencil-square-o hand mx-25" aria-hidden="true" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
+                                <i v-if="permission_check('student_edit')" class="fa fa-pencil-square-o hand mx-25" aria-hidden="true" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
                             </td>
                             <!-- <td>
@@ -620,7 +620,9 @@ export default{
     },
     methods:{
         gotoAgentProfilePage: function (item) {
-            this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+            if(this.permission_check('agent_profile')) {
+                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+            }
         },
         ClearSearchData () {
             this.search.course_level_id = null
@@ -635,6 +637,9 @@ export default{
             this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
+            if(!this.permission_check('task_add')) {
+                return;
+            }
             this.$refs.assign_task_modal.getListData(agent_student_list);
         },
         toggle_filter : function(){
@@ -682,7 +687,9 @@ export default{
             }
         },
         editData: async function (item) {
-            //console.log(item);
+            if(!this.permission_check('student_edit')) {
+                return;
+            }
             if (!this.disabled) {
                 // console.log(item);
                 this.editItem = JSON.parse(JSON.stringify(item))
@@ -742,28 +749,30 @@ export default{
             // console.log('send_form.agent_student_ids', send_form.agent_student_ids)
         },
         submit_to_finance_office: function(){
+            if(this.permission_check('io_submit_button')) {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger ml-2'
+                    },
+                    buttonsStyling: false
+                })
 
-            const swalWithBootstrapButtons = Swal.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
-                },
-                buttonsStyling: false
-            })
-
-            swalWithBootstrapButtons.fire({
-                title: 'Send List to Finance Office?',
-                html: "Do you want to submit this list to Finance Office?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Finance Office, International Office will not be able to do further changes on this list.</p>",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                // reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.submit_to_finance_office_confirm()
-                }
-            })
+                swalWithBootstrapButtons.fire({
+                    title: 'Send List to Finance Office?',
+                    html: "Do you want to submit this list to Finance Office?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Finance Office, International Office will not be able to do further changes on this list.</p>",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    // reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.submit_to_finance_office_confirm()
+                    }
+                })
+            }
+            
         },
         submit_to_finance_office_confirm: async function(){
 
@@ -1146,7 +1155,9 @@ export default{
 
         },
         agentStatusUpdate: function(item, dropdown){
-
+            if(!this.permission_check('io_status_update')) {
+                return;
+            }
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',
@@ -1195,6 +1206,9 @@ export default{
             }
         },
         enrollStatusUpdate: function(item, dropdown){
+            if(!this.permission_check('io_status_update')) {
+                return;
+            }
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -1268,6 +1282,9 @@ export default{
             }
         },
         ioStatusUpdate: function(item, dropdown){
+            if(!this.permission_check('io_status_update')) {
+                return;
+            }
 
             if (dropdown.code == 'student_io_status_completed') {
                 if (item.agent_tagged_status_code == 'agent_tagged_status_dispute') {
@@ -1443,9 +1460,14 @@ export default{
             }
         },
         open_list_requests: function(agent_student_list){
-            this.$refs.student_list_request.open_list_request_form(agent_student_list);
+            if(this.permission_check('communications')) {
+                this.$refs.student_list_request.open_list_request_form(agent_student_list);
+            }
         },
         open_list_req_with_student: function(agent_student){
+            if(!this.permission_check('communications')) {
+                return;
+            }
             this.$refs.student_list_request.open_list_req_with_student(agent_student);
         },
         toggle_modal_agent_student_list_activity_log: function(){

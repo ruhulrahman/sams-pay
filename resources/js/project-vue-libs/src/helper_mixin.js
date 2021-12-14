@@ -337,6 +337,29 @@ export default {
 			return {
 				inputImageRenderer,
 			}
-		}
+		},
+        permission_check:function(permit_code){
+			if (permit_code) {
+				if (permit_code == 'permitted') {
+					return true
+				} else {
+					const authUser = this.$store.state.site.auth_user;
+					if (authUser.user_permissions.length) {
+						const userPermission = authUser.user_permissions.find(item => {
+							if (item.permission) {
+								return item.permission.permit_code == permit_code
+							} else {
+								return false
+							}
+						})
+						return userPermission == undefined ? false : true
+					} else {
+						return false
+					}
+				}
+			} else {
+				return false
+			}
+        },
 	} //End of method
 }
