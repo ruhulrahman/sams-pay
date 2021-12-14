@@ -24,7 +24,7 @@ class AuthController extends Controller{
   
         }
 
-        $user=model('User')::where([
+        $user=model('User')::with('user_permissions.permission')->where([
             'email'=>$req->email,
             'user_type'=>'university',
             'active'=>1
