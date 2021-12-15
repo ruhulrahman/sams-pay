@@ -550,14 +550,21 @@ export default{
             }
         },
         ClearSearchData () {
-            this.search.course_level_id = null
-            this.search.country_id = null
-            this.search.uni_ref_no = ''
-            this.search.name = ''
-            this.search.last_name = ''
-            this.search.start_date = ''
-            this.search.submission_status_id = null
-            this.search.intake_id = null
+            this.search = {
+                course_level_id: null,
+                country_id: null,
+                uni_ref_no: '',
+                name: '',
+                last_name: '',
+                agent_code: '',
+                start_date: '',
+                intake_month: null,
+                intake_year: null,
+                submission_status_id: null,
+                intake_id: null,
+                list_id: null,
+            }
+            this.getListData();
         },
         check_all_invitaion: function(check_all=false){
 

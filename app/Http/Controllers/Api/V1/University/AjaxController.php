@@ -2194,6 +2194,15 @@ class AjaxController extends Controller{
 				if ($agent_company) {
 					$query->where('agent_company_id', $agent_company->id);
 				}
+
+				if ($req->agent_code) {
+					$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+					if ($agentCompany) {
+						$query->where('agent_company_id', $agentCompany->id);
+					} else {
+						$query->where('agent_company_id', 0);
+					}
+				}
 	
 				if ($req->intake_id) {
 					$query->where('intake_id', $req->intake_id);
@@ -2250,12 +2259,11 @@ class AjaxController extends Controller{
 					$intake = model('UniversityIntake')::whereMonth('start_date', $req->intake_month)
 														->whereYear('start_date', $req->intake_year)
 														->first();
-					
 	
 					if ($intake) {
 						$query->where('intake_id', $intake->id);
 					} else {
-						$query->where('intake_month', $req->intake_year);
+						$query->where('intake_id', 0);
 					}
 				} else if ($req->intake_month) {
 	
@@ -2264,7 +2272,7 @@ class AjaxController extends Controller{
 					if ($intake) {
 						$query->where('intake_id', $intake->id);
 					} else {
-						$query->where('intake_month', $req->intake_month);
+						$query->where('intake_id', 0);
 					}
 				} else if ($req->intake_year) {
 	
@@ -2273,7 +2281,7 @@ class AjaxController extends Controller{
 					if ($intake) {
 						$query->where('intake_id', $intake->id);
 					} else {
-						$query->where('intake_month', $req->intake_year);
+						$query->where('intake_id', 0);
 					}
 					// info($query);
 				}
