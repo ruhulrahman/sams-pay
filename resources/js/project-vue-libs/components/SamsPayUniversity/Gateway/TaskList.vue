@@ -174,7 +174,7 @@
                                     <span v-if="taskListData === null" >Processing...</span>
                                     <span v-else >
                                         <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                        You have no Communications here.
+                                        You have no task here.
                                     </span>
                                 </th>
                             </tr>

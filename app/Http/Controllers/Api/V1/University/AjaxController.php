@@ -2537,10 +2537,14 @@ class AjaxController extends Controller{
 
 			if ($req->agent_code) {
 				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
-				$as_list = model('AgentStudentList')::where('agent_company_id', $agentCompany->id)->first();
-				
-				if ($as_list) {
-					$query->where('as_list_id', $as_list->id);
+				if ($agentCompany) {
+					$as_list = model('AgentStudentList')::where('agent_company_id', $agentCompany->id)->first();
+					
+					if ($as_list) {
+						$query->where('as_list_id', $as_list->id);
+					} else {
+						$query->where('as_list_id', 0);
+					}
 				} else {
 					$query->where('as_list_id', 0);
 				}
