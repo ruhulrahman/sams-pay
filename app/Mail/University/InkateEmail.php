@@ -20,7 +20,21 @@ class InkateEmail extends Mailable{
         $this->uni=$uni;
         $this->intake=$intake;
         $this->info=$info;
-        $this->template = EmailSetting::where('uni_id', $uni->id)->first();
+        
+        $marketingSuiteEmail= model('MarketingSuiteEmail')::with(
+            'receivers',
+            'receivers.agent_company',
+            'email_sectoins',
+            'created_by',
+            'created_by.university',
+        )->where([
+            'email_code' => 'agent_invitation',
+            'deletable' => 0,
+        ])->first();
+
+        // $this->template = EmailSetting::where('uni_id', $uni->id)->first();
+        $this->template = $marketingSuiteEmail->email_sectoins;
+
         if (empty($this->template)) {
             throw new \Exception('Invitation email template is missing.');
         }
