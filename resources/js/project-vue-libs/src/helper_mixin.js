@@ -339,26 +339,31 @@ export default {
 			}
 		},
         permission_check:function(permit_code){
-			if (permit_code) {
-				if (permit_code == 'permitted') {
-					return true
-				} else {
-					const authUser = this.$store.state.site.auth_user;
-					if (authUser.user_permissions.length) {
-						const userPermission = authUser.user_permissions.find(item => {
-							if (item.permission) {
-								return item.permission.permit_code == permit_code
-							} else {
-								return false
-							}
-						})
-						return userPermission == undefined ? false : true
-					} else {
-						return false
-					}
-				}
+			const permission_disable = this.$store.state.site.permission_disable
+			if (permission_disable) {
+				return true
 			} else {
-				return false
+				if (permit_code) {
+					if (permit_code == 'permitted') {
+						return true
+					} else {
+						const authUser = this.$store.state.site.auth_user;
+						if (authUser.user_permissions.length) {
+							const userPermission = authUser.user_permissions.find(item => {
+								if (item.permission) {
+									return item.permission.permit_code == permit_code
+								} else {
+									return false
+								}
+							})
+							return userPermission == undefined ? false : true
+						} else {
+							return false
+						}
+					}
+				} else {
+					return false
+				}
 			}
         },
 	} //End of method

@@ -30,6 +30,7 @@ class AjaxController extends Controller{
 			$user = model('User')::with('user_permissions.permission', 'university')->find($auth_user->id);
 			return res_msg('Authenticated user information', 200, [
 				'auth_user' => $user,
+				'permission_disable' => config('permission.disable_role_permission'),
 				'countries' => model('Country')::select('id', 'name')->get()
 			]);
 		} else if ($name == "get_region_countries_list") {
