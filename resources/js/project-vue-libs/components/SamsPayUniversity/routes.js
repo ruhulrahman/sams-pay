@@ -24,9 +24,13 @@ import UniversitySignup from './UniversitySignup.vue';
 import AllApplication from './Gateway/AllApplication.vue';
 import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
-import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
+
+//import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
+import UniStudentBulkImport from './Gateway/UniStudentBulkImport.vue';
+
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
+
 // import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
 import DisputedStudentList from './Gateway/DisputedStudentList.vue';
 import ForgotPassword from './ForgotPassword.vue';
@@ -115,9 +119,13 @@ export default [
     path: '/gateway/agent-wise-student-list/:id/:intake_id/:active_tab?',
     component: AgentWiseStudentList,
     name: 'AgentWiseStudentList'
-  },{
+  }/* ,{
     path: '/gateway/bulk-verfication-upload/:id',
     component: BulkVerficationUpload,
+    name: 'BulkVerficationUpload'
+  } */,{
+    path: '/gateway/bulk-verfication-upload/:id',
+    component: UniStudentBulkImport,
     name: 'BulkVerficationUpload'
   },{
     path: '/gateway/bulk-verfication-list',

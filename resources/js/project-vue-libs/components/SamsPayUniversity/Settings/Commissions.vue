@@ -32,14 +32,17 @@
 									<tr>
 										<th class="px-1">Commission Type</th>
 										<th class="px-1 text-center">Status</th>
-										<th class="px-1 text-center">Actions</th>
+										<th width="120" class="px-1 text-center">Actions</th>
 									</tr>
 								</thead>
 								<tbody v-if="list.uni_comm_configs && list.uni_comm_configs.length">
 									<tr v-for="(row, index) in list.uni_comm_configs" :key="index">
 										<td class="px-1">
-											<small v-html="row.comm_type.name"></small>
+											<small class="d-block" v-html="row.comm_type.name"></small>
 											<span class="badge badge-pill badge-light-secondary" v-html="row.intake.name"></span>
+											<!-- <span class="badge badge-primary ml-25 hand" v-tooltip="'Copy Configuration'" v-on:click="copy_uni_comm_config(row)">
+												<i class="fa fa-files-o" aria-hidden="true"></i>
+											</span> -->
 										</td>
 										<td class="px-1 text-center">
 											<span v-if="row.active" class="badge badge-light-success badge-pill hand" v-on:click="update_uni_comm_active_status(row)">Active</span>
@@ -49,8 +52,11 @@
 											<button class="btn btn-outline-secondary btn-sm p-50 mr-25" v-on:click="show_comm_details(row)">
 												<i class="fa fa-search"></i>
 											</button>
-											<button class="btn btn-outline-info btn-sm p-50" v-on:click="open_add_edit_comm(row.id)">
+											<button class="btn btn-outline-info btn-sm p-50 mr-25" v-on:click="open_add_edit_comm(row.id)">
 												<i class="fa fa-pencil"></i>
+											</button>
+											<button class="btn btn-outline-danger btn-sm p-50" v-on:click="delete_uni_comm_config(row, index)">
+												<i class="fa fa-trash-o"></i>
 											</button>
 										</td>
 									</tr>
@@ -223,7 +229,59 @@ export default{
 					}
 
 			}
-		}
+		},
+		delete_uni_comm_config: async function(row, index){
+
+			if(row.active){
+				this.alert('Can not delete active commission configuration. To delete this configuration please change it\'s status to inactive.', 'error');
+				return;
+			}
+
+			var swal_title=`Do you want to delete ${row.comm_type.name} configuration for ${row.intake.name} intake?`;
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-danger mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Delete Confirmation!',
+				text: swal_title,
+				icon: 'question',
+				showCancelButton: true,
+				confirmButtonText: 'Delete'
+			});
+
+			if(isConfirmed){
+
+				var ref=this;
+				var jq=ref.jq();
+				var url=ref.url('api/v1/university/ajax/delete_uni_comm_config');
+
+				var form_data={
+					id: row.id
+				};
+
+				try{
+					ref.wait_me('.uni-comm-configs');
+					var res=await jq.post(url, form_data);
+					ref.remove_row(ref.list.uni_comm_configs, index);
+					ref.alert(res.msg);
+				}catch(err){
+					ref.alert(ref.err_msg(err), 'error');
+				}finally{
+					ref.wait_me('.uni-comm-configs', 'hide');
+				}
+
+			}
+
+		}/* ,
+		copy_uni_comm_config: async function(row){
+
+		} */
   },
   computed: {},
 	created(){			
