@@ -41,7 +41,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div> -->
 
-                            <div class="step" :class="{ active: isActive('zero') }">
+                            <div v-if="permission_check('enrolled_list_by_uni')" class="step" :class="{ active: isActive('zero') }">
                                 <button  @click="setActive('zero')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">0</span>
                                     <span class="bs-stepper-label">
@@ -50,10 +50,10 @@
                                     </span>
                                 </button>
                             </div>
-                            <div class="line">
+                            <div v-if="permission_check('enrolled_list_by_uni')" class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" :class="{ active: isActive('one') }">
+                            <div v-if="permission_check('international_office')" class="step" :class="{ active: isActive('one') }">
                                 <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
@@ -65,10 +65,10 @@
                                     </span>
                                 </button>
                             </div>
-                            <div class="line">
+                            <div v-if="permission_check('finance_office')" class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" :class="{ active: isActive('two') }">
+                            <div v-if="permission_check('finance_office')" class="step" :class="{ active: isActive('two') }">
                                 <button  @click="setActive('two')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
@@ -79,10 +79,10 @@
                                     </span>
                                 </button>
                             </div>
-                            <div class="line">
+                            <div v-if="permission_check('confirmed_list')" class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div class="step" :class="{ active: isActive('three') }">
+                            <div v-if="permission_check('confirmed_list')" class="step" :class="{ active: isActive('three') }">
                                 <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">

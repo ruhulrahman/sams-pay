@@ -118,6 +118,11 @@ export default {
                     key: 'auth_user',
                     val: res.data.user
                 });
+                
+                ref.$store.commit('siteInfo', {
+                    key: 'permission_disable',
+                    val: res.data.permission_disable
+                });
 
                 ref.$store.commit('siteInfo', {
                     key: 'university',

@@ -24,7 +24,7 @@ class AuthController extends Controller{
   
         }
 
-        $user=model('User')::where([
+        $user=model('User')::with('user_permissions.permission')->where([
             'email'=>$req->email,
             'user_type'=>'university',
             'active'=>1
@@ -43,6 +43,7 @@ class AuthController extends Controller{
             return res_msg('User authenticated successfully!.', 200, [
                 'api_token'=>$sanctum_token->plainTextToken,
                 'user'=>$user,
+                'permission_disable' => config('permission.disable_role_permission'),
                 'university'=>$user->university
             ]);
 

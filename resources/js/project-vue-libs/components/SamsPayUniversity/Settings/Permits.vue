@@ -33,9 +33,30 @@
                             <i data-feather="plus-square"></i>
                             Add New Region
                         </router-link> -->
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light ml-2"><i data-feather='filter'></i></button>
                     </div>
                 </div>
             </div>
+
+                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.permit_title" class="form-control" id="permit_title" placeholder="Title">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.permit_code" class="form-control" id="permit_code" placeholder="Code">
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.type_id" :options="permissionTypes" placeholder="Select type" id="type_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.parent_id" :options="parentList.filter(item => item.id != form.permits.id)" placeholder="Select parent" id="parent_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-outline-danger mr-50" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                        <button class="btn btn-primary" @click="searchData()"><i data-feather='search'></i>Search</button>
+                    </div>
+                </div>
+
             <div class="card-body p-0">
                 <div class="table-responsive user-role-table">
                     <table class="table table-hover">
@@ -118,10 +139,10 @@
                         <label for="permit_title">Title <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.permits.permit_title" class="form-control" id="permit_title" placeholder="Enter title">
                     </div>
-                    <!-- <div class="form-group">
-                        <label for="permit_code">Permit Code <span class="text-danger">*</span></label>
+                    <div class="form-group">
+                        <label for="permit_code">Permission Code <span class="text-danger"></span></label>
                         <input type="text" v-model="form.permits.permit_code" class="form-control" id="permit_code" placeholder="Enter permit code">
-                    </div> -->
+                    </div>
                     <div class="form-group">
                         <label for="type_id">Type <span class="text-danger">*</span></label>
                         <treeselect v-model="form.permits.type_id" :options="permissionTypes" placeholder="Select type" id="type_id" autocomplete="off"/>
@@ -180,7 +201,8 @@ export default{
         return {
             saveData: true,
             flag:{
-                show_right_sidebar_form:false
+                show_right_sidebar_form:false,
+                show_filter:false
             },
             form: {
                 permits: {
@@ -191,6 +213,13 @@ export default{
                     permit_code: '',
                     active: '',
                 }
+            },
+            search: {
+                type_id: null,
+                parent_id: null,
+                permit_title: '',
+                permit_code: '',
+                active: '',
             },
             listData: null,
             userTypes:[],
@@ -204,6 +233,22 @@ export default{
         this.setup_urls();
     },
     methods:{
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
+        searchData () {
+            this.getListData();
+        },
+        ClearSearchData(){
+            this.search = {
+                type_id: null,
+                parent_id: null,
+                permit_title: '',
+                permit_code: '',
+                active: '',
+            }
+            this.getListData();
+        },
         toggle_right_sidebar_form: function(){
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
             this.form.permits = {}
@@ -220,13 +265,15 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list'));
+                const params = Object.assign({}, this.search)
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list'), params);
                 this.listData = res.data.list.map(item => {
                     const objData = { active : item.active == 1 ? true : false }
                     return Object.assign({}, item, objData)
                 })
                 // console.log('res.data.list', this.listData)
-                this.parentList = res.data.list.map(item => {
+                const parentList = res.data.list.filter(item => item.parent_id == null)
+                this.parentList = parentList.map(item => {
                     return {
                         id: item.id,
                         label: item.permit_title

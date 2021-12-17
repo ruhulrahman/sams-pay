@@ -228,10 +228,10 @@
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <i class="fa fa-comments-o mr-50" v-on:click="open_list_request_form(item)"></i>
+                                    <i class="fa fa-comments-o mr-50" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
                                     <list-icon class="mr-50" v-on:click="open_agent_student_list_activity_log(item)"></list-icon>
 
-                                    <div class="position-relative d-inline-block">
+                                    <div v-if="permission_check('task_add')" class="position-relative d-inline-block">
                                         <!-- <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon> -->
                                         <check-square-icon size="1.5x" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"  class="custom-class"></check-square-icon>
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
@@ -412,10 +412,14 @@ export default{
     },
     methods:{
         gotoAgentProfilePage: function (item) {
-            this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+            if (this.permission_check('agent_profile')) {
+                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+            }
         },
         gotoDisputeListPage: function () {
-            this.$router.push('/gateway/dispute-list')
+            if (this.permission_check('intake_wise_agents')) {
+                this.$router.push('/gateway/dispute-list')
+            }
         },
         filterIoStatus: function () {
             const data = this.listData.filter(item => item.io_status == null && item.fo_status == null && item.cl_status == null)
@@ -500,35 +504,45 @@ export default{
             }
         },
         gotoAgentWiseStudentListPage: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                id: this.hash_id(item.list_id),
-                intake_id: this.$route.params.id ,
-                // active_tab: 'one',
-            }})
+            if(this.permission_check('agent_wise_students')) {
+                this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                    id: this.hash_id(item.list_id),
+                    intake_id: this.$route.params.id ,
+                    // active_tab: 'one',
+                }})
+            }
         },
         gotoAgentWiseStudentListPageIoTab: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                id: this.hash_id(item.list_id),
-                intake_id: this.$route.params.id ,
-                active_tab: 'one',
-            }})
+            if(this.permission_check('international_office')) {
+                this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                    id: this.hash_id(item.list_id),
+                    intake_id: this.$route.params.id ,
+                    active_tab: 'one',
+                }})
+            }
         },
         gotoAgentWiseStudentListPageFoTab: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                id: this.hash_id(item.list_id),
-                intake_id: this.$route.params.id ,
-                active_tab: 'two',
-            }})
+            if(this.permission_check('finance_office')) {
+                this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                    id: this.hash_id(item.list_id),
+                    intake_id: this.$route.params.id ,
+                    active_tab: 'two',
+                }})
+            }
         },
         gotoAgentWiseStudentListPageClTab: function (item) {
-            this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                id: this.hash_id(item.list_id),
-                intake_id: this.$route.params.id ,
-                active_tab: 'three',
-            }})
+            if(this.permission_check('confirmed_list')) {
+                this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                    id: this.hash_id(item.list_id),
+                    intake_id: this.$route.params.id ,
+                    active_tab: 'three',
+                }})
+            }
         },
         gotoImportAgentMultipleStudentPage: function () {
-            this.$router.push({ name: 'AddAgentMultipleStudent', params: { intake_id: this.$route.params.id } })
+            if(this.permission_check('import_agent_student')) {
+                this.$router.push({ name: 'AddAgentMultipleStudent', params: { intake_id: this.$route.params.id } })
+            }
         },
         async searchData () {
             this.getListData();
@@ -773,12 +787,14 @@ export default{
 
         },
         open_list_request_form: function(agent_student_list){
-
-            this.$refs.student_list_request.open_list_request_form(agent_student_list);
-
+            if(this.permission_check('communications')) {
+                this.$refs.student_list_request.open_list_request_form(agent_student_list);
+            }
         },
         open_assign_task_modal: function(agent_student_list){
-            this.$refs.assign_task_modal.getListData(agent_student_list);
+            if(this.permission_check('task_add')) {
+                this.$refs.assign_task_modal.getListData(agent_student_list);
+            }
         },
         getAccountManagerList: async function(){
 

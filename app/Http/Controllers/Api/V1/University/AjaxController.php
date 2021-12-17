@@ -21,14 +21,16 @@ class AjaxController extends Controller{
 	public function get(Request $req, $name){
 
 		$auth_user = $req->user();
+		// $auth_user->user_permissions = $auth_user->user_permissions;
 		$auth_uni = $auth_user->university;
 		$carbon = new Carbon;
 		$default_per_page = 50;
 
 		if ($name == "auth_user_info") {
-
+			$user = model('User')::with('user_permissions.permission', 'university')->find($auth_user->id);
 			return res_msg('Authenticated user information', 200, [
-				'auth_user' => $auth_user,
+				'auth_user' => $user,
+				'permission_disable' => config('permission.disable_role_permission'),
 				'countries' => model('Country')::select('id', 'name')->get()
 			]);
 		} else if ($name == "get_region_countries_list") {
@@ -941,7 +943,25 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_permits_list"){
 
-			$permit = model('Permit')::with('type', 'user_type', 'parent')->orderBy('id', 'desc')->get();
+			$qb = model('Permit')::with('type', 'user_type', 'parent')->orderBy('id', 'desc');
+
+			if ($req->type_id) {
+				$qb->where('type_id', $req->type_id);
+			}
+
+			if ($req->parent_id) {
+				$qb->where('parent_id', $req->parent_id);
+			}
+
+			if ($req->permit_title) {
+				$qb->where('permit_title', 'like', "{$req->permit_title}%");
+			}
+
+			if ($req->permit_code) {
+				$qb->where('permit_code', $req->permit_code);
+			}
+
+			$permit = $qb->get();
 
 	        return res_msg('Permit list', 200, [
 				'list' => $permit
@@ -959,7 +979,7 @@ class AjaxController extends Controller{
 			// $rolePermit = model('RolePermit')::with('role', 'permit')->get();
 			$roles = model('Role')::with(
 				'permits.permit',
-			)->where('uni_id', $auth_uni->id)->get();
+			)->where('uni_id', $auth_uni->id)->latest()->get();
 
 	        return res_msg('Permit list', 200, [
 				'list' => $roles
@@ -2175,6 +2195,15 @@ class AjaxController extends Controller{
 				if ($agent_company) {
 					$query->where('agent_company_id', $agent_company->id);
 				}
+
+				if ($req->agent_code) {
+					$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+					if ($agentCompany) {
+						$query->where('agent_company_id', $agentCompany->id);
+					} else {
+						$query->where('agent_company_id', 0);
+					}
+				}
 	
 				if ($req->intake_id) {
 					$query->where('intake_id', $req->intake_id);
@@ -2231,12 +2260,11 @@ class AjaxController extends Controller{
 					$intake = model('UniversityIntake')::whereMonth('start_date', $req->intake_month)
 														->whereYear('start_date', $req->intake_year)
 														->first();
-					
 	
 					if ($intake) {
 						$query->where('intake_id', $intake->id);
 					} else {
-						$query->where('intake_month', $req->intake_year);
+						$query->where('intake_id', 0);
 					}
 				} else if ($req->intake_month) {
 	
@@ -2245,7 +2273,7 @@ class AjaxController extends Controller{
 					if ($intake) {
 						$query->where('intake_id', $intake->id);
 					} else {
-						$query->where('intake_month', $req->intake_month);
+						$query->where('intake_id', 0);
 					}
 				} else if ($req->intake_year) {
 	
@@ -2254,7 +2282,7 @@ class AjaxController extends Controller{
 					if ($intake) {
 						$query->where('intake_id', $intake->id);
 					} else {
-						$query->where('intake_month', $req->intake_year);
+						$query->where('intake_id', 0);
 					}
 					// info($query);
 				}
@@ -2518,10 +2546,14 @@ class AjaxController extends Controller{
 
 			if ($req->agent_code) {
 				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
-				$as_list = model('AgentStudentList')::where('agent_company_id', $agentCompany->id)->first();
-				
-				if ($as_list) {
-					$query->where('as_list_id', $as_list->id);
+				if ($agentCompany) {
+					$as_list = model('AgentStudentList')::where('agent_company_id', $agentCompany->id)->first();
+					
+					if ($as_list) {
+						$query->where('as_list_id', $as_list->id);
+					} else {
+						$query->where('as_list_id', 0);
+					}
 				} else {
 					$query->where('as_list_id', 0);
 				}
@@ -3232,7 +3264,8 @@ class AjaxController extends Controller{
 					'user_type' => 'university',
 					'institute_id' => $auth_uni->id,
 				])
-				->where('email', '!=', 'dev@gmail.com')
+				// ->where('email', '!=', 'dev@gmail.com')
+				->latest()
 				->get()
 			]);
 		} else if($name=="get_agent_remarks_data"){
@@ -3243,6 +3276,21 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent Remarks list.', 200, [
 				'list'=> $agentRemark
+			]);
+
+		} else if($name=="get_auth_user_permission_by_permit_code"){
+
+			$permit = model('Permit')::where([
+				'permit_code' => $req->permit_code,
+			])->first();
+
+			$userPermission = model('UserPermission')::where([
+				'user_id' => $auth_user->id,
+				'permission_id' => $permit->id,
+			])->first();
+
+			return res_msg('Auth User permission by permit code.', 200, [
+				'permission'=> $userPermission ? TRUE : FALSE
 			]);
 
 		}
@@ -5147,7 +5195,7 @@ class AjaxController extends Controller{
 
 				model('UserPermission')::create([
 					'user_id' => $user->id,
-					'permission_id' => $permission->id,
+					'permission_id' => $permission->permit_id,
 				]);
 
 			}
@@ -5187,24 +5235,28 @@ class AjaxController extends Controller{
 			$user->update([
 				'name' => $req->name,
 				'email' => $req->email,
-				'password' => Hash::make($req->password),
+				// 'password' => Hash::make($req->password),
 				'user_type' => 'university',
 				'institute_id' => $auth_uni->id,
 			]);
 
+			if ($req->password) {
+				$user->password = Hash::make($req->password);
+				$user->save();
+			}
+
 			$userRole = model('UserRole')::where('user_id', $req->id)->first();
 
 			if ($userRole) {
-				
 				$userRole->update([
 					'user_id' => $user->id,
 					'role_id' => $req->role_id,
 				]);
 			} else {
-				model('UserRole')::create([
+				$userRole = model('UserRole')::create([
 					'user_id' => $user->id,
 					'role_id' => $req->role_id,
-					'created_at' => $carbon->now()
+					'created-at' => now(),
 				]);
 			}
 
@@ -5216,7 +5268,7 @@ class AjaxController extends Controller{
 
 				model('UserPermission')::create([
 					'user_id' => $user->id,
-					'permission_id' => $permission->id,
+					'permission_id' => $permission->permit_id,
 				]);
 
 			}
@@ -5246,10 +5298,14 @@ class AjaxController extends Controller{
 				'type_id' => $req->type_id,
 				'parent_id' => $req->parent_id,
 				'permit_title' => $req->permit_title,
+				'permit_code' => $req->permit_code,
 				'created_at' => $carbon->now()
 			]);
-			$permit->permit_code = 'uni_'.$permit->id;
-			$permit->save();
+
+			if (empty($req->permit_code)) {
+				$permit->permit_code = 'uni_'.$permit->id;
+				$permit->save();
+			}
 
 			return res_msg('Permision created successfully!');
 		} else if ($name == "update_permits") {
@@ -5435,27 +5491,6 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			// if($req->id){
-
-			// 	$role_code_exists=model('Role')::where([
-			// 		'user_type_id'=>$req->user_type_id,
-			// 		'role_code'=>$req->role_code
-			// 	])->where('id', '!=', $req->id)->exists();
-
-			// }else{
-
-			// 	$role_code_exists=model('Role')::where([
-			// 		'user_type_id'=>$req->user_type_id,
-			// 		'role_code'=>$req->role_code
-			// 	])->exists();
-
-			// }
-
-			// if($role_code_exists){
-			// 	return res_msg('Sorry, given role code already exists.', 403);
-			// }
-
-
 			if($req->id){
 				$role=model('Role')::find($req->id);
 				$role->created_at=$carbon->now();
@@ -5475,9 +5510,13 @@ class AjaxController extends Controller{
 
 			$role->user_type_id = get_status('user_type_university')->id;
 			$role->uni_id = $auth_uni->id;
+			$role->role_code = $req->role_code;
 			$role->save();
-			$role->role_code = 'uni_role_'.$role->id;
-			$role->save();
+
+			if (empty($req->role_code)) {
+				$role->role_code = 'uni_role_'.$role->id;
+				$role->save();
+			}
 
 			$role_permit_data=[];
 
@@ -5492,6 +5531,30 @@ class AjaxController extends Controller{
 			}
 
 			model('RolePermit')::insert($role_permit_data);
+
+			if ($req->id) {
+
+				$userRole = model('UserRole')::where('role_id', $req->id)->first();
+				if ($userRole) {
+					model('UserPermission')::where([
+						'user_id' => $userRole->user_id,
+						'is_default' => 1,
+					])->delete();
+		
+					$permissions = model('RolePermit')::where('role_id', $req->id)->get();
+					
+					foreach($permissions as $permission) {
+		
+						model('UserPermission')::create([
+							'user_id' => $userRole->user_id,
+							'permission_id' => $permission->permit_id,
+						]);
+		
+					}
+				}
+			}
+
+
 			return res_msg($msg);
 
 		}elseif($name=="save_student_list_request"){

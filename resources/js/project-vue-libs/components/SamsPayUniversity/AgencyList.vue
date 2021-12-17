@@ -77,7 +77,7 @@
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
+                        <router-link v-if="permission_check('agent_add')" class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
                             <i data-feather="plus-square"></i>
                             Add New Agent
                         </router-link>
@@ -520,7 +520,7 @@
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" class="ml-1"></file-text-icon> -->
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     
-                                    <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending'">
+                                    <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending' && permission_check('agent_send_mail')">
                                         <mail-icon v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'" class="custom-class text-secondary"></mail-icon>
                                         <!-- <span class="badge badge-pill badge-secondary badge-up text-dark" v-html="item.count_invitation"></span> -->
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
@@ -528,8 +528,8 @@
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     <!-- <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon> -->
                                     <list-icon v-on:click="showActiviyLog()" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon>
-                                    <i @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
-                                    <i @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
+                                    <i v-if="permission_check('aggen_edit')" @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
+                                    <i v-if="permission_check('agent_profile')" @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
                                 </td>
                             </tr>
                         </tbody>
@@ -711,14 +711,21 @@ export default{
             this.flag.show_modal_activity_log = !this.flag.show_modal_activity_log;
         },
         gotoAgentProfilePage: function (item) {
-            this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.id) } })
+            if (this.permission_check('agent_profile')) {
+                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.id) } })
+            }
         },
         editData: function (item) {
-            this.editItem = JSON.parse(JSON.stringify(item))
-            this.flag.show_modal_form = !this.flag.show_modal_form;
+            if (this.permission_check('aggen_edit')) {
+                this.editItem = JSON.parse(JSON.stringify(item))
+                this.flag.show_modal_form = !this.flag.show_modal_form;
+            }
             // console.log('edit data', item)
         },
         editAgreementData: function (item) {
+            if (!this.permission_check('agent_renewable_update')) {
+                return;
+            }
             this.editItem = JSON.parse(JSON.stringify(item))
             this.editItem.agreement_expiry = moment(this.editItem.agreement_expiry).format("DD MMM YYYY");
             this.flag.show_agreement_modal_form = !this.flag.show_agreement_modal_form;
@@ -927,6 +934,9 @@ export default{
             this.agentAgreementHisotryList = res.data.list
         },
         invitation_confirmation: function(){
+            if(!this.permission_check('agent_send_mail')) {
+                return;
+            }
             // this.$refs.invitation_confirmation.show();
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {

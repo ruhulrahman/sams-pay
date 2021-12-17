@@ -218,31 +218,35 @@
             <div class="navbar-container main-menu-content" data-menu="menu-container">
                 <!-- include includes/mixins-->
                 <ul class="nav navbar-nav" id="main-menu-navigation" data-menu="menu-navigation">
-
-                    <li class="dropdown nav-item" data-menu="dropdown" v-for="row in list.nav_menu" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
-                        <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
-                            <i :data-feather="row.icon"></i>
-                            <span v-html="row.label"></span>
-                        </router-link>
-                        <a v-else :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" href="javascript:void(0)">
-                            <i :data-feather="row.icon"></i>
-                            <span v-html="row.label"></span>
-                        </a>
-                        <ul class="dropdown-menu" v-if="row.children">
-                            <li v-for="inner_row in row.children" :key="inner_row.id">
-                                <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
-                                    <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
-                                    <i v-if="inner_row.icon_type=='fontawesome'" :class="inner_row.icon"></i>
-                                    <span v-html="inner_row.label"></span>
+                    <template v-for="row in list.nav_menu">
+                        <li v-if="permission_check(row.permission)" class="dropdown nav-item" data-menu="dropdown" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
+                                <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
+                                    <i :data-feather="row.icon"></i>
+                                    <span v-html="row.label"></span>
                                 </router-link>
-                                <a v-else class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
-                                    <i :data-feather="inner_row.icon"></i>
-                                    <span v-html="inner_row.label"></span>
+                                <a v-else :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" href="javascript:void(0)">
+                                    <i :data-feather="row.icon"></i>
+                                    <span v-html="row.label"></span>
                                 </a>
-                            </li>
-                        </ul>
-                    </li>
-                    
+                            <ul class="dropdown-menu" v-if="row.children">
+                                <template v-for="inner_row in row.children">
+                                    <li v-if=" permission_check(inner_row.permission)" :key="inner_row.id">
+                                        <div>
+                                            <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
+                                                <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
+                                                <i v-if="inner_row.icon_type=='fontawesome'" :class="inner_row.icon"></i>
+                                                <span v-html="inner_row.label"></span>
+                                            </router-link>
+                                            <a v-else class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
+                                                <i :data-feather="inner_row.icon"></i>
+                                                <span v-html="inner_row.label"></span>
+                                            </a>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </li>
+                    </template>
                 </ul>
             </div>
         </div>
@@ -297,19 +301,21 @@ export default{
     data:()=>{
         return {
             list:{
-                nav_menu:[
+                nav_menu: [
                     {
                         id:'dashboard',
                         label:'Dashboard',
                         icon: 'home',
                         url: '/dashboard',
                         expand: false,
-                        children: null
+                        children: null,
+                        permission: 'permitted',
                     }, {
                         id:'agency',
                         label:'Manage Agent',
                         icon:'users',
                         url: '/agency-list',
+                        permission: 'agent_management',
                         // expand:false,
                         // children:[
                         //     {
@@ -335,12 +341,14 @@ export default{
                         icon:'users',
                         url:null,
                         expand:false,
+                        permission: 'gateway',
                         children:[
                             {
                                 id:'all_lists',
                                 label:'All Lists',
                                 url:'/gateway/all-application',
-                                icon:'file-text'
+                                icon:'file-text',
+                                permission: 'all_lists',
                             },/* {
                                 id:'missed_deadline',
                                 label:'Missed Deadline',
@@ -360,20 +368,23 @@ export default{
                                 id:'dispute_list',
                                 label:'Dispute List',
                                 url:'/gateway/dispute-list',
-                                icon:'file-text'
+                                icon:'file-text',
+                                permission: 'dispute_list',
                             },{
                                 id: 'as_list_req',
                                 label: 'Communications',
                                 url:'/gateway/communications',
                                 icon_type: 'fontawesome',
-                                icon: 'fa fa-comments-o'
+                                icon: 'fa fa-comments-o',
+                                permission: 'communications',
                             },
                             {
                                 id: 'task_list',
                                 label: 'Task List',
                                 url:'/gateway/task-list',
                                 icon_type: 'fontawesome',
-                                icon: 'fa fa-check-square-o'
+                                icon: 'fa fa-check-square-o',
+                                permission: 'task_list',
                             }
                         ]
                     },{
@@ -382,7 +393,8 @@ export default{
                         icon:'file-text',
                         url:null,
                         expand:false,
-                        children: null
+                        children: null,
+                        permission: 'invoices',
                     }/* ,{
                         id:'communication',
                         label:'Communication',
@@ -396,25 +408,29 @@ export default{
                         icon:'settings',
                         url:null,
                         expand:false,
+                        permission: 'settings',
                         children:[
                             {
                                 id:'profile',
                                 label:'University Profile',
                                 url:'/settings/university-profile',
-                                icon:'user'
+                                icon:'user',
+                                permission: 'university_profile',
                             },
                             {
                                 id:'email_settings',
                                 label:'Email Settings',
                                 icon:'mail',
-                                url:'/settings/email-settings'
+                                url:'/settings/email-settings',
+                                permission: 'email_settings',
                             },
                             {
                                 id:'marketing_suite_list',
                                 label:'Marketing Suite',
                                 icon_type: 'fontawesome',
                                 icon:'fa fa-briefcase',
-                                url:'/settings/marketing-suite-list'
+                                url:'/settings/marketing-suite-list',
+                                permission: 'marketing_suite',
                             },
                             // {
                             //     id:'marketing_suite',
@@ -427,7 +443,8 @@ export default{
                                 id:'intake',
                                 label:'Intake',
                                 icon:'linkedin',
-                                url:'/settings/intake'
+                                url:'/settings/intake',
+                                permission: 'intake',
                             }/* ,{
                                 id:'currency',
                                 label:'Currency',
@@ -437,48 +454,56 @@ export default{
                                 id:'commissions',
                                 label:'Commissions',
                                 icon:'percent',
-                                url:'/settings/commissions'
+                                url:'/settings/commissions',
+                                permission: 'commission_structure',
                             },
                             {
                                 id:'region_list',
                                 label:'Region List',
                                 icon:'map-pin',
-                                url:'/settings/region-list'
+                                url:'/settings/region-list',
+                                permission: 'region_list',
                             },
                             {
                                 id:'territory_list',
                                 label:'Territory List',
                                 icon:'map-pin',
-                                url:'/settings/territory-list'
+                                url:'/settings/territory-list',
+                                permission: 'territory_list',
                             },
                             {
                                 id:'course_level',
                                 label:'Course Level List',
                                 icon:'tag',
-                                url:'/settings/course-level'
+                                url:'/settings/course-level',
+                                permission: 'course_level',
                             },
                             {
                                 id: 'agent_account_managers',
                                 label: 'Account Managers',
                                 icon: 'users',
-                                url:'/settings/agent-account-managers'
+                                url:'/settings/agent-account-managers',
+                                permission: 'account_managers',
                             },
                             {
                                 id: 'permits',
                                 label: 'Permission List',
                                 icon: 'key',
-                                url:'/settings/permits'
+                                url:'/settings/permits',
+                                permission: 'permission_list',
                             }, {
                                 id: 'role_permissions',
                                 label: 'Role Permissions',
                                 icon: 'lock',
-                                url:'/settings/role-permissions'
+                                url:'/settings/role-permissions',
+                                permission: 'role_permissions',
                             }, {
                                 id: 'user_role',
                                 label: 'Users',
                                 icon_type: 'fontawesome',
                                 icon: 'fa fa-users',
-                                url:'/settings/users'
+                                url:'/settings/users',
+                                permission: 'user_management',
                             },
                             // {
                             //     id: 'role_permit',
@@ -629,6 +654,9 @@ export default{
         },
         store_uni: function(){
             return this.$store.state.site.university;
+        },
+        store_permissions: function () {
+            return this.$store.state.site.auth_user.user_permissions
         }
     },
     mounted: function(){
@@ -636,12 +664,16 @@ export default{
         var jq=this.jq();
         jq('body').removeClass('blank-page');
         feather.replace();
+        // this.list.nav_menu = this.nav_static_menu
         
     },
     created: function(){
         this.setup_urls();
         this.check_uni_auth();
         this.get_bell_notifications();
+    },
+    updated: function () {
+        feather.replace();
     }
 }
 </script>
