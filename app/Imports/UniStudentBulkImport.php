@@ -1,0 +1,128 @@
+<?php
+
+namespace App\Imports;
+
+use App\Models\BulkAgentStudent;
+use Maatwebsite\Excel\Concerns\ToModel;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
+use Maatwebsite\Excel\Concerns\WithBatchInserts;
+use Maatwebsite\Excel\Concerns\SkipsOnError;
+use Maatwebsite\Excel\Concerns\SkipsErrors;
+use Maatwebsite\Excel\Concerns\Importable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use Maatwebsite\Excel\Concerns\WithValidation;
+use Maatwebsite\Excel\Concerns\SkipsOnFailure;
+use Maatwebsite\Excel\Validators\Failure;
+
+use Carbon\Carbon;
+use App\Models\UniversityIntake;
+
+class UniStudentBulkImport
+implements
+ToModel, WithChunkReading, WithBatchInserts,
+SkipsOnError, ShouldQueue, WithHeadingRow,
+WithValidation, SkipsOnFailure{
+
+  use SkipsErrors, Importable;
+
+  protected
+  $intakes,
+  $agents,
+  $now,
+  $args;
+
+  public function __construct(
+    $intakes, $agents, Array $args
+  ){
+
+    $this->intakes=$intakes;
+    $this->agents=$agents;
+    $this->args=(Object) $args;
+    $this->now=Carbon::now()->toDateTimeString();
+
+  }
+
+  public function model(array $row){
+
+    //info($row);
+
+    $agent=$this->agents->firstWhere(
+      'agent_code', $row['agent_ref_no']
+    );
+
+    if(empty($agent)){
+      return NULL;
+    }
+
+    $row_intake=NULL;
+
+    foreach($this->intakes as $intake){
+
+      $intake_month=Carbon::parse($intake->intake_month);
+
+      if(
+        $intake_month->year==$row['start_year'] &&
+        $intake_month->month==$row['start_month']
+      ){
+        $row_intake=$intake;
+        break;
+      }
+
+    }
+
+    if(empty($row_intake)){
+      $intake_id=NULL;
+      $start_date=NULL;
+    }else{
+      $intake_id=$row_intake->id;
+      $start_date=$row_intake->intake_month;
+    }
+
+    /* $intake_month=Carbon::createFromFormat(
+      'Y-m-d',
+      $row['intake_year'].'-'.$row['intake_month'].'-01'
+    )->toDateTimeString(); */
+
+    return new BulkAgentStudent([
+      'agent_ref_no'=>$row['agent_ref_no'],
+      'first_name'=>$row['first_name'],
+      'last_name'=>$row['last_name'],
+      'start_date'=>$start_date,
+      'uni_ref_no'=>$row['uni_ref_no'],
+      'intake_id'=>$intake_id,
+      'uni_id'=>$this->args->user->institute_id,
+      'agent_company_id'=>$agent->id,
+      'added_by'=>$this->args->user->id,
+      'created_at'=>$this->now,
+      'import_log_id'=>$this->args->bi_log->id
+    ]);
+
+  }
+
+  public function batchSize():int{
+    return 500;
+  }
+
+  public function chunkSize():int{
+    return 500;
+  }
+
+  public function rules(): array{
+
+    return [
+      'agent_ref_no'=>['required'],
+      'first_name'=>['required'],
+      'last_name'=>['required'],
+      'start_month'=>['required'],
+      'start_year'=>['required'],
+      'uni_ref_no'=>['required']
+    ];
+
+  }
+
+  public function onFailure(Failure ...$failures){
+    
+  }
+
+}

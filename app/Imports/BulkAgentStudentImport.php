@@ -40,7 +40,6 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
                     'agent_ref_no' => $row['agent_ref_no'],
                     'first_name' => $row['first_name'],
                     'last_name' => $row['last_name'],
-                    'last_name' => $row['last_name'],
                     'start_date' => NULL,
                     'uni_ref_no' => $row['uni_ref_no'],
                     'intake_id' => NULL,
@@ -54,7 +53,6 @@ class BulkAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, W
             $insertArray = [
                 'agent_ref_no' => $row['agent_ref_no'],
                 'first_name' => $row['first_name'],
-                'last_name' => $row['last_name'],
                 'last_name' => $row['last_name'],
                 'start_date' => $intake->start_date,
                 'uni_ref_no' => $row['uni_ref_no'],

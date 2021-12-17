@@ -4450,7 +4450,7 @@ class AjaxController extends Controller{
                 return response(['msg'=>'Form submission failed!, try again later.'], 403);
             }
 
-        } else if ($name == "bulk_agent_student_file_upload") {
+    } else if ($name == "bulk_agent_student_file_upload") {
 
 			$validator = Validator::make($req->all(), [
 				'file' => 'required|mimes:xlsx',
@@ -7377,6 +7377,69 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Agent remarks added successfully!.');
+
+		}elseif($name=="uni_student_bulk_import"){
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+				'intake_id'=>'required|exists:uni_intakes,id'
+			]);
+
+			if($validator->fails()){
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$intake=model('UniversityIntake')::find($req->intake_id);
+
+			$bi_log=model('BatchImportLog')::create([
+				'uni_id'=>$auth_uni->id,
+				'model'=>'App\Models\AgentStudent'
+			]);
+
+			$agent_ids=model('UniAgentCompany')::where([
+				'uni_id'=>$auth_uni->id
+			])->pluck('agent_company_id');
+
+			$agents=model('AgentCompany')::whereIn(
+				'id', $agent_ids->unique()
+			)->select('id', 'agent_code')->get();
+
+			$intakes=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->select(
+				'id', 'intake_month'
+			)->get();
+
+			$bulk_import=new \App\Imports\UniStudentBulkImport($intakes, $agents,	[
+				'intake'=>$intake,
+				'user'=>$auth_user,
+				'bi_log'=>$bi_log
+			]);
+
+			$import_result=$bulk_import->queue($req->file);
+
+			$status=get_status('uploaded_bulk_student');
+
+			$intake->update([
+				'bulk_verification_status_id'=>$status->id,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now(),
+			]);
+
+			$ba_student=new \App\Models\BulkAgentStudent;
+
+			act_log([
+				'code'=>'bulk_student_addition',
+				'model'=>$ba_student,
+				'action'=>'Add',
+				'subject'=>'Imported Bulk agent student added successfully!.',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Imported bulk agent student\'s list.', 200, [
+				'import_result'=>TRUE
+			]);
 
 		}
 
