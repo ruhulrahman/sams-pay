@@ -31,9 +31,9 @@
         <div class="card agency-list-card">
             <div class="card-body p-0">
                 <div class="row p-2">
-                    <div class="col-md-8">
+                    <div class="col-md-3">
                     </div>
-                    <div class="col-md-4 text-right" v-show="inDeadline">
+                    <div class="col-md-9 text-right" v-show="inDeadline">
 
                         <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
                             <b-dropdown-item download :href="info.download_url">
@@ -42,7 +42,7 @@
                         </b-dropdown>                        
 
                         <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
-                            Add Students To Intake
+                            Add All Students To Intake
                         </button>
 
                         <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
