@@ -183,7 +183,7 @@
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
                                 <th width="10%" class="text-right px-1">Tuition Fees</th>  
-                                <th width="5%" class="text-right px-1">Commission</th>
+                                <!-- <th width="5%" class="text-right px-1">Commission</th> -->
                                 <th width="10%" class="text-center px-1">Start Date</th>
                                 <th class="text-center"  style="width:7%;">Status</th>
                                 <th style="width:10%;">Actions</th>
@@ -244,10 +244,10 @@
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
                                 </td>
-                                <td class="px-1">
+                                <!-- <td class="px-1">
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
-                                </td>
+                                </td> -->
                                 <td class="text-center px-1">
                                     <span v-html="dMonth(item.start_date)"></span>
                                 </td>
@@ -257,7 +257,6 @@
                                     <small v-if="cn(item, 'intake.intake_month', null)" class="d-block text-muted" v-html="dMonth(item.intake.intake_month)"></small>
                                 </td>
                                 <td>
-
                                     <div v-if="item.submission_status.code != 'as_submission_submitted'">
                                         <button type="button" class="btn btn-outline-primary btn-sm" v-tooltip="'Edit'" @click="editData(item)" v-if="item.submission_status.color !== 'success'" style="margin-right: 5px"><edit-icon size="1.5x" class="custom-class"></edit-icon></button>
 
