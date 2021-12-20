@@ -67,19 +67,25 @@
                                             </div>
                                             <div class="card-body wait_me_insert_form">
                                                 <div class="form-row">
-                                                    <div class="col-3">
+                                                    <div class="col-2">
                                                         <div class="form-group">
                                                             <label for="sender_name">Sender Name <span class="text-danger"></span></label>
                                                             <input disabled type="text" :value="cn(auth_user, 'university.notification_email_name', 'Name')" class="form-control" id="sender_name">
                                                         </div>
                                                     </div>
-                                                    <div class="col-3">
+                                                    <div class="col-2">
                                                         <div class="form-group">
                                                             <label for="sender_email">Sender Email <span class="text-danger"></span></label>
                                                             <input disabled type="text" :value="cn(auth_user, 'university.notification_email_address', 'Email')" class="form-control" id="sender_email" placeholder="Enter sender_email">
                                                         </div>
                                                     </div>
-                                                    <div class="col-6">
+                                                    <div class="col-4">
+                                                        <div class="form-group">
+                                                            <label for="campaign_name">Campaign Name <span class="text-danger">*</span></label>
+                                                            <input type="text" v-model="form.suite_email.campaign_name" class="form-control" id="campaign_name" placeholder="Enter campaign name">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-4">
                                                         <div class="form-group">
                                                             <label for="subject">Subject <span class="text-danger">*</span></label>
                                                             <input type="text" v-model="form.suite_email.subject" class="form-control" id="subject" placeholder="Enter subject">
@@ -352,6 +358,7 @@ export default{
             form: {
                 selectAll: false,
                 suite_email: {
+                    campaign_name: '',
                     subject: '',
                     intake_id: null,
                     region_ids: null,
@@ -762,6 +769,8 @@ export default{
                 ref.wait_me('.wait_me_form');
                 const suite_email = {
                     id: this.form.suite_email.id,
+                    campaign_name: this.form.suite_email.campaign_name,
+                    recipients_status: this.form.suite_email.recipients_status,
                     subject: this.form.suite_email.subject,
                     region_ids: this.form.suite_email.region_ids,
                     country_ids: this.form.suite_email.country_ids,

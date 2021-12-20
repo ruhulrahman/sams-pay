@@ -3807,10 +3807,19 @@ class AjaxController extends Controller{
 				return res_msg('Invitation email setting is missing.', 403);
 			}
 
-			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni);
+			$marketingSuiteEmail= model('MarketingSuiteEmail')::with(
+				'email_sectoins',
+			)->where([
+				'uni_id' => $uni->id,
+				'email_code' => 'agent_invitation',
+			])->first();
+
+			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni, $auth_user);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject= $auth_uni->short_name." Agent Signup Invitation";
+			info($marketingSuiteEmail);
+			// $subject= $auth_uni->short_name." Agent Signup Invitation";
+			$subject= !empty($marketingSuiteEmail) ? $auth_uni->short_name. " " .$marketingSuiteEmail->subject : " Agent Signup Invitation";
 			$date_time=now()->toDateTimeString();
 	  
 			$test_email=env(
@@ -7004,9 +7013,11 @@ class AjaxController extends Controller{
 		} else if($name=="draft_marketing_suite_data"){
 
 			$validator = Validator::make($req->all(), [
+				'campaign_name' => 'required',
 				'subject' => 'required',
 				'agent_company_ids' => 'required',
 			], [
+				'campaign_name.required'=>'Please fill the campaign name filed.',
 				'subject.required'=>'Please fill the Subject filed.',
 				'agent_company_ids.required'=>'Please select Recipients.',
 			]);
@@ -7020,6 +7031,7 @@ class AjaxController extends Controller{
 			// $uni_agent_status_active = get_status('uni_agent_status_approved');
 
 			$msEmail = model('MarketingSuiteEmail')::create([
+				'campaign_name' => $req->campaign_name,
 				'subject' => $req->subject,
 				'uni_id' => $auth_uni->id,
 				'recipients_status' => $req->recipients_status,
@@ -7136,9 +7148,11 @@ class AjaxController extends Controller{
 		} else if($name=="update_marketing_suite_data"){
 
 			$validator = Validator::make($req->all(), [
+				'campaign_name' => 'required',
 				'subject' => 'required',
 				'agent_company_ids' => 'required',
 			], [
+				'campaign_name.required'=>'Please fill the campaign name filed.',
 				'subject.required'=>'Please fill the Subject filed.',
 				'agent_company_ids.required'=>'Please select Agent Compnay.',
 			]);
@@ -7152,6 +7166,7 @@ class AjaxController extends Controller{
 			$msEmail = model('MarketingSuiteEmail')::find($req->id);
 
 			$msEmail->update([
+				'campaign_name' => $req->campaign_name,
 				'subject' => $req->subject,
 				'uni_id' => $auth_uni->id,
 				'recipients_status' => $req->recipients_status,
