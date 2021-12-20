@@ -3817,8 +3817,8 @@ class AjaxController extends Controller{
 
 			$mail_from='newsletter@samsglobal.co.uk';
 			info($marketingSuiteEmail);
-			// $subject= $auth_uni->short_name." Agent Signup Invitation";
-			$subject= !empty($marketingSuiteEmail) ? $auth_uni->short_name. " " .$marketingSuiteEmail->subject : " Agent Signup Invitation";
+			$subject= $auth_uni->short_name." Agent Signup Invitation";
+			// $subject= !empty($marketingSuiteEmail) ? $auth_uni->short_name. " " .$marketingSuiteEmail->subject : " Agent Signup Invitation";
 			$date_time=now()->toDateTimeString();
 	  
 			$test_email=env(
