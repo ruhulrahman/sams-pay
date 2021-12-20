@@ -495,6 +495,8 @@ export default{
                 this.importedList[objIndex].duplicate_uni_ref_no = res.data.duplicate_uni_ref_no
                 this.importedList[objIndex].match_agent_banner_code = res.data.match_agent_banner_code
                 this.importedList[objIndex].agent_company_name = res.data.agent_company_name
+                this.importedList[objIndex].nationality = res.data.nationality
+                this.importedList[objIndex].course_level = res.data.course_level
 
                 this.show_modal_form = !this.show_modal_form;
                 Swal.fire({
@@ -516,6 +518,12 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
+
+            const countryCheck = data.filter(item => item.country_id == null)
+            if (countryCheck.length) {
+                ref.alert('Student nationality cannot be empty', 'error')
+                return;
+            }
             
             const duplicate_uni_ref_no = data.find(item => item.duplicate_uni_ref_no == 1)
             const match_agent_banner_code = data.find(item => item.match_agent_banner_code == 0)

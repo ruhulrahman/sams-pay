@@ -567,4 +567,22 @@ export default{
     height: auto;
     overflow: auto;
 }
+.b-avatar {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    font-size: inherit !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    max-width: 100% !important;
+    max-height: auto !important;
+    text-align: center !important;
+    overflow: visible !important;
+    position: relative !important;
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+}
 </style>

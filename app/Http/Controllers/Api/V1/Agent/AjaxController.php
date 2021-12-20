@@ -90,7 +90,7 @@ class AjaxController extends Controller
 
 			$query=model('AgentStudent')::with('country','course_level', 'submission_status', 'intake')
 										->where('agent_company_id', $agent_company->id)
-										->where('intake_id', $req->intake_id)
+										// ->whereNull('intake_id')
 										->orderBy('id', 'desc');
 
 			// if ($req->intake_id) {
@@ -422,9 +422,19 @@ class AjaxController extends Controller
 				'agent_company_id' => $agent_company->id,
 			])->exists();
 
+			$country = model('Country')::where(
+				'id', $req->country_id
+			)->first();
+
+			$level = model('CourseLevel')::where(
+				'id', $req->course_level_id
+			)->first();
+
 			return res_msg('Agent student duplicate check!', 201, [
 				'success' => true,
-				'duplicate' =>$as_exists?1:0
+				'duplicate' => $as_exists ? 1 : 0,
+				'nationality' => $country->citizenship,
+				'course_level' => $level->name,
 			]);
 
 		}elseif($name=="mulitiple_student_inport_init_data"){

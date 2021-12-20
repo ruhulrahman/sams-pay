@@ -41,17 +41,17 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
             'dob' => $now->parse($row['dob'])->toDateTimeString(),
-            'country_id' => $country->id,
+            'country_id' => $country ? $country->id : NULL,
             'subject' => $row['subject'],
             'course_level' => $row['course_level'],
             'tuition_fee' => $row['tuition_fee'],
-            'course_level_id' => $course_level->id,
+            'course_level_id' => $course_level ? $course_level->id : NULL,
             'intake_month' => $row['intake_month'],
             'intake_year' => $row['intake_year'],
             'funding_source' => $row['funding_source'],
-            'intake_id' =>NULL,
-            'country_name' => $country->name,
-            'nationality' => $country->citizenship,
+            'intake_id' => NULL,
+            'country_name' => $country ? $country->name : NULL,
+            'nationality' => $country ? $country->citizenship : NULL,
         ];
 
         array_push($this->imported_list, $insertArray);

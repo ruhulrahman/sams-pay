@@ -41,7 +41,7 @@
                             </b-dropdown-item>
                         </b-dropdown>                        
 
-                        <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                        <button v-if="studentNotAddIntakeCheck(studentList)" @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Add All Students To Intake
                         </button>
 
@@ -438,6 +438,20 @@ export default{
         feather.replace();
     },
     methods:{
+        studentNotAddIntakeCheck (studentList) {
+            console.log('studentList', studentList)
+            if (studentList) {
+                const withoutIntakeStudents = studentList.filter(item => item.intake_id == null)
+                if (withoutIntakeStudents.length) {
+                    return true
+                } else {
+                    return false
+                }
+            } else {
+                return false
+            }
+             
+        },
         init_data: async function(){
 
             var ref=this;

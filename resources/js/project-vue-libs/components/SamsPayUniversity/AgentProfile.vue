@@ -416,12 +416,12 @@
                                     <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
                                 </div>
                             </div>
-                            <div class="col-12">
+                            <!-- <div class="col-12">
                                 <div class="form-group">
                                     <label for="edit_email">Email <span class="text-danger">*</span></label>
                                     <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="country_id">Country</label>
