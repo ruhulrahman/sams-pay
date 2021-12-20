@@ -491,31 +491,36 @@ export default{
             this.flag.show_agent_form=!this.flag.show_agent_form;
         },
         addToIntakeAllStudent: function(){
-            const swalWithBootstrapButtons = Swal.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
-                },
-                buttonsStyling: false
-            })
+            // const swalWithBootstrapButtons = Swal.mixin({
+            //     customClass: {
+            //         confirmButton: 'btn btn-success',
+            //         cancelButton: 'btn btn-danger ml-2'
+            //     },
+            //     buttonsStyling: false
+            // })
 
-            swalWithBootstrapButtons.fire({
-                title: 'Add To Intake',
-                html: "Are you sure do you want to add to intake all students?",
-                icon: 'info',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    // this.addToIntakeAllStudentConfirm()
-                    const item = {
+            // swalWithBootstrapButtons.fire({
+            //     title: 'Add To Intake',
+            //     html: "Are you sure do you want to add to intake all students?",
+            //     icon: 'info',
+            //     showCancelButton: true,
+            //     confirmButtonText: 'Yes',
+            //     cancelButtonText: 'No',
+            //     reverseButtons: true
+            // }).then((result) => {
+            //     if (result.isConfirmed) {
+            //         // this.addToIntakeAllStudentConfirm()
+            //         const item = {
+            //             id: 'all'
+            //         }
+            //         this.addToIntake(item)
+            //     }
+            // })
+
+            const item = {
                         id: 'all'
                     }
-                    this.addToIntake(item)
-                }
-            })
+            this.addToIntake(item)
         },
         addToIntakeAllStudentConfirm: async function(){
 
