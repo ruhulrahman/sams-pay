@@ -250,7 +250,7 @@
                                     <span v-html="dMonth(item.start_date)"></span>
                                 </td>
                                 <td class="text-center">
-                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
+                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small><br>
                                     <span v-if="cn(item, 'intake.intake_month', null)" class="text-secondary" v-html="dMonth(item.intake.intake_month)"></span>
                                 </td>
                                 <td>
