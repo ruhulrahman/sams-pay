@@ -1984,6 +1984,12 @@ class AjaxController extends Controller
 			$agentStudentCurrentStatus = model('Status')::where('code', 'as_submission_pending')->first();
 			$agentStudentSubmissionStatus = model('Status')::where('code', 'as_submission_submitted')->first();
 
+			$intake=model('UniversityIntake')::find($req->intake_id);
+
+			if(empty($intake)){
+				return res_msg('Found not intake against given request.', 422);
+			}
+
 			DB::beginTransaction();
 
 			try {
@@ -2013,6 +2019,19 @@ class AjaxController extends Controller
 					'updated_at' => $carbon->now(),
 					'list_id'=>$as_list->id
 				]);
+
+				$uni_users=model('User')::where([
+					'active'=>1,
+					'user_type'=>'university',
+					'institute_id'=>$intake->uni_id
+				])->get();
+	
+				\Notification::send(
+					$uni_users,
+					new \App\Notifications\AgentIntakeStudentSubmitted(
+						$as_list, $auth_user->name
+					)
+				);
 
 				DB::commit();
 				// all good
