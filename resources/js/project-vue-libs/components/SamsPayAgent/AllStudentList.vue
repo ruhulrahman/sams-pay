@@ -41,9 +41,9 @@
                             </b-dropdown-item>
                         </b-dropdown>                        
 
-                        <!-- <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                        <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Add Students To Intake
-                        </button> -->
+                        </button>
 
                         <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
                             <i data-feather="plus-square"></i>
@@ -510,7 +510,11 @@ export default{
                 reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.addToIntakeAllStudentConfirm()
+                    // this.addToIntakeAllStudentConfirm()
+                    const item = {
+                        id: 'all'
+                    }
+                    this.addToIntake(item)
                 }
             })
         },

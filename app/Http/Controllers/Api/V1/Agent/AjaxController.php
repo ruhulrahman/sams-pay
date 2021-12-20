@@ -2181,14 +2181,30 @@ class AjaxController extends Controller
 			]);
 
 			if($v->error) return $v->msg;
-			
-			$AgentStudent = model('AgentStudent')::find($req->id);
-			$AgentStudent->update([
-				'intake_id'=>$req->intake_id,
-				'added_to_intake_at' => $carbon->now()
-			]);
 
-			return res_msg('Student added to intake successfully!');
+			if ($req->id == 'all') {
+				$query=model('AgentStudent')::with('country','course_level', 'submission_status', 'intake')
+				->where('agent_company_id', $agent_company->id)
+				->get();
+
+				$AgentStudent = model('AgentStudent')::find($req->id);
+				$AgentStudent->update([
+					'intake_id'=>$req->intake_id,
+					'added_to_intake_at' => $carbon->now()
+				]);
+	
+				return res_msg('Student added to intake successfully!');
+			} else {
+				$AgentStudent = model('AgentStudent')::find($req->id);
+				$AgentStudent->update([
+					'intake_id'=>$req->intake_id,
+					'added_to_intake_at' => $carbon->now()
+				]);
+	
+				return res_msg('Student added to intake successfully!');
+			}
+			
+			
 
 		} else if ($name == "delete_from_intake_agent_student") {
 			
