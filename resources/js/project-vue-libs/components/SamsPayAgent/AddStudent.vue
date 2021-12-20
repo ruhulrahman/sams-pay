@@ -85,7 +85,7 @@
                         <form class="form">
                             <div class="row">
                                 <div class="gridtable">
-                                    <table class="table table-striped table-bordered"  id="dynamicTable">
+                                    <table class="table table-hover"  id="dynamicTable">
                                         <thead class="bg-primary">
                                             <tr>
                                                 <th width="6%">Uni Ref</th>

@@ -485,7 +485,31 @@ export default{
             }
 
         },
-        intake_email: async function(item){
+        intake_email: function (item) {
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Send Email!',
+                html: `Are you sure to send email on intake <b>${item.name}</b> to all active agents?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.intake_email_confirm(item)
+                }
+            })
+        },
+        intake_email_confirm: async function(item){
 
             var ref=this;
             var jq=ref.jq();

@@ -154,7 +154,7 @@
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>                                              
 
-                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                    <button @click="deleteData(item, index)" v-if="item.deletable" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
 

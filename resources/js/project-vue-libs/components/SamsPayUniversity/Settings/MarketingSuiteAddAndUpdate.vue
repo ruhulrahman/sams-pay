@@ -94,7 +94,14 @@
                                                     <div class="col-3">
                                                         <div class="form-group">
                                                             <label for="country_ids">Country <span class="text-danger"></span></label>
-                                                            <treeselect multiple v-model="form.suite_email.country_ids" :options="countryTreeSelectList" placeholder="Select country" id="region_ids" autocomplete="off"/>
+                                                            <treeselect multiple v-model="form.suite_email.country_ids" :options="countryTreeSelectList" placeholder="Select country" id="country_ids" autocomplete="off"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <div class="form-group">
+                                                            <label for="recipients_status">Recipients Status <span class="text-danger"></span></label>
+                                                            <treeselect v-model="form.suite_email.recipients_status" :options="treeselectStatusList" placeholder="Select Recipients Status" id="recipients_status" autocomplete="off"/>
+                                                            <p class="text-warning text-justify">{{ activeMsg }}</p>
                                                         </div>
                                                     </div>
                                                     <div class="col-3">
@@ -349,6 +356,7 @@ export default{
                     intake_id: null,
                     region_ids: null,
                     country_ids: null,
+                    recipients_status: null,
                     agent_company_ids: null,
                 },
                 suite_email_sections: [{
@@ -391,6 +399,9 @@ export default{
             regionCountryList: [],
             countryList: [],
             agentCompanyList: [],
+            statusList: [],
+            treeselectStatusList: [],
+            activeMsg: ''
         };
     },
     computed: {
@@ -417,7 +428,14 @@ export default{
             }
         },
         agentCompanyTreeSelectList: function () {
-            if (this.form.suite_email.country_ids && this.form.suite_email.country_ids.length != 0) {
+            if (this.form.suite_email.country_ids && this.form.suite_email.country_ids.length != 0 && this.form.suite_email.recipients_status) {
+                const agentListFilterByCountry = this.agentCompanyList.filter(item => {
+                    return this.form.suite_email.country_ids.includes(item.country_id)
+                })
+                return agentListFilterByCountry.filter(item => item.uni_status_id == this.form.suite_email.recipients_status)
+            } else if (this.form.suite_email.recipients_status) {
+                return this.agentCompanyList.filter(item => item.uni_status_id == this.form.suite_email.recipients_status)
+            } else if (this.form.suite_email.country_ids && this.form.suite_email.country_ids.length != 0) {
                 return this.agentCompanyList.filter(item => {
                     return this.form.suite_email.country_ids.includes(item.country_id)
                 })
@@ -441,6 +459,15 @@ export default{
         this.getAuthUserDataData()
     },
     watch: {
+        // 'form.suite_email.recipients_status': function(status_id) {
+        //     if (status_id) {
+        //         if (status_id == 2) {
+        //             this.activeMsg = 'If you select recipients status as active then your email suite will not be able to deletable and set as university default email template'
+        //         } else {
+        //             this.activeMsg = ''
+        //         }
+        //     }
+        // }
     },
     methods:{
         setActive: function (menuItem) {
@@ -607,6 +634,7 @@ export default{
                         id: item.agent_company ? item.agent_company.id : null,
                         label: item.agent_company ? item.agent_company.name : null,
                         country_id: item.agent_company ? item.agent_company.country_id : null,
+                        uni_status_id: item.agent_company ? item.agent_company.uni_status_id : null,
                     }
                 })
             } catch (err) {
@@ -752,12 +780,35 @@ export default{
                 ref.wait_me('.wait_me_form', 'hide');
             }
         },
+        getStatusList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = { group_code: 'uni_agent_statuses' }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                this.statusList = res.data.statuses.map(item => {
+                    return Object.assign({}, item, JSON.parse(item.data))
+                })
+
+                this.treeselectStatusList = res.data.statuses.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     mounted: function(){
         feather.replace();
         this.getRegionList();
         this.getCountryList();
         this.getRecipientList();
+        this.getStatusList();
     }
 }
 </script>

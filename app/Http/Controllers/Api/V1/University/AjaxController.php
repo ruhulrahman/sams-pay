@@ -2798,7 +2798,7 @@ class AjaxController extends Controller{
 				'email_sectoins',
 				'created_by',
 				'created_by.university',
-			)->orderBy('id', 'desc');
+			)->where('uni_id', $auth_uni->id)->orderBy('id', 'desc');
 
 			$marketingSuiteEmailList = $query->paginate($default_per_page);
 
@@ -5060,6 +5060,7 @@ class AjaxController extends Controller{
 			if(empty($uni)){
 				return response(['msg' => 'Found no associated university.'], 403);
 			}
+			
 			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info);
 
 			$mail_from='newsletter@samsglobal.co.uk';
@@ -6691,7 +6692,7 @@ class AjaxController extends Controller{
 
 				foreach($task_users as $user){
 	
-					$mail_view = new \App\Mail\University\TaskEmail($as_list, $req->status, $status_msg);
+					$mail_view = new \App\Mail\University\TaskEmail($as_list, $req->status, $status_msg, $auth_user);
 		
 					$html_body = $mail_view->with([
 						'mail_to'=>$user->email
@@ -7016,8 +7017,14 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			// $uni_agent_status_active = get_status('uni_agent_status_approved');
+
 			$msEmail = model('MarketingSuiteEmail')::create([
 				'subject' => $req->subject,
+				'uni_id' => $auth_uni->id,
+				'recipients_status' => $req->recipients_status,
+				// 'email_code' => $uni_agent_status_active->id == $req->recipients_status ? 'agent_invitation' : NULL,
+				// 'deletable' => $uni_agent_status_active->id == $req->recipients_status ? 0 : 1,
 				'total_receiver' => $req->total_receiver,
 				'filter_query' => json_encode([
 					'region_ids' => collect($req->region_ids)->map(function($v) {
@@ -7146,6 +7153,8 @@ class AjaxController extends Controller{
 
 			$msEmail->update([
 				'subject' => $req->subject,
+				'uni_id' => $auth_uni->id,
+				'recipients_status' => $req->recipients_status,
 				'total_receiver' => $req->total_receiver,
 				'filter_query' => json_encode([
 					'region_ids' => collect($req->region_ids)->map(function($v) {
@@ -7182,15 +7191,21 @@ class AjaxController extends Controller{
 
 		} else if($name=="delete_marketing_suite_data"){			
 
-			model('MarketingSuiteEmail')::find($req->id)->delete();
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::where([
+				'id' => $req->id,
+				'deletable' => 1,
+			])->delete();
 
-			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
-			$MarketingSuiteEmailReceiver->delete();
+			if ($marketingSuiteEmail) {
+				
+				$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
+				$MarketingSuiteEmailReceiver->delete();
 
-			$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id);
-			$MarketingSuiteEmailSection->delete();
+				$MarketingSuiteEmailSection = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id);
+				$MarketingSuiteEmailSection->delete();
 
-			return res_msg('Marketing suite email deleted successfully!.');
+				return res_msg('Marketing suite email deleted successfully!.');
+			}
 
 		} else if($name=="send_mail_to_marketing_suite_receivers"){			
 
