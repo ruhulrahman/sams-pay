@@ -109,6 +109,13 @@
                                     <span v-if="attachment.note" v-html="attachment.note"></span>
                                     <span v-else v-html="attachment.original_name"></span>
                                     </a>
+                                    <span v-if="attachment_exists(row)" class="download-attachment hand text-warning" v-tooltip="'Download All'" v-on:click="download_all_attachment(row)">
+                                        <span class="fa-stack mr-25">
+                                            <i class="fa fa-circle fa-stack-2x"></i>
+                                            <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                                        </span> 
+                                        All
+                                    </span>
                                 </td>
                                 <td class="text-center">
                                     <span v-if="row.request_type" v-html="row.request_type.name" class="badge badge-pill" :class="'badge-light-'+row.request_type.parsed_data.color"></span>
@@ -916,6 +923,50 @@ export default{
             }finally{
                 ref.wait_me('.sidebar-form', 'hide');
             }
+
+        },
+        download_all_attachment: function(row){
+
+            var urls=[];
+
+            row.attachments.forEach(item=>{
+                urls.push(this.url('tmp_aws_media/'+item.file));
+            });
+
+            if(row.comments && row.comments.length){
+                row.comments.forEach(comment=>{
+                    if(comment.attachments && comment.attachments.length){
+                        comment.attachments.forEach(comment_attachment=>{
+                            urls.push(this.url('tmp_aws_media/'+comment_attachment.file));
+                        });                            
+                    }
+                });
+            }
+
+            urls.forEach((row, index)=>{
+                window.open(row, "file_"+index);
+            });
+           
+        },
+        attachment_exists: function(row){
+
+            var attachment_exists=false;
+
+            row.attachments.forEach(()=>{
+                attachment_exists=true;
+            });
+
+            if(row.comments && row.comments.length){
+                row.comments.forEach(comment=>{
+                    if(comment.attachments && comment.attachments.length){
+                        comment.attachments.forEach(()=>{
+                            attachment_exists=true;
+                        });                            
+                    }
+                });
+            }
+
+            return attachment_exists;
 
         }
     },

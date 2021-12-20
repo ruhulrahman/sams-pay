@@ -1030,7 +1030,7 @@ class AjaxController extends Controller
 				'list_id', $as_list_ids
 			)->with([
 				'agent_student_list', 'agent_student',
-				'request_type', 'added_by', 'attachments'
+				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			])->orderBy(
 	            'id', 'DESC'
 	        );

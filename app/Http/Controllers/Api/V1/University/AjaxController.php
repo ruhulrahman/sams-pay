@@ -1951,7 +1951,7 @@ class AjaxController extends Controller{
 				'uni_id'=>$auth_uni->id
 			])->with([
 				'agent_student_list', 'agent_student',
-				'request_type', 'added_by', 'attachments'
+				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			])->orderBy(
 	            'id', 'DESC'
 	        );

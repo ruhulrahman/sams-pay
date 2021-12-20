@@ -31,8 +31,14 @@ class StudentListRequest extends Notification{
 
     public function toArray($notifiable){
 
+        $uni_ref_no=cn($this->list_req, 'agent_student.uni_ref_no', NULL);
+
+        if(empty($uni_ref_no)){
+            $uni_ref_no=cn($this->list_req, 'agent_student_list.list_code', 'Communication');
+        }
+
         return [
-            'subject'=>cn($this->list_req, 'agent_student_list.list_code', 'Communication'),
+            'subject'=>$uni_ref_no,
             'model'=>get_class($this->list_req),
             'model_id'=>$this->list_req->id,
             'url'=>NULL,
