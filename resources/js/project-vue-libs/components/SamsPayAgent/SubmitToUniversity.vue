@@ -94,11 +94,14 @@
                                 <td class="text-center">-</td>
                                 <td class="text-center">
                                     <div v-if="item.as_list">
-                                        <small v-if="item.as_list.pd_status != null" v-html="' Payment Disbursed'" class="text-success"></small>
-                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status != null && item.as_list.in_status !=null && item.as_list.ir_status == null" v-html="' Invoice Received'" class="text-uclan"></small>
-                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status != null && item.as_list.in_status == null" v-html="'Waiting for Invoice'" class="text-warning"></small>
-                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status != null" v-html="'Confirmed List Sent'" class="text-success"></small>
-                                        <small v-if="item.as_list.fo_status == null" v-html="'University Processing'" class="text-uclan"></small>
+                                        <small v-if="item.as_list.io_status == null && item.as_list.fo_status == null && item.as_list.cl_status == null" v-html="'International Office '" class="text-light-dark"></small>
+                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status == null && item.as_list.cl_status == null" v-html="'Finance Office '" class="text-dark"></small>
+                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status == null" v-html="'Confirmed List '" class="text-warning"></small>
+                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status != null" v-html="'Confirmed List Sent '" class="text-success"></small>
+                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status != null && item.as_list.in_status == null" v-html="'Waiting for Invoice '" class="text-warning"></small>
+                                        <small v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status != null && item.as_list.in_status !=null && item.as_list.ir_status == null" v-html="'Invoice Received '" class="text-uclan"></small>
+                                        <small v-if="item.as_list.fo_status == null" v-html="'University Processing '" class="text-uclan"></small>
+                                        <small v-if="item.as_list.pd_status != null" v-html="'Payment Disbursed'" class="text-success"></small>
                                     </div>
                                 </td>
                                 <td class="text-center">

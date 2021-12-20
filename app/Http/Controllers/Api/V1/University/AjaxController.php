@@ -740,7 +740,6 @@ class AjaxController extends Controller{
 
 			return res_msg('Email Setting data', 200, [
 				'email_settings' => $emailSetting
-
 			]);
 		} else if ($name == "get_university_data_by_auth_user") {
 			$university = model('University')::with('added_by', 'updated_by')->where('id', $auth_user->institute_id)->first();
@@ -3818,8 +3817,8 @@ class AjaxController extends Controller{
 
 			$mail_from='newsletter@samsglobal.co.uk';
 			info($marketingSuiteEmail);
-			// $subject= $auth_uni->short_name." Agent Signup Invitation";
-			$subject= !empty($marketingSuiteEmail) ? $auth_uni->short_name. " " .$marketingSuiteEmail->subject : " Agent Signup Invitation";
+			$subject= $auth_uni->short_name." Agent Signup Invitation";
+			// $subject= !empty($marketingSuiteEmail) ? $auth_uni->short_name. " " .$marketingSuiteEmail->subject : " Agent Signup Invitation";
 			$date_time=now()->toDateTimeString();
 	  
 			$test_email=env(
@@ -4627,7 +4626,7 @@ class AjaxController extends Controller{
 
 			$validator = Validator::make($req->all(), [
 				// 'photo' => 'required|mimes:jpg,png,gif',
-				'photo' => 'required',
+				// 'photo' => 'required',
 				'body_content' => 'required',
 				// 'footer_content' => 'required',
 			]);
