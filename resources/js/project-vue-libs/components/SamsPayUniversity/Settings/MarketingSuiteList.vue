@@ -99,7 +99,8 @@
                         <thead>
                             <tr>
                                 <th width="1%">#</th>
-                                <th width="30%">Subject</th>
+                                <th width="30%">Campaign Name</th>
+                                <!-- <th width="30%">Subject</th> -->
                                 <th width="5%">Preview</th>
                                 <!-- <th>Analytics</th> -->
                                 <th width="10%" class="text-center">Recipients</th>
@@ -113,8 +114,11 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td v-html="index + 1"></td>
                                 <td>
-                                    <span v-html="item.subject"></span>
+                                    <span v-html="item.campaign_name"></span>
                                 </td>
+                                <!-- <td>
+                                    <span v-html="item.subject"></span>
+                                </td> -->
                                 <td  class="text-center">
                                     <i class="fa fa-eye text-primary" @click="showEmailTemplateSampleModal(item)" v-tooltip="'View Sample'"></i>
                                 </td>
@@ -150,7 +154,7 @@
                                         <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
                                     </button>
 
-                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                    <button @click="editData(item)" v-if="item.deletable" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>                                              
 
