@@ -56,6 +56,16 @@ class AjaxController extends Controller{
 			$region = model('Region')::find($req->id);
 			$region->delete();
 
+			$agent_ids = model('UniAgentCompany')::where([
+				'uni_id' => $auth_uni->id
+			])->pluck('agent_company_id');
+
+			model('AgentCompany')::where([
+				'region_id' => $req->id
+			])->whereIn('id', $agent_ids)->update([
+				'region_id' => NULL
+			]);
+
 			return res_msg('Region data deleted successfully');
 
 		} else if ($name == "get_regional_supervisor_list") {
@@ -92,7 +102,7 @@ class AjaxController extends Controller{
 	        /*End of Pagination insilization code*/
 
 	        $qb=$auth_uni->agent_companies()->with(
-				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region_country.region'
+				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region'
 			)->orderBy(
 	            'id', 'DESC'
 	        );
@@ -1095,6 +1105,14 @@ class AjaxController extends Controller{
 
 		} else if ($name == "agent_student_duplicate_check") {
 
+			$country = model('Country')::where(
+				'id', $req->country_id
+			)->first();
+
+			$level = model('CourseLevel')::where(
+				'id', $req->course_level_id
+			)->first();
+
 			$agentCompany = model('AgentCompany')::where(
 				'agent_code', $req->agent_banner_code
 			)->first();
@@ -1129,6 +1147,8 @@ class AjaxController extends Controller{
 				'duplicate_uni_ref_no' => $agent_student_exists?1:0,
 				'match_agent_banner_code' => $match_banner_code,
 				'agent_company_name' => $agent_company_name,
+				'nationality' => $country->citizenship,
+				'course_level' => $level->name,
 			]);
 
 		}elseif($name=="get_student_list_requests"){
@@ -3355,6 +3375,16 @@ class AjaxController extends Controller{
 				]);
 			}
 
+			$agent_ids = model('UniAgentCompany')::where([
+				'uni_id' => $auth_uni->id
+			])->pluck('agent_company_id');
+
+			model('AgentCompany')::whereIn('id', $agent_ids)
+			->whereIn('country_id', $req->country_ids)
+			->update([
+				'region_id' => $region->id
+			]);
+
 			act_log([
 				'code'=>'region',
 				'model'=>$region,
@@ -3420,6 +3450,16 @@ class AjaxController extends Controller{
 					'created_at' => $carbon->now()
 				]);
 			}
+
+			$agent_ids = model('UniAgentCompany')::where([
+				'uni_id' => $auth_uni->id
+			])->pluck('agent_company_id');
+
+			model('AgentCompany')::whereIn('id', $agent_ids)
+			->whereIn('country_id', $req->country_ids)
+			->update([
+				'region_id' => $region->id
+			]);
 
 			act_log([
 				'code'=>'region',
@@ -3512,7 +3552,7 @@ class AjaxController extends Controller{
 				'agents.*.agent_code.required' => 'Please fill the agent banner field.',
 				'agents.*.name.required' => 'Please fill the name field.',
 				'agents.*.email.required' => 'Please fill the email field.',
-				'agents.*.agreement_expiry.required' => 'Please fill the agreement expiry date.',
+				// 'agents.*.agreement_expiry.required' => 'Please fill the agreement expiry date.',
 				//'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
 				'agents.*.contact_person.required' => 'Please fill the contact person field.',
 				'agents.*.contact_number.required' => 'Please fill the contact number field.',
@@ -3539,7 +3579,11 @@ class AjaxController extends Controller{
 				//if(empty($agent_email_match)){
 					++$total_rows_save;
 					// $country = model('Country')::find($agent['country_id']);
-					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
+					$regionalCountry = model('RegionsCountry')::where([
+						'country_id' => $agent['country_id'],
+						'uni_id' => $auth_uni->id,
+					])->first();
+
 					$supervisor ='';
 					if($regionalCountry){
 						$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
@@ -3553,8 +3597,9 @@ class AjaxController extends Controller{
 
 					$agent_company = model('AgentCompany')::create([
 						'country_id' => $agent['country_id'],
-						'supervisor_id' => $supervisor ? $supervisor->id : 0,
-						'account_manager_id' => $agentAccountManager ? $agentAccountManager->id : 0,
+						'region_id' => !empty($regionalCountry) ? $regionalCountry->region_id : NULL,
+						'supervisor_id' => $supervisor ? $supervisor->id : NULL,
+						'account_manager_id' => $agentAccountManager ? $agentAccountManager->id : NULL,
 						'name' => $agent['name'],
 						'email' => $agent['email'],
 						// 'agent_mobile_country_id' => $country->calling_code,
@@ -4928,7 +4973,7 @@ class AjaxController extends Controller{
 				'country_id' => 'required',
 				'contact_person' => 'required',
 				'contact_email' => 'required',
-				'country_id' => 'required',
+				'region_id' => 'required',
 				'contact_number' => 'required',
 			]);
 
@@ -4944,6 +4989,7 @@ class AjaxController extends Controller{
 				'name' => $req->name,
 				'email' => $req->email,
 				'country_id' => $req->country_id,
+				'region_id' => $req->region_id,
 				'territory_id' => $req->territory_id,
 				// 'dob' => new Carbon($req->dob),
 				'contact_person' => $req->contact_person,

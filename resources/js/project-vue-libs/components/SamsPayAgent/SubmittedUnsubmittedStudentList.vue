@@ -221,7 +221,7 @@
                                 </td>
                                 <td class="text-center px-1">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small><br>
-                                    <span v-if="cn(item, 'intake.intake_month', null)" class="text-secondary" v-html="dMonth(item.intake.intake_month)"></span>
+                                    <!-- <span v-if="cn(item, 'intake.intake_month', null)" class="text-secondary" v-html="dMonth(item.intake.intake_month)"></span> -->
                                 </td>
                                 <td class="text-center px-1">
                                     <div v-if="item.submission_status.code != 'as_submission_submitted'">

@@ -110,12 +110,12 @@
                                             <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
                                         </div>
                                     </div>
-                                    <div class="col-12">
+                                    <!-- <div class="col-12">
                                         <div class="form-group">
                                             <label for="edit_email">Email <span class="text-danger">*</span></label>
                                             <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label for="country_id">Country</label>
@@ -149,6 +149,12 @@
                                                     :config="configs.flatpickr"
                                                     class="form-control"
                                                     placeholder="Select end date"/>
+                                        </div>
+                                    </div> -->
+                                    <!-- <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="region_id">Region</label>
+                                            <treeselect v-model="editItem.region_id" :options="regionList" placeholder="Select region" id="region_id" autocomplete="off"/>
                                         </div>
                                     </div> -->
                                     <div class="col-12">
@@ -464,9 +470,7 @@
                                     <small class="emp_post text-muted" v-html="item.contact_email" v-if="item.contact_email"></small>
                                 </td>
                                 <td class="px-1">
-                                    <div v-if="item.region_country">
-                                        <small class="d-block" v-if="item.region_country.region" v-html="item.region_country.region.title"></small>
-                                    </div>
+                                    <small class="d-block" v-if="item.region" v-html="item.region.title"></small>
                                 </td>
                                 <td class="text-center px-1">
                                     <div v-if="item.agreement_expiry" @click="editAgreementData(item)">

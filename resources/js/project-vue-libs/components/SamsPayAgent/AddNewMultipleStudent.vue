@@ -481,6 +481,8 @@ export default{
                 //this.importedList[objIndex].intake_month = intakeObj.intake_month;
 
                 this.importedList[objIndex].duplicate = res.data.duplicate
+                this.importedList[objIndex].nationality = res.data.nationality
+                this.importedList[objIndex].course_level = res.data.course_level
 
                 this.show_modal_form = !this.show_modal_form;
                 Swal.fire({
@@ -502,7 +504,15 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
-            
+
+            console.log('data', data)
+
+            const countryCheck = data.filter(item => item.country_id == null)
+            if (countryCheck.length) {
+                ref.alert('Student nationality cannot be empty', 'error')
+                return;
+            }
+
             const duplicate = data.find(item => item.duplicate == 1)
             if (duplicate != undefined) {
                 ref.alert('Please remove or edit duplicate entry before process', 'error')

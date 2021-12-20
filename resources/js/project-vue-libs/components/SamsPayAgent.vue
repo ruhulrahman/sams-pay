@@ -347,4 +347,7 @@ export default {
     background-color: rgba(0, 4, 255, 0.103);
     color: #002fff !important;
 }
+.badge-purple {
+    background-color: #7367F0;
+}
 </style>

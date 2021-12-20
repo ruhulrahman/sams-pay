@@ -41,7 +41,7 @@
                             </b-dropdown-item>
                         </b-dropdown>                        
 
-                        <button @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                        <button v-if="studentNotAddIntakeCheck(studentList)" @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Add All Students To Intake
                         </button>
 
@@ -438,6 +438,20 @@ export default{
         feather.replace();
     },
     methods:{
+        studentNotAddIntakeCheck (studentList) {
+            console.log('studentList', studentList)
+            if (studentList) {
+                const withoutIntakeStudents = studentList.filter(item => item.intake_id == null)
+                if (withoutIntakeStudents.length) {
+                    return true
+                } else {
+                    return false
+                }
+            } else {
+                return false
+            }
+             
+        },
         init_data: async function(){
 
             var ref=this;
@@ -491,31 +505,36 @@ export default{
             this.flag.show_agent_form=!this.flag.show_agent_form;
         },
         addToIntakeAllStudent: function(){
-            const swalWithBootstrapButtons = Swal.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
-                },
-                buttonsStyling: false
-            })
+            // const swalWithBootstrapButtons = Swal.mixin({
+            //     customClass: {
+            //         confirmButton: 'btn btn-success',
+            //         cancelButton: 'btn btn-danger ml-2'
+            //     },
+            //     buttonsStyling: false
+            // })
 
-            swalWithBootstrapButtons.fire({
-                title: 'Add To Intake',
-                html: "Are you sure do you want to add to intake all students?",
-                icon: 'info',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    // this.addToIntakeAllStudentConfirm()
-                    const item = {
+            // swalWithBootstrapButtons.fire({
+            //     title: 'Add To Intake',
+            //     html: "Are you sure do you want to add to intake all students?",
+            //     icon: 'info',
+            //     showCancelButton: true,
+            //     confirmButtonText: 'Yes',
+            //     cancelButtonText: 'No',
+            //     reverseButtons: true
+            // }).then((result) => {
+            //     if (result.isConfirmed) {
+            //         // this.addToIntakeAllStudentConfirm()
+            //         const item = {
+            //             id: 'all'
+            //         }
+            //         this.addToIntake(item)
+            //     }
+            // })
+
+            const item = {
                         id: 'all'
                     }
-                    this.addToIntake(item)
-                }
-            })
+            this.addToIntake(item)
         },
         addToIntakeAllStudentConfirm: async function(){
 
