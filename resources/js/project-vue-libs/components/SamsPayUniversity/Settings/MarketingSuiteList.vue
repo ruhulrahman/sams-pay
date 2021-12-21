@@ -10,7 +10,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Marketing Suite</li>
+                                <li class="breadcrumb-item active">Email Campaign</li>
                             </ol>
                         </div>
                     </div>
@@ -22,7 +22,7 @@
             <div class="card-header d-block p-1">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3 class="m-0 mt-50">All marketing campaign list</h3>
+                        <h3 class="m-0 mt-50">All email campaign list</h3>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="add_new_marketing_suite()">
@@ -150,11 +150,7 @@
                                         <i class="fa fa-paper-plane" aria-hidden="true"></i>
                                     </button>
 
-                                    <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
-                                        <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
-                                    </button>
-
-                                    <button @click="editData(item)" v-if="item.deletable" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>                                              
 
@@ -206,7 +202,7 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { EditIcon, Trash2Icon, UserCheckIcon, MailIcon} from 'vue-feather-icons'
-import { EditIcon, Trash2Icon, UserCheckIcon} from 'vue-feather-icons'
+import { EditIcon, Trash2Icon} from 'vue-feather-icons'
 import { BPagination, BModal } from 'bootstrap-vue';
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
@@ -218,7 +214,6 @@ export default{
         MainLayout,
         EditIcon,
         Trash2Icon,
-        UserCheckIcon,
         // MailIcon,
         BPagination,
         BModal
@@ -253,7 +248,7 @@ export default{
             this.$refs.receiver_list_modal.show()
         },
         showEmailTemplateSampleModal: function (item) {
-            this.emailSectionList = item.email_sectoins
+            this.emailSectionList = item.email_sections
             this.createdByItem = item.created_by
             this.$refs.email_template_sample_modal.show()
         },

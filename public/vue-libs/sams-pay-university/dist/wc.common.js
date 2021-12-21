@@ -133570,7 +133570,7 @@ var MarketingSuiteAddAndUpdatevue_type_template_id_52daf4ce_scoped_true_staticRe
                 res.data.msEmail.receivers.map(item => {
                     ref.form.suite_email.agent_company_ids.push(item.model_id)
                 })
-                this.form.suite_email_sections = res.data.msEmail.email_sectoins
+                this.form.suite_email_sections = res.data.msEmail.email_sections
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -134011,7 +134011,7 @@ var MarketingSuiteListvue_type_template_id_4631b7c8_staticRenderFns = []
             this.$refs.receiver_list_modal.show()
         },
         showEmailTemplateSampleModal: function (item) {
-            this.emailSectionList = item.email_sectoins
+            this.emailSectionList = item.email_sections
             this.createdByItem = item.created_by
             this.$refs.email_template_sample_modal.show()
         },
@@ -134211,7 +134211,7 @@ var MarketingSuiteList_component = normalizeComponent(
 
 /* harmony default export */ var MarketingSuiteList = (MarketingSuiteList_component.exports);
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"238802f2-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUniversity/Settings/MarketingSuiteEmailSample.vue?vue&type=template&id=71af34c8&
-var MarketingSuiteEmailSamplevue_type_template_id_71af34c8_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"intake-list"},[_c('div',{staticClass:"row justify-content-md-center"},[_c('div',{staticClass:"col-5"},[_c('h3',[_vm._v("Marketing Suite Sample")]),_vm._m(0),_vm._l((_vm.marketingSuiteEmailItem.email_sectoins),function(item,index){return _c('div',{key:index,staticClass:"card mb-1"},[_c('div',{staticClass:"card-body"},[_c('div',{staticClass:"table-responsive"},[_c('h3',{staticClass:"text-center",domProps:{"innerHTML":_vm._s(item.title)}}),_c('span',{domProps:{"innerHTML":_vm._s(item.body_text)}}),_c('div',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-primary",domProps:{"innerHTML":_vm._s(item.btn)},on:{"click":function($event){return _vm.goto_url(item.url)}}})])])])])}),_vm._m(1)],2)])])}
+var MarketingSuiteEmailSamplevue_type_template_id_71af34c8_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"intake-list"},[_c('div',{staticClass:"row justify-content-md-center"},[_c('div',{staticClass:"col-5"},[_c('h3',[_vm._v("Marketing Suite Sample")]),_vm._m(0),_vm._l((_vm.marketingSuiteEmailItem.email_sections),function(item,index){return _c('div',{key:index,staticClass:"card mb-1"},[_c('div',{staticClass:"card-body"},[_c('div',{staticClass:"table-responsive"},[_c('h3',{staticClass:"text-center",domProps:{"innerHTML":_vm._s(item.title)}}),_c('span',{domProps:{"innerHTML":_vm._s(item.body_text)}}),_c('div',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-primary",domProps:{"innerHTML":_vm._s(item.btn)},on:{"click":function($event){return _vm.goto_url(item.url)}}})])])])])}),_vm._m(1)],2)])])}
 var MarketingSuiteEmailSamplevue_type_template_id_71af34c8_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"card"},[_c('div',{staticClass:"card-body"},[_c('h3',{staticClass:"text-center"},[_vm._v("Header")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{},[_c('h3',{staticClass:"text-center"},[_vm._v("Footer")])])}]
 
 

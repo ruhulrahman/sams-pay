@@ -425,8 +425,15 @@ export default{
                                 permission: 'email_settings',
                             },
                             {
+                                id:'email_templates',
+                                label:'Email Templates',
+                                icon:'mail',
+                                url:'/settings/email-template-list',
+                                permission: 'email_templates_list',
+                            },
+                            {
                                 id:'marketing_suite_list',
-                                label:'Marketing Suite',
+                                label:'Email Campaign',
                                 icon_type: 'fontawesome',
                                 icon:'fa fa-briefcase',
                                 url:'/settings/marketing-suite-list',

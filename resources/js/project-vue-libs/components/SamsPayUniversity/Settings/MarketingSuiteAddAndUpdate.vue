@@ -11,8 +11,8 @@
                                 <div class="breadcrumb-wrapper">
                                     <ol class="breadcrumb">
                                         <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                        <li class="breadcrumb-item"><router-link to="/settings/marketing-suite-list">Marketing Suite List</router-link></li>
-                                        <li class="breadcrumb-item active">{{ suiteId ? 'Update' : 'Add' }} Marketing Suite</li>
+                                        <li class="breadcrumb-item"><router-link to="/settings/marketing-suite-list">Email Campaign List</router-link></li>
+                                        <li class="breadcrumb-item active">{{ suiteId ? 'Update' : 'Add' }} Email Campaign</li>
                                     </ol>
                                 </div>
                             </div>
@@ -669,7 +669,7 @@ export default{
                 res.data.msEmail.receivers.map(item => {
                     ref.form.suite_email.agent_company_ids.push(item.model_id)
                 })
-                this.form.suite_email_sections = res.data.msEmail.email_sectoins
+                this.form.suite_email_sections = res.data.msEmail.email_sections
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

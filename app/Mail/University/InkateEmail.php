@@ -24,7 +24,7 @@ class InkateEmail extends Mailable{
         // $marketingSuiteEmail= model('MarketingSuiteEmail')::with(
         //     'receivers',
         //     'receivers.agent_company',
-        //     'email_sectoins',
+        //     'email_sections',
         //     'created_by',
         //     'created_by.university',
         // )->where([
@@ -33,7 +33,7 @@ class InkateEmail extends Mailable{
         // ])->first();
 
         $this->template = EmailSetting::where('uni_id', $uni->id)->first();
-        // $this->template = $marketingSuiteEmail->email_sectoins;
+        // $this->template = $marketingSuiteEmail->email_sections;
 
         if (empty($this->template)) {
             throw new \Exception('Invitation email template is missing.');

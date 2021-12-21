@@ -22,15 +22,15 @@ class AgentInvitationEmail extends Mailable{
         $this->template = EmailSetting::where('uni_id', $uni->id)->first();
 
         // $marketingSuiteEmail= model('MarketingSuiteEmail')::with(
-        //     'email_sectoins',
+        //     'email_sections',
         // )->where([
         //     'uni_id' => $uni->id,
         //     'email_code' => 'agent_invitation',
         // ])->first();
 
         // if ($marketingSuiteEmail) {
-        //     if ($marketingSuiteEmail->email_sectoins) {
-        //         $this->template = $marketingSuiteEmail->email_sectoins[0];
+        //     if ($marketingSuiteEmail->email_sections) {
+        //         $this->template = $marketingSuiteEmail->email_sections[0];
         //     }
         // }
 
