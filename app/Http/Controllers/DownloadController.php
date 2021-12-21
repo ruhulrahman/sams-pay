@@ -7,6 +7,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\Agent\StudentListExport;
 use App\Exports\University\AgencyExport;
 use App\Exports\Agent\AgentStudentExport;
+use App\Exports\Agent\ManageStudentExport;
 use App\Exports\University\IntakeWiseAgentExport;
 use App\Exports\University\ConfirmedStudentExport;
 use App\Exports\University\FinanceOfficeStudentExport;
@@ -28,6 +29,15 @@ class DownloadController extends Controller{
 			)->where(
 				'agent_company_id', $args[0]
 			);
+
+			$searchingData = new \stdClass;
+			$searchingData->heading = 'Manage Students List';
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->intake_name = '';
             
             
             foreach($req->all() as $key=> $value){
@@ -37,14 +47,21 @@ class DownloadController extends Controller{
             }
 
 			if ($req->country_id) {
+				$country = model('Country')::find($req->country_id);
+				$searchingData->country = $country ? $country->name : '';
+
 				$query->where('country_id', $req->country_id);
 			}
 
 			if ($req->course_level_id) {
+				$courseLevel = model('CourseLevel')::find($req->course_level_id);
+				$searchingData->course_level = $courseLevel ? $courseLevel->name : '';
 				$query->where('course_level_id', $req->course_level_id);
 			}
 
 			if ($req->intake_id) {
+				$intake = model('UniversityIntake')::find($req->intake_id);
+				$searchingData->intake_name = $intake ? $intake->name : '';
 				$query->where('intake_id', $req->intake_id);
 			}
 
@@ -78,7 +95,15 @@ class DownloadController extends Controller{
 			}
 
 			$studentList=$query->get();
-            return Excel::download(new AgentStudentExport($studentList), 'student_list-'.date("d-m-Y-H:i:s").'.xls');
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new ManageStudentExport($studentList, $searchingData), 'manage_student_list-'.date("d-m-Y-H:i:s").'.xls');
 
         } else if($name =="intake_wise_agent_list"){
             if(empty($args[0]) && empty($args[1])){

@@ -187,7 +187,12 @@ class AjaxController extends Controller
 				'list' => $list
 			]);
 		} else if ($name == "get_university_intake_list") {
-			$list = model('UniversityIntake')::with('university')->get();
+			$intake_status_published = get_status('intake_status_published');
+
+			$list = model('UniversityIntake')::with('university')->where([
+				'uni_id' => $auth_user->institute_id,
+				'status' => $intake_status_published->id
+			])->get();
 
 			return res_msg('University intake data list', 200, [
 				'list' => $list

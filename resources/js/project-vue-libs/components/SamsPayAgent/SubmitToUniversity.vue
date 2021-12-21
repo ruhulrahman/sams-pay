@@ -94,19 +94,19 @@
                                 <td class="text-center">-</td>
                                 <td class="text-center">
                                     <div v-if="item.as_list">
-                                        <div v-tooltip="'International Office'" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status == null && item.as_list.fo_status == null && item.as_list.cl_status == null">
+                                        <div v-tooltip="'Working on International Office'" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status == null && item.as_list.fo_status == null && item.as_list.cl_status == null">
                                             <b class="avatar-content" v-html="'IO'"></b>
                                         </div>
-                                        <div v-tooltip="'Finance Office'" class="b-avatar badge badge-light-warning rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status != null && item.as_list.fo_status == null && item.as_list.cl_status == null">
+                                        <div v-tooltip="'Working on Finance Office'" class="b-avatar badge badge-light-warning rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status != null && item.as_list.fo_status == null && item.as_list.cl_status == null">
                                             <b class="avatar-content" v-html="'FO'"></b>
                                         </div>
-                                        <div v-tooltip="'Confirmed List'" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status == null">
+                                        <div v-tooltip="'Preparing Confirmed List'" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status == null">
                                             <b class="avatar-content" v-html="'CL'"></b>
                                         </div>
                                         <div v-tooltip="'Waiting for Invoice'" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status != null && item.as_list.fo_status != null && item.as_list.cl_status != null">
                                             <b class="avatar-content" v-html="'WI'"></b>
                                         </div>
-                                        <div v-tooltip="'Invoice Received'" class="b-avatar badge badge-light-danger rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.fo_status != null && item.as_list.cl_status != null && item.as_list.in_status != null">
+                                        <div v-tooltip="'Waiting for Invoice Received'" class="b-avatar badge badge-light-danger rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.fo_status != null && item.as_list.cl_status != null && item.as_list.in_status != null">
                                             <b class="avatar-content" v-html="'IR'"></b>
                                         </div>
                                         <div v-tooltip="'Invoice Paid'" class="b-avatar badge badge-light-blue rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.fo_status != null && item.as_list.cl_status != null && item.as_list.in_status != null && item.as_list.ir_status != null">

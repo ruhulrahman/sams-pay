@@ -36,7 +36,7 @@
                     <div class="col-md-9 text-right" v-show="inDeadline">
 
                         <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
-                            <b-dropdown-item download :href="info.download_url">
+                            <b-dropdown-item download :href="download_url">
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown>                        
@@ -76,16 +76,19 @@
                     <div class="col-md-2">
                         <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.intake_id" :options="intakeTreeselectList" id="intake_id" placeholder="Select Intake" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <div class="form-row">
                             <div class="col">
-                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
                             </div>                            
                             <div class="col">
                                 <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
@@ -309,7 +312,7 @@ import Hashids from 'hashids';
 import moment from 'moment';
 
 export default{
-    name: 'AllStudentList',
+    name: 'ManageStudents',
     components:{
         MainLayout,
         BPagination,
@@ -393,9 +396,8 @@ export default{
             },
             courseLevelList: [],
             courseTitleList: [],
-            info: {
-                download_url:'#',
-            },
+            intakeTreeselectList: [],
+            download_url:'#',
         };
     },
     watch: {
@@ -433,6 +435,7 @@ export default{
         this.getListData();
         this.getRegionList()
         this.getRegionCountryList()
+        this.getUniversityIntakeList()
         this.getCourseLevelList()
         this.getStatusList()
         feather.replace();
@@ -460,7 +463,7 @@ export default{
             
             try{
                 var res=await jq.get(url);
-                ref.list.intakes=res.data.intakes;
+                ref.list.intakes=res.data.intakes
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -488,14 +491,18 @@ export default{
 
         },
         ClearSearchData () {
-            this.search.course_level_id = null
-            this.search.country_id = null
-            this.search.uni_ref_no = ''
-            this.search.name = ''
-            this.search.last_name = ''
-            this.search.start_date = ''
-            this.search.submission_status_id = null
-            this.search.intake_id = null
+            this.search = {
+                course_level_id: null,
+                country_id: null,
+                uni_ref_no: '',
+                name: '',
+                last_name: '',
+                start_date: '',
+                submission_status_id: null,
+                intake_id: null,
+            }
+
+            this.getListData();
         },
         async searchData () {
             this.getListData();
@@ -598,6 +605,7 @@ export default{
                 });
                 // console.log('this.studentList', this.studentList)
                 this.paginationData(res.data.studentList)
+                this.gen_download_url()
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -620,8 +628,21 @@ export default{
         getRegionCountryList: async function () {
             var ref=this;
             var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
+            var res = await jq.get(ref.url('api/v1/agent/ajax/get_region_countries_list'));
             this.regionCountryList = res.data.regionCountryList
+        },
+        getUniversityIntakeList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/agent/ajax/get_university_intake_list'));
+            
+            this.intakeTreeselectList = res.data.list.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
+                    console.log('this.intakeTreeselectList', this.intakeTreeselectList)
         },
         agent_status: function(row){
 
@@ -819,9 +840,13 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
-            var qstr = new URLSearchParams(this.search).toString()
+            var jq=this.jq();
+            // var qstr = new URLSearchParams(this.search).toString()
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
-            ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
+            this.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id));
+            this.search.auth_id = ref.store_auth_user.id
+            var search_query = jq.param(this.search)
+            this.download_url += '?' + search_query
 
         },
     },
