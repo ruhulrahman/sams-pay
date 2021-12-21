@@ -533,7 +533,7 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, added_to_intake_at: 1 },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_disputed_agent_student_list_by_list_id'), params);
-                this.studentList = res.data.studentList.data.map(item => {
+                this.studentList = res.data.studentList.length ?? res.data.studentList.data.map(item => {
                     let submissionStatusData = {}
                     let financialStatusData = {}
                     if (item.submission_status) {

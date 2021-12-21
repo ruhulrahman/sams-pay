@@ -4917,9 +4917,13 @@ class AjaxController extends Controller{
 
 			$AgentCompany = model('AgentCompany')::find($req->id);
 
+			$status_active = get_status('uni_agent_status_approved');
+
+
 			$AgentCompany->update([
 				'uni_status_id' => $req->uni_status_id,
 				'uni_agent_status_reason' => $req->uni_agent_status_reason,
+				'signed_up_at' => $status_active->code == $req->code ? now() : NULL,
 				// 'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
