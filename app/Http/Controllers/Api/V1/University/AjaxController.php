@@ -5114,8 +5114,8 @@ class AjaxController extends Controller{
 			}
 			
 
-			$batchmail_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
-			$message_stream=env('BATCH_MESSAGE_STREAM', NULL);
+			$batchmail_api_token=config('postmark.server_api_token', NULL);
+			$message_stream=config('postmark.message_stream', NULL);
 
 			if(empty($message_stream)){
 				return res_msg('Batch email message stream id is missing.', 403);
@@ -5132,16 +5132,13 @@ class AjaxController extends Controller{
 				return response(['msg' => 'Found no associated university.'], 403);
 			}
 			
-			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info);
+			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info, $auth_user);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject= $auth_uni->short_name." Intake info";
+			$subject= $mail_view->subject;
 			$date_time=now()->toDateTimeString();
 	  
-			$test_email=env(
-			  'BATCH_TEST_EMAIL',
-			  'asraful3161@gmail.com'
-			);
+			$test_email = config('postmark.batch_test_email');
 
 			$agent_active_status = get_status('uni_agent_status_approved');
 			$qb=model('AgentCompany')::where('uni_status_id', $agent_active_status->id);
@@ -5184,7 +5181,7 @@ class AjaxController extends Controller{
 			act_log([
 				'code'=>'uni_intake_batch_notification',
 				'model'=>$auth_uni,
-				'action'=>'Email',
+				'action'=>'General',
 				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents.",
 				'user'=>$auth_user,
 			]);
