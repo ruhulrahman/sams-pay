@@ -416,7 +416,7 @@
                                     <div class="d-flex" v-if="cn(item, 'assigned_account_manager.name', null)">
                                         <div class="avatar-wrapper align-center">
                                             <div class="avatar bg-light-primary mr-1">
-                                                <small class="avatar-content" v-html="avatarText(item.assigned_account_manager.name)" :title="item.assigned_account_manager.name"></small>
+                                                <small class="avatar-content" v-html="avatarText(item.assigned_account_manager.name)" v-tooltip="item.assigned_account_manager.name"></small>
                                             </div>
                                         </div>
                                     </div>
