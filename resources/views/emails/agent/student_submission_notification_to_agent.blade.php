@@ -189,7 +189,7 @@
 
                                                 <div
                                                     style="font-family:Helvetica,Arial,sans-serif;;font-size:18px;font-weight:bold;line-height:1;text-align:center;color:#333E49;">
-                                                    Student List Submission Confirmation</div>
+                                                    Student List Submitted Successfully</div>
 
                                             </td>
                                         </tr>
@@ -237,17 +237,19 @@
                                                         style="
                     line-height: 25px;text-align: left;
                     margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">
-                                                        Dear Partners</p>
+                                                        Dear Partner,</p>
                                                     <p
                                                         style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
-                                                        Congratulations! Your List is Submitted.
-                                                        Your list ID is <strong>{{ $as_list->list_code }}</strong>.
-
-                                                        <strong>{{ $uni->short_name }}</strong> University will assess your list and get in touch with you once needed. Total {{ $submitted_students }} of students submitted on list
+                                                        Congratulations!! Your list has been submitted successfully to <strong>{{ $uni->short_name }}</strong>. Your List Code is: <strong>{{ $as_list->list_code }}</strong>.
                                                         
                                                     </p>
-                                                    <p>
-                                                      Thanks You for your support.
+                                                    <p
+                                                    style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
+                                                        University will review the list and get in touch with you when required.
+                                                    </p>
+                                                    <p
+                                                    style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
+                                                      Thank You for your support.
                                                     </p>
                                                 </div>
 
