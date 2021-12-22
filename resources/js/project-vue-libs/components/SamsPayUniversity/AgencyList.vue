@@ -70,9 +70,12 @@
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3> Agent List</h3>
-                        <small  v-show="agencyListCount" class="badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agencyListCount"></small>
-                        <small  v-show="agencySingUpListCount" class="badge badge-pill badge-light-success mr-1" v-html="'Active - ' + agencySingUpListCount"></small>
-                        <small v-show="agencyInactiveListCount" class="badge badge-pill badge-light-danger mr-1" v-html="'Inactive - ' + agencyInactiveListCount"></small>
+                        <small  v-show="agencyListCount" class="badge badge-pill badge-light-primary mr-50" v-html="'Total - ' + agencyListCount"></small>
+
+                        <small   v-show="agencyNewlySignedUpCount" class="badge badge-pill badge-light-info mr-50" v-html="'New - ' + agencyNewlySignedUpCount"></small>
+
+                        <small  v-show="agencySingUpListCount" class="badge badge-pill badge-light-success mr-50" v-html="'Active - ' + agencySingUpListCount"></small>
+                        <small v-show="agencyInactiveListCount" class="badge badge-pill badge-light-danger mr-50" v-html="'Inactive - ' + agencyInactiveListCount"></small>
                         <!-- <small class="badge badge-pill badge-light-secondary" v-html="'Newly Joined - ' + agencyNewlySignedUpCount"></small> -->
                     </div>
                     <div class="col-6 text-right">
@@ -497,7 +500,7 @@
                                         <small v-html="dDate(item.last_invitation.created_at)"></small>
                                     </div>
                                 </td> -->
-                                <td class="px-1">
+                                <td class="px-0">
                                     <!-- <div class="btn-group">
                                         <button class="btn btn-sm btn-outline-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Approved </button>
                                         <div class="dropdown-menu" style="">

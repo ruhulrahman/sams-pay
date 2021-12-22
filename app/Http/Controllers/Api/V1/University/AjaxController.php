@@ -806,8 +806,11 @@ class AjaxController extends Controller{
 				'uni_status_id', [$status_inactive->id, $status_suspended->id]
 			)->count();
 
+			$agent_status_pending=get_status('uni_agent_status_pending');
+
 			$newly_signed_up_count = $auth_uni->agent_companies()->where([
-				['signed_up_at', '>=', Carbon::now()->subDays(30)],
+				//['signed_up_at', '>=', Carbon::now()->subDays(30)],
+				'uni_status_id'=>$agent_status_pending->id
 			])->count();
 
 	        return res_msg('Agency list count', 200, [
