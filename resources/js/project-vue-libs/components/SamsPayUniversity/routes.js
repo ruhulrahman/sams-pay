@@ -48,6 +48,7 @@ import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue'
 import TerritoryList from './Settings/TerritoryList.vue';
 import EmailTemplateList from './Settings/EmailTemplateList.vue';
 import EmailTemplateAddAndUpdate from './Settings/EmailTemplateAddAndUpdate.vue';
+import EmailConfiguration from './Settings/EmailConfiguration.vue';
 
 import AsListReq from './Gateway/AsListReq.vue';
 import TaskList from './Gateway/TaskList.vue';
@@ -259,5 +260,10 @@ export default [
     path: '/settings/email-template/:id?',
     component: EmailTemplateAddAndUpdate,
     name: 'EmailTemplateAddAndUpdate'
+  },
+  {
+    path: '/settings/email-configuration',
+    component: EmailConfiguration,
+    name: 'EmailConfiguration'
   },
 ]
