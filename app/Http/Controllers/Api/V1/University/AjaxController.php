@@ -3861,7 +3861,7 @@ class AjaxController extends Controller{
 			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni, $auth_user);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			info($marketingSuiteEmail);
+			//info($marketingSuiteEmail);
 			$subject= $auth_uni->short_name." Agent Signup Invitation";
 			// $subject= !empty($marketingSuiteEmail) ? $auth_uni->short_name. " " .$marketingSuiteEmail->subject : " Agent Signup Invitation";
 			$date_time=now()->toDateTimeString();
@@ -5510,7 +5510,7 @@ class AjaxController extends Controller{
 						'mail_to'=>$user->email
 					])->render();
 		
-					postmark_tsn_email($mail_from, 'asraful3161@gmail.com', $subject, $html_body);
+					postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 				}
 
@@ -6686,7 +6686,7 @@ class AjaxController extends Controller{
 					'mail_to'=>$user->email
 				])->render();
 	
-				postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+				postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 			}
@@ -6752,7 +6752,7 @@ class AjaxController extends Controller{
 						'mail_to'=>$user->email
 					])->render();
 		
-					postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+					postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 					// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 	
 				}
@@ -7290,7 +7290,7 @@ class AjaxController extends Controller{
 					'mail_to'=>$user->email
 				])->render();
 	
-				postmark_tsn_email($mail_from, 'ruhulrahman2233@gmail.com', $subject, $html_body);
+				postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 			}

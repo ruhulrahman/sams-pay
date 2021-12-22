@@ -585,9 +585,13 @@ else{
 	function postmark_tsn_email($from, $to, $subject, $body){
 	
 		$postmark_api_token=config('postmark.api_token');
+
+		$test_email=config('postmark.batch_test_email', FALSE);
+
+		if($test_email===FALSE) $to_email=$to;
+		else $to_email=$test_email;
 	
-		if(empty($postmark_api_token)){
-	
+		if(empty($postmark_api_token)){	
 			throw new \Exception('Postmark api credential is missing.');
 		}else{
 			$postmark_client=new \App\Helpers\Postmark\PostmarkClient($postmark_api_token);
@@ -597,7 +601,7 @@ else{
 	
 			$sendResult = $postmark_client->sendEmail(
 				$from, 
-				$to, 
+				$to_email, 
 				$subject,
 				$body
 			);
@@ -885,64 +889,6 @@ else{
 		return empty($country->calling_code)?$pn:"+{$country->calling_code} $pn";
 
 	}
-
-	/* function get_commission(
-		\App\Models\UniversityIntake $intake,
-		\App\Models\AgentCompany $agent
-	){
-
-		$comm_config=model('UniCommissionConfig')::where([
-			'intake_id'=>$intake->id,
-			'active'=>1
-		])->first();
-
-		if(empty($comm_config)) return 0.00;
-
-		$comm_type_id=$comm_config->comm_type_id;
-		$sub_comm_type_id=$comm_config->sub_comm_type_id;
-		$parsed_cd=$comm_config->parsed_comm_configs;
-
-		$agent_sub_comm_check=NULL;
-
-		if($sub_comm_type_id==6){ //region wise commission			
-				
-			$agent_sub_comm_check=\DB::table(
-				'regions_countries'
-			)->where([
-				'uni_id'=>$intake->uni_id,
-				'country_id'=>$agent->country_id
-			])->whereIn(
-				'region_id', $parsed_cd->region_ids
-			)->exists();
-
-		}elseif($sub_comm_type_id==7){ //country wise commission			
-			$agent_sub_comm_check=in_array($agent->country_id, $parsed_cd->country_ids);			
-		}elseif($sub_comm_type_id==8){ //agent wise commission
-			$agent_sub_comm_check=in_array($agent->id, $parsed_cd->agent_ids);
-		}
-
-		//ID 1=Flat Commission
-		//ID 4=Incremental Commission
-		//ID 5=Incremental Commission
-
-		if($comm_type_id==1){ 
-			
-			if(is_null($agent_sub_comm_check)){
-				return $parsed_cd->flat_percentage;
-			}elseif($agent_sub_comm_check){
-				return $parsed_cd->flat_percentage;
-			}else return 0.00;
-
-		}elseif(in_array($comm_type_id, [4, 5])){
-
-			if($parsed_cd->level_wise_comm){
-
-			}else{
-
-			}
-		}
-	
-	} */
 
 	function get_commission(
 		\App\Models\UniversityIntake $intake,

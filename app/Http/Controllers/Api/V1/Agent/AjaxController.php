@@ -1318,7 +1318,7 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'company_name' => 'required',
 				'admin_email' => 'required|email',
-				'primary_phone' => 'required|min:11|numeric',
+				'primary_phone' => 'required|digits:11',
 				'agent_mobile_country_id' => 'required',
 			]);
 
@@ -2030,12 +2030,21 @@ class AjaxController extends Controller
 					'list_id'=>$as_list->id
 				]);
 
+				DB::commit();
+				// all good
+			}catch(\Exception $ex){
+				DB::rollback();
+				return res_msg($ex->getMessage(), 403);
+			}
+
+			try{
+
 				$uni_users=model('User')::where([
 					'active'=>1,
 					'user_type'=>'university',
 					'institute_id'=>$intake->uni_id
 				])->get();
-	
+
 				\Notification::send(
 					$uni_users,
 					new \App\Notifications\AgentIntakeStudentSubmitted(
@@ -2043,14 +2052,22 @@ class AjaxController extends Controller
 					)
 				);
 
-				DB::commit();
-				// all good
-			} catch (\Exception $e) {
-				DB::rollback();
-				// something went wrong
+				$mail_view=new \App\Mail\Agent\StudentSubmissionNotificationToAgent($as_list);		
+				$mail_body=$mail_view->render();
+
+				postmark_tsn_email(
+					'newsletter@samsglobal.co.uk',
+					$mail_view->agent->email,
+					$mail_view->subject,
+					$mail_body
+				);
+
+			}catch(\Exception $ex){
+				return res_msg($ex->getMessage(), 403);
 			}
 
 			return res_msg('Agent all student submitted successfully!', 201);
+
 		} else if ($name == "update_agent_student_info") {
 
 			$validator = Validator::make($req->all(), [
