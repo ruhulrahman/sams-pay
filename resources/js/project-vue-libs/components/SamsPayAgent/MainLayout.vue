@@ -112,7 +112,12 @@
                         <span class="avatar">
                             <!-- <img class="round" :src="url('static/vuexy/images/no_avatar.png')" alt="avatar" height="40" width="40"/> -->
                             
-                                <div class="avatar  bg-light-primary"><span class="avatar-content" v-html="avatarText(cn(store_auth_user, 'name', 'User'))">MA</span></div>
+                                <div v-if="agent_company" class="avatar  bg-light-primary">
+                                    <img :src="cn(agent_company, 'logo_url')" width="50" height="50" alt="Logo">
+                                </div>
+                                <div v-else class="avatar  bg-light-primary">
+                                    <span class="avatar-content" v-html="avatarText(cn(store_auth_user, 'name', 'User'))">MA</span>
+                                </div>
                             
                             <span class="avatar-status-online"></span>
                         </span>
@@ -528,9 +533,12 @@ export default{
         }
     },
     computed:{
+        agent_company:function(){
+            return this.cn(this.$store.state, 'site.agent_company', null);
+        },
         store_auth_user:function(){
             return this.cn(this.$store.state, 'site.auth_user', null);
-        }
+        },
     },
     mounted: function(){
 

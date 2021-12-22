@@ -971,9 +971,8 @@ export default{
     },
     created: async function(){
         this.setup_urls();
-        
-        this.search.list_id = this.hash_id(this.$route.params.list_id, false)[0]
-        this.search.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
+    
+        this.search.uni_ref_no = this.hash_id(this.$route.params.uni_ref_no, false)[0]
             
         const countries = await this.countries()
         this.countryList = countries.map(item => {

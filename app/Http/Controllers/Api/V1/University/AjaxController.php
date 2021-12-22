@@ -2214,6 +2214,7 @@ class AjaxController extends Controller{
 				if ($req->country_id) {
 					$query->where('country_id', $req->country_id);
 				}
+				
 				if ($agent_company) {
 					$query->where('agent_company_id', $agent_company->id);
 				}
@@ -2229,6 +2230,10 @@ class AjaxController extends Controller{
 	
 				if ($req->intake_id) {
 					$query->where('intake_id', $req->intake_id);
+				}
+	
+				if ($req->list_id) {
+					$query->where('list_id', $req->list_id);
 				}
 	
 				if ($req->course_level_id) {
