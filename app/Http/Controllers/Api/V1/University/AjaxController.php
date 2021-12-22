@@ -1907,9 +1907,19 @@ class AjaxController extends Controller{
 												])
 												->orderBy('id', 'desc')
 												->get();
+			$student_ids = model('AgentStudent')::where('list_id', $req->list_id)->pluck('id');
+
+			$student_activity_log = model('ActivityLog')::with('user')
+												->where([
+													'model' => 'App\Models\AgentStudent',
+												])->whereIn('model_id', $student_ids )
+												->orderBy('id', 'desc')
+												->get();
+
+			$activity_log = $activity_log->merge($student_activity_log)->sortByDesc('id');
 
 			return res_msg('Agent Student List activity log', 200, [
-				'data' => $activity_log
+				'data' => $activity_log->values()->all()
 			]);
 
 		} else if($name=="get_student_activity_log_by_model_id"){
@@ -6034,9 +6044,9 @@ class AjaxController extends Controller{
 			$subject = '';
 			$status = model('Status')::find($req->agent_tagged_status);
 			if ($req->swal_input) {
-				$subject = "International Office updated Agent Status to $status->name with remarks: $req->swal_input";
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no Agent Status to $status->name with remarks: $req->swal_input";
 			} else {
-				$subject = "International Office updated Agent Status to $status->name";
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no Agent Status to $status->name";
 			}
 
 			act_log([
@@ -6124,9 +6134,9 @@ class AjaxController extends Controller{
 			$subject = '';
 			$status = model('Status')::find($req->student_enrollment_status);
 			if ($req->swal_input) {
-				$subject = "International Office updated Student Status to $status->name with remarks: $req->swal_input";
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no Student Status to $status->name with remarks: $req->swal_input";
 			} else {
-				$subject = "International Office updated Student Status to $status->name";
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no Student Status to $status->name";
 			}
 
 			act_log([
@@ -6159,9 +6169,9 @@ class AjaxController extends Controller{
 			$subject = '';
 			$status = model('Status')::find($req->io_status);
 			if ($req->swal_input) {
-				$subject = "International Office updated I.O Status to $status->name with remarks: $req->swal_input";
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no IO Status to $status->name with remarks: $req->swal_input";
 			} else {
-				$subject = "International Office updated I.O Status to $status->name";
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no IO Status to $status->name";
 			}
 
 			act_log([
@@ -6206,9 +6216,9 @@ class AjaxController extends Controller{
 			$subject = '';
 			$status = model('Status')::find($req->payment_status);
 			if ($req->swal_input) {
-				$subject = "Finance Office updated Payment Status to $status->name with remarks: $req->swal_input";
+				$subject = "Finance Office updated on Uni Ref No: $req->uni_ref_no Payment Status to $status->name with remarks: $req->swal_input";
 			} else {
-				$subject = "Finance Office updated Payment Status to $status->name";
+				$subject = "Finance Office updated on Uni Ref No: $req->uni_ref_no Payment Status to $status->name";
 			}
 
 			act_log([
@@ -6291,9 +6301,9 @@ class AjaxController extends Controller{
 			$subject = '';
 			$status = model('Status')::find($req->finance_office_status);
 			if ($req->swal_input) {
-				$subject = "Finance Office updated FO Status to $status->name with remarks: $req->swal_input";
+				$subject = "Finance Office updated on Uni Ref No: $req->uni_ref_no FO Status to $status->name with remarks: $req->swal_input";
 			} else {
-				$subject = "Finance Office updated FO Status to $status->name";
+				$subject = "Finance Office updated on Uni Ref No: $req->uni_ref_no FO Status to $status->name";
 			}
 
 			act_log([
