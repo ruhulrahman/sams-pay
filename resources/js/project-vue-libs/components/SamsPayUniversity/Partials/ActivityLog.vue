@@ -21,7 +21,7 @@
                                         <h6 v-html="aslLog.action"></h6>
                                         <span class="timeline-event-time" v-html="dNow(aslLog.created_at)"></span>
                                     </div>
-                                    <p>{{ aslLog.subject }} by <b v-if="aslLog.user" v-html="aslLog.user.name"></b></p>
+                                    <p><span v-html="aslLog.subject"></span> by <b v-if="aslLog.user" v-html="aslLog.user.name"></b></p>
                                 </div>
                             </li>
                         </ul>

@@ -4990,7 +4990,7 @@ class AjaxController extends Controller{
 				'country_id' => 'required',
 				'contact_person' => 'required',
 				'contact_email' => 'required',
-				'region_id' => 'required',
+				// 'region_id' => 'required',
 				'contact_number' => 'required',
 			]);
 
@@ -6019,13 +6019,21 @@ class AjaxController extends Controller{
 
 			$data->update();
 
+			$subject = '';
+			$status = model('Status')::find($req->agent_tagged_status);
+			if ($req->swal_input) {
+				$subject = "International Office updated Agent Status to $status->name with remarks: $req->swal_input";
+			} else {
+				$subject = "International Office updated Agent Status to $status->name";
+			}
 
 			act_log([
 				'code'=>'agent_student_status_update',
 				'model'=>$data,
 				'action'=>'Update',
 				'value'=> $req->code,
-				'subject'=> 'Agent student status updated.',
+				// 'subject'=> 'Agent student status updated.',
+				'subject'=> $subject,
 				'user'=>$auth_user,
 			]);
 
@@ -6101,13 +6109,20 @@ class AjaxController extends Controller{
 
 			$data->update();
 
+			$subject = '';
+			$status = model('Status')::find($req->student_enrollment_status);
+			if ($req->swal_input) {
+				$subject = "International Office updated Student Status to $status->name with remarks: $req->swal_input";
+			} else {
+				$subject = "International Office updated Student Status to $status->name";
+			}
 
 			act_log([
 				'code'=>'student_enroll_status_update',
 				'model'=>$data,
 				'action'=>'Update',
 				'value'=> $req->code,
-				'subject'=> 'Enroll student status updated.',
+				'subject'=> $subject,
 				'user'=>$auth_user,
 			]);
 
@@ -6129,13 +6144,20 @@ class AjaxController extends Controller{
 			$data->io_status=$req->io_status;
 			$data->update();
 
+			$subject = '';
+			$status = model('Status')::find($req->io_status);
+			if ($req->swal_input) {
+				$subject = "International Office updated I.O Status to $status->name with remarks: $req->swal_input";
+			} else {
+				$subject = "International Office updated I.O Status to $status->name";
+			}
 
 			act_log([
 				'code'=>'student_io_status_update',
 				'model'=>$data,
 				'action'=>'Update',
 				'value'=> $req->code,
-				'subject'=> 'International office student status updated.',
+				'subject'=> $subject,
 				'user'=>$auth_user,
 			]);
 
@@ -6169,13 +6191,20 @@ class AjaxController extends Controller{
 			$data->payment_status=$req->payment_status;
 			$data->update();
 
+			$subject = '';
+			$status = model('Status')::find($req->payment_status);
+			if ($req->swal_input) {
+				$subject = "Finance Office updated Payment Status to $status->name with remarks: $req->swal_input";
+			} else {
+				$subject = "Finance Office updated Payment Status to $status->name";
+			}
 
 			act_log([
 				'code'=>'student_payment_status_update',
 				'model'=>$data,
 				'action'=>'Update',
 				'value'=> $req->code,
-				'subject'=> 'Student payment status updated.',
+				'subject'=> $subject,
 				'user'=>$auth_user,
 			]);
 
@@ -6247,13 +6276,20 @@ class AjaxController extends Controller{
 			$data->finance_office_status = $req->finance_office_status;
 			$data->update();
 
+			$subject = '';
+			$status = model('Status')::find($req->finance_office_status);
+			if ($req->swal_input) {
+				$subject = "Finance Office updated FO Status to $status->name with remarks: $req->swal_input";
+			} else {
+				$subject = "Finance Office updated FO Status to $status->name";
+			}
 
 			act_log([
 				'code'=>'student_fo_status_update',
 				'model'=>$data,
 				'action'=>'Update',
 				'value'=> $req->code,
-				'subject'=> 'Finance office student status updated.',
+				'subject'=> $subject,
 				'user'=>$auth_user,
 			]);
 

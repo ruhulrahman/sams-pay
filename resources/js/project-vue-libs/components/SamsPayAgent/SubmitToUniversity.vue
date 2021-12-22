@@ -54,7 +54,7 @@
                                 <!-- <th>Tution Fees</th>
                                 <th>Commission</th> -->
                                 <th class="text-center">Submission Deadline</th>
-                                <th class="text-center">Projected Commission</th>
+                                <!-- <th class="text-center">Projected Commission</th> -->
                                 <th class="text-center">University Status</th>
                                 <th>Action</th>
                             </tr>
@@ -91,7 +91,7 @@
                                     <span v-html="dDate(item.start)"></span><br>
                                     <span v-html="dDate(item.deadline)"></span>
                                 </td>
-                                <td class="text-center">-</td>
+                                <!-- <td class="text-center">-</td> -->
                                 <td class="text-center">
                                     <div v-if="item.as_list">
                                         <div v-tooltip="'Working on International Office'" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.as_list.io_status == null && item.as_list.fo_status == null && item.as_list.cl_status == null">

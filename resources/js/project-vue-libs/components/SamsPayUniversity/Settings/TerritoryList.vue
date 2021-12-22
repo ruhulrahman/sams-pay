@@ -26,7 +26,7 @@
             <div class="col text-right">
                 <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="toggle_territory_form()">
                     <users-icon size="1.5x" class="custom-class"></users-icon>
-                    Add New Manager
+                    Add New Territory
                 </button>
             </div>
         </div>

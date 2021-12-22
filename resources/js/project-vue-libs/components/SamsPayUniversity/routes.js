@@ -216,7 +216,7 @@ export default [
     name: 'AsListReq'
   },
   {
-    path: '/gateway/dispute-list',
+    path: '/gateway/dispute-list/:uni_ref_no?',
     component: DisputedStudentList,
     name: 'DisputedStudentList'
   },

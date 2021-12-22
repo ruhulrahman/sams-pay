@@ -253,7 +253,7 @@
                                         <small class="text-truncate align-middle cursor-pointer">
                                             <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
                                                 <strong v-html="item.uni_ref_no"></strong>
-                                                <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                                <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                             </span>
                                         </small>
                                     </div>
@@ -645,8 +645,9 @@ export default{
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
         },
-        gotoDisputeListPage: function () {
-            this.$router.push('/gateway/dispute-list')
+        gotoDisputeListPage: function (item) {
+            // this.$router.push(`/gateway/dispute-list/${item.uni_ref_no}`)
+            this.$router.push({ name: 'DisputedStudentList', params: { uni_ref_no: this.hash_id(item.uni_ref_no) } })
         },
         open_agent_student_list_activity_log: async function () {
             var ref=this;
