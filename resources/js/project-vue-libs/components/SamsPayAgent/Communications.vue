@@ -497,13 +497,14 @@ export default{
                 attachments:[],
                 comm_filter:{
                     active: false,
-                    type:''
+                    type:'',
+                    student_id: ''
                 }
             },
             flag:{
                 show_list_req_comments: false,
                 show_new_req_form: false
-            }
+            },
         };
     },
     methods:{
@@ -984,6 +985,7 @@ export default{
     },
     created: async function(){
         this.setup_urls();
+        this.form.comm_filter.student_id = this.hash_id(this.$route.params.student_id, false)[0]
         this.init_data();
     },
     mounted: function(){

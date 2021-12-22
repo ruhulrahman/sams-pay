@@ -14,7 +14,7 @@ import UnassignedStudents from './UnassignedStudents.vue';
 import ChangePassword from './ChangePassword.vue';
 import ConfirmedStudentList from './ConfirmedStudentList.vue';
 import IntakeWiseStudentList from './IntakeWiseStudentList.vue';
-import AsListReq from './AsListReq.vue';
+import Communications from './Communications.vue';
 import GeneralSettings from './settings/GeneralSettings.vue';
 import BankAccountList from './settings/BankAccountList.vue';
 
@@ -89,9 +89,9 @@ export default [
       name: 'IntakeWiseStudentList'
     },
     {
-      path: '/communications',
-      component: AsListReq,
-      name: 'AsListReq'
+      path: '/communications/:student_id?',
+      component: Communications,
+      name: 'Communications'
     },
     {
       path: '/settings/general-settings',

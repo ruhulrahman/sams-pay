@@ -1070,6 +1070,10 @@ class AjaxController extends Controller
 
 			}
 
+			if($req->student_id){
+				$qb->where('student_id', $req->student_id);
+			}
+
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
