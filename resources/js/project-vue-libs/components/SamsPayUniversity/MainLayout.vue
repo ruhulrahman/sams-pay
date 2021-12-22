@@ -403,6 +403,37 @@ export default{
                         expand:false,
                         children: null
                     } */,{
+                        id:'email',
+                        label:'Email',
+                        icon:'mail',
+                        url:null,
+                        expand:false,
+                        permission: 'email_settings',
+                        children:[
+                            {
+                                id:'email_configs',
+                                label:'Configurations',
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-cogs',
+                                url:'/settings/email-settings',
+                                permission: 'email_settings',
+                            }, {
+                                id:'email_templates',
+                                label:'Templates',
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-th-large',
+                                url:'/settings/email-template-list',
+                                permission: 'email_templates_list',
+                            }, {
+                                id:'marketing_campaigns',
+                                label:'Marketing Campaigns',
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-bullhorn',
+                                url:'/settings/marketing-suite-list',
+                                permission: 'marketing_suite',
+                            }
+                        ]
+                    },{
                         id:'settings',
                         label:'Settings',
                         icon:'settings',
@@ -417,7 +448,7 @@ export default{
                                 icon:'user',
                                 permission: 'university_profile',
                             },
-                            {
+                            /* {
                                 id:'email_settings',
                                 label:'Email Settings',
                                 icon:'mail',
@@ -438,7 +469,7 @@ export default{
                                 icon:'fa fa-briefcase',
                                 url:'/settings/marketing-suite-list',
                                 permission: 'marketing_suite',
-                            },
+                            }, */
                             // {
                             //     id:'marketing_suite',
                             //     label:'Marketing Suite',
