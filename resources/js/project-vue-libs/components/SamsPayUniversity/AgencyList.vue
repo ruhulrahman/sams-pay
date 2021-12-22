@@ -545,7 +545,7 @@
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
-                                    <!-- <clock-icon v-on:click="showActiviyLog()" size="2x" class="custom-class ml-1"></clock-icon> -->
+                                    <clock-icon v-on:click="open_agent_activity_log(item)" size="2x" class="custom-class ml-1"></clock-icon>
                                     <list-icon v-on:click="showActiviyLog()" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon>
                                     <i v-if="permission_check('aggen_edit')" @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
                                     <i v-if="permission_check('agent_profile')" @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
@@ -601,6 +601,9 @@
             </template>
         </b-modal>
 
+
+        <activity-log :log_data="agentActivitylog" ref="agent_activity_log_modal"></activity-log>
+
     </main-layout>
 </section>
 </template>
@@ -617,6 +620,7 @@ import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
+import ActivityLog from './Partials/ActivityLog.vue';
 
 import flatPickr from 'vue-flatpickr-component';
 import { UserPlusIcon, MailIcon, ListIcon } from 'vue-feather-icons'
@@ -627,6 +631,7 @@ export default{
     name: 'AgencyList',
     components:{
         MainLayout,
+        ActivityLog,
         BModal,
         BDropdown,
         BDropdownItem,
@@ -652,6 +657,7 @@ export default{
                 }        
             },
             agencyList: null,
+            agentActivitylog: [],
             usersList: [],
             statusList: [],
             treeselectStatusList: [],
@@ -1295,6 +1301,24 @@ export default{
 
             } catch (err) {
                 // ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        open_agent_activity_log: async function (item) {
+            var ref=this;
+            var jq=ref.jq();
+            this.agentActivitylog = []
+            this.$refs.agent_activity_log_modal.show_modal()
+
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'), item);
+                if (res.data.data.length) {
+                    this.agentActivitylog = res.data.data
+                } else {
+                    this.agentActivitylog = null
+                }
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
     },

@@ -192,9 +192,10 @@ class AjaxController extends Controller
 			]);
 		} else if ($name == "get_university_intake_list") {
 			$intake_status_published = get_status('intake_status_published');
+			
+			$uni_ids = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->pluck('uni_id');
 
-			$list = model('UniversityIntake')::with('university')->where([
-				'uni_id' => $auth_user->institute_id,
+			$list = model('UniversityIntake')::with('university')->whereIn('uni_id', $uni_ids)->where([
 				'status' => $intake_status_published->id
 			])->get();
 
