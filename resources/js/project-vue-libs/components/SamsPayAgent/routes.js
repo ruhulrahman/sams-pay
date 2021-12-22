@@ -4,7 +4,7 @@ import Dashboard from './Dashboard.vue';
 import AgentSignup from './AgentSignup.vue';
 import AccountSettings from './AccountSettings.vue';
 import AddStudent from './AddStudent.vue';
-import AllStudentList from './AllStudentList.vue';
+import AllStudentList from './ManageStudents.vue';
 import StudentListByIntake from './StudentListByIntake.vue';
 import AddNewMultipleStudent from './AddNewMultipleStudent.vue';
 import SubmitToUniversity from './SubmitToUniversity.vue';

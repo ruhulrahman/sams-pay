@@ -14,7 +14,7 @@ class MarketingSuiteEmail extends Model
         return $this->hasMany(MarketingSuiteEmailReceiver::class, 'ms_email_id');
     }
                 
-    public function email_sectoins()
+    public function email_sections()
     {
         return $this->hasMany(MarketingSuiteEmailSection::class, 'ms_email_id');
     }

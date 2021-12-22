@@ -190,7 +190,6 @@ export default{
     },
     created: async function(){
         this.setup_urls();
-        console.log('list_id from componant', this.list_id)
     },
     mounted: function(){
         this.getStudentRemarksListData()

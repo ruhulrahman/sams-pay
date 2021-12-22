@@ -550,7 +550,7 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, added_to_intake_at: 1 },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_submitted_agent_student_list_by_list_id'), params);
-                this.studentList = res.data.studentList.data.map(item => {
+                this.studentList = res.data.studentList.length ?? res.data.studentList.data.map(item => {
                     let submissionStatusData = {}
                     let financialStatusData = {}
                     if (item.submission_status) {
@@ -824,7 +824,6 @@ export default{
         this.setup_urls();
         
         this.search.list_id = this.hash_id(this.$route.params.list_id, false)[0]
-        console.log('this.search.list_id', this.search.list_id)
         this.search.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
             
         const countries = await this.countries()

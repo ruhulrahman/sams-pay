@@ -140,7 +140,6 @@ export default{
     methods:{
         setActive: function (menuItem) {
             this.activeItem = menuItem // no need for Vue.set()
-            console.log('menuItem', menuItem)
             if (menuItem == 'zero') {
                 this.$refs.submitted_unsubmitted_list.getListData();
             } else if (menuItem == 'one') {
@@ -171,7 +170,6 @@ export default{
                 const params = Object.assign({}, { list_id: this.list_id })
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_agent_wise_student_list_item_by_list_id'), params);
                 this.agentStudentListItem = res.data.item
-                console.log('this.agentStudentListItem', this.agentStudentListItem)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -219,8 +217,6 @@ export default{
             if (!this.intake_id) {
                 this.$router.push({ name: 'SubmitToUniversity', params: { id: this.list_id } })
             }
-            console.log('this.list_id', this.list_id)
-            console.log('this.intake_id', this.intake_id)
         }
 
         if (this.$route.params.active_tab) {

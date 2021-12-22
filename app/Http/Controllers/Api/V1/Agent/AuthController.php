@@ -184,7 +184,12 @@ class AuthController extends Controller{
         $agent=$user->agent;
 
         if(!in_array($agent->uni_status_id, [1,2])){
-            return res_msg('This user is terminated/suspended. Please contact with university.', 403);
+
+            return res_msg(
+                'Your account is locked. Please contact University for details.',
+                403
+            );
+            
         }
 
         if(\Hash::check($req->password, $user->password)){

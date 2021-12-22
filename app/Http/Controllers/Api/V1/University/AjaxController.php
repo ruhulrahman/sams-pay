@@ -2814,10 +2814,13 @@ class AjaxController extends Controller{
 			$query = model('MarketingSuiteEmail')::with(
 				'receivers',
 				'receivers.agent_company',
-				'email_sectoins',
+				'email_sections',
 				'created_by',
 				'created_by.university',
-			)->where('uni_id', $auth_uni->id)->orderBy('id', 'desc');
+			)->where([
+				'uni_id' => $auth_uni->id,
+				'email_type' => 'suite',
+			])->orderBy('id', 'desc');
 
 			$marketingSuiteEmailList = $query->paginate($default_per_page);
 
@@ -2827,7 +2830,7 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_marketing_suite_data_by_id"){
 
-			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'created_by')->where('id', $req->ms_email_id)->first();
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sections', 'created_by')->where('id', $req->ms_email_id)->first();
 
 			return res_msg('Marketing Suite data by id.', 200, [
 				'msEmail' => $marketingSuiteEmail
@@ -3310,6 +3313,25 @@ class AjaxController extends Controller{
 
 			return res_msg('Auth User permission by permit code.', 200, [
 				'permission'=> $userPermission ? TRUE : FALSE
+			]);
+
+		} else if($name=="get_email_template_list_data"){
+
+			$query = model('MarketingSuiteEmail')::with(
+				'receivers',
+				'receivers.agent_company',
+				'email_sections',
+				'created_by',
+				'created_by.university',
+			)->where([
+				'uni_id' => $auth_uni->id,
+				'email_type' => 'template',
+			])->orderBy('id', 'desc');
+
+			$marketingSuiteEmailList = $query->paginate($default_per_page);
+
+			return res_msg('Marketing Suite List.', 200, [
+				'list'=> $marketingSuiteEmailList
 			]);
 
 		}
@@ -3828,8 +3850,8 @@ class AjaxController extends Controller{
 			//info($req->all());
 			//return res_msg('Working...', 403);
 
-			$batchmail_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
-			$message_stream=env('BATCH_MESSAGE_STREAM', NULL);
+			$batchmail_api_token=config('postmark.server_api_token', NULL);
+			$message_stream=config('postmark.message_stream', NULL);
 
 			if(empty($message_stream)){
 				return res_msg('Batch email message stream id is missing.', 403);
@@ -3851,25 +3873,16 @@ class AjaxController extends Controller{
 				return res_msg('Invitation email setting is missing.', 403);
 			}
 
-			$marketingSuiteEmail= model('MarketingSuiteEmail')::with(
-				'email_sectoins',
-			)->where([
-				'uni_id' => $uni->id,
-				'email_code' => 'agent_invitation',
-			])->first();
 
-			$mail_view=new \App\Mail\University\AgentInvitationEmail($uni, $auth_user);
+			// $mail_view=new \App\Mail\University\AgentInvitationEmail($uni, $auth_user);
+			$mail_view=new \App\Mail\University\AgentInvitationEmailTemplate($uni, $auth_user);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			//info($marketingSuiteEmail);
-			$subject= $auth_uni->short_name." Agent Signup Invitation";
-			// $subject= !empty($marketingSuiteEmail) ? $auth_uni->short_name. " " .$marketingSuiteEmail->subject : " Agent Signup Invitation";
+			// $subject= $auth_uni->short_name." Agent Signup Invitation";
+			$subject= $mail_view->subject;
 			$date_time=now()->toDateTimeString();
 	  
-			$test_email=env(
-			  'BATCH_TEST_EMAIL',
-			  'asraful3161@gmail.com'
-			);
+			$test_email = config('postmark.batch_test_email');
 
 			if($req->checked_all=='true'){
 				$qb=new \App\Models\AgentCompany;
@@ -4917,9 +4930,13 @@ class AjaxController extends Controller{
 
 			$AgentCompany = model('AgentCompany')::find($req->id);
 
+			$status_active = get_status('uni_agent_status_approved');
+
+
 			$AgentCompany->update([
 				'uni_status_id' => $req->uni_status_id,
 				'uni_agent_status_reason' => $req->uni_agent_status_reason,
+				'signed_up_at' => $status_active->code == $req->code ? now() : NULL,
 				// 'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
@@ -5097,8 +5114,8 @@ class AjaxController extends Controller{
 			}
 			
 
-			$batchmail_api_token=env('POSTMARK_SERVER_API_TOKEN', NULL);
-			$message_stream=env('BATCH_MESSAGE_STREAM', NULL);
+			$batchmail_api_token=config('postmark.server_api_token', NULL);
+			$message_stream=config('postmark.message_stream', NULL);
 
 			if(empty($message_stream)){
 				return res_msg('Batch email message stream id is missing.', 403);
@@ -5115,16 +5132,13 @@ class AjaxController extends Controller{
 				return response(['msg' => 'Found no associated university.'], 403);
 			}
 			
-			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info);
+			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info, $auth_user);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject= $auth_uni->short_name." Intake info";
+			$subject= $mail_view->subject;
 			$date_time=now()->toDateTimeString();
 	  
-			$test_email=env(
-			  'BATCH_TEST_EMAIL',
-			  'asraful3161@gmail.com'
-			);
+			$test_email = config('postmark.batch_test_email');
 
 			$agent_active_status = get_status('uni_agent_status_approved');
 			$qb=model('AgentCompany')::where('uni_status_id', $agent_active_status->id);
@@ -5167,7 +5181,7 @@ class AjaxController extends Controller{
 			act_log([
 				'code'=>'uni_intake_batch_notification',
 				'model'=>$auth_uni,
-				'action'=>'Email',
+				'action'=>'General',
 				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents.",
 				'user'=>$auth_user,
 			]);
@@ -7162,8 +7176,8 @@ class AjaxController extends Controller{
 
 					$section->fill([
 						'title' => $item['title'],
-						'btn' => $item['btn'],
-						'url' => $item['url'],
+						'btn' => trim($item['btn']),
+						'url' => trim($item['url']),
 						'body_text' => $item['body_text'],
 						'footer_text' => $item['footer_text'],
 						'updated_at' => now(),
@@ -7269,7 +7283,7 @@ class AjaxController extends Controller{
 
 		} else if($name=="send_mail_to_marketing_suite_receivers"){			
 
-			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sectoins', 'intake', 'created_by')->where('id', $req->id)->first();
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sections', 'intake', 'created_by')->where('id', $req->id)->first();
 			if ($marketingSuiteEmail) {
 				$marketingSuiteEmail->update([
 					'sent_at' => now(),

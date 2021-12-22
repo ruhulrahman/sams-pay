@@ -5,7 +5,9 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\Agent\StudentListExport;
+use App\Exports\University\AgencyExport;
 use App\Exports\Agent\AgentStudentExport;
+use App\Exports\Agent\ManageStudentExport;
 use App\Exports\University\IntakeWiseAgentExport;
 use App\Exports\University\ConfirmedStudentExport;
 use App\Exports\University\FinanceOfficeStudentExport;
@@ -27,6 +29,15 @@ class DownloadController extends Controller{
 			)->where(
 				'agent_company_id', $args[0]
 			);
+
+			$searchingData = new \stdClass;
+			$searchingData->heading = 'Manage Students List';
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->intake_name = '';
             
             
             foreach($req->all() as $key=> $value){
@@ -36,14 +47,21 @@ class DownloadController extends Controller{
             }
 
 			if ($req->country_id) {
+				$country = model('Country')::find($req->country_id);
+				$searchingData->country = $country ? $country->name : '';
+
 				$query->where('country_id', $req->country_id);
 			}
 
 			if ($req->course_level_id) {
+				$courseLevel = model('CourseLevel')::find($req->course_level_id);
+				$searchingData->course_level = $courseLevel ? $courseLevel->name : '';
 				$query->where('course_level_id', $req->course_level_id);
 			}
 
 			if ($req->intake_id) {
+				$intake = model('UniversityIntake')::find($req->intake_id);
+				$searchingData->intake_name = $intake ? $intake->name : '';
 				$query->where('intake_id', $req->intake_id);
 			}
 
@@ -77,7 +95,15 @@ class DownloadController extends Controller{
 			}
 
 			$studentList=$query->get();
-            return Excel::download(new AgentStudentExport($studentList), 'student_list-'.date("d-m-Y-H:i:s").'.xls');
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new ManageStudentExport($studentList, $searchingData), 'manage_student_list-'.date("d-m-Y-H:i:s").'.xls');
 
         } else if($name =="intake_wise_agent_list"){
             if(empty($args[0]) && empty($args[1])){
@@ -1065,6 +1091,107 @@ class DownloadController extends Controller{
 			$searchingData->university = $university->name;
 
             return Excel::download(new StudentListExport($result, $searchingData), 'confirmed_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
+        } else if($name =="agency_list"){
+            if(empty($args[0])){
+                abort(404);
+            }
+			
+			$searchingData = new \stdClass;
+			$searchingData->agent_code = $req->agent_code;
+			$searchingData->agent_name = $req->name;
+			$searchingData->contact_email = $req->contact_email;
+			$searchingData->region = '';
+			$searchingData->country = '';
+			$searchingData->acc_manager = '';
+
+
+
+			$agent_company_ids = model('UniAgentCompany')::where('uni_id', $args[0])->pluck('agent_company_id');
+			$qb = model('AgentCompany')::with(
+				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region'
+			)->whereIn('id', $agent_company_ids)
+			->orderBy(
+	            'id', 'DESC'
+	        );
+
+
+			// $qb=$auth_uni->agent_companies()->with(
+			// 	'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region'
+			// )->orderBy(
+	        //     'id', 'DESC'
+	        // );
+
+			if($req->region_id){
+
+				$region = model('Region')::find($req->region_id);
+				$searchingData->region = $region->title;
+
+				$region_country_ids=model('RegionsCountry')::where([
+					'region_id'=>$req->region_id
+				])->pluck('country_id');
+
+				$qb->whereIn('country_id', $region_country_ids);
+
+			}
+
+			if($req->country_id){
+				$country = model('Country')::find($req->country_id);
+				$searchingData->country = $country->name;
+
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if($req->account_manager_id){
+				$acc_manager = model('AgentAccountManager')::find($req->account_manager_id);
+				$searchingData->acc_manager = $acc_manager->given_name. ' ' .$acc_manager->family_name;
+				
+				$qb->where('account_manager_id', $req->account_manager_id);
+			}
+
+			if($req->uni_status_id){
+				$status = model('Status')::find($req->uni_status_id);
+				$searchingData->status_name = $status->name;
+
+				$qb->where('uni_status_id', $req->uni_status_id);
+			}
+
+			if($req->agent_code){
+				$qb->where('agent_code', $req->agent_code);
+			}
+
+			if($req->name){
+				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
+
+			if($req->contact_person){
+				$qb->where('contact_person', 'like', '%'.$req->contact_person.'%');
+			}
+
+			if($req->contact_email){
+				$qb->where('contact_email', $req->contact_email);
+			}
+
+			if ($req->signed_up_id == 1){
+				$searchingData->signed_up = 'Yes';
+				$qb->whereNotNull('signed_up_at');
+			}
+
+			if ($req->signed_up_id == 2){
+				$searchingData->signed_up = 'No';
+				$qb->whereNull('signed_up_at');
+			}
+
+			$result = $qb->get();
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new AgencyExport($result, $searchingData), 'agent company list-'.date("d-m-Y-H:i:s").'.xlsx');
+
         }
         
     }

@@ -26,16 +26,16 @@
                 </div>
                 <div class="form-row mt-1">
                     <div class="col-md-3">
-                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
+                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code" autocomplete="off">
                     </div>
                     <div class="col-md-3">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name" autocomplete="off">
                     </div>
                     <div class="col-md-3">
                         <treeselect v-model="search.uni_status_id" :options="treeselectStatusList" id="uni_status_id" placeholder="Select status" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" v-model="search.contact_email" class="form-control" id="contact_email" placeholder="Key contact email">
+                        <input type="text" v-model="search.contact_email" class="form-control" id="contact_email" placeholder="Key contact email" autocomplete="off">
                     </div>
                 </div>
                 <div class="form-row mt-1">
@@ -85,6 +85,12 @@
                             <i data-feather="send"></i>
                             Send Invitation Email
                         </button>
+                        
+                        <b-dropdown class="ml-2" text="Download" variant="outline-primary">
+                            <b-dropdown-item  download :href="download_url">
+                                Excel                                            
+                            </b-dropdown-item>
+                        </b-dropdown>
                     </div>
                 </div>
             </div>
@@ -506,10 +512,10 @@
                                         </b-dropdown-item>
                                     </b-dropdown> -->
                                     <b-dropdown size="sm" :text="status_name(item)" :variant="'outline-' + status_color(item)">
-                                        <!-- <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
+                                        <!-- <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="agent_uni_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item> -->
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="bulk_student_status_update(item, dropdown)" :disabled="item.uni_status.color == 'danger' || item.uni_status.color == 'warning'">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="agent_uni_status_update(item, dropdown)" :disabled="item.uni_status.color == 'danger' || item.uni_status.color == 'warning'">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
@@ -606,6 +612,7 @@ import SidebarForm from '../SidebarForm';
 import flatPickr from 'vue-flatpickr-component';
 import { UserPlusIcon, MailIcon, ListIcon } from 'vue-feather-icons'
 import moment from 'moment';
+import Hashids from 'hashids';
 
 export default{
     name: 'AgencyList',
@@ -697,6 +704,7 @@ export default{
                     text: 'No',
                 }
             ],
+            download_url:'#',
         };
     },
     watch: {
@@ -849,6 +857,7 @@ export default{
                 });
                 // console.log('this.agencyList', this.agencyList)
                 this.paginationData(res)
+                this.gen_download_url();
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -1016,7 +1025,7 @@ export default{
                 return false
             }
         },
-        bulk_student_status_update: function(item, dropdown){
+        agent_uni_status_update: function(item, dropdown){
 
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
@@ -1037,14 +1046,14 @@ export default{
             }).then((result) => {
                 if (result.isConfirmed) {
                     if (dropdown.code == "uni_agent_status_inactive" || dropdown.code == "uni_agent_status_suspended") {
-                        this.bulk_student_status_update_with_reason_confirm(item, dropdown)
+                        this.agent_uni_status_update_with_reason_confirm(item, dropdown)
                     } else {
-                        this.bulk_student_status_update_without_reason_confirm(item, dropdown)
+                        this.agent_uni_status_update_without_reason_confirm(item, dropdown)
                     }
                 }
             })
         },
-        bulk_student_status_update_with_reason_confirm: async function(item, dropdown){
+        agent_uni_status_update_with_reason_confirm: async function(item, dropdown){
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',
@@ -1081,12 +1090,12 @@ export default{
                 allowOutsideClick: () => !Swal.isLoading()
              })
         },
-        bulk_student_status_update_without_reason_confirm: async function(item, dropdown){
+        agent_uni_status_update_without_reason_confirm: async function(item, dropdown){
             var ref=this;
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id })
+                const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id, code: dropdown.code })
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_uni_status'), params);
                 this.getListData();
                 this.getListCount();
@@ -1203,6 +1212,17 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        gen_download_url: function () {
+            var ref=this;
+            var jq=this.jq();
+            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var institute_id = ref.store_auth_user.institute_id;
+            this.download_url = ref.url('download/agency_list/'+hash_ids.encode(institute_id));
+            this.search.auth_id = ref.store_auth_user.id
+            var search_query = jq.param(this.search)
+            this.download_url += '?' + search_query
+
+        },
     },
     computed: {
         store_countries: function(){
@@ -1231,10 +1251,14 @@ export default{
             } else {
                 return this.countryList
             }
-        }
+        },
+        store_auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
+        },
     },
     created: async function(){
         this.setup_urls();
+        this.gen_download_url();
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {
@@ -1258,3 +1282,12 @@ export default{
     }
 }
 </script>
+
+<style>
+.btn-group, .btn-group-vertical {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    min-width: 111px;
+}
+</style>

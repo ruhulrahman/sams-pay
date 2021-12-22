@@ -9,7 +9,7 @@
                         <h3 class="text-center">Header</h3>
                     </div>
                 </div>
-                <div class="card mb-1" v-for="(item, index) in marketingSuiteEmailItem.email_sectoins" :key="index">                    
+                <div class="card mb-1" v-for="(item, index) in marketingSuiteEmailItem.email_sections" :key="index">                    
                     <div class="card-body">
                         <div class="table-responsive">
                             <h3 class="text-center" v-html="item.title"></h3>
