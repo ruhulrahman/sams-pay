@@ -985,8 +985,11 @@ export default{
     },
     created: async function(){
         this.setup_urls();
-        this.form.comm_filter.student_id = this.hash_id(this.$route.params.student_id, false)[0]
         this.init_data();
+        this.form.comm_filter.student_id = this.hash_id(this.$route.params.student_id, false)[0]
+        if (this.form.comm_filter.student_id) {
+            this.form.comm_filter.type = 'type_dispute'
+        }
     },
     mounted: function(){
         feather.replace();
