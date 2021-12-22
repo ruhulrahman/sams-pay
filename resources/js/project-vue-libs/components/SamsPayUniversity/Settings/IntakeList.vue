@@ -46,15 +46,15 @@
                         <thead>
                             <tr>
                                 <th width="1%">#</th>
-                                <th width="10%">Intake</th>
-                                <th width="10%">Gateway Open</th>
-                                <th width="10%">Deadline</th>
+                                <th width="8%">Intake</th>
+                                <th width="8%">Gateway Open</th>
+                                <th width="8%">Deadline</th>
                                 <th width="5%" class="text-center">Total Agents</th>
                                 <th width="5%" class="text-center">Total Students</th>
                                 <th width="8%" class="text-center">Auto Verified</th>
                                 <th width="8%" class="text-center">Not Tagged</th>
                                 <th width="5%" class="text-center">Status</th>
-                                <th width="20%" class="text-center">Action</th>
+                                <th width="26%" class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData && listData.length > 0">
@@ -80,24 +80,25 @@
                                 <td class="text-center">
                                     <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
                                 </td>
-                                <td class="text-right">
-                                    <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="goto_bulk_import(item)" style="margin-right: 5px;" v-tooltip="'Import'">
+                                <td class="text-right px-0">
+
+                                    <!-- <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="goto_bulk_import(item)" style="margin-right: 5px;" v-tooltip="'Import'">
                                         <upload-icon size="1.5x" class="custom-class"></upload-icon>
-                                    </button>
+                                    </button> -->
 
-                                    <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
+                                    <!-- <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='uploaded_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="verify_bulk_students(item)"  style="margin-right: 5px;" v-tooltip="'Varify'">
                                         <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
-                                    </button>
+                                    </button> -->
 
-                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                    <button v-tooltip="'Edit Intake'" @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>                                                
 
-                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                    <button v-tooltip="'Delete Intake'" @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
 
-                                    <button @click="intake_email(item)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                    <button v-tooltip="'Agent Notification Email'" @click="intake_email(item)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <mail-icon size="1.5x" class="custom-class"></mail-icon>
                                     </button>
                                 </td>
@@ -182,7 +183,7 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
-import { EditIcon, Trash2Icon, XIcon, UserCheckIcon, UploadIcon, MailIcon} from 'vue-feather-icons'
+import { EditIcon, Trash2Icon, XIcon, MailIcon} from 'vue-feather-icons'
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
@@ -199,8 +200,7 @@ export default{
         Trash2Icon,
         XIcon,
         flatPickr,
-        UserCheckIcon,
-        UploadIcon,
+        //UserCheckIcon,
         MailIcon
     },
     data:()=>{
