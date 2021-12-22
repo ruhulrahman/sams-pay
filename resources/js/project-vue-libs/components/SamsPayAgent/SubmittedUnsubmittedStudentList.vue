@@ -483,14 +483,10 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
 
-                if(res.data.studentList.length){
-
-                    this.studentList =res.data.studentList.data.map(item => {
-                        const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
-                        return Object.assign({}, item, { submission_status: StatusData })
-                    });
-
-                }
+                this.studentList =res.data.studentList.data.map(item => {
+                    const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
+                    return Object.assign({}, item, { submission_status: StatusData })
+                });
 
                 this.paginationData(res.data.studentList)
 

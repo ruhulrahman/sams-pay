@@ -551,19 +551,17 @@ export default{
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, added_to_intake_at: 1 },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_submitted_agent_student_list_by_list_id'), params);
 
-                if(res.data.studentList.length){
-                    this.studentList =res.data.studentList.data.map(item => {
-                        let submissionStatusData = {}
-                        let financialStatusData = {}
-                        if (item.submission_status) {
-                            submissionStatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
-                        }
-                        if (item.finance_office_status_data) {
-                            financialStatusData = Object.assign({}, item.finance_office_status_data, JSON.parse(item.finance_office_status_data.data))
-                        }
-                        return Object.assign({}, item, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
-                    });
-                }
+                this.studentList = res.data.studentList.data.map(item => {
+                    let submissionStatusData = {}
+                    let financialStatusData = {}
+                    if (item.submission_status) {
+                        submissionStatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
+                    }
+                    if (item.finance_office_status_data) {
+                        financialStatusData = Object.assign({}, item.finance_office_status_data, JSON.parse(item.finance_office_status_data.data))
+                    }
+                    return Object.assign({}, item, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
+                });
 
                 this.paginationData(res.data.studentList)
 

@@ -536,7 +536,7 @@ export default{
 
                 if(res.data.studentList.length ){
 
-                    this.studentList =res.data.studentList.data.map(item => {
+                    this.studentList =res.data.studentList.map(item => {
                         let submissionStatusData = {}
                         let financialStatusData = {}
                         if (item.submission_status) {
