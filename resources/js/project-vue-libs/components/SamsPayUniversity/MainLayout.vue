@@ -410,21 +410,31 @@ export default{
                         expand:false,
                         permission: 'email_settings',
                         children:[
+                            // {
+                            //     id:'email_configs',
+                            //     label:'Configurations',
+                            //     icon_type: 'fontawesome',
+                            //     icon:'fa fa-cogs',
+                            //     url:'/settings/email-settings',
+                            //     permission: 'email_settings',
+                            // },
                             {
                                 id:'email_configs',
                                 label:'Configurations',
                                 icon_type: 'fontawesome',
                                 icon:'fa fa-cogs',
-                                url:'/settings/email-settings',
-                                permission: 'email_settings',
-                            }, {
+                                url:'/settings/email-configuration',
+                                permission: 'email_configuration',
+                            },
+                            {
                                 id:'email_templates',
                                 label:'Templates',
                                 icon_type: 'fontawesome',
                                 icon:'fa fa-th-large',
                                 url:'/settings/email-template-list',
                                 permission: 'email_templates_list',
-                            }, {
+                            },
+                            {
                                 id:'marketing_campaigns',
                                 label:'Marketing Campaigns',
                                 icon_type: 'fontawesome',
