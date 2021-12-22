@@ -44,6 +44,9 @@ const store=new Vuex.Store({
       company:{
         logo_url:'#'
       },
+      agent_company: {
+        logo_url: null
+      },
       auth_user:{
         name: 'Unknown'
       },

@@ -112,8 +112,8 @@
                         <span class="avatar">
                             <!-- <img class="round" :src="url('static/vuexy/images/no_avatar.png')" alt="avatar" height="40" width="40"/> -->
                             
-                                <div v-if="agent_company" class="avatar  bg-light-primary">
-                                    <img :src="cn(agent_company, 'logo_url')" width="50" height="50" alt="Logo">
+                                <div v-if="cn(agent_company, 'logo_url', null)" class="avatar  bg-light-primary">
+                                    <img :src="agent_company.logo_url" width="50" height="50" alt="Logo">
                                 </div>
                                 <div v-else class="avatar  bg-light-primary">
                                     <span class="avatar-content" v-html="avatarText(cn(store_auth_user, 'name', 'User'))">MA</span>
