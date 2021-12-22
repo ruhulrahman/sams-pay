@@ -54,7 +54,10 @@ class AjaxController extends Controller
 		} else if ($name == "get_uni_users_list") {
 
 			return res_msg('University users data list', 200, [
-				'usersList' => model('User')::where('user_type', 'university')->select('id', 'name')->get()
+				'usersList' => model('User')::where('user_type', 'university')
+											->select('id', 'name')
+											->orderBy('name', 'ASC')
+											->get()
 			]);
 
 		} else if ($name == "get_student_list") {

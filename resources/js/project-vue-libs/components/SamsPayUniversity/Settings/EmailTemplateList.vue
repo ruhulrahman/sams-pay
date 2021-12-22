@@ -99,15 +99,17 @@
                         <thead>
                             <tr>
                                 <th width="1%">#</th>
-                                <th width="30%">Campaign Name</th>
+                                <th width="20%"> Template Name</th>
+                                <th>Analytics</th>
                                 <!-- <th width="30%">Subject</th> -->
                                 <th width="5%">Preview</th>
                                 <!-- <th>Analytics</th> -->
-                                <th width="10%" class="text-center">Recipients</th>
-                                <th width="15%" class="text-center">Last updated on</th>
-                                <th>Status</th>
-                                <th width="10%" class="text-center">Delivered on</th>
-                                <th width="20%" class="text-center">Action</th>
+                                <!-- <th width="10%" class="text-center">Recipients</th> -->
+                                <th width="15%" class="text-center">Last modified on</th>
+                                <th width="15%" class="text-center">Last modified by</th>
+                                <!-- <th>Status</th> -->
+                                <th width="10%" class="text-center">Last Sent</th>
+                                <th width="20%" class="text-center">Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData && listData.length > 0">
@@ -119,25 +121,27 @@
                                 <!-- <td>
                                     <span v-html="item.subject"></span>
                                 </td> -->
+                                <td class="analytics"></td>
                                 <td  class="text-center">
                                     <i class="fa fa-eye text-primary" @click="showEmailTemplateSampleModal(item)" v-tooltip="'View Sample'"></i>
                                 </td>
                                 <!-- <td></td> -->
-                                <td class="text-center">
+                                <!-- <td class="text-center">
                                     <span v-html="item.total_receiver"></span>
                                     <i class="fa fa-list ml-1" @click="showAgentCompanyListModal(item)"></i>
                                     
-                                </td>
+                                </td> -->
                                 <td class="text-center">
                                     <span v-html="dDate(item.draft_at)"></span><br>
 
                                     <!-- <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
                                 </td>
-                                <td>
+                                <td class="last_modified_by"></td>
+                                <!-- <td>
                                     <span v-if="!item.sent_at && item.draft_at" class="badge badge-pill badge-light-warning">Draft</span>
                                     <span v-if="item.sent_at" class="badge badge-pill badge-light-success">Sent</span>
-                                </td>
-                                <td class="text-center">
+                                </td> -->
+                                <td class="text-center last_sent">
                                     <div v-if="item.sent_at">
                                         <span v-html="dDate(item.sent_at)"></span><br>
                                         <!-- <small class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Resend Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
@@ -150,8 +154,11 @@
                                         <i class="fa fa-paper-plane" aria-hidden="true"></i>
                                     </button> -->
 
-                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                    <button @click="editData(item)" class="btn btn-outline-primary btn-sm"  style="margin-right: 5px;" v-tooltip="'Edit'">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
+                                    </button>
+                                    <button @click="open_act_log(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;" v-tooltip="'Activity Log'">
+                                        <i class="fa fa-list"></i>
                                     </button>
                                 </td>
                             </tr>

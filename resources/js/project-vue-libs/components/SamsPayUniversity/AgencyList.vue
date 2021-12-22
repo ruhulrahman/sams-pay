@@ -422,7 +422,14 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                                    <div @click="addAccountManager(item)" v-else class="avatar-wrapper align-center">
+                                        <div class="avatar bg-light-warning mr-1">
+                                            <small class="avatar-content">
+                                                <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <!-- <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
                                         <div class="avatar-wrapper align-center">
                                             <div class="avatar bg-light-warning mr-1">
                                                 <small class="avatar-content">
@@ -430,8 +437,7 @@
                                                 </small>
                                             </div>
                                         </div>
-                                    </router-link>
-                                    <!-- <span v-html="cn(item, 'supervisor.user.name', '')"></span> -->
+                                    </router-link> -->
                                 </td>
                                 <td class="px-1">
                                     <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
@@ -646,6 +652,7 @@ export default{
                 }        
             },
             agencyList: null,
+            usersList: [],
             statusList: [],
             treeselectStatusList: [],
             accountManagerList: [],
@@ -1226,6 +1233,70 @@ export default{
             this.download_url += '?' + search_query
 
         },
+        getUsersList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
+            this.usersList = res.data.usersList
+        },
+        addAccountManager: function (item) {
+            this.editItem = item
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-primary',
+                    cancelButton: 'btn btn-secondary'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Add To Intake',
+                html: "Are you sure do you want to add to intake?",
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'Submit',
+                cancelButtonText: 'Cancel',
+                reverseButtons: true,
+                input:'select',
+                inputPlaceholder: 'Select an Intake',
+                inputOptions: this.usersList,
+                inputValidator: (value) => {
+                    return new Promise((resolve) => {
+                        if(value) resolve();
+                        else{
+                            resolve('Please! select a user from dropdown.');
+                        }
+                    });
+                }
+            }).then((result) => {
+                if(result.isConfirmed && result.value){
+                    this.addAccountManagerConfirm(item, result.value);
+                }
+            })
+        },
+        addAccountManagerConfirm: async function(item, user_id=null){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            var form_data=ref.clone(item);
+            form_data.user_id=user_id;
+
+            try {
+                var res = await jq.post(ref.url('api/v1/agent/ajax/add_to_intake_agent_student'), form_data);
+                this.getListData()
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            } catch (err) {
+                // ref.alert(ref.err_msg(err), 'error');
+            }
+        },
     },
     computed: {
         store_countries: function(){
@@ -1281,6 +1352,7 @@ export default{
         this.getRegionList()
         this.getTerritoryList()
         this.getAgentAgreementHistoryData()
+        this.getUsersList()
         feather.replace();
     }
 }

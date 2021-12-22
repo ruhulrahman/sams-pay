@@ -92,7 +92,7 @@ class AjaxController extends Controller{
 					'institute_id'=>$auth_uni->id
 				])->select('id', 'name')->orderBy('name')->get()
 			]);
-			
+
 		} else if ($name == "get_agency_list") {
 
 	        /*Pagination insilization code*/

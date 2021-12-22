@@ -761,7 +761,7 @@ export default{
                     return new Promise((resolve) => {
                         if(value) resolve();
                         else{
-                            resolve('Please! select an intake form dropdown.');
+                            resolve('Please! select an intake from dropdown.');
                         }
                     });
                 }
