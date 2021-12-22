@@ -116,6 +116,11 @@ export default {
         }
 
         ref.$store.commit('siteInfo', {
+            key: 'agent_company',
+            val: res.data.agent_company
+        });
+
+        ref.$store.commit('siteInfo', {
           key: 'auth_user',
           val: res.data.auth_user
         });

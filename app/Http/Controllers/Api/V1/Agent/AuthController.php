@@ -199,7 +199,9 @@ class AuthController extends Controller{
             return res_msg('User authenticated successfully!.', 200, [
                 'api_token'=>$sanctum_token->plainTextToken,
                 'user'=>$user,
-                'agent_company'=>$user->agent
+                'agent_company'=>$user->agent,
+				'countries' => model('Country')::select('id', 'name')->get(),
+				'course_level' => model('CourseLevel')::where('status', 1)->get()
             ]);
 
         }else return res_msg($err_txt, 422);

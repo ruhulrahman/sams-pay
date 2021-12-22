@@ -126,14 +126,25 @@ export default {
                 ref.$store.commit('setApiToken', res.data.api_token);
                 ref.ajax_setup('agent_api_token');
 
+
+                ref.$store.commit('siteInfo', {
+                    key: 'agent_company',
+                    val: res.data.agent_company
+                });
+
                 ref.$store.commit('siteInfo', {
                     key: 'auth_user',
                     val: res.data.user
                 });
 
                 ref.$store.commit('siteInfo', {
-                    key: 'user_agent',
-                    val: res.data.agent_company
+                    key: 'countries',
+                    val: res.data.countries
+                });
+                
+                ref.$store.commit('siteInfo', {
+                    key: 'course_levels',
+                    val: res.data.course_level
                 });
 
                 if (res.data.agent_company.signup_setup_completed) {
