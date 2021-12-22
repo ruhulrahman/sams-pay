@@ -100,7 +100,9 @@ class DownloadController extends Controller{
 			$searchingData->generated_by = $auth_user->name;
 			$searchingData->generated_at =  date("d M Y H:i:s a");
 
-			$university = model('University')::find($auth_user->institute_id);
+			$uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+
+			$university = model('University')::find($uniAgentCompany->uni_id);
 			$searchingData->university = $university->name;
 
             return Excel::download(new ManageStudentExport($studentList, $searchingData), 'manage_student_list-'.date("d-m-Y-H:i:s").'.xls');
