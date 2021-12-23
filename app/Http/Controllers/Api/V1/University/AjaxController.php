@@ -4984,7 +4984,28 @@ class AjaxController extends Controller{
 			$AgentCompany = model('AgentCompany')::find($req->id);
 
 			$status_active = get_status('uni_agent_status_approved');
+			$status_pending = get_status('uni_agent_status_pending');
 
+			if($AgentCompany->uni_status_id==$status_pending->id){
+
+				$agent_user_doesnt_exist=model('User')::where([
+					'institute_id'=>$AgentCompany->id,
+					'user_type'=>'agent'
+				])->doesntExist();
+
+				if($agent_user_doesnt_exist){
+
+					$agent_user = new \App\Models\User;
+					$agent_user->name = $AgentCompany->name;
+					$agent_user->email = $AgentCompany->email;
+					$agent_user->password = \Hash::make('bangladesh123');
+					$agent_user->user_type = 'agent';
+					$agent_user->institute_id = $AgentCompany->id;
+					$agent_user->save();
+
+				}
+
+			}
 
 			$AgentCompany->update([
 				'uni_status_id' => $req->uni_status_id,
