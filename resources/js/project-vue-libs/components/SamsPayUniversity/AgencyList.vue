@@ -172,7 +172,13 @@
                                             <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                                         </div>
                                     </div>
-                                    <div class="col-12">
+
+                                    <div class="col-12 form-group">
+                                        <label for="accoun_tmanager_id">Account Manager</label>
+                                        <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
+                                    </div>
+
+                                    <div class="col-12 mt-1">
                                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                                         <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
@@ -613,7 +619,7 @@
                 </div>
                 <div class="row mt-1">
                     <div class="col">
-                        <treeselect v-model="form.assign_am.uni_user_id" :options="treeselect_uni_users" placeholder="Select account manager" id="territory_id" autocomplete="off"/>
+                        <treeselect v-model="form.assign_am.uni_user_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row mt-1">
