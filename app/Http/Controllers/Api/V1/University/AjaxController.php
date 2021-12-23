@@ -3360,7 +3360,7 @@ class AjaxController extends Controller{
 
 			$activity_log = model('ActivityLog')::with('user')
 												->where([
-													'model' => 'App\Models\AgentStudentList',
+													'model' => 'App\Models\AgentCompany',
 													'model_id' => $req->id,
 												])
 												->orderBy('id', 'desc')
