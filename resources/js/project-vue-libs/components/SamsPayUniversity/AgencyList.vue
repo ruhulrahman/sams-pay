@@ -413,31 +413,27 @@
                         <tbody v-if="agencyList && agencyList.length > 0">
                             <tr v-for="(item, index) in agencyList" :key="index">
                                 <td class="px-1">
-                                    <div class="d-flex" v-if="cn(item, 'account_manager.user.name', null)">
+                                    <div class="d-flex" v-if="cn(item, 'assigned_account_manager.name', null)">
                                         <div class="avatar-wrapper align-center">
-                                            <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
-                                            <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
                                             <div class="avatar bg-light-primary mr-1">
-                                                <small class="avatar-content" v-html="avatarText(item.account_manager.user.name)" :title="item.account_manager.user.name"></small>
+                                                <small class="avatar-content" v-html="avatarText(item.assigned_account_manager.name)" v-tooltip="item.assigned_account_manager.name"></small>
                                             </div>
                                         </div>
                                     </div>
-                                    <div @click="addAccountManager(item)" v-else class="avatar-wrapper align-center">
+                                    <!-- <div @click="addAccountManager(item)" v-else class="avatar-wrapper align-center">
+                                        <div class="avatar bg-light-warning mr-1">
+                                            <small class="avatar-content">
+                                                <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                            </small>
+                                        </div>
+                                    </div> -->
+                                    <div @click="open_assign_am_form_modal(item)" v-else class="avatar-wrapper align-center">
                                         <div class="avatar bg-light-warning mr-1">
                                             <small class="avatar-content">
                                                 <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
                                             </small>
                                         </div>
                                     </div>
-                                    <!-- <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
-                                        <div class="avatar-wrapper align-center">
-                                            <div class="avatar bg-light-warning mr-1">
-                                                <small class="avatar-content">
-                                                    <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </router-link> -->
                                 </td>
                                 <td class="px-1">
                                     <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
@@ -604,6 +600,35 @@
 
         <activity-log :log_data="agentActivitylog" ref="agent_activity_log_modal"></activity-log>
 
+        <b-modal ref="assign_account_manager" hide-footer>
+            <template #modal-title>
+                <span class="text-primary">Assign Account Manager</span>
+            </template>
+
+            <div class="assign_account_manager">
+                <div class="row">
+                    <div class="col">
+                        To assign account manager on <span v-html="form.assign_am.agent_name"></span> Please select an option from dropdown.
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col">
+                        <treeselect v-model="form.assign_am.uni_user_id" :options="treeselect_uni_users" placeholder="Select territory" id="territory_id" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col text-right">
+                        <button type="button" class="btn btn-light btn-sm waves-effect waves-float waves-light mr-50" v-on:click="$refs.assign_account_manager.hide()">Cancel</button>
+                        <button type="button" class="btn btn-success btn-sm waves-effect waves-float waves-light" v-on:click="submit_assign_am_form()">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <template #modal-footer>
+
+            </template> -->
+        </b-modal>
+
     </main-layout>
 </section>
 </template>
@@ -686,6 +711,11 @@ export default{
                 agent_status_update:{
                     agent_id:'',
                     new_status: ''
+                },
+                assign_am:{
+                    agent_id: null,
+                    agent_name: null,
+                    uni_user_id: null
                 }
             },
             search: {
@@ -1245,64 +1275,6 @@ export default{
             var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
             this.usersList = res.data.usersList
         },
-        addAccountManager: function (item) {
-            this.editItem = item
-            const swalWithBootstrapButtons = Swal.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-primary',
-                    cancelButton: 'btn btn-secondary'
-                },
-                buttonsStyling: false
-            })
-
-            swalWithBootstrapButtons.fire({
-                title: 'Add To Intake',
-                html: "Are you sure do you want to add to intake?",
-                icon: 'info',
-                showCancelButton: true,
-                confirmButtonText: 'Submit',
-                cancelButtonText: 'Cancel',
-                reverseButtons: true,
-                input:'select',
-                inputPlaceholder: 'Select an Intake',
-                inputOptions: this.usersList,
-                inputValidator: (value) => {
-                    return new Promise((resolve) => {
-                        if(value) resolve();
-                        else{
-                            resolve('Please! select a user from dropdown.');
-                        }
-                    });
-                }
-            }).then((result) => {
-                if(result.isConfirmed && result.value){
-                    this.addAccountManagerConfirm(item, result.value);
-                }
-            })
-        },
-        addAccountManagerConfirm: async function(item, user_id=null){
-
-            var ref=this;
-            var jq=ref.jq();
-
-            var form_data=ref.clone(item);
-            form_data.user_id=user_id;
-
-            try {
-                var res = await jq.post(ref.url('api/v1/agent/ajax/add_to_intake_agent_student'), form_data);
-                this.getListData()
-                Swal.fire({
-                    position: 'top-center',
-                    icon: 'success',
-                    title: res.msg,
-                    showConfirmButton: false,
-                    timer: 1500
-                })
-
-            } catch (err) {
-                // ref.alert(ref.err_msg(err), 'error');
-            }
-        },
         open_agent_activity_log: async function (item) {
             var ref=this;
             var jq=ref.jq();
@@ -1321,6 +1293,42 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        open_assign_am_form_modal: function(row){
+
+            var form=this.form.assign_am;
+            form.agent_id=row.id;
+            form.agent_name=row.name;
+            this.$refs.assign_account_manager.show();
+
+        },
+        reset_assign_am_form: function(){
+
+            var form=this.form.assign_am;
+            form.agent_id=null;
+            form.agent_name=null;
+            form.uni_user_id=null;
+
+        },
+        submit_assign_am_form: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/assign_agent_account_manager');
+
+            var form_data=ref.form.assign_am;
+
+            try{
+                ref.wait_me('.assign_account_manager');
+                var res=await jq.post(url, form_data);
+                this.getListData();
+                ref.alert(res.msg);
+                ref.$refs.assign_account_manager.hide();
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                 ref.wait_me('.assign_account_manager', 'hide');
+            }
+        }
     },
     computed: {
         store_countries: function(){
@@ -1353,6 +1361,16 @@ export default{
         store_auth_user:function(){
             return this.cn(this.$store.state, 'site.auth_user', null);
         },
+        treeselect_uni_users: function(){
+
+            return this.usersList.map((row)=>{
+                return {
+                    id: row.id,
+                    label: row.name
+                }
+            });
+
+        }
     },
     created: async function(){
         this.setup_urls();
@@ -1378,6 +1396,11 @@ export default{
         this.getAgentAgreementHistoryData()
         this.getUsersList()
         feather.replace();
+
+        this.$root.$on('bv::modal::hide', () => {
+            this.reset_assign_am_form();
+        })
+
     }
 }
 </script>

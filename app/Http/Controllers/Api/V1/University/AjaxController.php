@@ -106,7 +106,7 @@ class AjaxController extends Controller{
 	        /*End of Pagination insilization code*/
 
 	        $qb=$auth_uni->agent_companies()->with(
-				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region'
+				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region', 'assigned_account_manager'
 			)->orderBy(
 	            'id', 'DESC'
 	        );
@@ -7650,6 +7650,40 @@ class AjaxController extends Controller{
 			return res_msg('Imported bulk agent student\'s list.', 200, [
 				'import_result'=>TRUE
 			]);
+
+		}elseif($name=="assign_agent_account_manager"){
+
+			$validator = Validator::make($req->all(), [
+				'agent_id' => 'required',
+				'uni_user_id'=>'required'
+			]);
+
+			if($validator->fails()){
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agent=model('AgentCompany')::find($req->agent_id);
+
+			if(empty($agent)){
+				return res_msg('Please select a valid agent company', 422);
+			}
+
+			$uni_user=model('User')::where([
+				'id'=>$req->uni_user_id,
+				'institute_id'=>$auth_uni->id,
+				'user_type'=>'university'
+			])->first();
+
+			if(empty($uni_user)){
+				return res_msg('Please select an account manager from dropdown.', 422);
+			}
+
+			$agent->update([
+				'account_manager_id'=>$uni_user->id
+			]);
+
+			return res_msg("{$uni_user->name} assigned as account manager on {$agent->name} agent.");
 
 		}
 

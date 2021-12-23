@@ -43,6 +43,10 @@ class AgentCompany extends Model
         return $this->belongsTo(AgentAccountManager::class, 'account_manager_id', 'id');
     }
 
+    public function assigned_account_manager(){
+        return $this->belongsTo(User::class, 'account_manager_id', 'id');
+    }
+
     public function agent_universities()
     {
         return $this->belongsToMany(University::class, 'uni_agent_company', 'agent_company_id', 'uni_id');
