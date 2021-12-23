@@ -541,8 +541,8 @@
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
-                                    <clock-icon v-on:click="open_agent_activity_log(item)" size="2x" class="custom-class ml-1"></clock-icon>
-                                    <list-icon v-on:click="showActiviyLog()" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon>
+                                    <!-- <clock-icon v-on:click="open_agent_activity_log(item)" size="2x" class="custom-class ml-1"></clock-icon> -->
+                                    <list-icon v-on:click="open_agent_activity_log(item)" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon>
                                     <i v-if="permission_check('aggen_edit')" @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
                                     <i v-if="permission_check('agent_profile')" @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
                                 </td>
@@ -1282,7 +1282,7 @@ export default{
             this.$refs.agent_activity_log_modal.show_modal()
 
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'), item);
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_activity_log'), item);
                 if (res.data.data.length) {
                     this.agentActivitylog = res.data.data
                 } else {
