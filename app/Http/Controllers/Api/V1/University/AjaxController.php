@@ -163,8 +163,8 @@ class AjaxController extends Controller{
 	        $result=[];
 
 			foreach ($qbd as $row) {
-				$row->count_invitation = $row->email_invitaions()->count();
-				$row->last_invitation = $row->email_invitaions()->latest()->first();
+				$row->count_invitation = $row->email_invitaions()->where('university_id', $auth_uni->id)->count();
+				$row->last_invitation = $row->email_invitaions()->where('university_id', $auth_uni->id)->latest()->first();
 				$country_code=NULL;
 
 				if(cn($row, 'country.iso_3166_2', NULL)){
@@ -3345,6 +3345,7 @@ class AjaxController extends Controller{
 				'email_sections',
 				'created_by',
 				'created_by.university',
+				'university',
 				'updated_by',
 			)->where([
 				'uni_id' => $auth_uni->id,
@@ -3918,13 +3919,13 @@ class AjaxController extends Controller{
 
 			$uni=$auth_user->university;
 
-			$email_setting_empty=model('EmailSetting')::where([
-				'uni_id'=>$uni->id
-			])->doesntExist();
+			// $email_setting_empty=model('EmailSetting')::where([
+			// 	'uni_id'=>$uni->id
+			// ])->doesntExist();
 
-			if($email_setting_empty){
-				return res_msg('Invitation email setting is missing.', 403);
-			}
+			// if($email_setting_empty){
+			// 	return res_msg('Invitation email setting is missing.', 403);
+			// }
 
 
 			// $mail_view=new \App\Mail\University\AgentInvitationEmail($uni, $auth_user);
@@ -7358,11 +7359,11 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				'campaign_name' => 'required',
 				'subject' => 'required',
-				'agent_company_ids' => 'required',
+				// 'agent_company_ids' => 'required',
 			], [
 				'campaign_name.required'=>'Please fill the campaign name filed.',
 				'subject.required'=>'Please fill the Subject filed.',
-				'agent_company_ids.required'=>'Please select Agent Compnay.',
+				// 'agent_company_ids.required'=>'Please select Agent Compnay.',
 			]);
 
 			if ($validator->fails()) {
@@ -7402,19 +7403,19 @@ class AjaxController extends Controller{
 			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
 			$MarketingSuiteEmailReceiver->delete();
 
-			foreach($req->agent_company_ids as $key => $value) {
+			// foreach($req->agent_company_ids as $key => $value) {
 
-				$agentCompany = model('AgentCompany')::find($value);
+			// 	$agentCompany = model('AgentCompany')::find($value);
 
-				model('MarketingSuiteEmailReceiver')::create([
-					'ms_email_id' => $msEmail->id,
-					'model' => get_class($agentCompany),
-					'model_id' => $agentCompany->id,
-					'name' => $agentCompany->name,
-					'email' => $agentCompany->email,
-					'created_at' => now(),
-				]);
-			}
+			// 	model('MarketingSuiteEmailReceiver')::create([
+			// 		'ms_email_id' => $msEmail->id,
+			// 		'model' => get_class($agentCompany),
+			// 		'model_id' => $agentCompany->id,
+			// 		'name' => $agentCompany->name,
+			// 		'email' => $agentCompany->email,
+			// 		'created_at' => now(),
+			// 	]);
+			// }
 
 			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
 				'data' => $msEmail

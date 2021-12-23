@@ -24,6 +24,11 @@ class MarketingSuiteEmail extends Model
         return $this->belongsTo(UniversityIntake::class, 'intake_id');
     }
 
+    public function university()
+    {
+        return $this->belongsTo(University::class, 'uni_id');
+    }
+
     public function created_by()
     {
         return $this->belongsTo(User::class, 'created_by');
