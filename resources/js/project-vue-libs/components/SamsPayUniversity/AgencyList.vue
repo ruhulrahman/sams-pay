@@ -613,7 +613,7 @@
                 </div>
                 <div class="row mt-1">
                     <div class="col">
-                        <treeselect v-model="form.assign_am.uni_user_id" :options="treeselect_uni_users" placeholder="Select territory" id="territory_id" autocomplete="off"/>
+                        <treeselect v-model="form.assign_am.uni_user_id" :options="treeselect_uni_users" placeholder="Select account manager" id="territory_id" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row mt-1">
