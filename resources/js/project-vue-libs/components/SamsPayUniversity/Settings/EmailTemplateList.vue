@@ -6,7 +6,7 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Settings</h2>
+                        <h2 class="content-header-title float-left mb-0">Email</h2>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
@@ -55,14 +55,17 @@
             <template #modal-title>
                 <span class="text-uclan">Sample View</span>
             </template>
+            <h4 v-if="!emailSectionList.length" class="text-center text-danger">
+                Please set your email template before sending email
+            </h4>
             <div class="form-row  justify-content-center mb-1 mt-1" v-for="(row, index) in emailSectionList" :key="index">
                 <div class="col-9">
                     <div class="card">
                         <div class="card-body wait_me_insert_form sameple_content">
                             <div class="form-row">
                                 <div class="col-12">
-                                    <div v-if="createdByItem" class="text-center mb-2">
-                                        <img :src="createdByItem.university.logo_url" width="150px" alt="logo">
+                                    <div v-if="universityItem" class="text-center mb-2">
+                                        <img :src="universityItem.logo_url" width="150px" alt="logo">
                                     </div>
                                     <h3 class="text-center title" v-html="row.title"></h3>
                                     <div v-if="row.image_url">
@@ -81,8 +84,8 @@
                     <div class="text-center mt-1">
                         <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at  <a :href="'mailto:' + authUserData.email" v-html="authUserData.email"></a>  because it is officially registered  with the University Finance office</p>
                         <p class="footer_text" v-html="row.footer_text"></p>
-                        <div v-if="createdByItem.university" class="text-center mt-2 mb-5">
-                            <img :src="createdByItem.university.logo_url" width="150px" alt="logo">
+                        <div v-if="universityItem" class="text-center mt-2 mb-5">
+                            <img :src="universityItem.logo_url" width="150px" alt="logo">
                         </div>
                     </div>
                 </div>
@@ -132,7 +135,8 @@
                                     
                                 </td> -->
                                 <td class="text-center">
-                                    <span v-html="dDate(item.draft_at)"></span><br>
+                                    <span v-if="item.draft_at" v-html="dDate(item.draft_at)"></span>
+                                    <span v-else>-</span>
 
                                     <!-- <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
                                 </td>
@@ -251,7 +255,8 @@ export default{
         },
         showEmailTemplateSampleModal: function (item) {
             this.emailSectionList = item.email_sections
-            this.createdByItem = item.created_by
+            console.log('emailSectionList', this.emailSectionList)
+            this.universityItem = item.university
             this.$refs.email_template_sample_modal.show()
         },
         async searchData () {

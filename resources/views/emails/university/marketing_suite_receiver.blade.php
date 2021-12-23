@@ -214,7 +214,9 @@
                                                 <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
                                                     {{-- <p style="line-height: 25px;text-align: center; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;margin-top:35px; font-weight:bold">{{ $section->title }}</p> --}}
 
-                                                    <img height="auto" src="{{ $section->image_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" />
+                                                    @if($section->image_url)
+                                                        <img height="auto" src="{{ $section->image_url }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="600" />
+                                                    @endif
 
                                                     <p style="line-height: 25px;text-align: center; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">{!! $section->body_text !!}</p>
 

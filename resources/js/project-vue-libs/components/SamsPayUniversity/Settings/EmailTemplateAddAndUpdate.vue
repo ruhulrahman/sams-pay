@@ -7,7 +7,7 @@
                     <div class="content-header-left col-md-9 col-12 mb-2">
                         <div class="row breadcrumbs-top">
                             <div class="col-12">
-                                <h2 class="content-header-title float-left mb-0">Settings</h2>
+                                <h2 class="content-header-title float-left mb-0">Email</h2>
                                 <div class="breadcrumb-wrapper">
                                     <ol class="breadcrumb">
                                         <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
@@ -322,7 +322,6 @@ export default{
     },
     computed: {
         countryTreeSelectList: function () {
-            console.log('this.form.suite_email.region_ids', this.form.suite_email.region_ids)
             if (this.form.suite_email.region_ids && this.form.suite_email.region_ids.length) {
                 let selectedRegions = this.regionList.filter(item => {
                     return this.form.suite_email.region_ids.includes(item.id)
@@ -420,7 +419,6 @@ export default{
             let file_input_path = e.target.value;
 
             let reader = new FileReader();
-            console.log('file_input', file_input);
             if(file_input['size'] < 5242880){
                 let allowedExtensions = /(\.jpg|\.jpeg|\.bmp|\.gif|\.png)$/i;
               
@@ -455,10 +453,17 @@ export default{
             }
         },
         add_suite_email_seciton_form_row: function () {
+            let footer_text = ''
+            if(this.form.suite_email_sections.length) {
+                footer_text = this.authUniversityInfo.name + this.authUniversityInfo.address
+            } else {
+                footer_text = ''
+                
+            }
             const sectionItem = {
                 title: '',
                 body_text: '',
-                footer_text: this.authUniversityInfo.name + this.authUniversityInfo.address,
+                footer_text: footer_text,
                 btn: '',
                 url: '',
                 image_file: '',
@@ -578,7 +583,9 @@ export default{
                 res.data.msEmail.receivers.map(item => {
                     ref.form.suite_email.agent_company_ids.push(item.model_id)
                 })
-                this.form.suite_email_sections = res.data.msEmail.email_sections
+                if (res.data.msEmail.email_sections.length) {
+                    this.form.suite_email_sections = res.data.msEmail.email_sections
+                }
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
