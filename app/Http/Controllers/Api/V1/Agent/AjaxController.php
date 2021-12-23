@@ -2169,7 +2169,7 @@ class AjaxController extends Controller
 				'code'=>'agent_company_signup_completion',
 				'model'=>$agent_company,
 				'action'=>'Update',
-				'subject'=> "{$agent_company->name} sign up process completed successfully.",
+				'subject'=> "{$agent_company->name} sign up process completed successfully",
 				'user'=>$auth_user,
 			]);
 
@@ -2177,7 +2177,7 @@ class AjaxController extends Controller
 				'code'=>'agent_company_welcome_notification',
 				'model'=>$agent_company,
 				'action'=>'Update',
-				'subject'=> "A welcome email has been sent to {$agent_company->name}.",
+				'subject'=> "A welcome email has been sent to {$agent_company->name}",
 				'user'=>$auth_user,
 			]);
 
@@ -2561,7 +2561,7 @@ class AjaxController extends Controller
 				'model'=>$data,
 				'action'=>'Update',
 				'value'=> $req->code,
-				'subject'=> 'Agent accept status updated.',
+				'subject'=> 'Agent accept status updated',
 				'user'=>$auth_user,
 			]);
 

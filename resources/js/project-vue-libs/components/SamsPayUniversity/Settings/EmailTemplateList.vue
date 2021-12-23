@@ -136,7 +136,9 @@
 
                                     <!-- <small v-if="!item.sent_at" class="badge badge-pill badge-light-primary" @click="send_mail_to_suite_agent_companies(item)">Send Mail <mail-icon size="1.5x" class="custom-class"></mail-icon></small> -->
                                 </td>
-                                <td class="last_modified_by"></td>
+                                <td class="last_modified_by text-center">
+                                    <span v-if="item.updated_by" v-html="item.updated_by.name"></span>
+                                </td>
                                 <!-- <td>
                                     <span v-if="!item.sent_at && item.draft_at" class="badge badge-pill badge-light-warning">Draft</span>
                                     <span v-if="item.sent_at" class="badge badge-pill badge-light-success">Sent</span>
@@ -157,7 +159,7 @@
                                     <button @click="editData(item)" class="btn btn-outline-primary btn-sm"  style="margin-right: 5px;" v-tooltip="'Edit'">
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>
-                                    <button @click="open_act_log(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;" v-tooltip="'Activity Log'">
+                                    <button @click="open_activity_log(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;" v-tooltip="'Activity Log'">
                                         <i class="fa fa-list"></i>
                                     </button>
                                 </td>
@@ -188,6 +190,9 @@
                 </div>
             </div>
         </div>
+
+        <activity-log :log_data="activitylogs" ref="activity_log_modal"></activity-log>
+
     </main-layout>
 </section>
 </template>
@@ -202,11 +207,13 @@ import { BPagination, BModal } from 'bootstrap-vue';
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import swal from 'bootstrap-sweetalert';
+import ActivityLog from '../Partials/ActivityLog.vue';
 
 export default{
     name: 'EmailTemplateList',
     components:{
         MainLayout,
+        ActivityLog,
         EditIcon,
         // MailIcon,
         BPagination,
@@ -221,7 +228,8 @@ export default{
                 show_add_intake_form:false
             },
             listData: null,
-            authUserData: {}
+            authUserData: {},
+            activitylogs: [],
         };
     },
     computed: {
@@ -377,6 +385,27 @@ export default{
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_auth_user_info_with_univesity_data'));
                 this.authUserData = res.data.auth_user
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        open_activity_log: async function (item) {
+            var ref=this;
+            var jq=ref.jq();
+            this.activitylogs = []
+            this.$refs.activity_log_modal.show_modal()
+
+            console.log('item', item)
+
+            try {
+                const params = { id: item.id }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_email_template_activity_log'), params);
+                if (res.data.data.length) {
+                    this.activitylogs = res.data.data
+                } else {
+                    this.activitylogs = null
+                }
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
