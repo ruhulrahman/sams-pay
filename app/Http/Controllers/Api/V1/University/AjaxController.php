@@ -3345,6 +3345,7 @@ class AjaxController extends Controller{
 				'email_sections',
 				'created_by',
 				'created_by.university',
+				'updated_by',
 			)->where([
 				'uni_id' => $auth_uni->id,
 				'email_type' => 'template',
@@ -3368,6 +3369,21 @@ class AjaxController extends Controller{
 
 
 			return res_msg('Agent activity log', 200, [
+				'data' => $activity_log
+			]);
+
+		} else if($name=="get_email_template_activity_log"){
+
+			$activity_log = model('ActivityLog')::with('user')
+												->where([
+													'model' => 'App\Models\MarketingSuiteEmail',
+													'model_id' => $req->id,
+												])
+												->orderBy('id', 'desc')
+												->get();
+
+
+			return res_msg('Email template activity log', 200, [
 				'data' => $activity_log
 			]);
 
@@ -3448,7 +3464,7 @@ class AjaxController extends Controller{
 				'code'=>'region',
 				'model'=>$region,
 				'action'=>'Add',
-				'subject'=> $req->title .' region '.count($req->country_ids).' countries added successfully.',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries added successfully',
 				'user'=>$auth_user,
 			]);
 
@@ -3524,7 +3540,7 @@ class AjaxController extends Controller{
 				'code'=>'region',
 				'model'=>$region,
 				'action'=>'Update',
-				'subject'=> $req->title .' region '.count($req->country_ids).' countries update successfully.',
+				'subject'=> $req->title .' region '.count($req->country_ids).' countries update successfully',
 				'user'=>$auth_user,
 			]);
 			return res_msg('Region updated successfully!');
@@ -3554,7 +3570,7 @@ class AjaxController extends Controller{
 				'code'=>'regional_supervisor',
 				'model'=>$regional_supervisor,
 				'action'=>'Add',
-				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region',
 				'user'=>$auth_user,
 			]);
 
@@ -3587,7 +3603,7 @@ class AjaxController extends Controller{
 				'code'=>'regional_supervisor',
 				'model'=>$RegionalSupervisorSetting,
 				'action'=>'Update',
-				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region.',
+				'subject'=> $auth_user->name .' assigned '.$uni_user_info->name.' as supervisor for the '.$region_info->title.' region',
 				'user'=>$auth_user,
 			]);
 
@@ -3762,7 +3778,7 @@ class AjaxController extends Controller{
 					'code'=>'course_level',
 					'model'=>$UniCourseLevel,
 					'action'=>'Update',
-					'subject'=> 'Course level update successfully!.',
+					'subject'=> 'Course level update successfully!',
 					'user'=>$auth_user,
 				]);
 			}else{
@@ -3776,7 +3792,7 @@ class AjaxController extends Controller{
 					'code'=>'course_level',
 					'model'=>$course_level,
 					'action'=>'Add',
-					'subject'=> 'Course level created successfully!.',
+					'subject'=> 'Course level created successfully!',
 					'user'=>$auth_user,
 				]);
 			}
@@ -3821,7 +3837,7 @@ class AjaxController extends Controller{
 				'code'=>'uni_intake',
 				'model'=>$university_intake,
 				'action'=>'Add',
-				'subject'=> "University intake created successfully.",
+				'subject'=> "University intake created successfully",
 				'user'=>$auth_user,
 			]);
 
@@ -3863,7 +3879,7 @@ class AjaxController extends Controller{
 				'code'=>'uni_intake',
 				'model'=>$UniversityIntake,
 				'action'=>'Update',
-				'subject'=> "University intake updated successfully.",
+				'subject'=> "University intake updated successfully",
 				'user'=>$auth_user,
 			]);
 
@@ -3988,7 +4004,7 @@ class AjaxController extends Controller{
 				'code'=>'agent_invitation_batch_email',
 				'model'=>$auth_uni,
 				'action'=>'Add',
-				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents.",
+				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents",
 				'user'=>$auth_user,
 			]);
 
@@ -4017,7 +4033,7 @@ class AjaxController extends Controller{
 				'code'=>'agent_status',
 				'model'=>$agent,
 				'action'=>'Update',
-				'subject'=> "Agent status updated from {$old_status} to {$req->new_status}.",
+				'subject'=> "Agent status updated from {$old_status} to {$req->new_status}",
 				'user'=>$auth_user,
 			]);
 
@@ -4670,7 +4686,7 @@ class AjaxController extends Controller{
 				'code'=>'bulk_student_addition',
 				'model'=>$bulk_agent_student,
 				'action'=>'Add',
-				'subject'=> count($insert_data['data_array']).' Bulk agent student added successfully!.',
+				'subject'=> count($insert_data['data_array']).' Bulk agent student added successfully!',
 				'user'=>$auth_user,
 			]);
 
@@ -4863,7 +4879,7 @@ class AjaxController extends Controller{
 				'code'=>'act_log_bulk_as_verified',
 				'model'=>$universityIntake,
 				'action'=>'Update',
-				'subject'=>"Intake bulk student verified.",
+				'subject'=>"Intake bulk student verified",
 				'user'=>$auth_user
 			]);
 			
@@ -5219,7 +5235,7 @@ class AjaxController extends Controller{
 				'code'=>'uni_intake_batch_notification',
 				'model'=>$auth_uni,
 				'action'=>'General',
-				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents.",
+				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents",
 				'user'=>$auth_user,
 			]);
 
@@ -5310,7 +5326,7 @@ class AjaxController extends Controller{
 				'code'=>'user_type_university_user',
 				'model'=> $user,
 				'action'=>'Add',
-				'subject'=> 'User created in university.',
+				'subject'=> 'User created in university',
 				'user'=>$auth_user,
 			]);
 
@@ -5845,7 +5861,7 @@ class AjaxController extends Controller{
 						'code'=>'agent_student_list',
 						'model'=> $AgentStudentList,
 						'action'=>'Update',
-						'subject'=> 'Students added to the list.',
+						'subject'=> 'Students added to the list',
 						'user'=>$auth_user,
 					]);
 				} else {
@@ -5862,7 +5878,7 @@ class AjaxController extends Controller{
 						'code'=> 'agent_student_list',
 						'model'=> $AgentStudentList,
 						'action'=>'Add',
-						'subject'=> 'List has been created.',
+						'subject'=> 'List has been created',
 						'user'=>$auth_user,
 					]);
 				}
@@ -6364,7 +6380,7 @@ class AjaxController extends Controller{
 				'code'=>'student_io_status_working',
 				'model'=>$AgentStudentList,
 				'action'=>'Update',
-				'subject'=> 'List has been accepted for International Office.',
+				'subject'=> 'List has been accepted for International Office',
 				'user'=>$auth_user,
 			]);
 
@@ -6390,7 +6406,7 @@ class AjaxController extends Controller{
 				'code'=>'student_fo_status_working',
 				'model'=>$AgentStudentList,
 				'action'=>'Update',
-				'subject'=> 'List has been accepted for Finance Office.',
+				'subject'=> 'List has been accepted for Finance Office',
 				'user'=>$auth_user,
 			]);
 
@@ -7336,6 +7352,73 @@ class AjaxController extends Controller{
 				'data' => $msEmail
 			]);
 
+		} else if($name=="update_email_template_marketing_suite_data"){
+
+			$validator = Validator::make($req->all(), [
+				'campaign_name' => 'required',
+				'subject' => 'required',
+				'agent_company_ids' => 'required',
+			], [
+				'campaign_name.required'=>'Please fill the campaign name filed.',
+				'subject.required'=>'Please fill the Subject filed.',
+				'agent_company_ids.required'=>'Please select Agent Compnay.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$msEmail = model('MarketingSuiteEmail')::find($req->id);
+
+			$msEmail->update([
+				'campaign_name' => $req->campaign_name,
+				'subject' => $req->subject,
+				'uni_id' => $auth_uni->id,
+				'recipients_status' => $req->recipients_status,
+				'total_receiver' => $req->total_receiver,
+				'filter_query' => json_encode([
+					'region_ids' => collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}),
+					'country_ids' => collect($req->country_ids)->map(function($v) {
+						return (int) $v;
+					}),
+				]),
+				'updated_by' => $auth_user->id,
+				'updated_at' => now(),
+			]);
+
+			act_log([
+				'code'=>'act_log_email_template',
+				'model'=>$msEmail,
+				'action'=>'Update',
+				'subject'=>'Email tempate Updated',
+				'user'=>$auth_user,
+			]);
+
+			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
+			$MarketingSuiteEmailReceiver->delete();
+
+			foreach($req->agent_company_ids as $key => $value) {
+
+				$agentCompany = model('AgentCompany')::find($value);
+
+				model('MarketingSuiteEmailReceiver')::create([
+					'ms_email_id' => $msEmail->id,
+					'model' => get_class($agentCompany),
+					'model_id' => $agentCompany->id,
+					'name' => $agentCompany->name,
+					'email' => $agentCompany->email,
+					'created_at' => now(),
+				]);
+			}
+
+			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
+				'data' => $msEmail
+			]);
+
 		} else if($name=="delete_marketing_suite_data"){			
 
 			$marketingSuiteEmail = model('MarketingSuiteEmail')::where([
@@ -7658,7 +7741,7 @@ class AjaxController extends Controller{
 				'code'=>'bulk_student_addition',
 				'model'=>$ba_student,
 				'action'=>'Add',
-				'subject'=>'Imported Bulk agent student added successfully!.',
+				'subject'=>'Imported Bulk agent student added successfully!',
 				'user'=>$auth_user,
 			]);
 

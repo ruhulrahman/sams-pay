@@ -686,7 +686,7 @@ export default{
                     agent_company_ids: this.form.suite_email.agent_company_ids,
                 }
                 const params = Object.assign({}, suite_email, { total_receiver: this.form.suite_email.agent_company_ids.length })
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_marketing_suite_data'), params);
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_email_template_marketing_suite_data'), params);
                 // ref.alert(res.msg);
                 this.draftFileUploadByFormData(res.data.data.id)
                 this.msEmail = res.data.data
