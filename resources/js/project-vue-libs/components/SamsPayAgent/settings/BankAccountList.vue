@@ -145,16 +145,16 @@
                         <input type="text" v-model="form.bankAccountInfo.account_number" class="form-control" id="account_number" placeholder="Enter account number">
                     </div>
                     <div class="form-group">
-                        <label for="iban_number">Iban Number <span class="text-danger">*</span></label>
-                        <input type="number" v-model="form.bankAccountInfo.iban_number" class="form-control" id="iban_number" placeholder="Enter iban number">
+                        <label for="iban_number">IBAN Number <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.bankAccountInfo.iban_number" class="form-control" id="iban_number" placeholder="Enter iban number">
                     </div>
                     <div class="form-group">
                         <label for="swift_code">Swift Code <span class="text-danger"></span></label>
-                        <input type="number" v-model="form.bankAccountInfo.swift_code" class="form-control" id="swift_code" placeholder="Enter swift code">
+                        <input type="text" v-model="form.bankAccountInfo.swift_code" class="form-control" id="swift_code" placeholder="Enter swift code">
                     </div>
                     <div class="form-group">
                         <label for="sort_code">Sort Code <span class="text-danger">*</span></label>
-                        <input type="number" v-model="form.bankAccountInfo.sort_code" class="form-control" id="sort_code" placeholder="Enter sort code">
+                        <input type="text" v-model="form.bankAccountInfo.sort_code" class="form-control" id="sort_code" placeholder="Enter sort code">
                     </div>
                     <div class="form-group">
                         <label for="address">Address <span class="text-danger">*</span></label>

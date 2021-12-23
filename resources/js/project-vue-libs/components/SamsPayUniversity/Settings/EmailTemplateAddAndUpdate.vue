@@ -27,10 +27,10 @@
                         <div class="bs-stepper-header">
 
                             <div class="step" :class="{ active: isActive('one') }">
-                                <button type="button" class="step-trigger" aria-selected="true">
+                                <button type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Target Audience</span>
+                                        <span class="bs-stepper-title">Design Template</span>
                                     </span>
                                 </button>
                             </div>
@@ -41,105 +41,14 @@
                                 <button type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Design Template</span>
-                                    </span>
-                                </button>
-                            </div>
-                            <div class="line">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
-                            <div class="step" :class="{ active: isActive('three') }">
-                                <button type="button" class="step-trigger" aria-selected="false">
-                                    <span class="bs-stepper-box">3</span>
-                                    <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Preview &amp; Send</span>
+                                        <span class="bs-stepper-title">Preview &amp; Save</span>
                                     </span>
                                 </button>
                             </div>
                         </div>
                         <div class="">
-                            <div id="email_campaign" class="content wait_me_list_data" :class="{ active: isActive('one') }">
-                                <div class="row wait_me_form">
-                                    <div class="col-sm-12">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h4 class="card-title">{{ suiteId ? 'Update' : 'New' }} Email Campaign</h4>
-                                            </div>
-                                            <div class="card-body wait_me_insert_form">
-                                                <div class="form-row">
-                                                    <div class="col-2">
-                                                        <div class="form-group">
-                                                            <label for="sender_name">Sender Name <span class="text-danger"></span></label>
-                                                            <input disabled type="text" :value="cn(auth_user, 'university.notification_email_name', 'Name')" class="form-control" id="sender_name">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-2">
-                                                        <div class="form-group">
-                                                            <label for="sender_email">Sender Email <span class="text-danger"></span></label>
-                                                            <input disabled type="text" :value="cn(auth_user, 'university.notification_email_address', 'Email')" class="form-control" id="sender_email" placeholder="Enter sender_email">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-4">
-                                                        <div class="form-group">
-                                                            <label for="campaign_name">Campaign Name <span class="text-danger">*</span></label>
-                                                            <input type="text" v-model="form.suite_email.campaign_name" class="form-control" id="campaign_name" placeholder="Enter campaign name">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-4">
-                                                        <div class="form-group">
-                                                            <label for="subject">Subject <span class="text-danger">*</span></label>
-                                                            <input type="text" v-model="form.suite_email.subject" class="form-control" id="subject" placeholder="Enter subject">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-3">
-                                                        <div class="form-group">
-                                                            <label for="region_ids">Region <span class="text-danger"></span></label>
-                                                            <treeselect multiple v-model="form.suite_email.region_ids" :options="regionTreeSelectList" placeholder="Select Region" id="region_ids" autocomplete="off"/>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-3">
-                                                        <div class="form-group">
-                                                            <label for="country_ids">Country <span class="text-danger"></span></label>
-                                                            <treeselect multiple v-model="form.suite_email.country_ids" :options="countryTreeSelectList" placeholder="Select country" id="country_ids" autocomplete="off"/>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-3">
-                                                        <div class="form-group">
-                                                            <label for="recipients_status">Recipients Status <span class="text-danger"></span></label>
-                                                            <treeselect v-model="form.suite_email.recipients_status" :options="treeselectStatusList" placeholder="Select Recipients Status" id="recipients_status" autocomplete="off"/>
-                                                            <p class="text-warning text-justify">{{ activeMsg }}</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-3">
-                                                        <div class="form-group">
-                                                            <label for="agent_company_ids">Recipients <span class="text-danger">*</span></label>
-                                                            <div class="d-flex">
-                                                                <treeselect multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
-                                                                <!-- <b-form-checkbox
-                                                                    v-if="agentCompanyList.length"
-                                                                    class="ml-1"
-                                                                    id="checkbox-1"
-                                                                    v-model="form.selectAll"
-                                                                    @change="treeSelectAllAgentCompany()"
-                                                                    >
-                                                                    All
-                                                                    </b-form-checkbox> -->
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="form-row">
-                                                    <div class="col-12 text-right">
-                                                        <button class="btn btn-outline-primary btn-sm" @click="setActive('two')">Next</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div id="email_section" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
+                            <div id="email_section" class="content wait_me_list_data" :class="{ active: isActive('one') }"> 
                                 <div class="row justify-content-center">
                                     <div class="col-sm-6">
                                         <div class="form-row mb-1" v-for="(row, index) in form.suite_email_sections" :key="index">
@@ -221,8 +130,8 @@
                                                             <div class="col-12 text-right">
                                                                 <i class="fa fa-plus-circle text-info cursor-pointer mr-1" @click="add_suite_email_seciton_form_row()" aria-hidden="true"></i>
                                                                 <!-- <i class="fa fa-plus-circle text-info fs-30 cursor-pointer mr-1" @click="add_suite_email_seciton_form_row()" aria-hidden="true"></i> -->
-                                                                <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('one')">Previous</button>
-                                                                <button class="btn btn-outline-primary btn-sm" @click="setActivePreview('three')">Next</button>
+                                                                <!-- <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('one')">Previous</button> -->
+                                                                <button class="btn btn-outline-primary btn-sm" @click="setActivePreview('two')">Next</button>
                                                                 <!-- <button type="button" class="btn btn-outline-success btn-sm mr-1" @click.prevent="updateFormData()" v-if="suiteId">Update</button>
                                                                 <button type="button" class="btn btn-outline-warning btn-sm mr-1" @click.prevent="draftFormData()" v-else>Save as draft</button>
                                                                 <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_invitation_email()">Send Mail</button> -->
@@ -236,7 +145,7 @@
                                 </div>
                             </div>
 
-                            <div id="email_preview_section" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
+                            <div id="email_preview_section" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
                                 <div class="row wait_me_form justify-content-center">
                                     <div class="col-sm-6">
 
@@ -246,7 +155,7 @@
                                                     <div class="p-50">
                                                         <div class="form-row">
                                                             <div class="col text-right">
-                                                                <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('two')">Previous</button>
+                                                                <button class="btn btn-outline-primary btn-sm mr-50" @click="setActive('one')">Previous</button>
                                                                 <button type="button" class="btn btn-outline-success btn-sm mr-50" @click.prevent="updateFormData()" v-if="suiteId">
                                                                     <i class="fa fa-floppy-o" aria-hidden="true"></i>
                                                                     Save & Exit
@@ -255,10 +164,10 @@
                                                                     <i class="fa fa-floppy-o" aria-hidden="true"></i>
                                                                     Save as draft
                                                                 </button>
-                                                                <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_mail_to_suite_agent_companies()">
+                                                                <!-- <button type="button" class="btn btn-outline-primary btn-sm" @click.prevent="send_mail_to_suite_agent_companies()">
                                                                     <i class="fa fa-paper-plane" aria-hidden="true"></i>
                                                                     Send Mail
-                                                                </button>
+                                                                </button> -->
                                                             </div>
                                                         </div>
                                                     </div>
@@ -327,7 +236,7 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import { VueEditor } from "vue2-editor";
-import Treeselect from '@riophae/vue-treeselect';
+// import Treeselect from '@riophae/vue-treeselect';
 // import { BFormCheckbox, BFormFile } from 'bootstrap-vue'
 //import { BFormCheckbox } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
@@ -338,7 +247,7 @@ export default{
     components:{
         MainLayout,
         VueEditor,
-        Treeselect,
+        // Treeselect,
         //BFormCheckbox,
         // BFormFile
         // EditIcon,
