@@ -255,10 +255,13 @@ class AjaxController extends Controller{
 			]);
 
 		} else if($name=="get_intake_list"){
+			$intake_status_published = get_status('intake_status_published');
+			$intake_status_draft = get_status('intake_status_draft');
 
 			$list=model('UniversityIntake')::where([
 				'uni_id'=>$auth_uni->id,
-			])->orderBy(
+				// 'status' => $intake_status_published->id
+			])->where('status', '!=', $intake_status_draft->id)->orderBy(
 				'intake_month', 'DESC'
 			)->get();
 
@@ -2494,12 +2497,12 @@ class AjaxController extends Controller{
 				'uni_status_id', [$status_suspended->id]
 			)->count();
 
-			$intake_ids=model('UniversityIntake')::where([
-				'uni_id'=>$auth_uni->id
-			])->pluck('id');
+			// $intake_ids=model('UniversityIntake')::where([
+			// 	'uni_id'=>$auth_uni->id
+			// ])->pluck('id');
 
-			$asl_qb=model('AgentStudentList')::whereIn(
-				'intake_id', $intake_ids
+			$asl_qb=model('AgentStudentList')::where(
+				'intake_id', $req->intake_id
 			);
 
 			$as_list_ids=(clone $asl_qb)->pluck('id');
@@ -2651,111 +2654,6 @@ class AjaxController extends Controller{
 				'list'=> $taskRemark
 			]);
 
-		}elseif($name=="dashboard_gateway_statistics"){
-
-			$chart_layout=[
-				'label'=>'',
-				'options'=>[
-					'grid'=>[
-						'show'=>false,
-						'padding'=>[
-							'left'=>-15,
-							'right'=>-15,
-							'top'=>-12,
-							'bottom'=>-15
-						]
-					],
-					'plotOptions'=>[
-						'radialBar'=>[
-							'hollow'=>[
-								'size'=>'22%'
-							],
-							'track'=>[
-								'background'=>'#EBEBEB'
-							],
-							'dataLabels'=>[
-								'showOn'=>'always',
-								'name'=>[
-									'show'=>false
-								],
-								'value'=>[
-									'show'=>false
-								]
-							]
-						]
-					],
-					'legend'=>[
-							'show'=>false
-					],
-					'dataLabels'=>[
-							'enabled'=>false
-					],
-					//labels=>['Active', 'New', 'Terminated', 'Suspended'],
-					'colors'=>['#047EAF'],
-					'stroke'=>[
-						'lineCap'=>'round'
-					],
-					'tooltip'=>[
-						'enabled'=>false
-					]
-				]
-			];
-
-			$statistics=[
-				[
-					'id'=>'completed',
-					'label'=>'Completed',
-					'colors'=>['#6610f2'],
-					'series'=>30
-				], [
-					'id'=>'dispute',
-					'label'=>'Dispute',
-					'colors'=>['#ff9f43'],
-					'series'=>40
-				], [
-					'id'=>'on_hold',
-					'label'=>'On Hold',
-					'colors'=>['#82868b'],
-					'series'=>60
-				], [
-					'id'=>'declined',
-					'label'=>'Declined',
-					'colors'=>['#00cfe8'],
-					'series'=>10
-				], [
-					'id'=>'approved',
-					'label'=>'Approved',
-					'colors'=>['#28c76f'],
-					'series'=>40
-				]
-			];
-
-			$intake_ids=model('UniversityIntake')::where([
-				'uni_id'=>$auth_uni->id
-			])->pluck('id');
-
-			$as_list_ids=model('AgentStudentList')::whereIn(
-				'intake_id', $intake_ids
-			)->pluck('id');
-
-			$as_qb=model('AgentStudent')::whereIn('list_id', $as_list_ids);
-
-			$result=[];
-
-			foreach($statistics as $row){
-
-				$t=$chart_layout;
-				$t['label']=$row['label'];
-				$t['options']['colors']=$row['colors'];
-				$t['series']=$row['series'];
-				array_push($result, $t);
-
-			}
-
-			return res_msg('Gateway statistics', 200, [
-				'gateway_statistics'=>$result
-			]);
-			
 		} else if($name=="get_agent_student_list_visitor_information"){
 
 			$agentStudentListVisitor = model('AgentStudentListVisitor')::with('visitor')
@@ -3388,6 +3286,185 @@ class AjaxController extends Controller{
 				'data' => $activity_log
 			]);
 
+		} else if($name=="dashboard_gateway_statistics"){
+
+			$intake_ids=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->pluck('id');
+
+			$as_list_ids = model('AgentStudentList')::where(
+				'intake_id', $req->intake_id
+			)->pluck('id');
+
+			$student_io_status_completed = get_status('student_io_status_completed');
+			$agent_tagged_status_dispute = get_status('agent_tagged_status_dispute');
+			$student_io_status_on_hold = get_status('student_io_status_on_hold');
+			$student_io_status_declined = get_status('student_io_status_declined');
+			$student_fo_status_completed = get_status('student_fo_status_completed');
+
+			$submitted_count = model('AgentStudent')::whereIn('list_id', $as_list_ids)->count();
+
+			$completed_count = model('AgentStudent')::whereIn('list_id', $as_list_ids)
+									->where('io_status', $student_io_status_completed->id)
+									->count();
+
+			$dispute_count = model('AgentStudent')::whereIn('list_id', $as_list_ids)
+									->where('agent_tagged_status', $agent_tagged_status_dispute->id)
+									->count();
+
+			$on_hold_count = model('AgentStudent')::whereIn('list_id', $as_list_ids)
+									->where('io_status', $student_io_status_on_hold->id)
+									->count();
+
+			$declined_count = model('AgentStudent')::whereIn('list_id', $as_list_ids)
+									->where('io_status', $student_io_status_declined->id)
+									->count();
+
+			$approved_count = model('AgentStudent')::whereIn('list_id', $as_list_ids)
+									->where('finance_office_status', $student_fo_status_completed->id)
+									->count();
+
+			$completed_percentage = $completed_count ? round(($completed_count / $submitted_count) * 100) : 0;
+			$dispute_percentage = $dispute_count ? round(($dispute_count / $submitted_count) * 100) : 0;
+			$on_hold_percentage = $on_hold_count ? round(($on_hold_count / $submitted_count) * 100) : 0;
+			$declined_percentage = $declined_count ? round(($declined_count / $submitted_count) * 100) : 0;
+			$approved_percentage = $approved_count ? round(($approved_count / $submitted_count) * 100) : 0;
+
+			$chart_layout=[
+				'label'=>'',
+				'options'=>[
+					'grid'=>[
+						'show'=>false,
+						'padding'=>[
+							'left'=>-15,
+							'right'=>-15,
+							'top'=>-12,
+							'bottom'=>-15
+						]
+					],
+					'plotOptions'=>[
+						'radialBar'=>[
+							'hollow'=>[
+								'size'=>'22%'
+							],
+							'track'=>[
+								'background'=>'#EBEBEB'
+							],
+							'dataLabels'=>[
+								'showOn'=>'always',
+								'name'=>[
+									'show'=>false
+								],
+								'value'=>[
+									'show'=>false
+								]
+							]
+						]
+					],
+					'legend'=>[
+							'show'=>false
+					],
+					'dataLabels'=>[
+							'enabled'=>false
+					],
+					//labels=>['Active', 'New', 'Terminated', 'Suspended'],
+					'colors'=>['#047EAF'],
+					'stroke'=>[
+						'lineCap'=>'round'
+					],
+					'tooltip'=>[
+						'enabled'=>false
+					]
+				]
+			];
+
+			$statistics=[
+				[
+					'id'=>'completed',
+					'label'=>'Completed',
+					'colors'=>['#6610f2'],
+					'series'=> $completed_percentage
+				], [
+					'id'=>'dispute',
+					'label'=>'Dispute',
+					'colors'=>['#ff9f43'],
+					'series'=> $dispute_percentage
+				], [
+					'id'=>'on_hold',
+					'label'=>'On Hold',
+					'colors'=>['#82868b'],
+					'series'=> $on_hold_percentage
+				], [
+					'id'=>'declined',
+					'label'=>'Declined',
+					'colors'=>['#00cfe8'],
+					'series'=> $declined_percentage
+				], [
+					'id'=>'approved',
+					'label'=>'Approved',
+					'colors'=>['#28c76f'],
+					'series'=> $approved_percentage
+				]
+			];
+
+			$result=[];
+
+			foreach($statistics as $row){
+
+				$t=$chart_layout;
+				$t['label']=$row['label'];
+				$t['options']['colors']=$row['colors'];
+				$t['series']=$row['series'];
+				array_push($result, $t);
+
+			}
+
+			return res_msg('Gateway statistics', 200, [
+				'gateway_statistics'=>$result
+			]);
+			
+		} else if($name=="get_auto_verify_student_data_by_intake"){
+			
+			$as_submission_submitted = get_status('as_submission_submitted');
+
+			$as_list_ids=model('AgentStudentList')::where(
+				'intake_id', $req->intake_id
+			)->pluck('id');
+			info($as_list_ids);
+
+			$auto_verify_data = new \stdClass;
+			$conversion_data = new \stdClass;
+
+			$auto_verify_data->total_submitted_count = model('AgentStudent')::where([
+				'intake_id' => $req->intake_id,
+				'submission_status_id' => $as_submission_submitted->id,
+			])->count();
+
+			$auto_verify_data->total_verify_count = model('AgentStudent')::where([
+				'intake_id' => $req->intake_id,
+				'submission_status_id' => $as_submission_submitted->id,
+			])->whereNotNull('verified_at')->count();
+
+			$auto_verify_data->total_verify_percentage = $auto_verify_data->total_verify_count ? (($auto_verify_data->total_verify_count / $auto_verify_data->total_submitted_count) * 100) : 0;
+			$auto_verify_data->total_verify_percentage = round($auto_verify_data->total_verify_percentage);
+
+			$as_list_ids = model('AgentStudentList')::where([
+				'intake_id' => $req->intake_id,
+			])->whereNotNull('cl_status')->pluck('id');
+			
+			$student_fo_status_completed = get_status('student_fo_status_completed');
+
+			$conversion_data->total_approved_count = model('AgentStudent')::whereIn('list_id', $as_list_ids)
+			->where('finance_office_status', $student_fo_status_completed->id)->count();
+
+			$conversion_data->total_approved_percentage = $conversion_data->total_approved_count ? (($conversion_data->total_approved_count / $auto_verify_data->total_submitted_count) * 100) : 0;
+			$conversion_data->total_approved_percentage = round($conversion_data->total_approved_percentage);
+
+			return res_msg('Dashboard Data', 200, [
+				'auto_verify_data' => $auto_verify_data,
+				'conversion_data' => $conversion_data,
+			]);
+			
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

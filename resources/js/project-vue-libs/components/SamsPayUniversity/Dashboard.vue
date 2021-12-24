@@ -1,6 +1,24 @@
 <template>
 <section class="dashboard">
     <main-layout>
+		<div class="row mb-1">
+			<div class="col-12">
+				<div class="card">
+					<div class="card-body">
+						<div class="row">
+							<div class="col-sm-5 mx-auto">
+								<div class="row text-center">
+									<label for="intake_id" class="col-sm-3 col-form-label">Intake Filter</label>
+									<div class="col-sm-9">
+										<treeselect v-model="search.intake_id" :options="treeselectIntakeList" @change="getDataByIntake()" id="intake_id" placeholder="Select intake" autocomplete="off"/>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
 
         <div class="row match-height" style="margin-bottom:25px;">
             <!-- Earnings Card -->
@@ -28,9 +46,11 @@
             <div class="col-xl-8 col-md-6 col-12">
                 <div class="card card-statistics">
                     <div class="card-header">
-											<h4 class="card-title">September 2021</h4>
+											<h4 class="card-title" v-if="intakeItem" v-html="intakeItem.name"></h4>
 											<div class="d-flex align-items-center">
-													<p class="card-text font-small-2 mr-25 mb-0">10 Oct 2021 - 20 Oct 2021</p>
+													<p class="card-text font-small-2 mr-25 mb-0">
+														Intake Period: {{ intakeItem ? dDate(intakeItem.start_date) : '' }} - {{ intakeItem ? dDate(intakeItem.end_date) : '' }}
+													</p>
 											</div>
                     </div>
                     <div class="card-body statistics-body">
@@ -82,7 +102,8 @@
                                         </div>
                                     </div>
                                     <div class="media-body my-auto">
-                                        <h4 class="font-weight-bolder mb-0">${{ submission_statistics.projected_commission }}</h4>
+                                        <!-- <h4 class="font-weight-bolder mb-0">${{ submission_statistics.projected_commission }}</h4> -->
+                                        <h4 class="font-weight-bolder mb-0">$0</h4>
                                         <p class="card-text font-small-3 mb-0">Projected Commission</p>
                                     </div>
                                 </div>
@@ -101,7 +122,7 @@
                 <div class="card-header">
                     <div>
                         <h4 class="card-title">Gateway Statistics</h4>
-                        <p class="card-text font-small-2">September 2021</p>
+                        <p class="card-text font-small-2" v-if="intakeItem" v-html="intakeItem.name"></p>
                     </div>
 										<b-dropdown  variant="link" toggle-class="text-decoration-none" no-caret size="sm">
 											<template #button-content>
@@ -181,11 +202,11 @@
                     <div class="row border-top text-center mx-0">
                         <div class="col-6 border-right py-1">
                             <p class="card-text text-muted mb-0">Total Submitted</p>
-                            <h3 class="font-weight-bolder mb-0">16,339</h3>
+                            <h3 class="font-weight-bolder mb-0" v-html="autoVerifyData.total_submitted_count">16,339</h3>
                         </div>
                         <div class="col-6 py-1">
                             <p class="card-text text-muted mb-0">Auto Verified</p>
-                            <h3 class="font-weight-bolder mb-0">13,561</h3>
+                            <h3 class="font-weight-bolder mb-0" v-html="autoVerifyData.total_verify_count">13,561</h3>
                         </div>
                     </div>
                 </div>
@@ -204,11 +225,11 @@
                     <div class="row border-top text-center mx-0">
                         <div class="col-6 border-right py-1">
                             <p class="card-text text-muted mb-0">Total Submitted</p>
-                            <h3 class="font-weight-bolder mb-0">16,339</h3>
+                            <h3 class="font-weight-bolder mb-0" v-html="autoVerifyData.total_submitted_count">16,339</h3>
                         </div>
                         <div class="col-6 py-1">
                             <p class="card-text text-muted mb-0">Approved</p>
-                            <h3 class="font-weight-bolder mb-0">13,561</h3>
+                            <h3 class="font-weight-bolder mb-0" v-html="conversionData.total_approved_count">13,561</h3>
                         </div>
                     </div>
                 </div>
@@ -227,16 +248,25 @@ import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 import VueApexCharts from 'vue-apexcharts';
 import { BDropdown, BDropdownItem } from 'bootstrap-vue';
+import Treeselect from '@riophae/vue-treeselect';
 
 export default{
 	name: 'Dashbaord',
 	components:{
 		MainLayout,
 		VueApexCharts,
-		BDropdown, BDropdownItem
+		BDropdown, BDropdownItem,
+		Treeselect
 	},
 	data:()=>{
 		return {
+			treeselectIntakeList: [],
+			search: {
+				intake_id: null,
+			},
+			intakeItem: {},
+			autoVerifyData: {},
+			conversionData: {},
 			info:{
 				total_agents:0,
 				newly_signed_agents:0,
@@ -496,15 +526,29 @@ export default{
 			}
 		};
 	},
+	watch: {
+		'search.intake_id': function(intake_id) {
+			this.getDataByIntake(intake_id)
+		}
+	},
 	methods:{
-		dashboard_init_data: async function(){
+		getDataByIntake: function(intake_id) {
+			const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
+			this.intakeItem = ObjectIntake ? ObjectIntake : {}
+			console.log('intake_id', intake_id)
+			this.dashboard_init_data(intake_id)
+			this.dashboard_gateway_statistics(intake_id)
+			this.getAutoVerifyStudentData(intake_id)
+		},
+		dashboard_init_data: async function(intake_id){
 
 			var ref=this;
 			var jq=ref.jq();
 			var url=ref.url('api/v1/university/ajax/dashboard_init_data');
 
 			try{
-				var res=await jq.get(url);
+				const params = { intake_id: intake_id}
+				var res=await jq.get(url, params);
 				ref.info.total_agents=res.data.total_agents;
 				ref.info.newly_signed_agents=res.data.newly_signed_agents;
 				ref.agent_statistics.series=res.data.agent_statistics_series;
@@ -514,28 +558,68 @@ export default{
 			}
 
 		},
-		dashboard_gateway_statistics: async function(){
+		dashboard_gateway_statistics: async function(intake_id){
 
 			var ref=this;
 			var jq=ref.jq();
 			var url=ref.url('api/v1/university/ajax/dashboard_gateway_statistics');
 
 			try{
-				var res=await jq.get(url);
-				ref.gateway_statistics=res.data.gateway_statistics;
+				const params = { intake_id: intake_id}
+				var res=await jq.get(url, params);
+				ref.gateway_statistics=res.data.gateway_statistics
+				console.log('ref.gateway_statistics', ref.gateway_statistics)
 			}catch(error){
 				console.log(error);
 			}
 
-		}
+		},
+        getIntakeList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_list'));
+				if (res.data.list) {
+					this.intakeList = res.data.list
+					this.treeselectIntakeList = res.data.list.map(item => {
+						return {
+							id: item.id,
+							label: item.name
+						}
+					})
+					this.search.intake_id = this.treeselectIntakeList[0].id
+				}
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getAutoVerifyStudentData: async function(intake_id){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+				const params = { intake_id: intake_id}
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_auto_verify_student_data_by_intake'), params);
+				this.autoVerifyData = res.data.auto_verify_data
+				this.auto_verified_statistics.series = [res.data.auto_verify_data.total_verify_percentage]
+				this.conversionData = res.data.conversion_data
+				this.conversion_statistics.series = [res.data.conversion_data.total_approved_percentage]
+				console.log('Res', res)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
 	},
 	created: function(){
 		this.setup_urls();
 	},
 	mounted: function(){
 		feather.replace();
-		this.dashboard_init_data();
-		this.dashboard_gateway_statistics();
+		// this.dashboard_init_data();
+		// this.dashboard_gateway_statistics();
+		this.getIntakeList()
 	}
 }
 </script>
