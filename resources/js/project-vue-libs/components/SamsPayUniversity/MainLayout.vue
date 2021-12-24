@@ -526,13 +526,13 @@ export default{
                                 url:'/settings/course-level',
                                 permission: 'course_level',
                             },
-                            {
-                                id: 'agent_account_managers',
-                                label: 'Account Managers',
-                                icon: 'users',
-                                url:'/settings/agent-account-managers',
-                                permission: 'account_managers',
-                            },
+                            // {
+                            //     id: 'agent_account_managers',
+                            //     label: 'Account Managers',
+                            //     icon: 'users',
+                            //     url:'/settings/agent-account-managers',
+                            //     permission: 'account_managers',
+                            // },
                             {
                                 id: 'permits',
                                 label: 'Permission List',

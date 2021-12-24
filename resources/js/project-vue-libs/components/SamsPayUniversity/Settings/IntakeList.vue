@@ -45,42 +45,42 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th width="1%">#</th>
-                                <th width="8%">Intake</th>
-                                <th width="8%">Gateway Open</th>
-                                <th width="8%">Deadline</th>
-                                <th width="5%" class="text-center">Total Agents</th>
-                                <th width="5%" class="text-center">Total Students</th>
-                                <th width="8%" class="text-center">Auto Verified</th>
-                                <th width="8%" class="text-center">Not Tagged</th>
-                                <th width="5%" class="text-center">Status</th>
-                                <th width="26%" class="text-center">Action</th>
+                                <th width="1%" class="px-1">#</th>
+                                <th width="8%" class="px-1">Intake</th>
+                                <th width="10%" class="px-1">Gateway Open</th>
+                                <th width="8%" class="px-1">Deadline</th>
+                                <th width="10%" class="px-1 text-center">Total Agents</th>
+                                <th width="10%" class="px-1 text-center">Total Students</th>
+                                <th width="10%" class="px-1 text-center">Auto Verified</th>
+                                <th width="8%" class="px-1 text-center">Not Tagged</th>
+                                <th width="5%" class="px-1 text-center">Status</th>
+                                <th width="15%" class="px-1 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData && listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
-                                <td v-html="index + 1"></td>
-                                <td>
-                                    <span class="d-block" v-html="dMonth(item.intake_month)"></span>
+                                <td v-html="index + 1" class="px-1"></td>
+                                <td class="px-1">
+                                    <!-- <span class="d-block" v-html="dMonth(item.intake_month)"></span> -->
                                     <span class="badge badge-light-info" v-html="item.name"></span>
                                 </td>
-                                <td v-html="dDate(item.start_date)"></td>
-                                <td v-html="dDate(item.end_date)"></td>
-                                <td class="total-agents text-center" v-html="item.related_agent_list.length"></td>
-                                <td class="total-students text-center" v-html="item.total_submitted_students"></td>
-                                <td class="auto-verified text-center">
+                                <td class="px-1" v-html="dDate(item.start_date)"></td>
+                                <td class="px-1" v-html="dDate(item.end_date)"></td>
+                                <td class="px-1 total-agents text-center" v-html="item.related_agent_list.length"></td>
+                                <td class="px-1 total-students text-center" v-html="item.total_submitted_students"></td>
+                                <td class="px-1 auto-verified text-center">
                                     <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
                                 </td>
 
-                                <td class="not-tagged text-center">
+                                <td class="px-1 not-tagged text-center">
                                     <span v-if="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'" v-html="item.unverified_bulk_students"></span>
                                     <span v-else>-</span>
                                 </td>
 
-                                <td class="text-center">
+                                <td class="px-1 text-center">
                                     <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
                                 </td>
-                                <td class="text-right px-0">
+                                <td class="text-right px-1">
 
                                     <!-- <button v-show="cn(item, 'verification_status.code', null) && item.verification_status.code=='upload_bulk_student'" class="btn btn-outline-warning btn-sm" v-on:click="goto_bulk_import(item)" style="margin-right: 5px;" v-tooltip="'Import'">
                                         <upload-icon size="1.5x" class="custom-class"></upload-icon>

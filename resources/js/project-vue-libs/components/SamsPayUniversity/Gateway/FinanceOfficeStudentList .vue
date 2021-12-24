@@ -78,27 +78,28 @@
                 </h6>
 
             </div>
-            <div class="col-md-7 d-flex">
-                <div class="col-md-9">
-                    <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
-                    <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light ml-1" v-on:click="reviewFinanceOfficeStudentList()">
+            <div class="col-md-7 text-right">
+                <!-- <div class="col-md-9"> -->
+                    <a download :href="info.download_url" class="btn btn-primary waves-effect mr-50"><i data-feather='download'></i> Download</a>
+                    <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light mr-50" v-on:click="reviewFinanceOfficeStudentList()">
                         <span>Send Back To I.O.</span>
                     </button>
-                    <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_confirm_list()">
+                    <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light mr-50'" v-on:click="submit_to_confirm_list()">
                         <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                         <span v-if="disabled == true"> Completed</span>
                         <span v-else> Send List to C.L</span>
                     </button>
-                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success ml-1">
+                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-50">
                         Completed
                         <i class="fa fa-check ml-1 text-success"></i>
                     </span>
+                    <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
                     <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
-                </div>
-                <div class="col-md-3">
+                <!-- </div> -->
+                <!-- <div class="col-md-3">
                     <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                </div>
+                </div> -->
             </div> 
         </div>
 

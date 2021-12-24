@@ -157,6 +157,22 @@ class AjaxController extends Controller{
 				$qb->whereNull('signed_up_at');
 			}
 
+			if ($req->status == 'new'){
+				$agent_status_pending = get_status('uni_agent_status_pending');
+				$qb->where('uni_status_id', $agent_status_pending->id);
+			}
+
+			if ($req->status == 'active'){
+				$status_active = get_status('uni_agent_status_approved');
+				$qb->where('uni_status_id', $status_active->id);
+			}
+
+			if ($req->status == 'inactive'){
+				$status_inactive = get_status('uni_agent_status_inactive');
+				$status_suspended = get_status('uni_agent_status_suspended');
+				$qb->whereIn('uni_status_id', [$status_inactive->id, $status_suspended->id]);
+			}
+
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
@@ -798,8 +814,8 @@ class AjaxController extends Controller{
 			]);
 		}  else if ($name == "get_agency_list_count") {
 
-			$status_inactive = model('Status')::where('code', 'uni_agent_status_inactive')->first();
-			$status_suspended = model('Status')::where('code', 'uni_agent_status_suspended')->first();
+			$status_inactive = get_status('uni_agent_status_inactive');
+			$status_suspended = get_status('uni_agent_status_suspended');
 			$status_active = get_status('uni_agent_status_approved');
 			
 	        $total_row = $auth_uni->agent_companies()->count();
@@ -816,7 +832,6 @@ class AjaxController extends Controller{
 			$agent_status_pending=get_status('uni_agent_status_pending');
 
 			$newly_signed_up_count = $auth_uni->agent_companies()->where([
-				//['signed_up_at', '>=', Carbon::now()->subDays(30)],
 				'uni_status_id'=>$agent_status_pending->id
 			])->count();
 
@@ -2520,7 +2535,7 @@ class AjaxController extends Controller{
 
 			
 
-	    return res_msg('Agency list count', 200, [
+	    	return res_msg('Agency list count', 200, [
 				'total_agents'=>$total_agents,
 				'total_agent_signed_up'=>$total_agent_signed_up,
 				'inactive_agents'=>$inactive_agents,
@@ -5432,6 +5447,16 @@ class AjaxController extends Controller{
 
 			return res_msg('User created successfully!');
 
+		} else if ($name == "update_university_user_active_status") {
+
+			$user = model('User')::find($req->id);
+
+			$user->update([
+				'active' => $req->active == 'true' ? 1 : 0,
+			]);
+
+			return res_msg('User active status updated successfully!');
+			
 		} else if ($name == "update_user_with_role") {
 
 			$validator = Validator::make($req->all(), [
@@ -5620,6 +5645,14 @@ class AjaxController extends Controller{
 			$AgentStudentList->save();
 
 			$agentStudentCount = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
+			
+			act_log([
+				'code'=>'agent_student_list',
+				'model'=> $AgentStudentList,
+				'action'=>'Update',
+				'subject'=> 'List send from International Office to Finance Office',
+				'user'=>$auth_user,
+			]);
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Finance Office.');
 
@@ -5636,6 +5669,14 @@ class AjaxController extends Controller{
 				'list_id'=>$as_list->id,
 				'finance_office_status'=>$fo_status_completed->id
 			])->count();
+			
+			act_log([
+				'code'=>'agent_student_list',
+				'model'=> $as_list,
+				'action'=>'Update',
+				'subject'=> 'List send from Finance Office to Confirmed List',
+				'user'=>$auth_user,
+			]);
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 
@@ -5648,6 +5689,14 @@ class AjaxController extends Controller{
 			$as_list->cl_status = $cl_status_confirmed->id;
 			$as_list->cl_accepted_at = $carbon::now();
 			$as_list->save();
+			
+			act_log([
+				'code'=>'agent_student_list',
+				'model'=> $as_list,
+				'action'=>'Update',
+				'subject'=> 'List send from Confirmed List to Agent',
+				'user'=>$auth_user,
+			]);
 
 			$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
 
@@ -6590,7 +6639,7 @@ class AjaxController extends Controller{
 			return res_msg('Student list request status updated.');
 
 		} else if($name=="review_finance_office_student_list"){
-			// info($req->all());
+			$agentStudentList = new \stdCLass();
 			foreach ($req->params as $key => $item) {
 				// $AgentStudent = model('AgentStudent')::find($item['id']);
 				// $AgentStudent->io_status = NULL;
@@ -6600,27 +6649,42 @@ class AjaxController extends Controller{
 				$agentStudentList->io_status = NULL;
 				$agentStudentList->save();
 
-				if($req->reason){
+			}
 
-					model('StatusRemarks')::updateOrCreate([
-						'agent_student_list_id'=>$agentStudentList->id,
-						'status_id'=>NULL,
-						'agent_student_id'=>NULL,
-						'stages'=>'FO',
-						'remarks_type'=>'fo_review_remarks'
-					], [
-						'remarks'=>$req->reason,
-						'added_by'=>$auth_user->id,
-						'added_at'=>now()->toDateString()
-					]);
+			if($req->reason){
 
-				}
+				model('StatusRemarks')::updateOrCreate([
+					'agent_student_list_id'=>$agentStudentList->id,
+					'status_id'=>NULL,
+					'agent_student_id'=>NULL,
+					'stages'=>'FO',
+					'remarks_type'=>'fo_review_remarks'
+				], [
+					'remarks'=>$req->reason,
+					'added_by'=>$auth_user->id,
+					'added_at'=>now()->toDateString()
+				]);
 
 			}
 
+			$subject = '';
+			if ($req->reason) {
+				$subject = "List send back from Finance Office to International Office with reason: $req->reason";
+			} else {
+				$subject = 'List send back from Finance Office to International Office';
+			}
+			
+			act_log([
+				'code'=>'agent_student_list',
+				'model'=> $agentStudentList,
+				'action'=>'Update',
+				'subject'=> $subject,
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('Send to review finance office student list data', 200);
 
-		}elseif($name=="set_notification_read_at"){
+		} else if($name=="set_notification_read_at"){
 
 			$v=validate_ajax([
 				'notification_id'=>'required|exists:notifications,id'

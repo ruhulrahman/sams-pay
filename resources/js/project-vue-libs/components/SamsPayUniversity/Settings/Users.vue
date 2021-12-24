@@ -45,6 +45,7 @@
                                 <th>Name</th>
                                 <th>Email</th>
                                 <th>Role</th>
+                                <th>Active</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
                         </thead>
@@ -59,6 +60,16 @@
                                 </td>
                                 <td>
                                     <span v-if="item.user_role" v-html="item.user_role.role.role_name"></span>
+                                </td>
+                                <td>
+                                    <b-form-checkbox
+                                        v-model="item.active"
+                                        v-on:change="updateActiveStatus(item)"
+                                        :id="'active'+item.id"
+                                        class="custom-control-success"
+                                        name="check-button"
+                                        switch
+                                    />
                                 </td>
                                 <td class="text-center">
 
@@ -134,6 +145,7 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+import { BFormCheckbox } from 'bootstrap-vue'
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 
@@ -146,6 +158,7 @@ export default{
         EditIcon,
         Trash2Icon,
         XIcon,
+        BFormCheckbox
     },
     data:()=>{
         return {
@@ -190,8 +203,12 @@ export default{
             try {
                 ref.wait_me('.user-role-table');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_user_role_list'));
-                this.listData = res.data.list
-                // console.log('this.listData', this.listData)
+                if (res.data.list.length) {
+                    this.listData = res.data.list.map(item => {
+                        const objData = { active : item.active == 1 ? true : false }
+                        return Object.assign({}, item, objData)
+                    })
+                }
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -231,6 +248,22 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_me_insert_form', 'hide');
+            }
+        },
+        updateActiveStatus: async function (item) {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_university_user_active_status'), item);
+                ref.alert(res.msg);
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
             }
         },
         updateFormData: async function () {

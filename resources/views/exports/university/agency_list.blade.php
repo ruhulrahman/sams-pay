@@ -91,6 +91,30 @@
         </td>
     </tr>
     @endif
+    
+    @if($searchingData->new)
+    <tr>
+        <td colspan="11" style="text-align: center">
+            <span>New: {{ $searchingData->new }}</span>
+        </td>
+    </tr>
+    @endif
+    
+    @if($searchingData->active)
+    <tr>
+        <td colspan="11" style="text-align: center">
+            <span>Active: {{ $searchingData->active }}</span>
+        </td>
+    </tr>
+    @endif
+    
+    @if($searchingData->inactive)
+    <tr>
+        <td colspan="11" style="text-align: center">
+            <span>Inactive: {{ $searchingData->inactive }}</span>
+        </td>
+    </tr>
+    @endif
 </table>
 
 <table>

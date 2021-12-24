@@ -248,7 +248,7 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th>Territory Name</th>
-                                                                        <th>Region</th>
+                                                                        <!-- <th>Region</th> -->
                                                                         <th>Countries</th>
                                                                     </tr>
                                                                 </thead>
@@ -257,9 +257,9 @@
                                                                         <td>
                                                                             <span class="badge badge-light-secondary mt-1" v-html="agentCompany.territory.name"></span>
                                                                         </td>
-                                                                        <td>
+                                                                        <!-- <td>
                                                                             <span v-for="regions_country in agentCompany.territory.regions_countries" :key="regions_country.id" class="badge badge-light-info mr-1 mt-1" v-html="regions_country.region.title"></span>
-                                                                        </td>
+                                                                        </td> -->
                                                                         <td>
                                                                             <span v-for="map in agentCompany.territory.maps" :key="map.id" class="badge badge-light-primary mr-1 mt-1" v-html="map.country.name"></span>
                                                                         </td>

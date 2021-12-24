@@ -267,10 +267,12 @@ export default{
                 ref.wait_me('.user-role-table');
                 const params = Object.assign({}, this.search)
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_permits_list'), params);
-                this.listData = res.data.list.map(item => {
-                    const objData = { active : item.active == 1 ? true : false }
-                    return Object.assign({}, item, objData)
-                })
+                if (res.data.list.length) {
+                    this.listData = res.data.list.map(item => {
+                        const objData = { active : item.active == 1 ? true : false }
+                        return Object.assign({}, item, objData)
+                    })
+                }
                 // console.log('res.data.list', this.listData)
                 const parentList = res.data.list.filter(item => item.parent_id == null)
                 this.parentList = parentList.map(item => {

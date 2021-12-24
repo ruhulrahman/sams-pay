@@ -37,7 +37,7 @@
                         <tr>
                             <th class="text-center" width="20px">#</th>
                             <th>Territory Name</th>
-                            <th>Region</th>
+                            <!-- <th>Region</th> -->
                             <th>Countries</th>
                             <th class="text-center">Actions</th>
                         </tr>
@@ -48,9 +48,9 @@
                             <td>
                                 <span v-html="item.name"></span>
                             </td>
-                            <td>
+                            <!-- <td>
                                 <span v-for="regions_country in item.regions_countries" :key="regions_country.id" class="badge badge-secondary mr-1 mt-1" v-html="regions_country.region.title"></span>
-                            </td>
+                            </td> -->
                             <td>
                                 <span v-for="map in item.maps" :key="map.id" class="badge badge-primary mr-1 mt-1" v-html="map.country.name"></span>
                             </td>
@@ -101,7 +101,7 @@
                 </div>
             </div>
 
-            <div class="form-row">
+            <!-- <div class="form-row">
                 <div class="col form-group">
                     <label for="">
                         Select Region
@@ -109,7 +109,7 @@
                     </label>
                     <treeselect multiple v-model="form.territory.maps.region_ids" :options="regionTreeSelectList"/>
                 </div>
-            </div>
+            </div> -->
 
             <div class="form-row">
                 <div class="col form-group">

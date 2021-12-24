@@ -82,25 +82,21 @@
                 </h6>
 
             </div>
-            <div class="col-md-7 d-flex">
-                <div class="col-md-9">
-                    <a download :href="info.download_url" class="btn btn-primary waves-effect" style="margin-left: 4%;"><i data-feather='download'></i> Download</a>
-                    <button v-if="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light ml-1'" v-on:click="submit_to_finance_office()">
+            <div class="col-md-7 text-right">
+                    <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
+                    <button v-if="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_finance_office()">
                         <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                         <!-- <span v-if="disabled == true"> Completed</span> -->
                         <span> Send List to Finance Office</span>
                     </button>
-                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success ml-1">
+                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-1">
                         Completed
                         <i class="fa fa-check ml-1 text-success"></i>
                     </span>
                     <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
                     
-                    <i v-if="info.review_reason" class="fa fa-info-circle text-warning fa-lg ml-50" aria-hidden="true" v-tooltip="'Review Reason: '+info.review_reason"></i>
-                </div>
-                <div class="col-md-3">
+                    <i v-if="info.review_reason" class="fa fa-info-circle text-warning fa-lg mr-1" aria-hidden="true" v-tooltip="'Review Reason: '+info.review_reason"></i>
                     <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                </div>
             </div>
         </div>
 

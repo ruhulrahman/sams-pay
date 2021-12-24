@@ -1105,6 +1105,13 @@ class DownloadController extends Controller{
 			$searchingData->region = '';
 			$searchingData->country = '';
 			$searchingData->acc_manager = '';
+			$searchingData->status_name = '';
+			$searchingData->signed_up = '';
+			$searchingData->new = '';
+			$searchingData->active = '';
+			$searchingData->inactive = '';
+			// $searchingData->generated_by = '';
+			// $searchingData->generated_at = '';
 
 
 
@@ -1181,6 +1188,25 @@ class DownloadController extends Controller{
 			if ($req->signed_up_id == 2){
 				$searchingData->signed_up = 'No';
 				$qb->whereNull('signed_up_at');
+			}
+
+			if ($req->status == 'new'){
+				$searchingData->new = 'Yes';
+				$agent_status_pending = get_status('uni_agent_status_pending');
+				$qb->where('uni_status_id', $agent_status_pending->id);
+			}
+
+			if ($req->status == 'active'){
+				$searchingData->active = 'Yes';
+				$status_active = get_status('uni_agent_status_approved');
+				$qb->where('uni_status_id', $status_active->id);
+			}
+
+			if ($req->status == 'inactive'){
+				$searchingData->inactive = 'Yes';
+				$status_inactive = get_status('uni_agent_status_inactive');
+				$status_suspended = get_status('uni_agent_status_suspended');
+				$qb->whereIn('uni_status_id', [$status_inactive->id, $status_suspended->id]);
 			}
 
 			$result = $qb->get();
