@@ -55,16 +55,24 @@
             <template #modal-title>
                 <span class="text-uclan">Sample View</span>
             </template>
+            <div class="form-row">
+                <div class="col-12">
+                    <div v-if="universityItem" class="text-center mb-2">
+                        <img :src="universityItem.logo_url" width="150px" alt="logo">
+                    </div>
+                </div>
+            </div>
             <div class="form-row  justify-content-center mb-1 mt-1" v-for="(row, index) in emailSectionList" :key="index">
                 <div class="col-9">
                     <div class="card">
                         <div class="card-body wait_me_insert_form sameple_content">
                             <div class="form-row">
                                 <div class="col-12">
-                                    <div v-if="createdByItem" class="text-center mb-2">
+                                    <!-- <div v-if="createdByItem" class="text-center mb-2">
                                         <img :src="createdByItem.university.logo_url" width="150px" alt="logo">
-                                    </div>
-                                    <h3 class="text-center title" v-html="row.title"></h3>
+                                    </div> -->
+                                    <!-- <h3 class="text-center title" v-html="row.title"></h3> -->
+                                    <h3 class="text-center title" v-if="emailItem.header && index == 0" v-html="emailItem.header"></h3>
                                     <div v-if="row.image_url">
                                         <img :src="row.image_url" width="100%" alt="">
                                     </div>
@@ -77,12 +85,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-12">
+                <!-- <div class="col-12">
                     <div class="text-center mt-1">
                         <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at  <a :href="'mailto:' + authUserData.email" v-html="authUserData.email"></a>  because it is officially registered  with the University Finance office</p>
                         <p class="footer_text" v-html="row.footer_text"></p>
                         <div v-if="createdByItem.university" class="text-center mt-2 mb-5">
                             <img :src="createdByItem.university.logo_url" width="150px" alt="logo">
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+            <div class="form-row">
+                <div class="col-12">
+                    <div class="text-center mt-1">
+                        <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at  <a :href="'mailto:' + authUserData.email" v-html="authUserData.email"></a>  because it is officially registered  with the University Finance office</p>
+                        <p class="footer_text" v-if="authUserData.university" v-html="authUserData.university.name + ', ' + authUserData.university.address"></p>
+                        <div v-if="universityItem" class="text-center mt-2 mb-5">
+                            <img :src="universityItem.logo_url" width="150px" alt="logo">
                         </div>
                     </div>
                 </div>
@@ -221,6 +240,8 @@ export default{
     data:()=>{
         return {
             saveData: true,
+            emailItem: {},
+            universityItem: {},
             emailSectionList: [],
             receiverAgentCompanyList: [],
             flag:{
@@ -248,8 +269,10 @@ export default{
             this.$refs.receiver_list_modal.show()
         },
         showEmailTemplateSampleModal: function (item) {
+            this.emailItem = item
             this.emailSectionList = item.email_sections
             this.createdByItem = item.created_by
+            this.universityItem = item.university
             this.$refs.email_template_sample_modal.show()
         },
         async searchData () {

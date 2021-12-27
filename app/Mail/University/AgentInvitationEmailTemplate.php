@@ -13,7 +13,7 @@ use App\Models\EmailSetting;
 class AgentInvitationEmailTemplate extends Mailable{
 
     use Queueable, SerializesModels;
-    public $uni, $info, $email_sections, $auth_user, $subject;
+    public $uni, $info, $suite_email, $email_sections, $auth_user, $subject;
 
     public function __construct(University $uni, $auth_user, Array $info=[]){
         $this->uni=$uni;
@@ -26,6 +26,8 @@ class AgentInvitationEmailTemplate extends Mailable{
             'uni_id' => $uni->id,
             'email_code' => 'agent_invitation',
         ])->first();
+        
+        $this->suite_email = $marketingSuiteEmail;
 
         if ($marketingSuiteEmail) {
             $this->subject = "$uni->short_name $marketingSuiteEmail->subject Agent Signup Invitation";
