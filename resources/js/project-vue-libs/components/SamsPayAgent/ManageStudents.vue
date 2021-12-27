@@ -222,7 +222,7 @@
                                                     <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                             </div>
                                             <small @click="editData(item)" class="emp_post text-muted" >
-                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                                <span v-html="dDate(item.dob)"></span> ★
                                             <span v-html="item.funding_source"></span>
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">
