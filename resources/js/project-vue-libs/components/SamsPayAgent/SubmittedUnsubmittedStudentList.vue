@@ -427,6 +427,7 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
+            this.search.auth_id = ref.store_auth_user.id
             var qstr = new URLSearchParams(this.search).toString()
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);

@@ -257,7 +257,7 @@ import StudentRemarks from './Partials/StudentRemarks.vue';
 
 export default{
     name: 'ConfirmStudentList',
-    props: ['list_info'],
+    props: ['list_info', 'ss_counter'],
     components:{
         BPagination,
         BDropdown, BDropdownItem,
@@ -528,11 +528,13 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, added_to_intake_at: 1 },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_confirm_agent_student_list_by_list_id'), params);
-                if (res.data.studentList.length) {
-                    this.studentList = res.data.studentList.map(item => {
-                        const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
-                        return Object.assign({}, item, { submission_status: StatusData })
-                    });
+                if (res.data.studentList) {
+                    if (res.data.studentList.data.length) {
+                        this.studentList = res.data.studentList.data.map(item => {
+                            const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
+                            return Object.assign({}, item, { submission_status: StatusData })
+                        });
+                    }
                 }
                 this.paginationData(res.data.studentList)
 
