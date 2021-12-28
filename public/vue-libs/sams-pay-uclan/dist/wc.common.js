@@ -139523,7 +139523,7 @@ var SamsPayUclan_component = normalizeComponent(
   
 )
 
-/* harmony default export */ var components_SamsPayUclan = (SamsPayUclan_component.exports);
+/* harmony default export */ var SamsPayUclan = (SamsPayUclan_component.exports);
 // CONCATENATED MODULE: ./src/main.js
 
 
