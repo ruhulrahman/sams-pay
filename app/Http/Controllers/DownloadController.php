@@ -923,7 +923,9 @@ class DownloadController extends Controller{
 			$searchingData->generated_by = $auth_user->name;
 			$searchingData->generated_at =  date("d M Y H:i:s a");
 
-			$university = model('University')::find($auth_user->institute_id);
+			$uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+
+			$university = model('University')::find($uniAgentCompany->uni_id);
 			$searchingData->university = $university->name;
 
             return Excel::download(new StudentListExport($result, $searchingData), 'submitted_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
@@ -1086,10 +1088,13 @@ class DownloadController extends Controller{
 	        }
 
 			$auth_user = model('User')::find($req->auth_id);
+			info ($auth_user);
 			$searchingData->generated_by = $auth_user->name;
 			$searchingData->generated_at =  date("d M Y H:i:s a");
 
-			$university = model('University')::find($auth_user->institute_id);
+			$uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+
+			$university = model('University')::find($uniAgentCompany->uni_id);
 			$searchingData->university = $university->name;
 
             return Excel::download(new StudentListExport($result, $searchingData), 'confirmed_student_list-'.date("d-m-Y-H:i:s").'.xlsx');

@@ -170,7 +170,7 @@
                                                     <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                             </div>
                                             <small class="emp_post text-muted" >
-                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                                <span v-html="dDate(item.dob)"></span> ★
                                             <span v-html="item.funding_source"></span>
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">
@@ -254,7 +254,7 @@ import StudentRemarks from './Partials/StudentRemarks.vue';
 
 export default{
     name: 'DisputedStudentList',
-    props: ['list_info'],
+    props: ['list_info', 'ss_counter'],
     components:{
         BPagination,
         // BDropdown, BDropdownItem,
@@ -483,6 +483,7 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
+            this.search.auth_id = ref.store_auth_user.id
             var qstr = new URLSearchParams(this.search).toString()
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
@@ -533,20 +534,20 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, added_to_intake_at: 1 },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_disputed_agent_student_list_by_list_id'), params);
-
-                if(res.data.studentList.length ){
-
-                    this.studentList =res.data.studentList.map(item => {
-                        let submissionStatusData = {}
-                        let financialStatusData = {}
-                        if (item.submission_status) {
-                            submissionStatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
-                        }
-                        if (item.finance_office_status_data) {
-                            financialStatusData = Object.assign({}, item.finance_office_status_data, JSON.parse(item.finance_office_status_data.data))
-                        }
-                        return Object.assign({}, item, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
-                    });
+                if(res.data.studentList){
+                    if (res.data.studentList.data.length) {
+                        this.studentList =res.data.studentList.data.map(item => {
+                            let submissionStatusData = {}
+                            let financialStatusData = {}
+                            if (item.submission_status) {
+                                submissionStatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
+                            }
+                            if (item.finance_office_status_data) {
+                                financialStatusData = Object.assign({}, item.finance_office_status_data, JSON.parse(item.finance_office_status_data.data))
+                            }
+                            return Object.assign({}, item, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
+                        });
+                    }
 
                 }
 

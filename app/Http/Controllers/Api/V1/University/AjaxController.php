@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\Validator;
 use phpDocumentor\Reflection\Types\Null_;
 use Illuminate\Support\Facades\Notification;
 
+use function PHPUnit\Framework\isEmpty;
+
 class AjaxController extends Controller{
 	
 	public function get(Request $req, $name){
@@ -2757,6 +2759,7 @@ class AjaxController extends Controller{
 				'email_sections',
 				'created_by',
 				'created_by.university',
+				'university',
 			)->where([
 				'uni_id' => $auth_uni->id,
 				'email_type' => 'suite',
@@ -7440,6 +7443,7 @@ class AjaxController extends Controller{
 			$msEmail = model('MarketingSuiteEmail')::create([
 				'campaign_name' => $req->campaign_name,
 				'subject' => $req->subject,
+				'header' => $req->header,
 				'uni_id' => $auth_uni->id,
 				'recipients_status' => $req->recipients_status,
 				// 'email_code' => $uni_agent_status_active->id == $req->recipients_status ? 'agent_invitation' : NULL,
@@ -7512,9 +7516,16 @@ class AjaxController extends Controller{
 			// 	$MarketingSuiteEmailSection->delete();
 			// }
 
+			$footer_text = "$auth_uni->name, $auth_uni->address";
+
 			foreach($req->sections as $item) {
 				$section = model('MarketingSuiteEmailSection')::find($item['id']);
 				if ($section) {
+					
+					if ($item['attachment'] == 'false' && $section->img_id) {
+						delete_aws_media($section->img_id);
+					}
+
 					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
 						$aws_media = upload_aws_media($item['attachment']);
 						if ($aws_media) {
@@ -7527,7 +7538,8 @@ class AjaxController extends Controller{
 						'btn' => trim($item['btn']),
 						'url' => trim($item['url']),
 						'body_text' => $item['body_text'],
-						'footer_text' => $item['footer_text'],
+						// 'footer_text' => $item['footer_text'],
+						'footer_text' => $footer_text,
 						'updated_at' => now(),
 					]);
 
@@ -7537,6 +7549,7 @@ class AjaxController extends Controller{
 					if ($item['attachment'] instanceof \Illuminate\Http\UploadedFile) {
 						$aws_media = upload_aws_media($item['attachment']);
 					}
+
 					model('MarketingSuiteEmailSection')::create([
 						'ms_email_id' => $msEmail->id,
 						'title' => $item['title'],
@@ -7544,7 +7557,8 @@ class AjaxController extends Controller{
 						'url' => $item['url'],
 						'img_id' => empty($aws_media) ? NULL : $aws_media->id,
 						'body_text' => $item['body_text'],
-						'footer_text' => $item['footer_text'],
+						// 'footer_text' => $item['footer_text'],
+						'footer_text' => $footer_text,
 						'created_at' => now(),
 					]);
 				}
@@ -7575,6 +7589,7 @@ class AjaxController extends Controller{
 			$msEmail->update([
 				'campaign_name' => $req->campaign_name,
 				'subject' => $req->subject,
+				'header' => $req->header,
 				'uni_id' => $auth_uni->id,
 				'recipients_status' => $req->recipients_status,
 				'total_receiver' => $req->total_receiver,
@@ -7634,6 +7649,7 @@ class AjaxController extends Controller{
 			$msEmail->update([
 				'campaign_name' => $req->campaign_name,
 				'subject' => $req->subject,
+				'header' => $req->header,
 				'uni_id' => $auth_uni->id,
 				'recipients_status' => $req->recipients_status,
 				'total_receiver' => $req->total_receiver,

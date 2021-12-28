@@ -14,7 +14,7 @@ use App\Models\UniversityIntake;
 class InkateEmail extends Mailable{
 
     use Queueable, SerializesModels;
-    public $uni, $intake, $info, $auth_user, $template, $email_sections;
+    public $uni, $intake, $info, $auth_user, $template, $email_suite, $email_sections;
 
     public function __construct(University $uni, UniversityIntake $intake, $auth_user, Array $info=[]){
         $this->uni=$uni;
@@ -28,6 +28,8 @@ class InkateEmail extends Mailable{
             'uni_id' => $uni->id,
             'email_code' => 'intake_invitation',
         ])->first();
+
+        $this->email_suite = $marketingSuiteEmail;
 
         if ($marketingSuiteEmail) {
             $this->subject = "$uni->short_name $marketingSuiteEmail->subject";

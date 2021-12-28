@@ -102,7 +102,7 @@
 </head>
 <body style="word-spacing:normal;background-color:#F8F5F3;">
 
-@foreach($email_sections as $section)
+
     <div style="background-color:#F8F5F3;">
 
 
@@ -156,8 +156,9 @@
 
 
         <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+@foreach($email_sections as $section)
 
-
+@if($loop->index == 0)
         <div style="background:#F0F0FB;background-color:#F0F0FB;margin:0px auto;max-width:600px;">
 
             <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#F0F0FB;background-color:#F0F0FB;width:100%;">
@@ -174,7 +175,7 @@
                                         <tr>
                                             <td align="center" style="font-size:0px;padding:10px 20px;word-break:break-word;">
 
-                                                <div style="font-family:Helvetica,Arial,sans-serif;;font-size:16px;font-weight:bold;line-height:1;text-align:center;color:#333E49;">{{ $section->title }}</div>
+                                                <div style="font-family:Helvetica,Arial,sans-serif;;font-size:16px;font-weight:bold;line-height:1;text-align:center;color:#333E49;">{{ $suite_email->header }}</div>
 
                                             </td>
                                         </tr>
@@ -191,7 +192,7 @@
             </table>
 
         </div>
-
+@endif
 
         <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
 
@@ -290,6 +291,8 @@
 
         </div>
 @endif
+
+@endforeach
         <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
 
 
@@ -311,7 +314,7 @@
 
                                                 <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
                                                     <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;">You are receiving this email at {{ $auth_user->email }} because it is officially registered </br> with the University Finance office</p>
-                                                    <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;margin-top:-7px; font-weight:bold">{{ $section->footer_text }}</p>
+                                                    <p style="line-height: 20px;text-align: center;color:#999;font-family:'open sans', sans-serif;font-size: 11px;margin-top:-7px; font-weight:bold">{{ "$uni->name, $uni->address" }}</p>
                                                 </div>
 
                                             </td>
@@ -354,6 +357,5 @@
 
     </div>
 
-    @endforeach
 </body>
 </html>

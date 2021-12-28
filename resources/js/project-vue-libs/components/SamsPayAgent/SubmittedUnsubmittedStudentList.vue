@@ -184,7 +184,7 @@
                                                     <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                             </div>
                                             <small class="emp_post text-muted" >
-                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                                <span v-html="dDate(item.dob)"></span> ★
                                             <span v-html="item.funding_source"></span>
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">
@@ -427,6 +427,7 @@ export default{
         },
         gen_download_url: function () {
             var ref=this;
+            this.search.auth_id = ref.store_auth_user.id
             var qstr = new URLSearchParams(this.search).toString()
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
