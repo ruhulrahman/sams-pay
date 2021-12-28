@@ -15,6 +15,6 @@
 
     <sams-pay-uclan base_url="{{ url('/') }}"></sams-pay-uclan>
 
-    <script src="{{ asset("vue-libs/sams-pay-unclan/dist/wc.umd.min.js") }}"></script>
+    <script src="{{ asset("vue-libs/sams-pay-uclan/dist/wc.umd.min.js") }}"></script>
   </body>
 </html>
