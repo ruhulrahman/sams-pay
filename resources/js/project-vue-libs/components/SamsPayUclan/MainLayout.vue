@@ -451,13 +451,13 @@ export default{
                         expand:false,
                         permission: 'settings',
                         children:[
-                            {
-                                id:'profile',
-                                label:'University Profile',
-                                url:'/settings/university-profile',
-                                icon:'user',
-                                permission: 'university_profile',
-                            },
+                            // {
+                            //     id:'profile',
+                            //     label:'University Profile',
+                            //     url:'/settings/university-profile',
+                            //     icon:'user',
+                            //     permission: 'university_profile',
+                            // },
                             /* {
                                 id:'email_settings',
                                 label:'Email Settings',

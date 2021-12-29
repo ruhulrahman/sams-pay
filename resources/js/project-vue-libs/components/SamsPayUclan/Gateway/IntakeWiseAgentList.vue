@@ -97,7 +97,7 @@
 
                 <div class="form-row px-2 mb-2"  v-show="flag.show_filter">
                     <div class="col-md-2">
-                        <treeselect v-model="search.account_manager_id" :options="accountManagerList" placeholder="Select Account Manager" id="country_id" autocomplete="off"/>
+                        <treeselect v-model="search.account_manager_id" :options="treeselect_uni_users" placeholder="Select Account Manager" id="country_id" autocomplete="off"/>
                     </div>
                     <div class="col text-right">
                         <button class="btn btn-outline-danger mr-50" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
@@ -137,28 +137,19 @@
                             <tr v-for="(item, index) in listData" :key="index">
                                 <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="account-manager px-1">
-                                    <div v-if="item.agent_company">
-                                        <div v-if="item.agent_company.account_manager">
-                                            <span></span>
-                                        </div>
-                                    </div>
                                     <div class="d-flex" v-if="item.agent_company">
-                                        <div class="avatar-wrapper align-center"  v-if="item.agent_company.account_manager">
-                                            <!-- <img :src="url('static/vuexy/app-assets/images/avatars/default.jpg')" alt="Avatar" height="32" width="32" :title="item.supervisor.user.name"> -->
-                                            <!-- <b-avatar variant="warning-outline" :text="avatarText(item.supervisor.user.name)"></b-avatar> -->
+                                        <div class="avatar-wrapper align-center"  v-if="cn(item, 'agent_company.assigned_account_manager.name', NULL)">
                                             <div class="avatar bg-light-primary mr-1">
-                                                <small class="avatar-content" v-html="avatarText(item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name)" v-tooltip="item.agent_company.account_manager.given_name + ' ' + item.agent_company.account_manager.family_name"></small>
+                                                <small class="avatar-content" v-html="avatarText(item.agent_company.assigned_account_manager.name)" v-tooltip="item.agent_company.assigned_account_manager.name"></small>
                                             </div>
                                         </div>
-                                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
-                                            <div class="avatar-wrapper align-center">
-                                                <div class="avatar bg-light-warning mr-1">
-                                                    <small class="avatar-content">
-                                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
-                                                    </small>
-                                                </div>
+                                        <div v-else class="avatar-wrapper align-center" v-on:click="open_assign_am_form_modal(item)">
+                                            <div class="avatar bg-light-warning mr-1">
+                                                <small class="avatar-content">
+                                                    <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                                </small>
                                             </div>
-                                        </router-link>
+                                        </div>
                                     </div>
                                 </td>
                                 <td class="list-ref">
@@ -311,6 +302,35 @@
         <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
         <assign-task ref="assign_task_modal"/>
 
+        <b-modal ref="assign_account_manager" hide-footer>
+            <template #modal-title>
+                <span class="text-primary">Assign Account Manager</span>
+            </template>
+
+            <div class="assign_account_manager">
+                <div class="row">
+                    <div class="col">
+                        To assign account manager on <span v-html="form.assign_am.agent_name"></span> Please select an option from dropdown.
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col">
+                        <treeselect v-model="form.assign_am.uni_user_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="row mt-1">
+                    <div class="col text-right">
+                        <button type="button" class="btn btn-light btn-sm waves-effect waves-float waves-light mr-50" v-on:click="$refs.assign_account_manager.hide()">Cancel</button>
+                        <button type="button" class="btn btn-success btn-sm waves-effect waves-float waves-light" v-on:click="submit_assign_am_form()">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <template #modal-footer>
+
+            </template> -->
+        </b-modal>
+
     </main-layout>
 </section>
 </template>
@@ -319,7 +339,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import moment from 'moment'
 // import SidebarForm from '../../SidebarForm';     
 import { ListIcon, UserPlusIcon, CheckSquareIcon } from 'vue-feather-icons'
@@ -343,7 +363,8 @@ export default{
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
         StudentListRequest,
         ActivityLog,
-        AssignTask
+        AssignTask,
+        BModal
     },
     data:()=>{
         return {
@@ -396,6 +417,11 @@ export default{
                     message:'',
                     list_id:'',
                     tab_index:0
+                },
+                assign_am:{
+                    agent_id: null,
+                    agent_name: null,
+                    uni_user_id: null
                 }
             },
             info:{
@@ -407,7 +433,8 @@ export default{
                 download_url:'#',
             },
             regionTreeSelectList: [],
-            regionList: []
+            regionList: [],
+            usersList:[]
         };
     },
     methods:{
@@ -824,6 +851,48 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getUsersList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
+            this.usersList = res.data.usersList
+        },
+        open_assign_am_form_modal: function(row){
+
+            var form=this.form.assign_am;
+            form.agent_id=row.agent_company.id;
+            form.agent_name=row.name;
+            this.$refs.assign_account_manager.show();
+
+        },
+        reset_assign_am_form: function(){
+
+            var form=this.form.assign_am;
+            form.agent_id=null;
+            form.agent_name=null;
+            form.uni_user_id=null;
+
+        },
+        submit_assign_am_form: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/assign_agent_account_manager');
+
+            var form_data=ref.form.assign_am;
+
+            try{
+                ref.wait_me('.assign_account_manager');
+                var res=await jq.post(url, form_data);
+                this.getListData();
+                ref.alert(res.msg);
+                ref.$refs.assign_account_manager.hide();
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }finally{
+                 ref.wait_me('.assign_account_manager', 'hide');
+            }
+        }
     },
     computed: {
         countryTreeSelectList: function () {
@@ -887,6 +956,16 @@ export default{
             const data = this.listData.filter(item => item.io_status != null && item.fo_status != null && item.cl_status == null)
             return data.length
         },
+        treeselect_uni_users: function(){
+
+            return this.usersList.map((row)=>{
+                return {
+                    id: row.id,
+                    label: row.name
+                }
+            });
+
+        }
     },
     created: async function(){
         this.setup_urls();
@@ -904,6 +983,12 @@ export default{
         feather.replace();
         this.getListData();
         this.getRegionList()
+        this.getUsersList();
+
+        this.$root.$on('bv::modal::hide', () => {
+            this.reset_assign_am_form();
+        });
+
     }
 }
 </script>

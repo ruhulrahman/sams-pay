@@ -46,7 +46,7 @@
                         <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.account_manager_id" :options="accountManagerList" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
+                        <treeselect v-model="search.account_manager_id" :options="treeselect_uni_users" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.signed_up_id" :options="signedUpStatusList" id="signed_up_id" placeholder="Signed up" autocomplete="off"/>
@@ -1292,7 +1292,7 @@ export default{
 
         this.$root.$on('bv::modal::hide', () => {
             this.reset_assign_am_form();
-        })
+        });
 
     }
 }

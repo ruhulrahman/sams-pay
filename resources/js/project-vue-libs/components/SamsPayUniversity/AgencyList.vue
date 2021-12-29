@@ -168,7 +168,7 @@
                                     </div> -->
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="territory_id">Territory</label>
+                                            <label for="territory_id">Primary Territory</label>
                                             <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                                         </div>
                                     </div>

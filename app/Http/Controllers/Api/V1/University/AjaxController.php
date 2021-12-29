@@ -438,7 +438,7 @@ class AjaxController extends Controller{
 	        $qb=model('AgentStudentList')::with(
 				'agent_company', 
 				'agent_company.country', 
-				'agent_company.account_manager'
+				'agent_company.assigned_account_manager'
 				)->where(
 	            'intake_id', $intake->id
 	        )->orderBy(
