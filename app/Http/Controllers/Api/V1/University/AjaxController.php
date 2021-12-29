@@ -3151,6 +3151,7 @@ class AjaxController extends Controller{
 				])->first();
 
 				$confirmed_student_count = 0;
+				$confirmed_student_commission_count = 0;
 				if ($agentStudentList) {
 					$confirmed_student_count = model('AgentStudent')::where([
 						'list_id' => $agentStudentList->id,
@@ -3158,11 +3159,18 @@ class AjaxController extends Controller{
 						'intake_id' => $intake->id,
 						'finance_office_status' => $fo_status_completed->id,
 					])->count();
+					
+					$confirmed_student_commission_count = model('AgentStudent')::where([
+						'list_id' => $agentStudentList->id,
+						'agent_company_id' => $agentStudentList->agent_company_id,
+						'intake_id' => $intake->id,
+						'finance_office_status' => $fo_status_completed->id,
+					])->sum('commission');
 				}
 
 				array_push($intake_names, $intake->name);
 				array_push($students_numbers, $confirmed_student_count);
-				array_push($commission_amount_paid, $confirmed_student_count + 10);
+				array_push($commission_amount_paid, $confirmed_student_commission_count);
 			}
 
 			return res_msg('Intake agent students by agent company id.', 200, [
@@ -3804,6 +3812,7 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				'agents' => 'required|array',
 				'agents.*.country_id' => 'required',
+				// 'agents.*.territory_id' => 'required',
 				'agents.*.agent_code' => 'required',
 				'agents.*.name' => 'required',
 				'agents.*.email' => 'required|email|unique:users,email',
@@ -3814,7 +3823,8 @@ class AjaxController extends Controller{
 				'agents.*.contact_number' => 'required|numeric',
 				'agents.*.contact_email' => 'required|email',
 			], [
-				'agents.*.country_id.required' => 'Please select all countries from dropdowns.',
+				'agents.*.country_id.required' => 'Please select country from dropdown.',
+				// 'agents.*.territory_id.required' => 'Please select territory from dropdown.',
 				'agents.*.agent_code.required' => 'Please fill the agent banner field.',
 				'agents.*.name.required' => 'Please fill the name field.',
 				'agents.*.email.required' => 'Please fill the email field.',
@@ -3863,6 +3873,7 @@ class AjaxController extends Controller{
 
 					$agent_company = model('AgentCompany')::create([
 						'country_id' => $agent['country_id'],
+						'territory_id' => $agent['territory_id'],
 						'region_id' => !empty($regionalCountry) ? $regionalCountry->region_id : NULL,
 						'supervisor_id' => $supervisor ? $supervisor->id : NULL,
 						'account_manager_id' => $agentAccountManager ? $agentAccountManager->id : NULL,
@@ -5754,7 +5765,7 @@ class AjaxController extends Controller{
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Finance Office.');
 
-		}else if($name=="agent_student_submit_to_confirm_list"){
+		} else if($name=="agent_student_submit_to_confirm_list"){
 
 			$fo_status_completed = get_status('student_fo_status_completed');
 
@@ -5777,6 +5788,89 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
+
+		} else if($name=="all_agent_student_submit_confirm_list_to_agents"){
+
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
+
+			$agentStudentList = model('AgentStudentList')::where('intake_id', $req->intake_id)->get();
+			$agentStudentListSendToClCount = 0;
+			$totalAgentStudentSendToClCount = 0;
+
+
+			if ($agentStudentList) {
+				foreach ($agentStudentList as $item) {
+
+					$as_list = model('AgentStudentList')::where([
+						'id' => $item->id,
+						'fo_status' => $fo_status_completed->id
+					])->whereNull('cl_status')->first();
+
+					if ($as_list) {
+						$agentStudentListSendToClCount += 1;
+
+						$as_list->cl_status = $cl_status_confirmed->id;
+						$as_list->cl_accepted_at = $carbon::now();
+						$as_list->save();
+						
+						act_log([
+							'code'=>'agent_student_list',
+							'model'=> $as_list,
+							'action'=>'Update',
+							'subject'=> 'List send from Confirmed List to Agent',
+							'user'=>$auth_user,
+						]);
+	
+						$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
+
+						$totalAgentStudentSendToClCount += $agentStudentCount;
+	
+						try{
+	
+							$agent_users=model('User')::where([
+								'active'=>1,
+								'user_type'=>'agent',
+								'institute_id'=>$as_list->agent_company_id
+							])->get();
+				
+							\Notification::send(
+								$agent_users,
+								new \App\Notifications\AgentStudentListConfirmation(
+									$as_list, $auth_user->name
+								)
+							);
+	
+							$mail_from='newsletter@samsglobal.co.uk';
+							$subject="Student list confirmation notification";
+	
+							foreach($agent_users as $user){
+	
+								$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
+					
+								$html_body=$mail_view->with([
+									'mail_to'=>$user->email
+								])->render();
+					
+								postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+	
+							}
+	
+						}catch (\Exception $ex){
+							$ex->getMessage();
+						}
+
+					}
+
+				}
+
+				return res_msg("Total $agentStudentListSendToClCount Agent Student List and $totalAgentStudentSendToClCount Students has been sent from confirmed list to agents successfully.");
+					
+			} else {
+				return res_msg('There is no student list on this intake.');
+			}
+
+			
 
 		} else if($name=="agent_student_submit_to_agent"){
 
@@ -7857,7 +7951,7 @@ class AjaxController extends Controller{
 				model('TerritoryMap')::create([
 					'uni_id' => $auth_uni->id,
 					'territory_id' => $territory->id,
-					'region_id' => $regionsCountry->region_id,
+					'region_id' => $regionsCountry ? $regionsCountry->region_id : NULL,
 					'country_id' => $country_id,
 					'created_by' => $auth_user->id,
 					'created_at' => $carbon->now()
@@ -7899,7 +7993,7 @@ class AjaxController extends Controller{
 				model('TerritoryMap')::create([
 					'uni_id' => $auth_uni->id,
 					'territory_id' => $territory->id,
-					'region_id' => $regionsCountry->region_id,
+					'region_id' => $regionsCountry ? $regionsCountry->region_id : NULL,
 					'country_id' => $country_id,
 					'created_by' => $auth_user->id,
 					'created_at' => $carbon->now()

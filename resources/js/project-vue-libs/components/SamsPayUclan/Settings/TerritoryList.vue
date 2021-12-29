@@ -113,10 +113,12 @@
 
             <div class="form-row">
                 <div class="col form-group">
-                    <label for="">
+                    <label for="country_ids">
                         Select Countries
                         <span class="text-danger">*</span>
                     </label>
+                    
+                    <!-- <v-select multiple v-model="form.territory.maps.country_ids" :options="countryTreeSelectList" :reduce="(item) => item.id" placeholder="Select Countries" id="country_ids" autocomplete="off"/> -->
                     <treeselect multiple v-model="form.territory.maps.country_ids" :options="countryTreeSelectList"/>
                 </div>
             </div>
@@ -142,7 +144,8 @@ import Swal from 'sweetalert2'
 export default {
     name: 'TerritoryList',
     components:{
-        MainLayout, SidebarForm, Treeselect,
+        MainLayout, SidebarForm,
+        Treeselect,
         EditIcon,
         Trash2Icon,
     },

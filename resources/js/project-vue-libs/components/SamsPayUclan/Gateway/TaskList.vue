@@ -369,7 +369,9 @@ export default{
     methods:{
         gotoAgentProfilePage: function (item) {
             if (item.agent_company) {
-                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
+                // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
+                let routeData = this.$router.resolve({name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) }});
+                window.open(routeData.href, '_blank');
             }
         },
         clearSearchData(){

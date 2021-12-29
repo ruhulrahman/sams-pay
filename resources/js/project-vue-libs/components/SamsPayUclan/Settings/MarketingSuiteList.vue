@@ -261,7 +261,7 @@ export default{
             if (item.agent_company) {
                 // let routeData = this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
                 let routeData = this.$router.resolve({name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) }});
-                    window.open(routeData.href, '_blank');
+                window.open(routeData.href, '_blank');
             }
         },
         showAgentCompanyListModal: function (item) {

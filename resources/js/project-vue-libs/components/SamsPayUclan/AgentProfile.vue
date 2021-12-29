@@ -236,7 +236,10 @@
                                 <div class="col-12">
                                     <div class="card">
                                         <div class="card-body">
-                                            <h5 class="mb-75">Primary market <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
+                                            <h5 class="mb-75">
+                                                Primary market
+                                                <!-- <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i> -->
+                                            </h5>
                                             <div class="row">
                                                 <div class="col-12">
                                                     <div class="mt-1">
