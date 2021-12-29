@@ -327,7 +327,6 @@ export default {
         var jq=ref.jq();
         try {
             var res = await jq.get(ref.url('api/v1/university/ajax/get_users_by_institute'))
-            console.log('user list ', res.data.list)
             this.userList = res.data.list.map(item => {
                 return {
                     id: item.id,
@@ -340,7 +339,6 @@ export default {
         }
     },
     getListData: async function (agent_student_list) {
-        console.log(' agent_student_list',  agent_student_list)
         this.agentStudentListInfo = agent_student_list
         this.show_modal()
         var ref=this;
@@ -350,7 +348,6 @@ export default {
             const params = Object.assign({}, { list_id: this.agentStudentListInfo.list_id })
             var res = await jq.get(ref.url('api/v1/university/ajax/get_task_list_data'), params);
             this.listData = res.data.list
-            console.log('this.listData', this.listData)
         } catch (err) {
             ref.alert(ref.err_msg(err), 'error');
         }

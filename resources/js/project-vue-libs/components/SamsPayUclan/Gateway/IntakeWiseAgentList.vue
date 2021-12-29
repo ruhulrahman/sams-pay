@@ -57,7 +57,7 @@
                         <small @click="getStatusWiseListData('ip_status')" v-tooltip="'Invoice Paid'" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
                         <b v-if="total_projected_comm" class="mr-1" v-html="'Projected Commission - £ ' + integer(total_projected_comm)"></b>
                     </div>
-                    <div class="col-md-5  text-right">
+                    <div class="col-md-5 text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
                             <i data-feather="plus-square"></i>
                             Import Agent student
@@ -74,7 +74,7 @@
 
             
 
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1 mb-2 pl-2 pr-2"  v-show="flag.show_filter">
                     <div class="col-md-2">
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
                     </div>
@@ -104,6 +104,14 @@
                         <button class="btn btn-primary" @click="searchData()"><i data-feather='search'></i>Search</button>
                     </div>
                 </div>
+
+                <div class="form-row px-2 mb-2" v-if="!submit_cl_to_agent_checkbox">
+                    <div class="col text-right">
+                        <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
+                            <span>Send All List Students Confirmed List To Agent</span>
+                        </button>
+                    </div>
+                </div>
     
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -122,7 +130,11 @@
                                 <!-- <th>Dispute</th> -->
                                 <th class="text-right">Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
-                                <th class="text-center">Actions</th>
+                                <th class="text-center">
+                                    Actions<span v-if="permission_check('cl_completed_button')"> || </span>
+                                    <i class="fa fa-square-o cursor-pointer" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send Confirm List to Agent'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send Confirm List to Agent'"></i>
+                                </th>
                                 <!-- <th>Accepted</th>
                                 <th>
                                     <div class="custom-control custom-checkbox">
@@ -138,7 +150,7 @@
                                 <td class="px-1" v-html="index + pagination.slOffset"></td>
                                 <td class="account-manager px-1">
                                     <div class="d-flex" v-if="item.agent_company">
-                                        <div class="avatar-wrapper align-center"  v-if="cn(item, 'agent_company.assigned_account_manager.name', NULL)">
+                                        <div class="avatar-wrapper align-center"  v-if="cn(item, 'agent_company.assigned_account_manager.name', null)">
                                             <div class="avatar bg-light-primary mr-1">
                                                 <small class="avatar-content" v-html="avatarText(item.agent_company.assigned_account_manager.name)" v-tooltip="item.agent_company.assigned_account_manager.name"></small>
                                             </div>
@@ -222,8 +234,8 @@
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <i class="fa fa-comments-o mr-50" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
-                                    <list-icon class="mr-50" v-on:click="open_agent_student_list_activity_log(item)"></list-icon>
+                                    <i class="fa fa-comments-o mr-1" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
+                                    <list-icon class="mr-1" v-on:click="open_agent_student_list_activity_log(item)"></list-icon>
 
                                     <div v-if="permission_check('task_add')" class="position-relative d-inline-block">
                                         <!-- <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon> -->
@@ -350,6 +362,7 @@ import Hashids from 'hashids';
 import Treeselect from '@riophae/vue-treeselect';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
 import ActivityLog from '../Partials/ActivityLog.vue';
+import Swal from 'sweetalert2'
 
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import AssignTask from '../Partials/AssignTask.vue';
@@ -371,6 +384,7 @@ export default{
     },
     data:()=>{
         return {
+            submit_cl_to_agent_checkbox: true,
             pagination: {
                 currentPage: 1,
                 totalRows: 0,
@@ -437,13 +451,16 @@ export default{
             },
             regionTreeSelectList: [],
             regionList: [],
-            usersList:[]
+            usersList:[],
+            intake_id: ''
         };
     },
     methods:{
         gotoAgentProfilePage: function (item) {
             if (this.permission_check('agent_profile')) {
-                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+                // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+                let routeData = this.$router.resolve({name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) }});
+                window.open(routeData.href, '_blank');
             }
         },
         gotoDisputeListPage: function () {
@@ -895,7 +912,65 @@ export default{
             }finally{
                  ref.wait_me('.assign_account_manager', 'hide');
             }
-        }
+        },
+        submit_confirm_list_to_agents_button_show: function () {
+            this.submit_cl_to_agent_checkbox = !this.submit_cl_to_agent_checkbox
+        },
+        submit_confirm_list_to_agents: function(){
+            if(!this.permission_check('cl_completed_button')) {
+                return;
+            }
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Send Confirmed List to Agent?',
+                html: "Do you want to submit all confirmed list to Agent?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Agent, Confirm List will not be able to do further changes on these list.</p>",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.submit_confirm_list_to_agents_confirm()
+                }
+            })
+        },
+        submit_confirm_list_to_agents_confirm: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                ref.wait_me('.wait_me_list_data');
+                const params = { intake_id: this.intake_id }
+                var res = await jq.post(ref.url('api/v1/university/ajax/all_agent_student_submit_confirm_list_to_agents'), params);
+
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    // showConfirmButton: false,
+                    // timer: 1500
+                })
+                
+                this.getListData();
+                this.submit_confirm_list_to_agents_button_show();
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+
+        },
     },
     computed: {
         countryTreeSelectList: function () {
@@ -985,6 +1060,7 @@ export default{
     },
     created: async function(){
         this.setup_urls();
+        this.intake_id = this.hash_id(this.$route.params.id, false)[0]
         this.gen_download_url();
         const countries = await this.countries()
         this.countryList = countries.map(item => {

@@ -617,7 +617,9 @@ export default{
     methods:{
         gotoAgentProfilePage: function (item) {
             if(this.permission_check('agent_profile')) {
-                this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+                // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
+                let routeData = this.$router.resolve({name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) }});
+                window.open(routeData.href, '_blank');
             }
         },
         ClearSearchData () {

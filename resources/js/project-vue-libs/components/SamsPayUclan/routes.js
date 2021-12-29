@@ -4,7 +4,7 @@ import Dashboard from './Dashboard.vue';
 import AgencyList from './AgencyList.vue';
 import AddNewAgent from './AddNewAgent.vue';
 import Intake from './Settings/IntakeList.vue';
-import AddNewMultipleAgent from './AddNewMultipleAgent.vue';
+import AddNewMultipleAgentImport from './AddNewMultipleAgentImport.vue';
 // import AddRegion from './Settings/AddRegion.vue';
 import RegionList from './Settings/RegionList.vue';
 import RegionalSupervisor from './Settings/RegionalSupervisor.vue';
@@ -75,7 +75,7 @@ export default [
     name: 'AddNewAgent'
   },{
     path: '/add-new-multiple-agent',
-    component: AddNewMultipleAgent,
+    component: AddNewMultipleAgentImport,
     name: 'AddNewMultipleAgent'
   },{
     path: '/settings/region-list',

@@ -32,6 +32,8 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
         $country = model('Country')::where('name', $row['country_name'])->first();
         $regionalCountry = model('RegionsCountry')::where('country_id', $country->id)->first();
         $supervisor = '';
+        $territory = model('Territory')::where('name', $row['territory_name'])->first();
+
         if($regionalCountry){
             $supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
         }
@@ -45,10 +47,10 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
         $user = model('User')::where('email', $row['email'])->first();
 
         $insertArray = [
-            'country_id' => $country->id,
-            'supervisor_id' => $supervisor ? $supervisor->id : 0,
-            'agent_mobile_country_id' => $country->id,
-            'contact_number_country_id' => $country->id,
+            'country_id' => $country ? $country->id : NULL,
+            'supervisor_id' => $supervisor ? $supervisor->id : NULL,
+            'agent_mobile_country_id' => $country ? $country->id : NULL,
+            'contact_number_country_id' => $country ? $country->id : NULL,
             'name' => $row['name'],
             'email' => $row['email'],
             'agent_mobile' => empty($row['agent_mobile'])?NULL:$row['agent_mobile'],
@@ -57,10 +59,12 @@ class AgentCompaniesImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wit
             'contact_number' => $row['contact_number'],
             'created_at' => $now,
             'duplicate_item' => ($matchEmailRows || $banner_code_exists || $user) ? 1 : 0,
-            'country_name' => $country->name,
-            'calling_code' => $country->calling_code,
-            'agent_code'=>empty($row['banner_code'])?NULL:$row['banner_code'],
-            'agreement_expiry'=>$row['agreement_expiry']
+            'country_name' =>  $country ? $country->name : NULL,
+            'calling_code' =>  $country ? $country->calling_code : NULL,
+            'agent_code'=> empty($row['banner_code']) ? NULL : $row['banner_code'],
+            'agreement_expiry'=> $row['agreement_expiry'],
+            'territory_id' => $territory ? $territory->id : NULL,
+            'territory_name' => $territory ? $territory->name : NULL,
         ];
 
         array_push($this->imported_list, $insertArray);

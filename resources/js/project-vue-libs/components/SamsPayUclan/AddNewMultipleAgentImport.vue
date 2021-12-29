@@ -39,9 +39,10 @@
                                                         <h4 class="card-title m-0">Guidelines:</h4>
                                                     </div>
                                                     <div class="card-body">
-                                                        <p class="card-text">1.<a :href="url('static/agent_company_upload_file_sample.xlsx')"> Click here to download the sample excel file</a>.</p>
-                                                        <p class="card-text">2. Fill up the file</p>
-                                                        <p class="card-text">3. Reupload the completed file</p>
+                                                        <p class="card-text">1.<a :href="url('static/agent_company_upload_file_sample_for_uclan.xlsx')"> Click here to download the sample excel file</a>.</p>
+                                                        <p class="card-text">2. Insert territory from <router-link to="/settings/territory-list" target="_blank">Territory List</router-link></p>
+                                                        <p class="card-text">3. Fill up the file</p>
+                                                        <p class="card-text">4. Reupload the completed file</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -78,11 +79,11 @@
                                 <!-- <div class="card-header">
                                     <h4 class="card-title">Email already exist</h4>
                                 </div> -->
-                                <div class="card-body">
+                                <div class="card-body p-0">
                                     <!-- <div v-for="(item, index) in importedList" :key="index">
                                         <p><span class="badge badge-dark" v-if="item.duplicate_item == 1">{{ item.email }}</span></p>
                                     </div> -->
-                                    <button @click="excelFileImported = false" class="btn btn-primary mb-2 pull-right">Back To New Upload</button>
+                                    <button @click="excelFileImported = false" class="btn btn-primary m-1 pull-right">Back To New Upload</button>
                                     <div class="table-responsive">
                                         <table class="table table-hover">
                                             <thead>
@@ -94,6 +95,7 @@
                                                     <th>Email</th>
                                                     <!-- <th>Mobile</th> -->
                                                     <th>Contact Person Info</th>
+                                                    <th>Primary Territory</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -125,6 +127,10 @@
                                                         <i v-if="!item.contact_number" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Contact number missing'"></i><br>
                                                         <span v-html="item.contact_email"></span>
                                                         <i v-if="!item.contact_email" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Contact email missing'"></i>
+                                                    </td>
+                                                    <td>
+                                                        <span v-html="item.territory_name"></span>
+                                                        <i v-if="!item.territory_name" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Terrritory name missing'"></i>
                                                     </td>
                                                     <td>
                                                         <button @click="deleteItem(index)" class="btn btn-outline-danger btn-sm">

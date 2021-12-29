@@ -38,7 +38,7 @@
                         <input v-model="row.agent_code" type="text" class="form-control" placeholder="Banner Code">
                     </div>
                     <div class="col">
-                        <treeselect v-model="row.country_id" :options="treeselect_countries" placeholder="Select Country" autocomplete="off"/>
+                        <treeselect v-model="row.country_id" :options="treeselect_countries" placeholder="Country" autocomplete="off"/>
                     </div>
                     <div class="col">
                         <input v-model="row.email" type="email" class="form-control" placeholder="Registered Email">
@@ -65,6 +65,9 @@
                     </div>
                     <div class="col">
                         <input v-model="row.contact_number" type="text" class="form-control" placeholder="Key Contact Number">
+                    </div>
+                    <div class="col">
+                        <treeselect v-model="row.territory_id" :options="territoryList" placeholder="Territory" id="territory_id" autocomplete="off"/>
                     </div>
                     <div class="col-1 text-right">
                         <button class="btn btn-outline-danger waves-effect" type="button" data-repeater-create="" v-on:click="remove_agent_form_row(index)">
@@ -108,6 +111,7 @@ export default {
                 agents: [{
                     country_id: null,
                     supervisor_id: null,
+                    territory_id: null,
                     name:'',
                     agent_code: '',
                     email:'',
@@ -118,12 +122,13 @@ export default {
                     contact_person:'',
                     contact_email:'',
                     contact_number_country_id:'',
-                    contact_number:''
+                    contact_number:'',
                 }]
             },
             row: [{
                 country_id: null,
                 supervisor_id: null,
+                territory_id: null,
                 name:'',
                 email:'',
                 type:'',
@@ -137,12 +142,16 @@ export default {
                 flatpickr:{
                     dateFormat: 'd M Y'
                 }
-            }
+            },
+            territoryList: [],
         }
     },
     created () {
         this.setup_urls();
         this.init_data();
+        this.getTerritoryList()
+    },
+    mounted () {
     },
     methods:{
         init_data: async function(){
@@ -166,6 +175,7 @@ export default {
                 name:'',
                 supervisor_id: null,
                 country_id: null,
+                territory_id: null,
                 email:'',
                 type:'',
                 agent_mobile_country_id:'',
@@ -181,23 +191,24 @@ export default {
             feather.replace();
         },
         remove_agent_form_row: function (index) {
+            if (index >= 1) {
+                swal({
+                    title: "Are you sure?",
+                    text: "Press Yes to confirm or Cancel",
+                    type: "warning",
+                    showCancelButton: true,
+                    cancelButtonClass: "btn-light",
+                    confirmButtonClass: "btn-danger",
+                    confirmButtonText: "Yes",
+                    cancelButtonText: "Cancel",
+                }, (isConfirm)=>{
 
-            swal({
-                title: "Are you sure?",
-                text: "Press Yes to confirm or Cancel",
-                type: "warning",
-                showCancelButton: true,
-                cancelButtonClass: "btn-light",
-                confirmButtonClass: "btn-danger",
-                confirmButtonText: "Yes",
-                cancelButtonText: "Cancel",
-            }, (isConfirm)=>{
+                    if(!isConfirm) return;
+                    this.form.agents.splice(index, 1);
+                    
 
-                if(!isConfirm) return;
-                this.form.agents.splice(index, 1);
-                
-
-            });
+                });
+            }
         },
         insertFormData: async function () {
             var ref=this;
@@ -241,6 +252,17 @@ export default {
 
             this.form.regional_supervisor = item
         },
+        getTerritoryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_active_territory_list_data'));
+            this.territoryList = res.data.list.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
+        }
     },
     computed:{
         store_countries: function(){

@@ -223,7 +223,7 @@
                                             <div class="col-12">
                                                 <div class="text-center mt-1">
                                                     <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px">You are receiving this email at <a :href="'mailto:' + authUserData.email" v-html="authUserData.email"></a> because it is officially registered  with the University Finance office</p>
-                                                    <p class="footer_text" v-if="authUserData.university" v-html="authUserData.university.name + ', ' + authUserData.university.address"></p>
+                                                    <p style="line-height:20px;text-align:center;color:#999;font-family:'open sans',sans-serif;font-size:11px; font-weight: bold" class="footer_text" v-if="authUserData.university" v-html="authUserData.university.name + ', ' + authUserData.university.address"></p>
                                                     <div v-if="authUserData.university" class="text-center mt-2 mb-5">
                                                         <img :src="authUserData.university.logo_url" width="150px" alt="logo">
                                                     </div>
@@ -412,9 +412,6 @@ export default{
         setActive: function (menuItem) {
             if (!this.form.suite_email.subject) {
                 this.alert('Please fill the subject field', 'error')
-                return;
-            } else if (this.form.suite_email.agent_company_ids == null || this.form.suite_email.agent_company_ids.length == 0) {
-                this.alert('Please select recipients', 'error')
                 return;
             }
 
