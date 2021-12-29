@@ -520,7 +520,7 @@ export default{
                         data: [],
                     },
                     {
-                        name: 'Commission Amount Paid',
+                        name: 'Commission',
                         type: 'line',
                         data: [],
                     },
@@ -594,7 +594,7 @@ export default{
                                 show: true
                             },
                             title: {
-                                text: 'Commission Amount Paid',
+                                text: 'Commission',
                             },
                             axisBorder: {
                                 show: true,
@@ -655,7 +655,7 @@ export default{
                         data: res.data.students_numbers,
                     },
                     {
-                        name: 'Commission Amount Paid',
+                        name: 'Commission',
                         type: 'line',
                         data: res.data.commission_amount_paid,
                     },
