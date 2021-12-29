@@ -87,7 +87,7 @@
         title="Add/Edit Account Manager"
     >
 
-        <div class="card-body">
+        <div class="card-body add_territory_form">
             <h5 class="card-title text-primary" v-if="!form.territory.id">Add Territory</h5>
                 <h5 class="card-title text-primary" v-if="form.territory.id">Edit Territory</h5>
 
@@ -243,15 +243,16 @@ export default {
             }
         },
         editData: function (item) {
+            console.log('item', item)
             this.form.territory = {}
             this.toggle_territory_form()
             const editItem = {
                 id: item.id,
                 name: item.name,
                 maps: {
-                    region_ids: item.regions_countries.map(data => {
+                    region_ids: item.regions_countries.length ? item.regions_countries.map(data => {
                         return data.region_id
-                    }),
+                    }) : null,
                     country_ids: item.maps.map(data => {
                         return data.country_id
                     })

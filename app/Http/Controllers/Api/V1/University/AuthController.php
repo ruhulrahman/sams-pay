@@ -37,7 +37,7 @@ class AuthController extends Controller{
 
         if(\Hash::check($req->password, $user->password)){
 
-            $user->tokens()->delete();
+            //$user->tokens()->delete();
             $sanctum_token=$user->createToken('uni_api_login_token');
 
             return res_msg('User authenticated successfully!.', 200, [
