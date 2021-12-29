@@ -1,0 +1,194 @@
+<template>
+<section class="agency-list">
+    <main-layout>
+
+        <div class="card wait_me_list_data">
+            <div class="card-header d-block">
+                <div class="row">
+                    <div class="col-6 col-md-6">
+                        <h3>Bulk Verfication List</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="75px">#</th>
+                                <th>Agent Ref.</th>
+                                <th>Student Name</th>
+                                <th>Intake</th>
+                                <th>University</th>
+                                <th>University Ref.</th>
+                                <th>Start Date</th>
+                                <th>Added By</th>
+                                <th>Verified At</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="listData.length > 0">
+                            <tr v-for="(item, index) in listData" :key="index">
+                                <td v-html="index + pagination.slOffset"></td>
+                                <td v-html="item.agent_ref_no"></td>
+                                <td v-html="item.first_name + ' ' + item.last_name"></td>
+                                <td v-html="item.intake.name">
+                                    <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
+                                </td>
+                                <td v-html="item.university.name"></td>
+                                <td v-html="item.uni_ref_no"></td>
+                                <td v-html="dDate(item.start_date)"></td>
+                                <td v-html="item.added_by.name"></td>
+                                <td>
+                                    <button v-if="item.verified_at == null" class="btn btn-success" @click="bulkAgentStudentVerify(item)">Verify</button>
+                                    <small v-else class="badge badge-success" v-html="'Vefified at : ' + dDate(item.verified_at)"></small>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="7" class="text-center">
+                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                    Found no student data.
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
+                </div>
+            </div>
+        </div>
+
+    </main-layout>
+</section>
+</template>
+
+<script>
+
+import MainLayout from '../MainLayout.vue';
+import feather from 'feather-icons';
+import { BPagination } from 'bootstrap-vue'
+
+export default{
+    name: 'BulkVerficationList',
+    components:{
+        MainLayout,
+        BPagination
+    },
+    data:()=>{
+        return {
+            pagination: {
+                currentPage: 1,
+                totalRows: 0,
+                perPage: 2,
+                slOffset: 1
+            },
+            agencyList: [],
+            listData: [],
+            flag:{
+                show_agent_form: false
+            },
+            form:{
+                uni_course_level:{
+                    checked_all: false,
+                    agent_ids:[]
+                }
+            }
+        };
+    },
+    methods:{
+        async searchData () {
+            this.getListData()
+        },
+        gotoIntakeWiseAgentListPage: function (item) {
+            this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.hash_id(item.id) } })
+        },
+        bulkAgentStudentVerify: async function(item){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.post(ref.url('api/v1/university/ajax/bulk_agent_student_verify'), item);
+                ref.alert(res.msg)
+                this.getListData()
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+                item.mapped_with_uni = !item.mapped_with_uni
+            }
+        },
+        getListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
+                ref.wait_me('.wait_me_list_data');
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_bulk_agent_student_list'), params);
+                this.listData = res.data
+                this.paginationData(res)
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+        },
+        uni_course_level_email: async function(){
+
+            this.$refs.invitation_confirmation.hide();
+
+            var ref=this;
+            var jq=this.jq();
+            var url=ref.url('api/v1/university/ajax/uni_course_level_emails');
+
+            try{
+
+                ref.wait_me('.wait_me_list_data');
+                var res=await jq.post(url, ref.form.uni_course_level);
+
+                ref.form.uni_course_level.checked_all=false;
+                ref.form.uni_course_level.agent_ids=[];
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.wait_me_list_data', 'hide');
+            }
+
+        }
+    },
+    computed: {
+        store_countries: function(){
+            
+            return this.$store.state.site.countries
+
+        },
+        treeselect_countries: function(){
+            return this.store_countries.map(each=>{
+                return {
+                    id: each.id,
+                    label: each.name
+                }
+            });
+        }
+    },
+    created: function(){
+        this.setup_urls();
+    },
+    mounted: function(){
+        feather.replace();
+        this.getListData()
+    }
+}
+</script>

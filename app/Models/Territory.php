@@ -4,24 +4,26 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Territory extends Model
-{
+class Territory extends Model{
+
     protected $table = 'territories';
     protected $guarded=['id'];
     public $timestamps = false;
 
-    public function university ()
-    {
+    public function university (){
         return $this->belongsTo(University::class, 'uni_id');
     }
 
-    public function created_by()
-    {
+    public function created_by(){
        return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function maps()
-    {
+    public function maps(){
        return $this->hasMany(TerritoryMap::class, 'territory_id');
     }
+
+    public function countries(){
+        return $this->hasMany(TerritoryMap::class, 'territory_id');
+     }
+
 }

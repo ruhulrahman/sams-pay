@@ -2464,13 +2464,18 @@ class AjaxController extends Controller{
 				'agent_companies.id AS id', 'agent_companies.name As label'
 			)->get();
 
+			$territories=model('Territory')::where([
+				'uni_id'=>$auth_uni->id
+			])->with('countries')->get();
+
 			return res_msg('Commission setup initial values.', 200, [
 				'comm_types'=>$comm_types,
 				'intakes'=>$uni_intakes,
 				'course_levels'=>$course_levels,
 				'regions'=>$regions,
 				'countries'=>$countries,
-				'agents'=>$agents
+				'agents'=>$agents,
+				'territories'=>$territories
 			]);
 			
 		} else if($name=="get_task_list_data"){
@@ -3483,6 +3488,96 @@ class AjaxController extends Controller{
 				'conversion_data' => $conversion_data,
 			]);
 			
+		}elseif($name=="get_uclan_comm_configs"){
+
+			return res_msg('Uiversity commission configuration list', 200, [
+				'uni_comm_configs'=>model('UniCommissionConfig')::with(
+					'creator'
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->get()
+			]);
+
+		}elseif($name=="get_uclan_comm_data_to_edit"){
+
+			$uc_config=model('UniCommissionConfig')::find($req->id);
+
+			if(empty($uc_config)){
+				return res_msg('Invalid commission configuration', 403);
+			}
+
+			$pcc=$uc_config->parsed_comm_configs;
+			$pcc->id=$uc_config->id;
+
+			return res_msg('University commission configuration to edit', 200, [
+				'ucomm'=>$pcc
+			]);
+			
+		}elseif($name=='fetch_student_uclan_commission'){
+
+			
+			//$intake=model('UniversityIntake')::find($req->intake_id);
+			$agent=model('AgentCompany')::find($req->agent_company_id);
+			//$stu=model('AgentStudent')::find($req->student_id);
+
+			$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+				$auth_uni, $agent
+			);
+
+			$result=$uclan_comm->getCommission();
+
+			return res_msg('Student\'s agent commission percentage', 200, [
+				'comm_percentage'=>$result->percentage,
+				//'comm_details'=>$uni_comm
+			]);
+
+		}elseif($name=="uclan_agent_commission_structure"){
+
+			$agent=model('AgentCompany')::find($req->agent_id);
+			$comm_structure=[];
+
+			if($agent && $agent->territory_id){
+
+				$uni_comm_config=model('UniCommissionConfig')::where([
+					'uni_id'=>$auth_uni->id,
+					'active'=>1
+				])->first();
+
+				if($uni_comm_config){
+
+					$comm_configs=$uni_comm_config->parsed_comm_configs;
+
+					$intake_ids=model('AgentStudentList')::where([
+						'agent_company_id'=>$agent->id
+					])->pluck('intake_id');
+
+					$agent_intake_exists=model('UniversityIntake')::whereBetween('intake_month', [
+						\Carbon\Carbon::parse($comm_configs->intake_from)->toDateString(),
+						\Carbon\Carbon::parse($comm_configs->intake_to)->toDateString()
+					])->whereIn('id', $intake_ids)->exists();
+
+					if($agent_intake_exists){
+
+						foreach($comm_configs->territories as $territory){
+
+							if(in_array($agent->territory_id, $territory->territory_ids)){
+								$comm_structure=$territory->percentage_distributions;
+								break;
+							}
+
+						}
+
+					}
+
+				}
+				
+				
+			}
+
+			return res_msg('Agent commission structure', 200, [
+				'comm_structure'=>$comm_structure
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -7962,6 +8057,35 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg("{$uni_user->name} assigned as account manager on {$agent->name} agent.");
+
+		}elseif($name=="save_uclan_commission"){
+
+			/* info($req->all());
+			return res_msg('Working...', 403); */
+
+			try{
+
+				$process_comm=new \App\Helpers\ProcessUclanCommission($auth_uni);
+
+				if($req->id){
+					$process_comm->setId($req->id);
+					$msg="Selected commission configuration updated successfully.";
+				}else{
+					$msg="New commission configuration added successfully.";
+				}
+
+				$process_comm->setCommConfigs($req);
+
+				if($process_comm->saveUniComm($auth_user)){
+					return res_msg($msg);
+				}else{
+					return res_msg('Request submission failed please try again later.', 403);
+				}
+				
+			}catch(\Exception $ex){
+				info($ex->getLine());
+				return res_msg($ex->getMessage(), 403);
+			}
 
 		}
 

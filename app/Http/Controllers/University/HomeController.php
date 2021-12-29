@@ -14,5 +14,13 @@ class HomeController extends Controller{
         return view('university.home.index', $data);
 
     }
+
+    public function uni_uclan(){
+
+        $data=[];
+
+        return view('university.home.uni_uclan', $data);
+
+    }
     
 }
