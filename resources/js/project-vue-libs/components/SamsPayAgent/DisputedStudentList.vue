@@ -536,7 +536,7 @@ export default{
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_disputed_agent_student_list_by_list_id'), params);
                 if(res.data.studentList){
                     if (res.data.studentList.data.length) {
-                        this.studentList =res.data.studentList.data.map(item => {
+                        this.studentList = res.data.studentList.data.map(item => {
                             let submissionStatusData = {}
                             let financialStatusData = {}
                             if (item.submission_status) {
@@ -547,9 +547,13 @@ export default{
                             }
                             return Object.assign({}, item, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
                         });
+                    } else {
+                        this.studentList = []
                     }
 
                 }
+
+                console.log('this.studentList', this.studentList)
 
                 this.paginationData(res.data.studentList)
 

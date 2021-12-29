@@ -687,11 +687,13 @@ class AjaxController extends Controller
 				}
 	
 				return res_msg('Agent student data list', 200, [
-					'studentList' => $studentList
+					'studentList' => $studentList,
+					'data_type' => 'object',
 				]);
 			} else {
 				return res_msg('Agent student data list', 200, [
-					'studentList' => []
+					'studentList' => [],
+					'data_type' => 'array',
 				]);
 			}
 
