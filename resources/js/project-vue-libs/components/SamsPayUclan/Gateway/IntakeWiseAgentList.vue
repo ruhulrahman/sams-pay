@@ -55,7 +55,7 @@
                         <small @click="getStatusWiseListData('in_status')" v-tooltip="'Waiting for Invoice'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'WI - ' + total_in_status"></small>
                         <small @click="getStatusWiseListData('ir_status')" v-tooltip="'Invoice Received'" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'IR - ' + total_ir_status"></small>
                         <small @click="getStatusWiseListData('ip_status')" v-tooltip="'Invoice Paid'" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
-                        <b class="mr-1" v-html="'Projected Commission - £ ' + integer(random_number(15000))"></b>
+                        <b v-if="total_projected_comm" class="mr-1" v-html="'Projected Commission - £ ' + integer(total_projected_comm)"></b>
                     </div>
                     <div class="col-md-5  text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -214,7 +214,10 @@
                                 </td> -->
                                 <!-- <td class="text-center dispute">-</td> -->
                                 <td class="projected-comm text-right">
-                                    &#163; <span v-html="float2(random_number(15000))"></span>
+                                    <div v-if="item.projected_comm">
+                                        &#163; <span v-html="float2(item.projected_comm)"></span>
+                                    </div>
+                                    <div v-else class="text-right">-</div>
                                 </td>
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
@@ -964,6 +967,19 @@ export default{
                     label: row.name
                 }
             });
+
+        },
+        total_projected_comm: function(){
+
+            var comm=0;
+
+            if(this.listData && this.listData.length){
+                this.listData.forEach(row=>{
+                    comm+=row.projected_comm;
+                });
+            }
+
+            return comm;
 
         }
     },
