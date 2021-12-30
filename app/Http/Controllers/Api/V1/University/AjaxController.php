@@ -555,7 +555,7 @@ class AjaxController extends Controller{
 			$dispute_status=get_status('agent_tagged_status_dispute');
 			$fo_approved_status=get_status('student_fo_status_completed');
 
-	        foreach($qbd as $row){
+	    foreach($qbd as $row){
 
 				$total_task_count = model('Task')::where('as_list_id', $row->id)->count();
 
@@ -571,11 +571,13 @@ class AjaxController extends Controller{
 					'submission_status_id'=>$as_submitted_status->id
 				]);
 
-	        	$students=(clone $sqb)->first();
+	      $students=(clone $sqb)->first();
 
-	        	$studentCount=(clone $sqb)->count();
+	      $studentCount=(clone $sqb)->count();
 
-	        	$verifiedStudents = model('BulkAgentStudent')::where([
+				$projected_comm=(clone $sqb)->sum('commission');
+
+	      $verifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
 					'intake_id' => $req->intake_id
 				])->WhereNotNull('verified_at')->get();
@@ -633,16 +635,17 @@ class AjaxController extends Controller{
 				$tmp['total_fo_approved'] = (int) $total_fo_approved;
 				$tmp['total_cl_approved'] = (int) $total_cl_approved;
 				$tmp['total_task_count'] = (int) $total_task_count;
-	            array_push($result, $tmp);
+				$tmp['projected_comm'] = (int) $projected_comm;
+	      array_push($result, $tmp);
 
-	        }
+			}
 
-	        return laravel_paginate_array(
-	            $total_row,
-	            $per_page,
-	            $current_page,
-	            $result
-	        );
+			return laravel_paginate_array(
+					$total_row,
+					$per_page,
+					$current_page,
+					$result
+			);
 
 		} elseif($name == 'get_university_commission_type'){
 

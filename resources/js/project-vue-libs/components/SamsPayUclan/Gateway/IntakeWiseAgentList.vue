@@ -56,6 +56,7 @@
                         <small @click="getStatusWiseListData('in_status')" v-tooltip="'Waiting for Invoice'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'WI - ' + total_in_status"></small>
                         <small @click="getStatusWiseListData('ir_status')" v-tooltip="'Invoice Received'" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'IR - ' + total_ir_status"></small>
                         <small @click="getStatusWiseListData('ip_status')" v-tooltip="'Invoice Paid'" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
+                        <b v-if="total_projected_comm" class="mr-1" v-html="'Projected Commission - £ ' + integer(total_projected_comm)"></b>
                     </div>
                     <div class="col-md-5 text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
@@ -133,7 +134,7 @@
                                 <th class="text-center">
                                     Actions
                                     <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
-                                    <i class="fa fa-check-square cursor-pointer text-success" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
                                 </th>
                                 <!-- <th>Accepted</th>
                                 <th>
@@ -226,7 +227,10 @@
                                 </td> -->
                                 <!-- <td class="text-center dispute">-</td> -->
                                 <td class="projected-comm text-right">
-                                    &#163; <span v-html="float2(random_number(15000))"></span>
+                                    <div v-if="item.projected_comm">
+                                        &#163; <span v-html="float2(item.projected_comm)"></span>
+                                    </div>
+                                    <div v-else class="text-right">-</div>
                                 </td>
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
@@ -1042,6 +1046,19 @@ export default{
                     label: row.name
                 }
             });
+
+        },
+        total_projected_comm: function(){
+
+            var comm=0;
+
+            if(this.listData && this.listData.length){
+                this.listData.forEach(row=>{
+                    comm+=row.projected_comm;
+                });
+            }
+
+            return comm;
 
         }
     },
