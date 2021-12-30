@@ -17,6 +17,7 @@ import IntakeWiseStudentList from './IntakeWiseStudentList.vue';
 import Communications from './Communications.vue';
 import GeneralSettings from './settings/GeneralSettings.vue';
 import BankAccountList from './settings/BankAccountList.vue';
+import Logout from './Logout.vue';
 
 export default [
     {
@@ -103,4 +104,9 @@ export default [
       component: BankAccountList,
       name: 'BankAccountList'
     },
+    {
+      path: '/logout',
+      component: Logout,
+      name: 'Logout'
+    }
 ]

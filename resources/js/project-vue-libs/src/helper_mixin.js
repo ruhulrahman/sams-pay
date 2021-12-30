@@ -99,6 +99,8 @@ export default {
 		},
 		alert:function(msg='No message specified', type='success', callback=null){
 
+			if(!msg) return null;
+
 			new Noty({
 				theme:'sunset',
 				text: msg,
@@ -111,6 +113,15 @@ export default {
 
 		},
 		err_msg:function(err){
+
+			//console.log(err.status);
+
+			if(err.status && err.status==401){
+
+				this.$router.push('/logout');
+				return null;
+
+			}
 
 			var msg="Request failed to process, try again later.";
 
@@ -157,6 +168,7 @@ export default {
 			}
 
 			var headers={
+				'Accept': 'application/json',
 				'Authorization': 'Bearer '+api_token,
 				'Access-Control-Allow-Origin': '*'
 			};
