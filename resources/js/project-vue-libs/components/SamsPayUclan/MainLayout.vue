@@ -533,13 +533,14 @@ export default{
                             //     url:'/settings/agent-account-managers',
                             //     permission: 'account_managers',
                             // },
+                            // {
+                            //     id: 'permits',
+                            //     label: 'Permission List',
+                            //     icon: 'key',
+                            //     url:'/settings/permits',
+                            //     permission: 'permission_list',
+                            // },
                             {
-                                id: 'permits',
-                                label: 'Permission List',
-                                icon: 'key',
-                                url:'/settings/permits',
-                                permission: 'permission_list',
-                            }, {
                                 id: 'role_permissions',
                                 label: 'Role Permissions',
                                 icon: 'lock',

@@ -2,7 +2,7 @@
     <div>
         <div class="col-md-12 d-flex content-header pt-2 pb-1">
             <div class="col-md-5 d-flex">
-                <div class="col-md-5">
+                <div class="col-md-7">
                     <div class="d-flex" v-if="agentListInfo.agent_company">
                         <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
                             <div class="avatar bg-light-primary mr-1">
@@ -23,7 +23,7 @@
                             <!-- <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p> -->
                             <p>
                                 Banner Code: <span @click="gotoAgentProfilePage(agentListInfo)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
-                                List Code: <span v-html="agentListInfo.list_code"></span>
+                                List Code: <span v-html="agentListInfo.list_code" class="text-uclan"></span>
                             </p>
                         </div>
                     </div>
@@ -140,36 +140,29 @@
         <!-- <div class="card" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id"> -->
         <div class="card">
             <div class="card-datatable table-responsive pt-0">
-                <div class="row-form mt-1">
-                    <div class="col-md-6 mb-1 text-left float-left">
+                <div class="form-row mt-1 mb-1">
+                    <div class="col-md-6 pl-2">
                         <small @click="getStatusWiseListData('')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
                         <small @click="getStatusWiseListData('tagged')" v-tooltip="'Agent Properly Tagged'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
                         <small @click="getStatusWiseListData('not_tagged')" v-tooltip="'Agent Not Tagged'" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Not Tagged - ' + agentListStudentCount.total_student_not_tagged"></small>
                         <b v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                     </div>
-                    <div class="col-md-6 mb-1 text-right float-right">
-                        <!-- <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a> -->
-                        <!-- <button v-show="disabled" class="btn btn-info waves-effect waves-float waves-light mr-1" v-on:click="submit_to_finance_office()">
-                            <i data-feather="send"></i>
-                            Send to Finance Office
-                        </button> -->
-                        <span class="mr-1 font-medium-2 hand" v-if="permission_check('communications')" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
-                            <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
-                            <i class="fa fa-comments-o" style="font-size: 18px"></i>
-                        </span>
+                    <div class="col-md-6 text-right">
+                            <span class="mr-1 font-medium-2 hand" v-if="permission_check('communications')" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
+                                <i class="fa fa-comment-o" style="font-size: 18px"></i>
+                            </span>
 
-                        <!-- <span class="mr-1 font-medium-2"  v-tooltip="'Send an email'" > 
-                            <span style="height: 18px; width: 18px;" data-feather="mail"></span>
-                        </span> -->
+                            <span v-if="permission_check('task_add')" class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
+                                <div class="position-relative d-inline-block">
+                                    <i class="fa fa-check-square-o" style="font-size: 18px"></i>
+                                    <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_task_count"></span>
+                                </div>
+                            </span>
 
-                        <span v-if="permission_check('task_add')" class="mr-1 font-medium-2" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
-                            <span style="height: 18px; width: 18px;" data-feather="check-square"></span> 
-                        </span>
-
-                        <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
-                            <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon>
-                        </span>
-                            
+                            <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
+                                <!-- <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon> -->
+                                <i class="fa fa-clock-o" style="font-size: 18px" v-on:click="open_agent_student_list_activity_log()"></i>
+                            </span>
                     </div>
                 </div>
                     
@@ -202,7 +195,7 @@
                                 </div>
                                 <input type="checkbox" v-model="selectAll">
                             </th> -->
-                            <th class="px-1" width="6%">Actions</th>
+                            <th class="px-1 text-right" width="9%">Actions</th>
                             <!-- <th class="px-1" width="1%"></th> -->
                         </tr>
                     </thead>
@@ -339,11 +332,12 @@
                                 </div>
                                 <input type="checkbox" v-model="selected" :value="item.id" number>
                             </td> -->
-                            <td class="text-center px-1">
-                                <i class="fa fa-comments-o hand mx-25" v-if="permission_check('communications')" v-on:click="open_list_req_with_student(item)"></i>
-                                <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon>
-                                <i v-if="permission_check('student_edit')" class="fa fa-pencil-square-o hand mx-25" aria-hidden="true" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
-                                <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
+                            <td class="text-right px-1">
+                                <i class="fa fa-comment-o hand  mr-1" v-if="permission_check('communications')" v-tooltip="'Communication'" v-on:click="open_list_req_with_student(item)"></i>
+                                <!-- <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon> -->
+                                <i v-if="permission_check('student_edit')" class="fa fa-pencil hand  mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
+                                <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
                             </td>
                             <!-- <td>
                                 <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
@@ -488,7 +482,8 @@ import moment from 'moment';
 import Swal from 'sweetalert2'
 import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
-import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
+// import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
+import { UserPlusIcon } from 'vue-feather-icons';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import Hashids from 'hashids';
 import ActivityLog from '../Partials/ActivityLog.vue';
@@ -505,7 +500,7 @@ export default{
         flatPickr,
         Treeselect,
         UserPlusIcon,
-        ListIcon,
+        // ListIcon,
         StudentListRequest,
         // BTabs,
         // BTab,

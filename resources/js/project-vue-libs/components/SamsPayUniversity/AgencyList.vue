@@ -225,7 +225,7 @@
                                         </div>
                                     </div>
                                     <div class="col-12">
-                                        <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                                        <button type="button" class="btn btn-success mr-1" @click.prevent="updateAgentAgreementData()">Update</button>
                                         <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
                                 </div>
@@ -654,6 +654,26 @@ export default{
             this.editItem = JSON.parse(JSON.stringify(item))
             this.editItem.agreement_expiry = moment(this.editItem.agreement_expiry).format("DD MMM YYYY");
             this.flag.show_agreement_modal_form = !this.flag.show_agreement_modal_form;
+            this.getAgentAgreementHistoryData(item)
+        },
+        updateAgentAgreementData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_agreement'), ref.editItem);
+                this.getListData()
+                // this.toggle_modal_form()
+                this.flag.show_modal_form = false
+                this.flag.show_agreement_modal_form = false
+                ref.alert(res.msg);
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
+            }
         },
         updateFormData: async function () {
 
@@ -666,7 +686,6 @@ export default{
                 // this.toggle_modal_form()
                 this.flag.show_modal_form = false
                 this.flag.show_agreement_modal_form = false
-                this.getAgentAgreementHistoryData()
                 ref.alert(res.msg);
                 // Swal.fire({
                 //     position: 'top-center',
@@ -879,10 +898,10 @@ export default{
                 }
             })
         },
-        getAgentAgreementHistoryData: async function () {
+        getAgentAgreementHistoryData: async function (item) {
             var ref=this;
             var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'));
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'), item);
             this.agentAgreementHisotryList = res.data.list
         },
         invitation_confirmation: function(){
