@@ -42,7 +42,8 @@
                     <div class="col-md-7">
                         <p>
                             <strong>
-                                <span v-html="info.intake.name" class="h3"></span>
+                                <span v-html="info.intake.name" class="h3"></span> <i class="fa fa-long-arrow-right ml-1 mr-1"></i>
+                                <b class="mr-1" v-html="'Projected Commission - £ ' + integer(random_number(15000))"></b>
                                 <!-- (<span v-html="info.total_agents"></span>/<span v-html="info.total_students"></span>) -->
                             </strong>
 
@@ -108,7 +109,7 @@
                 <div class="form-row px-2 mb-2" v-if="!submit_cl_to_agent_checkbox">
                     <div class="col text-right">
                         <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
-                            <span>Send All List Students Confirmed List To Agent</span>
+                            <span>Send All Confirmed Lists to Agents</span>
                         </button>
                     </div>
                 </div>
@@ -123,7 +124,7 @@
                                     <span v-tooltip="'Account Manager'">AM</span>
                                 </th>
                                 <th>List Ref</th>
-                                <th>Business Name &#38; Banner ID</th>
+                                <th>Business Name &#38; Banner CODE</th>
                                 <!-- <th>Total Students</th> -->
                                 <th class="px-1">Students</th>
                                 <!-- <th class="text-center">Auto Verified</th> -->
@@ -131,9 +132,9 @@
                                 <th class="text-right">Projected Comm</th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
                                 <th class="text-center">
-                                    Actions<span v-if="permission_check('cl_completed_button')"> || </span>
-                                    <i class="fa fa-square-o cursor-pointer" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send Confirm List to Agent'"></i>
-                                    <i class="fa fa-check-square cursor-pointer text-success" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send Confirm List to Agent'"></i>
+                                    Actions
+                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
                                 </th>
                                 <!-- <th>Accepted</th>
                                 <th>
@@ -234,14 +235,16 @@
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <i class="fa fa-comments-o mr-1" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
-                                    <list-icon class="mr-1" v-on:click="open_agent_student_list_activity_log(item)"></list-icon>
+                                    <i class="fa fa-comment-o mr-1" v-tooltip="'Communication'" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
 
                                     <div v-if="permission_check('task_add')" class="position-relative d-inline-block">
                                         <!-- <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon> -->
-                                        <check-square-icon size="1.5x" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"  class="custom-class"></check-square-icon>
+                                        <!-- <check-square-icon size="1.5x" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"  class="custom-class"></check-square-icon> -->
+                                        <i class="fa fa-check-square-o custom-class" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"></i>
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
                                     </div>
+                                    <!-- <list-icon class="ml-1" v-on:click="open_agent_student_list_activity_log(item)"></list-icon> -->
+                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_student_list_activity_log(item)" v-tooltip="'Activity Log'"></i>
                                     
 
                                     <div v-tooltip="'Working on International Office'" v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
@@ -357,7 +360,7 @@ import feather from 'feather-icons';
 import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import moment from 'moment'
 // import SidebarForm from '../../SidebarForm';     
-import { ListIcon, UserPlusIcon, CheckSquareIcon } from 'vue-feather-icons'
+import { UserPlusIcon } from 'vue-feather-icons'
 import Hashids from 'hashids';
 import Treeselect from '@riophae/vue-treeselect';
 //import { MessageSquareIcon, SendIcon, CheckSquareIcon } from 'vue-feather-icons'
@@ -373,7 +376,8 @@ export default{
         MainLayout,
         BPagination, BDropdown, BDropdownItem,
         // SidebarForm,
-        ListIcon, UserPlusIcon, CheckSquareIcon, 
+        UserPlusIcon, 
+        // CheckSquareIcon,
         Treeselect,
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
@@ -930,8 +934,8 @@ export default{
             })
 
             swalWithBootstrapButtons.fire({
-                title: 'Send Confirmed List to Agent?',
-                html: "Do you want to submit all confirmed list to Agent?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Agent, Confirm List will not be able to do further changes on these list.</p>",
+                title: 'Submit Confirmed Lists?',
+                html: "<p style='text-align:justify'>Do you want to submit all confirmed lists to agents?</p><p style='text-align:justify'>Remember, once you submit the lists to the agents, you will not be able to do further changes on these lists.</p>",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',

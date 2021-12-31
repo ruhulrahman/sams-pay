@@ -39,7 +39,7 @@
                             <th>Territory Name</th>
                             <!-- <th>Region</th> -->
                             <th>Countries</th>
-                            <th class="text-center">Actions</th>
+                            <th class="text-center" width="100px">Actions</th>
                         </tr>
                     </thead>
                     <tbody v-if="listData && listData.length">

@@ -183,7 +183,7 @@
                                         <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                     </button>
                                     <button @click="open_activity_log(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;" v-tooltip="'Activity Log'">
-                                        <i class="fa fa-list"></i>
+                                        <i class="fa fa-clock-o"></i>
                                     </button>
                                 </td>
                             </tr>

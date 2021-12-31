@@ -7,11 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\University;
 use App\Models\Status;
 use App\Models\AwsMedia;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AgentCompany extends Model
 {
     protected $guarded = ['id'];
     protected $appends = ['logo_url'];
+    use SoftDeletes;
+    protected $dates = ['deleted_at'];
 
     public function country()
     {

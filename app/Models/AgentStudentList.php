@@ -41,6 +41,16 @@ class AgentStudentList extends Model{
       return $this->hasMany(AgentStudent::class, 'list_id');
     }
 
+    public function tasks()
+    {
+      return $this->hasMany(Task::class, 'as_list_id', 'id');
+    }
+
+    public function task_count()
+    {
+      return $this->hasMany(Task::class, 'as_list_id', 'id');
+    }
+
     public function agent_confirmed_students()
     {
       $fo_status_completed = get_status('student_fo_status_completed');

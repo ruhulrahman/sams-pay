@@ -40,7 +40,8 @@
                 </div>
                 <div class="form-row mt-1">
                     <div class="col-md-3">
-                        <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/>
+                        <!-- <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/> -->
+                        <treeselect v-model="search.territory_id" :options="territoryList" placeholder="Select Territory" id="territory_id" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
@@ -225,7 +226,7 @@
                                         </div>
                                     </div>
                                     <div class="col-12">
-                                        <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                                        <button type="button" class="btn btn-success mr-1" @click.prevent="updateAgentAgreementData()">Update</button>
                                         <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
                                 </div>
@@ -263,12 +264,12 @@
                                 <th class="px-1" width="10%">Banner code</th>
                                 <th class="px-1" width="20%">Business Name</th>
                                 <th class="px-1" width="15%">Key Contact</th>
-                                <th class="px-1" width="10%">Region</th>
+                                <th class="px-1" width="10%">Primary Territory</th>
                                 <th width="15%" class="px-1 text-center">Agreement Expiry</th>
                                 <!-- <th>Registered</th>
                                 <th>Requested</th> -->
-                                <th class="px-1" width="13%">Status</th>
-                                <th class="px-1 text-right" width="10%">
+                                <th class="px-1" width="11%">Status</th>
+                                <th class="px-1 text-right" width="13%">
                                     <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.send_invitation.checked_all" v-on:change="check_all_invitaion(true)">
                                         <label class="custom-control-label" for="check-all-invitation"></label>
@@ -347,7 +348,8 @@
                                     <small class="emp_post text-muted" v-html="item.contact_email" v-if="item.contact_email"></small>
                                 </td>
                                 <td class="px-1">
-                                    <small class="d-block" v-if="item.region" v-html="item.region.title"></small>
+                                    <!-- <small class="d-block" v-if="item.region" v-html="item.region.title"></small> -->
+                                    <small class="d-block" v-if="item.territory" v-html="item.territory.name"></small>
                                 </td>
                                 <td class="text-center px-1">
                                     <div v-if="item.agreement_expiry" @click="editAgreementData(item)">
@@ -386,11 +388,11 @@
                                         <!-- <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="agent_uni_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item> -->
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="agent_uni_status_update(item, dropdown)" :disabled="item.uni_status.color == 'danger' || item.uni_status.color == 'warning'">
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in getStatusListByAgentCode(item)" :key="dropdown.id" v-on:click="agent_uni_status_update(item, dropdown)" :disabled="getAgentDisableStatus(item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
-                                    <i :class="'fa fa-info-circle ml-1 text-' + status_color(item)" v-if="item.uni_agent_status_reason" v-tooltip="item.uni_agent_status_reason"></i>
+                                    <i :class="'fa fa-info-circle ml-25 text-' + status_color(item)" v-if="item.uni_agent_status_reason" v-tooltip="item.uni_agent_status_reason"></i>
                                 </td>
                                 <td class="px-1 text-right">
                                     <!-- <div class="custom-control custom-checkbox">
@@ -402,15 +404,18 @@
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     
                                     <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending' && permission_check('agent_send_mail')">
-                                        <mail-icon v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'" class="custom-class text-secondary"></mail-icon>
+                                        <!-- <mail-icon v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'" class="custom-class text-secondary"></mail-icon> -->
+                                        <i class="fa fa-envelope-o custom-class text-secondary" v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'"></i>
                                         <!-- <span class="badge badge-pill badge-secondary badge-up text-dark" v-html="item.count_invitation"></span> -->
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
                                     <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
                                     <!-- <clock-icon v-on:click="open_agent_activity_log(item)" size="2x" class="custom-class ml-1"></clock-icon> -->
-                                    <list-icon v-on:click="open_agent_activity_log(item)" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon>
-                                    <i v-if="permission_check('aggen_edit')" @click="editData(item)" class="fa fa-pencil-square-o ml-1"></i>
+                                    <!-- <list-icon v-on:click="open_agent_activity_log(item)" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon> -->
+                                    <i v-if="permission_check('aggen_edit')" v-tooltip="'Edit Agent Details'" @click="editData(item)" class="fa fa-pencil ml-1"></i>
+                                    <i v-if="permission_check('agent_delete')" v-tooltip="'Delete Agent'" @click="deleteData(item)" class="fa fa-trash-o text-danger ml-1"></i>
                                     <i v-if="permission_check('agent_profile')" @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
+                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_activity_log(item)" v-tooltip="'Activity Log'"></i>
                                 </td>
                             </tr>
                         </tbody>
@@ -514,7 +519,7 @@ import SidebarForm from '../SidebarForm';
 import ActivityLog from './Partials/ActivityLog.vue';
 
 import flatPickr from 'vue-flatpickr-component';
-import { UserPlusIcon, MailIcon, ListIcon } from 'vue-feather-icons'
+import { UserPlusIcon } from 'vue-feather-icons'
 import moment from 'moment';
 import Hashids from 'hashids';
 
@@ -528,12 +533,12 @@ export default{
         BDropdownItem,
         BPagination,
         BFormRadioGroup,
-        MailIcon,
+        // MailIcon,
         Treeselect,
         SidebarForm,
         UserPlusIcon,
         flatPickr,
-        ListIcon
+        // ListIcon
         // EyeIcon
         // ClockIcon
     },
@@ -544,7 +549,7 @@ export default{
             configs: {
                 flatpickr: {
                     dateFormat: 'd M Y',
-                    maxDate: new Date()
+                    // maxDate: new Date()
                 }        
             },
             agencyList: null,
@@ -587,6 +592,7 @@ export default{
             search: {
                 region_id: null,
                 country_id: null,
+                territory_id: null,
                 name: '',
                 agent_code: '',
                 contact_person: '',
@@ -623,6 +629,20 @@ export default{
     watch: {
     },
     methods:{
+        getAgentDisableStatus: function (item) {
+            if ((item.uni_status.color == 'danger' || item.uni_status.color == 'warning') && !this.permission_check('agent_status_terminate')) {
+                return true
+            } else {
+                return false
+            }
+        },
+        getStatusListByAgentCode: function (item) {
+            if (item.signed_up_at != null) {
+                return this.statusList.filter(status => status.code != 'uni_agent_status_pending')
+            } else {
+                return this.statusList
+            }
+        },
         toggle_modal_form: function(){
             this.flag.show_modal_form = !this.flag.show_modal_form;
         },
@@ -656,6 +676,26 @@ export default{
             this.editItem = JSON.parse(JSON.stringify(item))
             this.editItem.agreement_expiry = moment(this.editItem.agreement_expiry).format("DD MMM YYYY");
             this.flag.show_agreement_modal_form = !this.flag.show_agreement_modal_form;
+            this.getAgentAgreementHistoryData(item)
+        },
+        updateAgentAgreementData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.wait_me_edit_form');
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_agreement'), ref.editItem);
+                this.getListData()
+                // this.toggle_modal_form()
+                this.flag.show_modal_form = false
+                this.flag.show_agreement_modal_form = false
+                ref.alert(res.msg);
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_edit_form', 'hide');
+            }
         },
         updateFormData: async function () {
 
@@ -668,7 +708,6 @@ export default{
                 // this.toggle_modal_form()
                 this.flag.show_modal_form = false
                 this.flag.show_agreement_modal_form = false
-                this.getAgentAgreementHistoryData()
                 ref.alert(res.msg);
                 // Swal.fire({
                 //     position: 'top-center',
@@ -740,6 +779,7 @@ export default{
             this.search = {
                 region_id: null,
                 country_id: null,
+                territory_id: null,
                 name: '',
                 agent_code: '',
                 contact_person: '',
@@ -881,10 +921,10 @@ export default{
                 }
             })
         },
-        getAgentAgreementHistoryData: async function () {
+        getAgentAgreementHistoryData: async function (item) {
             var ref=this;
             var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'));
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'), item);
             this.agentAgreementHisotryList = res.data.list
         },
         invitation_confirmation: function(){
@@ -966,6 +1006,45 @@ export default{
                 return false
             }
         },
+        deleteData: function(item){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Delete Agent!',
+                html: `Are you sure to do you want to delete agent <b>${item.name}</b>?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteDataConfirmed(item)
+                }
+            })
+        },
+        deleteDataConfirmed: async function(item){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { id: item.id })
+                var res = await jq.post(ref.url('api/v1/university/ajax/delete_agent_company'), params);
+                this.getListData();
+                this.getListCount();
+                swal("Agent Delete", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         agent_uni_status_update: function(item, dropdown){
 
             const swalWithBootstrapButtons = Swal.mixin({
@@ -1018,7 +1097,7 @@ export default{
                     var jq=ref.jq();
 
                     try {
-                        const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id, uni_agent_status_reason: reason_value })
+                        const params = Object.assign({}, { id: item.id, uni_status_id: dropdown.id, code: dropdown.code, uni_agent_status_reason: reason_value })
                         var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_uni_status'), params);
                         this.getListData();
                         this.getListCount();
@@ -1288,7 +1367,7 @@ export default{
         this.getListData();
         this.getRegionList()
         this.getTerritoryList()
-        this.getAgentAgreementHistoryData()
+        // this.getAgentAgreementHistoryData()
         this.getUsersList()
         feather.replace();
 

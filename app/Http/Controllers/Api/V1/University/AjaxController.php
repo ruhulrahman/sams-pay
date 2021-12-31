@@ -108,7 +108,13 @@ class AjaxController extends Controller{
 	        /*End of Pagination insilization code*/
 
 	        $qb=$auth_uni->agent_companies()->with(
-				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region', 'assigned_account_manager'
+				'country',
+				'supervisor.user',
+				'uni_status',
+				'account_manager.user',
+				'region',
+				'assigned_account_manager',
+				'territory'
 			)->orderBy(
 	            'id', 'DESC'
 	        );
@@ -121,6 +127,10 @@ class AjaxController extends Controller{
 
 				$qb->whereIn('country_id', $region_country_ids);
 
+			}
+
+			if($req->territory_id){
+				$qb->where('territory_id', $req->territory_id);
 			}
 
 			if($req->country_id){
@@ -949,12 +959,14 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_agent_wise_student_list_code"){
 
-			$list_code_info = model('AgentStudentList')::where(
+			$list_code_info = model('AgentStudentList')::with('task_count')->where(
 				'id', $req->list_id
 			)->first();
 
+			$total_task_count = model('Task')::where('as_list_id', $req->list_id)->count();
+
 	        return res_msg('Agent Student List code', 200, [
-				'item' => $list_code_info
+				'item' => $list_code_info,
 			]);
 
 		} elseif($name=="get_user_role_list"){
@@ -1098,6 +1110,10 @@ class AjaxController extends Controller{
 		} elseif($name=="get_agent_agreement_hisotry_list"){
 
 			$agentAgreementHistory = model('AgentAgreementHistory')::with('user', 'agent', 'university')
+									->where([
+										'uni_id' => $auth_uni->id,
+										'agent_id' => $req->id,
+									])
 									->orderBy('id', 'desc')
 									->get();
 
@@ -1816,14 +1832,16 @@ class AjaxController extends Controller{
 		} elseif($name=="get_agent_info_by_list_id"){
 
 	        $agentStudentList = model('AgentStudentList')::with(
-				'agent_company', 
+				'agent_company',
 				'agent_company.account_manager',
 				'agent_company.supervisor',
 				'io_supervisor',
-				'fo_supervisor'
+				'fo_supervisor',
 				)->where(
 	            'id', $req->list_id
 	        )->first();
+
+			$agentStudentList->total_task_count = model('Task')::where('as_list_id', $req->list_id)->count();
 
 			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
@@ -3212,6 +3230,7 @@ class AjaxController extends Controller{
 				'maps.region',
 				'maps.country'
 			)->where('uni_id', $auth_uni->id)
+			->orderBy('id', 'desc')
 			->get();
 
 			foreach($territories as $territory) {
@@ -5226,6 +5245,24 @@ class AjaxController extends Controller{
 				'updated_at' => $carbon->now()
 			]);
 
+			$status = get_status($req->code);
+
+			$subject = '';
+
+			if ($req->uni_agent_status_reason) {
+				$subject = "$AgentCompany->name's status updated to $status->name with reason: $req->uni_agent_status_reason";
+			} else {
+				$subject = "$AgentCompany->name's status updated to $status->name";
+			}
+
+			act_log([
+				'code'=>'agent_company_update',
+				'model'=> $AgentCompany,
+				'action'=>'Update',
+				'subject'=> $subject,
+				'user'=>$auth_user,
+			]);
+
 			return res_msg('Agent Status updated successfully!', 201);
 
 		} elseif($name == "verify_unverified_agent_student"){
@@ -5285,8 +5322,8 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 			
-			$AgentCompany = model('AgentCompany')::find($req->id);
-			$AgentCompany->update([
+			$agentCompany = model('AgentCompany')::find($req->id);
+			$agentCompany->update([
 				'uni_id' => $auth_user->institute_id,
 				'name' => $req->name,
 				'email' => $req->email,
@@ -5297,21 +5334,49 @@ class AjaxController extends Controller{
 				'contact_person' => $req->contact_person,
 				'contact_email' => $req->contact_email,
 				'contact_number' => $req->contact_number,
-				'agreement_expiry' => new Carbon($req->agreement_expiry),
 				'agreement_renewable' => $req->agreement_renewable,
 				'account_manager_id'=>$req->account_manager_id,
 				'updated_at' => $carbon->now()
 			]);
 
+			act_log([
+				'code'=>'agent_company_update',
+				'model'=> $agentCompany,
+				'action'=>'Update',
+				'subject'=> "$agentCompany->name's data updated",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent company data updated successfully!');
+
+		} else if ($name == "update_agent_agreement") {
+
+			$agentCompany = model('AgentCompany')::find($req->id);
+
+			$agentCompany->update([
+				'agreement_expiry' => new Carbon($req->agreement_expiry),
+				'agreement_renewable' => $req->agreement_renewable,
+				'updated_at' => $carbon->now()
+			]);
+
 			model('AgentAgreementHistory')::create([
 				'uni_id' => $auth_user->institute_id,
-				'agent_id' => $AgentCompany->id,
+				'agent_id' => $agentCompany->id,
 				'expiry_date' => new Carbon($req->agreement_expiry),
 				'updated_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
-			return res_msg('Agent data updated successfully!');
+			act_log([
+				'code'=>'agent_company_update',
+				'model'=> $agentCompany,
+				'action'=>'Update',
+				'subject'=> "$agentCompany->name's agreement expiry date extended till $req->agreement_expiry",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Agent agreement updated successfully!');
+
 		} elseif($name=="save_agent_account_managers"){
 
 			$v_rules=[
@@ -5803,6 +5868,7 @@ class AjaxController extends Controller{
 			$cl_status_confirmed =get_status('cl_status_confirmed');
 			$fo_status_completed =get_status('student_fo_status_completed');
 
+			$intake = model('UniversityIntake')::where('id', $req->intake_id)->first();
 			$agentStudentList = model('AgentStudentList')::where('intake_id', $req->intake_id)->get();
 			$agentStudentListSendToClCount = 0;
 			$totalAgentStudentSendToClCount = 0;
@@ -5873,7 +5939,8 @@ class AjaxController extends Controller{
 
 				}
 
-				return res_msg("Total $agentStudentListSendToClCount Agent Student List and $totalAgentStudentSendToClCount Students has been sent from confirmed list to agents successfully.");
+				// return res_msg("Total $agentStudentListSendToClCount Agent Student List and $totalAgentStudentSendToClCount Students has been sent from confirmed list to agents successfully.");
+				return res_msg("$agentStudentListSendToClCount agents successfully received their confirmed lists for $intake->name.");
 					
 			} else {
 				return res_msg('There is no student list on this intake.');
@@ -8190,6 +8257,10 @@ class AjaxController extends Controller{
 				return res_msg($ex->getMessage(), 403);
 			}
 
+		} else if ($name == "delete_agent_company") {
+			model('AgentCompany')::find($req->id)->delete();
+
+			return res_msg('Agent company deleted successfully');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
