@@ -275,7 +275,9 @@
                               <!-- <h6>Account Manager: <i class="fa fa-calendar cursor-pointer pull-right" v-tooltip="'Account Manager History'"></i></h6> -->
                               <p class="card-text">
                                 <b>Account Manager: </b>
-                                <span v-if="agentCompany.assigned_account_manager">
+                                <span
+                                  v-if="agentCompany.assigned_account_manager"
+                                >
                                   <span
                                     v-html="
                                       agentCompany.assigned_account_manager.name
@@ -302,22 +304,22 @@
                               </p>
                             </div>
                             <!-- <div class="mt-1">
-                                                        <div>
-                                                            <p class="card-text">
-                                                                <b>Primary market: </b>
-                                                                <span v-if="agentCompany.region_country">
-                                                                    <span v-if="agentCompany.region_country.region">
-                                                                        {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
-                                                                    </span>
-                                                                </span>
-                                                            </p>
-                                                        </div>
-                                                    </div> -->
+                                  <div>
+                                      <p class="card-text">
+                                          <b>Primary market: </b>
+                                          <span v-if="agentCompany.region_country">
+                                              <span v-if="agentCompany.region_country.region">
+                                                  {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
+                                              </span>
+                                          </span>
+                                      </p>
+                                  </div>
+                              </div> -->
                           </div>
                           <div class="col-6">
                             <div class="mt-1">
                               <!-- <h6>Expiry:</h6>
-                                                        <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p> -->
+                                  <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p> -->
                               <p class="card-text">
                                 <b>Expiry: </b>
                                 <span
@@ -328,7 +330,7 @@
                             </div>
                             <div class="mt-1">
                               <!-- <h6>Renewal:</h6>
-                                                        <p class="card-text" v-html="agentCompany.agreement_renewable + ' times'"></p> -->
+                              <p class="card-text" v-html="agentCompany.agreement_renewable + ' times'"></p> -->
                               <p class="card-text">
                                 <b>Renewal: </b>
                                 <span
@@ -340,7 +342,7 @@
                             </div>
                             <div class="mt-1">
                               <!-- <h6>Active since:</h6>
-                                                        <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
+                              <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
                               <p class="card-text">
                                 <b>Active since: </b>
                                 <span
@@ -351,7 +353,7 @@
                             </div>
                             <div class="mt-1">
                               <!-- <h6>Active since:</h6>
-                                                        <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
+                              <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
                               <p class="card-text">
                                 <b>Commission Rate: </b>
                                 <span v-html="'0'"></span>
@@ -367,18 +369,17 @@
                 <div class="row mt-1">
                   <div class="col-12">
                     <div class="card">
-                      <div class="card-body">
-                        <h5 class="mb-75">
+                      <div class="card-body p-0">
+                        <h5 class="m-1">
                           Primary market
                           <!-- <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i> -->
                         </h5>
                         <div class="row">
                           <div class="col-12">
-                            <div class="mt-1">
                               <div class="table-responsive">
                                 <!-- <p class="card-text" v-if="agentCompany.region_country.region">
-                                                                {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
-                                                            </p> -->
+                                    {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
+                                </p> -->
                                 <table class="table table-hover table-sm">
                                   <thead>
                                     <tr>
@@ -434,13 +435,42 @@
                                   </tbody>
                                 </table>
                               </div>
-                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
+
+                <div v-if="comm_structure.length" class="card mt-1">
+                  <div class="card-header p-1">
+                    <h5 class="mb-0">Commission Structure</h5>
+                  </div>
+                  <div class="card-body p-0">
+                    <table class="table table-sm">
+                      <thead>
+                        <tr>
+                          <th class="bg-light-primary text-center align-middle" v-for="(row, index) in comm_structure" :key="index">
+                            <div v-if="row.stu_range_to">
+                              <span v-html="row.stu_range_from"></span>- <span v-html="row.stu_range_to"></span>
+                            </div>
+                            <div v-else>
+                              <span v-html="row.stu_range_from"></span>+
+                            </div>                  
+                            Enrollments
+                          </th>
+                        </tr>
+                        <tr>
+                          <td class="text-center align-middle" v-for="(row, index) in comm_structure" :key="index">
+                            <strong v-html="row.percentage+'%'"></strong>
+                          </td>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                </div>
+
+
                 <div class="row mt-1">
                   <div class="col-12">
                     <div class="card wait_me_apex_chart">
@@ -872,6 +902,7 @@ export default {
           },
         },
       },
+      comm_structure: []
     };
   },
   methods: {
@@ -1037,6 +1068,27 @@ export default {
         ref.wait_me(".wait_me_edit_form", "hide");
       }
     },
+    fetch_uclan_agent_commission: async function (agent_id) {
+      var ref = this;
+      var jq = ref.jq();
+      var url = ref.url(
+        "api/v1/university/ajax/uclan_agent_commission_structure"
+      );
+
+      var qstr = {
+        agent_id: agent_id,
+      };
+
+      console.log();
+
+      try {
+        var res = await jq.get(url, qstr);
+        ref.comm_structure = res.data.comm_structure;
+      } catch (err) {
+        console.log(err);
+      }
+    }
+
   },
   computed: {
     store_auth_user: function () {
@@ -1056,6 +1108,7 @@ export default {
     if (this.agent_id) {
       this.getAgentItemDataById(this.agent_id);
       this.getIntakeWiseStudentsByAgentId(this.agent_id);
+      this.fetch_uclan_agent_commission(this.agent_id);
     } else {
       this.$router.push("/agency-list");
     }
