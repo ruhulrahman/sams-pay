@@ -43,7 +43,7 @@
                         <p>
                             <strong>
                                 <span v-html="info.intake.name" class="h3"></span> <i class="fa fa-long-arrow-right ml-1 mr-1"></i>
-                                <b class="mr-1" v-html="'Projected Commission - £ ' + integer(random_number(15000))"></b>
+                                <b class="mr-1" v-html="'Projected Commission - £ ' + integer(total_projected_comm)"></b>
                                 <!-- (<span v-html="info.total_agents"></span>/<span v-html="info.total_students"></span>) -->
                             </strong>
 
@@ -56,7 +56,6 @@
                         <small @click="getStatusWiseListData('in_status')" v-tooltip="'Waiting for Invoice'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'WI - ' + total_in_status"></small>
                         <small @click="getStatusWiseListData('ir_status')" v-tooltip="'Invoice Received'" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'IR - ' + total_ir_status"></small>
                         <small @click="getStatusWiseListData('ip_status')" v-tooltip="'Invoice Paid'" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
-                        <b v-if="total_projected_comm" class="mr-1" v-html="'Projected Commission - £ ' + integer(total_projected_comm)"></b>
                     </div>
                     <div class="col-md-5 text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
