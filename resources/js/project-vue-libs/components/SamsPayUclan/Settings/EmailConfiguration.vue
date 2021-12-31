@@ -19,19 +19,13 @@
                 </div>
                 
                 <div class="content-body">
-                    <!-- Input Sizing start -->
-                    <section id="input-sizing">
-                        <div class="row match-height">
-                            <div class="col-sm-12 col-md-12">
-                                <div class="card">
-                                    <div class="card-header">
-                                        <h4 class="card-title">Email Configuration..........</h4>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <!-- Input Sizing end -->
+                    <div class="card">
+                    <div class="card-body my-5">
+                        <h3 class="text-center text-primary">
+                        Coming Soon...
+                        </h3>
+                    </div>
+                    </div>
                 </div>
         <!-- END: Content-->
 

@@ -3589,6 +3589,12 @@ class AjaxController extends Controller{
 				'comm_structure'=>$comm_structure
 			]);
 
+		}elseif($name=="bulk_student_upload_intake_info"){
+
+			return res_msg('Intake details', 200, [
+				'intake'=>model('UniversityIntake')::find($req->intake_id)
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

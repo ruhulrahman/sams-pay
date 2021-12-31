@@ -394,7 +394,7 @@ export default{
                         id:'invoices',
                         label:'Invoices',
                         icon:'file-text',
-                        url:null,
+                        url:'/invoices',
                         expand:false,
                         children: null,
                         permission: 'invoices',

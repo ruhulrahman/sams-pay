@@ -139,7 +139,7 @@ export default {
         });
 
       }catch(err){
-        ref.alert(ref.err_msg(err), 'error');
+        //ref.alert(ref.err_msg(err), 'error');
         localStorage.removeItem('uni_api_token');
         ref.$router.push('/login');
       }

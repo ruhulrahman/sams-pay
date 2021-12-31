@@ -53,6 +53,7 @@ import AsListReq from './Gateway/AsListReq.vue';
 import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
 import Logout from './Logout.vue';
+import Invoices from './Invoices';
 
 export default [
   { 
@@ -261,10 +262,13 @@ export default [
     path: '/settings/email-configuration',
     component: EmailConfiguration,
     name: 'EmailConfiguration'
-  },
-  {
+  }, {
     path: '/logout',
     component: Logout,
     name: 'Logout'
+  }, {
+    path: '/invoices',
+    component: Invoices,
+    name: 'Invoices'
   }
 ]
