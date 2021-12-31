@@ -281,8 +281,8 @@
                                 </th> -->
                                 <th class="px-1 text-center" width="13%">
                                     Actions
-                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox" v-tooltip="'Send all confirmed lists at one click'"></i>
-                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send all confirmed lists at one click'"></i>
                                 </th>
                             </tr>
                         </thead>
