@@ -85,7 +85,11 @@
                             <i data-feather="plus-square"></i>
                             Add New Agent
                         </router-link>
-                        <button v-show="sendInvitationEmailButtonShow" class="btn btn-info waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
+                        <!-- <button v-show="sendInvitationEmailButtonShow" class="btn btn-info waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
+                            <i data-feather="send"></i>
+                            Send Invitation Email
+                        </button> -->
+                        <button v-if="!send_email_action_checkbox" class="btn btn-success waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
                             <i data-feather="send"></i>
                             Send Invitation Email
                         </button>
@@ -269,11 +273,16 @@
                                 <!-- <th>Registered</th>
                                 <th>Requested</th> -->
                                 <th class="px-1" width="11%">Status</th>
-                                <th class="px-1 text-right" width="13%">
+                                <!-- <th class="px-1 text-right" width="13%">
                                     <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.send_invitation.checked_all" v-on:change="check_all_invitaion(true)">
                                         <label class="custom-control-label" for="check-all-invitation"></label>
                                     </div>
+                                </th> -->
+                                <th class="px-1 text-center" width="13%">
+                                    Actions
+                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox" v-tooltip="'Send all confirmed lists at one click'"></i>
                                 </th>
                             </tr>
                         </thead>
@@ -544,6 +553,7 @@ export default{
     },
     data:()=>{
         return {
+            send_email_action_checkbox: true,
             sendInvitationEmailButtonShow: false,
             editItem: {},
             configs: {
@@ -629,6 +639,9 @@ export default{
     watch: {
     },
     methods:{
+        send_email_action_button_show: function () {
+            this.send_email_action_checkbox = !this.send_email_action_checkbox
+        },
         getAgentDisableStatus: function (item) {
             if ((item.uni_status.color == 'danger' || item.uni_status.color == 'warning') && !this.permission_check('agent_status_terminate')) {
                 return true

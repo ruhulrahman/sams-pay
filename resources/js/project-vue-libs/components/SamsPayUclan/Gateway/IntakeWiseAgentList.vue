@@ -108,7 +108,7 @@
                 <div class="form-row px-2 mb-2" v-if="!submit_cl_to_agent_checkbox">
                     <div class="col text-right">
                         <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
-                            <span>Send All Confirmed Lists to Agents</span>
+                            <span><i data-feather="send"></i> Send All Confirmed Lists to Agents</span>
                         </button>
                     </div>
                 </div>
