@@ -3233,9 +3233,9 @@ class AjaxController extends Controller{
 			->orderBy('id', 'desc')
 			->get();
 
-			foreach($territories as $territory) {
-				$territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $territory->maps->pluck('country_id'))->get()->unique('region_id');
-			}
+			// foreach($territories as $territory) {
+			// 	$territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $territory->maps->pluck('country_id'))->get()->unique('region_id');
+			// }
 
 			return res_msg('Territory list data!', 200, [
 				'list' => $territories
@@ -6131,7 +6131,12 @@ class AjaxController extends Controller{
 			if($req->req_type_id){
 				$as_list_req_type=get_status((int) $req->req_type_id);
 			}else{
-				$as_list_req_type=get_status('as_list_req_others');
+				// $as_list_req_type=get_status('as_list_req_others');
+				return res_msg('Please select communication type', 422);
+			}
+
+			if (empty($as_list_req_type->id)) {
+				return res_msg('Please select communication type', 422);
 			}
 
 			/* if($req->attachment){
@@ -6149,7 +6154,7 @@ class AjaxController extends Controller{
 				'student_id'=>$req->student_id,
 				//'visible_type_id'=>$visible_type->id,
 				'message'=>$req->message,
-				'req_type_id'=>$as_list_req_type->id,
+				'req_type_id'=> $as_list_req_type->id,
 				//'attachment_id'=>cn($aws_media, 'id', NULL)
 			]);
 

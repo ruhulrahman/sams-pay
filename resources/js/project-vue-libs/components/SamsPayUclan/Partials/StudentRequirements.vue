@@ -7,7 +7,7 @@
       <div class="stu-req-section" v-if="!flag.show_stu_req_details">
         <div class="mb-1">
           <h5>
-            <span class="align-middle">Student Requirements</span>
+            <span class="align-middle">Requirement List for the Agent</span>
             <span class="badge badge-primary hand ml-50" v-on:click="form.stu_req.show_form=true" v-show="!form.stu_req.show_form">Add New</span>
           </h5>
         </div>
