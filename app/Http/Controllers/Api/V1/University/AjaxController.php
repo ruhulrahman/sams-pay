@@ -2816,7 +2816,7 @@ class AjaxController extends Controller{
 				'country',
 				'region_country.region',
 				'supervisor.user',
-				'account_manager',
+				'assigned_account_manager',
 				'uni_status',
 				'profile',
 				'contact_person_country',
