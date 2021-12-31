@@ -25,7 +25,6 @@
             </div>
             <div class="col text-right">
                 <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="toggle_territory_form()">
-                    <users-icon size="1.5x" class="custom-class"></users-icon>
                     Add New Territory
                 </button>
             </div>
@@ -119,7 +118,7 @@
                     </label>
                     
                     <!-- <v-select multiple v-model="form.territory.maps.country_ids" :options="countryTreeSelectList" :reduce="(item) => item.id" placeholder="Select Countries" id="country_ids" autocomplete="off"/> -->
-                    <treeselect multiple v-model="form.territory.maps.country_ids" :options="countryTreeSelectList"/>
+                    <treeselect multiple v-model="form.territory.maps.country_ids" :options="countryList"/>
                 </div>
             </div>
             <button type="submit" class="btn btn-success pull-right" v-if="!form.territory.id" @click.prevent="addTerritory()">Save</button>
@@ -253,9 +252,9 @@ export default {
                 id: item.id,
                 name: item.name,
                 maps: {
-                    region_ids: item.regions_countries.length ? item.regions_countries.map(data => {
-                        return data.region_id
-                    }) : null,
+                    // region_ids: item.regions_countries.length ? item.regions_countries.map(data => {
+                    //     return data.region_id
+                    // }) : null,
                     country_ids: item.maps.map(data => {
                         return data.country_id
                     })
@@ -332,26 +331,29 @@ export default {
         },
     },
     computed:{
+        // countryTreeSelectList: function () {
+        //     if (this.form.territory.maps.region_ids && this.form.territory.maps.region_ids.length) {
+        //         let selectedRegions = this.regionList.filter(item => {
+        //             return this.form.territory.maps.region_ids.includes(item.id)
+        //         })
+
+        //         let regionCountryIds = []
+
+        //         selectedRegions.forEach((data) => {
+        //             data.region_countries.forEach(item => {
+        //                 regionCountryIds.push(item.country_id)
+        //             })
+        //         })
+
+        //         return this.countryList.filter(item => {
+        //             return regionCountryIds.includes(item.id)
+        //         })
+        //     } else {
+        //         return this.countryList
+        //     }
+        // },
         countryTreeSelectList: function () {
-            if (this.form.territory.maps.region_ids && this.form.territory.maps.region_ids.length) {
-                let selectedRegions = this.regionList.filter(item => {
-                    return this.form.territory.maps.region_ids.includes(item.id)
-                })
-
-                let regionCountryIds = []
-
-                selectedRegions.forEach((data) => {
-                    data.region_countries.forEach(item => {
-                        regionCountryIds.push(item.country_id)
-                    })
-                })
-
-                return this.countryList.filter(item => {
-                    return regionCountryIds.includes(item.id)
-                })
-            } else {
-                return this.countryList
-            }
+            return this.countryList
         },
     },
     created: async function(){

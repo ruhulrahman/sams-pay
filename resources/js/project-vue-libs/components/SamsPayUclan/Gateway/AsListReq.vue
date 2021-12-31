@@ -386,7 +386,7 @@
                 <div class="row">
                     <div class="col form-group">
                         <label for="req_types" class="form-label">
-                            Select Type
+                            Select Type <span class="text-danger">*</span>
                         </label>
                         <treeselect v-model="form.list_request.req_type_id" :options="treeselect_req_types" placeholder="Select Communication Type" autocomplete="off" id="req_types"/>
                     </div>

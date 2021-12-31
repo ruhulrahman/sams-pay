@@ -85,7 +85,9 @@
         <div class="list-request-form-section" v-show="form.list_request.show_form">
           <div class="row">
             <div class="col form-group">
+              <!-- <label for="message"><span class="text-danger">*</span></label> -->
               <textarea
+                id="message"
                 class="form-control"
                 rows="2"
                 placeholder="Enter your message"
@@ -97,7 +99,7 @@
           <div class="row">
               <div class="col form-group">
                   <label for="req_types" class="form-label">
-                      Select Type
+                      Select Type <span class="text-danger">*</span>
                   </label>
                   <treeselect v-model="form.list_request.req_type_id" :options="treeselect_req_types" placeholder="Select Communication Type" autocomplete="off" id="req_types"/>
               </div>

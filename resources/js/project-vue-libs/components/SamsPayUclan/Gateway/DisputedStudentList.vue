@@ -215,11 +215,11 @@
                                         <td class="text-center" :key="'item7' + index2">
 
                                             <div class="position-relative d-inline-block  mr-50">
-                                                <i class="fa fa-list-ul" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
+                                                <i class="fa fa-list-ul" v-tooltip="'Requirements for Agent'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
                                                 <span v-show="item.as_requirements" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements"></span>
                                             </div>
                                             
-                                            <i class="fa fa-comments-o hand mx-25" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                            <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communication'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                         </td>
                                         <td class="text-center" :key="'item8' + index2">
                                             <div v-if="student_item.dispute_resolved_at">
@@ -310,6 +310,7 @@ export default{
     },
     data:()=>{
         return {
+            reqType: 'as_list_req_dispute',
             studentList: null,
             regionList: [],
             regionCountryList: [],
