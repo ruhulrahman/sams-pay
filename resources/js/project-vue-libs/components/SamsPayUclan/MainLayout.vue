@@ -378,7 +378,7 @@ export default{
                                 label: 'Communications',
                                 url:'/gateway/communications',
                                 icon_type: 'fontawesome',
-                                icon: 'fa fa-comments-o',
+                                icon: 'fa fa-comment-o',
                                 permission: 'communications',
                             },
                             {

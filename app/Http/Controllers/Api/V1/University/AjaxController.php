@@ -4173,7 +4173,7 @@ class AjaxController extends Controller{
 				$qb=model('AgentCompany')::whereIn('id', $req->agent_ids);
 			}
 
-			$qb->select('id', 'name', 'email');
+			// $qb->select('id', 'name', 'email');
 
 			$expire_at=now()->addDays(30)->toDateTimeString();
 			$added_by=$auth_user->id;
@@ -4219,6 +4219,14 @@ class AjaxController extends Controller{
 				  'From'=>$mail_from,
 				  'MessageStream'=>$message_stream
 				]);
+
+				act_log([
+					'code'=>'agent_invitation_batch_email',
+					'model'=>$row,
+					'action'=>'Add',
+					'subject'=> "Invitation email sent to {$row->name} agent",
+					'user'=>$auth_user,
+				]);
 	  
 			}
 
@@ -4229,14 +4237,6 @@ class AjaxController extends Controller{
 			}
 
 			model('AgentInvitation')::insert($data_array);
-
-			act_log([
-				'code'=>'agent_invitation_batch_email',
-				'model'=>$auth_uni,
-				'action'=>'Add',
-				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents",
-				'user'=>$auth_user,
-			]);
 
 			return res_msg('Invitation email sent to selected agents.');
 

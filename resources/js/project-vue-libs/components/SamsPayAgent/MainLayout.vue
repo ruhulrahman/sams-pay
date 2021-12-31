@@ -357,7 +357,7 @@ export default{
                         id: 'comm_with_uni',
                         label: 'Communications',
                         icon_type: 'fontawesome',
-                        icon:'fa fa-comments-o',
+                        icon:'fa fa-comment-o',
                         url:'/communications',
                         expand:false,
                         children: null
