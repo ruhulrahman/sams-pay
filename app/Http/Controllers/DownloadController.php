@@ -297,7 +297,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($auth_user->institute_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new IntakeWiseAgentExport($result, $searchingData), 'intake_wise_agents-'.date("d-m-Y-H:i:s").'.xlsxx');
+            return Excel::download(new IntakeWiseAgentExport($result, $searchingData), 'intake_wise_agents-'.date("d-m-Y-H:i:s").'.xlsx');
 
         } else if($name =="international_office_student_list"){
             if(empty($args[0]) && empty($args[1])){
@@ -451,7 +451,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($auth_user->institute_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new InternationalOfficeStudentExport($result, $searchingData), 'international_office_student_list-'.date("d-m-Y-H:i:s").'.xlsxx');
+            return Excel::download(new InternationalOfficeStudentExport($result, $searchingData), 'international_office_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         } else if($name =="finance_office_student_list"){
             if(empty($args[0]) && empty($args[1])){
                 abort(404);
@@ -607,7 +607,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($auth_user->institute_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new FinanceOfficeStudentExport($result, $searchingData), 'finance_office_student_list-'.date("d-m-Y-H:i:s").'.xlsxx');
+            return Excel::download(new FinanceOfficeStudentExport($result, $searchingData), 'finance_office_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         } else if($name =="confirmed_student_list"){
             if(empty($args[0]) && empty($args[1])){
                 abort(404);
@@ -763,7 +763,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($auth_user->institute_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new ConfirmedStudentExport($result, $searchingData), 'confirmed_student_list-'.date("d-m-Y-H:i:s").'.xlsxx');
+            return Excel::download(new ConfirmedStudentExport($result, $searchingData), 'confirmed_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         } else if($name =="submitted_student_list_from_agent_side"){
 			if(empty($args[0])){
                 abort(404);
@@ -928,7 +928,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($uniAgentCompany->uni_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new StudentListExport($result, $searchingData), 'submitted_student_list-'.date("d-m-Y-H:i:s").'.xlsxx');
+            return Excel::download(new StudentListExport($result, $searchingData), 'submitted_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         } else if($name =="confirmed_student_list_from_agent_side"){
 			if(empty($args[0])){
                 abort(404);
@@ -1097,7 +1097,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($uniAgentCompany->uni_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new StudentListExport($result, $searchingData), 'confirmed_student_list-'.date("d-m-Y-H:i:s").'.xlsxx');
+            return Excel::download(new StudentListExport($result, $searchingData), 'confirmed_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         } else if($name =="agency_list"){
             if(empty($args[0])){
                 abort(404);
@@ -1223,7 +1223,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($auth_user->institute_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new AgencyExport($result, $searchingData), 'agent company list-'.date("d-m-Y-H:i:s").'.xlsxx');
+            return Excel::download(new AgencyExport($result, $searchingData), 'agent company list-'.date("d-m-Y-H:i:s").'.xlsx');
 
         }
         

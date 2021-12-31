@@ -104,6 +104,9 @@
                                     <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
+
+                                    <!-- <i v-tooltip="'Edit'" @click="editData(item)" class="fa fa-pencil"></i>
+                                    <i v-tooltip="'Delete'" @click="deleteData(item, index)" class="fa fa-trash-o text-danger ml-1"></i> -->
                                 </td>
                             </tr>
                         </tbody>
