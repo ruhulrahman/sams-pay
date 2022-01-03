@@ -118,5 +118,10 @@ class AgentCompany extends Model
     {
         return $this->belongsTo(Territory::class);
     }
+        
+    public function recruitment_markets ()
+    {
+        return $this->hasMany(RecruitmentMarket::class);
+    }
 
 }

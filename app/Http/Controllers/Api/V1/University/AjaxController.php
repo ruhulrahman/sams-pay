@@ -114,7 +114,8 @@ class AjaxController extends Controller{
 				'account_manager.user',
 				'region',
 				'assigned_account_manager',
-				'territory'
+				'territory',
+				'recruitment_markets'
 			)->orderBy(
 	            'id', 'DESC'
 	        );
@@ -194,6 +195,7 @@ class AjaxController extends Controller{
 				$row->count_invitation = $row->email_invitaions()->where('university_id', $auth_uni->id)->count();
 				$row->last_invitation = $row->email_invitaions()->where('university_id', $auth_uni->id)->latest()->first();
 				$country_code=NULL;
+				$row->recruitment_market_country_ids = model('RecruitmentMarket')::where('agent_company_id', $row->id)->pluck('country_id');
 
 				if(cn($row, 'country.iso_3166_2', NULL)){
 					$country_code=$row->country->iso_3166_2;
@@ -3483,7 +3485,6 @@ class AjaxController extends Controller{
 			$as_list_ids=model('AgentStudentList')::where(
 				'intake_id', $req->intake_id
 			)->pluck('id');
-			info($as_list_ids);
 
 			$auto_verify_data = new \stdClass;
 			$conversion_data = new \stdClass;
@@ -4173,7 +4174,7 @@ class AjaxController extends Controller{
 				$qb=model('AgentCompany')::whereIn('id', $req->agent_ids);
 			}
 
-			$qb->select('id', 'name', 'email');
+			// $qb->select('id', 'name', 'email');
 
 			$expire_at=now()->addDays(30)->toDateTimeString();
 			$added_by=$auth_user->id;
@@ -4219,6 +4220,14 @@ class AjaxController extends Controller{
 				  'From'=>$mail_from,
 				  'MessageStream'=>$message_stream
 				]);
+
+				act_log([
+					'code'=>'agent_invitation_batch_email',
+					'model'=>$row,
+					'action'=>'Add',
+					'subject'=> "Invitation email sent to {$row->name} agent",
+					'user'=>$auth_user,
+				]);
 	  
 			}
 
@@ -4229,14 +4238,6 @@ class AjaxController extends Controller{
 			}
 
 			model('AgentInvitation')::insert($data_array);
-
-			act_log([
-				'code'=>'agent_invitation_batch_email',
-				'model'=>$auth_uni,
-				'action'=>'Add',
-				'subject'=> $auth_user->name.' '.count($data_array)." sent invitation emails to agents",
-				'user'=>$auth_user,
-			]);
 
 			return res_msg('Invitation email sent to selected agents.');
 
@@ -5321,7 +5322,7 @@ class AjaxController extends Controller{
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
-			
+
 			$agentCompany = model('AgentCompany')::find($req->id);
 			$agentCompany->update([
 				'uni_id' => $auth_user->institute_id,
@@ -5336,8 +5337,24 @@ class AjaxController extends Controller{
 				'contact_number' => $req->contact_number,
 				'agreement_renewable' => $req->agreement_renewable,
 				'account_manager_id'=>$req->account_manager_id,
+				'recruitment_market_type'=> $req->recruitment_market_type == '1' ? 1 : 0,
+				'domicile'=> $req->domicile == 'true' ? 1 : 0,
 				'updated_at' => $carbon->now()
 			]);
+
+			model('RecruitmentMarket')::where('agent_company_id', $req->id)->delete();
+
+			if ($req->recruitment_market_type == '1') {
+				foreach($req->recruitment_market_country_ids as $country_id) {
+					model('RecruitmentMarket')::create([
+						'uni_id' => $auth_uni->id,
+						'agent_company_id' => $agentCompany->id,
+						'country_id' => $country_id,
+						'created_by' => $auth_user->id,
+						'created_at' => now(),
+					]);
+				}
+			}
 
 			act_log([
 				'code'=>'agent_company_update',
@@ -7631,6 +7648,7 @@ class AjaxController extends Controller{
 					'country_ids' => collect($req->country_ids)->map(function($v) {
 						return (int) $v;
 					}),
+					'agent_company_select_all' => $req->agent_company_select_all,
 				]),
 				'draft_at' => now(),
 				'created_by' => $auth_user->id,
@@ -7775,6 +7793,7 @@ class AjaxController extends Controller{
 					'country_ids' => collect($req->country_ids)->map(function($v) {
 						return (int) $v;
 					}),
+					'agent_company_select_all' => $req->agent_company_select_all,
 				]),
 				'updated_by' => $auth_user->id,
 				'updated_at' => now(),
