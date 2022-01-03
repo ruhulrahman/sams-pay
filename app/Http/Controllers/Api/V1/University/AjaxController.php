@@ -7655,19 +7655,81 @@ class AjaxController extends Controller{
 				'created_at' => now(),
 			]);
 
-			foreach($req->agent_company_ids as $key => $value) {
+			if ($req->agent_company_select_all == 'true') {
 
-				$agentCompany = model('AgentCompany')::find($value);
+				$agent_ids = model('UniAgentCompany')::where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('agent_company_id');
+	
+				$agentCompanies = model('AgentCompany')::whereIn(
+					'id', $agent_ids->unique()
+				);
 
-				model('MarketingSuiteEmailReceiver')::create([
-					'ms_email_id' => $msEmail->id,
-					'model' => get_class($agentCompany),
-					'model_id' => $agentCompany->id,
-					'name' => $agentCompany->name,
-					'email' => $agentCompany->email,
-					'created_at' => now(),
-				]);
+				$agents = [];
+
+				if ($req->recipients_status) {
+					$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+				
+				if ($req->country_ids) {
+					$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
+					$agentCompanies->whereIn('country_id', $country_ids);
+				}
+				
+				if ($req->region_ids) {
+					$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+
+				$agents = (clone $agentCompanies) ->get();
+				$msEmail->total_receiver = $agentCompanies->count();
+				$msEmail->save();
+
+				foreach($agents as $agentCompany) {
+
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
+
+			} else {
+
+				foreach($req->agent_company_ids as $key => $value) {
+
+					$agentCompany = model('AgentCompany')::find($value);
+	
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
 			}
+
+			// foreach($req->agent_company_ids as $key => $value) {
+
+			// 	$agentCompany = model('AgentCompany')::find($value);
+
+			// 	model('MarketingSuiteEmailReceiver')::create([
+			// 		'ms_email_id' => $msEmail->id,
+			// 		'model' => get_class($agentCompany),
+			// 		'model_id' => $agentCompany->id,
+			// 		'name' => $agentCompany->name,
+			// 		'email' => $agentCompany->email,
+			// 		'created_at' => now(),
+			// 	]);
+			// }
 
 			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
 				'data' => $msEmail
@@ -7764,11 +7826,11 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				'campaign_name' => 'required',
 				'subject' => 'required',
-				'agent_company_ids' => 'required',
+				// 'agent_company_ids' => 'required',
 			], [
 				'campaign_name.required'=>'Please fill the campaign name filed.',
 				'subject.required'=>'Please fill the Subject filed.',
-				'agent_company_ids.required'=>'Please select Agent Compnay.',
+				// 'agent_company_ids.required'=>'Please select Agent Compnay.',
 			]);
 
 			if ($validator->fails()) {
@@ -7802,18 +7864,66 @@ class AjaxController extends Controller{
 			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
 			$MarketingSuiteEmailReceiver->delete();
 
-			foreach($req->agent_company_ids as $key => $value) {
+			if ($req->agent_company_select_all == 'true') {
 
-				$agentCompany = model('AgentCompany')::find($value);
+				$agent_ids = model('UniAgentCompany')::where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('agent_company_id');
+	
+				$agentCompanies = model('AgentCompany')::whereIn(
+					'id', $agent_ids->unique()
+				);
 
-				model('MarketingSuiteEmailReceiver')::create([
-					'ms_email_id' => $msEmail->id,
-					'model' => get_class($agentCompany),
-					'model_id' => $agentCompany->id,
-					'name' => $agentCompany->name,
-					'email' => $agentCompany->email,
-					'created_at' => now(),
-				]);
+				$agents = [];
+
+				if ($req->recipients_status) {
+					$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+				
+				if ($req->country_ids) {
+					$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
+					$agentCompanies->whereIn('country_id', $country_ids);
+				}
+				
+				if ($req->region_ids) {
+					$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+
+				$agents = (clone $agentCompanies) ->get();
+				$msEmail->total_receiver = $agentCompanies->count();
+				$msEmail->save();
+
+				foreach($agents as $agentCompany) {
+
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
+
+			} else {
+
+				foreach($req->agent_company_ids as $key => $value) {
+
+					$agentCompany = model('AgentCompany')::find($value);
+	
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
 			}
 
 			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
