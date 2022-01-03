@@ -297,19 +297,20 @@
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                    <input :disabled="disabled" type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="edit_intake_name">Last/Family Name <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                    <input :disabled="disabled" type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="edit_end_date">Date of Birth <span class="text-danger">*</span></label>
                                         <flat-pickr
+                                            :disabled="disabled"
                                             id="edit_end_date"
                                             v-model="editItem.dob"
                                             :config="configs.flatpickr"
@@ -321,25 +322,25 @@
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="course_level_id">Course Level <span class="text-danger">*</span></label>
-                                    <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
+                                    <treeselect :disabled="disabled" v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="subject">Course Title <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
+                                    <input :disabled="disabled" type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="tuition_fee">Tuition Fee <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.tuition_fee" class="form-control" id="tuition_fee" placeholder="Enter tuition fee">
+                                    <input :disabled="disabled" type="text" v-model="editItem.tuition_fee" class="form-control" id="tuition_fee" placeholder="Enter tuition fee">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="scholarship">Scholarship <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.scholarship" class="form-control" id="scholarship" placeholder="Enter scholarship">
+                                    <input :disabled="disabled" type="text" v-model="editItem.scholarship" class="form-control" id="scholarship" placeholder="Enter scholarship">
                                 </div>
                             </div>
                             <div class="col-12">
@@ -349,13 +350,14 @@
                                     <input type="text" v-model="commissionable_tuition_fee_calculate" disabled class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee">
                                 </div>
                             </div>
-                            <div class="col-12">
+                            <div class="col-12" v-if="editItem.io_status && editItem.io_status_code == 'student_io_status_completed'">
                                 <div class="form-group">
                                     <label for="commission_percentage">Commission Percentage (%) <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.commission_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage">
+                                    <!-- <input type="text" v-model="editItem.uni_comm_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage"> -->
                                 </div>
                             </div>
-                            <div class="col-12">
+                            <div class="col-12" v-if="editItem.io_status && editItem.io_status_code == 'student_io_status_completed'">
                                 <div class="form-group">
                                     <label for="commission">Commission <span class="text-danger">*</span></label>
                                     <input type="text" v-model="commission_calculate" disabled class="form-control" id="commission" placeholder="Enter commission">
@@ -605,11 +607,18 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        editData: function (item) {
+        editData: async function (item) {
+            if(!this.permission_check('student_edit')) {
+                return;
+            }
             // console.log(item);
             this.editItem = JSON.parse(JSON.stringify(item))
             this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
             this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
+
+            if(this.editItem.commission_percentage < 1){
+                await this.fetch_student_uni_commission(this.editItem);
+            }
         },
         toggle_modal_form: function(){
             this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
@@ -1064,6 +1073,29 @@ export default{
             this.search.auth_id = ref.store_auth_user.id
             var search_query = jq.param(this.search)
             ref.info.download_url += '?' + search_query
+        },
+        fetch_student_uni_commission: async function(edit_data){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/fetch_student_uclan_commission');
+
+            var qstr={
+                student_id: edit_data.id,
+                intake_id: edit_data.intake_id,
+                agent_company_id: edit_data.agent_company.id,
+                //comm_percentage: edit_data.commission_percentage
+            };
+
+            try{
+
+                var res=await jq.get(url, qstr);
+                edit_data.commission_percentage=res.data.comm_percentage;
+                
+            }catch(err){
+                console.log(err);
+            }
+
         }
     },
     computed: {

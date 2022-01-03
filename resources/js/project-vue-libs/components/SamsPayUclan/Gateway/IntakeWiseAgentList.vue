@@ -882,6 +882,10 @@ export default{
         },
         open_assign_am_form_modal: function(row){
 
+            if (!this.permission_check('assign_account_manager')) {
+                return;
+            }
+
             var form=this.form.assign_am;
             form.agent_id=row.agent_company.id;
             form.agent_name=row.name;

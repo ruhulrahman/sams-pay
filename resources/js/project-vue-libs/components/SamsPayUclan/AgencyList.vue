@@ -182,6 +182,46 @@
                                         <label for="accoun_tmanager_id">Account Manager</label>
                                         <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
                                     </div>
+                                    <div class="col-12 form-group">
+                                        <!-- <b-form-group label="Recruitment Market Type" v-slot="{ ariaDescribedby }">
+                                            <b-form-radio-group
+                                                v-model="editItem.recruitment_market_type"
+                                                :options="recruitmentMarketTypeList"
+                                                name="recruitment_market_type"
+                                                :aria-describedby="ariaDescribedby"
+                                                size="lg"
+                                                class="custom-control-info"
+                                                plain
+                                            ></b-form-radio-group>
+                                        </b-form-group> -->
+
+                                        <!-- <label for="recruitment_market_type">Recruitment Market Type</label> -->
+                                        <b-form-group label="Recruitment Market Type">
+                                            <b-form-radio-group
+                                                v-model="editItem.recruitment_market_type"
+                                                :options="recruitmentMarketTypeList"
+                                                class="demo-inline-spacing"
+                                                >
+                                            </b-form-radio-group>
+                                        </b-form-group>
+                                    </div>
+
+                                    <div class="col-12" v-if="editItem.recruitment_market_type">
+                                        <div class="form-group">
+                                            <label for="recruitment_markets">Merkets</label>
+                                            <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 form-group">
+                                        <b-form-checkbox
+                                            id="domicile"
+                                            v-model="editItem.domicile"
+                                            name="domicile"
+                                            >
+                                            Domicile
+                                            </b-form-checkbox>
+                                    </div>
 
                                     <div class="col-12 mt-1">
                                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
@@ -519,8 +559,9 @@ import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 //import SidebarForm from '../SidebarForm.vue';
 // import { BModal, BDropdown, BDropdownItem, BPagination, BAvatar } from 'bootstrap-vue';
-import { BModal, BDropdown, BDropdownItem, BPagination, BFormRadioGroup } from 'bootstrap-vue';
+import { BModal, BDropdown, BDropdownItem, BPagination, BFormGroup, BFormRadioGroup } from 'bootstrap-vue';
 // import { BModal, BPagination } from 'bootstrap-vue';
+import { BFormCheckbox } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
@@ -541,7 +582,9 @@ export default{
         BDropdown,
         BDropdownItem,
         BPagination,
+        BFormGroup,
         BFormRadioGroup,
+        BFormCheckbox,
         // MailIcon,
         Treeselect,
         SidebarForm,
@@ -631,6 +674,16 @@ export default{
                 {
                     value: 0,
                     text: 'No',
+                }
+            ],
+            recruitmentMarketTypeList:[
+                {
+                    value: 0,
+                    text: 'Global',
+                },
+                {
+                    value: 1,
+                    text: 'Country Wise',
                 }
             ],
             download_url:'#',
@@ -821,9 +874,16 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
                 //console.log('this.agencyList  ========', res.data)
                 this.agencyList = res.data.map(item => {
+                    item.domicile = item.domicile == 1 ? true : false
+
+                    if (!item.recruitment_markets.length) {
+                        item.recruitment_market_country_ids = null
+                    }
+
                     item.uni_status = Object.assign({}, item.uni_status, JSON.parse(item.uni_status.data))
                     return Object.assign({}, item)
                 });
+                console.log('this.agencyList', this.agencyList)
                 // console.log('this.agencyList', this.agencyList)
                 this.paginationData(res)
                 this.gen_download_url();
@@ -1281,6 +1341,10 @@ export default{
             }
         },
         open_assign_am_form_modal: function(row){
+
+            if (!this.permission_check('assign_account_manager')) {
+                return;
+            }
 
             var form=this.form.assign_am;
             form.agent_id=row.id;
