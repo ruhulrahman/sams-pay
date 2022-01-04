@@ -27,10 +27,13 @@
   </div> -->
 
   <div class="form-row mb-1">
-    <div class="col-md-7">
+    <div class="col-md-12">
       <label class="form-row">Configuration Title</label>
       <input type="text" class="form-control form-control-sm" placeholder="Enter configuration title" v-model="form.ucomm.title"/>
     </div>
+  </div>
+
+  <div class="form-row mb-1">
     <div class="col">
       <label class="form-row">Intake Duration</label>
       <flat-pickr
@@ -54,19 +57,77 @@
     </div>
   </div>
 
-  <div class="form-row mb-25">
+  <!-- <div class="form-row mb-25">
     <div class="col">
       <strong>Select Territories:</strong>
     </div>
-  </div>
-
-  <div class="form-row mb-1">
+  </div> -->
+  <div class="form-row mb-1" v-for="(row, index) in form.ucomm.territories" :key="index">
     <div class="col">
       <table class="table table-bordered table-sm mb-0">
+        <tr>
+          <td width="200px">
+              <label for="territory_ids">Territory</label>
+              <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
+          </td>
+          <td>
+              <tr v-for="(pd_row, pd_index) in row.percentage_distributions" :key="pd_index">
+                <td>
+                  <div class="form-row">
+                    <div class="col text-center">
+                      <label for="stu_range_from">Student Range</label>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="col">
+                      <input type="text" id="stu_range_from" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
+                    </div>
+                    <div class="col">
+                      <input type="text" class="form-control form-control-sm text-right" placeholder="To" v-model="pd_row.stu_range_to"/>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="form-row">
+                    <div class="col text-center">
+                        <label for="percentage">Commission</label>
+                        <div class="input-group">
+                          <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
+                          <div class="input-group-append ">
+                            <span class="input-group-text form-control form-control-sm">%</span>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                </td>
+                <td width="50" class="text-center">
+                  <span v-if="!pd_index" class="badge badge-primary hand" v-on:click="add_ucomm_pd(row)">
+                    <i class="fa fa-plus" aria-hidden="true"></i>
+                  </span>
+                  <span v-if="pd_index" class="badge badge-light-danger hand" v-on:click="remove_ucomm_pd(row.percentage_distributions, pd_index)">
+                    <i class="fa fa-times" aria-hidden="true"></i>
+                  </span>
+                </td>
+              </tr>
+          </td>
+          <td width="80px" class="text-center">
+              <span
+                v-if="form.ucomm.territories.length == index + 1"
+                class="badge badge-primary hand mr-50"
+                v-on:click="add_ucomm_details(form.ucomm.territories)"
+              >
+                <i class="fa fa-plus" aria-hidden="true"></i>
+              </span>
+
+              <span class="badge badge-light-danger hand" v-on:click="remove_tt(form.ucomm.territories, index)">
+                <i class="fa fa-times" aria-hidden="true"></i>
+              </span>
+          </td>
+        </tr>
+      </table>
+      <!-- <table class="table table-bordered table-sm mb-0">
         <thead>
           <tr class="">
-            <!-- <td width="50%" class="align-middle">Student Range</td> -->
-            <!-- <td colspan="2" class="align-middle">Commission %</td> -->
             <td width="50%" class="align-middle"></td>
             <td colspan="2" class="align-middle"></td>
             <td class="text-center align-middle" width="50">
@@ -110,7 +171,6 @@
               </div>
               <div class="form-row">
                 <div class="col">
-                  <!-- <label for="stu_range_from">Student Range</label> -->
                   <input type="text" id="stu_range_from" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
                 </div>
                 <div class="col">
@@ -142,7 +202,7 @@
             <td></td>
           </tr>
         </tbody>
-      </table>
+      </table> -->
     </div>
   </div>
 
@@ -158,7 +218,7 @@
 
 <script>
 import Treeselect from '@riophae/vue-treeselect';
-import SidebarForm from '../../../SidebarForm.vue';
+import SidebarForm from '../../../SidebarFormHalfScreen.vue';
 
 export default {
   name: 'AddEditCommission',
@@ -181,7 +241,14 @@ export default {
           title:'',
           intake_from:'',
           intake_to:'',
-          territories:[]
+          territories:[{
+                  territory_ids:null,
+                  percentage_distributions:[{
+                    stu_range_from:'',
+                    stu_range_to:'',
+                    percentage:''
+                  }]
+                }]
         }
 			},
       configs: {
@@ -216,7 +283,14 @@ export default {
           title:'',
           intake_from:'',
           intake_to:'',
-          territories:[]
+          territories:[{
+                  territory_ids:null,
+                  percentage_distributions:[{
+                    stu_range_from:'',
+                    stu_range_to:'',
+                    percentage:''
+                  }]
+                }]
       }
 
     },
@@ -279,6 +353,9 @@ export default {
 
     },
     remove_tt: function(tt, index){
+      if (tt.length < 2) {
+        return;
+      }
 			this.remove_row(
 				tt,
 				index
@@ -322,5 +399,8 @@ export default {
   border: 1px solid #ddd;
   padding: 10px;
   border-radius: 5px;
+}
+.input-group-text {
+  padding: 3px !important;
 }
 </style>
