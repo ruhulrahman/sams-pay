@@ -124,12 +124,14 @@
                         <h4 class="card-title">Gateway Statistics</h4>
                         <p class="card-text font-small-2" v-if="intakeItem" v-html="intakeItem.name"></p>
                     </div>
-										<b-dropdown  variant="link" toggle-class="text-decoration-none" no-caret size="sm">
+										<!-- <b-dropdown  variant="link" toggle-class="text-decoration-none" no-caret size="sm">
 											<template #button-content>
 												<i data-feather="more-vertical" class="font-medium-3 cursor-pointer"></i>
 											</template>
 											<b-dropdown-item v-for="row in info.g_statistics_periods" href="javascript:void(0);" :key="row.id" :active="row.active">{{ row.label }}</b-dropdown-item>
-										</b-dropdown>
+										</b-dropdown> -->
+
+										
                     <!-- <div class="dropdown chart-dropdown">
                         <i data-feather="more-vertical" class="font-medium-3 cursor-pointer" data-toggle="dropdown"></i>
                         <div class="dropdown-menu dropdown-menu-right">
@@ -247,7 +249,7 @@
 import MainLayout from './MainLayout.vue';
 import feather from 'feather-icons';
 import VueApexCharts from 'vue-apexcharts';
-import { BDropdown, BDropdownItem } from 'bootstrap-vue';
+// import { BDropdown, BDropdownItem } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 
 export default{
@@ -255,7 +257,7 @@ export default{
 	components:{
 		MainLayout,
 		VueApexCharts,
-		BDropdown, BDropdownItem,
+		// BDropdown, BDropdownItem,
 		Treeselect
 	},
 	data:()=>{
