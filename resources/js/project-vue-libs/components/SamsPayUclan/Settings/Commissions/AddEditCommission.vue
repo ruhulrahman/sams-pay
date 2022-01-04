@@ -64,9 +64,11 @@
     <div class="col">
       <table class="table table-bordered table-sm mb-0">
         <thead>
-          <tr class="bg-light-info">
-            <td width="50%" class="align-middle">Student Range</td>
-            <td colspan="2" class="align-middle">Percentage</td>
+          <tr class="">
+            <!-- <td width="50%" class="align-middle">Student Range</td> -->
+            <!-- <td colspan="2" class="align-middle">Commission %</td> -->
+            <td width="50%" class="align-middle"></td>
+            <td colspan="2" class="align-middle"></td>
             <td class="text-center align-middle" width="50">
               <span
                 class="badge badge-primary hand d-block"
@@ -80,11 +82,14 @@
         <tbody v-show="!form.ucomm.territories.length">
           <tr>
             <td colspan="4" class="bg-light-warning text-center">
-              <strong>Please! add territories.</strong>              
+              <strong>Please add territories.</strong>              
             </td>
           </tr>
         </tbody>
         <tbody v-for="(row, index) in form.ucomm.territories" :key="index">
+          <tr v-if="index" style="height: 35px; border: 0px;">
+            <td colspan="4"></td>
+          </tr>
           <tr>
             <td colspan="3">
               <treeselect :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
@@ -98,8 +103,14 @@
           <tr v-for="(pd_row, pd_index) in row.percentage_distributions" :key="pd_index">
             <td>
               <div class="form-row">
+                <div class="col text-center">
+                  <label for="stu_range_from">Student Range</label>
+                </div>
+              </div>
+              <div class="form-row">
                 <div class="col">
-                  <input type="text" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
+                  <!-- <label for="stu_range_from">Student Range</label> -->
+                  <input type="text" id="stu_range_from" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
                 </div>
                 <div class="col">
                   <input type="text" class="form-control form-control-sm text-right" placeholder="To" v-model="pd_row.stu_range_to"/>
@@ -107,7 +118,12 @@
               </div>
             </td>
             <td>
-              <input type="text" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
+              <div class="form-row">
+                <div class="col text-center">
+                  <label for="percentage">Commission %</label>
+                  <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
+                </div>
+              </div>
             </td>
             <td width="50">
               <span v-if="!pd_index" class="badge badge-primary hand d-block" v-on:click="add_ucomm_pd(row)">

@@ -660,7 +660,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Statuses and status group list', 200, [
 				'status_groups'=>model('StatusGroup')::with('statuses')->get(),
-				'statuses'=>model('Status')::with('group')->get()
+				'statuses'=>model('Status')::with('group')->orderBy('serial', 'asc')->get()
 			]);
 
 		} else if ($name == "get_flat_commission") {
@@ -1199,7 +1199,7 @@ class AjaxController extends Controller{
 				'course_level' => $level->name,
 			]);
 
-		}elseif($name=="get_student_list_requests"){
+		} else if($name=="get_student_list_requests"){
 
 			$visible_type=get_status($req->visible_type);
 
@@ -1232,7 +1232,7 @@ class AjaxController extends Controller{
 				'student_list_requests'=>$student_list_requests
 			]);
 
-		}elseif($name=="get_student_list_req_comments"){
+		} else if($name=="get_student_list_req_comments"){
 
 			$comments=model('StudentListRequestComment')::with(
 				'added_by', 'attachments'
@@ -2099,6 +2099,7 @@ class AjaxController extends Controller{
 
 			$io_status_completed = get_status('student_io_status_completed');
 			$io_status_declined = get_status('student_io_status_declined');
+			$io_status_tagged_for_future = get_status('student_io_status_tagged_for_future');
 
 			$total_io_status =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
@@ -2108,7 +2109,7 @@ class AjaxController extends Controller{
 			$io_status_completed_data =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
-			])->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id])
+			])->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id, $io_status_tagged_for_future->id])
 			->count();
 
 			if ($total_io_status == $io_status_completed_data) {

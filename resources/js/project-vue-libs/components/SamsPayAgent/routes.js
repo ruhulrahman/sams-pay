@@ -18,6 +18,7 @@ import Communications from './Communications.vue';
 import GeneralSettings from './settings/GeneralSettings.vue';
 import BankAccountList from './settings/BankAccountList.vue';
 import Logout from './Logout.vue';
+import FuturePaymentStudentList from './FuturePaymentStudentList.vue';
 
 export default [
     {
@@ -108,5 +109,10 @@ export default [
       path: '/logout',
       component: Logout,
       name: 'Logout'
+    },
+    {
+      path: '/future-payment-student-list',
+      component: FuturePaymentStudentList,
+      name: 'FuturePaymentStudentList'
     }
 ]

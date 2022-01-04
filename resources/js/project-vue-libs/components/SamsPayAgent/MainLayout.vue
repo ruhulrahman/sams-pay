@@ -353,7 +353,17 @@ export default{
                         url:'/submit-to-university',
                         expand:false,
                         children: null
-                    },{
+                    },
+                    {
+                        id:'future_payment_student_list',
+                        label:'For Future Payment',
+                        icon_type: 'fontawesome',
+                        icon:'fa fa-credit-card',
+                        url:'/future-payment-student-list',
+                        expand:false,
+                        children: null
+                    },
+                    {
                         id: 'comm_with_uni',
                         label: 'Communications',
                         icon_type: 'fontawesome',
