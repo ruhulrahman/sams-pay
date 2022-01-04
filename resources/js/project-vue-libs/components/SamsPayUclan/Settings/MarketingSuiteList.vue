@@ -165,8 +165,9 @@
                                 <td class="text-center">
 
                                     <button @click="send_mail_to_suite_agent_companies(item)" v-tooltip="'Send Mail'" class="btn btn-outline-success btn-sm"  style="margin-right: 5px;">
-                                        Send
-                                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                                        <span v-if="item.sent_at">ReSend</span>
+                                        <span v-else>Send</span>
+                                        <i class="fa fa-paper-plane pl-50" aria-hidden="true"></i>
                                     </button>
 
                                     <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">

@@ -110,7 +110,9 @@
                                                             <p class="text-warning text-justify">{{ activeMsg }}</p>
                                                         </div>
                                                     </div>
-                                                    <div class="col-3">
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-12">
                                                         <div class="form-group">
                                                             <label for="agent_company_ids">Recipients <span class="text-danger">*</span></label>
                                                             <div class="d-flex">
