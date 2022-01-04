@@ -20,7 +20,7 @@
 			</div>
 		</div>
 
-        <div class="row match-height" style="margin-bottom:25px;">
+        <div class="row match-height wait_me" style="margin-bottom:25px;">
             <!-- Earnings Card -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="card earnings-card">
@@ -103,7 +103,7 @@
                                     </div>
                                     <div class="media-body my-auto">
                                         <!-- <h4 class="font-weight-bolder mb-0">${{ submission_statistics.projected_commission }}</h4> -->
-                                        <h4 class="font-weight-bolder mb-0">$0</h4>
+                                        <h4 class="font-weight-bolder mb-0">$ {{ integer(autoVerifyData.projected_commission) }}</h4>
                                         <p class="card-text font-small-3 mb-0">Projected Commission</p>
                                     </div>
                                 </div>
@@ -115,7 +115,7 @@
             <!--/ Statistics Card -->
         </div>
 
-        <div class="row match-height">
+        <div class="row match-height wait_me">
         <!-- Gateway Statistics -->
         <div class="col-lg-4 col-md-6 col-12">
             <div class="card card-browser-states">
@@ -600,6 +600,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
+				ref.wait_me(".wait_me");
 				const params = { intake_id: intake_id}
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_auto_verify_student_data_by_intake'), params);
 				this.autoVerifyData = res.data.auto_verify_data
@@ -609,7 +610,9 @@ export default{
 				console.log('Res', res)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
-            }
+            } finally {
+				ref.wait_me(".wait_me", "hide");
+			}
         },
 	},
 	created: function(){

@@ -3500,6 +3500,11 @@ class AjaxController extends Controller{
 				'submission_status_id' => $as_submission_submitted->id,
 			])->whereNotNull('verified_at')->count();
 
+			$auto_verify_data->projected_commission = model('AgentStudent')::where([
+				'intake_id' => $req->intake_id,
+				'submission_status_id' => $as_submission_submitted->id,
+			])->sum('commission');
+
 			$auto_verify_data->total_verify_percentage = $auto_verify_data->total_verify_count ? (($auto_verify_data->total_verify_count / $auto_verify_data->total_submitted_count) * 100) : 0;
 			$auto_verify_data->total_verify_percentage = round($auto_verify_data->total_verify_percentage);
 
