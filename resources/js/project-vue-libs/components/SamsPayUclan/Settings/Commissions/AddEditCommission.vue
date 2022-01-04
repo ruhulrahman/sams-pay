@@ -92,7 +92,8 @@
           </tr>
           <tr>
             <td colspan="3">
-              <treeselect :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
+              <label for="territory_ids">Territory</label>
+              <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
             </td>
             <td>
               <span class="badge badge-light-danger d-block hand" v-on:click="remove_tt(form.ucomm.territories, index)">
@@ -120,8 +121,13 @@
             <td>
               <div class="form-row">
                 <div class="col text-center">
-                  <label for="percentage">Commission %</label>
-                  <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
+                    <label for="percentage">Commission %</label>
+                    <div class="input-group">
+                      <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
+                      <div class="input-group-append ">
+                        <span class="input-group-text form-control form-control-sm">%</span>
+                      </div>
+                    </div>
                 </div>
               </div>
             </td>
