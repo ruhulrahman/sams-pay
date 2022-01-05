@@ -35,3 +35,9 @@ Route::group([
     'prefix'=>'v1/common',
     'as'=>'api.v1.common'
 ], __DIR__.'/api/common.php');
+
+Route::group([
+    'namespace'=>'Api\V1\Uclan',
+    'prefix'=>'v1/uclan',
+    'as'=>'api.v1.uclan'
+], __DIR__.'/api/uclan.php');

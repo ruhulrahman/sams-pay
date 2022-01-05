@@ -50,4 +50,8 @@ class University extends Model
 
     }
 
+    public function email_driver_config(){
+      return $this->hasOne(EmailDriverConfig::class, 'uni_id');
+    }
+
 }
