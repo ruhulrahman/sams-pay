@@ -3621,6 +3621,15 @@ class AjaxController extends Controller{
 				'intake'=>model('UniversityIntake')::find($req->intake_id)
 			]);
 
+		} else if($name=="get_default_intake_by_auth_user"){
+
+			return res_msg('Default Intake', 200, [
+				'intake'=>model('UniDashboardDefaultIntake')::where([
+					'uni_id' => $auth_uni->id,
+					'user_id' => $auth_user->id
+				])->first()
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -8401,6 +8410,20 @@ class AjaxController extends Controller{
 			model('AgentCompany')::find($req->id)->delete();
 
 			return res_msg('Agent company deleted successfully');
+		} else if ($name == "set_defualt_uni_intake_for_user") {
+
+			model('UniDashboardDefaultIntake')::updateOrCreate(
+				[
+					'uni_id' =>  $auth_uni->id,
+					'user_id' =>  $auth_user->id
+				],
+				[
+					'intake_id' => $req->intake_id,
+					'update' => now()
+				]
+			);
+
+			return res_msg('Intake default has been set successfully');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

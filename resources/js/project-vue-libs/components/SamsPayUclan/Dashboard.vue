@@ -6,13 +6,16 @@
 				<div class="card">
 					<div class="card-body">
 						<div class="row">
-							<div class="col-sm-5 mx-auto">
+							<!-- <div class="col-sm-5 mx-auto">
 								<div class="row text-center">
 									<label for="intake_id" class="col-sm-3 col-form-label">Intake Filter</label>
 									<div class="col-sm-9">
 										<treeselect v-model="search.intake_id" :options="treeselectIntakeList" @change="getDataByIntake()" id="intake_id" placeholder="Select intake" autocomplete="off"/>
 									</div>
 								</div>
+							</div> -->
+							<div class="col" v-if="intakeItem">
+								<p class="text-center">Showing data for {{ intakeItem.name }} Intake. You can change Intake from the settings icon.</p>
 							</div>
 						</div>
 					</div>
@@ -45,13 +48,27 @@
                 <!-- Statistics Card -->
             <div class="col-xl-8 col-md-6 col-12">
                 <div class="card card-statistics">
+					<div class="row mt-2" v-if="flag.show_filter">
+						<div class="col-sm-12 mx-auto">
+							<div class="row text-center">
+								<label for="intake_id" class="col-sm-3 col-form-label">Default Intake</label>
+								<div class="col-sm-6">
+									<treeselect v-model="search.intake_id" :options="treeselectIntakeList" id="intake_id" placeholder="Select intake" autocomplete="off"/>
+								</div>
+								<!-- <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" @click="getDataByIntake()">Set Default</button> -->
+								<button class="btn btn-primary btn-sm waves-effect waves-float waves-light" @click="setDefaultUniIntake()">Set Default</button>
+							</div>
+						</div>
+					</div>
+
                     <div class="card-header">
-											<h4 class="card-title" v-if="intakeItem" v-html="intakeItem.name"></h4>
-											<div class="d-flex align-items-center">
-													<p class="card-text font-small-2 mr-25 mb-0">
-														Intake Period: {{ intakeItem ? dDate(intakeItem.start_date) : '' }} - {{ intakeItem ? dDate(intakeItem.end_date) : '' }}
-													</p>
-											</div>
+						<h4 class="card-title" v-if="intakeItem" v-html="intakeItem.name"></h4>
+						<div class="d-flex align-items-center">
+								<p class="card-text font-small-2 mr-25 mb-0">
+									Intake Period: {{ intakeItem ? dDate(intakeItem.start_date) : '' }} - {{ intakeItem ? dDate(intakeItem.end_date) : '' }}
+								</p>
+						</div>
+						<button type="button" @click="toggle_filter()" v-tooltip="'Set Default Intake'" class="btn btn-primary btn-sm waves-effect waves-float waves-light"><i class="fa fa-cog"></i></button>
                     </div>
                     <div class="card-body statistics-body">
                         <div class="row">
@@ -263,6 +280,9 @@ export default{
 	data:()=>{
 		return {
 			treeselectIntakeList: [],
+			flag: {
+				show_filter: false
+			},
 			search: {
 				intake_id: null,
 			},
@@ -529,12 +549,17 @@ export default{
 		};
 	},
 	watch: {
-		'search.intake_id': function(intake_id) {
-			this.getDataByIntake(intake_id)
-		}
+		// 'search.intake_id': function(intake_id) {
+		// 	this.getDataByIntake(intake_id)
+		// }
 	},
 	methods:{
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
 		getDataByIntake: function(intake_id) {
+			console.log('this.search.intake_id', intake_id)
+			// const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
 			const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
 			this.intakeItem = ObjectIntake ? ObjectIntake : {}
 			console.log('intake_id', intake_id)
@@ -570,7 +595,7 @@ export default{
 				const params = { intake_id: intake_id}
 				var res=await jq.get(url, params);
 				ref.gateway_statistics=res.data.gateway_statistics
-				console.log('ref.gateway_statistics', ref.gateway_statistics)
+				// console.log('ref.gateway_statistics', ref.gateway_statistics)
 			}catch(error){
 				console.log(error);
 			}
@@ -616,6 +641,39 @@ export default{
 				ref.wait_me(".wait_me", "hide");
 			}
         },
+        getDefaultIntake: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+				ref.wait_me(".wait_me");
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_default_intake_by_auth_user'));
+				if (res.data.intake) {
+					this.search.intake_id = res.data.intake.intake_id
+				}
+				this.getDataByIntake(this.search.intake_id)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            } finally {
+				ref.wait_me(".wait_me", "hide");
+			}
+        },
+        setDefaultUniIntake: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+				ref.wait_me(".wait_me");
+                var res = await jq.post(ref.url('api/v1/university/ajax/set_defualt_uni_intake_for_user'), this.search);
+				this.getDefaultIntake()
+				this.toggle_filter()
+				ref.alert(res.msg)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            } finally {
+				ref.wait_me(".wait_me", "hide");
+			}
+        },
 	},
 	created: function(){
 		this.setup_urls();
@@ -625,6 +683,7 @@ export default{
 		// this.dashboard_init_data();
 		// this.dashboard_gateway_statistics();
 		this.getIntakeList()
+		this.getDefaultIntake()
 	}
 }
 </script>
