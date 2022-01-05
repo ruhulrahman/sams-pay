@@ -660,7 +660,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Statuses and status group list', 200, [
 				'status_groups'=>model('StatusGroup')::with('statuses')->get(),
-				'statuses'=>model('Status')::with('group')->get()
+				'statuses'=>model('Status')::with('group')->orderBy('serial', 'asc')->get()
 			]);
 
 		} else if ($name == "get_flat_commission") {
@@ -1199,7 +1199,7 @@ class AjaxController extends Controller{
 				'course_level' => $level->name,
 			]);
 
-		}elseif($name=="get_student_list_requests"){
+		} else if($name=="get_student_list_requests"){
 
 			$visible_type=get_status($req->visible_type);
 
@@ -1232,7 +1232,7 @@ class AjaxController extends Controller{
 				'student_list_requests'=>$student_list_requests
 			]);
 
-		}elseif($name=="get_student_list_req_comments"){
+		} else if($name=="get_student_list_req_comments"){
 
 			$comments=model('StudentListRequestComment')::with(
 				'added_by', 'attachments'
@@ -2099,6 +2099,7 @@ class AjaxController extends Controller{
 
 			$io_status_completed = get_status('student_io_status_completed');
 			$io_status_declined = get_status('student_io_status_declined');
+			$io_status_tagged_for_future = get_status('student_io_status_tagged_for_future');
 
 			$total_io_status =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
@@ -2108,7 +2109,7 @@ class AjaxController extends Controller{
 			$io_status_completed_data =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
-			])->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id])
+			])->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id, $io_status_tagged_for_future->id])
 			->count();
 
 			if ($total_io_status == $io_status_completed_data) {
@@ -3499,6 +3500,11 @@ class AjaxController extends Controller{
 				'submission_status_id' => $as_submission_submitted->id,
 			])->whereNotNull('verified_at')->count();
 
+			$auto_verify_data->projected_commission = model('AgentStudent')::where([
+				'intake_id' => $req->intake_id,
+				'submission_status_id' => $as_submission_submitted->id,
+			])->sum('commission');
+
 			$auto_verify_data->total_verify_percentage = $auto_verify_data->total_verify_count ? (($auto_verify_data->total_verify_count / $auto_verify_data->total_submitted_count) * 100) : 0;
 			$auto_verify_data->total_verify_percentage = round($auto_verify_data->total_verify_percentage);
 
@@ -3613,6 +3619,15 @@ class AjaxController extends Controller{
 
 			return res_msg('Intake details', 200, [
 				'intake'=>model('UniversityIntake')::find($req->intake_id)
+			]);
+
+		} else if($name=="get_default_intake_by_auth_user"){
+
+			return res_msg('Default Intake', 200, [
+				'intake'=>model('UniDashboardDefaultIntake')::where([
+					'uni_id' => $auth_uni->id,
+					'user_id' => $auth_user->id
+				])->first()
 			]);
 
 		}
@@ -7655,19 +7670,81 @@ class AjaxController extends Controller{
 				'created_at' => now(),
 			]);
 
-			foreach($req->agent_company_ids as $key => $value) {
+			if ($req->agent_company_select_all == 'true') {
 
-				$agentCompany = model('AgentCompany')::find($value);
+				$agent_ids = model('UniAgentCompany')::where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('agent_company_id');
+	
+				$agentCompanies = model('AgentCompany')::whereIn(
+					'id', $agent_ids->unique()
+				);
 
-				model('MarketingSuiteEmailReceiver')::create([
-					'ms_email_id' => $msEmail->id,
-					'model' => get_class($agentCompany),
-					'model_id' => $agentCompany->id,
-					'name' => $agentCompany->name,
-					'email' => $agentCompany->email,
-					'created_at' => now(),
-				]);
+				$agents = [];
+
+				if ($req->recipients_status) {
+					$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+				
+				if ($req->country_ids) {
+					$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
+					$agentCompanies->whereIn('country_id', $country_ids);
+				}
+				
+				if ($req->region_ids) {
+					$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+
+				$agents = (clone $agentCompanies) ->get();
+				$msEmail->total_receiver = $agentCompanies->count();
+				$msEmail->save();
+
+				foreach($agents as $agentCompany) {
+
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
+
+			} else {
+
+				foreach($req->agent_company_ids as $key => $value) {
+
+					$agentCompany = model('AgentCompany')::find($value);
+	
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
 			}
+
+			// foreach($req->agent_company_ids as $key => $value) {
+
+			// 	$agentCompany = model('AgentCompany')::find($value);
+
+			// 	model('MarketingSuiteEmailReceiver')::create([
+			// 		'ms_email_id' => $msEmail->id,
+			// 		'model' => get_class($agentCompany),
+			// 		'model_id' => $agentCompany->id,
+			// 		'name' => $agentCompany->name,
+			// 		'email' => $agentCompany->email,
+			// 		'created_at' => now(),
+			// 	]);
+			// }
 
 			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
 				'data' => $msEmail
@@ -7764,11 +7841,11 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				'campaign_name' => 'required',
 				'subject' => 'required',
-				'agent_company_ids' => 'required',
+				// 'agent_company_ids' => 'required',
 			], [
 				'campaign_name.required'=>'Please fill the campaign name filed.',
 				'subject.required'=>'Please fill the Subject filed.',
-				'agent_company_ids.required'=>'Please select Agent Compnay.',
+				// 'agent_company_ids.required'=>'Please select Agent Compnay.',
 			]);
 
 			if ($validator->fails()) {
@@ -7802,18 +7879,66 @@ class AjaxController extends Controller{
 			$MarketingSuiteEmailReceiver = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id);
 			$MarketingSuiteEmailReceiver->delete();
 
-			foreach($req->agent_company_ids as $key => $value) {
+			if ($req->agent_company_select_all == 'true') {
 
-				$agentCompany = model('AgentCompany')::find($value);
+				$agent_ids = model('UniAgentCompany')::where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('agent_company_id');
+	
+				$agentCompanies = model('AgentCompany')::whereIn(
+					'id', $agent_ids->unique()
+				);
 
-				model('MarketingSuiteEmailReceiver')::create([
-					'ms_email_id' => $msEmail->id,
-					'model' => get_class($agentCompany),
-					'model_id' => $agentCompany->id,
-					'name' => $agentCompany->name,
-					'email' => $agentCompany->email,
-					'created_at' => now(),
-				]);
+				$agents = [];
+
+				if ($req->recipients_status) {
+					$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+				
+				if ($req->country_ids) {
+					$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
+					$agentCompanies->whereIn('country_id', $country_ids);
+				}
+				
+				if ($req->region_ids) {
+					$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
+						return (int) $v;
+					}));
+				}
+
+				$agents = (clone $agentCompanies) ->get();
+				$msEmail->total_receiver = $agentCompanies->count();
+				$msEmail->save();
+
+				foreach($agents as $agentCompany) {
+
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
+
+			} else {
+
+				foreach($req->agent_company_ids as $key => $value) {
+
+					$agentCompany = model('AgentCompany')::find($value);
+	
+					model('MarketingSuiteEmailReceiver')::create([
+						'ms_email_id' => $msEmail->id,
+						'model' => get_class($agentCompany),
+						'model_id' => $agentCompany->id,
+						'name' => $agentCompany->name,
+						'email' => $agentCompany->email,
+						'created_at' => now(),
+					]);
+				}
 			}
 
 			return res_msg("{$msEmail->subject} campaign data saved successfully!.", 200, [
@@ -8285,6 +8410,20 @@ class AjaxController extends Controller{
 			model('AgentCompany')::find($req->id)->delete();
 
 			return res_msg('Agent company deleted successfully');
+		} else if ($name == "set_defualt_uni_intake_for_user") {
+
+			model('UniDashboardDefaultIntake')::updateOrCreate(
+				[
+					'uni_id' =>  $auth_uni->id,
+					'user_id' =>  $auth_user->id
+				],
+				[
+					'intake_id' => $req->intake_id,
+					'update' => now()
+				]
+			);
+
+			return res_msg('Intake default has been set successfully');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

@@ -103,9 +103,12 @@ class ProcessUclanCommission{
       Carbon::parse($comm_configs->intake_to)->toDateString()
     ])->pluck('id');
 
+    $io_status = get_status('student_io_status_completed');
+
     $submitted_students=DB::table('agent_students')->where([
       'agent_company_id'=>$this->agent->id,
-      'submission_status_id'=>15
+      'io_status' => $io_status->id
+      // 'submission_status_id'=> 15
     ])->whereNotNull('list_id')->whereIn(
       'intake_id', $intake_ids
     )->count();

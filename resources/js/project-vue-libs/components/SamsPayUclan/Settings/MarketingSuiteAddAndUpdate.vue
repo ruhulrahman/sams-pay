@@ -110,17 +110,18 @@
                                                             <p class="text-warning text-justify">{{ activeMsg }}</p>
                                                         </div>
                                                     </div>
-                                                    <div class="col-3">
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="col-12">
                                                         <div class="form-group">
                                                             <label for="agent_company_ids">Recipients <span class="text-danger">*</span></label>
                                                             <div class="d-flex">
-                                                                <treeselect multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
+                                                                <treeselect v-if="!form.suite_email.agent_company_select_all" multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
                                                                 <b-form-checkbox
                                                                     v-if="agentCompanyList.length"
                                                                     class="ml-1"
                                                                     id="checkbox-1"
                                                                     v-model="form.suite_email.agent_company_select_all"
-                                                                    @change="treeSelectAllAgentCompany()"
                                                                     >
                                                                     All
                                                                     </b-form-checkbox>
@@ -460,6 +461,8 @@ export default{
         },
         agentCompanyTreeSelectList: function () {
             const suite_email = this.form.suite_email;
+
+                // console.log('suite_email', suite_email)
             if (suite_email.country_ids && suite_email.country_ids.length != 0 && suite_email.recipients_status) {
                 const agentListFilterByCountry = this.agentCompanyList.filter(item => {
                     return suite_email.country_ids.includes(item.country_id)
@@ -468,7 +471,7 @@ export default{
                 const agentListFilterByStatus = agentListFilterByCountry.filter(item => item.uni_status_id == suite_email.recipients_status)
                 if (suite_email.agent_company_select_all) {
                     suite_email.agent_company_ids = []
-                    agentListFilterByStatus.map(item => {
+                    agentListFilterByStatus.forEach(item => {
                         suite_email.agent_company_ids.push(item.id)
                     })
                 }
@@ -476,17 +479,17 @@ export default{
                 return agentListFilterByStatus
                 
             } else if (suite_email.recipients_status) {
-                console.log('suite_email.recipients_status', suite_email.recipients_status)
+                // console.log('suite_email.recipients_status', suite_email.recipients_status)
                 const agentListFilterByStatus = this.agentCompanyList.filter(item => item.uni_status_id == suite_email.recipients_status)
                 if (suite_email.agent_company_select_all) {
-                    console.log('agent_company_select_all true')
+                    // console.log('agent_company_select_all true')
                     suite_email.agent_company_ids = []
                     agentListFilterByStatus.map(item => {
                         suite_email.agent_company_ids.push(item.id)
                     })
                 }
                 if (!suite_email.agent_company_select_all) {
-                    console.log('agent_company_select_all')
+                    // console.log('agent_company_select_all')
                     suite_email.agent_company_ids = []
                 }
                 return agentListFilterByStatus
@@ -509,8 +512,8 @@ export default{
                 // if (suite_email.agent_company_select_all) {
                 //     suite_email.agent_company_ids = []
                 // }
+                suite_email.agent_company_ids = []
                 agentCompanyList.map(item => {
-                    
                     suite_email.agent_company_ids.push(item.id)
                 })
                 return agentCompanyList
@@ -550,9 +553,13 @@ export default{
             if (!this.form.suite_email.subject) {
                 this.alert('Please fill the subject field', 'error')
                 return;
-            } else if (this.form.suite_email.agent_company_ids == null || this.form.suite_email.agent_company_ids.length == 0) {
-                this.alert('Please select recipients', 'error')
-                return;
+            }
+
+            if (!this.form.suite_email.agent_company_select_all) {
+                if (this.form.suite_email.agent_company_ids == null || this.form.suite_email.agent_company_ids.length == 0) {
+                    this.alert('Please select recipients', 'error')
+                    return;
+                }
             }
 
             this.activeItem = menuItem // no need for Vue.set()
@@ -599,20 +606,21 @@ export default{
             }
         },
         treeSelectAllAgentCompany: function () {
-            this.form.suite_email.agent_company_ids = []
-            if (this.form.selectAll) {
-                if (this.form.suite_email.country_ids) {
-                    return this.agentCompanyList.filter(item => {
-                        return this.form.suite_email.country_ids.includes(item.country_id)
-                    })
-                } else {
-                    this.agentCompanyList.map(item => {
-                        this.form.suite_email.agent_company_ids.push(item.id)
-                    })
-                }
-            } else {
-                this.form.suite_email.agent_company_ids = []
-            }
+            // console.log('form.suite_email.agent_company_select_all', this.form.suite_email.agent_company_select_all)
+            // this.form.suite_email.agent_company_ids = []
+            // if (this.form.selectAll) {
+            //     if (this.form.suite_email.country_ids) {
+            //         return this.agentCompanyList.filter(item => {
+            //             return this.form.suite_email.country_ids.includes(item.country_id)
+            //         })
+            //     } else {
+            //         this.agentCompanyList.map(item => {
+            //             this.form.suite_email.agent_company_ids.push(item.id)
+            //         })
+            //     }
+            // } else {
+            //     this.form.suite_email.agent_company_ids = []
+            // }
         },
         add_suite_email_seciton_form_row: function () {
             const sectionItem = {
