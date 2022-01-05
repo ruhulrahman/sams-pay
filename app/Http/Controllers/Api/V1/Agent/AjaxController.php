@@ -22,6 +22,8 @@ class AjaxController extends Controller
 		$auth_user = $req->user();
 		$carbon = new Carbon;
 		$agent_company=$auth_user->agent;
+		// $uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+		// $auth_uni = model('University')::find($uniAgentCompany->uni_id);
 		$default_per_page = 50;
 
 		if ($name == "auth_user_info") {
@@ -1263,6 +1265,8 @@ class AjaxController extends Controller
 		$auth_user = $req->user();
 		$carbon = new Carbon;
 		$agent_company=$auth_user->agent;
+		// $uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+		// $auth_uni = model('University')::find($uniAgentCompany->uni_id);
 
 		if($name == "add_student") {
 
@@ -2156,6 +2160,8 @@ class AjaxController extends Controller
 
 				$mail_view=new \App\Mail\Agent\StudentSubmissionNotificationToAgent($as_list);		
 				$mail_body=$mail_view->render();
+
+
 
 				postmark_tsn_email(
 					'newsletter@samsglobal.co.uk',

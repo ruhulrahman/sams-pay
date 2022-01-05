@@ -553,7 +553,7 @@ export default{
             try {
                 ref.wait_me('.wait_me_insert_form');
                 const params = Object.assign({}, this.editItem )
-                var res = await jq.post(ref.url('api/v1/university/ajax/assign_task_data_update'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/assign_task_data_update'), params);
                 this.getTaskListData()
                 this.getTaskListDataCount()
                 ref.alert(res.msg);

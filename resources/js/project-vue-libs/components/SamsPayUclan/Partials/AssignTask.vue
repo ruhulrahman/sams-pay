@@ -362,7 +362,7 @@ export default {
         try {
             ref.wait_me('.wait_me_insert_form');
             const params = Object.assign({}, this.form.task, this.form.task_remarks, this.form.task_users, { list_id: this.agentStudentListInfo.list_id })
-            var res = await jq.post(ref.url('api/v1/university/ajax/assign_task_data_store'), params);
+            var res = await jq.post(ref.url('api/v1/uclan/ajax/assign_task_data_store'), params);
             this.getListData(this.agentStudentListInfo)
             ref.alert(res.msg);
             this.clearFormData()

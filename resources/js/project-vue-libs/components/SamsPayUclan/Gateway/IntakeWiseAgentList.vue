@@ -958,7 +958,7 @@ export default{
             try{
                 ref.wait_me('.wait_me_list_data');
                 const params = { intake_id: this.intake_id }
-                var res = await jq.post(ref.url('api/v1/university/ajax/all_agent_student_submit_confirm_list_to_agents'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/all_agent_student_submit_confirm_list_to_agents'), params);
 
                 Swal.fire({
                     position: 'top-center',

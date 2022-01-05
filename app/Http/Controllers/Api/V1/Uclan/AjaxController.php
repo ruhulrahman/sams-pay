@@ -6,6 +6,8 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Notification;
 
 class AjaxController extends Controller{
 
@@ -187,6 +189,402 @@ class AjaxController extends Controller{
 			model('AgentInvitation')::insert($data_array);
 
 			return res_msg('Invitation email sent to selected agents.');
+
+		} else if($name=="all_agent_student_submit_confirm_list_to_agents"){
+
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
+
+			$intake = model('UniversityIntake')::where('id', $req->intake_id)->first();
+			$agentStudentList = model('AgentStudentList')::where('intake_id', $req->intake_id)->get();
+			$agentStudentListSendToClCount = 0;
+			$totalAgentStudentSendToClCount = 0;
+
+
+			if ($agentStudentList) {
+				foreach ($agentStudentList as $item) {
+
+					$as_list = model('AgentStudentList')::where([
+						'id' => $item->id,
+						'fo_status' => $fo_status_completed->id
+					])->whereNull('cl_status')->first();
+
+					if ($as_list) {
+						$agentStudentListSendToClCount += 1;
+
+						$as_list->cl_status = $cl_status_confirmed->id;
+						$as_list->cl_accepted_at = $carbon::now();
+						$as_list->save();
+						
+						act_log([
+							'code'=>'agent_student_list',
+							'model'=> $as_list,
+							'action'=>'Update',
+							'subject'=> 'List send from Confirmed List to Agent',
+							'user'=>$auth_user,
+						]);
+	
+						$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
+
+						$totalAgentStudentSendToClCount += $agentStudentCount;
+	
+						try{
+	
+							$agent_users=model('User')::where([
+								'active'=>1,
+								'user_type'=>'agent',
+								'institute_id'=>$as_list->agent_company_id
+							])->get();
+				
+							\Notification::send(
+								$agent_users,
+								new \App\Notifications\AgentStudentListConfirmation(
+									$as_list, $auth_user->name
+								)
+							);
+	
+							$mail_from='newsletter@samsglobal.co.uk';
+							$subject="Student list confirmation notification";
+	
+							foreach($agent_users as $user){
+	
+								$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
+					
+								$html_body=$mail_view->with([
+									'mail_to'=>$user->email
+								])->render();
+					
+								try{
+
+									$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+				
+									$mail->setBody(
+										$html_body
+									)->setRecipient(
+										$user->email
+									)->send();
+				
+								}catch(\Exception $ex){					
+									return res_msg($ex->getMessage(), 403);					
+								}
+	
+							}
+	
+						}catch (\Exception $ex){
+							$ex->getMessage();
+						}
+
+					}
+
+				}
+
+				// return res_msg("Total $agentStudentListSendToClCount Agent Student List and $totalAgentStudentSendToClCount Students has been sent from confirmed list to agents successfully.");
+				return res_msg("$agentStudentListSendToClCount agents successfully received their confirmed lists for $intake->name.");
+					
+			} else {
+				return res_msg('There is no student list on this intake.');
+			}
+
+			
+
+		} else if($name=="assign_task_data_store"){
+
+			$validator = Validator::make($req->all(), [
+				'title' => 'required',
+				'due_date' => 'required',
+				'status_priority_id' => 'required',
+				'user_id' => 'required',
+			], [
+				'title.required'=>'Please fill the title filed.',
+				'due_date.required'=>'Please select the due date filed',
+				'status_priority_id.required'=>'Please select the priority filed',
+				'user_id.required'=>'Please select the responsible person',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$task = model('Task')::create([
+				'title' => $req->title,
+				'description' => $req->description,
+				'due_date' => new Carbon($req->due_date),
+				'status_priority_id' => $req->status_priority_id,
+				'task_type' => $req->task_type,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+				'as_list_id' => $req->list_id,
+			]);
+
+			// $taskRemark = model('TaskRemark')::create([
+			// 	'task_id' => $task->id,
+			// 	// 'remarks' => $req->remarks,
+			// 	// 'created_by' => $auth_user->id,
+			// 	// 'created_at' => now(),
+			// ]);
+
+			model('TaskUser')::create([
+				'task_id' => $task->id,
+				'type' => 'responsible',
+				'user_id' => $req->user_id,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			model('TaskUser')::create([
+				'task_id' => $task->id,
+				'type' => 'creator',
+				'user_id' => $auth_user->id,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			if ($req->tagged_user_id) {
+			
+				foreach($req->tagged_user_id as $key => $value) {
+
+					model('TaskUser')::create([
+						'task_id' => $task->id,
+						'type' => 'tagged',
+						'user_id' => $value,
+						'created_by' => $auth_user->id,
+						'created_at' => now(),
+					]);
+
+				}
+			}
+
+			$as_list = model('AgentStudentList')::find($req->list_id);
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('type', '!=', 'creator')->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			Notification::send(
+				$task_users,
+				new \App\Notifications\TaskNotification(
+					$as_list, $auth_user->name
+				)
+			);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="New task assign on student list ref " . $as_list->list_code;
+
+			$status_msg = 'Pending';
+
+			foreach($task_users as $user){
+
+				$mail_view = new \App\Mail\University\TaskEmail($as_list, 0, $status_msg, $auth_user);
+	
+				$html_body = $mail_view->with([
+					'mail_to'=>$user->email
+				])->render();
+	
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$user->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+
+			}
+
+			return res_msg('Task inserted successfully!.');
+
+		} else if($name=="assign_task_data_update"){
+
+			$validator = Validator::make($req->all(), [
+				'status' => 'required',
+				// 'remarks' => 'required',
+			], [
+				'status.required'=>'Please select the status filed',
+				// 'remarks.required'=>'Please fill the remarks filed.',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$task = model('Task')::find($req->id);
+			$task->update([
+				'status' => $req->status,
+				'finish_time' => $req->status == 2 ? now() : NULL,
+			]);
+
+			$as_list = model('AgentStudentList')::find($task->as_list_id);
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('user_id', '!=', $auth_user->id)->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			$status_msg = '';
+			if ($req->status == 1) {
+				$status_msg = 'Ongoing';
+			} else if ($req->status == 2) {
+				$status_msg = 'Completed';
+			} else {
+				$status_msg = 'Pending';
+			}
+
+			Notification::send(
+				$task_users,
+				new \App\Notifications\TaskNotification(
+					$as_list, $auth_user->name, "Task {$status_msg} on Agent Student list ref {$as_list->list_code}"
+				)
+			);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Task {$status_msg} on Agent Student list ref " . $as_list->list_code;
+
+			
+			$user_ids = model('TaskUser')::where('task_id', $task->id)->where('type', '!=', 'tagged')->pluck('user_id');
+			$task_users = model('User')::whereIn('id', $user_ids)->get();
+
+			if ($req->status == 2) {
+
+				foreach($task_users as $user){
+	
+					$mail_view = new \App\Mail\University\TaskEmail($as_list, $req->status, $status_msg, $auth_user);
+		
+					$html_body = $mail_view->with([
+						'mail_to'=>$user->email
+					])->render();
+		
+					try{
+
+						$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+	
+						$mail->setBody(
+							$html_body
+						)->setRecipient(
+							$user->email
+						)->send();
+	
+					}catch(\Exception $ex){					
+						return res_msg($ex->getMessage(), 403);					
+					}
+	
+				}
+
+			}
+
+			return res_msg('Task updated successfully!.');
+
+		} else if($name=="send_mail_to_marketing_suite_receivers"){			
+
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sections', 'intake', 'created_by')->where('id', $req->id)->first();
+			if ($marketingSuiteEmail) {
+				$marketingSuiteEmail->update([
+					'sent_at' => now(),
+				]);
+			}
+
+			$receivers = model('MarketingSuiteEmailReceiver')::where('ms_email_id', $req->id)->get();
+			$email_sections = model('MarketingSuiteEmailSection')::where('ms_email_id', $req->id)->get();
+
+			$mail_from = 'newsletter@samsglobal.co.uk';
+			$subject = $marketingSuiteEmail->subject;
+
+			foreach($receivers as $user){
+
+				$mail_view = new \App\Mail\University\MarketingSuiteReceiver($marketingSuiteEmail, $email_sections, $auth_uni, $auth_user);
+	
+				$html_body = $mail_view->with([
+					'mail_to'=>$user->email
+				])->render();
+	
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$user->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+
+			}
+
+			return res_msg('Marketing suite email has been sent successfully!.');
+
+		} else if($name=="agent_student_submit_to_agent"){
+
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
+
+			$as_list=model('AgentStudentList')::find($req->list_id);
+			$as_list->cl_status = $cl_status_confirmed->id;
+			$as_list->cl_accepted_at = $carbon::now();
+			$as_list->save();
+			
+			act_log([
+				'code'=>'agent_student_list',
+				'model'=> $as_list,
+				'action'=>'Update',
+				'subject'=> 'List send from Confirmed List to Agent',
+				'user'=>$auth_user,
+			]);
+
+			$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
+
+			try{
+
+				$agent_users=model('User')::where([
+					'active'=>1,
+					'user_type'=>'agent',
+					'institute_id'=>$as_list->agent_company_id
+				])->get();
+	
+				\Notification::send(
+					$agent_users,
+					new \App\Notifications\AgentStudentListConfirmation(
+						$as_list, $auth_user->name
+					)
+				);
+
+				$mail_from='newsletter@samsglobal.co.uk';
+				$subject="Student list confirmation notification";
+
+				foreach($agent_users as $user){
+
+					$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
+		
+					$html_body=$mail_view->with([
+						'mail_to'=>$user->email
+					])->render();
+		
+					try{
+
+						$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+	
+						$mail->setBody(
+							$html_body
+						)->setRecipient(
+							$user->email
+						)->send();
+	
+					}catch(\Exception $ex){					
+						return res_msg($ex->getMessage(), 403);					
+					}
+
+				}
+
+			}catch (\Exception $ex){
+				$ex->getMessage();
+			}
+
+			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 
 		}
 

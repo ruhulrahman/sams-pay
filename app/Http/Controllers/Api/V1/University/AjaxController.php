@@ -7259,7 +7259,6 @@ class AjaxController extends Controller{
 				])->render();
 	
 				postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
-				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 			}
 
@@ -7325,7 +7324,6 @@ class AjaxController extends Controller{
 					])->render();
 		
 					postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
-					// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 	
 				}
 
@@ -8055,7 +8053,6 @@ class AjaxController extends Controller{
 				])->render();
 	
 				postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
-				// postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
 			}
 

@@ -395,7 +395,7 @@ export default{
 
             try {
                 const params = Object.assign({}, item );
-                var response = await jq.post(ref.url('api/v1/university/ajax/send_mail_to_marketing_suite_receivers'), params);
+                var response = await jq.post(ref.url('api/v1/uclan/ajax/send_mail_to_marketing_suite_receivers'), params);
                 this.getListData();
                 swal("Marketing Suite Email Send!", response.msg, "success")
 

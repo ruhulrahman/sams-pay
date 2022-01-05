@@ -550,7 +550,7 @@ export default{
 
             try{
                 const params = { list_id: this.list_id }
-                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_agent'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/agent_student_submit_to_agent'), params);
 
                 this.getConfirmedListData();
                 // ref.alert(res.msg);

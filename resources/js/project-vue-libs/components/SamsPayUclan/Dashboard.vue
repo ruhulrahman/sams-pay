@@ -558,11 +558,9 @@ export default{
             this.flag.show_filter=!this.flag.show_filter;
         },
 		getDataByIntake: async function(intake_id) {
-			console.log('this.search.intake_id', intake_id)
 			// const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
 			const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
 			this.intakeItem = ObjectIntake ? ObjectIntake : {}
-			console.log('intake_id', intake_id)
 			this.dashboard_init_data(intake_id)
 			this.dashboard_gateway_statistics(intake_id)
 			this.getAutoVerifyStudentData(intake_id)
