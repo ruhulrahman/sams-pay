@@ -131,7 +131,7 @@
                         Edit
                       </button>
                     </div>
-                    <div v-if="info.mail_config.driver_type=='postmark'">
+                    <div v-if="info.mail_config && info.mail_config.driver_type=='postmark'">
                       Config Type:
                       <strong v-if="cn(info.mail_config, 'driver_type', null)"
                         v-html="str_title(info.mail_config.driver_type)"
