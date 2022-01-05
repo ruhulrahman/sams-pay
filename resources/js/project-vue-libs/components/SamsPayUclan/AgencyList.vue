@@ -1033,7 +1033,7 @@ export default{
 
             var ref=this;
             var jq=this.jq();
-            var url=ref.url('api/v1/university/ajax/send_invitation_emails');
+            var url=ref.url('api/v1/uclan/ajax/send_invitation_emails');
 
             try{
 
