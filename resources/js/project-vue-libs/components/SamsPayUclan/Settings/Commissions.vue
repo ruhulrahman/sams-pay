@@ -75,6 +75,7 @@
 					</div>
 				</div>
 				<div class="col-md-8">
+					<!-- <uni-comm-details :active_comm="info.active_comm" :uni_comm_config_list="list.uni_comm_configs" :args="list"></uni-comm-details> -->
 					<uni-comm-details :active_comm="info.active_comm" :args="list"></uni-comm-details>
 					<!-- <div class="card">
 						<div class="card-header p-1 border-bottom">
@@ -121,6 +122,7 @@ export default{
 				regions: [],
 				countries:[],
 				agents:[],
+				territories:[],
 				uni_comm_configs:null
 			},
 			info:{
@@ -165,6 +167,8 @@ export default{
 				ref.wait_me('.uni-comm-configs');
 				var res=await jq.get(url);
 				ref.list.uni_comm_configs=res.data.uni_comm_configs;
+				// console.log('res.data.uni_comm_configs', res.data.uni_comm_configs)
+				ref.show_comm_details(ref.list.uni_comm_configs[0])
 			}catch(err){
 				console.log(ref.err_msg(err));
 				ref.list.uni_comm_configs=[];

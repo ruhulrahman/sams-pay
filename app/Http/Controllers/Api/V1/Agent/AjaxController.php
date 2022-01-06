@@ -528,11 +528,23 @@ class AjaxController extends Controller
 				'id', $req->course_level_id
 			)->first();
 
+			$domicile = 0;
+
+			if ($country) {
+				$recruitmentMarket = model('RecruitmentMarket')::where([
+					'agent_company_id' => $agent_company->id,
+					'country_id' => $country->id,
+				])->first();
+	
+				$domicile = $recruitmentMarket ? 1 : 0;
+			}
+
 			return res_msg('Agent student duplicate check!', 201, [
 				'success' => true,
 				'duplicate' => $as_exists ? 1 : 0,
 				'nationality' => $country->citizenship,
 				'course_level' => $level->name,
+				'domicile' => $domicile,
 			]);
 
 		}elseif($name=="mulitiple_student_inport_init_data"){
@@ -1695,8 +1707,11 @@ class AjaxController extends Controller
 			}
 
 			$file = $req->file('file');
+			
 
-			$agent_student_import = new AgentStudentImport;
+            $agentCompany = model('AgentCompany')::where('id', $auth_user->institute_id)->first();
+
+			$agent_student_import = new AgentStudentImport($agentCompany);
 
 			$agent_student_import->import($file);
 
@@ -1733,7 +1748,9 @@ class AjaxController extends Controller
 
 			$file = $req->file('file');
 
-			$agent_student_import = new AgentStudentImport;
+			$agentCompany = model('AgentCompany')::where('id', $auth_user->institute_id)->first();
+
+			$agent_student_import = new AgentStudentImport($agentCompany);
 
 			$agent_student_import->import($file);
 
@@ -1898,6 +1915,7 @@ class AjaxController extends Controller
 					'course_level_id' => $item['course_level_id'],
 					'tuition_fee' => $item['tuition_fee'],
 					'funding_source' => $item['funding_source'],
+					'domicile' => $item['domicile'],
 					//'intake_id' => $item['intake_id'],
 					'intake_month'=>$intake_month,
 					//'intake_year' => $item['intake_year'],

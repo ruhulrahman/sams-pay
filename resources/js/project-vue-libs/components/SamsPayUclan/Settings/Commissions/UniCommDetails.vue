@@ -19,7 +19,7 @@
           <small>Configuration Title:</small><br>
           <strong v-html="active_comm.parsed_comm_configs.title"></strong>
         </div>
-        <div v-if="cn(active_comm, 'parsed_comm_configs.intake_from', NULL)" class="col mt-50">
+        <div v-if="cn(active_comm, 'parsed_comm_configs.intake_from', null)" class="col mt-50">
           <small>Intake Duration:</small><br>
           <strong v-html="active_comm.parsed_comm_configs.intake_from+' - '+active_comm.parsed_comm_configs.intake_to"></strong>
         </div>
@@ -76,7 +76,9 @@ export default {
   name:'UniCommDetails',
   props:['active_comm', 'args'],
   data:()=>{
-    return {}
+    return {
+      uni_comm_config_list: []
+    }
   },
   methods:{
     get_territories: function(territory_ids){
@@ -90,6 +92,10 @@ export default {
       }
 
     }
+  },
+  created: async function () {
+  },
+  mounted () {
   }
 }
 </script>

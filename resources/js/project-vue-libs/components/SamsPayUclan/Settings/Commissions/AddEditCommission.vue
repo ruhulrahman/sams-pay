@@ -379,12 +379,16 @@ export default {
   },
   computed: {
     treeselect_territories: function(){
-      return this.args.territories.map(row=>{
-        return {
-          id: row.id,
-          label: row.name
-        }
-      });
+      if (this.args.territories.length) {
+        return this.args.territories.map(row=>{
+          return {
+            id: row.id,
+            label: row.name
+          }
+        });
+      } else {
+        return []
+      }
     }
 	},
   created(){

@@ -4,25 +4,28 @@ namespace App\Imports;
 
 use Carbon\Carbon;
 use App\Models\AgentStudent;
+use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\Importable;
 use Maatwebsite\Excel\Concerns\SkipsOnError;
 use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use Maatwebsite\Excel\Concerns\WithBatchInserts;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\RemembersRowNumber;
-use Maatwebsite\Excel\Concerns\WithBatchInserts;
 
 class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithHeadingRow, WithChunkReading, WithBatchInserts
 {
     use Importable, RemembersRowNumber;
     private $imported_list = [];
     private $matchEmailRows = [];
-    /**
-    * @param array $row
-    *
-    * @return \Illuminate\Database\Eloquent\Model|null
-    */
+    private $agentCompany;
+
+    public function __construct($agentCompany = NULL)
+    {
+        $this->agentCompany = $agentCompany;
+    }
+
     public function model(array $row){
 
         $now = new Carbon;
@@ -35,6 +38,16 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
         )->whereYear(
             'intake_month', $row['intake_year'
         ])->first(); */
+        $domicile = 0;
+
+        if ($country) {
+            $recruitmentMarket = model('RecruitmentMarket')::where([
+                'agent_company_id' => $this->agentCompany->id,
+                'country_id' => $country->id,
+            ])->first();
+
+            $domicile = $recruitmentMarket ? 1 : 0;
+        }
 
         $insertArray = [
             'uni_ref_no' => $row['uni_ref_no'],
@@ -52,6 +65,7 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
             'intake_id' => NULL,
             'country_name' => $country ? $country->name : NULL,
             'nationality' => $country ? $country->citizenship : NULL,
+            'domicile' => $domicile,
         ];
 
         array_push($this->imported_list, $insertArray);

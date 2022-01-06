@@ -497,6 +497,7 @@ export default{
                 this.importedList[objIndex].agent_company_name = res.data.agent_company_name
                 this.importedList[objIndex].nationality = res.data.nationality
                 this.importedList[objIndex].course_level = res.data.course_level
+                this.importedList[objIndex].domicile = res.data.domicile
 
                 this.show_modal_form = !this.show_modal_form;
                 Swal.fire({
