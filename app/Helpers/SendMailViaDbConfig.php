@@ -55,6 +55,7 @@ class SendMailViaDbConfig{
 
     if(empty($html_body)) $html_body=$this->body;
     if(empty($html_body)) throw new Exception("Email body is missing.");
+    if (empty($this->to)) $this->to = [];
 
     if($this->driver_type=='postmark'){
 
@@ -160,9 +161,7 @@ class SendMailViaDbConfig{
               'to'=>$chunk->pluck('to_email')->toArray(),
               'subject'=>$this->subject,
               'html'=>$this->body,
-              'recipient-variables'=>json_encode(
-                $chunk->pluck('recipient_variables')->toArray()
-              )
+              'recipient-variables'=> $chunk->pluck('recipient_variables')->toJson()
             ]
           );
 
