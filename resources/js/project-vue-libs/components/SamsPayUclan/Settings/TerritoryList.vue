@@ -58,7 +58,7 @@
 
                                 <div class="b-avatar-group">
                                     <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                        <span v-for="map in item.maps" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                        <span v-for="map in item.maps" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px; margin-bottom: 10px">
                                             <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
                                         </span>
                                         

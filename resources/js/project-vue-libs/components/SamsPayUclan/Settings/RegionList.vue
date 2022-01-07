@@ -64,7 +64,7 @@
                                     </div> -->
                                     <div class="b-avatar-group" v-if="region.region_countries">
                                         <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                            <span v-for="(country, index2) in regionCountry(region)" :key="index2" v-tooltip="country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                            <span v-for="(country, index2) in regionCountry(region)" :key="index2" v-tooltip="country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px; margin-bottom: 10">
                                                 <span class="b-avatar-img"><img :src="country.flag_url" alt="avatar"></span>
                                             </span>
                                         </div>

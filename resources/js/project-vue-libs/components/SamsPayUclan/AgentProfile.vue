@@ -381,7 +381,7 @@
                                 <!-- <p class="card-text" v-if="agentCompany.region_country.region">
                                     {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
                                 </p> -->
-                                <table class="table table-hover table-sm">
+                                <table class="table table-hover">
                                   <thead>
                                     <tr>
                                       <th>Territory Name</th>
@@ -456,7 +456,7 @@
                                 <!-- <p class="card-text" v-if="agentCompany.region_country.region">
                                     {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
                                 </p> -->
-                                <table class="table table-sm">
+                                <table class="table table-hover">
                                   <thead>
                                     <tr>
                                       <th>Domicile</th>
