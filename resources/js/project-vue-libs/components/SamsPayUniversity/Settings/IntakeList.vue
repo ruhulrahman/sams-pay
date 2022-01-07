@@ -106,7 +106,7 @@
                         </tbody>
                         <tbody v-else>
                             <tr>
-                                <th colspan="10" class="text-center">
+                                <th colspan="9" class="text-center">
                                     <span v-if="listData === null" >Processing...</span>
                                     <span v-else >
                                         <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
