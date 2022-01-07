@@ -666,26 +666,6 @@ export default{
                     label: 'Not Signed Up',
                 }
             ],
-            agreementRenewableOption:[
-                {
-                    value: 1,
-                    text: 'Yes',
-                },
-                {
-                    value: 0,
-                    text: 'No',
-                }
-            ],
-            recruitmentMarketTypeList:[
-                {
-                    value: 0,
-                    text: 'Global',
-                },
-                {
-                    value: 1,
-                    text: 'Country Wise',
-                }
-            ],
             download_url:'#',
         };
     },

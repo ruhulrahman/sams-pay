@@ -74,7 +74,7 @@
                   <div class="col-12 order-2 order-lg-1">
                     <div class="card">
                       <div class="card-body">
-                        <h5 class="mb-1">Company Details</h5>
+                        <h5 class="mb-1">Company Details <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
                         <h6 v-html="agentCompany.name" class="mb-1"></h6>
                         <div class="d-flex">
                           <i class="fa fa-map-marker mr-1 mt-25"></i>
@@ -125,7 +125,7 @@
                   <div class="col-12 order-lg-1">
                     <div class="card">
                       <div class="card-body">
-                        <h5 class="mb-1">Contact Person</h5>
+                        <h5 class="mb-1">Contact Person <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
                         <h6
                           class="mb-1"
                           v-html="agentCompany.contact_person"
@@ -163,46 +163,17 @@
                       <div class="card-body">
                         <h5 class="mb-1">Bank Details</h5>
                         <div v-if="agentCompany.banks">
-                          <div
-                            class="mb-2"
-                            :class="
-                              bank.verified_at
-                                ? 'bank_block_verified'
-                                : 'bank_block'
-                            "
-                            v-for="(bank, index) in agentCompany.banks"
-                            :key="index"
-                          >
+                          <div class="mb-2" :class=" bank.verified_at ? 'bank_block_verified' : 'bank_block'"
+                            v-for="(bank, index) in agentCompany.banks" :key="index">
                             <!-- <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p> -->
                             <h6 class="mb-1 text-dark font-weight-bold">
                               <i class="fa fa-university"></i>
                               {{ bank.bank_name }}
-                              <i
-                                class="
-                                  fa fa-square-o
-                                  cursor-pointer
-                                  ml-1
-                                  text-warning
-                                "
-                                @click="verify_agent_bank_data(bank)"
-                                v-if="
-                                  !bank.verified_at &&
-                                  permission_check('agent_bank_verification')
-                                "
-                                v-tooltip="'Verify Bank Acount'"
-                              ></i>
-                              <i
-                                v-if="bank.verified_at"
-                                class="fa fa-check ml-1 text-success"
-                                v-tooltip="
-                                  'Verified at ' + dDate(bank.verified_at)
-                                "
-                              ></i>
-                              <small
-                                class="badge badge-light-success pull-right"
-                                v-if="bank.is_primary"
-                                >Primary</small
-                              >
+                              <i class="fa fa-square-o cursor-pointer ml-1 text-warning" @click="verify_agent_bank_data(bank)"
+                                v-if="!bank.verified_at && permission_check('agent_bank_verification')" v-tooltip="'Verify Bank Acount'"></i>
+                              <i v-if="bank.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i>
+                              <small class="badge badge-light-success pull-right" v-if="bank.is_primary">Primary</small>
+                              <small @click="make_agent_bank_primary(bank)" class="badge badge-light-info cursor-pointer pull-right" v-else>Make Primary</small>
                             </h6>
                             <p
                               class="card-text"
@@ -261,7 +232,8 @@
                   <div class="col-12">
                     <div class="card">
                       <div class="card-body">
-                        <h5 class="mb-75">Agent's Account Summary</h5>
+                        <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
+                        <h5 class="mb-75">Agent's Account Summary <i class="fa fa-clock-o cursor-pointer pull-right font-weight-bold mr-1" v-on:click="open_agent_activity_log(agentCompany)" v-tooltip="'Activity Log'"></i></h5>
                         <div class="row">
                           <div class="col-6 border-right">
                             <div class="mt-1">
@@ -303,18 +275,6 @@
                                 </span>
                               </p>
                             </div>
-                            <!-- <div class="mt-1">
-                                  <div>
-                                      <p class="card-text">
-                                          <b>Primary market: </b>
-                                          <span v-if="agentCompany.region_country">
-                                              <span v-if="agentCompany.region_country.region">
-                                                  {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
-                                              </span>
-                                          </span>
-                                      </p>
-                                  </div>
-                              </div> -->
                           </div>
                           <div class="col-6">
                             <div class="mt-1">
@@ -322,10 +282,11 @@
                                   <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p> -->
                               <p class="card-text">
                                 <b>Expiry: </b>
-                                <span
-                                  v-if="agentCompany.agreement_expiry"
-                                  v-html="dDate(agentCompany.agreement_expiry)"
-                                ></span>
+                                <span class="cursor-pointer" v-if="agentCompany.agreement_expiry" @click="editAgreementData(agentCompany)">
+                                  <span v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></span>
+                                  <small class="badge badge-light-primary cursor-pointer ml-1" v-if="agentCompany.agreement_renewable == 1">Renewable</small>
+                                </span>
+                                <i v-else @click="editAgreementData(agentCompany)" class="fa fa-calendar"></i>
                               </p>
                             </div>
                             <div class="mt-1">
@@ -372,8 +333,8 @@
                     <div class="card">
                       <div class="card-body p-0">
                         <h5 class="m-1">
-                          Primary market
-                          <!-- <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i> -->
+                          Primary Market
+                          <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
                         </h5>
                         <div class="row">
                           <div class="col-12">
@@ -392,26 +353,19 @@
                                   <tbody v-if="agentCompany.territory">
                                     <tr>
                                       <td>
-                                        <span
-                                          class="
-                                            badge badge-light-secondary
-                                            mt-1
-                                          "
-                                          v-html="agentCompany.territory.name"
-                                        ></span>
+                                        <span class=" badge badge-light-secondary mt-1" v-html="agentCompany.territory.name"></span>
                                       </td>
                                       <!-- <td>
                                                                             <span v-for="regions_country in agentCompany.territory.regions_countries" :key="regions_country.id" class="badge badge-light-info mr-1 mt-1" v-html="regions_country.region.title"></span>
                                                                         </td> -->
                                       <td>
                                         <!-- <span v-for="map in agentCompany.territory.maps" :key="map.id" class="badge badge-light-primary mr-1 mt-1" v-html="map.country.name"></span> -->
-                                        <div class="b-avatar-group">
+                                        <div class="b-avatar-group" v-if="agentCompany.territory.maps && agentCompany.territory.maps.length">
                                             <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                                <span v-for="map in agentCompany.territory.maps" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                                <span v-for="map in agentCompany.territory.maps.slice(0, 5)" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
                                                     <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
                                                 </span>
-                                                
-                                                <!-- <h6 class="align-self-center cursor-pointer ml-1 mb-0"> +42 </h6> -->
+                                                <h6 v-if="agentCompany.territory.maps.length > 5" class="align-self-center cursor-pointer ml-25"> +{{ (agentCompany.territory.maps.length - 5) }} </h6>
                                             </div>
                                         </div>
                                       </td>
@@ -447,8 +401,8 @@
                     <div class="card">
                       <div class="card-body p-0">
                         <h5 class="m-1">
-                          Recruitment market
-                          <!-- <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i> -->
+                          Recruitment Market
+                          <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
                         </h5>
                         <div class="row">
                           <div class="col-12">
@@ -467,8 +421,9 @@
                                   <tbody>
                                     <tr>
                                       <td>
-                                        <span v-if="agentCompany.domicile" class=" badge badge-light-success mt-1 " v-html="'Yes'"></span>
-                                        <span v-else class=" badge badge-light-danger mt-1 " v-html="'No'"></span>
+                                        <span v-if="agentCompany.domicile == 1" class="badge badge-light-success mt-1" v-html="'Yes'"></span>
+                                        <span v-else-if="agentCompany.domicile == 0" class="badge badge-light-danger mt-1" v-html="'No'"></span>
+                                        <span v-else>-</span>
                                       </td>
                                       <td>
                                           <span :class="agentCompany.recruitment_market_type == 0 ? 'badge badge-light-primary mt-1' : 'badge badge-light-info mt-1'" v-html="agentCompany.recruitment_market_type == 0 ? 'Global' : 'Country Wise'"></span>
@@ -483,9 +438,10 @@
 
                                           <div class="b-avatar-group" v-if="agentCompany.recruitment_markets && agentCompany.recruitment_markets.length">
                                               <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                                  <span v-for="recMarket in agentCompany.recruitment_markets" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                                  <span v-for="recMarket in agentCompany.recruitment_markets.slice(0, 5)" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
                                                       <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
                                                   </span>
+                                                  <h6 v-if="agentCompany.recruitment_markets.length > 5" class="align-self-center cursor-pointer ml-25"> +{{ (agentCompany.recruitment_markets.length - 5) }} </h6>
                                               </div>
                                           </div>
                                       </td>
@@ -696,136 +652,205 @@
         </div>
       </div>
 
+      <!-- Agent company edit -->
       <div class="row" v-if="this.editItem">
-        <div class="col-md-6"></div>
-        <div class="col-md-6">
-          <sidebar-form
-            :show_sidebar="flag.show_modal_form"
-            v-on:toggle-sidebar="toggle_modal_form()"
-            title="Edit Student"
-          >
-            <div class="mb-1">
-              <h5 class="">
-                <span class="align-middle">Edit Agent</span>
-              </h5>
-            </div>
-            <div class="flex-grow-1 wait_me_edit_form">
-              <div class="row">
-                <div class="col-12">
-                  <div class="form-group">
-                    <label for="edit_name"
-                      >Business Name <span class="text-danger">*</span></label
-                    >
-                    <input
-                      type="text"
-                      v-model="editItem.name"
-                      class="form-control"
-                      id="edit_name"
-                      placeholder="Enter Business Name"
-                    />
-                  </div>
-                </div>
-                <!-- <div class="col-12">
-                                <div class="form-group">
-                                    <label for="edit_email">Email <span class="text-danger">*</span></label>
-                                    <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
-                                </div>
-                            </div> -->
-                <div class="col-12">
-                  <div class="form-group">
-                    <label for="country_id">Country</label>
-                    <treeselect
-                      v-model="editItem.country_id"
-                      :options="countryList"
-                      placeholder="Select Country"
-                      id="country_id"
-                      autocomplete="off"
-                    />
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-group">
-                    <label for="edit_contact_person"
-                      >Key Contact Person
-                      <span class="text-danger">*</span></label
-                    >
-                    <input
-                      type="text"
-                      v-model="editItem.contact_person"
-                      class="form-control"
-                      id="edit_contact_person"
-                      placeholder="Enter Key Contact Person"
-                    />
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-group">
-                    <label for="edit_contact_email"
-                      >Key Contact Email
-                      <span class="text-danger">*</span></label
-                    >
-                    <input
-                      type="text"
-                      v-model="editItem.contact_email"
-                      class="form-control"
-                      id="edit_contact_email"
-                      placeholder="Enter Key Contact Email"
-                    />
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-group">
-                    <label for="edit_contact_number"
-                      >Key Contact Number
-                      <span class="text-danger">*</span></label
-                    >
-                    <input
-                      type="text"
-                      v-model="editItem.contact_number"
-                      class="form-control"
-                      id="edit_contact_number"
-                      placeholder="Enter Key Contact Email"
-                    />
-                  </div>
-                </div>
-                <!-- <div class="col-12">
-                                <div class="form-group">
-                                    <label for="edit_end_date">Date of Birth</label>
-                                        <flat-pickr
-                                            id="edit_end_date"
-                                            v-model="editItem.dob"
-                                            :config="configs.flatpickr"
-                                            class="form-control"
-                                            placeholder="Select end date"/>
-                                </div>
-                            </div> -->
-                <div class="col-12">
-                  <div class="form-group">
-                    <label for="territory_id">Territory</label>
-                    <treeselect
-                      v-model="editItem.territory_id"
-                      :options="territoryList"
-                      placeholder="Select territory"
-                      id="territory_id"
-                      autocomplete="off"
-                    />
-                  </div>
-                </div>
-                <div class="col-12">
-                  <button
-                    type="button"
-                    class="btn btn-success mr-1"
-                    @click.prevent="updateFormData()"
+          <div class="col-md-6"></div>
+          <div class="col-md-6">
+              <sidebar-form 
+                  :show_sidebar="flag.show_modal_form"
+                  v-on:toggle-sidebar="toggle_modal_form()"
+                  title="Edit Student"
                   >
-                    Update
-                  </button>
-                  <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
-                </div>
-              </div>
-            </div>
-          </sidebar-form>
-        </div>
+                  <div class="mb-1">
+                      <h5 class="">
+                          <span class="align-middle">Edit Agent</span>
+                      </h5>
+                  </div>
+                  <div class="flex-grow-1 wait_me_edit_form">
+                      <div class="row">
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="edit_name">Business Name <span class="text-danger">*</span></label>
+                                  <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
+                              </div>
+                          </div>
+                          <!-- <div class="col-12">
+                              <div class="form-group">
+                                  <label for="edit_email">Email <span class="text-danger">*</span></label>
+                                  <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
+                              </div>
+                          </div> -->
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="country_id">Country</label>
+                                  <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="edit_contact_person">Key Contact Person <span class="text-danger">*</span></label>
+                                  <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="edit_contact_email">Key Contact Email <span class="text-danger">*</span></label>
+                                  <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="edit_contact_number">Key Contact Number <span class="text-danger">*</span></label>
+                                  <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
+                              </div>
+                          </div>
+                          <!-- <div class="col-12">
+                              <div class="form-group">
+                                  <label for="edit_end_date">Date of Birth</label>
+                                      <flat-pickr
+                                          id="edit_end_date"
+                                          v-model="editItem.dob"
+                                          :config="configs.flatpickr"
+                                          class="form-control"
+                                          placeholder="Select end date"/>
+                              </div>
+                          </div> -->
+                          <!-- <div class="col-12">
+                              <div class="form-group">
+                                  <label for="region_id">Region</label>
+                                  <treeselect v-model="editItem.region_id" :options="regionList" placeholder="Select region" id="region_id" autocomplete="off"/>
+                              </div>
+                          </div> -->
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="territory_id">Primary Market</label>
+                                  <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
+                              </div>
+                          </div>
+
+                          <div class="col-12 form-group">
+                              <label for="accoun_tmanager_id">Account Manager</label>
+                              <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
+                          </div>
+                          <div class="col-12 form-group">
+                              <!-- <b-form-group label="Recruitment Market Type" v-slot="{ ariaDescribedby }">
+                                  <b-form-radio-group
+                                      v-model="editItem.recruitment_market_type"
+                                      :options="recruitmentMarketTypeList"
+                                      name="recruitment_market_type"
+                                      :aria-describedby="ariaDescribedby"
+                                      size="lg"
+                                      class="custom-control-info"
+                                      plain
+                                  ></b-form-radio-group>
+                              </b-form-group> -->
+
+                              <!-- <label for="recruitment_market_type">Recruitment Market Type</label> -->
+                              <b-form-group label="Recruitment Market Type">
+                                  <b-form-radio-group
+                                      v-model="editItem.recruitment_market_type"
+                                      :options="recruitmentMarketTypeList"
+                                      class="demo-inline-spacing"
+                                      >
+                                  </b-form-radio-group>
+                              </b-form-group>
+                          </div>
+
+                          <div class="col-12" v-if="editItem.recruitment_market_type">
+                              <div class="form-group">
+                                  <label for="recruitment_markets">Markets</label>
+                                  <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                              </div>
+                          </div>
+
+                          <div class="col-12 form-group" v-if="editItem.recruitment_market_type">
+                              <b-form-checkbox
+                                  id="domicile"
+                                  v-model="editItem.domicile"
+                                  name="domicile"
+                                  >
+                                  Domicile
+                                  </b-form-checkbox>
+                          </div>
+
+                          <div class="col-12 mt-1">
+                              <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                              <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                          </div>
+                      </div>
+                  </div>
+              </sidebar-form>
+          </div>
       </div>
+
+      <!-- agreement edit -->
+      <div class="row" v-if="this.editItem">
+        <div class="col-md-6">
+            <sidebar-form 
+                :show_sidebar="flag.show_agreement_modal_form"
+                v-on:toggle-sidebar="toggle_modal_agreement()"
+                title="Edit Agreement"
+                >
+                <div class="mb-1">
+                    <h5 class="">
+                        <span class="align-middle">Edit Agent Agreement</span>
+                    </h5>
+                </div>
+                <div class="flex-grow-1 wait_me_edit_form" >
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="agreement_expiry">Agreement Expire Date</label>
+                                <flat-pickr
+                                    id="agreement_expiry"
+                                    v-model="editItem.agreement_expiry"
+                                    :config="configs.flatpickr"
+                                    class="form-control"
+                                    placeholder="Select date"/>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="agreement_renewable">Agreement Renewable</label>
+                                  <b-form-radio-group
+                                    id="agreement_renewable"
+                                    v-model="editItem.agreement_renewable"
+                                    :options="agreementRenewableOption"
+                                ></b-form-radio-group>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-success mr-1" @click.prevent="updateAgentAgreementData()">Update</button>
+                            <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-12">
+                            <h5><span class="align-middle">Agreement History</span></h5>
+                            <ul class="timeline agent_agreement_history mt-2">
+                                <li class="timeline-item" v-for="(logItem, logIndex) in agentAgreementHisotryList" :key="logIndex">
+                                    <span class="timeline-point timeline-point-indicator"></span>
+                                    <div class="timeline-event">
+                                        <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                            <h6>Agreement Expiry</h6>
+                                            <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
+                                        </div>
+                                        <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
+                                        <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
+                                        <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
+                                        <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </sidebar-form>
+        </div>
+    </div>
+
+      <activity-log :log_data="agentActivitylog" ref="agent_activity_log_modal"></activity-log>
+
     </main-layout>
   </section>
 </template>
@@ -840,6 +865,10 @@ import Swal from "sweetalert2";
 import SidebarForm from "../SidebarForm";
 import Treeselect from "@riophae/vue-treeselect";
 import AgentRemarks from "./Partials/AgentRemarks.vue";
+import ActivityLog from './Partials/ActivityLog.vue';
+import { BFormGroup, BFormRadioGroup, BFormCheckbox } from 'bootstrap-vue';
+import flatPickr from 'vue-flatpickr-component';
+import moment from 'moment';
 
 export default {
   name: "AgentProfile",
@@ -849,20 +878,32 @@ export default {
     SidebarForm,
     Treeselect,
     AgentRemarks,
+    ActivityLog,
+    BFormGroup, BFormRadioGroup, BFormCheckbox,
+    flatPickr,
   },
   data: () => {
     return {
       apexChatData,
       agent_id: "",
       agentCompany: {},
+      agentActivitylog: [],
       countryList: [],
       intakeStudnetList: [],
       territoryList: [],
+      usersList: [],
+      agentAgreementHisotryList: [],
       flag: {
         show_agent_form: false,
         show_modal_form: false,
         show_agreement_modal_form: false,
         show_modal_activity_log: false,
+      },
+      configs: {
+          flatpickr: {
+              dateFormat: 'd M Y',
+              // maxDate: new Date()
+          }        
       },
       editItem: {},
       lineChartSimple: {
@@ -971,6 +1012,64 @@ export default {
       this.editItem = JSON.parse(JSON.stringify(item));
       this.flag.show_modal_form = !this.flag.show_modal_form;
       // console.log('edit data', item)
+    },
+    toggle_modal_agreement: function(){
+        this.flag.show_agreement_modal_form = !this.flag.show_agreement_modal_form;
+    },
+    editAgreementData: function (item) {
+        if (!this.permission_check('agent_renewable_update')) {
+            return;
+        }
+        this.editItem = JSON.parse(JSON.stringify(item))
+        this.editItem.agreement_expiry = moment(this.editItem.agreement_expiry).format("DD MMM YYYY");
+        this.flag.show_agreement_modal_form = !this.flag.show_agreement_modal_form;
+        this.getAgentAgreementHistoryData(item)
+    },
+    getAgentAgreementHistoryData: async function (item) {
+        var ref=this;
+        var jq=ref.jq();
+        const params = { id: item.id }
+        var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'), params);
+        this.agentAgreementHisotryList = res.data.list
+    },
+    updateAgentAgreementData: async function () {
+
+        var ref=this;
+        var jq=ref.jq();
+        try{
+            ref.wait_me('.wait_me_edit_form');
+            var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_agreement'), ref.editItem);
+            this.getAgentItemDataById(this.agent_id);
+            // this.toggle_modal_form()
+            this.flag.show_modal_form = false
+            this.flag.show_agreement_modal_form = false
+            ref.alert(res.msg);
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.wait_me_edit_form', 'hide');
+        }
+    },
+    open_agent_activity_log: async function (item) {
+      console.log('item', item)
+        var ref=this;
+        var jq=ref.jq();
+        this.agentActivitylog = []
+        this.$refs.agent_activity_log_modal.show_modal()
+
+        try {
+            const params = { id: item.id }
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_activity_log'), params);
+            if (res.data.data.length) {
+                this.agentActivitylog = res.data.data
+            } else {
+                this.agentActivitylog = null
+            }
+
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
     },
     gotoAgentWiseStudentListPage: function (item) {
       this.$router.push({
@@ -1094,6 +1193,49 @@ export default {
         ref.wait_me(".bank_account_info", "hide");
       }
     },
+    make_agent_bank_primary: async function (item) {
+      if (!this.permission_check("agent_bank_verification")) {
+        return;
+      }
+      const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+          confirmButton: "btn btn-success",
+          cancelButton: "btn btn-danger ml-2",
+        },
+        buttonsStyling: false,
+      });
+
+      swalWithBootstrapButtons
+        .fire({
+          title: "Make Bank Primary",
+          html: "Are you sure do you want to make this bank as a primary bank?",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonText: "Yes",
+          cancelButtonText: "No",
+          // reverseButtons: true
+        })
+        .then((result) => {
+          if (result.isConfirmed) {
+            this.make_agent_bank_primary_confirmed(item);
+          }
+        });
+    },
+    make_agent_bank_primary_confirmed: async function (item) {
+      var ref = this;
+      var jq = ref.jq();
+      try {
+        ref.wait_me(".bank_account_info");
+        const params = {id: item.id, agent_company_id: this.agent_id }
+        var res = await jq.post(ref.url("api/v1/university/ajax/make_agent_bank_account_primary"), params);
+        ref.alert(res.msg);
+        this.getAgentItemDataById(this.agent_id);
+      } catch (err) {
+        ref.alert(ref.err_msg(err), "error");
+      } finally {
+        ref.wait_me(".bank_account_info", "hide");
+      }
+    },
     getTerritoryList: async function () {
       var ref = this;
       var jq = ref.jq();
@@ -1112,10 +1254,7 @@ export default {
       var jq = ref.jq();
       try {
         ref.wait_me(".wait_me_edit_form");
-        var res = await jq.post(
-          ref.url("api/v1/university/ajax/update_agent_info"),
-          ref.editItem
-        );
+        var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_info'), ref.editItem);
         this.getAgentItemDataById(this.agent_id);
         // this.toggle_modal_form()
         this.flag.show_modal_form = false;
@@ -1145,13 +1284,29 @@ export default {
       } catch (err) {
         console.log(err);
       }
-    }
+    },
+    getUsersList: async function () {
+        var ref=this;
+        var jq=ref.jq();
+        var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
+        this.usersList = res.data.usersList
+    },
 
   },
   computed: {
     store_auth_user: function () {
       return this.cn(this.$store.state, "site.auth_user", null);
     },
+    treeselect_uni_users: function(){
+
+        return this.usersList.map((row)=>{
+            return {
+                id: row.id,
+                label: row.name
+            }
+        });
+
+    }
   },
   created: async function () {
     this.setup_urls();
@@ -1174,6 +1329,7 @@ export default {
   mounted: function () {
     feather.replace();
     this.getTerritoryList();
+    this.getUsersList()
   },
 };
 </script>

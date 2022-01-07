@@ -76,6 +76,26 @@ export default {
 				{ id: 1, label: 'Ongoing' },
 				{ id: 2, label: 'Completed' }
 			],
+            agreementRenewableOption:[
+                {
+                    value: 1,
+                    text: 'Yes',
+                },
+                {
+                    value: 0,
+                    text: 'No',
+                }
+            ],
+            recruitmentMarketTypeList:[
+                {
+                    value: 0,
+                    text: 'Global',
+                },
+                {
+                    value: 1,
+                    text: 'Country Wise',
+                }
+            ],
 		}
 	},
 	methods:{

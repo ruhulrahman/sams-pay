@@ -2874,6 +2874,11 @@ class AjaxController extends Controller{
 			->where('id', $req->id)
 			->first();
 
+			
+			$agentCompnay->recruitment_market_country_ids = model('RecruitmentMarket')::where('agent_company_id', $req->id)->pluck('country_id');
+			info($req->id);
+			info($agentCompnay->recruitment_market_country_ids);
+
 			if ($agentCompnay->territory) {
 				$agentCompnay->territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $agentCompnay->territory->maps->pluck('country_id'))->get()->unique('region_id');
 			}
@@ -5380,6 +5385,19 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
+			$domicile = '';
+
+			// if ($req->recruitment_market_type == 0) {
+			// 	$domicile = NULL;
+			// } 
+			
+			if ($req->recruitment_market_type == 1) {
+				$domicile = $req->domicile == 'true' ? 1 : 0;
+			} else {
+				$domicile = NULL;
+			}
+
+
 			$agentCompany = model('AgentCompany')::find($req->id);
 			$agentCompany->update([
 				'uni_id' => $auth_user->institute_id,
@@ -5395,21 +5413,23 @@ class AjaxController extends Controller{
 				'agreement_renewable' => $req->agreement_renewable,
 				'account_manager_id'=>$req->account_manager_id,
 				'recruitment_market_type'=> $req->recruitment_market_type == '1' ? 1 : 0,
-				'domicile'=> $req->domicile == 'true' ? 1 : 0,
+				'domicile'=> $domicile,
 				'updated_at' => $carbon->now()
 			]);
 
 			model('RecruitmentMarket')::where('agent_company_id', $req->id)->delete();
 
 			if ($req->recruitment_market_type == '1') {
-				foreach($req->recruitment_market_country_ids as $country_id) {
-					model('RecruitmentMarket')::create([
-						'uni_id' => $auth_uni->id,
-						'agent_company_id' => $agentCompany->id,
-						'country_id' => $country_id,
-						'created_by' => $auth_user->id,
-						'created_at' => now(),
-					]);
+				if ($req->recruitment_market_country_ids) {
+					foreach($req->recruitment_market_country_ids as $country_id) {
+						model('RecruitmentMarket')::create([
+							'uni_id' => $auth_uni->id,
+							'agent_company_id' => $agentCompany->id,
+							'country_id' => $country_id,
+							'created_by' => $auth_user->id,
+							'created_at' => now(),
+						]);
+					}
 				}
 			}
 
@@ -8179,6 +8199,24 @@ class AjaxController extends Controller{
 			return res_msg('Agent Bank account verified successfully!', 200, [
 				'bank_item_data' => $bankAccountInformation
 			]);
+		} else if ($name == "make_agent_bank_account_primary") {
+
+			model('BankAccountInformation')::where([
+				'agent_company_id' => $req->agent_company_id
+			])
+			->update([
+				'is_primary' => 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			$bankAccountInformation = model('BankAccountInformation')::find($req->id);
+
+			$bankAccountInformation->update([
+				'is_primary' => 1,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Bank account primary status updated successfully!');
 		} else if ($name == "store_territory_data") {
 			
 			$validator = Validator::make($req->all(),[
