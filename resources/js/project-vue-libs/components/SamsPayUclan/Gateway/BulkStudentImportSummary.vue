@@ -66,7 +66,7 @@
                 </h4>
                 <div class="form-row mt-1">
                   <div class="col-6">
-                    <button class="btn btn-primary btn-block">
+                    <button class="btn btn-light btn-block text-primary">
                       <i class="fa fa-th-list" aria-hidden="true"></i>
                       Show Imported Student List
                     </button>
