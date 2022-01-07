@@ -1676,9 +1676,6 @@ export default{
     background-color: #ddd;
 }
 
-.bg-light-orange {
-    background: rgb(255 253 241);
-}
 .domicile_icon {
     font-size: 16px;
     right: -5px;

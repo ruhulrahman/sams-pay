@@ -73,7 +73,7 @@
                         <h3> Agent List</h3>
                         <small @click="getStatusWiseListData('')" v-show="agencyListCount" class="cursor-pointer badge badge-pill badge-light-primary mr-50" v-html="'Total - ' + agencyListCount"></small>
 
-                        <small @click="getStatusWiseListData('new')" v-show="agencyNewlySignedUpCount" class="cursor-pointer badge badge-pill badge-light-info mr-50" v-html="'New - ' + agencyNewlySignedUpCount"></small>
+                        <small @click="getStatusWiseListData('new')" v-tooltip="'Pending Registration'" v-show="agencyNewlySignedUpCount" class="cursor-pointer badge badge-pill badge-light-info mr-50" v-html="'Pending - ' + agencyNewlySignedUpCount"></small>
 
                         <small @click="getStatusWiseListData('active')" v-show="agencySingUpListCount" class="cursor-pointer badge badge-pill badge-light-success mr-50" v-html="'Active - ' + agencySingUpListCount"></small>
                         <small @click="getStatusWiseListData('inactive')" v-show="agencyInactiveListCount" class="cursor-pointer badge badge-pill badge-light-danger mr-50" v-html="'Inactive - ' + agencyInactiveListCount"></small>
@@ -208,12 +208,12 @@
 
                                     <div class="col-12" v-if="editItem.recruitment_market_type">
                                         <div class="form-group">
-                                            <label for="recruitment_markets">Merkets</label>
+                                            <label for="recruitment_markets">Markets</label>
                                             <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                         </div>
                                     </div>
 
-                                    <div class="col-12 form-group">
+                                    <div class="col-12 form-group" v-if="editItem.recruitment_market_type">
                                         <b-form-checkbox
                                             id="domicile"
                                             v-model="editItem.domicile"
@@ -664,26 +664,6 @@ export default{
                 {
                     id: 2,
                     label: 'Not Signed Up',
-                }
-            ],
-            agreementRenewableOption:[
-                {
-                    value: 1,
-                    text: 'Yes',
-                },
-                {
-                    value: 0,
-                    text: 'No',
-                }
-            ],
-            recruitmentMarketTypeList:[
-                {
-                    value: 0,
-                    text: 'Global',
-                },
-                {
-                    value: 1,
-                    text: 'Country Wise',
                 }
             ],
             download_url:'#',
