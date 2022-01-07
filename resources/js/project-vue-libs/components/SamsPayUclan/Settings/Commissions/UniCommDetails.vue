@@ -2,6 +2,10 @@
 <div class="card">
   <div class="card-header p-1 border-bottom">
     <h3>Commission Configuration Details</h3>
+    
+    <button class="btn btn-outline-info btn-sm p-50 mr-25" v-on:click="open_add_edit_comm(active_comm.id)">
+      <i class="fa fa-pencil"></i>
+    </button>
     <!-- <div>
       <span class="badge badge-light-secondary badge-pill mr-25" v-if="active_comm" v-html="active_comm.intake.name"></span>
       <span class="badge badge-light-primary badge-pill" v-if="active_comm" v-html="active_comm.comm_type.name"></span>
@@ -67,20 +71,28 @@
 
     </section>
   </div>
+
+  <add-edit-commission ref="add_edit_commission" :args="args"></add-edit-commission>
 </div>
 </template>
 
 <script>
-
+import AddEditCommission from './AddEditCommission.vue';
 export default {
   name:'UniCommDetails',
   props:['active_comm', 'args'],
+  components:{
+		AddEditCommission,
+	},
   data:()=>{
     return {
       uni_comm_config_list: []
     }
   },
   methods:{
+		open_add_edit_comm: function(edit_comm_id=null){
+			this.$refs.add_edit_commission.toggle_comm_form(edit_comm_id);
+		},
     get_territories: function(territory_ids){
 
       if(territory_ids && territory_ids.length){
