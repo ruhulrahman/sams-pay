@@ -85,6 +85,7 @@ WithValidation, SkipsOnFailure{
     )->toDateTimeString(); */
 
     return new BulkAgentStudent([
+      'bulk_intake_id'=>cn($this->args, 'intake.id', NULL),
       'agent_ref_no'=>$row['agent_ref_no'],
       'first_name'=>$row['first_name'],
       'last_name'=>$row['last_name'],

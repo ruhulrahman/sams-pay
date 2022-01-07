@@ -26,6 +26,7 @@ import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 
 //import BulkVerficationUpload from './Gateway/BulkVerficationUpload.vue';
 import UniStudentBulkImport from './Gateway/UniStudentBulkImport.vue';
+import BulkStudentImportSummary from './Gateway/BulkStudentImportSummary.vue';
 
 import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
@@ -132,7 +133,11 @@ export default [
     component: UniStudentBulkImport,
     name: 'BulkVerficationUpload'
   },{
-    path: '/gateway/bulk-verfication-list',
+    path: '/gateway/bulk-student-import-summary/:import_log_id',
+    component: BulkStudentImportSummary,
+    name: 'BulkStudentImportSummary'
+  },{
+    path: '/gateway/bulk-verfication-list/:intake_hash_ids',
     component: BulkVerficationList,
     name: 'BulkVerficationList'
   },{
