@@ -33,7 +33,7 @@
     </div>
   </div>
 
-  <div class="form-row mb-1">
+  <div class="form-row mb-3">
     <div class="col">
       <label class="form-row">Intake Duration</label>
       <flat-pickr
@@ -62,11 +62,11 @@
       <strong>Select Territories:</strong>
     </div>
   </div> -->
-  <div class="form-row mb-1" v-for="(row, index) in form.ucomm.territories" :key="index">
+  <div class="form-row mb-3 bg-light-orange" v-for="(row, index) in form.ucomm.territories" :key="index">
     <div class="col">
       <table class="table table-bordered table-sm mb-0">
-        <tr>
-          <td width="200px">
+        <tr class="">
+          <td width="38%">
               <label for="territory_ids">Territory</label>
               <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
           </td>

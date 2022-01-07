@@ -361,4 +361,8 @@ export default {
     background-color: rgba(0, 4, 255, 0.103);
     color: #002fff !important;
 }
+
+.bg-light-orange {
+    background: rgb(255 253 241);
+}
 </style>
