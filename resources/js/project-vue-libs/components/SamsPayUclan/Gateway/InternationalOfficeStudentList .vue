@@ -166,7 +166,7 @@
                     </div>
                 </div>
                     
-                <table class="user-list-table table"> 
+                <table class="table"> 
                     <thead class="thead-light">
                         <tr>
                             <th class="px-1">#</th>
@@ -341,7 +341,7 @@
                                     <i v-if="permission_check('student_edit')" class="fa fa-pencil hand  mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
                                     <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
                                     <!-- <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon> -->
-                                     <i v-if="item.verified_at !== null" class="fa fa-check text-success ml-1" v-tooltip="'Verified'"></i>
+                                     <!-- <i v-if="item.verified_at !== null" class="fa fa-check text-success ml-1" v-tooltip="'Verified'"></i> -->
                                 </td>
                                 <!-- <td>
                                     <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>

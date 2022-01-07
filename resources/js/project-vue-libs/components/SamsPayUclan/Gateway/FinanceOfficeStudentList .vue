@@ -328,7 +328,7 @@
                                 <!-- <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon> -->
                                 <i v-if="permission_check('student_edit')" class="fa fa-pencil hand mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
                                 <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
-                                <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
+                                <!-- <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon> -->
                             </td>
                         </tr>
                     </tbody>

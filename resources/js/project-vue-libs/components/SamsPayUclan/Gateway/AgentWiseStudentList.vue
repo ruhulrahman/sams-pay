@@ -41,18 +41,17 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div> -->
 
-                            <div v-if="permission_check('enrolled_list_by_uni')" class="step" :class="{ active: isActive('zero') }">
+                            <!-- <div v-if="permission_check('enrolled_list_by_uni')" class="step" :class="{ active: isActive('zero') }">
                                 <button  @click="setActive('zero')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">0</span>
                                     <span class="bs-stepper-label">
-                                        <!-- <span class="bs-stepper-title">Auto-Verification  <span class="badge badge-primary badge-pill"> {{ bulkStudentListData.length }} / {{ unbulkStudentListData.length }}</span></span> -->
                                         <span class="bs-stepper-title">Enrolled List by Uni</span>
                                     </span>
                                 </button>
                             </div>
                             <div v-if="permission_check('enrolled_list_by_uni')" class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
+                            </div> -->
                             <div v-if="permission_check('international_office')" class="step" :class="{ active: isActive('one') }">
                                 <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
