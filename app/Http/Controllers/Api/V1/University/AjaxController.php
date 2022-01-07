@@ -33,7 +33,7 @@ class AjaxController extends Controller{
 			return res_msg('Authenticated user information', 200, [
 				'auth_user' => $user,
 				'permission_disable' => config('permission.disable_role_permission'),
-				'countries' => model('Country')::select('id', 'name')->get()
+				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get()
 			]);
 		} else if ($name == "get_region_countries_list") {
 
@@ -43,7 +43,7 @@ class AjaxController extends Controller{
 		} else if ($name == "get_region_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::with('region_countries', 'supervisor.user')
+				'regionList' => model('Region')::with('region_countries.country', 'supervisor.user')
 												->where('uni_id', $auth_uni->id)
 												->orderBy('id', 'desc')
 												->get()
@@ -2565,8 +2565,20 @@ class AjaxController extends Controller{
 
 			$as_list_ids=(clone $asl_qb)->pluck('id');
 
-			$agents_submitted=(clone $asl_qb)->where('agent_submitted', 1)->count();
-			$agent_due_to_submit=(clone $asl_qb)->where('agent_submitted', 0)->count();
+			$agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
+			// $agent_due_to_submit = (clone $asl_qb)->where('agent_submitted', 0)->count();
+
+			$agent_ids = model('UniAgentCompany')::where([
+				'uni_id' => $auth_uni->id
+			])->pluck('agent_company_id');
+
+			$active_status = get_status('uni_agent_status_approved');
+
+			$total_active_agent_companies = model('AgentCompany')::where([
+				'uni_status_id' => $active_status->id
+			])->whereIn('id', $agent_ids)->count();
+
+			$agent_due_to_submit = $total_active_agent_companies - $agents_submitted;
 
 			$status_as_submitted=get_status('as_submission_submitted');
 

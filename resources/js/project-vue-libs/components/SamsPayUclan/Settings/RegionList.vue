@@ -59,8 +59,15 @@
                                 </td>
                                 <td>
                                     <!-- {{ region_countries }} -->
-                                    <div v-if="region.region_countries">
+                                    <!-- <div v-if="region.region_countries">
                                         <span  class="badge badge-primary mr-1 mt-1" v-for="(country, index2) in regionCountry(region)" :key="index2" v-html="country.name"></span>
+                                    </div> -->
+                                    <div class="b-avatar-group" v-if="region.region_countries">
+                                        <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                                            <span v-for="(country, index2) in regionCountry(region)" :key="index2" v-tooltip="country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                                <span class="b-avatar-img"><img :src="country.flag_url" alt="avatar"></span>
+                                            </span>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>
@@ -220,11 +227,19 @@ export default{
         },
         regionCountry (region) {
             const countryList = region.region_countries.map(item => {
+                if (!item.country.flag_url) {
+                    console.log('item.country.flag_url undefined')
+                } else {
+                    console.log('item.country.flag_url', item.country.flag_url)
+                }
+                // console.log('item.country.flag_url', item.country.flag_url)
                 return {
                     id: item.country.id,
-                    name: item.country.name
+                    name: item.country.name,
+                    flag_url: item.country.flag_url
                 }
             })
+            console.log('countryList', countryList)
             return countryList
         },
         getRegionList: async function () {

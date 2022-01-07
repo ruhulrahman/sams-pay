@@ -404,17 +404,16 @@
                                                                             <span v-for="regions_country in agentCompany.territory.regions_countries" :key="regions_country.id" class="badge badge-light-info mr-1 mt-1" v-html="regions_country.region.title"></span>
                                                                         </td> -->
                                       <td>
-                                        <span
-                                          v-for="map in agentCompany.territory
-                                            .maps"
-                                          :key="map.id"
-                                          class="
-                                            badge badge-light-primary
-                                            mr-1
-                                            mt-1
-                                          "
-                                          v-html="map.country.name"
-                                        ></span>
+                                        <!-- <span v-for="map in agentCompany.territory.maps" :key="map.id" class="badge badge-light-primary mr-1 mt-1" v-html="map.country.name"></span> -->
+                                        <div class="b-avatar-group">
+                                            <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                                                <span v-for="map in agentCompany.territory.maps" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                                    <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
+                                                </span>
+                                                
+                                                <!-- <h6 class="align-self-center cursor-pointer ml-1 mb-0"> +42 </h6> -->
+                                            </div>
+                                        </div>
                                       </td>
                                     </tr>
                                   </tbody>
@@ -457,7 +456,7 @@
                                 <!-- <p class="card-text" v-if="agentCompany.region_country.region">
                                     {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
                                 </p> -->
-                                <table class="table table-hover table-sm">
+                                <table class="table table-sm">
                                   <thead>
                                     <tr>
                                       <th>Domicile</th>
@@ -475,19 +474,20 @@
                                           <span :class="agentCompany.recruitment_market_type == 0 ? 'badge badge-light-primary mt-1' : 'badge badge-light-info mt-1'" v-html="agentCompany.recruitment_market_type == 0 ? 'Global' : 'Country Wise'"></span>
                                       </td>
                                       <td>
-                                        <span
+                                        <!-- <span
                                           v-for="recMarket in agentCompany.recruitment_markets"
                                           :key="recMarket.id"
                                           class="badge badge-light-primary mr-1 mt-1"
                                           v-html="recMarket.country.name"
-                                        ></span>
-                                          <!-- <div class="b-avatar-group">
-                                            <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                                <span v-for="recMarket in agentCompany.recruitment_markets" :key="recMarket.id" v-tooltip="recMarket.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
-                                                    <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
-                                                </span>
-                                            </div>
-                                        </div> -->
+                                        ></span> -->
+
+                                          <div class="b-avatar-group" v-if="agentCompany.recruitment_markets.length">
+                                              <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                                                  <span v-for="recMarket in agentCompany.recruitment_markets" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                                      <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
+                                                  </span>
+                                              </div>
+                                          </div>
                                       </td>
                                     </tr>
                                   </tbody>
