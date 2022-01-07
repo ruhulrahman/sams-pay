@@ -25,7 +25,7 @@
         </div>
       </div><!--End of info row-->
 
-      <div class="form-row mt-1" v-for="(territory, index) in active_comm.parsed_comm_configs.territories" :key="index">
+      <div class="form-row mt-3" v-for="(territory, index) in active_comm.parsed_comm_configs.territories" :key="index">
         <div class="col">
 
           <table class="table table-sm table-bordered">
@@ -42,7 +42,7 @@
                   <div v-else>
                     <span v-html="pd.stu_range_from"></span>+
                   </div>                  
-                  <span>Enrollments</span>
+                  <span>Students</span>
                 </th>
               </tr>
               <tr>

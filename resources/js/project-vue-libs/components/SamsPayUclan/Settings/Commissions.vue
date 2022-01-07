@@ -41,14 +41,14 @@
 											<small class="d-block" v-html="row.parsed_comm_configs.title"></small>
 										</td>
 										<td class="px-1 text-center">
-											<span v-if="row.active" class="badge badge-light-success badge-pill hand" v-on:click="update_uni_comm_active_status(row)">Active</span>
-											<span v-else class="badge badge-light-danger badge-pill hand" v-on:click="update_uni_comm_active_status(row)">Inactive</span>
+											<span v-if="row.active" class="badge badge-light-success badge-pill hand" v-on:click="update_uni_comm_active_status(row)" v-tooltip="'Click to change Status'">Active</span>
+											<span v-else class="badge badge-light-danger badge-pill hand" v-on:click="update_uni_comm_active_status(row)" v-tooltip="'Click to change Status'">Inactive</span>
 										</td>
 										<td class="px-1 text-center">
 											<button class="btn btn-outline-secondary btn-sm p-50 mr-25" v-on:click="show_comm_details(row)">
 												<i class="fa fa-search"></i>
 											</button>
-											<button class="btn btn-outline-info btn-sm p-50 mr-25" v-on:click="open_add_edit_comm(row.id)">
+											<button class="btn btn-outline-info btn-sm p-50 mr-25" v-on:click="open_add_edit_comm(row.id)" >
 												<i class="fa fa-pencil"></i>
 											</button>
 											<button class="btn btn-outline-danger btn-sm p-50" v-on:click="delete_uni_comm_config(row, index)">
@@ -238,7 +238,9 @@ export default{
 				return;
 			}
 
-			var swal_title=`Do you want to delete ${row.comm_type.name} configuration for ${row.intake.name} intake?`;
+			var comm_label=this.cn(row, 'parsed_comm_configs.title', 'this')
+
+			var swal_title=`Do you want to delete ${comm_label} configuration?`;
 
 			var swal_confirm = Swal.mixin({
 				customClass: {
