@@ -52,7 +52,7 @@
                                 <th width="10%" class="px-1 text-center">Total Agents</th>
                                 <th width="10%" class="px-1 text-center">Total Students</th>
                                 <th width="10%" class="px-1 text-center">Auto Verified</th>
-                                <th width="8%" class="px-1 text-center">Not Tagged</th>
+                                <!-- <th width="8%" class="px-1 text-center">Not Tagged</th> -->
                                 <th width="5%" class="px-1 text-center">Status</th>
                                 <th width="15%" class="px-1 text-right">Action</th>
                             </tr>
@@ -72,10 +72,10 @@
                                     <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
                                 </td>
 
-                                <td class="px-1 not-tagged text-center">
+                                <!-- <td class="px-1 not-tagged text-center">
                                     <span v-if="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'" v-html="item.unverified_bulk_students"></span>
                                     <span v-else>-</span>
-                                </td>
+                                </td> -->
 
                                 <td class="px-1 text-center">
                                     <span :class="'ml-1 badge badge-pill badge-light-' + item.status_color" v-html="item.status_name"></span>
