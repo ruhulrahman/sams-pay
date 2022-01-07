@@ -391,6 +391,18 @@ class AjaxController extends Controller{
 					'submission_status_id'=>$as_submitted_status->id
 				])->count();
 
+				$verified_bulk_student = model('AgentStudent')::where([
+					'intake_id' => $row->id,
+					'submission_status_id' => $as_submitted_status->id,
+				])->whereNotNull('verified_at')->count();
+
+				info($verified_bulk_student);
+
+				$unverified_bulk_student = model('AgentStudent')::where([
+					'intake_id' => $row->id,
+					'submission_status_id' => $as_submitted_status->id,
+				])->whereNull('verified_at')->count();
+
 	            array_push($result, [
 					'id'=>$row->id,
 	                'intake_name'=>$row->name,
@@ -405,8 +417,8 @@ class AjaxController extends Controller{
 	                'bulk_verification_status_name'=> $row->verification_status ? $row->verification_status->name : '',
 	                'bulk_verification_status_data'=> $row->verification_status ? $row->verification_status->data : '',
 	                'bulk_verification_status_code'=> $row->verification_status ? $row->verification_status->code : '',
-	                'verified_bulk_student'=>$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count(),
-	                'unverified_bulk_student'=>$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count(),
+	                'verified_bulk_student'=> $verified_bulk_student,
+	                'unverified_bulk_student'=> $unverified_bulk_student,
 	                // 'related_agents'=> cn($row, 'university.agent_companies', NULL),
 					'intake_status'=>$row->intake_status,
 					'verification_status'=>$row->verification_status,
