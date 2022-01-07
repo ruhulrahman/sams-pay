@@ -81,12 +81,7 @@
                   </td>
 
                   <td class="text-center students">
-                    <div
-                      v-if="
-                        cn(item, 'intake_status.code', null) &&
-                        item.intake_status.code == 'intake_status_published'
-                      "
-                    >
+                    <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'">
                       <div>
                         <strong
                           class="d-block"
@@ -107,9 +102,11 @@
                   </td>
 
                   <td class="text-center auto-verified">
-                    <!-- <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
-                                    <span class="text-danger" v-html="item.unverified_bulk_student" v-tooltip="'Unverified'"></span>  -->
-                    -
+                      <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'">
+                        <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
+                                    <!-- <span class="text-danger" v-html="item.unverified_bulk_student" v-tooltip="'Unverified'"></span>  -->
+                      </div>
+                      <span v-else>-</span>
                   </td>
                   <!-- <td class="text-center" v-html="random_number()">
                                     
