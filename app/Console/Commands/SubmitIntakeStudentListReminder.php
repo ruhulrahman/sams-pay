@@ -2,8 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Models\University;
 use Carbon\Carbon;
+use App\Models\User;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Mail;
 
 class SubmitIntakeStudentListReminder extends Command
 {
@@ -45,6 +48,76 @@ class SubmitIntakeStudentListReminder extends Command
                                                     ->whereMonth('intake_month', (int) $dArray[1])
                                                     ->first();
         // info($universityIntake->name);
-        // info((int) $dArray[1]);
+        info((int) $dArray[1]);
+         
+        $universities = University::with('agent_companies')->get();
+        $subject = 'Student List Submission Reminder';
+        $html_body = 'Dear agent, please submit student list';
+        $emails = [
+            [
+                'id' => 1,
+                'email' => 'asraful3161@gmail.com',
+            ],
+            [
+                'id' => 2,
+                'email' => 'ruhulrahman2233@gmail.com',
+            ]
+        ];
+
+        foreach($universities as $uni) {
+
+            $marketingSuiteEmail = model('MarketingSuiteEmail')::with('email_sections')->where([
+                'uni_id' => $uni->id,
+                'email_code' => 'submit_student_list',
+                'type' => 'university',
+                'email_type' => 'template',
+            ])->first();
+
+            // info($marketingSuiteEmail);
+
+            // foreach ($uni->agent_companies as $row) {
+            foreach ($emails as $row) {
+                if ($marketingSuiteEmail) {
+                    $mail_view = new \App\Mail\University\SubmitStudentListReminderMail($marketingSuiteEmail, $marketingSuiteEmail->email_sections, $uni);
+	
+                    $html_body = $mail_view->with([
+                        'mail_to'=> $row['email']
+                    ])->render();
+
+                        try{
+
+                            $mail=new \App\Helpers\SendMailViaDbConfig($uni, $marketingSuiteEmail->subject);
+    
+                            $mail->setBody(
+                                $html_body
+                            );
+                            
+                            $mail->setRecipient($row['email']);
+    
+                            $mail->send();
+    
+                        }catch(\Exception $ex){					
+                            info($ex->getMessage());					
+                        }
+                } else {
+                    
+                    try{
+
+                        $mail=new \App\Helpers\SendMailViaDbConfig($uni, $subject);
+
+                        $mail->setBody(
+                            $html_body
+                        );
+                        
+                        $mail->setRecipient($row['email']);
+
+                        $mail->send();
+
+                    }catch(\Exception $ex){					
+                        info($ex->getMessage());					
+                    }
+                }
+            }
+        }
     }
 }

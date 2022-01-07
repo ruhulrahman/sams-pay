@@ -51,7 +51,20 @@
                                 <span v-for="regions_country in item.regions_countries" :key="regions_country.id" class="badge badge-secondary mr-1 mt-1" v-html="regions_country.region.title"></span>
                             </td> -->
                             <td>
-                                <span v-for="map in item.maps" :key="map.id" class="badge badge-primary mr-1 mt-1" v-html="map.country.name"></span>
+                                <!-- <span v-for="map in item.maps" :key="map.id" class="badge badge-primary mr-1 mt-1" v-html="map.country.name"></span> -->
+                                <!-- <div class="multiple-avatars" v-for="map in item.maps" :key="map.id" v-tooltip="map.country.name">
+                                    <img class="rounded-circle" :src="map.country.flag_url" height="20"/>
+                                </div> -->
+
+                                <div class="b-avatar-group">
+                                    <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                                        <span v-for="map in item.maps" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
+                                            <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
+                                        </span>
+                                        
+                                        <!-- <h6 class="align-self-center cursor-pointer ml-1 mb-0"> +42 </h6> -->
+                                    </div>
+                                </div>
                             </td>
                             <td class="text-center">
                                 <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">

@@ -16,7 +16,7 @@ class RegionsCountry extends Model
 
    public function country()
    {
-      return $this->belongsTo(Country::class)->select('id', 'name');
+      return $this->belongsTo(Country::class);
    }
 
    public function added_by()

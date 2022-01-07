@@ -37,6 +37,8 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
 
         $agentCompany = model('AgentCompany')::where('agent_code', $row['agent_banner_code'])->first();
 
+        $domicile = 0;
+
         $agent_student_exists=FALSE;
 
         if($agentCompany){
@@ -49,6 +51,15 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
             )->whereYear(
                 'intake_month', $row['intake_year']
             )->exists();
+
+            if ($country) {
+                $recruitmentMarket = model('RecruitmentMarket')::where([
+                    'agent_company' => $agentCompany->id,
+                    'country_id' => $country->id,
+                ])->first();
+
+                $domicile = $recruitmentMarket ? 1 : 0;
+            }
 
         }
 
@@ -74,6 +85,7 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
             'intake_id' =>NULL,
             'country_name' => $country ? $country->name : NULL,
             'nationality' => $country ? $country->citizenship : NULL,
+            'domicile' => $domicile,
         ];
 
         array_push($this->imported_list, $insertArray);

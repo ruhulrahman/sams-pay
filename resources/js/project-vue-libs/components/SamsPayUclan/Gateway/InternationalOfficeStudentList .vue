@@ -200,149 +200,154 @@
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData &&agentStudentListData.length > 0">
-                        <tr v-for="(item, index) in agentStudentListData" :key="index">
+                        <template v-for="(item, index) in agentStudentListData">
+                            <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''">
 
-                            <td class="px-1">
-                                <span class="d-inline" v-html="index + pagination.slOffset"></span>
-                                <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
-                            </td>
-                            <td class="px-1">
-                                <div class="d-flex justify-content-left align-items-center cursor-pointer">
-                                    <!-- <div class="avatar-wrapper">
-                                        <div class="avatar mr-1">
-                                            <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                <td class="px-1">
+                                    <span class="d-inline" v-html="index + pagination.slOffset"></span>
+                                    <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
+                                </td>
+                                <td class="px-1">
+                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
+                                        <!-- <div class="avatar-wrapper">
+                                            <div class="avatar mr-1">
+                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                            </div>
+                                        </div> -->
+                                        <div @click="editData(item)" class="avatar-wrapper">
+                                            <div class="avatar mr-1 position-relative" v-tooltip="item.country.name">
+                                            <i v-if="showDomicile(item)" v-tooltip="'Not in Recruitment Territory'" class="fa fa-exclamation-circle text-warning position-absolute top-0 start-100 translate-middle domicile_icon"></i>
+                                                <img :src="item.flag_url" alt="Avatar" height="32" width="32">
+                                            </div>
                                         </div>
-                                    </div> -->
-                                    <div @click="editData(item)" class="avatar-wrapper">
-                                        <div class="avatar  mr-1" v-tooltip="item.country.name">
-                                            <img :src="item.flag_url" alt="Avatar" height="32" width="32">
+                                        <!-- <span v-if="showDomicile(item)" v-tooltip="'Not in Recruitment Territory'" class="text-danger font-weight-bold p-50 mr-1" v-html="'!'"></span> -->
+                                        <div class="d-flex flex-column">
+                                            <div @click="editData(item)" class="text-dark">
+                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="14"
+                                                    height="14"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="2"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    class="feather feather-check"
+                                                >
+                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                            </div>
+                                            <small @click="editData(item)" class="emp_post text-muted" >
+                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                            <span v-html="item.funding_source"></span>
+                                            </small>
+                                            <small class="text-truncate align-middle cursor-pointer">
+                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
+                                                    <strong v-html="item.uni_ref_no"></strong>
+                                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                                </span>
+                                            </small>
                                         </div>
                                     </div>
-                                    <div class="d-flex flex-column">
-                                        <div @click="editData(item)" class="text-dark">
-                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                width="14"
-                                                height="14"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="2"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                class="feather feather-check"
-                                            >
-                                                <polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                                        </div>
-                                        <small @click="editData(item)" class="emp_post text-muted" >
-                                            <span v-html="dDate(item.student_dob)"></span> ★
-                                          <span v-html="item.funding_source"></span>
-                                        </small>
-                                        <small class="text-truncate align-middle cursor-pointer">
-                                            <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
-                                                <strong v-html="item.uni_ref_no"></strong>
-                                                <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
-                                            </span>
-                                        </small>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-1">
-                                <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
-                                </span>
-                                <br />
+                                </td>
+                                <td class="px-1">
+                                    <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                        <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                    </span>
+                                    <br />
 
-                                <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
 
-                                    <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
-                                </small>
-                            </td>
-                            <td class="px-1"> 
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
-                            </td>
-                            <td class="px-1">
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
-                            </td>
-                            <td class="px-1">
-                                <div class="d-flex">
-                                    <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
-                                        <template #button-content>
-                                            <small style="font-size: 10px; font-weight: 700" v-html="agent_status_name(item)"></small>
-                                        </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in agentTaggedStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
-                                        </b-dropdown-item>
-                                    </b-dropdown>
-                                    <div v-if="item.agent_remarks">
-                                        <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
-                                        <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-1">
-                                <div class="d-flex">
-                                    <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
-                                        <template #button-content>
-                                            <small style="font-size: 10px; font-weight: 700" v-html="enroll_name(item)"></small>
-                                        </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentEnrollStatuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
+                                        <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
+                                    </small>
+                                </td>
+                                <td class="px-1"> 
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
+                                </td>
+                                <td class="px-1">
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
+                                </td>
+                                <td class="px-1">
+                                    <div class="d-flex">
+                                        <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
+                                            <template #button-content>
+                                                <small style="font-size: 10px; font-weight: 700" v-html="agent_status_name(item)"></small>
+                                            </template>
+                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in agentTaggedStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                    <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
                                             </b-dropdown-item>
-                                    </b-dropdown>
-                                    <div v-if="item.student_remarks">
-                                        <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
-                                        <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
+                                        </b-dropdown>
+                                        <div v-if="item.agent_remarks">
+                                            <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                            <!-- <td>
-                                <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
-                                <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
-                            </td> -->
-                            <td class="px-1">
-                                <div class="d-flex">
-                                    <b-dropdown size="sm" id="dropdown_button" style="min-width: 90px;" :variant="'outline-' + io_status_color(item)" :disabled="disabled">
-                                        <template #button-content>
-                                            <small style="font-size: 10px; font-weight: 700" v-html="io_status_name(item)"></small>
-                                        </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentIoStatuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
-                                        </b-dropdown-item>
-                                    </b-dropdown>
-                                    <div v-if="item.io_status_remarks">
-                                        <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
-                                        <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
+                                </td>
+                                <td class="px-1">
+                                    <div class="d-flex">
+                                        <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
+                                            <template #button-content>
+                                                <small style="font-size: 10px; font-weight: 700" v-html="enroll_name(item)"></small>
+                                            </template>
+                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentEnrollStatuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                    <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
+                                                </b-dropdown-item>
+                                        </b-dropdown>
+                                        <div v-if="item.student_remarks">
+                                            <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                            <!-- <td>
-                                <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
-                                    <div v-if="item.approval_status">
-                                        <span v-html="item.approval_status.name" :class="'badge badge-pill badge-light-' + item.approval_status.color"></span>
+                                </td>
+                                <!-- <td>
+                                    <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
+                                    <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
+                                </td> -->
+                                <td class="px-1">
+                                    <div class="d-flex">
+                                        <b-dropdown size="sm" id="dropdown_button" style="min-width: 90px;" :variant="'outline-' + io_status_color(item)" :disabled="disabled">
+                                            <template #button-content>
+                                                <small style="font-size: 10px; font-weight: 700" v-html="io_status_name(item)"></small>
+                                            </template>
+                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentIoStatuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                            </b-dropdown-item>
+                                        </b-dropdown>
+                                        <div v-if="item.io_status_remarks">
+                                            <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
+                                        </div>
                                     </div>
-                                    <div v-else>
-                                        <input class="custom-control-input" type="checkbox" name="approval_student_ids" :id="'agent-student-checkbox-' + item.id" :value="item.id" v-model="form.student_approval_status.agent_student_ids" v-on:change="check_all_student_approval_status()">
-                                        <label class="custom-control-label" :for="'agent-student-checkbox-' + item.id"></label>
+                                </td>
+                                <!-- <td>
+                                    <div class="custom-control custom-checkbox" v-if="item.verified_at !== null">
+                                        <div v-if="item.approval_status">
+                                            <span v-html="item.approval_status.name" :class="'badge badge-pill badge-light-' + item.approval_status.color"></span>
+                                        </div>
+                                        <div v-else>
+                                            <input class="custom-control-input" type="checkbox" name="approval_student_ids" :id="'agent-student-checkbox-' + item.id" :value="item.id" v-model="form.student_approval_status.agent_student_ids" v-on:change="check_all_student_approval_status()">
+                                            <label class="custom-control-label" :for="'agent-student-checkbox-' + item.id"></label>
+                                        </div>
                                     </div>
-                                </div>
-                                <input type="checkbox" v-model="selected" :value="item.id" number>
-                            </td> -->
-                            <td class="text-right px-1">
-                                <i class="fa fa-comment-o hand  mr-1" v-if="permission_check('communications')" v-tooltip="'Communication'" v-on:click="open_list_req_with_student(item)"></i>
-                                <!-- <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon> -->
-                                <i v-if="permission_check('student_edit')" class="fa fa-pencil hand  mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
-                                <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
-                                <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
-                            </td>
-                            <!-- <td>
-                                <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
-                            </td> -->
-                        </tr>
+                                    <input type="checkbox" v-model="selected" :value="item.id" number>
+                                </td> -->
+                                <td class="text-right px-1">
+                                    <i class="fa fa-comment-o hand  mr-1" v-if="permission_check('communications')" v-tooltip="'Communication'" v-on:click="open_list_req_with_student(item)"></i>
+                                    <!-- <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon> -->
+                                    <i v-if="permission_check('student_edit')" class="fa fa-pencil hand  mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
+                                    <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                    <!-- <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon> -->
+                                     <i v-if="item.verified_at !== null" class="fa fa-check text-success ml-1" v-tooltip="'Verified'"></i>
+                                </td>
+                                <!-- <td>
+                                    <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>
+                                </td> -->
+                            </tr>
+                        </template>
                     </tbody>
                     <tbody v-else>
                         <tr>
@@ -456,6 +461,15 @@
                                     <input type="text" v-model="commission_calculate" disabled class="form-control" id="commission" placeholder="Enter commission">
                                 </div>
                             </div>
+                            <div v-if="showDomicile(editItem)" class="col-12 form-group">
+                                <b-form-checkbox
+                                    id="domicile"
+                                    v-model="editItem.domicile"
+                                    name="domicile"
+                                    >
+                                    Domicile
+                                    </b-form-checkbox>
+                            </div>
                             <div class="col-12">
                                 <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                             </div>
@@ -476,7 +490,7 @@
 
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem, BFormCheckbox } from 'bootstrap-vue'
 import SidebarForm from '../../SidebarForm';
 import swal from 'bootstrap-sweetalert';
 import moment from 'moment';
@@ -497,6 +511,7 @@ export default{
         BPagination,
         BDropdown,
         BDropdownItem,
+        BFormCheckbox,
         SidebarForm,
         flatPickr,
         Treeselect,
@@ -611,6 +626,24 @@ export default{
         };
     },
     methods:{
+        showDomicile: function (item) {
+            // recruitment_market_type == 0 means Global
+            // recruitment_market_type == 1 means country wise
+            if(this.agentListInfo.agent_company.recruitment_market_type == 1 && this.agentListInfo.agent_company.domicile == false) {
+                if (this.agentListInfo.agent_company.recruitment_markets && this.agentListInfo.agent_company.recruitment_markets.length) {
+                    const country = this.agentListInfo.agent_company.recruitment_markets.find(recMarket => recMarket.country_id == item.country_id)
+                    if (country == undefined) {
+                        return true
+                    } else {
+                        return false
+                    }
+                } else {
+                    return true
+                }
+            } else {
+                return false
+            }
+        },
         gotoAgentProfilePage: function (item) {
             if(this.permission_check('agent_profile')) {
                 // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
@@ -960,9 +993,11 @@ export default{
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_international_office_agent_student_list'), params);
                 this.agentStudentListData = res.data.map(item => {
+                    item.domicile = item.domicile == 1 ? true : false
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
                 });
+                console.log('this.agentStudentListData', this.agentStudentListData)
                 if (res.total) {
                     this.totalAgentStudent = res.total
                 }
@@ -1639,6 +1674,15 @@ export default{
     padding: 2px;
     padding-bottom: 4px;
     background-color: #ddd;
+}
+
+.bg-light-orange {
+    background: rgb(255 253 241);
+}
+.domicile_icon {
+    font-size: 16px;
+    right: -5px;
+    top: -4px;
 }
 
 .overlap_avatar {

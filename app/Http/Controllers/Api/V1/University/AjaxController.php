@@ -33,7 +33,7 @@ class AjaxController extends Controller{
 			return res_msg('Authenticated user information', 200, [
 				'auth_user' => $user,
 				'permission_disable' => config('permission.disable_role_permission'),
-				'countries' => model('Country')::select('id', 'name')->get()
+				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get()
 			]);
 		} else if ($name == "get_region_countries_list") {
 
@@ -43,7 +43,7 @@ class AjaxController extends Controller{
 		} else if ($name == "get_region_list") {
 
 			return res_msg('Region data list', 200, [
-				'regionList' => model('Region')::with('region_countries', 'supervisor.user')
+				'regionList' => model('Region')::with('region_countries.country', 'supervisor.user')
 												->where('uni_id', $auth_uni->id)
 												->orderBy('id', 'desc')
 												->get()
@@ -1187,10 +1187,20 @@ class AjaxController extends Controller{
 			
 			$match_banner_code = NULL;
 			$agent_company_name = NULL;
+			$domicile = 0;
 
 			if ($agentCompany) {
 				$match_banner_code = 1;
 				$agent_company_name = $agentCompany->name;
+
+				if ($country) {
+					$recruitmentMarket = model('RecruitmentMarket')::where([
+						'agent_company_id' => $agentCompany->id,
+						'country_id' => $country->id,
+					])->first();
+		
+					$domicile = $recruitmentMarket ? 1 : 0;
+				}
 			} else {
 				$match_banner_code = 0;
 			}
@@ -1202,6 +1212,7 @@ class AjaxController extends Controller{
 				'agent_company_name' => $agent_company_name,
 				'nationality' => $country->citizenship,
 				'course_level' => $level->name,
+				'domicile' => $domicile,
 			]);
 
 		} else if($name=="get_student_list_requests"){
@@ -1444,6 +1455,7 @@ class AjaxController extends Controller{
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status']=$row->dispute_status;
+					$student['domicile']=$row->domicile;
 					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
 	            array_push($result, $student);
 
@@ -1839,7 +1851,7 @@ class AjaxController extends Controller{
 		} elseif($name=="get_agent_info_by_list_id"){
 
 	        $agentStudentList = model('AgentStudentList')::with(
-				'agent_company',
+				'agent_company.recruitment_markets.country',
 				'agent_company.account_manager',
 				'agent_company.supervisor',
 				'io_supervisor',
@@ -2558,8 +2570,20 @@ class AjaxController extends Controller{
 
 			$as_list_ids=(clone $asl_qb)->pluck('id');
 
-			$agents_submitted=(clone $asl_qb)->where('agent_submitted', 1)->count();
-			$agent_due_to_submit=(clone $asl_qb)->where('agent_submitted', 0)->count();
+			$agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
+			// $agent_due_to_submit = (clone $asl_qb)->where('agent_submitted', 0)->count();
+
+			$agent_ids = model('UniAgentCompany')::where([
+				'uni_id' => $auth_uni->id
+			])->pluck('agent_company_id');
+
+			$active_status = get_status('uni_agent_status_approved');
+
+			$total_active_agent_companies = model('AgentCompany')::where([
+				'uni_status_id' => $active_status->id
+			])->whereIn('id', $agent_ids)->count();
+
+			$agent_due_to_submit = $total_active_agent_companies - $agents_submitted;
 
 			$status_as_submitted=get_status('as_submission_submitted');
 
@@ -2832,7 +2856,8 @@ class AjaxController extends Controller{
 				'banks.country',
 				'agent_student_list_invoices.intake',
 				'territory.maps.region',
-				'territory.maps.country'
+				'territory.maps.country',
+				'recruitment_markets.country'
 			)
 			->where('id', $req->id)
 			->first();
@@ -6364,6 +6389,7 @@ class AjaxController extends Controller{
 					'subject' => $item['subject'],
 					'course_level_id' => $item['course_level_id'],
 					'tuition_fee' => $item['tuition_fee'],
+					'domicile' => $item['domicile'],
 					'intake_id' => $req->intake_id,
 					'intake_month'=> $intake_month,
 					//'intake_year' => $item['intake_year'],
@@ -6766,6 +6792,7 @@ class AjaxController extends Controller{
 				'commissionable_tuition_fee' => $req->commissionable_tuition_fee,
 				'commission_percentage' => $req->commission_percentage,
 				'commission' => $req->commission,
+				'domicile' => $req->domicile == 'true' ? 1 : 0,
 				'updated_at' => $carbon->now()
 			]);
 
