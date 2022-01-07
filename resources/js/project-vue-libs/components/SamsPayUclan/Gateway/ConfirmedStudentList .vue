@@ -869,6 +869,8 @@ export default{
                         item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                         return Object.assign({}, item)
                     });
+                } else {
+                    this.agentStudentListData = []
                 }
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res)

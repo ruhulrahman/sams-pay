@@ -929,7 +929,7 @@ export default{
 
             try {
                 // console.log('list_id', list_id)
-                this.agentStudentListData = null
+                // this.agentStudentListData = null
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
@@ -940,6 +940,8 @@ export default{
                     });
 
                     // this.completeButtonShow = this.agentStudentListData.every(item => item.fo_status_code == 'student_fo_status_completed')
+                } else {
+                    this.agentStudentListData = []
                 }
                 if (res.total) {
                     this.totalAgentStudent = res.total
