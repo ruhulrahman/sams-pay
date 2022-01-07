@@ -26,8 +26,12 @@ Route::group([
 Route::get('/', 'HomeController@index')->name('home');
 
 
-Route::get('/uni/agent', 'Agent\AgentController@index')->name('agent');
-Route::get('/uclan/agent', 'Agent\AgentController@index')->name('agent');
+Route::get('/uni/agent', 'Agent\AgentController@index');
+Route::get('/agent', 'Agent\AgentController@index')->name('agent');
+
+Route::get(
+    '/uclan/agent', 'Agent\AgentController@uclan_agent'
+)->name('uclan.agent');
 
 Route::get('/test', 'HomeController@test');
 

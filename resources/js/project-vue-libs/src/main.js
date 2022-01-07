@@ -23,6 +23,8 @@ Vue.component('v-select', vSelect)
 
 import SamsPayUclan from '../components/SamsPayUclan.vue';
 
+//import SamsPayUclanAgent from '../components/SamsPayUclanAgent.vue';
+
 
 
 // Configure Vue to ignore the element name when defined outside of Vue.
@@ -49,3 +51,5 @@ Vue.mixin(helperMixin);
 //Vue.customElement('sams-pay-university', SamsPayUniversity, {});
 
 Vue.customElement('sams-pay-uclan', SamsPayUclan, {});
+
+//Vue.customElement('sams-pay-uclan-agent', SamsPayUclanAgent, {});

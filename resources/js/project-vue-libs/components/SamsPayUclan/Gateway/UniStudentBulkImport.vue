@@ -22,7 +22,7 @@
               <div class="card">
                 <div class="card-header">
                   <h4 class="card-title">
-                    EXCEL file upload For bulk agent student
+                    EXCEL file upload for bulk agent student
                   </h4>
                 </div>
                 <div class="card-body">
@@ -148,7 +148,7 @@ export default {
       var ref = this;
       ref.dropzone_configs = {
         //url: ref.url('api/v1/university/ajax/bulk_agent_student_file_upload'),
-        url: ref.url("api/v1/university/ajax/uni_student_bulk_import"),
+        url: ref.url("api/v1/uclan/ajax/uni_student_bulk_import"),
         thumbnailWidth: 200,
         addRemoveLinks: true,
         multipleUpload: false,
@@ -160,11 +160,26 @@ export default {
         },
       };
     },
-    vsuccess: function (file, response) {
-      this.alert(response.msg);
+    vsuccess:function(file, res){
+
+      this.alert(res.msg);
       this.$refs.agent_list_upload_dropzone.removeAllFiles();
-      this.$router.push({ name: "BulkVerficationList" });
       this.wait_me(".dz-section", "hide");
+
+      /* this.$router.push({
+        name: "BulkVerficationList",
+        params:{
+          intake_hash_ids: this.$route.params.id
+        }
+      }); */
+
+      this.$router.push({
+        name: "BulkStudentImportSummary",
+        params:{
+          import_log_id: this.hash_id(res.data.import_log_id)
+        }
+      });
+
     },
     verror: function (file, response) {
       this.alert(response.msg, "error");

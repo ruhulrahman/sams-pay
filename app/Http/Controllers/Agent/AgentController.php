@@ -9,8 +9,11 @@ use App\Models\User;
 class AgentController extends Controller{
 
     public function index(Request $req){
+        return view('agent.index');
+    }
 
-         return view('agent.index');
+    public function uclan_agent(Request $req){
+        return view('agent.uclan_agent');
     }
     
 }
