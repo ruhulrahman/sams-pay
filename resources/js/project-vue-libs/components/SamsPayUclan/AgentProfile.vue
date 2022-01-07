@@ -481,7 +481,7 @@
                                           v-html="recMarket.country.name"
                                         ></span> -->
 
-                                          <div class="b-avatar-group" v-if="agentCompany.recruitment_markets.length">
+                                          <div class="b-avatar-group" v-if="agentCompany.recruitment_markets && agentCompany.recruitment_markets.length">
                                               <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
                                                   <span v-for="recMarket in agentCompany.recruitment_markets" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px">
                                                       <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
