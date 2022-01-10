@@ -361,6 +361,22 @@ export default {
     background-color: rgba(0, 4, 255, 0.103);
     color: #002fff !important;
 }
+.avatar.bg-light-blue {
+    background-color: rgba(0, 4, 255, 0.103);
+    color: #002fff !important;
+}
+.font-size-15{
+  font-size: 15px !important;
+}
+.font-size-16{
+  font-size: 16px !important;
+}
+.font-size-18{
+  font-size: 18px !important;
+}
+.font-size-20{
+  font-size: 20px !important;
+}
 
 .bg-light-orange {
     background: rgb(255 253 241);

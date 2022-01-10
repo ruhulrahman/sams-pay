@@ -23,8 +23,8 @@
           <small>Configuration Title:</small><br>
           <strong v-html="active_comm.parsed_comm_configs.title"></strong>
         </div>
-        <div v-if="cn(active_comm, 'parsed_comm_configs.intake_from', null)" class="col mt-50">
-          <small>Intake Duration:</small><br>
+        <div v-if="cn(active_comm, 'parsed_comm_configs.intake_from', null)" class="col mt-50 text-right">
+          <small>Intake Duration</small><br>
           <strong v-html="active_comm.parsed_comm_configs.intake_from+' - '+active_comm.parsed_comm_configs.intake_to"></strong>
         </div>
       </div><!--End of info row-->

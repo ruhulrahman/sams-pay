@@ -64,16 +64,16 @@
   </div> -->
   <div class="form-row mb-3 bg-light-orange" v-for="(row, index) in form.ucomm.territories" :key="index">
     <div class="col">
-      <table class="table table-bordered table-sm mb-0">
+      <table class="mb-0 table_edit_commission">
         <tr class="">
-          <td width="38%">
+          <td width="38%" style="padding-left: 15px">
               <label for="territory_ids">Territory</label>
               <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
           </td>
           <td>
               <tr v-for="(pd_row, pd_index) in row.percentage_distributions" :key="pd_index">
                 <td>
-                  <div class="form-row">
+                  <div class="form-row" v-if="pd_index == 0">
                     <div class="col text-center">
                       <label for="stu_range_from">Student Range</label>
                     </div>
@@ -90,7 +90,7 @@
                 <td>
                   <div class="form-row">
                     <div class="col text-center">
-                        <label for="percentage">Commission</label>
+                        <label for="percentage"  v-if="pd_index == 0">Commission</label>
                         <div class="input-group">
                           <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
                           <div class="input-group-append ">
@@ -101,7 +101,7 @@
                   </div>
                 </td>
                 <td width="50" class="text-center">
-                  <span v-if="!pd_index" class="badge badge-primary hand" v-on:click="add_ucomm_pd(row)">
+                  <span v-if="!pd_index" class="badge badge-primary hand mt-1" v-on:click="add_ucomm_pd(row)">
                     <i class="fa fa-plus" aria-hidden="true"></i>
                   </span>
                   <span v-if="pd_index" class="badge badge-light-danger hand" v-on:click="remove_ucomm_pd(row.percentage_distributions, pd_index)">
@@ -406,5 +406,12 @@ export default {
 }
 .input-group-text {
   padding: 3px !important;
+}
+.table_edit_commission {
+  border: 1px solid #f6e7ae;
+}
+.table_edit_commission tr {}
+.table_edit_commission tr td{
+  padding: 5px;
 }
 </style>
