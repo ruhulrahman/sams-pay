@@ -176,7 +176,10 @@ export default {
       this.$router.push({
         name: "BulkStudentImportSummary",
         params:{
-          import_log_id: this.hash_id(res.data.import_log_id)
+          import_log_id: this.hash_id([
+            res.data.import_log_id,
+            this.intake.id
+          ])
         }
       });
 

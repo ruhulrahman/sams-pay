@@ -27,6 +27,20 @@ class AjaxController extends Controller{
 				])->first()
 			]);
 
+		}elseif($name=="get_bulk_student_import_summary"){
+
+			$intake=model('UniversityIntake')::find($req->intake_id);
+			$bi_log=model('BatchImportLog')::find($req->import_log_id);
+
+			if(empty($intake) && empty($ba_log)){
+				return res_msg('Unable to import this data please try again.', 403);
+			}
+
+			return res_msg('Unable to import this data please try again.', 200, [
+				'intake'=>$intake,
+				'bi_log'=>$bi_log,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -645,10 +659,48 @@ class AjaxController extends Controller{
 				'user'=>$auth_user
 			]);
 
-			return res_msg('Imported bulk agent student\'s list.', 200, [
+			return res_msg('Bulk student import summary.', 200, [
 				'import_result'=>TRUE,
 				'import_log_id'=>$bi_log->id
 			]);
+
+		}elseif($name=="remove_imported_bulk_student_data"){
+
+			$v=validate_ajax([
+				'bi_log_id'=>'required|exists:batch_import_logs,id',
+				'intake_id'=>'required'
+			]);
+
+			if($v->error) return $v->msg;
+
+			$intake=model('UniversityIntake')::where([
+				'id'=>$req->intake_id,
+				'uni_id'=>$auth_uni->id
+			])->first();
+
+			$bi_log=model('BatchImportLog')::find($req->bi_log_id);
+
+			if(empty($intake)){
+				return res_msg('Invalid intake argument', 403);
+			}
+
+			$upload_bulk_student=get_status('upload_bulk_student');
+			$bulk_student_verified=get_status('bulk_student_verified');
+
+			if($intake->bulk_verification_status_id==$bulk_student_verified->id){
+				return res_msg('Sorry verified bulk student data can\'t be delete.', 403);
+			}
+
+			model('BulkAgentStudent')::where([
+				'bulk_intake_id'=>$intake->id,
+				'import_log_id'=>$bi_log->id
+			])->delete();
+
+			$bi_log->delete();
+			$intake->bulk_verification_status_id=$upload_bulk_student->id;
+			$intake->save();
+
+			return res_msg('Recent imported bulk student data removed successfully!.');
 
 		}
 
