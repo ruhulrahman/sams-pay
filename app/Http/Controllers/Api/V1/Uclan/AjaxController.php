@@ -41,6 +41,31 @@ class AjaxController extends Controller{
 				'bi_log'=>$bi_log,
 			]);
 
+		}elseif($name=="get_bulk_agent_student_list"){
+			
+			/*Pagination insilization code*/
+			$per_page = $default_per_page;
+			$current_page = 1;
+
+			if(request()->query('page')) $current_page=(int) request()->query('page');
+
+			if($current_page > 1) $skip=$per_page*($current_page-1);
+			else $skip=0;
+			/*End of Pagination insilization code*/
+
+			//$agentStudentList = model('AgentStudentList')::find($req->list_id);
+
+			$qb=model('BulkAgentStudent')::with(
+				'intake', 'university', 'course_level', 'added_by'
+			)->where([
+				'bulk_intake_id'=>$req->intake_id
+			])->orderBy('id', 'DESC');
+			
+			$list_count=(clone $qb)->count();
+			$list = $qb->skip($skip)->take($per_page)->get();
+
+			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -633,10 +658,15 @@ class AjaxController extends Controller{
 				'id', 'intake_month'
 			)->get();
 
-			$bulk_import=new \App\Imports\UniStudentBulkImport($intakes, $agents,	[
+			$course_levels=model('CourseLevel')::select(
+				'id', 'name'
+			)->get();
+
+			$bulk_import=new \App\Imports\UclanStudentBulkImport($intakes, $agents,	[
 				'intake'=>$intake,
 				'user'=>$auth_user,
-				'bi_log'=>$bi_log
+				'bi_log'=>$bi_log,
+				'course_levels'=>$course_levels
 			]);
 
 			$import_result=$bulk_import->queue($req->file);

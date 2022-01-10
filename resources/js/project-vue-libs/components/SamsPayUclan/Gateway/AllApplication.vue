@@ -50,7 +50,7 @@
                   <td class="intake" @click="gotoIntakeWiseAgentListPage(item)">
                     <h4>
                       <span
-                        class="badge badge-pill badge-info"
+                        class="badge badge-pill badge-light-primary"
                         v-html="item.intake_name"
                       ></span>
                     </h4>
@@ -157,6 +157,7 @@
                         item.intake_status.color
                       "
                       v-html="item.intake_status.name"
+                      v-tooltip="'Intake status is '+item.intake_status.name"
                     ></span>
                   </td>
                   <!-- <td>
@@ -173,7 +174,7 @@
                           cn(item, 'verification_status.code', null) &&
                           item.verification_status.code == 'upload_bulk_student'
                         "
-                        class="badge badge-info mr-1"
+                        class="badge badge-light-info mr-1"
                         v-on:click="goto_bulk_import(item)"
                       >
                         <upload-icon
@@ -206,7 +207,7 @@
                             item.verification_status.code ==
                               'uploaded_bulk_student'
                           "
-                          class="badge badge-warning mr-1"
+                          class="badge badge-light-warning mr-1"
                         >
                           <user-check-icon
                             size="1.5x"
@@ -230,7 +231,7 @@
                         class="badge badge-pill badge-light-success"
                         v-tooltip="dDate(item.verified_at.created_at)"
                       >
-                        <i class="fa fa-list mr-25 text-success"></i>
+                        <i class="fa fa-check mr-25 text-success"></i>
                         Completed
                       </span>
                     </router-link>

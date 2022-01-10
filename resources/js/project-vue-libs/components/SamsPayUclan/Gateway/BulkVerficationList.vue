@@ -1,8 +1,32 @@
 <template>
   <section class="agency-list">
     <main-layout>
+
+      <div class="content-header row">
+        <div class="content-header-left col-md-9 col-12 mb-2">
+          <div class="row breadcrumbs-top">
+            <div class="col-12">
+              <h2 class="content-header-title float-left mb-0">Gateway</h2>
+              <div class="breadcrumb-wrapper">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <router-link to="/">Dashboard</router-link>
+                  </li>
+                  <li class="breadcrumb-item">
+                    <router-link to="/gateway/all-application">All Lists</router-link>                    
+                  </li>
+                  <li class="breadcrumb-item active">
+                    Bulk Verification List
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="card wait_me_list_data">
-        <div class="card-header d-block">
+        <div class="card-header d-block p-1">
           <div class="row">
             <div class="col-6 col-md-6">
               <h3>
@@ -16,21 +40,44 @@
                 intake
               </h3>
             </div>
+            <div class="col text-right">
+              <button class="btn btn-light" v-on:click="toggle_actions()">
+                Actions
+                <i v-if="flag.show_actions" class="fa fa-chevron-up" aria-hidden="true"></i>
+                <i v-else class="fa fa-chevron-down" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
         </div>
         <div class="card-body p-0">
+
+          <div v-if="flag.show_actions" class="form-row m-1">
+            <div class="col-6"></div>
+            <div class="col-md-2">
+              <button class="btn btn-sm btn-danger btn-block">Remove All</button>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-sm btn-warning btn-block">Remove and Re-Upload</button>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-sm btn-success btn-block">Verify All</button>
+            </div>
+          </div>
+
           <div class="table-responsive">
             <table class="table table-hover">
               <thead>
                 <tr>
                   <th width="75px">#</th>
-                  <th>Agent Ref.</th>
-                  <th>Student Name</th>
+                  <th>Banner Code</th>
+                  <th>Student</th>
                   <th>Intake</th>
-                  <th>University</th>
+                  <!-- <th>University</th> -->
                   <th>University Ref.</th>
-                  <th>Start Date</th>
-                  <th>Added By</th>
+                  <!-- <th>Start Date</th>
+                  <th>Added By</th> -->
+                  <th>Course Level</th>
+                  <th>Course Name</th>
                   <th>Verified At</th>
                 </tr>
               </thead>
@@ -39,13 +86,24 @@
                   <td v-html="index + pagination.slOffset"></td>
                   <td v-html="item.agent_ref_no"></td>
                   <td v-html="item.first_name + ' ' + item.last_name"></td>
-                  <td v-html="item.intake.name">
-                    <!-- <span  @click="gotoIntakeWiseAgentListPage(item)" class="badge badge-pill badge-light-primary" v-html="item.intake_name"></span> -->
+                  <td>
+                    <span v-html="item.intake.name"></span>
+                    <i v-if="item.intake_id && item.intake_id!=intake.id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Mismatched Intake'"></i>
                   </td>
-                  <td v-html="item.university.name"></td>
+                  <!-- <td v-html="item.university.name"></td> -->
                   <td v-html="item.uni_ref_no"></td>
-                  <td v-html="dDate(item.start_date)"></td>
-                  <td v-html="item.added_by.name"></td>
+                  <!-- <td v-html="dDate(item.start_date)"></td> -->
+                  <!-- <td v-html="item.added_by.name"></td> -->
+                  <td class="course_level">
+
+                    <div v-if="cn(item.course_level, 'name', null)" class="text-left" v-html="item.course_level.name">
+                    </div>
+                    <div v-else class="text-center">
+                      <i class="fa fa-exclamation-triangle text-warning" v-tooltip="'Invalid Course Level'"></i>
+                    </div>                   
+                    
+                  </td>
+                  <td class="course_name" v-html="item.subject"></td>
                   <td>
                     <button
                       v-if="item.verified_at == null"
@@ -117,7 +175,7 @@ export default {
       agencyList: [],
       listData: null,
       flag: {
-        show_agent_form: false,
+        show_actions: false,
       },
       form: {
         uni_course_level: {
@@ -167,7 +225,7 @@ export default {
 
         ref.wait_me(".wait_me_list_data");
         var res = await jq.get(
-          ref.url("api/v1/university/ajax/get_bulk_agent_student_list"),
+          ref.url("api/v1/uclan/ajax/get_bulk_agent_student_list"),
           params
         );
         this.listData = res.data;
@@ -228,6 +286,9 @@ export default {
         ref.alert(ref.err_msg(err), "error");
       }
     },
+    toggle_actions: function(){
+      this.flag.show_actions=!this.flag.show_actions;
+    }
   },
   computed: {
     store_countries: function () {
