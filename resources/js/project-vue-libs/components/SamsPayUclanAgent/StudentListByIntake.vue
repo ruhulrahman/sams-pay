@@ -557,7 +557,7 @@ export default{
             try {
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { intake_id: this.search.intake_id })
-                var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student'), params);
+                var res = await jq.post(ref.url('api/v1/agent/ajax/submit_agent_all_student_uclan_agent'), params);
                 this.$router.push('/submit-to-university')
                 // this.getListData()
                 // this.checkStudentListSubmitted()

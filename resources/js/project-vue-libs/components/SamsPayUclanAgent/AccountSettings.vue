@@ -390,7 +390,7 @@ export default {
             var jq=ref.jq();
             try{
                 ref.wait_me('.wait_me_loader');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_contact_data'), ref.form.general);
+                var res = await jq.post(ref.url('api/v1/agent/ajax/update_agency_contact_data_uclan_agent'), ref.form.general);
                 ref.alert(res.msg);
                 // this.get_agent_data();
                 // ref.onChangeTab('social');

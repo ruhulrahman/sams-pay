@@ -140,7 +140,7 @@ export default{
             var jq=ref.jq();
             try{
                 ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/agent/ajax/reset_user_password'), ref.form.user);
+                var res = await jq.post(ref.url('api/v1/agent/ajax/reset_user_password_uclan_agent'), ref.form.user);
                 localStorage.removeItem('agent_api_token')
                 this.$router.push('/dashboard')
                 ref.alert(res.msg);

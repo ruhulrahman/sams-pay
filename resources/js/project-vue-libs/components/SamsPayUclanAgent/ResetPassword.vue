@@ -131,7 +131,7 @@ export default {
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/agent/auth/set_new_password');
+            var url=ref.url('api/v1/agent/auth/set_new_password_uclan_agent');
             ref.wait_me('.forgot-password-form');
             ref.form.new_password.password_reset_token = this.$route.params.password_reset_token
             var form_data=ref.form.new_password;

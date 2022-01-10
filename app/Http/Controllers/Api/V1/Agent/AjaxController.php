@@ -2194,6 +2194,93 @@ class AjaxController extends Controller
 
 			return res_msg('Agent all student submitted successfully!', 201);
 
+		} else if ($name == "submit_agent_all_student_uclan_agent") {
+
+			$agentStudentCurrentStatus = model('Status')::where('code', 'as_submission_pending')->first();
+			$agentStudentSubmissionStatus = model('Status')::where('code', 'as_submission_submitted')->first();
+
+			$intake=model('UniversityIntake')::find($req->intake_id);
+
+			if(empty($intake)){
+				return res_msg('Found not intake against given request.', 422);
+			}
+
+			DB::beginTransaction();
+
+			try {
+
+				$as_list=model('AgentStudentList')::firstOrCreate([
+					'intake_id'=> $req->intake_id,
+					'agent_company_id'=> $auth_user->institute_id,
+				], [
+					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $req->intake_id),
+					'added_by'=>$auth_user->id,
+					'created_at'=>now()->toDateString()
+				]);
+
+				$as_list->submitted_at = $carbon->now();
+				$as_list->agent_submitted = 1;
+				$as_list->save();
+
+				DB::table('agent_students')->where([
+					'agent_company_id' => $agent_company->id,
+					'intake_id' => $req->intake_id,
+					'submission_status_id' => $agentStudentCurrentStatus->id,
+				])->WhereNotNull('added_to_intake_at')
+				->whereNotNull('intake_id')
+				->update([
+					'submission_status_id' => $agentStudentSubmissionStatus->id,
+					'added_by' => $auth_user->id,
+					'updated_at' => $carbon->now(),
+					'list_id'=>$as_list->id
+				]);
+
+				DB::commit();
+				// all good
+			}catch(\Exception $ex){
+				DB::rollback();
+				return res_msg($ex->getMessage(), 403);
+			}
+
+			try{
+
+				$uni_users=model('User')::where([
+					'active'=>1,
+					'user_type'=>'university',
+					'institute_id'=>$intake->uni_id
+				])->get();
+
+				\Notification::send(
+					$uni_users,
+					new \App\Notifications\AgentIntakeStudentSubmitted(
+						$as_list, $auth_user->name
+					)
+				);
+
+				$mail_view=new \App\Mail\Agent\StudentSubmissionNotificationToAgent($as_list);		
+				$mail_body=$mail_view->render();
+
+				$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($uniAgentCompany->university, $mail_view->subject);
+
+					$mail->setBody(
+						$mail_body
+					)->setRecipient(
+						$mail_view->agent->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+
+			}catch(\Exception $ex){
+				return res_msg($ex->getMessage(), 403);
+			}
+
+			return res_msg('Agent all student submitted successfully!', 201);
+
 		} else if ($name == "update_agent_student_info") {
 
 			$validator = Validator::make($req->all(), [
@@ -2276,6 +2363,90 @@ class AjaxController extends Controller
 
 	
 			postmark_tsn_email($mail_from, $req->admin_email, $subject, $html_body);
+
+			act_log([
+				'code'=>'agent_company_signup_completion',
+				'model'=>$agent_company,
+				'action'=>'Update',
+				'subject'=> "{$agent_company->name} sign up process completed successfully",
+				'user'=>$auth_user,
+			]);
+
+			act_log([
+				'code'=>'agent_company_welcome_notification',
+				'model'=>$agent_company,
+				'action'=>'Update',
+				'subject'=> "A welcome email has been sent to {$agent_company->name}",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('You have successfully setup your account. Now enjoy the journey!');
+
+		} else if ($name == "update_agency_contact_data_uclan_agent") {
+			
+			$validator = Validator::make($req->all(), [
+				'company_name' => 'required',
+				'admin_email' => 'required|email',
+				'primary_phone' => 'required|min:11|numeric',
+				'agent_mobile_country_id' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agent_company = model('AgentCompany')::find($req->id);
+
+			$agent_active_status=get_status('uni_agent_status_approved');
+
+			$agent_company->update([
+				'name' => $req->company_name,
+				'email' => $req->admin_email,
+				'uni_status_id'=>$agent_active_status->id,
+				'agent_mobile_country_id' => $req->agent_mobile_country_id,
+				'agent_mobile' => $req->primary_phone,
+				'contact_person' => $req->contact_person,
+				'contact_email' => $req->contact_email,
+				'contact_number_country_id' => $req->contact_number_country_id,
+				'contact_number' => $req->contact_number,
+				'contact_person_designation' => $req->contact_person_designation,
+				'signup_setup_completed' => 1,
+				'updated_at' => $carbon->now()
+			]);		
+
+
+			// $uni=model('University')::first();
+			$uni=$agent_company->agent_universities->first();
+			if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+			$mail_view=new \App\Mail\Agent\WelcomeEmail($uni);
+	
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject="Welcome to UCLan";
+	
+			
+			$html_body=$mail_view->with([
+				'to_email'=>$req->admin_email
+			])->render();
+
+	
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+            try{
+
+                $mail=new \App\Helpers\SendMailViaDbConfig($uniAgentCompany->university, $subject);
+
+                $mail->setBody(
+                    $html_body
+                )->setRecipient(
+                    $req->admin_email
+                )->send();
+
+            }catch(\Exception $ex){					
+                return res_msg($ex->getMessage(), 403);					
+            }
 
 			act_log([
 				'code'=>'agent_company_signup_completion',
@@ -2463,6 +2634,60 @@ class AjaxController extends Controller
             ])->render();
 
             postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
+
+			return res_msg('Password has been changed successfully!');
+		} elseif($name=="reset_user_password_uclan_agent"){
+
+			$validator = Validator::make($req->all(), [
+				'old_password'=>'required',
+				'password'=>'required|string|min:8|max:30|required_with:confirm_password|same:confirm_password',
+				'confirm_password'=>'required|string|min:8|max:30',
+			]);
+
+			if($validator->fails()){
+            
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			if (!\Hash::check($req->old_password, $auth_user->password)) {
+				return res_msg('Old password not match', 403);
+			}
+
+			$user = model('User')::find($auth_user->id);
+
+			$user->password = Hash::make($req->password);
+			$user->update();
+			
+            $uni=$agent_company->agent_universities->first();
+            if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+
+            $mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($uni, $user);
+    
+            $mail_from='newsletter@samsglobal.co.uk';
+            $subject="Your password has been changed";
+
+            $html_body=$mail_view->with([
+                'time'=>now()->toDateTimeString()
+            ])->render();
+
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $user->institute_id)->first();
+            try{
+
+                $mail=new \App\Helpers\SendMailViaDbConfig($uniAgentCompany->university, $subject);
+
+                $mail->setBody(
+                    $html_body
+                )->setRecipient(
+                    $user->email
+                )->send();
+
+            }catch(\Exception $ex){					
+                return res_msg($ex->getMessage(), 403);					
+            }
 
 			return res_msg('Password has been changed successfully!');
 		} else if($name=="save_student_list_comment"){

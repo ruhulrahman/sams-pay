@@ -567,7 +567,7 @@ export default {
       try {
         ref.wait_me(".wait_me_loader");
         var res = await jq.post(
-          ref.url("api/v1/agent/ajax/update_agency_contact_data"),
+          ref.url("api/v1/agent/ajax/update_agency_contact_data_uclan_agent"),
           ref.form.general
         );
         ref.alert(res.msg);

@@ -71,7 +71,7 @@ export default {
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/agent/auth/send_reset_link');
+            var url=ref.url('api/v1/agent/auth/send_reset_link_uclan_agent');
             ref.wait_me('.forgot-password-form');
 
             var form_data=ref.form.forgot_password;
