@@ -398,6 +398,14 @@ export default{
                         expand:false,
                         children: null,
                         permission: 'invoices',
+                    },{
+                        id:'email_marketing',
+                        label:'Email Marketing',
+                        icon:'mail',
+                        expand:false,
+                        children: null,
+                        url:'/settings/marketing-suite-list',
+                        permission: 'marketing_suite'
                     }/* ,{
                         id:'communication',
                         label:'Communication',
@@ -405,7 +413,7 @@ export default{
                         url:null,
                         expand:false,
                         children: null
-                    } */,{
+                    },{
                         id:'email',
                         label:'Email',
                         icon:'mail',
@@ -413,14 +421,6 @@ export default{
                         expand:false,
                         permission: 'email_settings',
                         children:[
-                            // {
-                            //     id:'email_configs',
-                            //     label:'Configurations',
-                            //     icon_type: 'fontawesome',
-                            //     icon:'fa fa-cogs',
-                            //     url:'/settings/email-settings',
-                            //     permission: 'email_settings',
-                            // },
                             {
                                 id:'email_configs',
                                 label:'Configurations',
@@ -446,7 +446,7 @@ export default{
                                 permission: 'marketing_suite',
                             }
                         ]
-                    },{
+                    } */,{
                         id:'settings',
                         label:'Settings',
                         icon:'settings',
@@ -507,6 +507,21 @@ export default{
                                 icon:'percent',
                                 url:'/settings/commissions',
                                 permission: 'commission_structure',
+                            },{
+                                id:'email_configs',
+                                label:'Email Configurations',
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-cogs',
+                                url:'/settings/email-configuration',
+                                permission: 'email_configuration',
+                            },
+                            {
+                                id:'email_templates',
+                                label:'Email Templates',
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-th-large',
+                                url:'/settings/email-template-list',
+                                permission: 'email_templates_list',
                             },
                             {
                                 id:'region_list',
