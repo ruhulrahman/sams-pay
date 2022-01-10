@@ -105,7 +105,7 @@ else{
 
 	}
 
-	function no_img($url='static/img/no_img_v2.png'){
+	function no_img($url='static/img/no_img-1.jpg'){
 		return asset($url);
 	}
 

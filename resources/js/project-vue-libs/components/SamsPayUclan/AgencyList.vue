@@ -71,12 +71,12 @@
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3> Agent List</h3>
-                        <small @click="getStatusWiseListData('')" v-show="agencyListCount" class="cursor-pointer badge badge-pill badge-light-primary mr-50" v-html="'Total - ' + agencyListCount"></small>
+                        <small @click="getStatusWiseListData('')" v-tooltip="'Total Agents'" v-show="agencyListCount" class="cursor-pointer badge badge-pill badge-light-primary mr-50" v-html="'Total - ' + agencyListCount"></small>
 
                         <small @click="getStatusWiseListData('new')" v-tooltip="'Pending Registration'" v-show="agencyNewlySignedUpCount" class="cursor-pointer badge badge-pill badge-light-info mr-50" v-html="'Pending - ' + agencyNewlySignedUpCount"></small>
 
-                        <small @click="getStatusWiseListData('active')" v-show="agencySingUpListCount" class="cursor-pointer badge badge-pill badge-light-success mr-50" v-html="'Active - ' + agencySingUpListCount"></small>
-                        <small @click="getStatusWiseListData('inactive')" v-show="agencyInactiveListCount" class="cursor-pointer badge badge-pill badge-light-danger mr-50" v-html="'Inactive - ' + agencyInactiveListCount"></small>
+                        <small @click="getStatusWiseListData('active')" v-tooltip="'Active Agents'" v-show="agencySingUpListCount" class="cursor-pointer badge badge-pill badge-light-success mr-50" v-html="'Active - ' + agencySingUpListCount"></small>
+                        <small @click="getStatusWiseListData('inactive')" v-tooltip="'Supended & Terminated Agents'" v-show="agencyInactiveListCount" class="cursor-pointer badge badge-pill badge-light-danger mr-50" v-html="'Inactive - ' + agencyInactiveListCount"></small>
                         <!-- <small class="badge badge-pill badge-light-secondary" v-html="'Newly Joined - ' + agencyNewlySignedUpCount"></small> -->
                     </div>
                     <div class="col-6 text-right">
@@ -138,19 +138,19 @@
                                     </div>
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="edit_contact_person">Key Contact Person <span class="text-danger">*</span></label>
+                                            <label for="edit_contact_person">Key Contact Person's Name <span class="text-danger">*</span></label>
                                             <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="edit_contact_email">Key Contact Email <span class="text-danger">*</span></label>
+                                            <label for="edit_contact_email">Key Contact Person's Email <span class="text-danger">*</span></label>
                                             <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="edit_contact_number">Key Contact Number <span class="text-danger">*</span></label>
+                                            <label for="edit_contact_number">Key Contact Person's Number <span class="text-danger">*</span></label>
                                             <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                                         </div>
                                     </div>
@@ -1071,7 +1071,7 @@ export default{
 
             swalWithBootstrapButtons.fire({
                 title: 'Delete Agent!',
-                html: `Are you sure to do you want to delete agent <b>${item.name}</b>?`,
+                html: `Are you sure to delete the agent <b>${item.name}</b>?`,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',

@@ -24,7 +24,7 @@
 		</div>
 
         <div class="row match-height wait_me" style="margin-bottom:25px;">
-            <!-- Earnings Card -->
+            <!-- Agents Statistics Card -->
             <div class="col-lg-4 col-md-6 col-12">
                 <div class="card earnings-card">
                     <div class="card-body">
@@ -44,8 +44,9 @@
                     </div>
                 </div>
             </div>
-            <!--/ Earnings Card -->
-                <!-- Statistics Card -->
+            <!--/ Agents Statistics Card -->
+
+            <!-- Intake Period Card -->
             <div class="col-xl-8 col-md-6 col-12">
                 <div class="card card-statistics">
 					<div class="row mt-2" v-if="flag.show_filter">
@@ -72,7 +73,7 @@
                     </div>
                     <div class="card-body statistics-body">
                         <div class="row">
-                            <div class="col-xl-3 col-sm-6 col-12 mb-2 mb-xl-0">
+                            <div class="col-xl-4 col-sm-6 col-12 mb-2 mb-xl-0">
                                 <div class="media">
                                     <div class="avatar bg-light-primary mr-2">
                                         <div class="avatar-content">
@@ -85,7 +86,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xl-3 col-sm-6 col-12 mb-2 mb-xl-0">
+                            <!-- <div class="col-xl-3 col-sm-6 col-12 mb-2 mb-xl-0">
                                 <div class="media">
                                     <div class="avatar bg-light-info mr-2">
                                         <div class="avatar-content">
@@ -97,8 +98,8 @@
                                         <p class="card-text font-small-3 mb-0">Agents Due to Submit</p>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-xl-3 col-sm-6 col-12 mb-2 mb-sm-0">
+                            </div> -->
+                            <div class="col-xl-4 col-sm-6 col-12 mb-2 mb-sm-0">
                                 <div class="media">
                                     <div class="avatar bg-light-danger mr-2">
                                         <div class="avatar-content">
@@ -111,7 +112,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xl-3 col-sm-6 col-12">
+                            <div class="col-xl-4 col-sm-6 col-12">
                                 <div class="media">
                                     <div class="avatar bg-light-success mr-2">
                                         <div class="avatar-content">
@@ -120,7 +121,7 @@
                                     </div>
                                     <div class="media-body my-auto">
                                         <!-- <h4 class="font-weight-bolder mb-0">${{ submission_statistics.projected_commission }}</h4> -->
-                                        <h4 class="font-weight-bolder mb-0">$ {{ integer(autoVerifyData.projected_commission) }}</h4>
+                                        <h4 class="font-weight-bolder mb-0">£ {{ integer(autoVerifyData.projected_commission) }}</h4>
                                         <p class="card-text font-small-3 mb-0">Projected Commission</p>
                                     </div>
                                 </div>
@@ -129,7 +130,126 @@
                     </div>
                 </div>
             </div>
-            <!--/ Statistics Card -->
+            <!--/ Intake Period Card -->
+        </div>
+
+        <div class="row match-height wait_me" style="margin-bottom:25px;">
+
+            <!-- Io, FO, Cl, WI Card -->
+            <div class="col-xl-12 col-md-12 col-12">
+                <div class="card card-statistics">
+					<!-- <div class="card-header">
+						<div>
+							<h4 class="card-title">Students' Statistics</h4>
+							<p class="card-text font-small-2" v-if="intakeItem" v-html="intakeItem.name"></p>
+						</div>
+					</div> -->
+                    <div class="card-body statistics-body">
+						<div class="row">
+							<div class="col-12">
+								<h4 class="card-title p-0">Students' Statistics <br/><span class="font-small-2" v-if="intakeItem" v-html="intakeItem.name"></span></h4>
+							</div>
+						</div>
+                        <div class="row">
+                            <div class="col-xl-2 col-sm-6 col-12 mb-2 mb-xl-0">
+                                <div class="media">
+                                    <div class="avatar bg-light-secodary mr-2">
+                                        <div class="avatar-content" v-tooltip="'Working on International Office'">
+                                            <!-- <i data-feather="inbox" class="avatar-icon"></i> -->
+											<b class="text-dark font-size-15">IO</b>
+                                        </div>
+                                    </div>
+                                    <div class="media-body my-auto">
+                                        <h4 class="font-weight-bolder mb-0" v-html="integer(agentStudentList.total_io_students)"></h4>
+                                        <!-- <h4 class="font-weight-bolder mb-0" v-html="'9,999'"></h4> -->
+                                        <!-- <h4 class="font-weight-bolder mb-0" v-html="agentStudentList.total_io_status +' Lists ' +agentStudentList.total_io_students +' Students'"></h4> -->
+                                        <!-- <p class="card-text font-small-3 mb-0">Total <span class="font-weight-bolder" v-tooltip="'Working on International Office'">{{ agentStudentList.total_io_students }} IO</span> Students</p> -->
+                                        <!-- <p class="card-text font-small-3 mb-0">Total <span class="font-weight-bolder" v-tooltip="'Working on International Office'">{{ agentStudentList.total_io_status }}</span></p> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-sm-6 col-12 mb-2 mb-xl-0">
+                                <div class="media">
+                                    <div class="avatar bg-light-warning mr-2">
+                                        <div class="avatar-content" v-tooltip="'Working on Finance Office'">
+                                            <!-- <i data-feather="clock" class="avatar-icon"></i> -->
+											<b class="font-size-15">FO</b>
+                                        </div>
+                                    </div>
+                                    <div class="media-body my-auto">
+                                        <h4 class="font-weight-bolder mb-0" v-html="integer(agentStudentList.total_fo_students)"></h4>
+                                        <!-- <h4 class="font-weight-bolder mb-0" v-html="agentStudentList.total_fo_status"></h4> -->
+                                        <!-- <p class="card-text font-small-3 mb-0">Total <span class="font-weight-bolder" v-tooltip="'Working on Finance Office'">{{ agentStudentList.total_fo_students }} FO</span> Students</p> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-sm-6 col-12  mb-2 mb-xl-0">
+                                <div class="media">
+                                    <div class="avatar bg-light-success mr-2">
+                                        <div class="avatar-content" v-tooltip="'Preparing Confirmed List'">
+                                            <!-- <i data-feather="users" class="avatar-icon"></i> -->
+											<b class="font-size-15">CL</b>
+                                        </div>
+                                    </div>
+                                    <div class="media-body my-auto">
+                                        <h4 class="font-weight-bolder mb-0" v-html="integer(agentStudentList.total_cl_students)"></h4>
+                                        <!-- <h4 class="font-weight-bolder mb-0" v-html="agentStudentList.total_cl_status"></h4> -->
+                                        <!-- <p class="card-text font-small-3 mb-0">Total <span class="font-weight-bolder" v-tooltip="'Preparing Confirmed List'">{{ agentStudentList.total_cl_students }} CL</span> Students</p> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-sm-6 col-12  mb-2 mb-xl-0">
+                                <div class="media">
+                                    <div class="avatar bg-light-success mr-2">
+                                        <div class="avatar-content" v-tooltip="'Waiting for Invoice'">
+                                            <!-- <i data-feather="thermometer" class="avatar-icon"></i> -->
+											<b class="font-size-15">WI</b>
+                                        </div>
+                                    </div>
+                                    <div class="media-body my-auto">
+                                        <h4 class="font-weight-bolder mb-0" v-html="integer(agentStudentList.total_in_students)"></h4>
+                                        <!-- <h4 class="font-weight-bolder mb-0" v-html="agentStudentList.total_in_status"></h4> -->
+                                        <!-- <p class="card-text font-small-3 mb-0">Total <span class="font-weight-bolder" v-tooltip="'Waiting for Invoice'">{{ agentStudentList.total_in_students }} WI</span> Students</p> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-sm-6 col-12  mb-2 mb-xl-0">
+                                <div class="media">
+                                    <div class="avatar bg-light-danger mr-2">
+                                        <div class="avatar-content" v-tooltip="'Invoice Received'">
+                                            <!-- <i data-feather="thermometer" class="avatar-icon"></i> -->
+											<b class="font-size-15">IR</b>
+                                        </div>
+                                    </div>
+                                    <div class="media-body my-auto">
+                                        <h4 class="font-weight-bolder mb-0" v-html="integer(agentStudentList.total_ir_students)"></h4>
+                                        <!-- <h4 class="font-weight-bolder mb-0" v-html="agentStudentList.total_ir_status"></h4> -->
+                                        <!-- <p class="card-text font-small-3 mb-0">Total <span class="font-weight-bolder" v-tooltip="'Invoice Received'">{{ agentStudentList.total_ir_students }} IR</span> Students</p> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-sm-6 col-12 mb-2 mb-xl-0">
+                                <div class="media">
+                                    <div class="avatar bg-light-blue mr-2">
+                                        <div class="avatar-content" v-tooltip="'Invoice Paid'">
+                                            <!-- <i data-feather="thermometer" class="avatar-icon"></i> -->
+											<b class="font-size-15">IP</b>
+                                        </div>
+                                    </div>
+                                    <div class="media-body my-auto">
+                                        <h4 class="font-weight-bolder mb-0" v-html="integer(agentStudentList.total_ip_students)"></h4>
+                                        <!-- <h4 class="font-weight-bolder mb-0" v-html="agentStudentList.total_ip_status"></h4> -->
+                                        <!-- <p class="card-text font-small-3 mb-0">Total <span class="font-weight-bolder" v-tooltip="'Invoice Paid'">{{ agentStudentList.total_ip_students }} IP</span> Students</p> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/ Io, FO, Cl, WI Card -->
         </div>
 
         <div class="row match-height wait_me">
@@ -139,7 +259,7 @@
                 <div class="card-header">
                     <div>
                         <h4 class="card-title">Gateway Statistics</h4>
-                        <p class="card-text font-small-2" v-if="intakeItem" v-html="intakeItem.name"></p>
+                        <p class="card-text font-small-2 font-weight-bold" v-if="intakeItem" v-html="intakeItem.name"></p>
                     </div>
 										<!-- <b-dropdown  variant="link" toggle-class="text-decoration-none" no-caret size="sm">
 											<template #button-content>
@@ -212,7 +332,10 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h4 class="card-title">Auto Verify</h4>
+					<div>
+						<h4 class="card-title">Auto Verify</h4>
+						<p class="card-text font-small-2 font-weight-bold" v-if="intakeItem" v-html="intakeItem.name"></p>
+					</div>
                     <i data-feather="help-circle" class="font-medium-3 text-muted cursor-pointer"></i>
                 </div>
                 <div class="card-body p-0">
@@ -236,7 +359,10 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h4 class="card-title">Conversion</h4>
+					<div>
+						<h4 class="card-title">Conversion</h4>
+						<p class="card-text font-small-2 font-weight-bold" v-if="intakeItem" v-html="intakeItem.name"></p>
+					</div>
                     <i data-feather="help-circle" class="font-medium-3 text-muted cursor-pointer"></i>
                 </div>
                 <div class="card-body p-0">
@@ -304,6 +430,7 @@ export default{
 				students_submitted: 0,
 				projected_commission: 0
 			},
+			agentStudentList:{},
 			agent_statistics:{
 				options:{
 					toolbar: {
@@ -578,6 +705,7 @@ export default{
 				ref.info.newly_signed_agents=res.data.newly_signed_agents;
 				ref.agent_statistics.series=res.data.agent_statistics_series;
 				ref.submission_statistics=res.data.submission_statistics;
+				ref.agentStudentList=res.data.agentStudentList;
 			}catch(error){
 				console.log(error);
 			}

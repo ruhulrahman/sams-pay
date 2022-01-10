@@ -122,13 +122,13 @@
                                 <th class="px-1">
                                     <span v-tooltip="'Account Manager'">AM</span>
                                 </th>
-                                <th>List Ref</th>
+                                <th><span v-tooltip="'List Reference ID'">List Ref</span></th>
                                 <th>Business Name &#38; Banner CODE</th>
                                 <!-- <th>Total Students</th> -->
                                 <th class="px-1">Students</th>
                                 <!-- <th class="text-center">Auto Verified</th> -->
                                 <!-- <th>Dispute</th> -->
-                                <th class="text-right">Projected Comm</th>
+                                <th class="text-right"><span v-tooltip="'Projected Commission'">Projected Comm</span></th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
                                 <th class="text-center">
                                     Actions

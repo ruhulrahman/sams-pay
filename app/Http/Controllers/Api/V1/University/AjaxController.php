@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
 use phpDocumentor\Reflection\Types\Null_;
 use Illuminate\Support\Facades\Notification;
+use stdClass;
 
 use function PHPUnit\Framework\isEmpty;
 
@@ -2585,6 +2586,32 @@ class AjaxController extends Controller{
 			$agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
 			// $agent_due_to_submit = (clone $asl_qb)->where('agent_submitted', 0)->count();
 
+			$agentStudentList = new \stdClass;
+			$agentStudentList->total_list_data = (clone $asl_qb)->count();
+	        $agentStudentList->total_io_status = (clone $asl_qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $agentStudentList->total_fo_status = (clone $asl_qb)->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $agentStudentList->total_cl_status = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
+	        $agentStudentList->total_in_status = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNotNull('cl_status')->count();
+	        $agentStudentList->total_ir_status = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->count();
+	        $agentStudentList->total_ip_status = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->count();
+	        $agentStudentList->total_pd_status = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status')->count();
+
+	        $io_agent_student_list_ids = (clone $asl_qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->pluck('id');
+	        $fo_agent_student_list_ids = (clone $asl_qb)->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->pluck('id');
+	        $cl_agent_student_list_ids = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->pluck('id');
+	        $in_agent_student_list_ids = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNotNull('cl_status')->pluck('id');
+	        $ir_agent_student_list_ids = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->pluck('id');
+	        $ip_agent_student_list_ids = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->pluck('id');
+	        $pd_agent_student_list_ids = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status')->pluck('id');
+
+			$agentStudentList->total_io_students = model('AgentStudent')::whereIn('list_id', $io_agent_student_list_ids)->count();
+			$agentStudentList->total_fo_students = model('AgentStudent')::whereIn('list_id', $fo_agent_student_list_ids)->where('io_status', get_status('student_io_status_completed')->id)->count();
+			$agentStudentList->total_cl_students = model('AgentStudent')::whereIn('list_id', $cl_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_in_students = model('AgentStudent')::whereIn('list_id', $in_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_ir_students = model('AgentStudent')::whereIn('list_id', $ir_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_ip_students = model('AgentStudent')::whereIn('list_id', $ip_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_pd_students = model('AgentStudent')::whereIn('list_id', $pd_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			
 			$agent_ids = model('UniAgentCompany')::where([
 				'uni_id' => $auth_uni->id
 			])->pluck('agent_company_id');
@@ -2622,7 +2649,8 @@ class AjaxController extends Controller{
 					'agent_due_to_submit'=>$agent_due_to_submit,
 					'students_submitted'=>$students_submitted,
 					'projected_commission'=>rand(100, 250)
-				]
+				],
+				'agentStudentList' => $agentStudentList
 			]);
 
 		} else if($name=="get_task_list_data_with_pagination"){

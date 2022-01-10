@@ -688,19 +688,19 @@
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_person">Key Contact Person <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_person">Key Contact Person's Name <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
                               </div>
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_email">Key Contact Email <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_email">Key Contact Person's Email <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_number">Key Contact Number <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_number">Key Contact Person's Number <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
