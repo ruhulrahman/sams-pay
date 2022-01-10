@@ -12,7 +12,8 @@
                             <div class="col-6" v-if="permission_check('agent_remarks_add')">
                                 <div class="form-group row">
                                     <div class="col-sm-12">
-                                        <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="agent_remarks.remarks" placeholder="Enter remarks"></vue-editor>
+                                        <!-- <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="agent_remarks.remarks" placeholder="Enter remarks"></vue-editor> -->
+                                        <textarea style="height: 258px" v-model="agent_remarks.remarks" placeholder="Enter remarks" class="form-control"></textarea>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 p-0">
@@ -48,14 +49,14 @@
 <script>
 
 import feather from 'feather-icons';
-import { VueEditor } from "vue2-editor";
+// import { VueEditor } from "vue2-editor";
 import { BTabs, BTab} from 'bootstrap-vue';
 
 export default{
     name: 'AgentRemarks',
     props: ['agent_company_id'],
     components:{
-        VueEditor,
+        // VueEditor,
         BTabs, BTab,
     },
     data:()=>{
