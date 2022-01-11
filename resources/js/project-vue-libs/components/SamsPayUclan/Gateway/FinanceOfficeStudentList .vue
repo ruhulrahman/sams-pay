@@ -150,7 +150,7 @@
                     <div class="col-md-7">
                         <div class="d-flex align-items-center float-right  mb-1">
                             <!-- <button type="button" class="mr-1 btn btn-outline-primary waves-effect"><i data-feather='upload' title=" Upload Payment Data"></i></button> -->
-                            <span class="mr-1 font-medium-2 hand" v-if="permission_check('communications')" v-tooltip="'Communicate with Agent'" v-on:click="open_list_requests(agentListInfo)">
+                            <span class="mr-1 font-medium-2 hand" v-if="permission_check('communications')" v-tooltip="'Communicate with the agent about the list'" v-on:click="open_list_requests(agentListInfo)">
                                 <!-- <span style="height: 18px; width: 18px;" data-feather="message-square"></span> -->
                                 <i class="fa fa-comment-o" style="font-size: 18px"></i>
                             </span>
@@ -324,7 +324,7 @@
                                     </div>
                                 </div> -->
                                 
-                                <i class="fa fa-comment-o hand mr-1" v-if="permission_check('communications')" v-tooltip="'Communication'" v-on:click="open_list_req_with_student(item)"></i>
+                                <i class="fa fa-comment-o hand mr-1" v-if="permission_check('communications')" v-tooltip="'Communicate with the agent about the student'" v-on:click="open_list_req_with_student(item)"></i>
                                 <!-- <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon> -->
                                 <i v-if="permission_check('student_edit')" class="fa fa-pencil hand mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
                                 <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>

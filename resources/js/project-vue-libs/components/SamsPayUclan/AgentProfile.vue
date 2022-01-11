@@ -365,7 +365,7 @@
                                                 <span v-for="map in agentCompany.territory.maps.slice(0, 5)" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
                                                     <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
                                                 </span>
-                                                <h6 v-if="agentCompany.territory.maps.length > 5" class="align-self-center cursor-pointer ml-25"> +{{ (agentCompany.territory.maps.length - 5) }} </h6>
+                                                <h6 v-if="agentCompany.territory.maps.length > 5" class="align-self-center cursor-pointer ml-25" @click="showPrimaryMarketListModal(agentCompany)"> +{{ (agentCompany.territory.maps.length - 5) }} </h6>
                                             </div>
                                         </div>
                                       </td>
@@ -443,7 +443,7 @@
                                                   <span v-for="recMarket in agentCompany.recruitment_markets.slice(0, 5)" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
                                                       <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
                                                   </span>
-                                                  <h6 v-if="agentCompany.recruitment_markets.length > 5" class="align-self-center cursor-pointer ml-25"> +{{ (agentCompany.recruitment_markets.length - 5) }} </h6>
+                                                  <h6 v-if="agentCompany.recruitment_markets.length > 5" class="align-self-center cursor-pointer ml-25" @click="showRecruitmentTerritoryListModal(agentCompany)"> +{{ (agentCompany.recruitment_markets.length - 5) }} </h6>
                                               </div>
                                           </div>
                                       </td>
@@ -858,6 +858,40 @@
         </div>
     </div>
 
+      <b-modal ref="primary_market_list_modal">
+          <template #modal-title>
+              <span class="text-uclan">Primary Market Countries</span>
+          </template>
+          <div class="b-avatar-group" v-if="primaryMarketsModalList && primaryMarketsModalList.length">
+              <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                  <span v-for="map in primaryMarketsModalList" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                      <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
+                  </span>
+              </div>
+          </div>
+
+          <template #modal-footer>
+              <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
+          </template>
+      </b-modal>
+
+      <b-modal ref="recruitment_territory_list_modal">
+          <template #modal-title>
+              <span class="text-uclan">Recruitment Territory Countries</span>
+          </template>
+          <div class="b-avatar-group" v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
+              <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                  <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                      <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
+                  </span>
+              </div>
+          </div>
+
+          <template #modal-footer>
+              <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
+          </template>
+      </b-modal>
+
       <activity-log :log_data="agentActivitylog" ref="agent_activity_log_modal"></activity-log>
 
     </main-layout>
@@ -875,7 +909,7 @@ import SidebarForm from "../SidebarForm";
 import Treeselect from "@riophae/vue-treeselect";
 import AgentRemarks from "./Partials/AgentRemarks.vue";
 import ActivityLog from './Partials/ActivityLog.vue';
-import { BFormGroup, BFormRadioGroup, BFormCheckbox } from 'bootstrap-vue';
+import { BFormGroup, BFormRadioGroup, BFormCheckbox, BModal} from 'bootstrap-vue';
 import flatPickr from 'vue-flatpickr-component';
 import moment from 'moment';
 
@@ -890,6 +924,7 @@ export default {
     ActivityLog,
     BFormGroup, BFormRadioGroup, BFormCheckbox,
     flatPickr,
+    BModal
   },
   data: () => {
     return {
@@ -1010,10 +1045,20 @@ export default {
           },
         },
       },
-      comm_structure: []
+      comm_structure: [],
+      recruitmentMarketsModalList: [],
+      primaryMarketsModalList: [],
     };
   },
   methods: {
+    showPrimaryMarketListModal: function (agentCompany) {
+        this.primaryMarketsModalList = agentCompany.territory.maps
+        this.$refs.primary_market_list_modal.show()
+    },
+    showRecruitmentTerritoryListModal: function (item) {
+        this.recruitmentMarketsModalList = item.recruitment_markets
+        this.$refs.recruitment_territory_list_modal.show()
+    },
     toggle_modal_form: function () {
       this.flag.show_modal_form = !this.flag.show_modal_form;
     },
