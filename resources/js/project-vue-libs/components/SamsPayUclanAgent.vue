@@ -358,4 +358,10 @@ export default {
 .badge-purple {
     background-color: #7367F0;
 }
+.zoom {
+  transition: 400ms;
+}
+.zoom:hover {
+  transform: scale(1.5);
+}
 </style>

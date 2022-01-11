@@ -120,7 +120,7 @@
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="edit_name">Business Name <span class="text-danger">*</span></label>
+                                            <label for="edit_name"><b>Business Name</b> <span class="text-danger">*</span></label>
                                             <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
                                         </div>
                                     </div>
@@ -132,25 +132,25 @@
                                     </div> -->
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="country_id">Country</label>
+                                            <label for="country_id"><b>Country Registered Office</b> <span class="text-danger">*</span></label>
                                             <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="edit_contact_person">Key Contact Person's Name <span class="text-danger">*</span></label>
+                                            <label for="edit_contact_person"><b>Key Contact Person's Name</b> <span class="text-danger">*</span></label>
                                             <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="edit_contact_email">Key Contact Person's Email <span class="text-danger">*</span></label>
+                                            <label for="edit_contact_email"><b>Key Contact Person's Email</b> <span class="text-danger">*</span></label>
                                             <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="edit_contact_number">Key Contact Person's Number <span class="text-danger">*</span></label>
+                                            <label for="edit_contact_number"><b>Key Contact Person's Number</b> <span class="text-danger">*</span></label>
                                             <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                                         </div>
                                     </div>
@@ -173,13 +173,13 @@
                                     </div> -->
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="territory_id">Primary Terrritory For Commission</label>
+                                            <label for="territory_id"><b>Primary Terrritory For Commission</b></label>
                                             <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                                         </div>
                                     </div>
 
                                     <div class="col-12 form-group">
-                                        <label for="accoun_tmanager_id">Account Manager</label>
+                                        <label for="accoun_tmanager_id"><b>Account Manager</b></label>
                                         <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
                                     </div>
                                     <div class="col-12 form-group">
@@ -196,7 +196,7 @@
                                         </b-form-group> -->
 
                                         <!-- <label for="recruitment_market_type">Recruitment Market Type</label> -->
-                                        <b-form-group label="Recruitment Market Type">
+                                        <b-form-group label="Recruitment Territory Type" class="font-weight-bold">
                                             <b-form-radio-group
                                                 v-model="editItem.recruitment_market_type"
                                                 :options="recruitmentMarketTypeList"
@@ -208,14 +208,14 @@
 
                                     <div class="col-12" v-if="editItem.recruitment_market_type == 2">
                                         <div class="form-group">
-                                            <label for="territory_ids">Terrritory Markets</label>
+                                            <label for="territory_ids"><b>Terrritory Markets</b></label>
                                             <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Territory" id="territory_ids" autocomplete="off"/>
                                         </div>
                                     </div>
 
                                     <div class="col-12" v-if="editItem.recruitment_market_type == 1">
                                         <div class="form-group">
-                                            <label for="country_ids">Country Markets</label>
+                                            <label for="country_ids"><b>Country Markets</b></label>
                                             <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
                                         </div>
                                     </div>
@@ -223,10 +223,11 @@
                                     <div class="col-12 form-group" v-if="editItem.recruitment_market_type">
                                         <b-form-checkbox
                                             id="domicile"
+                                            class="font-weight-bold"
                                             v-model="editItem.domicile"
                                             name="domicile"
                                             >
-                                            Domicile
+                                            UK Domicile
                                             </b-form-checkbox>
                                     </div>
 
@@ -371,7 +372,7 @@
                                         </div> -->
                                         
                                         <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1">
+                                            <div class="avatar  mr-1" v-tooltip="item.country ? item.country.name : ''">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
@@ -414,13 +415,13 @@
                                             <span v-for="recMarket in item.recruitment_markets.slice(0, 2)" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
                                                 <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
                                             </span>
-                                            <h6 v-if="item.recruitment_markets.length > 2" class="align-self-center cursor-pointer" @click="showRecruitmentTerritoryListModal(item)"> +{{ (item.recruitment_markets.length - 2) }} </h6>
+                                            <h6 v-if="item.recruitment_markets.length > 2" class="align-self-center cursor-pointer zoom" @click="showRecruitmentTerritoryListModal(item)"> +{{ (item.recruitment_markets.length - 2) }} </h6>
                                         </div>
                                     </div>
                                 </td>
-                                <td class="text-center px-1">
+                                <td class="text-center px-1 zoom">
                                     <div v-if="item.agreement_expiry" @click="editAgreementData(item)">
-                                        <small>
+                                        <small class="zoom">
                                             {{ dDate(item.agreement_expiry) }}
                                             <!-- <i class="fa fa-calendar"></i> -->
                                         </small><br>
@@ -513,7 +514,7 @@
             </div>
         </div>
                                     
-        <b-modal ref="recruitment_territory_list_modal" class="text-center">
+        <!-- <b-modal ref="recruitment_territory_list_modal" class="text-center">
             <template #modal-title>
                 <span class="text-uclan">Recruitment Territory Countries</span>
             </template>
@@ -528,9 +529,33 @@
             <template #modal-footer>
                 <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
             </template>
+        </b-modal> -->
+                                    
+        <b-modal ref="recruitment_territory_list_modal" class="text-center">
+            <template #modal-title>
+                <span class="text-uclan">Recruitment Territory Countries</span>
+            </template>
+
+            <table class="table table-bordered table-sm">
+                <tr>
+                    <th colspan="2" class="text-center">Countries</th>
+                </tr>
+                    <tr v-for="(chunk, index) in recruitmentMarketsModalList" :key="index">
+                        <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
+                            <span class="b-avatar pull-up badge-secondary rounded-circle mr-1" style="width: 30px; height: 30px;">
+                                <span class="b-avatar-img"><img :src="chunkRow.country.flag_url" alt="avatar"></span>
+                            </span>
+                            <span v-html="chunkRow.country.name"></span>
+                        </td>
+                    </tr>
+            </table>
+
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
+            </template>
         </b-modal>
 
-        <b-modal ref="invitation_confirmation">
+        <!-- <b-modal ref="invitation_confirmation">
             <template #modal-title>
                 <span class="text-danger">Invitation email confirmation</span>
             </template>
@@ -550,7 +575,7 @@
                 <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.agent_status_confirmation.hide()">No</button>
                 <button type="button" class="btn btn-success waves-effect waves-float waves-light" v-on:click="update_agent_status()">Yes</button>
             </template>
-        </b-modal>
+        </b-modal> -->
 
 
         <activity-log :log_data="agentActivitylog" ref="agent_activity_log_modal"></activity-log>
@@ -709,7 +734,7 @@ export default{
     },
     methods:{
         showRecruitmentTerritoryListModal: function (item) {
-            this.recruitmentMarketsModalList = item.recruitment_markets
+            this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 2)
             this.$refs.recruitment_territory_list_modal.show()
         },
         send_email_action_button_show: function () {
@@ -909,7 +934,23 @@ export default{
                         // if (item.recruitment_market_type == 2) {
                         //     item.recruitment_market_country_ids = null
                         // }
+
+                        item.recruitment_markets.sort(function(a, b) {
+                            var nameA = a.country.name.toUpperCase(); // ignore upper and lowercase
+                            var nameB = b.country.name.toUpperCase(); // ignore upper and lowercase
+                            if (nameA < nameB) {
+                                return -1;
+                            }
+                            if (nameA > nameB) {
+                                return 1;
+                            }
+
+                            // names must be equal
+                            return 0;
+                        });
                     }
+
+
 
                     item.uni_status = Object.assign({}, item.uni_status, JSON.parse(item.uni_status.data))
                     return Object.assign({}, item)
@@ -1359,7 +1400,8 @@ export default{
             this.$refs.agent_activity_log_modal.show_modal()
 
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_activity_log'), item);
+                const params = { id: item.id }
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_activity_log'), params);
                 if (res.data.data.length) {
                     this.agentActivitylog = res.data.data
                 } else {
@@ -1451,7 +1493,7 @@ export default{
                 }
             });
 
-        }
+        },
     },
     created: async function(){
         this.setup_urls();

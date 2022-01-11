@@ -93,11 +93,11 @@ export default {
                 },
                 {
                     value: 2,
-                    text: 'Territory Wise',
+                    text: 'Territory',
                 },
                 {
                     value: 1,
-                    text: 'Country Wise',
+                    text: 'Country',
                 }
             ],
 		}
@@ -402,5 +402,17 @@ export default {
 				}
 			}
         },
+		chunk: function (arr, len) {
+
+			var chunks = [],
+				i = 0,
+				n = arr.length;
+			
+			while (i < n) {
+				chunks.push(arr.slice(i, i += len));
+			}
+			
+			return chunks;
+		}
 	} //End of method
 }

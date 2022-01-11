@@ -381,4 +381,10 @@ export default {
 .bg-light-orange {
     background: rgb(255 253 241);
 }
+.zoom {
+  transition: 400ms;
+}
+.zoom:hover {
+  transform: scale(1.5);
+}
 </style>
