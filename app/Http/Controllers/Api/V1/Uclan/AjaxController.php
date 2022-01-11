@@ -32,6 +32,14 @@ class AjaxController extends Controller{
 			$intake=model('UniversityIntake')::find($req->intake_id);
 			$bi_log=model('BatchImportLog')::find($req->import_log_id);
 
+			$total_imported=model('BulkAgentStudent')::where([
+				'import_log_id'=>$bi_log->id
+			])->count();
+
+			$related_agents=model('BulkAgentStudent')::where([
+				'import_log_id'=>$bi_log->id
+			])->select('agent_company_id')->groupBy('agent_company_id')->get();
+
 			if(empty($intake) && empty($ba_log)){
 				return res_msg('Unable to import this data please try again.', 403);
 			}
@@ -39,6 +47,8 @@ class AjaxController extends Controller{
 			return res_msg('Unable to import this data please try again.', 200, [
 				'intake'=>$intake,
 				'bi_log'=>$bi_log,
+				'total_imported'=>$total_imported,
+				'related_agents'=>$related_agents->count()
 			]);
 
 		}elseif($name=="get_bulk_agent_student_list"){
@@ -697,7 +707,7 @@ class AjaxController extends Controller{
 		}elseif($name=="remove_imported_bulk_student_data"){
 
 			$v=validate_ajax([
-				'bi_log_id'=>'required|exists:batch_import_logs,id',
+				'bi_log_id'=>'nullable|exists:batch_import_logs,id',
 				'intake_id'=>'required'
 			]);
 
@@ -721,12 +731,17 @@ class AjaxController extends Controller{
 				return res_msg('Sorry verified bulk student data can\'t be delete.', 403);
 			}
 
-			model('BulkAgentStudent')::where([
-				'bulk_intake_id'=>$intake->id,
-				'import_log_id'=>$bi_log->id
-			])->delete();
+			$qb=model('BulkAgentStudent')::where([
+				'bulk_intake_id'=>$intake->id
+			]);
 
-			$bi_log->delete();
+			if($bi_log){
+				$qb->where('import_log_id', $bi_log->id);
+				$bi_log->delete();
+			}
+
+			$qb->delete();
+			
 			$intake->bulk_verification_status_id=$upload_bulk_student->id;
 			$intake->save();
 

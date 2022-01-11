@@ -35,7 +35,7 @@
                         </small>
                       </h4>
                       <p class="card-text">
-                        1.<a :href="url('static/bulk_agent_student_upload_file_sample.xlsx')" download
+                        1.<a :href="url('static/bulk_agent_student_upload_file_sample_v2.xlsx')" download
                         >
                           Click here to download the sample excel file</a
                         >.

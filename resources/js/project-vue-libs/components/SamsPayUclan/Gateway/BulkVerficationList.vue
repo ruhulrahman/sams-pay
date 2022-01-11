@@ -52,15 +52,11 @@
         <div class="card-body p-0">
 
           <div v-if="flag.show_actions" class="form-row m-1">
-            <div class="col-6"></div>
-            <div class="col-md-2">
-              <button class="btn btn-sm btn-danger btn-block">Remove All</button>
-            </div>
-            <div class="col-md-2">
-              <button class="btn btn-sm btn-warning btn-block">Remove and Re-Upload</button>
-            </div>
-            <div class="col-md-2">
-              <button class="btn btn-sm btn-success btn-block">Verify All</button>
+            <div class="col"></div>
+            <div class="col text-right">
+              <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data()">Remove All</button>
+              <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button>
+              <button class="btn btn-sm btn-success">Verify All</button>
             </div>
           </div>
 
@@ -78,17 +74,24 @@
                   <th>Added By</th> -->
                   <th>Course Level</th>
                   <th>Course Name</th>
-                  <th>Verified At</th>
+                  <th>Verification status</th>
                 </tr>
               </thead>
               <tbody v-if="listData && listData.length > 0">
                 <tr v-for="(item, index) in listData" :key="index">
                   <td v-html="index + pagination.slOffset"></td>
-                  <td v-html="item.agent_ref_no"></td>
+                  <td>
+                    <span v-html="item.agent_ref_no"></span>
+                    <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
+                  </td>
                   <td v-html="item.first_name + ' ' + item.last_name"></td>
                   <td>
-                    <span v-html="item.intake.name"></span>
+
+                    <span v-if="item.intake" v-html="item.intake.name"></span>
+                    <i v-else class="fa fa-exclamation-triangle text-warning" v-tooltip="'Invalid Intake'"></i>
+
                     <i v-if="item.intake_id && item.intake_id!=intake.id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Mismatched Intake'"></i>
+
                   </td>
                   <!-- <td v-html="item.university.name"></td> -->
                   <td v-html="item.uni_ref_no"></td>
@@ -104,8 +107,8 @@
                     
                   </td>
                   <td class="course_name" v-html="item.subject"></td>
-                  <td>
-                    <button
+                  <td class="text-center">
+                    <!-- <button
                       v-if="item.verified_at == null"
                       class="btn btn-success"
                       @click="bulkAgentStudentVerify(item)"
@@ -116,7 +119,8 @@
                       v-else
                       class="badge badge-success"
                       v-html="'Vefified at : ' + dDate(item.verified_at)"
-                    ></small>
+                    ></small> -->
+                    <span class="badge badge-light-warning badge-pill">Pending</span>
                   </td>
                 </tr>
               </tbody>
@@ -156,6 +160,7 @@
 import MainLayout from "../MainLayout.vue";
 import feather from "feather-icons";
 import { BPagination } from "bootstrap-vue";
+import Swal from 'sweetalert2';
 
 export default {
   name: "BulkVerficationList",
@@ -288,6 +293,63 @@ export default {
     },
     toggle_actions: function(){
       this.flag.show_actions=!this.flag.show_actions;
+    },
+    remove_imported_data: async function(re_upload=false){
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-danger mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Confirmation!',
+				text: 'Do you want to remove this imported data.',
+				icon: 'question',
+				showCancelButton: true,
+				confirmButtonText: 'Remove'
+			});
+
+			if(isConfirmed){
+
+				var ref=this;
+				var jq=ref.jq();
+				var url=ref.url('api/v1/uclan/ajax/remove_imported_bulk_student_data');
+
+				var form_data={
+          intake_id: this.intake.id
+				};
+
+				try{
+					ref.wait_me('.uni-comm-configs');
+					var res=await jq.post(url, form_data);
+					ref.alert(res.msg);
+
+          if(re_upload) ref.goto_bulk_import();
+          else{
+            ref.$router.push({
+              name: 'AllApplication'
+            });
+          }
+
+				}catch(err){
+					ref.alert(ref.err_msg(err), 'error');
+				}finally{
+					ref.wait_me('.uni-comm-configs', 'hide');
+				}
+
+			}
+
+		},
+    goto_bulk_import:function(){
+
+      this.$router.push({
+        name: "BulkVerficationUpload",
+        params: { id: this.hash_id(this.intake.id) },
+      });
+
     }
   },
   computed: {
