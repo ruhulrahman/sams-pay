@@ -16,6 +16,10 @@ class RecruitmentMarket extends Model
         return $this->belongsTo(Country::class, 'country_id');
     }
     
+    public function territory (){
+        return $this->belongsTo(Country::class, 'territory_id');
+    }
+    
     public function agent_company (){
         return $this->belongsTo(AgentCompany::class, 'agent_company_id');
     }

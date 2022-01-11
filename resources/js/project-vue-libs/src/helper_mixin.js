@@ -92,6 +92,10 @@ export default {
                     text: 'Global',
                 },
                 {
+                    value: 2,
+                    text: 'Territory Wise',
+                },
+                {
                     value: 1,
                     text: 'Country Wise',
                 }

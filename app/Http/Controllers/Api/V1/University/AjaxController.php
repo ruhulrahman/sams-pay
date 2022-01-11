@@ -116,7 +116,8 @@ class AjaxController extends Controller{
 				'region',
 				'assigned_account_manager',
 				'territory',
-				'recruitment_markets'
+				'recruitment_markets.country',
+				'recruitment_markets.territory'
 			)->orderBy(
 	            'id', 'DESC'
 	        );
@@ -197,6 +198,7 @@ class AjaxController extends Controller{
 				$row->last_invitation = $row->email_invitaions()->where('university_id', $auth_uni->id)->latest()->first();
 				$country_code=NULL;
 				$row->recruitment_market_country_ids = model('RecruitmentMarket')::where('agent_company_id', $row->id)->pluck('country_id');
+				$row->recruitment_market_territory_ids = model('RecruitmentMarket')::where('agent_company_id', $row->id)->distinct()->pluck('territory_id');
 
 				if(cn($row, 'country.iso_3166_2', NULL)){
 					$country_code=$row->country->iso_3166_2;
@@ -2897,15 +2899,26 @@ class AjaxController extends Controller{
 				'agent_student_list_invoices.intake',
 				'territory.maps.region',
 				'territory.maps.country',
-				'recruitment_markets.country'
+				'recruitment_markets.country',
+				'recruitment_markets.territory'
 			)
 			->where('id', $req->id)
 			->first();
 
 			
 			$agentCompnay->recruitment_market_country_ids = model('RecruitmentMarket')::where('agent_company_id', $req->id)->pluck('country_id');
-			info($req->id);
-			info($agentCompnay->recruitment_market_country_ids);
+			$agentCompnay->recruitment_market_territory_ids = model('RecruitmentMarket')::where('agent_company_id', $req->id)->distinct()->pluck('territory_id');
+
+			if (!$agentCompnay->recruitment_markets) {
+				$agentCompnay->recruitment_market_country_ids = NULL;
+				$agentCompnay->recruitment_market_territory_ids = NULL;
+			}
+
+			if ($agentCompnay->recruitment_markets) {
+				if ($agentCompnay->recruitment_market_type == 1) {
+					$agentCompnay->recruitment_market_territory_ids = NULL;
+				}
+			}
 
 			if ($agentCompnay->territory) {
 				$agentCompnay->territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $agentCompnay->territory->maps->pluck('country_id'))->get()->unique('region_id');
@@ -5414,17 +5427,18 @@ class AjaxController extends Controller{
 			}
 
 			$domicile = '';
-
-			// if ($req->recruitment_market_type == 0) {
-			// 	$domicile = NULL;
-			// } 
+			$recruitment_market_type = '';
 			
-			if ($req->recruitment_market_type == 1) {
+			if ($req->recruitment_market_type == '1') {
+				$recruitment_market_type = 1;
 				$domicile = $req->domicile == 'true' ? 1 : 0;
-			} else {
+			} else if ($req->recruitment_market_type == '2') {
+				$recruitment_market_type = 2;
+				$domicile = $req->domicile == 'true' ? 1 : 0;
+			}  else {
+				$recruitment_market_type = 0;
 				$domicile = NULL;
 			}
-
 
 			$agentCompany = model('AgentCompany')::find($req->id);
 			$agentCompany->update([
@@ -5440,7 +5454,7 @@ class AjaxController extends Controller{
 				'contact_number' => $req->contact_number,
 				'agreement_renewable' => $req->agreement_renewable,
 				'account_manager_id'=>$req->account_manager_id,
-				'recruitment_market_type'=> $req->recruitment_market_type == '1' ? 1 : 0,
+				'recruitment_market_type'=> $recruitment_market_type,
 				'domicile'=> $domicile,
 				'updated_at' => $carbon->now()
 			]);
@@ -5457,6 +5471,25 @@ class AjaxController extends Controller{
 							'created_by' => $auth_user->id,
 							'created_at' => now(),
 						]);
+					}
+				}
+			}
+
+			if ($req->recruitment_market_type == '2') {
+				if ($req->recruitment_market_territory_ids) {
+					foreach($req->recruitment_market_territory_ids as $territory_id) {
+						$territoryMaps = model('TerritoryMap')::where('territory_id', $territory_id)->get();
+
+						foreach ($territoryMaps as $territoryMap) {
+							model('RecruitmentMarket')::create([
+								'uni_id' => $auth_uni->id,
+								'agent_company_id' => $agentCompany->id,
+								'territory_id' => $territory_id,
+								'country_id' => $territoryMap->country_id,
+								'created_by' => $auth_user->id,
+								'created_at' => now(),
+							]);
+						}
 					}
 				}
 			}
