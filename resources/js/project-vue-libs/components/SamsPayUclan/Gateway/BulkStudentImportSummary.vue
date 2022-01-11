@@ -42,29 +42,29 @@
                       Intake
                     </th>
                   </tr>
-                  <tr>
+                  <!-- <tr>
                     <td>
                       <h4>Total uploaded student</h4>                      
                     </td>
-                    <th class="text-right">100</th>
-                  </tr>
+                    <th class="text-right" v-html="total_imported"></th>
+                  </tr> -->
                   <tr>
                     <td>
-                      <h4>Successfully imported student</h4>
+                      <h4>Successfully imported students</h4>
                     </td>
-                    <th class="text-right">97</th>
+                    <th class="text-right" v-html="total_imported"></th>
                   </tr>
-                  <tr>
+                  <!-- <tr>
                     <td>
                       <h4>Failed to import</h4>
                     </td>
                     <th class="text-right">3</th>
-                  </tr>
+                  </tr> -->
                   <tr>
                     <td>
                       <h4>Total related agent</h4>
                     </td>
-                    <th class="text-right">5</th>
+                    <th class="text-right" v-html="related_agents"></th>
                   </tr>
                 </table>
               </div>
@@ -130,7 +130,9 @@ export default {
   data: () => {
     return {
       intake: null,
-      ba_log: null
+      ba_log: null,
+      total_imported: 0,
+      related_agents: 0,
     };
   },
   methods: {
@@ -157,6 +159,8 @@ export default {
         var res=await jq.get(url, qstr);
         ref.intake=res.data.intake;
         ref.bi_log=res.data.bi_log;
+        ref.total_imported=res.data.total_imported;
+        ref.related_agents=res.data.related_agents;
         
       }catch(err){
 

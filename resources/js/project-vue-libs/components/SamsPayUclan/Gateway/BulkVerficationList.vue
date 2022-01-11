@@ -52,15 +52,11 @@
         <div class="card-body p-0">
 
           <div v-if="flag.show_actions" class="form-row m-1">
-            <div class="col-6"></div>
-            <div class="col-md-2">
-              <button class="btn btn-sm btn-danger btn-block">Remove All</button>
-            </div>
-            <div class="col-md-2">
-              <button class="btn btn-sm btn-warning btn-block">Remove and Re-Upload</button>
-            </div>
-            <div class="col-md-2">
-              <button class="btn btn-sm btn-success btn-block">Verify All</button>
+            <div class="col"></div>
+            <div class="col text-right">
+              <button class="btn btn-sm btn-danger mr-50">Remove All</button>
+              <button class="btn btn-sm btn-warning mr-50">Remove and Re-Upload</button>
+              <button class="btn btn-sm btn-success">Verify All</button>
             </div>
           </div>
 
@@ -78,13 +74,16 @@
                   <th>Added By</th> -->
                   <th>Course Level</th>
                   <th>Course Name</th>
-                  <th>Verified At</th>
+                  <th>Verification status</th>
                 </tr>
               </thead>
               <tbody v-if="listData && listData.length > 0">
                 <tr v-for="(item, index) in listData" :key="index">
                   <td v-html="index + pagination.slOffset"></td>
-                  <td v-html="item.agent_ref_no"></td>
+                  <td>
+                    <span v-html="item.agent_ref_no"></span>
+                    <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
+                  </td>
                   <td v-html="item.first_name + ' ' + item.last_name"></td>
                   <td>
                     <span v-html="item.intake.name"></span>

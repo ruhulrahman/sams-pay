@@ -32,6 +32,14 @@ class AjaxController extends Controller{
 			$intake=model('UniversityIntake')::find($req->intake_id);
 			$bi_log=model('BatchImportLog')::find($req->import_log_id);
 
+			$total_imported=model('BulkAgentStudent')::where([
+				'import_log_id'=>$bi_log->id
+			])->count();
+
+			$related_agents=model('BulkAgentStudent')::where([
+				'import_log_id'=>$bi_log->id
+			])->select('agent_company_id')->groupBy('agent_company_id')->get();
+
 			if(empty($intake) && empty($ba_log)){
 				return res_msg('Unable to import this data please try again.', 403);
 			}
@@ -39,6 +47,8 @@ class AjaxController extends Controller{
 			return res_msg('Unable to import this data please try again.', 200, [
 				'intake'=>$intake,
 				'bi_log'=>$bi_log,
+				'total_imported'=>$total_imported,
+				'related_agents'=>$related_agents->count()
 			]);
 
 		}elseif($name=="get_bulk_agent_student_list"){
