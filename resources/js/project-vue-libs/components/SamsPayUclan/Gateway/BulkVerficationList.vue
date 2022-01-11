@@ -86,7 +86,7 @@
                   </td>
                   <td v-html="item.first_name + ' ' + item.last_name"></td>
                   <td>
-                    <span v-html="item.intake.name"></span>
+                    <span v-html="cn(item, 'intake.name', '')"></span>
                     <i v-if="item.intake_id && item.intake_id!=intake.id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Mismatched Intake'"></i>
                   </td>
                   <!-- <td v-html="item.university.name"></td> -->
