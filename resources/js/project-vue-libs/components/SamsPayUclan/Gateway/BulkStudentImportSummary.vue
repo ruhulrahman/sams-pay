@@ -60,7 +60,7 @@
                   </tr> -->
                   <tr>
                     <td>
-                      <h4>Successfully imported students</h4>
+                      <h4>Students Found</h4>
                     </td>
                     <th class="text-right" v-html="total_imported"></th>
                   </tr>
@@ -72,7 +72,7 @@
                   </tr> -->
                   <tr>
                     <td>
-                      <h4>Total related agent</h4>
+                      <h4>Agents Found</h4>
                     </td>
                     <th class="text-right" v-html="related_agents"></th>
                   </tr>
