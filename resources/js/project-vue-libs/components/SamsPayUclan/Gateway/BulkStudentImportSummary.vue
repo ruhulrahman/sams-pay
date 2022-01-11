@@ -14,8 +14,13 @@
                   <li class="breadcrumb-item">
                     <router-link to="/">Dashboard</router-link>
                   </li>
-                  <li class="breadcrumb-item">Gateway</li>
-                  <li class="breadcrumb-item active">Bulk Student Import</li>
+                  <li class="breadcrumb-item">
+                    <router-link to="/gateway/all-application">
+                    All Lists
+                    </router-link>
+                  </li>
+                  <li class="breadcrumb-item" v-html="cn(intake, 'name', 'Loading...')"></li>
+                  <li class="breadcrumb-item active">Bulk Verification</li>
                 </ol>
               </div>
             </div>
@@ -26,7 +31,12 @@
       <div class="content-body">
         <div class="card">
           <div class="card-header pb-50 border-bottom">
-            <h3>Bulk student import summary</h3>
+            <h3>
+              Bulk Verification for
+              <span v-html="cn(intake, 'name', 'Loading...')"></span>
+              Intake Data
+            </h3>
+
             <router-link class="btn btn-sm btn-light" to="/gateway/all-application">
               Go Back To Gateway List
             </router-link>
@@ -69,32 +79,38 @@
                 </table>
               </div>
               <div class="col">
-                <h4>
+                <!-- <h4>
                   <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
                   Please take appropriate action based on this bulk student import summary.
-                </h4>
+                </h4> -->
                 <div class="form-row mt-1">
-                  <div class="col-6" v-if="intake">
+                  <div class="col-3" v-if="intake">
                     <router-link
                       :to="'/gateway/bulk-verfication-list/'+hash_id(intake.id)"
                       class="btn btn-primary btn-block"
                     >
                       <i class="fa fa-th-list" aria-hidden="true"></i>
-                      Show Imported Student List
+                      Show Data
                     </router-link>
                   </div>
-                  <div class="col-6">
+                  <div class="col-4">
                     <button class="btn btn-success btn-block">
                       <i class="fa fa-check-square-o" aria-hidden="true"></i>
-                      Verify All Imported Student
+                      Verify All Data
+                    </button>
+                  </div>
+                  <div class="col-5">
+                    <button class="btn btn-warning btn-block" v-on:click="remove_imported_data(true)">
+                      <i class="fa fa-repeat" aria-hidden="true"></i>
+                      Remove And Re Upload Data
                     </button>
                   </div>
                 </div>
-                <div class="form-row mt-1">
+                <!-- <div class="form-row mt-1">
                   <div class="col-6">
                     <button class="btn btn-warning btn-block" v-on:click="remove_imported_data(true)">
                       <i class="fa fa-repeat" aria-hidden="true"></i>
-                      Remove And Re-Upload
+                      Remove And Re Upload Data
                     </button>
                   </div>
                   <div class="col-6">
@@ -103,7 +119,7 @@
                       Remove This Imported Data
                     </button>
                   </div>
-                </div>
+                </div> -->
               </div>
             </div>
           </div>

@@ -15,6 +15,7 @@
                   <li class="breadcrumb-item">
                     <router-link to="/gateway/all-application">All Lists</router-link>                    
                   </li>
+                  <li class="breadcrumb-item" v-html="cn(intake, 'name', 'Loading...')"></li>
                   <li class="breadcrumb-item active">
                     Bulk Verification List
                   </li>
@@ -30,23 +31,31 @@
           <div class="row">
             <div class="col-6 col-md-6">
               <h3>
-                Bulk verfication list for
+                Bulk Verfication for
                 <router-link
                   to="/gateway/all-application"
                   class="text-primary hand"
                   v-html="cn(intake, 'name', 'Loading...')"
                 >
                 </router-link>
-                intake
+                Intake Data
               </h3>
             </div>
-            <div class="col text-right">
+
+            <!-- <div class="col text-right">
               <button class="btn btn-light" v-on:click="toggle_actions()">
                 Actions
                 <i v-if="flag.show_actions" class="fa fa-chevron-up" aria-hidden="true"></i>
                 <i v-else class="fa fa-chevron-down" aria-hidden="true"></i>
               </button>
+            </div> -->
+
+            <div class="col text-right">
+              <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data(true)">Remove All Data</button>
+              <!-- <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button> -->
+              <button class="btn btn-sm btn-success">Verify All Data</button>
             </div>
+
           </div>
         </div>
         <div class="card-body p-0">
@@ -66,10 +75,10 @@
                 <tr>
                   <th width="75px">#</th>
                   <th>Banner Code</th>
+                  <th>Uni Ref.</th>
                   <th>Student</th>
                   <th>Intake</th>
                   <!-- <th>University</th> -->
-                  <th>University Ref.</th>
                   <!-- <th>Start Date</th>
                   <th>Added By</th> -->
                   <th>Course Level</th>
@@ -84,6 +93,7 @@
                     <span v-html="item.agent_ref_no"></span>
                     <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
                   </td>
+                  <td v-html="item.uni_ref_no"></td>
                   <td v-html="item.first_name + ' ' + item.last_name"></td>
                   <td>
 
@@ -94,7 +104,7 @@
 
                   </td>
                   <!-- <td v-html="item.university.name"></td> -->
-                  <td v-html="item.uni_ref_no"></td>
+                  
                   <!-- <td v-html="dDate(item.start_date)"></td> -->
                   <!-- <td v-html="item.added_by.name"></td> -->
                   <td class="course_level">

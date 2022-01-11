@@ -30,7 +30,8 @@ WithValidation, SkipsOnFailure{
   $intakes,
   $agents,
   $now,
-  $args;
+  $args,
+  $verification_status=NULL;
 
   public function __construct(
     $intakes, $agents, Array $args
@@ -40,6 +41,7 @@ WithValidation, SkipsOnFailure{
     $this->agents=$agents;
     $this->args=(Object) $args;
     $this->now=Carbon::now()->toDateTimeString();
+    $this->verification_status=get_status('bulk_verification_student_status_pending');
 
   }
 
@@ -105,6 +107,7 @@ WithValidation, SkipsOnFailure{
       'uni_ref_no'=>$row['uni_ref_no'],
       'intake_id'=>$intake_id,
       'uni_id'=>$this->args->user->institute_id,
+      'bulk_verification_status_id'=>$this->verification_status->id,
       'agent_company_id'=>$agent_id,
       'added_by'=>$this->args->user->id,
       'created_at'=>$this->now,
