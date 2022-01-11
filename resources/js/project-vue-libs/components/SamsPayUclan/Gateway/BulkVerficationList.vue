@@ -54,8 +54,8 @@
           <div v-if="flag.show_actions" class="form-row m-1">
             <div class="col"></div>
             <div class="col text-right">
-              <button class="btn btn-sm btn-danger mr-50">Remove All</button>
-              <button class="btn btn-sm btn-warning mr-50">Remove and Re-Upload</button>
+              <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data()">Remove All</button>
+              <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button>
               <button class="btn btn-sm btn-success">Verify All</button>
             </div>
           </div>
@@ -103,8 +103,8 @@
                     
                   </td>
                   <td class="course_name" v-html="item.subject"></td>
-                  <td>
-                    <button
+                  <td class="text-center">
+                    <!-- <button
                       v-if="item.verified_at == null"
                       class="btn btn-success"
                       @click="bulkAgentStudentVerify(item)"
@@ -115,7 +115,8 @@
                       v-else
                       class="badge badge-success"
                       v-html="'Vefified at : ' + dDate(item.verified_at)"
-                    ></small>
+                    ></small> -->
+                    <span class="badge badge-light-warning badge-pill">Pending</span>
                   </td>
                 </tr>
               </tbody>
@@ -155,6 +156,7 @@
 import MainLayout from "../MainLayout.vue";
 import feather from "feather-icons";
 import { BPagination } from "bootstrap-vue";
+import Swal from 'sweetalert2';
 
 export default {
   name: "BulkVerficationList",
@@ -287,6 +289,63 @@ export default {
     },
     toggle_actions: function(){
       this.flag.show_actions=!this.flag.show_actions;
+    },
+    remove_imported_data: async function(re_upload=false){
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-danger mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Confirmation!',
+				text: 'Do you want to remove this imported data.',
+				icon: 'question',
+				showCancelButton: true,
+				confirmButtonText: 'Remove'
+			});
+
+			if(isConfirmed){
+
+				var ref=this;
+				var jq=ref.jq();
+				var url=ref.url('api/v1/uclan/ajax/remove_imported_bulk_student_data');
+
+				var form_data={
+          intake_id: this.intake.id
+				};
+
+				try{
+					ref.wait_me('.uni-comm-configs');
+					var res=await jq.post(url, form_data);
+					ref.alert(res.msg);
+
+          if(re_upload) ref.goto_bulk_import();
+          else{
+            ref.$router.push({
+              name: 'AllApplication'
+            });
+          }
+
+				}catch(err){
+					ref.alert(ref.err_msg(err), 'error');
+				}finally{
+					ref.wait_me('.uni-comm-configs', 'hide');
+				}
+
+			}
+
+		},
+    goto_bulk_import:function(){
+
+      this.$router.push({
+        name: "BulkVerficationUpload",
+        params: { id: this.hash_id(this.intake.id) },
+      });
+
     }
   },
   computed: {

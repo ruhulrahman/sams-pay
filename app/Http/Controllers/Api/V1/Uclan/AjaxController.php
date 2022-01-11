@@ -707,7 +707,7 @@ class AjaxController extends Controller{
 		}elseif($name=="remove_imported_bulk_student_data"){
 
 			$v=validate_ajax([
-				'bi_log_id'=>'required|exists:batch_import_logs,id',
+				'bi_log_id'=>'nullable|exists:batch_import_logs,id',
 				'intake_id'=>'required'
 			]);
 
@@ -731,12 +731,17 @@ class AjaxController extends Controller{
 				return res_msg('Sorry verified bulk student data can\'t be delete.', 403);
 			}
 
-			model('BulkAgentStudent')::where([
-				'bulk_intake_id'=>$intake->id,
-				'import_log_id'=>$bi_log->id
-			])->delete();
+			$qb=model('BulkAgentStudent')::where([
+				'bulk_intake_id'=>$intake->id
+			]);
 
-			$bi_log->delete();
+			if($bi_log){
+				$qb->where('import_log_id', $bi_log->id);
+				$bi_log->delete();
+			}
+
+			$qb->delete();
+			
 			$intake->bulk_verification_status_id=$upload_bulk_student->id;
 			$intake->save();
 
