@@ -855,13 +855,27 @@
           <template #modal-title>
               <span class="text-uclan">Primary Market Countries</span>
           </template>
-          <div class="b-avatar-group" v-if="primaryMarketsModalList && primaryMarketsModalList.length">
+          <!-- <div class="b-avatar-group" v-if="primaryMarketsModalList && primaryMarketsModalList.length">
               <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
                   <span v-for="map in primaryMarketsModalList" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin: 10px">
                       <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
                   </span>
               </div>
-          </div>
+          </div> -->
+
+          <table class="table table-bordered table-sm">
+                <tr>
+                    <th colspan="2" class="text-center">Countries</th>
+                </tr>
+                    <tr v-for="(chunk, index) in primaryMarketsModalList" :key="index">
+                        <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
+                            <span class="b-avatar pull-up badge-secondary rounded-circle mr-1" style="width: 30px; height: 30px;">
+                                <span class="b-avatar-img"><img :src="chunkRow.country.flag_url" alt="avatar"></span>
+                            </span>
+                            <span v-html="chunkRow.country.name"></span>
+                        </td>
+                    </tr>
+            </table>
 
           <template #modal-footer>
               <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
@@ -872,13 +886,26 @@
           <template #modal-title>
               <span class="text-uclan">Recruitment Territory Countries</span>
           </template>
-          <div class="b-avatar-group" v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
+          <!-- <div class="b-avatar-group" v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
               <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
                   <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin: 10px">
                       <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
                   </span>
               </div>
-          </div>
+          </div> -->
+          <table class="table table-bordered table-sm">
+                <tr>
+                    <th colspan="2" class="text-center">Countries</th>
+                </tr>
+                    <tr v-for="(chunk, index) in recruitmentMarketsModalList" :key="index">
+                        <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
+                            <span class="b-avatar pull-up badge-secondary rounded-circle mr-1" style="width: 30px; height: 30px;">
+                                <span class="b-avatar-img"><img :src="chunkRow.country.flag_url" alt="avatar"></span>
+                            </span>
+                            <span v-html="chunkRow.country.name"></span>
+                        </td>
+                    </tr>
+            </table>
 
           <template #modal-footer>
               <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
@@ -1045,11 +1072,11 @@ export default {
   },
   methods: {
     showPrimaryMarketListModal: function (agentCompany) {
-        this.primaryMarketsModalList = agentCompany.territory.maps
+        this.primaryMarketsModalList = this.chunk(agentCompany.territory.maps, 2)
         this.$refs.primary_market_list_modal.show()
     },
     showRecruitmentTerritoryListModal: function (item) {
-        this.recruitmentMarketsModalList = item.recruitment_markets
+        this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 2)
         this.$refs.recruitment_territory_list_modal.show()
     },
     toggle_modal_form: function () {
@@ -1136,6 +1163,37 @@ export default {
         var res = await jq.get(ref.url("api/v1/university/ajax/get_agent_company_details_by_id"),params);
         this.agentCompany = res.data.agent_company;
         this.agentCompany.domicile = this.agentCompany.domicile == 1 ? true : false
+        if (this.agentCompany.recruitment_markets.length) {
+          this.agentCompany.recruitment_markets.sort(function(a, b) {
+              var nameA = a.country.name.toUpperCase(); // ignore upper and lowercase
+              var nameB = b.country.name.toUpperCase(); // ignore upper and lowercase
+              if (nameA < nameB) {
+                  return -1;
+              }
+              if (nameA > nameB) {
+                  return 1;
+              }
+
+              // names must be equal
+              return 0;
+          });
+        }
+        
+        if (this.agentCompany.territory.maps.length) {
+          this.agentCompany.territory.maps.sort(function(a, b) {
+              var nameA = a.country.name.toUpperCase(); // ignore upper and lowercase
+              var nameB = b.country.name.toUpperCase(); // ignore upper and lowercase
+              if (nameA < nameB) {
+                  return -1;
+              }
+              if (nameA > nameB) {
+                  return 1;
+              }
+
+              // names must be equal
+              return 0;
+          });
+        }
       } catch (err) {
         ref.alert(ref.err_msg(err), "error");
       } finally {
