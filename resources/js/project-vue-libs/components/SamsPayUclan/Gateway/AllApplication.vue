@@ -191,13 +191,9 @@
                         Upload
                       </span>
 
-                      <!-- <span
-                        v-show="
-                          cn(item, 'verification_status.code', null) &&
-                          item.verification_status.code ==
-                            'uploaded_bulk_student'
-                        "
-                        class="badge badge-warning mr-1"
+                      <span
+                        v-if="row_vstatus_check(item, 'uploaded_bulk_student')"
+                        class="badge badge-light-warning"
                         v-on:click="verify_bulk_students(item)"
                       >
                         <user-check-icon
@@ -205,9 +201,9 @@
                           class="custom-class"
                         ></user-check-icon>
                         Verify
-                      </span> -->
+                      </span>
 
-                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)" v-show="row_vstatus_check(item, 'uploaded_bulk_student')">
+                      <!-- <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)" v-show="row_vstatus_check(item, 'uploaded_bulk_student')">
                         <span                          
                           class="badge badge-light-warning"
                         >
@@ -217,10 +213,10 @@
                           ></user-check-icon>
                           Verify
                         </span>
-                      </router-link>
+                      </router-link> -->
 
                       <span
-                        v-show="row_vstatus_check(item, 'uploaded_bulk_student')"
+                        v-if="row_vstatus_check(item, 'uploaded_bulk_student')"
                         class="badge badge-light-danger ml-50"
                         v-tooltip="'Remove Uploaded Data'"
                         v-on:click="remove_imported_data(item)"
@@ -243,7 +239,7 @@
                         v-tooltip="dDate(item.verified_at.created_at)"
                       >
                         <i class="fa fa-check mr-25 text-success"></i>
-                        Completed
+                        Verified
                       </span>
                     </router-link>
                     </div>
@@ -483,7 +479,7 @@ export default {
         const params = Object.assign({}, { intake_id: item.id });
         var response = await jq.post(
           ref.url(
-            "api/v1/university/ajax/intake_wise_bulk_agent_student_verify"
+            "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
           ),
           params
         );

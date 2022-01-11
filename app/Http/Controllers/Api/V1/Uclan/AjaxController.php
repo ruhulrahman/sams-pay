@@ -66,7 +66,7 @@ class AjaxController extends Controller{
 			//$agentStudentList = model('AgentStudentList')::find($req->list_id);
 
 			$qb=model('BulkAgentStudent')::with(
-				'intake', 'university', 'course_level', 'added_by'
+				'intake', 'university', 'course_level', 'bulk_verification_status', 'added_by'
 			)->where([
 				'bulk_intake_id'=>$req->intake_id
 			])->orderBy('id', 'DESC');
@@ -75,6 +75,14 @@ class AjaxController extends Controller{
 			$list = $qb->skip($skip)->take($per_page)->get();
 
 			return laravel_paginate_array($list_count, $per_page, $current_page, $list);
+
+		}elseif($name=="bulk_student_upload_intake_info"){
+
+			return res_msg('Intake details', 200, [
+				'intake'=>model('UniversityIntake')::with(
+					'verification_status'
+				)->find($req->intake_id)
+			]);
 
 		}
 
@@ -239,7 +247,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Invitation email sent to selected agents.');
 
-		} else if($name=="all_agent_student_submit_confirm_list_to_agents"){
+		}elseif($name=="all_agent_student_submit_confirm_list_to_agents"){
 
 			$cl_status_confirmed =get_status('cl_status_confirmed');
 			$fo_status_completed =get_status('student_fo_status_completed');
@@ -336,7 +344,7 @@ class AjaxController extends Controller{
 
 			
 
-		} else if($name=="assign_task_data_store"){
+		}elseif($name=="assign_task_data_store"){
 
 			$validator = Validator::make($req->all(), [
 				'title' => 'required',
@@ -447,7 +455,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Task inserted successfully!.');
 
-		} else if($name=="assign_task_data_update"){
+		}elseif($name=="assign_task_data_update"){
 
 			$validator = Validator::make($req->all(), [
 				'status' => 'required',
@@ -526,7 +534,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Task updated successfully!.');
 
-		} else if($name=="send_mail_to_marketing_suite_receivers"){			
+		}elseif($name=="send_mail_to_marketing_suite_receivers"){			
 
 			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sections', 'intake', 'created_by')->where('id', $req->id)->first();
 			if ($marketingSuiteEmail) {
@@ -567,7 +575,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Marketing suite email has been sent successfully!.');
 
-		} else if($name=="agent_student_submit_to_agent"){
+		}elseif($name=="agent_student_submit_to_agent"){
 
 			$cl_status_confirmed =get_status('cl_status_confirmed');
 			$fo_status_completed =get_status('student_fo_status_completed');
@@ -746,6 +754,38 @@ class AjaxController extends Controller{
 			$intake->save();
 
 			return res_msg('Recent imported bulk student data removed successfully!.');
+
+		}elseif($name=="intake_wise_bulk_agent_student_verify"){
+
+			$v=Validator::make($req->all(), [
+	      'intake_id'=>'required|exists:uni_intakes,id',
+	    ]);
+
+			if($v->fails()){
+				$errors=$v->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+			}
+			
+			$intake=model('UniversityIntake')::find($req->intake_id);
+			$intake_verified=get_status('bulk_student_verified');
+
+			\App\Jobs\VerifyUclanBulkStudents::dispatch($intake);
+			
+			$intake->update([
+				'bulk_verification_status_id' => $intake_verified->id,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'act_log_bulk_as_verified',
+				'model'=>$intake,
+				'action'=>'Update',
+				'subject'=>"Intake bulk student verified",
+				'user'=>$auth_user
+			]);
+			
+			return res_msg('Bulk student verification will take few minutes.', 201);
 
 		}
 
