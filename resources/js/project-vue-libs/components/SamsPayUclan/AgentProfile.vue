@@ -250,15 +250,8 @@
                                 <span
                                   v-if="agentCompany.assigned_account_manager"
                                 >
-                                  <span
-                                    v-html="
-                                      agentCompany.assigned_account_manager.name
-                                    "
-                                  ></span>
-                                  <i
-                                    class="fa fa-calendar cursor-pointer ml-2"
-                                    v-tooltip="'Account Manager History'"
-                                  ></i>
+                                  <span v-html="agentCompany.assigned_account_manager.name"></span>
+                                  <!-- <i class="fa fa-calendar cursor-pointer ml-2" v-tooltip="'Account Manager History'"></i> -->
                                 </span>
                               </p>
                             </div>
@@ -316,8 +309,8 @@
                               <!-- <h6>Active since:</h6>
                               <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
                               <p class="card-text">
-                                <b>Commission Rate: </b>
-                                <span v-html="'0'"></span>
+                                <!-- <b>Commission Rate: </b>
+                                <span v-html="'0'"></span> -->
                                 <!-- <p>Note: if in special commission then a star icon/badge will be there</p> -->
                               </p>
                             </div>
@@ -858,13 +851,13 @@
         </div>
     </div>
 
-      <b-modal ref="primary_market_list_modal">
+      <b-modal ref="primary_market_list_modal" class="text-center">
           <template #modal-title>
               <span class="text-uclan">Primary Market Countries</span>
           </template>
           <div class="b-avatar-group" v-if="primaryMarketsModalList && primaryMarketsModalList.length">
               <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                  <span v-for="map in primaryMarketsModalList" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                  <span v-for="map in primaryMarketsModalList" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin: 10px">
                       <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
                   </span>
               </div>
@@ -875,13 +868,13 @@
           </template>
       </b-modal>
 
-      <b-modal ref="recruitment_territory_list_modal">
+      <b-modal ref="recruitment_territory_list_modal" class="text-center">
           <template #modal-title>
               <span class="text-uclan">Recruitment Territory Countries</span>
           </template>
           <div class="b-avatar-group" v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
               <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                  <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                  <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin: 10px">
                       <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
                   </span>
               </div>

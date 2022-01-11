@@ -307,7 +307,6 @@ export default {
         ref.alert(res.msg);
         ref.toggle_comm_form();
         ref.$emit('comm_config_saved');
-        
       }catch(err){
         ref.alert(ref.err_msg(err), 'error');
       }finally{

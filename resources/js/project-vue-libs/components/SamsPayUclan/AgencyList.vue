@@ -513,13 +513,13 @@
             </div>
         </div>
                                     
-        <b-modal ref="recruitment_territory_list_modal">
+        <b-modal ref="recruitment_territory_list_modal" class="text-center">
             <template #modal-title>
                 <span class="text-uclan">Recruitment Territory Countries</span>
             </template>
             <div class="b-avatar-group" v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
                 <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                    <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                    <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin: 10px">
                         <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
                     </span>
                 </div>
