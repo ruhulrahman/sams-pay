@@ -3681,6 +3681,8 @@ class AjaxController extends Controller{
 						\Carbon\Carbon::parse($comm_configs->intake_to)->toDateString()
 					])->whereIn('id', $intake_ids)->exists();
 
+					$agent_intake_exists=TRUE;
+
 					if($agent_intake_exists){
 
 						foreach($comm_configs->territories as $territory){
@@ -8563,7 +8565,7 @@ class AjaxController extends Controller{
 				]
 			);
 
-			return res_msg('Intake default has been set successfully');
+			return res_msg('Default intake has been set successfully!.');
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
