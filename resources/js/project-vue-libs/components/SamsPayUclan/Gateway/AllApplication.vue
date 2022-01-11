@@ -36,10 +36,13 @@
                   <th>Intake Name</th>
                   <th class="text-center">Agent</th>
                   <th>Student</th>
-                  <th class="text-center">Auto Verified</th>
+                  <!-- <th class="text-center">Auto Verified</th> -->
                   <!-- <th>Dispute Req</th> -->
                   <th>Timeline</th>
                   <th>Status</th>
+                  <th>Found</th>
+                  <th>Matched</th>
+                  <th>Verified</th>
                   <th>Auto-Verify</th>
                 </tr>
               </thead>
@@ -101,17 +104,13 @@
                     <span v-else>-</span>
                   </td>
 
-                  <td class="text-center auto-verified">
+                  <!-- <td class="text-center auto-verified">
                       <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'">
                         <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
-                                    <!-- <span class="text-danger" v-html="item.unverified_bulk_student" v-tooltip="'Unverified'"></span>  -->
                       </div>
                       <span v-else>-</span>
-                  </td>
-                  <!-- <td class="text-center" v-html="random_number()">
-                                    
-                                </td> -->
-                  <!-- <td class="text-center">-</td> -->
+                  </td> -->
+
                   <td class="timeline">
                     <div v-if="item.intake_status.color != 'danger'">
                       <div
@@ -160,9 +159,17 @@
                       v-tooltip="'Intake status is '+item.intake_status.name"
                     ></span>
                   </td>
-                  <!-- <td>
-                                    <span :class="'badge badge-pill badge-light-' + verification_status_color(item)" v-html="cn(item, 'verification_status.name', 'N/A')"></span>
-                                </td> -->
+
+                  <td class="found text-center">
+                    <span>-</span>
+                  </td>
+                  <td class="matched text-center">
+                    <span>-</span>
+                  </td>
+                  <td class="verified text-center">
+                    <span>-</span>
+                  </td>
+
                   <td class="Auto-Verify">
                     <div
                       v-if="
@@ -181,7 +188,7 @@
                           size="1.5x"
                           class="custom-class"
                         ></upload-icon>
-                        Import
+                        Upload
                       </span>
 
                       <!-- <span
@@ -200,14 +207,9 @@
                         Verify
                       </span> -->
 
-                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
-                        <span
-                          v-show="
-                            cn(item, 'verification_status.code', null) &&
-                            item.verification_status.code ==
-                              'uploaded_bulk_student'
-                          "
-                          class="badge badge-light-warning mr-1"
+                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)" v-show="row_vstatus_check(item, 'uploaded_bulk_student')">
+                        <span                          
+                          class="badge badge-light-warning"
                         >
                           <user-check-icon
                             size="1.5x"
@@ -216,6 +218,15 @@
                           Verify
                         </span>
                       </router-link>
+
+                      <span
+                        v-show="row_vstatus_check(item, 'uploaded_bulk_student')"
+                        class="badge badge-light-danger ml-50"
+                        v-tooltip="'Remove Uploaded Data'"
+                        v-on:click="remove_imported_data(item)"
+                      >
+                        <i class="fa fa-trash-o"></i>
+                      </span>
 
                     </div>
 
@@ -242,7 +253,7 @@
               </tbody>
               <tbody v-else>
                 <tr>
-                  <th colspan="7" class="text-center">
+                  <th colspan="10" class="text-center">
                     <span v-if="listData === null">Processing...</span>
                     <span v-else>
                       <i
@@ -283,6 +294,8 @@ import swal from "bootstrap-sweetalert";
 import { UploadIcon, UserCheckIcon } from "vue-feather-icons";
 
 // import { BModal } from 'bootstrap-vue';
+
+import Swal from 'sweetalert2';
 
 export default {
   name: "AllApplication",
@@ -546,7 +559,54 @@ export default {
       } finally {
         ref.wait_me(".wait_me_list_data", "hide");
       }
-    }
+    },
+    row_vstatus_check: function(row, code){
+      return this.cn(row, 'verification_status.code', null) && row.verification_status.code==code
+    },
+    remove_imported_data: async function(intake){
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-danger mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Confirmation!',
+				text: 'Do you want to remove this imported data.',
+				icon: 'question',
+				showCancelButton: true,
+				confirmButtonText: 'Remove'
+			});
+
+			if(isConfirmed){
+
+				var ref=this;
+				var jq=ref.jq();
+				var url=ref.url('api/v1/uclan/ajax/remove_imported_bulk_student_data');
+
+				var form_data={
+          intake_id: intake.id
+				};
+
+				try{
+
+					ref.wait_me('.uni-comm-configs');
+					var res=await jq.post(url, form_data);
+					ref.alert(res.msg);
+          ref.getListData();
+
+				}catch(err){
+					ref.alert(ref.err_msg(err), 'error');
+				}finally{
+					ref.wait_me('.uni-comm-configs', 'hide');
+				}
+
+			}
+
+		}
   },
   computed: {
     store_countries: function () {
