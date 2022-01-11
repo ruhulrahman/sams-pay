@@ -234,7 +234,7 @@
                                 <td class="text-center">
                                     <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
                                     <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <i class="fa fa-comment-o mr-1" v-tooltip="'Communication'" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
+                                    <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
 
                                     <div v-if="permission_check('task_add')" class="position-relative d-inline-block">
                                         <!-- <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon> -->

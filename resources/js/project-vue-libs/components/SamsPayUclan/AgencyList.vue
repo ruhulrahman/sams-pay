@@ -414,7 +414,7 @@
                                             <span v-for="recMarket in item.recruitment_markets.slice(0, 2)" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
                                                 <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
                                             </span>
-                                            <h6 v-if="item.recruitment_markets.length > 5" class="align-self-center cursor-pointer"> +{{ (item.recruitment_markets.length - 2) }} </h6>
+                                            <h6 v-if="item.recruitment_markets.length > 2" class="align-self-center cursor-pointer" @click="showRecruitmentTerritoryListModal(item)"> +{{ (item.recruitment_markets.length - 2) }} </h6>
                                         </div>
                                     </div>
                                 </td>
@@ -512,6 +512,23 @@
                 </div>
             </div>
         </div>
+                                    
+        <b-modal ref="recruitment_territory_list_modal">
+            <template #modal-title>
+                <span class="text-uclan">Recruitment Territory Countries</span>
+            </template>
+            <div class="b-avatar-group" v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
+                <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                    <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                        <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
+                    </span>
+                </div>
+            </div>
+
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
+            </template>
+        </b-modal>
 
         <b-modal ref="invitation_confirmation">
             <template #modal-title>
@@ -685,11 +702,16 @@ export default{
                 }
             ],
             download_url:'#',
+            recruitmentMarketsModalList: []
         };
     },
     watch: {
     },
     methods:{
+        showRecruitmentTerritoryListModal: function (item) {
+            this.recruitmentMarketsModalList = item.recruitment_markets
+            this.$refs.recruitment_territory_list_modal.show()
+        },
         send_email_action_button_show: function () {
             this.send_email_action_checkbox = !this.send_email_action_checkbox
         },
