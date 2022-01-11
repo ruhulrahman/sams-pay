@@ -426,7 +426,9 @@
                                         <span v-else>-</span>
                                       </td>
                                       <td>
-                                          <span :class="agentCompany.recruitment_market_type == 0 ? 'badge badge-light-primary mt-1' : 'badge badge-light-info mt-1'" v-html="agentCompany.recruitment_market_type == 0 ? 'Global' : 'Country Wise'"></span>
+                                          <span v-if="agentCompany.recruitment_market_type == 1" class="badge badge-light-info mt-1" v-html="'Country Wise'"></span>
+                                          <span v-else-if="agentCompany.recruitment_market_type == 2" class="badge badge-light-blue mt-1" v-html="'Territory Wise'"></span>
+                                          <span v-else class="badge badge-light-primary mt-1" v-html="'Global'"></span>
                                       </td>
                                       <td>
                                         <!-- <span
@@ -756,10 +758,17 @@
                               </b-form-group>
                           </div>
 
-                          <div class="col-12" v-if="editItem.recruitment_market_type">
+                          <div class="col-12" v-if="editItem.recruitment_market_type == 2">
                               <div class="form-group">
-                                  <label for="recruitment_markets">Markets</label>
-                                  <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                  <label for="territory_ids">Terrritory Markets</label>
+                                  <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Territory" id="territory_ids" autocomplete="off"/>
+                              </div>
+                          </div>
+
+                          <div class="col-12" v-if="editItem.recruitment_market_type == 1">
+                              <div class="form-group">
+                                  <label for="country_ids">Country Markets</label>
+                                  <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
                               </div>
                           </div>
 
@@ -1086,11 +1095,9 @@ export default {
       try {
         ref.wait_me(".wait_me");
         const params = { id: agent_id };
-        var res = await jq.get(
-          ref.url("api/v1/university/ajax/get_agent_company_details_by_id"),
-          params
-        );
+        var res = await jq.get(ref.url("api/v1/university/ajax/get_agent_company_details_by_id"),params);
         this.agentCompany = res.data.agent_company;
+        this.agentCompany.domicile = this.agentCompany.domicile == 1 ? true : false
       } catch (err) {
         ref.alert(ref.err_msg(err), "error");
       } finally {

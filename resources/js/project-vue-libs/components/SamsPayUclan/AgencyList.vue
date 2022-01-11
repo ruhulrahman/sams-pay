@@ -206,10 +206,17 @@
                                         </b-form-group>
                                     </div>
 
-                                    <div class="col-12" v-if="editItem.recruitment_market_type">
+                                    <div class="col-12" v-if="editItem.recruitment_market_type == 2">
                                         <div class="form-group">
-                                            <label for="recruitment_markets">Markets</label>
-                                            <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                            <label for="territory_ids">Terrritory Markets</label>
+                                            <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Territory" id="territory_ids" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12" v-if="editItem.recruitment_market_type == 1">
+                                        <div class="form-group">
+                                            <label for="country_ids">Country Markets</label>
+                                            <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
                                         </div>
                                     </div>
 
@@ -858,12 +865,22 @@ export default{
 
                     if (!item.recruitment_markets.length) {
                         item.recruitment_market_country_ids = null
+                        item.recruitment_market_territory_ids = null
+                    } 
+                    
+                    if (item.recruitment_markets.length) {
+                        if (item.recruitment_market_type == 1) {
+                            item.recruitment_market_territory_ids = null
+                        }
+
+                        // if (item.recruitment_market_type == 2) {
+                        //     item.recruitment_market_country_ids = null
+                        // }
                     }
 
                     item.uni_status = Object.assign({}, item.uni_status, JSON.parse(item.uni_status.data))
                     return Object.assign({}, item)
                 });
-                console.log('this.agencyList', this.agencyList)
                 // console.log('this.agencyList', this.agencyList)
                 this.paginationData(res)
                 this.gen_download_url();
