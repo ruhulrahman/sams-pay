@@ -41,7 +41,7 @@
                   <th>Timeline</th>
                   <th>Status</th>
                   <th>Found</th>
-                  <th>Matched</th>
+                  <!-- <th>Matched</th> -->
                   <th>Verified</th>
                   <th>Auto-Verify</th>
                 </tr>
@@ -163,9 +163,9 @@
                   <td class="found text-center">
                     <span>-</span>
                   </td>
-                  <td class="matched text-center">
+                  <!-- <td class="matched text-center">
                     <span>-</span>
-                  </td>
+                  </td> -->
                   <td class="verified text-center">
                     <span>-</span>
                   </td>
@@ -253,7 +253,7 @@
               </tbody>
               <tbody v-else>
                 <tr>
-                  <th colspan="10" class="text-center">
+                  <th colspan="9" class="text-center">
                     <span v-if="listData === null">Processing...</span>
                     <span v-else>
                       <i
