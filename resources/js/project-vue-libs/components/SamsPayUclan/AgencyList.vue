@@ -173,7 +173,7 @@
                                     </div> -->
                                     <div class="col-12">
                                         <div class="form-group">
-                                            <label for="territory_id">Primary Territory</label>
+                                            <label for="territory_id">Primary Terrritory For Commission</label>
                                             <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                                         </div>
                                     </div>
@@ -313,10 +313,11 @@
                             <tr>
                                 <th width="2%" class="px-1 align-middle"><span v-tooltip="'Account Manager'">AM</span></th>
                                 <th class="px-1" width="10%">Banner code</th>
-                                <th class="px-1" width="20%">Business Name</th>
+                                <th class="px-1" width="15%">Business Name</th>
                                 <th class="px-1" width="15%">Key Contact</th>
-                                <th class="px-1" width="10%">Primary Territory</th>
-                                <th width="15%" class="px-1 text-center">Agreement Expiry</th>
+                                <th class="px-1" width="10%">Commission Territory</th>
+                                <th class="px-1" width="10%">Recruitment Territory</th>
+                                <th width="10%" class="px-1 text-center">Agreement Expiry</th>
                                 <!-- <th>Registered</th>
                                 <th>Requested</th> -->
                                 <th class="px-1" width="11%">Status</th>
@@ -328,8 +329,8 @@
                                 </th> -->
                                 <th class="px-1 text-center" width="13%">
                                     Actions
-                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send all confirmed lists at one click'"></i>
-                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i>
                                 </th>
                             </tr>
                         </thead>
@@ -406,6 +407,16 @@
                                 <td class="px-1">
                                     <!-- <small class="d-block" v-if="item.region" v-html="item.region.title"></small> -->
                                     <small class="d-block" v-if="item.territory" v-html="item.territory.name"></small>
+                                </td>
+                                <td class="px-1">
+                                    <div class="b-avatar-group" v-if="item.recruitment_markets && item.recruitment_markets.length">
+                                        <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                                            <span v-for="recMarket in item.recruitment_markets.slice(0, 2)" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                                                <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
+                                            </span>
+                                            <h6 v-if="item.recruitment_markets.length > 5" class="align-self-center cursor-pointer"> +{{ (item.recruitment_markets.length - 2) }} </h6>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td class="text-center px-1">
                                     <div v-if="item.agreement_expiry" @click="editAgreementData(item)">

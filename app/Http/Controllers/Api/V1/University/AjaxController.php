@@ -116,7 +116,8 @@ class AjaxController extends Controller{
 				'region',
 				'assigned_account_manager',
 				'territory',
-				'recruitment_markets'
+				'recruitment_markets.country',
+				'recruitment_markets.territory'
 			)->orderBy(
 	            'id', 'DESC'
 	        );

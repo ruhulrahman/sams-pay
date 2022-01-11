@@ -333,7 +333,7 @@
                     <div class="card">
                       <div class="card-body p-0">
                         <h5 class="m-1">
-                          Primary Market
+                          Primary Market For Commission
                           <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
                         </h5>
                         <div class="row">
@@ -401,7 +401,7 @@
                     <div class="card">
                       <div class="card-body p-0">
                         <h5 class="m-1">
-                          Recruitment Market
+                          Recruitment Territory
                           <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
                         </h5>
                         <div class="row">
@@ -725,7 +725,7 @@
                           </div> -->
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="territory_id">Primary Market</label>
+                                  <label for="territory_id">Primary Terrritory For Commission</label>
                                   <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                               </div>
                           </div>
