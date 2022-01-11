@@ -109,7 +109,7 @@
                                     <span v-if="attachment.note" v-html="limit_str(attachment.note, 20)"></span>
                                     <span v-else v-html="limit_str(attachment.original_name, 20)"></span>
                                     </a>
-                                    <span v-if="attachment_exists(row)" class="download-attachment hand text-warning" v-tooltip="'Download All'" v-on:click="download_all_attachment(row)">
+                                    <span v-if="attachment_exists(row)" class="download-attachment hand text-warning" v-tooltip="'Download All Attachment'" v-on:click="download_all_attachment(row)">
                                         <span class="fa-stack mr-25">
                                             <i class="fa fa-circle fa-stack-2x"></i>
                                             <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
