@@ -327,6 +327,68 @@
                     </div>
                   </div>
                 </div>
+
+                <div class="row mt-1">
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="card-body p-0">
+                        <h5 class="m-1">
+                          Recruitment Territory
+                          <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
+                        </h5>
+                        <div class="row">
+                          <div class="col-12">
+                              <div class="table-responsive">
+                                <!-- <p class="card-text" v-if="agentCompany.region_country.region">
+                                    {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
+                                </p> -->
+                                <table class="table table-hover">
+                                  <thead>
+                                    <tr>
+                                      <th>Domicile</th>
+                                      <th>Market Type</th>
+                                      <th>Countries</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td>
+                                        <span v-if="agentCompany.domicile == 1" class="badge badge-light-success mt-1" v-html="'Yes'"></span>
+                                        <span v-else-if="agentCompany.domicile == 0" class="badge badge-light-danger mt-1" v-html="'No'"></span>
+                                        <span v-else>-</span>
+                                      </td>
+                                      <td>
+                                          <span v-if="agentCompany.recruitment_market_type == 1" class="badge badge-light-info mt-1" v-html="'Country Wise'"></span>
+                                          <span v-else-if="agentCompany.recruitment_market_type == 2" class="badge badge-light-blue mt-1" v-html="'Territory Wise'"></span>
+                                          <span v-else class="badge badge-light-primary mt-1" v-html="'Global'"></span>
+                                      </td>
+                                      <td>
+                                        <!-- <span
+                                          v-for="recMarket in agentCompany.recruitment_markets"
+                                          :key="recMarket.id"
+                                          class="badge badge-light-primary mr-1 mt-1"
+                                          v-html="recMarket.country.name"
+                                        ></span> -->
+
+                                          <div class="b-avatar-group" v-if="agentCompany.recruitment_markets && agentCompany.recruitment_markets.length">
+                                              <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                                                  <span v-for="recMarket in agentCompany.recruitment_markets.slice(0, 5)" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                                                      <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
+                                                  </span>
+                                                  <h6 v-if="agentCompany.recruitment_markets.length > 5" class="align-self-center cursor-pointer ml-25" @click="showRecruitmentTerritoryListModal(agentCompany)"> +{{ (agentCompany.recruitment_markets.length - 5) }} </h6>
+                                              </div>
+                                          </div>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 
                 <div class="row mt-1">
                   <div class="col-12">
@@ -385,68 +447,6 @@
                                           Found no territory.
                                         </span>
                                       </th>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="row mt-1">
-                  <div class="col-12">
-                    <div class="card">
-                      <div class="card-body p-0">
-                        <h5 class="m-1">
-                          Recruitment Territory
-                          <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
-                        </h5>
-                        <div class="row">
-                          <div class="col-12">
-                              <div class="table-responsive">
-                                <!-- <p class="card-text" v-if="agentCompany.region_country.region">
-                                    {{ agentCompany.region_country.region.title }} <i class="fa fa-arrow-right" aria-hidden="true"></i> {{ agentCompany.country.name  }}
-                                </p> -->
-                                <table class="table table-hover">
-                                  <thead>
-                                    <tr>
-                                      <th>Domicile</th>
-                                      <th>Market Type</th>
-                                      <th>Countries</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    <tr>
-                                      <td>
-                                        <span v-if="agentCompany.domicile == 1" class="badge badge-light-success mt-1" v-html="'Yes'"></span>
-                                        <span v-else-if="agentCompany.domicile == 0" class="badge badge-light-danger mt-1" v-html="'No'"></span>
-                                        <span v-else>-</span>
-                                      </td>
-                                      <td>
-                                          <span v-if="agentCompany.recruitment_market_type == 1" class="badge badge-light-info mt-1" v-html="'Country Wise'"></span>
-                                          <span v-else-if="agentCompany.recruitment_market_type == 2" class="badge badge-light-blue mt-1" v-html="'Territory Wise'"></span>
-                                          <span v-else class="badge badge-light-primary mt-1" v-html="'Global'"></span>
-                                      </td>
-                                      <td>
-                                        <!-- <span
-                                          v-for="recMarket in agentCompany.recruitment_markets"
-                                          :key="recMarket.id"
-                                          class="badge badge-light-primary mr-1 mt-1"
-                                          v-html="recMarket.country.name"
-                                        ></span> -->
-
-                                          <div class="b-avatar-group" v-if="agentCompany.recruitment_markets && agentCompany.recruitment_markets.length">
-                                              <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                                  <span v-for="recMarket in agentCompany.recruitment_markets.slice(0, 5)" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
-                                                      <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
-                                                  </span>
-                                                  <h6 v-if="agentCompany.recruitment_markets.length > 5" class="align-self-center cursor-pointer ml-25" @click="showRecruitmentTerritoryListModal(agentCompany)"> +{{ (agentCompany.recruitment_markets.length - 5) }} </h6>
-                                              </div>
-                                          </div>
-                                      </td>
                                     </tr>
                                   </tbody>
                                 </table>
