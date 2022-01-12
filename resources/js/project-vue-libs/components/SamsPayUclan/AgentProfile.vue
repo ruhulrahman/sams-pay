@@ -338,8 +338,8 @@
                                 <table class="table table-hover">
                                   <thead>
                                     <tr>
-                                      <th>Domicile</th>
-                                      <th>Market Type</th>
+                                      <th>UK Domicile</th>
+                                      <th>Territory Type</th>
                                       <th>Countries</th>
                                     </tr>
                                   </thead>
@@ -351,8 +351,8 @@
                                         <span v-else>-</span>
                                       </td>
                                       <td>
-                                          <span v-if="agentCompany.recruitment_market_type == 1" class="badge badge-light-info mt-1" v-html="'Country Wise'"></span>
-                                          <span v-else-if="agentCompany.recruitment_market_type == 2" class="badge badge-light-blue mt-1" v-html="'Territory Wise'"></span>
+                                          <span v-if="agentCompany.recruitment_market_type == 1" class="badge badge-light-info mt-1" v-html="'Country'"></span>
+                                          <span v-else-if="agentCompany.recruitment_market_type == 2" class="badge badge-light-blue mt-1" v-html="'Region'"></span>
                                           <span v-else class="badge badge-light-primary mt-1" v-html="'Global'"></span>
                                       </td>
                                       <td>
@@ -665,7 +665,7 @@
                       <div class="row">
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_name">Business Name <span class="text-danger">*</span></label>
+                                  <label for="edit_name"><b>Business Name</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
                               </div>
                           </div>
@@ -677,25 +677,25 @@
                           </div> -->
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="country_id">Country</label>
+                                  <label for="country_id"><b>Country Registered Office</b> <span class="text-danger">*</span></label>
                                   <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                               </div>
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_person">Key Contact Person's Name <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_person"><b>Key Contact Person's Name</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
                               </div>
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_email">Key Contact Person's Email <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_email"><b>Key Contact Person's Email</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_number">Key Contact Person's Number <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_number"><b>Key Contact Person's Number</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
@@ -718,30 +718,17 @@
                           </div> -->
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="territory_id">Primary Terrritory For Commission</label>
+                                  <label for="territory_id"><b>Primary Terrritory For Commission</b></label>
                                   <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                               </div>
                           </div>
 
                           <div class="col-12 form-group">
-                              <label for="accoun_tmanager_id">Account Manager</label>
+                              <label for="accoun_tmanager_id"><b>Account Manager</b></label>
                               <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
                           </div>
                           <div class="col-12 form-group">
-                              <!-- <b-form-group label="Recruitment Market Type" v-slot="{ ariaDescribedby }">
-                                  <b-form-radio-group
-                                      v-model="editItem.recruitment_market_type"
-                                      :options="recruitmentMarketTypeList"
-                                      name="recruitment_market_type"
-                                      :aria-describedby="ariaDescribedby"
-                                      size="lg"
-                                      class="custom-control-info"
-                                      plain
-                                  ></b-form-radio-group>
-                              </b-form-group> -->
-
-                              <!-- <label for="recruitment_market_type">Recruitment Market Type</label> -->
-                              <b-form-group label="Recruitment Market Type">
+                              <b-form-group label="Recruitment Territory" class="font-weight-bold">
                                   <b-form-radio-group
                                       v-model="editItem.recruitment_market_type"
                                       :options="recruitmentMarketTypeList"
@@ -753,14 +740,14 @@
 
                           <div class="col-12" v-if="editItem.recruitment_market_type == 2">
                               <div class="form-group">
-                                  <label for="territory_ids">Terrritory Markets</label>
-                                  <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Territory" id="territory_ids" autocomplete="off"/>
+                                  <label for="territory_ids"><b>Region</b></label>
+                                  <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Region" id="territory_ids" autocomplete="off"/>
                               </div>
                           </div>
 
                           <div class="col-12" v-if="editItem.recruitment_market_type == 1">
                               <div class="form-group">
-                                  <label for="country_ids">Country Markets</label>
+                                  <label for="country_ids"><b>Country</b></label>
                                   <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
                               </div>
                           </div>
@@ -768,16 +755,16 @@
                           <div class="col-12 form-group" v-if="editItem.recruitment_market_type">
                               <b-form-checkbox
                                   id="domicile"
+                                  class="font-weight-bold"
                                   v-model="editItem.domicile"
                                   name="domicile"
                                   >
-                                  Domicile
+                                  UK Domicile
                                   </b-form-checkbox>
                           </div>
 
                           <div class="col-12 mt-1">
                               <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
-                              <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                           </div>
                       </div>
                   </div>
