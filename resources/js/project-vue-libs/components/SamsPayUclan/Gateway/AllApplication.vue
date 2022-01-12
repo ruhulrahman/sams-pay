@@ -104,13 +104,6 @@
                     <span v-else>-</span>
                   </td>
 
-                  <!-- <td class="text-center auto-verified">
-                      <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'">
-                        <strong class="d-block" v-html="item.verified_bulk_student" v-tooltip="'Verified'"></strong>  
-                      </div>
-                      <span v-else>-</span>
-                  </td> -->
-
                   <td class="timeline">
                     <div v-if="item.intake_status.color != 'danger'">
                       <div
@@ -161,13 +154,15 @@
                   </td>
 
                   <td class="found text-center">
-                    <span>-</span>
+                    <span v-if="item.bulk_students" v-html="item.bulk_students"></span>
+                    <span v-else>-</span>
                   </td>
                   <!-- <td class="matched text-center">
                     <span>-</span>
                   </td> -->
                   <td class="verified text-center">
-                    <span>-</span>
+                    <span v-if="item.bulk_v_students" v-html="item.bulk_v_students"></span>
+                    <span v-else>-</span>
                   </td>
 
                   <td class="Auto-Verify">
@@ -232,16 +227,22 @@
                         item.verification_status.code == 'bulk_student_verified'
                       "
                     >
-                    <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
-                      <span
-                        v-if="item.verified_at"
-                        class="badge badge-pill badge-light-success"
-                        v-tooltip="dDate(item.verified_at.created_at)"
-                      >
-                        <i class="fa fa-check mr-25 text-success"></i>
-                        Verified
-                      </span>
-                    </router-link>
+                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
+                        <span
+                          v-if="item.verified_at"
+                          class="badge badge-pill badge-light-success"
+                          v-tooltip="dDate(item.verified_at.created_at)"
+                        >
+                          <i class="fa fa-check mr-25 text-success"></i>
+                          Verified
+                        </span>
+                      </router-link>
+                      <div>
+                        <small class="d-block" v-if="item.bulk_v_students ">Total Verified: {{ item.bulk_v_students }}</small>
+                        <small class="d-block" v-if="item.bulk_v_agent_not_matched ">Agent Not Matched: {{ item.bulk_v_agent_not_matched }}</small>
+                        <small class="d-block" v-if="item.bulk_v_student_not_matched ">Student Not Matched: {{ item.bulk_v_student_not_matched }}</small>
+                        <small class="d-block" v-if="item.bulk_v_intake_not_matched ">Intake Not Matched: {{ item.bulk_v_intake_not_matched }}</small>
+                      </div>
                     </div>
 
                   </td>
@@ -418,7 +419,7 @@ export default {
         );
         ref.wait_me(".wait_me_list_data");
         var res = await jq.get(
-          ref.url("api/v1/university/ajax/gateway_all_applications"),
+          ref.url("api/v1/uclan/ajax/gateway_all_applications"),
           params
         );
         this.listData = res.data.map((item) => {
@@ -470,25 +471,46 @@ export default {
       });
     },
     verify_bulk_students: async function (item) {
-      var ref = this;
-      var jq = ref.jq();
 
-      ref.wait_me(".table-responsive");
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
 
-      try {
-        const params = Object.assign({}, { intake_id: item.id });
-        var response = await jq.post(
-          ref.url(
-            "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
-          ),
-          params
-        );
-        this.getListData();
-        swal("Bulk Student Verified!", response.msg, "success");
-      } catch (err) {
-        ref.alert(ref.err_msg(err), "error");
-      } finally {
-        ref.wait_me(".table-responsive", "hide");
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Confirmation!',
+				text: 'This action will take time and can not be reverse or undo. Press Verify to start this operation or Cancel to close.',
+				icon: 'question',
+				showCancelButton: true,
+				confirmButtonText: 'Verify'
+			});
+
+			if(isConfirmed){
+
+        var ref = this;
+        var jq = ref.jq();
+
+        ref.wait_me(".table-responsive");
+
+        try {
+          const params = Object.assign({}, { intake_id: item.id });
+          var response = await jq.post(
+            ref.url(
+              "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
+            ),
+            params
+          );
+          this.getListData();
+          swal("Bulk Student Verified!", response.msg, "success");
+        } catch (err) {
+          ref.alert(ref.err_msg(err), "error");
+        } finally {
+          ref.wait_me(".table-responsive", "hide");
+        }
+
       }
     },
     bulk_student_status_update: async function (item, dropdown) {
