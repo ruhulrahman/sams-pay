@@ -359,7 +359,7 @@
                                         </div> -->
                                         
                                         <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1" v-tooltip="item.country ? item.country.name : ''">
+                                            <div class="avatar  mr-1" v-tooltip="item.country ? 'Headquater in ' + item.country.name : ''">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>

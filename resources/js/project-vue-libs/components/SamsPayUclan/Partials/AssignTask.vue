@@ -23,25 +23,25 @@
                         <div class="form-group row">
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="title">Title <span class="text-danger">*</span></label>
+                                    <label for="title"><b>Title</b> <span class="text-danger">*</span></label>
                                     <input type="text" v-model="form.task.title" class="form-control" id="title" placeholder="Enter titles">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="user_id">Responsible <span class="text-danger">*</span></label>
+                                    <label for="user_id"><b>Responsible</b> <span class="text-danger">*</span></label>
                                     <treeselect v-model="form.task_users.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="user_id">Tag <span class="text-danger"></span></label>
+                                    <label for="user_id"><b>Tag</b> <span class="text-danger"></span></label>
                                     <treeselect multiple v-model="form.task_users.tagged_user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_end_date">Due Date <span class="text-danger">*</span></label>
+                                    <label for="edit_end_date"><b>Due Date</b> <span class="text-danger">*</span></label>
                                         <flat-pickr
                                             id="edit_end_date"
                                             v-model="form.task.due_date"
@@ -52,7 +52,7 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="status_priority_id">Priority <span class="text-danger">*</span></label>
+                                    <label for="status_priority_id"><b>Priority</b> <span class="text-danger">*</span></label>
                                     <treeselect v-model="form.task.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
                                 </div>
                             </div>
@@ -63,7 +63,7 @@
                                 </div>
                             </div> -->
                             <div class="col-12">
-                                <label for="description">Description <span class="text-danger"></span></label>
+                                <label for="description"><b>Description</b> <span class="text-danger"></span></label>
                                 <vue-editor id="description editor1" :editor-toolbar="bodyContentCustomToolbar" v-model="form.task.description" placeholder="Enter description"></vue-editor>
                             </div>
                             <div class="col-12 mt-5">

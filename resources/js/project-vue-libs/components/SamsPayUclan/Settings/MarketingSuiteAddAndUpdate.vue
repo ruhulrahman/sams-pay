@@ -69,43 +69,43 @@
                                                 <div class="form-row">
                                                     <div class="col-2">
                                                         <div class="form-group">
-                                                            <label for="sender_name">Sender Name <span class="text-danger"></span></label>
+                                                            <label for="sender_name"><b>Sender Name</b> <span class="text-danger"></span></label>
                                                             <input disabled type="text" :value="cn(auth_user, 'university.notification_email_name', 'Name')" class="form-control" id="sender_name">
                                                         </div>
                                                     </div>
                                                     <div class="col-2">
                                                         <div class="form-group">
-                                                            <label for="sender_email">Sender Email <span class="text-danger"></span></label>
+                                                            <label for="sender_email"><b>Sender Email</b> <span class="text-danger"></span></label>
                                                             <input disabled type="text" :value="cn(auth_user, 'university.notification_email_address', 'Email')" class="form-control" id="sender_email" placeholder="Enter sender_email">
                                                         </div>
                                                     </div>
                                                     <div class="col-4">
                                                         <div class="form-group">
-                                                            <label for="campaign_name">Campaign Name <span class="text-danger">*</span></label>
+                                                            <label for="campaign_name"><b>Campaign Name</b> <span class="text-danger">*</span></label>
                                                             <input type="text" v-model="form.suite_email.campaign_name" class="form-control" id="campaign_name" placeholder="Enter campaign name">
                                                         </div>
                                                     </div>
                                                     <div class="col-4">
                                                         <div class="form-group">
-                                                            <label for="subject">Subject <span class="text-danger">*</span></label>
+                                                            <label for="subject"><b>Subject</b> <span class="text-danger">*</span></label>
                                                             <input type="text" v-model="form.suite_email.subject" class="form-control" id="subject" placeholder="Enter subject">
                                                         </div>
                                                     </div>
                                                     <div class="col-3">
                                                         <div class="form-group">
-                                                            <label for="region_ids">Region <span class="text-danger"></span></label>
+                                                            <label for="region_ids"><b>Region</b> <span class="text-danger"></span></label>
                                                             <treeselect multiple v-model="form.suite_email.region_ids" :options="regionTreeSelectList" placeholder="Select Region" id="region_ids" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="col-3">
                                                         <div class="form-group">
-                                                            <label for="country_ids">Country <span class="text-danger"></span></label>
+                                                            <label for="country_ids"><b>Country</b> <span class="text-danger"></span></label>
                                                             <treeselect multiple v-model="form.suite_email.country_ids" :options="countryTreeSelectList" placeholder="Select country" id="country_ids" autocomplete="off"/>
                                                         </div>
                                                     </div>
                                                     <div class="col-3">
                                                         <div class="form-group">
-                                                            <label for="recipients_status">Recipients Status <span class="text-danger"></span></label>
+                                                            <label for="recipients_status"><b>Recipients Status</b> <span class="text-danger"></span></label>
                                                             <treeselect v-model="form.suite_email.recipients_status" :options="treeselectStatusList" placeholder="Select Recipients Status" id="recipients_status" autocomplete="off"/>
                                                             <p class="text-warning text-justify">{{ activeMsg }}</p>
                                                         </div>
@@ -114,7 +114,7 @@
                                                 <div class="form-row">
                                                     <div class="col-12">
                                                         <div class="form-group">
-                                                            <label for="agent_company_ids">Recipients <span class="text-danger">*</span></label>
+                                                            <label for="agent_company_ids"><b>Recipients</b> <span class="text-danger">*</span></label>
                                                             <div class="d-flex">
                                                                 <treeselect v-if="!form.suite_email.agent_company_select_all" multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
                                                                 <b-form-checkbox
@@ -123,7 +123,7 @@
                                                                     id="checkbox-1"
                                                                     v-model="form.suite_email.agent_company_select_all"
                                                                     >
-                                                                    All
+                                                                    <b>All</b>
                                                                     </b-form-checkbox>
                                                             </div>
                                                         </div>
@@ -157,7 +157,7 @@
                                                         <div class="form-row">
                                                             <div class="col-12" v-if="index == 0">
                                                                 <div class="form-group">
-                                                                    <label for="title">Header <span class="text-danger"></span></label>
+                                                                    <label for="title"><b>Header</b> <span class="text-danger"></span></label>
                                                                     <!-- <input type="text" v-model="row.title" class="form-control" id="title" placeholder="Enter header"> -->
                                                                     <input type="text" v-model="form.suite_email.header" class="form-control" id="title" placeholder="Enter header">
                                                                 </div>
@@ -170,7 +170,7 @@
                                                                             <i class="fa fa-minus-circle text-danger cursor-pointer" @click="remove_template_image_from_row(index)"></i>
                                                                         </span>
                                                                     </div>
-                                                                    <label for="image_file">Email Image (Allowed File Type: jpg/jpeg/png/gif)<span class="text-danger"></span></label>
+                                                                    <label for="image_file"><b>Email Image (Allowed File Type: jpg/jpeg/png/gif)</b><span class="text-danger"></span></label>
                                                                     <!-- <b-form-file
                                                                         :ref="'image_file'+index"
                                                                         :id="'image_file'+index"
@@ -187,19 +187,19 @@
                                                             </div>
                                                             <div class="col-12">
                                                                 <div class="form-group">
-                                                                    <label for="body_content">Email Body <span class="text-danger">*</span></label>
+                                                                    <label for="body_content"><b>Email Body</b> <span class="text-danger">*</span></label>
                                                                     <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="row.body_text" id="body_content" placeholder="Enter email body content"></vue-editor>
                                                                 </div>
                                                             </div>
                                                             <div class="col-12">
                                                                 <div class="form-group">
-                                                                    <label for="btn">Button Text <span class="text-danger"></span></label>
+                                                                    <label for="btn"><b>Button Text</b> <span class="text-danger"></span></label>
                                                                     <input type="text" v-model="row.btn" class="form-control" id="btn" placeholder="Enter button text">
                                                                 </div>
                                                             </div>
                                                             <div class="col-12">
                                                                 <div class="form-group">
-                                                                    <label for="url">Button Url <span class="text-danger"></span></label>
+                                                                    <label for="url"><b>Button Url</b> <span class="text-danger"></span></label>
                                                                     <input type="url" v-model="row.url" class="form-control" id="url" placeholder="Enter button url">
                                                                 </div>
                                                             </div>
