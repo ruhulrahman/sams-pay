@@ -517,14 +517,14 @@
             </template>
         </b-modal> -->
                                     
-        <b-modal ref="recruitment_territory_list_modal" class="text-center">
+        <b-modal ref="recruitment_territory_list_modal" :size="recruitmentMarketsModalTableSize" class="text-center">
             <template #modal-title>
                 <span class="text-uclan">Recruitment Territory Countries</span>
             </template>
 
             <table class="table table-bordered table-sm">
                 <tr>
-                    <th colspan="2" class="text-center">Countries</th>
+                    <th :colspan="recruitmentMarketsModalTableThColSpan" class="text-center">Countries</th>
                 </tr>
                     <tr v-for="(chunk, index) in recruitmentMarketsModalList" :key="index">
                         <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
@@ -713,14 +713,28 @@ export default{
                 }
             ],
             download_url:'#',
-            recruitmentMarketsModalList: []
+            recruitmentMarketsModalList: [],
+            recruitmentMarketsModalTableSize: 'md',
+            recruitmentMarketsModalTableThColSpan: '',
         };
     },
     watch: {
     },
     methods:{
         showRecruitmentTerritoryListModal: function (item) {
-            this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 2)
+            if (item.recruitment_markets.length > 10 && item.recruitment_markets.length <= 28) {
+                this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 2)
+                this.recruitmentMarketsModalTableSize = 'md'
+                this.recruitmentMarketsModalTableThColSpan = 2
+            } else if (item.recruitment_markets.length > 28) {
+                this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 3)
+                this.recruitmentMarketsModalTableSize = 'lg'
+                this.recruitmentMarketsModalTableThColSpan = 3
+            } else {
+                this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 1)
+                this.recruitmentMarketsModalTableSize = 'sm'
+                this.recruitmentMarketsModalTableThColSpan = ''
+            }
             this.$refs.recruitment_territory_list_modal.show()
         },
         send_email_action_button_show: function () {

@@ -838,7 +838,7 @@
         </div>
     </div>
 
-      <b-modal ref="primary_market_list_modal" class="text-center">
+      <b-modal ref="primary_market_list_modal" :size="primaryMarketsModalTableSize" class="text-center">
           <template #modal-title>
               <span class="text-uclan">Primary Market Countries</span>
           </template>
@@ -852,7 +852,7 @@
 
           <table class="table table-bordered table-sm">
                 <tr>
-                    <th colspan="2" class="text-center">Countries</th>
+                    <th :colspan="primaryMarketsModalTableThColSpan" class="text-center">Countries</th>
                 </tr>
                     <tr v-for="(chunk, index) in primaryMarketsModalList" :key="index">
                         <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
@@ -869,20 +869,14 @@
           </template>
       </b-modal>
 
-      <b-modal ref="recruitment_territory_list_modal" class="text-center">
-          <template #modal-title>
-              <span class="text-uclan">Recruitment Territory Countries</span>
-          </template>
-          <!-- <div class="b-avatar-group" v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
-              <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                  <span v-for="recMarket in recruitmentMarketsModalList" :key="recMarket.id" v-tooltip="recMarket.country.name" class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin: 10px">
-                      <span class="b-avatar-img"><img :src="recMarket.country.flag_url" alt="avatar"></span>
-                  </span>
-              </div>
-          </div> -->
-          <table class="table table-bordered table-sm">
+      <b-modal ref="recruitment_territory_list_modal" :size="recruitmentMarketsModalTableSize" class="text-center">
+            <template #modal-title>
+                <span class="text-uclan">Recruitment Territory Countries</span>
+            </template>
+
+            <table class="table table-bordered table-sm">
                 <tr>
-                    <th colspan="2" class="text-center">Countries</th>
+                    <th :colspan="recruitmentMarketsModalTableThColSpan" class="text-center">Countries</th>
                 </tr>
                     <tr v-for="(chunk, index) in recruitmentMarketsModalList" :key="index">
                         <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
@@ -894,10 +888,10 @@
                     </tr>
             </table>
 
-          <template #modal-footer>
-              <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
-          </template>
-      </b-modal>
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
+            </template>
+        </b-modal>
 
       <activity-log :log_data="agentActivitylog" ref="agent_activity_log_modal"></activity-log>
 
@@ -1054,16 +1048,45 @@ export default {
       },
       comm_structure: [],
       recruitmentMarketsModalList: [],
+      recruitmentMarketsModalTableSize: 'md',
+      recruitmentMarketsModalTableThColSpan: '',
       primaryMarketsModalList: [],
+      primaryMarketsModalTableSize: 'md',
+      primaryMarketsModalTableThColSpan: '',
     };
   },
   methods: {
-    showPrimaryMarketListModal: function (agentCompany) {
-        this.primaryMarketsModalList = this.chunk(agentCompany.territory.maps, 2)
+    showPrimaryMarketListModal: function (item) {
+        this.primaryMarketsModalList = this.chunk(item.territory.maps, 2)
+        if (item.territory.maps.length > 10 && item.territory.maps.length <= 28) {
+            this.primaryMarketsModalList = this.chunk(item.territory.maps, 2)
+            this.primaryMarketsModalTableSize = 'md'
+            this.primaryMarketsModalTableThColSpan = 2
+        } else if (item.territory.maps.length > 28) {
+            this.primaryMarketsModalList = this.chunk(item.territory.maps, 3)
+            this.primaryMarketsModalTableSize = 'lg'
+            this.primaryMarketsModalTableThColSpan = 3
+        } else {
+            this.primaryMarketsModalList = this.chunk(item.territory.maps, 1)
+            this.primaryMarketsModalTableSize = 'sm'
+            this.primaryMarketsModalTableThColSpan = ''
+        }
         this.$refs.primary_market_list_modal.show()
     },
     showRecruitmentTerritoryListModal: function (item) {
-        this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 2)
+        if (item.recruitment_markets.length > 10 && item.recruitment_markets.length <= 28) {
+            this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 2)
+            this.recruitmentMarketsModalTableSize = 'md'
+            this.recruitmentMarketsModalTableThColSpan = 2
+        } else if (item.recruitment_markets.length > 28) {
+            this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 3)
+            this.recruitmentMarketsModalTableSize = 'lg'
+            this.recruitmentMarketsModalTableThColSpan = 3
+        } else {
+            this.recruitmentMarketsModalList = this.chunk(item.recruitment_markets, 1)
+            this.recruitmentMarketsModalTableSize = 'sm'
+            this.recruitmentMarketsModalTableThColSpan = ''
+        }
         this.$refs.recruitment_territory_list_modal.show()
     },
     toggle_modal_form: function () {
