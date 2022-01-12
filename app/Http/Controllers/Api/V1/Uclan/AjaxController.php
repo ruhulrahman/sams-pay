@@ -84,6 +84,116 @@ class AjaxController extends Controller{
 				)->find($req->intake_id)
 			]);
 
+		}elseif($name == "gateway_all_applications"){
+
+			/*Pagination insilization code*/
+			$per_page=$default_per_page;
+			$current_page=1;
+
+			if(request()->query('page')) $current_page=(int) request()->query('page');
+
+			if($current_page > 1) $skip=$per_page*($current_page-1);
+			else $skip=0;
+			/*End of Pagination insilization code*/
+			
+
+			$past_date = now()->subDays(30)->toDateTimeString();
+			$cur_date = now()->toDateTimeString();
+
+			$qb = model('UniversityIntake')::with('intake_status', 'verification_status', 'university.agent_companies', 'intake_status')->where(
+					'uni_id', $auth_user->institute_id
+			)->orderBy(
+					'intake_month', 'DESC'
+			);
+
+			$intake_count=(clone $qb)->count();
+			$intakes=$qb->skip($skip)->take($per_page)->get();
+
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			$bulk_v_status=get_status('bulk_verification_student_status_verified');
+
+			$bulk_v_agent_not_matched_status=get_status(
+				'bulk_verification_student_status_agent_not_matched'
+			);
+
+			$bulk_v_student_not_matched_status=get_status(
+				'bulk_verification_student_status_student_not_matched'
+			);
+
+			$bulk_v_intake_not_matched_status=get_status(
+				'bulk_verification_student_status_intake_not_matched'
+			);
+
+	    $result=[];
+
+	    foreach($intakes as $row){
+
+				$related_agents = model('AgentStudentList')::where(['intake_id' => $row->id])->count();
+
+				$related_students = model('AgentStudent')::where([
+					'intake_id' => $row->id,
+					'submission_status_id'=>$as_submitted_status->id
+				])->count();
+
+				$bs_qb=model('BulkAgentStudent')::where([
+					'bulk_intake_id'=>$row->id
+				]);
+
+				$bulk_v_students=(clone $bs_qb)->where([
+					'bulk_verification_status_id'=>$bulk_v_status->id
+				])->count();
+
+				$bulk_v_agent_not_matched=(clone $bs_qb)->where([
+					'bulk_verification_status_id'=>$bulk_v_agent_not_matched_status->id
+				])->count();
+
+				$bulk_v_student_not_matched=(clone $bs_qb)->where([
+					'bulk_verification_status_id'=>$bulk_v_student_not_matched_status->id
+				])->count();
+
+				$bulk_v_intake_not_matched=(clone $bs_qb)->where([
+					'bulk_verification_status_id'=>$bulk_v_intake_not_matched_status->id
+				])->count();
+
+	      array_push($result, [
+					'id'=>$row->id,
+					'intake_name'=>$row->name,
+					'agent'=>$row->name,
+					'student'=>'Not Specified',
+					'tuition_fees'=>'Not Specified',
+					'commission'=>'Not Specified',
+					'start'=>$row->start_date,
+					'deadline'=>$row->end_date,
+					'intake_status'=>$row->intake_status,
+					'bulk_verification_status_id'=> $row->verification_status ? $row->verification_status->id : '',
+					'bulk_verification_status_name'=> $row->verification_status ? $row->verification_status->name : '',
+					'bulk_verification_status_data'=> $row->verification_status ? $row->verification_status->data : '',
+					'bulk_verification_status_code'=> $row->verification_status ? $row->verification_status->code : '',
+					// 'related_agents'=> cn($row, 'university.agent_companies', NULL),
+					'intake_status'=>$row->intake_status,
+					'verification_status'=>$row->verification_status,
+					'related_agents'=> $related_agents,
+					'related_students'=> $related_students,
+					'verified_at'=>act_logs(
+						$row, 'act_log_bulk_as_verified'
+					)->first(),
+					'bulk_students'=>(clone $bs_qb)->count(),
+					'bulk_v_students'=>$bulk_v_students,
+					'bulk_v_agent_not_matched'=>$bulk_v_agent_not_matched,
+					'bulk_v_student_not_matched'=>$bulk_v_student_not_matched,
+					'bulk_v_intake_not_matched'=>$bulk_v_intake_not_matched
+	      ]);
+
+	    } //End for each
+
+			return laravel_paginate_array(
+					$intake_count,
+					$per_page,
+					$current_page,
+					$result
+			);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

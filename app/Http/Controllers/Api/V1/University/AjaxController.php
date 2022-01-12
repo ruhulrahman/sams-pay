@@ -399,8 +399,6 @@ class AjaxController extends Controller{
 					'submission_status_id' => $as_submitted_status->id,
 				])->whereNotNull('verified_at')->count();
 
-				info($verified_bulk_student);
-
 				$unverified_bulk_student = model('AgentStudent')::where([
 					'intake_id' => $row->id,
 					'submission_status_id' => $as_submitted_status->id,
