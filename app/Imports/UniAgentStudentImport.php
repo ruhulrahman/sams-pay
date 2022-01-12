@@ -54,7 +54,7 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
 
             if ($country) {
                 $recruitmentMarket = model('RecruitmentMarket')::where([
-                    'agent_company' => $agentCompany->id,
+                    'agent_company_id' => $agentCompany->id,
                     'country_id' => $country->id,
                 ])->first();
 
