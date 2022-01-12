@@ -42,34 +42,21 @@
               </h3>
             </div>
 
-            <!-- <div class="col text-right">
-              <button class="btn btn-light" v-on:click="toggle_actions()">
-                Actions
-                <i v-if="flag.show_actions" class="fa fa-chevron-up" aria-hidden="true"></i>
-                <i v-else class="fa fa-chevron-down" aria-hidden="true"></i>
-              </button>
-            </div> -->
+            <div class="col text-right">
+              <router-link class="btn btn-sm btn-light" to="/gateway/all-application">
+                Go Back To All Lists
+              </router-link>
+            </div>
 
             <div v-if="show_actions()" class="col text-right">
               <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data(true)">Remove All Data</button>
               <!-- <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button> -->
-              <button class="btn btn-sm btn-success">Verify All Data</button>
+              <button class="btn btn-sm btn-success" v-on:click="verify_bulk_students()">Verify All Data</button>
             </div>
 
           </div>
         </div>
         <div class="card-body p-0">
-
-          <div v-if="flag.show_actions" class="form-row m-1">
-            <div class="col"></div>
-
-            <div v-if="show_actions()" class="col text-right">
-              <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data()">Remove All</button>
-              <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button>
-              <button class="btn btn-sm btn-success">Verify All</button>
-            </div>
-
-          </div>
 
           <div class="table-responsive">
             <table class="table table-hover">
@@ -120,18 +107,6 @@
                   </td>
                   <td class="course_name" v-html="item.subject"></td>
                   <td class="text-center verification-status">
-                    <!-- <button
-                      v-if="item.verified_at == null"
-                      class="btn btn-success"
-                      @click="bulkAgentStudentVerify(item)"
-                    >
-                      Verify
-                    </button>
-                    <small
-                      v-else
-                      class="badge badge-success"
-                      v-html="'Vefified at : ' + dDate(item.verified_at)"
-                    ></small> -->
                     <span class="badge badge-pill" :class="sv_class(item)" v-html="cn(item, 'bulk_verification_status.name', 'Unverified')"></span>
 
                   </td>
@@ -179,7 +154,7 @@ export default {
   name: "BulkVerficationList",
   components: {
     MainLayout,
-    BPagination,
+    BPagination
   },
   data: () => {
     return {
@@ -192,9 +167,7 @@ export default {
       },
       agencyList: [],
       listData: null,
-      flag: {
-        show_actions: false,
-      },
+      flag: {},
       form: {
         uni_course_level: {
           checked_all: false,
@@ -212,21 +185,6 @@ export default {
         name: "IntakeWiseAgentList",
         params: { id: this.hash_id(item.id) },
       });
-    },
-    bulkAgentStudentVerify: async function (item) {
-      var ref = this;
-      var jq = ref.jq();
-      try {
-        var res = await jq.post(
-          ref.url("api/v1/uclan/ajax/bulk_agent_student_verify"),
-          item
-        );
-        ref.alert(res.msg);
-        this.getListData();
-      } catch (err) {
-        ref.alert(ref.err_msg(err), "error");
-        item.mapped_with_uni = !item.mapped_with_uni;
-      }
     },
     getListData: async function () {
       var ref = this;
@@ -304,9 +262,6 @@ export default {
         ref.alert(ref.err_msg(err), "error");
       }
     },
-    toggle_actions: function(){
-      this.flag.show_actions=!this.flag.show_actions;
-    },
     remove_imported_data: async function(re_upload=false){
 
 			var swal_confirm = Swal.mixin({
@@ -366,8 +321,9 @@ export default {
     },
     show_actions: function(){
 
+      if(!this.intake) return false;
+
       var ivs=this.cn(this, 'intake.verification_status.code', null);
-      console.log('ivs', ivs);
       if(ivs=='bulk_student_verified') return false;
       else return true;
       
@@ -377,6 +333,50 @@ export default {
       var color=this.cn(row, 'bulk_verification_status.parsed_data.color', 'warning');
       return `badge-light-${color}`;
 
+    },
+    verify_bulk_students: async function () {
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Are you sure you want to auto verify the uploaded data?',
+				text: 'This action will take time and can not be reverse or undo. Press Verify to start this operation or Cancel to close.',
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Verify'
+			});
+
+			if(isConfirmed){
+
+        var ref = this;
+        var jq = ref.jq();
+
+        ref.wait_me(".table-responsive");
+
+        try {
+          const params = Object.assign({}, { intake_id: this.intake.id });
+          var res = await jq.post(
+            ref.url(
+              "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
+            ),
+            params
+          );
+          ref.alert(res.msg);
+          await ref.get_intake_info();
+          ref.getListData();
+        } catch (err) {
+          ref.alert(ref.err_msg(err), "error");
+        } finally {
+          ref.wait_me(".table-responsive", "hide");
+        }
+
+      }
     }
   },
   computed: {

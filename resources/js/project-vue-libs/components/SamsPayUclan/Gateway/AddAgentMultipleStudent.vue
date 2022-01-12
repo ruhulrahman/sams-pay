@@ -144,7 +144,7 @@
                         <div class="col-12">
                             <div class="card" v-show="!excelFileImported">
                                 <div class="card-header">
-                                    <h4 class="card-title">EXCEL File Upload For Multiple Agent Student Add</h4>
+                                    <h4 class="card-title">Add Lists From Agents Through EXCEL File Upload</h4>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">
@@ -202,7 +202,10 @@
                                     <!-- <div v-for="(item, index) in importedList" :key="index">
                                         <p><span class="badge badge-dark" v-if="item.duplicate_item == 1">{{ item.email }}</span></p>
                                     </div> -->
-                                    <button @click="excelFileImported = false" class="btn btn-primary mb-2 pull-right">Back To New Upload</button>
+                                    <button @click="remove_and_re_upload()" class="btn btn-danger mb-2">Remove All Data</button>
+
+                                    <button @click="processToUploadData(importedList)" class="btn btn-success mb-2 pull-right">Process To Upload Data</button>                                    
+                                    
                                     <div class="table-responsive">
                                         <table class="table table-hover" id="uni_agent_multiple_student_upload">
                                             <thead>
@@ -259,7 +262,7 @@
                                                 </tr>
                                             </tbody>
                                         </table>
-                                        <button @click="processToUploadData(importedList)" class="btn btn-success mb-2 pull-right">Process To Upload Data</button>
+                                        <!-- <button @click="processToUploadData(importedList)" class="btn btn-success mb-2 pull-right">Process To Upload Data</button> -->
                                     </div>
                                 </div>
                             </div>
@@ -560,6 +563,24 @@ export default{
                 }
             }
         },
+        remove_and_re_upload: function(){
+
+            swal({
+                title: "Are you sure you want to remove the data?",
+                text: "Press Yes to Confirm or Cancel",
+                type: "warning",
+                showCancelButton: true,
+                cancelButtonClass: "btn-light",
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+            }, (isConfirm)=>{
+
+                if(isConfirm) this.excelFileImported = false;              
+
+            });
+             
+        }
     },
     mounted: async function(){
         feather.replace();

@@ -24,7 +24,7 @@
                         <div class="col-12">
                             <div class="card" v-show="!excelFileImported">
                                 <div class="card-header">
-                                    <h4 class="card-title">EXCEL File Upload For Multiple  Agent Add</h4>
+                                    <h4 class="card-title">Add Multiple Agents Through EXCEL File Upload</h4>
                                     <!-- <a :href="url('static/agent_company_upload_file_sample.xlsx')" download>
                                         Download a sample EXCEL format
                                     </a> -->

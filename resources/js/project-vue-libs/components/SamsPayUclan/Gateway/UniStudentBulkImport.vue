@@ -22,7 +22,7 @@
               <div class="card">
                 <div class="card-header">
                   <h4 class="card-title">
-                    EXCEL file upload for bulk agent student
+                    Add Student Data For Auto Verification Through EXCEL File Upload
                   </h4>
                 </div>
                 <div class="card-body">
@@ -60,6 +60,9 @@
                         <i data-feather="trash" class="mr-25"></i>
                         <span class="align-middle">Clear Dropzone</span>
                       </button>
+                      <router-link class="btn btn-light pull-right" to="/gateway/all-application">
+                          Go Back To Gateway List
+                      </router-link>
                       <vue-dropzone
                         ref="agent_list_upload_dropzone"
                         class="dropzone dropzone-area"

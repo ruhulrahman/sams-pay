@@ -20,7 +20,7 @@
                     </router-link>
                   </li>
                   <li class="breadcrumb-item" v-html="cn(intake, 'name', 'Loading...')"></li>
-                  <li class="breadcrumb-item active">Bulk Verification</li>
+                  <li class="breadcrumb-item active">Auto Verification</li>
                 </ol>
               </div>
             </div>
@@ -41,10 +41,21 @@
               Go Back To Gateway List
             </router-link>
           </div>
-          <div class="card-body p-1 pb-3">
+          <div class="card-body p-1">
             <div class="row">
               <div class="col">
-                <table class="table table-bordered">
+
+                <button class="btn btn-outline-primary">
+                  Total Students Found
+                  <span class="badge badge-primary" v-html="integer(total_imported)"></span>
+                </button>
+
+                <button class="btn btn-outline-primary ml-50">
+                  Total Agents Found
+                  <span class="badge badge-primary" v-html="integer(related_agents)"></span>
+                </button>
+
+                <!-- <table class="table table-bordered">
                   <tr>
                     <th colspan="2" class="text-center bg-light-primary">
                       Bulk Student Import Summary for
@@ -52,78 +63,142 @@
                       Intake
                     </th>
                   </tr>
-                  <!-- <tr>
-                    <td>
-                      <h4>Total uploaded student</h4>                      
-                    </td>
-                    <th class="text-right" v-html="total_imported"></th>
-                  </tr> -->
+
                   <tr>
                     <td>
                       <h4>Students Found</h4>
                     </td>
                     <th class="text-right" v-html="total_imported"></th>
                   </tr>
-                  <!-- <tr>
-                    <td>
-                      <h4>Failed to import</h4>
-                    </td>
-                    <th class="text-right">3</th>
-                  </tr> -->
+
                   <tr>
                     <td>
                       <h4>Agents Found</h4>
                     </td>
                     <th class="text-right" v-html="related_agents"></th>
                   </tr>
-                </table>
+                </table> -->
               </div>
               <div class="col">
-                <!-- <h4>
-                  <i class="fa fa-exclamation-triangle text-warning" aria-hidden="true"></i>
-                  Please take appropriate action based on this bulk student import summary.
-                </h4> -->
-                <div class="form-row mt-1">
-                  <div class="col-3" v-if="intake">
-                    <router-link
+
+                <div class="form-row">
+                  <div class="col-4" v-if="intake">
+                    <!-- <router-link
                       :to="'/gateway/bulk-verfication-list/'+hash_id(intake.id)"
                       class="btn btn-primary btn-block"
                     >
                       <i class="fa fa-th-list" aria-hidden="true"></i>
                       Show Data
-                    </router-link>
+                    </router-link> -->
+                    <button class="btn btn-primary btn-block" v-on:click="toggle_show_data()">
+                      <i class="fa fa-th-list mr-25" aria-hidden="true"></i>
+                      <span v-show="!flag.show_data">Show Data</span>  
+                      <span v-show="flag.show_data">Hide Data</span>  
+                    </button>
                   </div>
                   <div class="col-4">
-                    <button class="btn btn-success btn-block">
+                    <button class="btn btn-danger btn-block" v-on:click="remove_imported_data(true)">
+                      <i class="fa fa-trash mr-25" aria-hidden="true"></i>
+                      Remove All Data
+                    </button>
+                  </div>
+                  <div class="col-4">
+                    <button class="btn btn-success btn-block" v-on:click="verify_bulk_students()">
                       <i class="fa fa-check-square-o" aria-hidden="true"></i>
                       Verify All Data
                     </button>
                   </div>
-                  <div class="col-5">
-                    <button class="btn btn-warning btn-block" v-on:click="remove_imported_data(true)">
-                      <i class="fa fa-repeat" aria-hidden="true"></i>
-                      Remove And Re Upload Data
-                    </button>
-                  </div>
                 </div>
-                <!-- <div class="form-row mt-1">
-                  <div class="col-6">
-                    <button class="btn btn-warning btn-block" v-on:click="remove_imported_data(true)">
-                      <i class="fa fa-repeat" aria-hidden="true"></i>
-                      Remove And Re Upload Data
-                    </button>
-                  </div>
-                  <div class="col-6">
-                    <button class="btn btn-danger btn-block" v-on:click="remove_imported_data()">
-                      <i class="fa fa-trash-o" aria-hidden="true"></i>
-                      Remove This Imported Data
-                    </button>
-                  </div>
-                </div> -->
+
               </div>
             </div>
           </div>
         </div>
+
+        <div v-if="flag.show_data" class="card mt-1">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th width="75px">#</th>
+                    <th>Banner Code</th>
+                    <th>Uni Ref.</th>
+                    <th>Student</th>
+                    <th>Intake</th>
+                    <!-- <th>University</th> -->
+                    <!-- <th>Start Date</th>
+                    <th>Added By</th> -->
+                    <th>Course Level</th>
+                    <th>Course Name</th>
+                    <th>Verification status</th>
+                  </tr>
+                </thead>
+                <tbody v-if="listData && listData.length > 0">
+                  <tr v-for="(item, index) in listData" :key="index">
+                    <td v-html="index + pagination.slOffset"></td>
+                    <td>
+                      <span v-html="item.agent_ref_no"></span>
+                      <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
+                    </td>
+                    <td v-html="item.uni_ref_no"></td>
+                    <td v-html="item.first_name + ' ' + item.last_name"></td>
+                    <td>
+
+                      <span v-if="item.intake" v-html="item.intake.name"></span>
+                      <i v-else class="fa fa-exclamation-triangle text-warning" v-tooltip="'Invalid Intake'"></i>
+
+                      <i v-if="item.intake_id && item.intake_id!=intake.id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Mismatched Intake'"></i>
+
+                    </td>
+                    <!-- <td v-html="item.university.name"></td> -->
+                    
+                    <!-- <td v-html="dDate(item.start_date)"></td> -->
+                    <!-- <td v-html="item.added_by.name"></td> -->
+                    <td class="course_level">
+
+                      <div v-if="cn(item.course_level, 'name', null)" class="text-left" v-html="item.course_level.name">
+                      </div>
+                      <div v-else class="text-center">
+                        <i class="fa fa-exclamation-triangle text-warning" v-tooltip="'Invalid Course Level'"></i>
+                      </div>                   
+                      
+                    </td>
+                    <td class="course_name" v-html="item.subject"></td>
+                    <td class="text-center verification-status">
+                      <span class="badge badge-pill" :class="sv_class(item)" v-html="cn(item, 'bulk_verification_status.name', 'Unverified')"></span>
+
+                    </td>
+                  </tr>
+                </tbody>
+                <tbody v-else>
+                  <tr>
+                    <th colspan="9" class="text-center">
+                      <span v-if="listData === null" >Processing...</span>
+                      <span v-else>
+                        <i
+                          class="fa fa-exclamation-triangle text-danger"
+                          aria-hidden="true"
+                        ></i>
+                        Found no student data.
+                      </span>                    
+                    </th>
+                  </tr>
+                </tbody>
+              </table>
+              <b-pagination
+                class="mt-1 mr-1"
+                align="right"
+                v-model="pagination.currentPage"
+                pills
+                :per-page="pagination.perPage"
+                :total-rows="pagination.totalRows"
+              >
+              </b-pagination>
+            </div>
+          </div>
+        </div>
+
       </div>
       <!-- END: Content-->
 
@@ -137,11 +212,13 @@
 import MainLayout from "./../MainLayout.vue";
 import feather from "feather-icons";
 import Swal from 'sweetalert2';
+import { BPagination } from "bootstrap-vue";
 
 export default {
   name: "BulkStudentImportSummary",
   components: {
     MainLayout,
+    BPagination
   },
   data: () => {
     return {
@@ -149,6 +226,10 @@ export default {
       ba_log: null,
       total_imported: 0,
       related_agents: 0,
+      listData: null,
+      flag:{
+        show_data:false
+      }
     };
   },
   methods: {
@@ -242,7 +323,92 @@ export default {
 
 			}
 
-		}
+		},
+    verify_bulk_students: async function () {
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-success mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Are you sure you want to auto verify the uploaded data?',
+				text: 'This action will take time and can not be reverse or undo. Press Verify to start this operation or Cancel to close.',
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Verify'
+			});
+
+			if(isConfirmed){
+
+        var ref = this;
+        var jq = ref.jq();
+
+        ref.wait_me(".table-responsive");
+
+        try {
+          const params = Object.assign({}, { intake_id: this.intake.id });
+          var res = await jq.post(
+            ref.url(
+              "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
+            ),
+            params
+          );
+          ref.alert(res.msg);
+          this.$router.push('/gateway/all-application');
+        } catch (err) {
+          ref.alert(ref.err_msg(err), "error");
+        } finally {
+          ref.wait_me(".table-responsive", "hide");
+        }
+
+      }
+    },
+    getListData: async function () {
+      var ref = this;
+      var jq = ref.jq();
+      try {
+        const params = Object.assign(
+          {},
+          {
+            page: this.pagination.currentPage,
+            per_page: this.pagination.perPage,
+            intake_id: this.intake.id,
+          }
+        );
+
+        ref.wait_me(".wait_me_list_data");
+        var res = await jq.get(
+          ref.url("api/v1/uclan/ajax/get_bulk_agent_student_list"),
+          params
+        );
+        this.listData = res.data;
+        this.paginationData(res);
+      } catch (err) {
+        ref.alert(ref.err_msg(err), "error");
+      } finally {
+        ref.wait_me(".wait_me_list_data", "hide");
+      }
+    },
+    toggle_show_data: function(){
+
+      var ref=this;
+      ref.flag.show_data=!ref.flag.show_data;
+
+      if(ref.flag.show_data){
+        ref.getListData();
+      }else ref.listData=null;
+
+    },
+    sv_class: function(row){
+
+      var color=this.cn(row, 'bulk_verification_status.parsed_data.color', 'warning');
+      return `badge-light-${color}`;
+
+    }
   },
   created: function(){
     this.setup_urls();

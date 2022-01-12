@@ -481,9 +481,9 @@ export default {
 			});
 
 			var {isConfirmed} = await swal_confirm.fire({
-				title: 'Confirmation!',
+				title: 'Are you sure you want to auto verify the uploaded data?',
 				text: 'This action will take time and can not be reverse or undo. Press Verify to start this operation or Cancel to close.',
-				icon: 'question',
+				icon: 'warning',
 				showCancelButton: true,
 				confirmButtonText: 'Verify'
 			});
@@ -497,14 +497,14 @@ export default {
 
         try {
           const params = Object.assign({}, { intake_id: item.id });
-          var response = await jq.post(
+          var res = await jq.post(
             ref.url(
               "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
             ),
             params
           );
           this.getListData();
-          swal("Bulk Student Verified!", response.msg, "success");
+          ref.alert(res.msg);
         } catch (err) {
           ref.alert(ref.err_msg(err), "error");
         } finally {
