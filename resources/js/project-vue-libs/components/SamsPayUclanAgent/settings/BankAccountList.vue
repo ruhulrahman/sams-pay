@@ -136,35 +136,35 @@
                 <h5 class="card-title text-primary" v-if="form.bankAccountInfo.id">Edit Bank Account</h5>
                 <div class="add_permits_form">
                     <div class="form-group">
-                        <label for="bank_name">Bank Name <span class="text-danger">*</span></label>
+                        <label for="bank_name"><b>Bank Name</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.bankAccountInfo.bank_name" class="form-control" id="bank_name" placeholder="Enter bank name">
                     </div>
                     <div class="form-group">
-                        <label for="beneficiary_name">Beneficiary Name <span class="text-danger">*</span></label>
+                        <label for="beneficiary_name"><b>Beneficiary Name</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.bankAccountInfo.beneficiary_name" class="form-control" id="beneficiary_name" placeholder="Enter beneficiary name">
                     </div>
                     <div class="form-group">
-                        <label for="account_number">Account Number <span class="text-danger">*</span></label>
+                        <label for="account_number"><b>Account Number</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.bankAccountInfo.account_number" class="form-control" id="account_number" placeholder="Enter account number">
                     </div>
                     <div class="form-group">
-                        <label for="iban_number">IBAN Number <span class="text-danger">*</span></label>
+                        <label for="iban_number"><b>IBAN Number</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.bankAccountInfo.iban_number" class="form-control" id="iban_number" placeholder="Enter iban number">
                     </div>
                     <div class="form-group">
-                        <label for="swift_code">Swift Code <span class="text-danger"></span></label>
+                        <label for="swift_code"><b>Swift Code</b> <span class="text-danger"></span></label>
                         <input type="text" v-model="form.bankAccountInfo.swift_code" class="form-control" id="swift_code" placeholder="Enter swift code">
                     </div>
                     <div class="form-group">
-                        <label for="sort_code">Sort Code <span class="text-danger">*</span></label>
+                        <label for="sort_code"><b>Sort Code</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.bankAccountInfo.sort_code" class="form-control" id="sort_code" placeholder="Enter sort code">
                     </div>
                     <div class="form-group">
-                        <label for="address">Address <span class="text-danger">*</span></label>
+                        <label for="address"><b>Address</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.bankAccountInfo.address" class="form-control" id="address" placeholder="Enter address">
                     </div>
                     <div class="form-group">
-                        <label for="country_id">Country <span class="text-danger">*</span></label>
+                        <label for="country_id"><b>Country</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.bankAccountInfo.country_id" :options="countryList" placeholder="Select country" id="country_id" autocomplete="off"/>
                     </div>
                     <!-- <div class="form-group">

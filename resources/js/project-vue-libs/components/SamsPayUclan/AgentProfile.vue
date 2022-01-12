@@ -647,7 +647,7 @@
         </div>
       </div>
 
-      <!-- Agent company edit -->
+      <!-- Agent Company Info Edit -->
       <div class="row" v-if="this.editItem">
           <div class="col-md-6"></div>
           <div class="col-md-6">
@@ -677,7 +677,7 @@
                           </div> -->
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="country_id"><b>Country Registered Office</b> <span class="text-danger">*</span></label>
+                                  <label for="country_id"><b>Headquater</b> <span class="text-danger">*</span></label>
                                   <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                               </div>
                           </div>
@@ -695,7 +695,7 @@
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_number"><b>Key Contact Person's Number</b> <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_number"><b>Key Contact Person's Phone</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
@@ -740,14 +740,14 @@
 
                           <div class="col-12" v-if="editItem.recruitment_market_type == 2">
                               <div class="form-group">
-                                  <label for="territory_ids"><b>Region</b></label>
+                                  <label for="territory_ids"><b>Select Region</b></label>
                                   <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Region" id="territory_ids" autocomplete="off"/>
                               </div>
                           </div>
 
                           <div class="col-12" v-if="editItem.recruitment_market_type == 1">
                               <div class="form-group">
-                                  <label for="country_ids"><b>Country</b></label>
+                                  <label for="country_ids"><b>Select Country</b></label>
                                   <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
                               </div>
                           </div>

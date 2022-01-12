@@ -106,7 +106,7 @@
 
                         <div class="user-nav d-sm-flex d-none">
                             <span class="user-name font-weight-bolder" v-html="cn(store_auth_user, 'name', 'User')"></span>
-                            <span class="user-status">Admin</span>
+                            <span class="user-status" v-tooltip="'Company Banner Code'" v-html="cn(agent_company, 'agent_code', 'Banner Code')"></span>
                         </div>
                         
                         <span class="avatar">

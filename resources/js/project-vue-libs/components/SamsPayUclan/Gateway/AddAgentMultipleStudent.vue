@@ -108,6 +108,12 @@
                                 </div>
                             </div>
                             <div class="col-12">
+                                <div class="form-group">
+                                    <label for="country_id">Tuition Fee <span class="text-danger">*</span></label>
+                                    <treeselect v-model="editItem.tuition_fee" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
                                 <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                             </div>
                         </div>

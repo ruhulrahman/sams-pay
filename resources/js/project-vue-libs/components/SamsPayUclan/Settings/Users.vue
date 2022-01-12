@@ -109,19 +109,19 @@
                 <h5 class="card-title text-primary" v-if="form.user.id">Edit User</h5>
                 <div class="add_user_form">
                     <div class="form-group">
-                        <label for="name">Name <span class="text-danger">*</span></label>
+                        <label for="name"><b>Name</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.user.name" class="form-control" id="name" placeholder="Enter name">
                     </div>
                     <div class="form-group">
-                        <label for="email">Email <span class="text-danger">*</span></label>
+                        <label for="email"><b>Email</b> <span class="text-danger">*</span></label>
                         <input type="email" v-model="form.user.email" class="form-control" id="email" placeholder="Enter email">
                     </div>
                     <div class="form-group">
-                        <label for="password">Password <span class="text-danger">*</span></label>
+                        <label for="password"><b>Password</b> <span class="text-danger">*</span></label>
                         <input type="password" v-model="form.user.password" class="form-control" id="password" placeholder="Enter password">
                     </div>
                     <div class="form-group">
-                        <label for="role_id">Role <span class="text-danger">*</span></label>
+                        <label for="role_id"><b>Role</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.user.role_id" :options="roleList" placeholder="Select role" id="role_id" autocomplete="off"/>
                     </div>
                     
