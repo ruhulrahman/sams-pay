@@ -69,74 +69,99 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
         }else{
 
-          $as=AgentStudent::where([
+          $matched_students=AgentStudent::where([
             'intake_id'=>$bas->intake_id
           ])->orWhere([
             'uni_ref_no'=>$bas->uni_ref_no
           ])->orWhere([
             'agent_company_id'=>$bas->agent_company_id
-          ])->first();
+          ])->get();
+
+          if($matched_students->isEmpty()){
+            $bas->update([
+              'bulk_verification_status_id'=>$this->student_not_matched->id
+            ]);
+            continue;
+          }
+
+          $as=$matched_students->where(
+            'intake_id', $bas->intake_id
+          )->where(
+            'uni_ref_no', $bas->uni_ref_no
+          )->where(
+            'agent_company_id', $bas->agent_company_id
+          )->first();
 
           if($as){
 
+            $bas->update([
+              'bulk_verification_status_id'=>$this->verified->id,
+              'duplicate_student_id'=>$as->id,
+              'verified_at'=>$carbon->now()
+            ]);
+
             if(
-              $as->intake_id==$bas->intake_id &&
-              $as->uni_ref_no==$bas->uni_ref_no &&
-              $as->agent_company_id==$bas->agent_company_id
+              !$as->agent_tagged_status &&
+              ((!$as->dispute_status && !$as->duplicate_exists) ||
+              ($as->dispute_status && !$as->duplicate_exists))
             ){
 
-              $bas->update([
-                'bulk_verification_status_id'=>$this->verified->id,
-                'duplicate_student_id'=>$as->id,
-                'verified_at'=>$carbon->now()
-              ]);
-
-              if(
-                !$as->agent_tagged_status &&
-                ((!$as->dispute_status && !$as->duplicate_exists) ||
-                ($as->dispute_status && !$as->duplicate_exists))
-              ){
-
-                $as->update([
-                  'verified_at' => $carbon->now(),
-                  'agent_tagged_status'=>$this->agent_tagged->id
-                ]);
-
-              }else{
-
-                $as->update([
-                  'verified_at' => $carbon->now()
-                ]);
-
-              }
-
-            }elseif($as->intake_id!=$bas->intake_id){
-
-              $bas->update([
-                'bulk_verification_status_id'=>$this->intake_not_matched->id
-              ]);
-
-            }elseif($as->agent_company_id!=$bas->agent_company_id){
-
-              $bas->update([
-                'bulk_verification_status_id'=>$this->agent_not_matched->id
+              $as->update([
+                'verified_at' => $carbon->now(),
+                'agent_tagged_status'=>$this->agent_tagged->id
               ]);
 
             }else{
 
-              $bas->update([
-                'bulk_verification_status_id'=>$this->student_not_matched->id
+              $as->update([
+                'verified_at' => $carbon->now()
               ]);
 
             }
 
-          }else{
-
-            $bas->update([
-              'bulk_verification_status_id'=>$this->student_not_matched->id
-            ]);
+            continue;
 
           }
+
+          $as=$matched_students->where(
+            'intake_id', '!=', $bas->intake_id
+          )->where(
+            'uni_ref_no', $bas->uni_ref_no
+          )->where(
+            'agent_company_id', $bas->agent_company_id
+          )->first();
+
+          if($as){
+
+            $bas->update([
+              'bulk_verification_status_id'=>$this->intake_not_matched->id
+            ]);
+
+            continue;
+
+          }
+
+          $as=$matched_students->where(
+            'intake_id',$bas->intake_id
+          )->where(
+            'agent_company_id', '!=', $bas->agent_company_id
+            )->where(
+            'uni_ref_no', $bas->uni_ref_no
+          )->first();
+
+          if($as){
+
+            $bas->update([
+              'bulk_verification_status_id'=>$this->agent_not_matched->id
+            ]);
+
+            continue;
+
+          }
+
+          $bas->update([
+            'bulk_verification_status_id'=>$this->student_not_matched->id
+          ]);
 
         }
 
