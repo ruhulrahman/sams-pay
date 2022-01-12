@@ -2292,7 +2292,8 @@ class AjaxController extends Controller{
 				'agent_accept_remarks',
 				'agent_company',
 				'agent_company.country',
-				'list_info'
+				'list_info',
+				'student_remarks'
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])
