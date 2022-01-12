@@ -65,7 +65,7 @@
                     @click="onChangeTab('contact_person')"
                   >
                     <i data-feather="user" class="font-medium-3 mr-1"></i>
-                    <span class="font-weight-bold">Contact Person</span>
+                    <span class="font-weight-bold">Key Contact Person</span>
                   </a>
                 </li>
                 <!-- social -->
@@ -106,7 +106,7 @@
                         <div class="form-row">
                           <div class="col-12 form-group">
                             <label for="account-username"
-                              >Company Name
+                              ><b>Business Name</b>
                               <span class="text-danger">*</span></label
                             >
                             <input
@@ -119,10 +119,25 @@
                               value=""
                             />
                           </div>
+                          <div class="col-12 form-group">
+                            <label for="account-username"
+                              ><b>Banner Code</b>
+                              <span class="text-danger">*</span></label
+                            >
+                            <input
+                              readonly
+                              type="text"
+                              class="form-control"
+                              id="account-username"
+                              v-model="form.general.agent_code"
+                              placeholder="Agent Name"
+                              value=""
+                            />
+                          </div>
                           <div class="col-6">
                             <div class="form-group">
                               <label for="account-name"
-                                >Admin Email
+                                ><b>Admin Email</b>
                                 <span class="text-danger">*</span></label
                               >
                               <input
@@ -139,7 +154,7 @@
                           <div class="col-12 col-sm-6">
                             <div class="form-group">
                               <label for="primary_phone"
-                                >Primary Phone
+                                ><b>Primary Phone</b>
                                 <span class="text-danger">*</span></label
                               >
                               <div class="input-group">
@@ -194,7 +209,7 @@
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
                           <label for="address_one"
-                            >Address line 1
+                            ><b>Address line 1</b>
                             <span class="text-danger">*</span></label
                           >
                           <input
@@ -208,7 +223,7 @@
                       </div>
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
-                          <label for="address_two">Address line 2 </label>
+                          <label for="address_two"><b>Address line 2</b> </label>
                           <input
                             type="text"
                             v-model="form.headquarter.address_two"
@@ -221,7 +236,7 @@
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
                           <label for="state"
-                            >State <span class="text-danger"></span
+                            ><b>State</b> <span class="text-danger"></span
                           ></label>
                           <input
                             type="text"
@@ -246,7 +261,7 @@
                       </div>
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
-                          <label for="zipcode">Post Code</label>
+                          <label for="zipcode"><b>Post Code</b></label>
                           <input
                             type="text"
                             v-model="form.headquarter.zipcode"
@@ -258,7 +273,7 @@
                       </div>
                       <div class="col-12 col-sm-6">
                         <label class="form-label" for="country_id"
-                          >Country</label
+                          ><b>Country</b></label
                         >
                         <treeselect
                           disabled
@@ -291,7 +306,7 @@
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
                           <label for="account-birth-date"
-                            >Contact Person Name</label
+                            ><b>Key Contact Person's Name</b></label
                           >
                           <input
                             type="text"
@@ -305,7 +320,7 @@
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
                           <label for="account-website"
-                            >Designation
+                            ><b>Key Contact Person's Designation</b>
                             <span class="text-danger">*</span></label
                           >
                           <input
@@ -320,7 +335,7 @@
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
                           <label for="primary_phone"
-                            >Phone <span class="text-danger">*</span></label
+                            ><b>Key Contact Person's Phone</b> <span class="text-danger">*</span></label
                           >
                           <div class="input-group">
                             <select
@@ -350,7 +365,7 @@
                       <div class="col-12 col-sm-6">
                         <div class="form-group">
                           <label for="account-phone"
-                            >Email <span class="text-danger">*</span></label
+                            ><b>Key Contact Person's Email</b> <span class="text-danger">*</span></label
                           >
                           <input
                             type="text"
@@ -627,6 +642,7 @@ export default {
         var res = await jq.get(url);
         ref.form.general.id = res.data.agentCompany.id;
         ref.form.general.company_name = res.data.agentCompany.name;
+        ref.form.general.agent_code = res.data.agentCompany.agent_code;
         ref.form.general.admin_email = res.data.agentCompany.email;
         ref.form.general.agent_mobile_country_id =
           res.data.agentCompany.agent_mobile_country_id;

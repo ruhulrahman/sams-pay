@@ -106,7 +106,7 @@
             <div class="form-row">
                 <div class="col form-group">
                     <label for="">
-                        Terrtitory Name
+                        <b>Terrtitory Name</b>
                         <span class="text-danger">*</span>
                     </label>
                     <input type="text" class="form-control form-control-sm" placeholder="Enter terrtitory name" v-model="form.territory.name"/>
@@ -126,7 +126,7 @@
             <div class="form-row">
                 <div class="col form-group">
                     <label for="country_ids">
-                        Select Countries
+                        <b>Select Countries</b>
                         <span class="text-danger">*</span>
                     </label>
                     

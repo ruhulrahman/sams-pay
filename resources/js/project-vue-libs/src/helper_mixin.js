@@ -93,7 +93,7 @@ export default {
                 },
                 {
                     value: 2,
-                    text: 'Territory',
+                    text: 'Region',
                 },
                 {
                     value: 1,

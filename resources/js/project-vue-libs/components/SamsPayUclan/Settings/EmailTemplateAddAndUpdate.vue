@@ -65,7 +65,7 @@
                                                         <div class="form-row">
                                                             <div class="col-12" v-if="index == 0">
                                                                 <div class="form-group">
-                                                                    <label for="title">Header <span class="text-danger"></span></label>
+                                                                    <label for="title"><b>Header</b> <span class="text-danger"></span></label>
                                                                     <!-- <input type="text" v-model="row.title" class="form-control" id="title" placeholder="Enter header"> -->
                                                                     <input type="text" v-model="form.suite_email.header" class="form-control" id="title" placeholder="Enter header">
                                                                 </div>
@@ -78,7 +78,7 @@
                                                                             <i class="fa fa-minus-circle text-danger cursor-pointer" @click="remove_template_image_from_row(row)"></i>
                                                                         </span>
                                                                     </div>
-                                                                    <label for="image_file">Email Image (Allowed File Type: jpg/jpeg/png/gif)<span class="text-danger"></span></label>
+                                                                    <label for="image_file"><b>Email Image (Allowed File Type: jpg/jpeg/png/gif)</b><span class="text-danger"></span></label>
                                                                     <!-- <b-form-file
                                                                         :ref="'image_file'+index"
                                                                         :id="'image_file'+index"
@@ -95,19 +95,19 @@
                                                             </div>
                                                             <div class="col-12">
                                                                 <div class="form-group">
-                                                                    <label for="body_content">Email Body <span class="text-danger">*</span></label>
+                                                                    <label for="body_content"><b>Email Body</b> <span class="text-danger">*</span></label>
                                                                     <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="row.body_text" id="body_content" placeholder="Enter email body content"></vue-editor>
                                                                 </div>
                                                             </div>
                                                             <div class="col-12">
                                                                 <div class="form-group">
-                                                                    <label for="btn">Button Text <span class="text-danger"></span></label>
+                                                                    <label for="btn"><b>Button Text</b> <span class="text-danger"></span></label>
                                                                     <input type="text" v-model="row.btn" class="form-control" id="btn" placeholder="Enter button text">
                                                                 </div>
                                                             </div>
                                                             <div class="col-12">
                                                                 <div class="form-group">
-                                                                    <label for="url">Button Url <span class="text-danger"></span></label>
+                                                                    <label for="url"><b>Button Url</b> <span class="text-danger"></span></label>
                                                                     <input type="url" v-model="row.url" class="form-control" id="url" placeholder="Enter button url">
                                                                 </div>
                                                             </div>

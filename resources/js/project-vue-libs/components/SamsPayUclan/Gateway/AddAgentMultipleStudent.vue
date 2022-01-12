@@ -36,31 +36,31 @@
                         <div class="row">
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="agent_banner_code">Banner <span class="text-danger">*</span></label>
+                                    <label for="agent_banner_code"><b>Banner</b> <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.agent_banner_code" class="form-control" id="agent_banner_code" placeholder="Enter banner code">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="uni_ref_no">Uni Ref No <span class="text-danger">*</span></label>
+                                    <label for="uni_ref_no"><b>Uni Ref No</b> <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Enter uni ref no">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_intake_name">First/Given Name <span class="text-danger">*</span></label>
+                                    <label for="edit_intake_name"><b>First/Given Name</b> <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_intake_name">Last/Family Name <span class="text-danger">*</span></label>
+                                    <label for="edit_intake_name"><b>Last/Family Name</b> <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_end_date">Date of Birth <span class="text-danger">*</span></label>
+                                    <label for="edit_end_date"><b>Date of Birth</b> <span class="text-danger">*</span></label>
                                         <flat-pickr
                                             id="edit_end_date"
                                             v-model="editItem.dob"
@@ -71,7 +71,7 @@
                             </div>
 
                             <div class="col-12">
-                                <label for="intake_id">Intake Month<span class="text-danger">*</span></label>
+                                <label for="intake_id"><b>Intake Month</b><span class="text-danger">*</span></label>
                                 <div class="form-row">
                                     <div class="col-6 form-group">
                                         <treeselect v-model="editItem.intake_month" :options="list.months" placeholder="Select Month" id="intake_month" autocomplete="off"/>
@@ -91,20 +91,26 @@
 
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="course_level_id">Course Level <span class="text-danger">*</span></label>
+                                    <label for="course_level_id"><b>Course Level</b> <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="course_title">Course Title <span class="text-danger">*</span></label>
+                                    <label for="course_title"><b>Course Title</b> <span class="text-danger">*</span></label>
                                     <input type="text" v-model="editItem.subject" class="form-control" id="course_title" placeholder="Enter course title">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="country_id">Country <span class="text-danger">*</span></label>
+                                    <label for="country_id"><b>Country</b> <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="tuition_fee"><b>Tuition Fee</b> <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.tuition_fee" class="form-control" id="tuition_fee" placeholder="Enter tuition fee">
                                 </div>
                             </div>
                             <div class="col-12">

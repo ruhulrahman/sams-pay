@@ -41,7 +41,7 @@
               <div class="col-md-8 email-config-form">
                 <div class="form-row" v-if="form.mail_config.driver_type=='postmark'">
                   <div class="col-6 form-group">
-                    <label for="">Email Config Type</label>
+                    <label for=""><b>Email Config Type</b></label>
                     <treeselect
                       v-model="form.mail_config.driver_type"
                       :options="list.mail_driver_types"
@@ -56,7 +56,7 @@
                     v-if="form.mail_config.driver_type == 'postmark'"
                     class="col form-group"
                   >
-                    <label for="">Message Stream Name</label>
+                    <label for=""><b>Message Stream Name</b></label>
                     <input
                       type="text"
                       class="form-control"
@@ -66,7 +66,7 @@
                     />
                   </div>
                   <div class="col form-group">
-                    <label for="">Sender Name</label>
+                    <label for=""><b>Sender Name</b></label>
                     <input
                       type="text"
                       class="form-control"
@@ -76,7 +76,7 @@
                     />
                   </div>
                   <div class="col form-group">
-                    <label for="">Sender Email Address</label>
+                    <label for=""><b>Sender Email Address</b></label>
                     <input
                       type="text"
                       class="form-control"
@@ -88,7 +88,7 @@
                 </div>
                 <div class="form-row">
                   <div class="col-6 form-group">
-                    <label for="">Sender Domain</label>
+                    <label for=""><b>Sender Domain</b></label>
                     <input
                       type="text"
                       class="form-control"
@@ -98,7 +98,7 @@
                     />
                   </div>
                   <div class="col-6 form-group">
-                    <label for="">API Key</label>
+                    <label for=""><b>API Key</b></label>
                     <input
                       type="text"
                       class="form-control"

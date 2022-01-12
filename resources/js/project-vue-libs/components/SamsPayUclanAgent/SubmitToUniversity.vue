@@ -124,7 +124,7 @@
                                 </td>
                                 <td class="text-center">
                                     
-                                    <i v-show="item.list_req_exists" class="fa fa-comment-o" aria-hidden="true" v-on:click="open_list_requests(item.as_list)"></i>
+                                    <i v-show="item.list_req_exists" v-tooltip="'Communicate with university'" class="fa fa-comment-o" aria-hidden="true" v-on:click="open_list_requests(item.as_list)"></i>
 
                                 </td>
                                 <!-- <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td> -->

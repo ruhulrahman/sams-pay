@@ -212,25 +212,25 @@
                         <div class="form-group row">
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="title">Title <span class="text-danger">*</span></label>
+                                    <label for="title"><b>Title</b> <span class="text-danger">*</span></label>
                                     <input type="text" disabled v-model="editItem.title" class="form-control" id="title" placeholder="Enter titles">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="user_id">Responsible <span class="text-danger">*</span></label>
+                                    <label for="user_id"><b>Responsible</b> <span class="text-danger">*</span></label>
                                     <treeselect  disabled v-model="editItem.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="user_id">Tag <span class="text-danger">*</span></label>
+                                    <label for="user_id"><b>Tag</b> <span class="text-danger">*</span></label>
                                     <treeselect  disabled multiple v-model="editItem.tagged_user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_end_date">Due Date <span class="text-danger">*</span></label>
+                                    <label for="edit_end_date"><b>Due Date</b> <span class="text-danger">*</span></label>
                                         <flat-pickr
                                             disabled
                                             id="edit_end_date"
@@ -242,19 +242,19 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="status_priority_id">Priority <span class="text-danger">*</span></label>
+                                    <label for="status_priority_id"><b>Priority</b> <span class="text-danger">*</span></label>
                                     <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <label for="description">Description <span class="text-danger"></span></label>
+                                <label for="description"><b>Description</b> <span class="text-danger"></span></label>
                                 <p v-html="editItem.description" style="background: #F9F9F9; border-radius: 5px; border: 1px solid lightgray; padding: 10px;"></p>
                                 <!-- <textarea disabled id="description" class="form-control" v-model="editItem.description" placeholder="Enter description"></textarea> -->
                                 <!-- <vue-editor disabled id="description editor1" :editor-toolbar="bodyContentCustomToolbar" v-model="editItem.description" placeholder="Enter description"></vue-editor> -->
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="status">Status <span class="text-danger">*</span></label>
+                                    <label for="status"><b>Status</b> <span class="text-danger">*</span></label>
                                     <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
                                 </div>
                             </div>
@@ -265,7 +265,7 @@
                         </div>
                         <div class="form-group row">
                             <div class="col-12">
-                                <label for="remarks">Remarks <span class="text-danger">*</span></label>
+                                <label for="remarks"><b>Remarks</b> <span class="text-danger">*</span></label>
                                 <textarea id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
                             </div>
                             <div class="col-12 mt-1">

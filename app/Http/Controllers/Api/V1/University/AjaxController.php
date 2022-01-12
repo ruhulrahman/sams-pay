@@ -6537,7 +6537,7 @@ class AjaxController extends Controller{
 
 			}
 
-			return res_msg('Student Created Successfully!');
+			return res_msg('Student Lists Successfully Uploaded!');
 
 		}elseif($name=="save_student_list_req_comment"){
 
