@@ -234,10 +234,7 @@
                                     </span>
                                     <br />
 
-                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
-
-                                        <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
-                                    </small>
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"></small>
                                 </td>
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
