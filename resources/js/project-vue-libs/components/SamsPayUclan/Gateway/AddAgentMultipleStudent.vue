@@ -138,7 +138,7 @@
                         <div class="col-12">
                             <div class="card" v-show="!excelFileImported">
                                 <div class="card-header">
-                                    <h4 class="card-title">EXCEL File Upload For Multiple Agent Student Add</h4>
+                                    <h4 class="card-title">Add Lists From Agents Through EXCEL File Upload</h4>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">

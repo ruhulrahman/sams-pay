@@ -60,7 +60,7 @@
                     <div class="col-md-5 text-right">
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
                             <i data-feather="plus-square"></i>
-                            Import Agent student
+                            Import Agents' Lists
                         </button>
                         <b-dropdown class="mr-2" text="Download" variant="outline-primary">
                             <b-dropdown-item  download :href="info.download_url">
