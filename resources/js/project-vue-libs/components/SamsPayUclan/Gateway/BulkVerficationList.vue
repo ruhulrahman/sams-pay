@@ -50,7 +50,7 @@
               </button>
             </div> -->
 
-            <div class="col text-right">
+            <div v-if="show_actions()" class="col text-right">
               <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data(true)">Remove All Data</button>
               <!-- <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button> -->
               <button class="btn btn-sm btn-success">Verify All Data</button>
@@ -62,11 +62,13 @@
 
           <div v-if="flag.show_actions" class="form-row m-1">
             <div class="col"></div>
-            <div class="col text-right">
+
+            <div v-if="show_actions()" class="col text-right">
               <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data()">Remove All</button>
               <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button>
               <button class="btn btn-sm btn-success">Verify All</button>
             </div>
+
           </div>
 
           <div class="table-responsive">
@@ -117,7 +119,7 @@
                     
                   </td>
                   <td class="course_name" v-html="item.subject"></td>
-                  <td class="text-center">
+                  <td class="text-center verification-status">
                     <!-- <button
                       v-if="item.verified_at == null"
                       class="btn btn-success"
@@ -130,7 +132,8 @@
                       class="badge badge-success"
                       v-html="'Vefified at : ' + dDate(item.verified_at)"
                     ></small> -->
-                    <span class="badge badge-light-warning badge-pill">Pending</span>
+                    <span class="badge badge-pill" :class="sv_class(item)" v-html="cn(item, 'bulk_verification_status.name', 'Unverified')"></span>
+
                   </td>
                 </tr>
               </tbody>
@@ -215,7 +218,7 @@ export default {
       var jq = ref.jq();
       try {
         var res = await jq.post(
-          ref.url("api/v1/university/ajax/bulk_agent_student_verify"),
+          ref.url("api/v1/uclan/ajax/bulk_agent_student_verify"),
           item
         );
         ref.alert(res.msg);
@@ -287,7 +290,7 @@ export default {
 
       var jq = ref.jq();
       var url = ref.url(
-        "api/v1/university/ajax/bulk_student_upload_intake_info"
+        "api/v1/uclan/ajax/bulk_student_upload_intake_info"
       );
       var qstr = {
         intake_id: intake_id,
@@ -360,6 +363,20 @@ export default {
         params: { id: this.hash_id(this.intake.id) },
       });
 
+    },
+    show_actions: function(){
+
+      var ivs=this.cn(this, 'intake.verification_status.code', null);
+      console.log('ivs', ivs);
+      if(ivs=='bulk_student_verified') return false;
+      else return true;
+      
+    },
+    sv_class: function(row){
+
+      var color=this.cn(row, 'bulk_verification_status.parsed_data.color', 'warning');
+      return `badge-light-${color}`;
+
     }
   },
   computed: {
@@ -373,7 +390,7 @@ export default {
           label: each.name,
         };
       });
-    },
+    }
   },
   created: async function () {
     this.setup_urls();

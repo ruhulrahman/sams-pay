@@ -25,4 +25,12 @@ class BulkAgentStudent extends Model{
       return $this->belongsTo(CourseLevel::class, 'course_level_id');
    }
 
+   public function bulk_verification_status(){
+
+      return $this->belongsTo(
+         Status::class, 'bulk_verification_status_id'
+      );
+
+   }
+
 }
