@@ -183,20 +183,7 @@
                                         <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
                                     </div>
                                     <div class="col-12 form-group">
-                                        <!-- <b-form-group label="Recruitment Market Type" v-slot="{ ariaDescribedby }">
-                                            <b-form-radio-group
-                                                v-model="editItem.recruitment_market_type"
-                                                :options="recruitmentMarketTypeList"
-                                                name="recruitment_market_type"
-                                                :aria-describedby="ariaDescribedby"
-                                                size="lg"
-                                                class="custom-control-info"
-                                                plain
-                                            ></b-form-radio-group>
-                                        </b-form-group> -->
-
-                                        <!-- <label for="recruitment_market_type">Recruitment Market Type</label> -->
-                                        <b-form-group label="Recruitment Territory Type" class="font-weight-bold">
+                                        <b-form-group label="Recruitment Territory" class="font-weight-bold">
                                             <b-form-radio-group
                                                 v-model="editItem.recruitment_market_type"
                                                 :options="recruitmentMarketTypeList"
@@ -208,14 +195,14 @@
 
                                     <div class="col-12" v-if="editItem.recruitment_market_type == 2">
                                         <div class="form-group">
-                                            <label for="territory_ids"><b>Terrritory Markets</b></label>
-                                            <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Territory" id="territory_ids" autocomplete="off"/>
+                                            <label for="territory_ids"><b>Region</b></label>
+                                            <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Region" id="territory_ids" autocomplete="off"/>
                                         </div>
                                     </div>
 
                                     <div class="col-12" v-if="editItem.recruitment_market_type == 1">
                                         <div class="form-group">
-                                            <label for="country_ids"><b>Country Markets</b></label>
+                                            <label for="country_ids"><b>Country</b></label>
                                             <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
                                         </div>
                                     </div>
@@ -233,7 +220,6 @@
 
                                     <div class="col-12 mt-1">
                                         <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
-                                        <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                                     </div>
                                 </div>
                             </div>
