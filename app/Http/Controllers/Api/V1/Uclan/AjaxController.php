@@ -235,6 +235,260 @@ class AjaxController extends Controller{
 					$result
 			);
 
+		} else if ($name == "get_territory_list_data") {
+
+			$territories = model('Territory')::with(
+				'manager',
+				'university',
+				'created_by',
+				'maps.region',
+				'maps.country'
+			)->where('uni_id', $auth_uni->id)
+			->orderBy('id', 'desc')
+			->get();
+
+			// foreach($territories as $territory) {
+			// 	$territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $territory->maps->pluck('country_id'))->get()->unique('region_id');
+			// }
+
+			return res_msg('Territory list data!', 200, [
+				'list' => $territories
+			]);
+
+		} elseif($name=="gateway_intake_wise_agent_list"){
+
+			$intake=model('UniversityIntake')::where([
+				'id'=>$req->intake_id,
+				'uni_id'=>$auth_user->institute_id
+			])->first();
+
+			if(empty($intake)){
+				return res_msg('Send intake id.', 403);
+			}
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+			$auth_user_territory = model('Territory')::where([
+				'uni_id' => $auth_uni->id,
+				'territory_manager_id' => $auth_user->id,
+				'active' => 1,
+			])->first();
+
+			$uni_agent_company_ids = model('UniAgentCompany')::where('uni_id', $auth_uni->id)->pluck('agent_company_id');
+			$agent_company_ids = model('AgentCompany')::where([
+				'territory_id' => $auth_user_territory->id,
+			])->whereIn('territory_id', $uni_agent_company_ids)->pluck('id');
+
+	        $qb=model('AgentStudentList')::with(
+				'agent_company', 
+				'agent_company.country', 
+				'agent_company.assigned_account_manager'
+			)->where([
+	            'intake_id' => $intake->id
+			])
+			// ->whereIn('agent_company_id', $agent_company_ids)
+			->orderBy('id', 'DESC');
+			
+			if ($req->agent_code) {
+				$agent_company_ids = model('AgentCompany')::where('agent_code', $req->agent_code)->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+			
+			if ($req->list_id) {
+				$qb->where('list_code', $req->list_id);
+			}
+			
+			if ($req->agent_name) {
+				$agent_company_ids = model('AgentCompany')::where('name', 'like', '%'.$req->agent_name.'%')->pluck('id');
+
+				$qb->whereIn('agent_company_id', $agent_company_ids);
+			}
+			
+			if ($req->region_id) {
+				$countryIds = model('RegionsCountry')::where([
+					'region_id' => $req->region_id,
+					'uni_id' => $auth_uni->id,
+				])->pluck('country_id');
+
+				if ($countryIds) {
+					$agentCompanyIds = model('AgentCompany')::whereIn('country_id', $countryIds)->pluck('id');
+					if ($agentCompanyIds) {
+						$qb->whereIn('agent_company_id', $agentCompanyIds);
+					} else {
+						$qb->where('id', NULL);
+					}
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->country_id) {
+				$agentCompanyIds = model('AgentCompany')::where('country_id', $req->country_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->account_manager_id) {
+				$agentCompanyIds = model('AgentCompany')::where('account_manager_id', $req->account_manager_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->uni_ref_no) {
+				$agentStudentListIds = model('AgentStudent')::where('uni_ref_no', $req->uni_ref_no)->pluck('list_id');
+				if ($agentStudentListIds) {
+					$qb->whereIn('id', $agentStudentListIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
+			if ($req->status == 'io_status') {
+				$qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->status == 'fo_status') {
+				$qb->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->status == 'cl_status') {
+				$qb->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status');
+			}
+			
+			if ($req->status == 'in_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('cl_status');
+			}
+			
+			if ($req->status == 'ir_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status');
+			}
+			
+			if ($req->status == 'ip_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status');
+			}
+			
+			if ($req->status == 'pd_status') {
+				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
+			}
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+	        $result=[];
+
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			$io_approved_status=get_status('student_io_status_completed');
+			$dispute_status=get_status('agent_tagged_status_dispute');
+			$fo_approved_status=get_status('student_fo_status_completed');
+
+			foreach($qbd as $row){
+
+				$total_task_count = model('Task')::where('as_list_id', $row->id)->count();
+
+				$agent_country_code=NULL;
+
+				if(cn($row, 'agent_company.country.iso_3166_2', NULL)){
+					$agent_country_code = $row->agent_company->country->iso_3166_2;
+				}
+				
+				$sqb=model('AgentStudent')::where([
+					'intake_id'=>$intake->id,
+					'agent_company_id'=>$row->agent_company_id,
+					'submission_status_id'=>$as_submitted_status->id
+				]);
+
+				$students=(clone $sqb)->first();
+
+				$studentCount=(clone $sqb)->count();
+
+				$projected_comm=(clone $sqb)->sum('commission');
+
+				$verifiedStudents = model('BulkAgentStudent')::where([
+					'agent_company_id' => $row->agent_company_id,
+					'intake_id' => $req->intake_id
+				])->WhereNotNull('verified_at')->get();
+				
+				$verifiedStudentsCount=$verifiedStudents->count();
+
+				/* if(empty($students)){
+					$students=[];
+				} */
+
+				$total_io_approved=(clone $sqb)->where([
+					'io_status'=>$io_approved_status->id
+				])->count();
+
+				$total_dispute=(clone $sqb)->where([
+					'agent_tagged_status'=>$dispute_status->id
+				])->count();
+
+				$total_fo_approved=(clone $sqb)->where([
+					'finance_office_status'=>$fo_approved_status->id
+				])->count();
+
+				$total_cl_approved = NULL;
+				if ($row->cl_status) {
+					$total_cl_approved = (clone $sqb)->where([
+						'finance_office_status'=>$fo_approved_status->id
+					])->count();
+				}
+
+				$tmp=$row->toArray();
+				$tmp['student_img']=default_avatar();
+				$tmp['agent_name']=@$row->agent_company->name;
+				$tmp['agent_code']=@$row->agent_company->agent_code;
+				$tmp['agent_flag_url'] = flag_url($agent_country_code);
+				$tmp['list_id']=$row->id;
+				$tmp['list_code']=$row->list_code;
+				$tmp['submission_date']= empty($students->created_at)?NULL:$students->created_at;
+				$tmp['dispute_icon']=1;
+				$tmp['student_total'] = $studentCount;
+				$tmp['verified_students'] = $verifiedStudentsCount;
+				$tmp['unverified_students'] = ($studentCount - $verifiedStudentsCount);
+				$tmp['student_total_confirmed']=1;
+				$tmp['student_total_partially_paid']=1;
+				$tmp['student_total_dispute']=1;
+				$tmp['student_fees']=number_format(1000000);
+				$tmp['student_commission']=number_format(10000);
+				$tmp['accepted_by_name']= 'Not Specified';
+				$tmp['accepted_user_image']=default_avatar();
+				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
+				$tmp['io_status'] = $row->io_status;
+				$tmp['fo_status'] = $row->fo_status;
+				$tmp['cl_status'] = $row->cl_status;
+				$tmp['total_io_approved'] = (int) $total_io_approved;
+				$tmp['total_dispute'] = (int) $total_dispute;
+				$tmp['total_fo_approved'] = (int) $total_fo_approved;
+				$tmp['total_cl_approved'] = (int) $total_cl_approved;
+				$tmp['total_task_count'] = (int) $total_task_count;
+				$tmp['projected_comm'] = (int) $projected_comm;
+				array_push($result, $tmp);
+
+			}
+
+			return laravel_paginate_array(
+					$total_row,
+					$per_page,
+					$current_page,
+					$result
+			);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -926,6 +1180,108 @@ class AjaxController extends Controller{
 			\App\Jobs\VerifyUclanBulkStudents::dispatch($intake, $auth_user);
 			
 			return res_msg('Bulk student verification will take few minutes.', 201);
+
+		} else if ($name == "store_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					'territory_manager_id' => 'required',
+					// 'maps' => 'required|array',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory_exist = model('Territory')::where(['name' => $req->name, 'uni_id' => $auth_uni->id])->first();
+
+			if ($territory_exist) {
+				return res_msg('Territory name already exists', 403);
+			}
+
+			$territory = model('Territory')::create([
+				'uni_id' => $auth_uni->id,
+				'name' => $req->name,
+				'territory_manager_id' => $req->territory_manager_id,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry ? $regionsCountry->region_id : NULL,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory created successfully!');
+
+		} else if ($name == "update_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					'territory_manager_id' => 'required',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory = model('Territory')::find($req->id);
+
+			$territory->update([
+				'name' => $req->name,
+				'territory_manager_id' => $req->territory_manager_id,
+				'updated_at' => $carbon->now()
+			]);
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry ? $regionsCountry->region_id : NULL,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory updated successfully!');
+
+		} else if ($name == "delete_territory_data") {
+
+			$territory = model('Territory')::find($req->id);
+			$territory->delete();
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			return res_msg('Territory deleted successfully!');
 
 		}
 

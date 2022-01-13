@@ -121,7 +121,7 @@
     <thead>
         <tr>
             <th>SL.</th>
-            <th>Account Manager</th>
+            <th>ACCOUNT MANAGER</th>
             <th>BANNER CODE</th>
             <th>AGENT NAME</th>
             <th>AGENT EMAIL</th>
@@ -138,7 +138,7 @@
     @foreach($agents as $key => $row)
         <tr>
             <td>{{ $key + 1 }}</td>
-            <td>{{ $row->account_manager->user->name ?? '' }}</td>
+            <td>{{ $row->assigned_account_manager->name ?? '' }}</td>
             <td>{{ $row->agent_code }}</td>
             <td>{{ $row->name }}</td>
             <td>{{ $row->email }}</td>

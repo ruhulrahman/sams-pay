@@ -523,13 +523,13 @@ export default{
                                 url:'/settings/email-template-list',
                                 permission: 'email_templates_list',
                             },
-                            {
-                                id:'region_list',
-                                label:'Region List',
-                                icon:'map-pin',
-                                url:'/settings/region-list',
-                                permission: 'region_list',
-                            },
+                            // {
+                            //     id:'region_list',
+                            //     label:'Region List',
+                            //     icon:'map-pin',
+                            //     url:'/settings/region-list',
+                            //     permission: 'region_list',
+                            // },
                             {
                                 id:'territory_list',
                                 label:'Territory List',

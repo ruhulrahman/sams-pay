@@ -81,6 +81,11 @@ class AgentStudent extends Model{
        return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'student');
     }
          
+    public function dispute_remarks()
+    {
+       return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'dispute_resolved');
+    }
+         
     public function io_status_remarks()
     {
        return $this->hasOne(StatusRemarks::class)->where('remarks_type', 'io_status');

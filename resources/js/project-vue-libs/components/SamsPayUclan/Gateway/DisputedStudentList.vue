@@ -147,7 +147,7 @@
                                                         <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                                     </div>
                                                     <small class="emp_post text-muted" >
-                                                        <span v-html="dDate(item.student_dob)"></span>
+                                                        <span v-html="dDate(item.dob)"></span>
                                                     </small>
                                                     <small>
                                                         <small class="badge badge-light-success" v-html="item.list_info.list_code"></small>
@@ -221,23 +221,28 @@
                                             
                                             <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
                                         </td>
-                                        <td class="text-center" :key="'item8' + index2">
-                                            <div v-if="student_item.dispute_resolved_at">
-                                                <div class="solve" v-if="item.id == student_item.resolved_as_id" >
-                                                    <span class="badge badge-light-success">Dispute Resolved</span><br>
-                                                    <div v-if="student_item.resolved_by" class="d-flex justify-content-left align-items-center mt-25">
-                                                        <div class="avatar-wrapper align-center">
-                                                            <div class="avatar bg-light-primary mr-50">
-                                                                <small class="avatar-content dispute_avater" v-html="avatarText(student_item.resolved_by.name)" v-tooltip="student_item.resolved_by.name"></small>
+                                        <td class="text-center d-flex align-items-center" :key="'item8' + index2">
+                                            <div>
+                                                <div v-if="student_item.dispute_resolved_at">
+                                                    <div class="solve" v-if="item.id == student_item.resolved_as_id" >
+                                                        <span class="badge badge-light-success">Dispute Resolved</span><br>
+                                                        <div v-if="student_item.resolved_by" class="d-flex justify-content-left align-items-center mt-25">
+                                                            <div class="avatar-wrapper align-center">
+                                                                <div class="avatar bg-light-primary mr-50">
+                                                                    <small class="avatar-content dispute_avater" v-html="avatarText(student_item.resolved_by.name)" v-tooltip="student_item.resolved_by.name"></small>
+                                                                </div>
                                                             </div>
+                                                            <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
                                                         </div>
-                                                        <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
+                                                    </div>
+                                                    <div v-else >
+                                                        <span class="badge badge-light-danger">Rejected</span><br>
                                                     </div>
                                                 </div>
-                                                <span v-else class="badge badge-light-danger">Rejected</span><br>
+                                                <button v-else @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
                                             </div>
-                                            
-                                            <button v-else @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
+                                            <i class="fa fa-info-circle ml-1 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item.agent_remarks)" v-if="item.agent_remarks"></i>
+                                            <i class="fa fa-clock-o ml-1" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
                                         </td>
                                     </tr>
                                 </template>
@@ -270,8 +275,26 @@
             </div>
         </div>
 
+        <b-modal ref="dispute_remarks_modal" class="text-center">
+            <template #modal-title>
+                <span class="text-uclan">Dispute Remarks</span>
+            </template>
+            <div>
+                <p class="text-right">Resolve Date: <span v-html="dDate(studentDisputeRemark.added_at)"></span></p>
+                <p class="text-justify" v-if="studentDisputeRemark.remarks" v-html="studentDisputeRemark.remarks"></p>
+                <p class="text-center" v-else>
+                    <span class="text-warning">Remarks Empty</span>
+                </p>
+            </div>
+
+            <template #modal-footer>
+                <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.dispute_remarks_modal.hide()">Close</button>
+            </template>
+        </b-modal>
+
         <student-list-request ref="student_list_request"/>
         <student-requirements ref="stu_reqs"/>
+        <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
 
     </main-layout>
 </template>
@@ -281,7 +304,7 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 // import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 // import { BPagination, BFormCheckbox, BCard, BRow, BCol } from 'bootstrap-vue'
-// import { BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BModal } from 'bootstrap-vue'
 import Treeselect from '@riophae/vue-treeselect';
 // import flatPickr from 'vue-flatpickr-component';
 // import { EditIcon, MinusSquareIcon } from 'vue-feather-icons';
@@ -291,6 +314,7 @@ import Hashids from 'hashids';
 import moment from 'moment';
 import StudentListRequest from '../Partials/StudentListRequest.vue';
 import StudentRequirements from '../Partials/StudentRequirements.vue';
+import ActivityLog from '../Partials/ActivityLog.vue';
 
 export default{
     name: 'DisputedStudentList',
@@ -302,7 +326,9 @@ export default{
         // BFormCheckbox,
         // BCard, BRow, BCol,
         // BDropdown, BDropdownItem,
-        Treeselect, 
+        Treeselect,
+        BModal,
+        ActivityLog
         // flatPickr,
         // MoreVerticalIcon
         // EditIcon,
@@ -321,6 +347,7 @@ export default{
             agentAcceptStatusList: [],
             inDeadline: true,
             disabled: false,
+            studentDisputeRemark: {},
             intakeItem: {},
             studentListItem: {},
             flag:{
@@ -381,6 +408,7 @@ export default{
                     mode: "range"
                 }        
             },
+            agentStudentActivitylog: [],
             courseLevelList: [],
             courseTitleList: [],
             intakeList: [],
@@ -394,6 +422,29 @@ export default{
     watch: {
     },
     methods:{
+        showDisputeRemarksModal: function (item) {
+            this.studentDisputeRemark = item
+            this.$refs.dispute_remarks_modal.show()
+        },
+        open_agent_student_activity_log: async function (item) {
+            var ref=this;
+            var jq=ref.jq();
+            this.agentStudentActivitylog = []
+            this.$refs.agent_student_activity_log_modal.show_modal()
+
+            try {
+                const params = Object.assign({id: item.id})
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_student_activity_log_by_model_id'), params);
+                 if (res.data.data.length) {
+                    this.agentStudentActivitylog = res.data.data
+                } else {
+                    this.agentStudentActivitylog = null
+                }
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         gotoAgentProfilePage: function (item) {
             if (item.agent_company) {
                 // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })
@@ -512,11 +563,11 @@ export default{
             })
 
             let level = '<b style="color: red">Please specify reason *</b>';
-            let placeholder = 'Enter your specify reason';
-            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+            let placeholder = 'Enter reason';
+            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><textarea id="swal_input" class="form-control" placeholder="'+placeholder+'"></textarea></div>';
 
             swalWithBootstrapButtons.fire({
-                title: 'Student Dispute!',
+                title: 'Please provide the resolution summary',
                 html: html_input,
                 icon: 'warning',
                 showCancelButton: true,

@@ -124,6 +124,7 @@ export default{
     mounted: function(){
         this.getRemarksListData()
         feather.replace();
+        console.log('this.agent_company_id', this.agent_company_id)
     }
 }
 </script>

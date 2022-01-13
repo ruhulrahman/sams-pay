@@ -570,7 +570,7 @@ class AjaxController extends Controller{
 			$dispute_status=get_status('agent_tagged_status_dispute');
 			$fo_approved_status=get_status('student_fo_status_completed');
 
-	    foreach($qbd as $row){
+			foreach($qbd as $row){
 
 				$total_task_count = model('Task')::where('as_list_id', $row->id)->count();
 
@@ -586,22 +586,22 @@ class AjaxController extends Controller{
 					'submission_status_id'=>$as_submitted_status->id
 				]);
 
-	      $students=(clone $sqb)->first();
+				$students=(clone $sqb)->first();
 
-	      $studentCount=(clone $sqb)->count();
+				$studentCount=(clone $sqb)->count();
 
 				$projected_comm=(clone $sqb)->sum('commission');
 
-	      $verifiedStudents = model('BulkAgentStudent')::where([
+				$verifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
 					'intake_id' => $req->intake_id
 				])->WhereNotNull('verified_at')->get();
 				
-	        	$verifiedStudentsCount=$verifiedStudents->count();
+				$verifiedStudentsCount=$verifiedStudents->count();
 
-	        	/* if(empty($students)){
-	        		$students=[];
-	        	} */
+				/* if(empty($students)){
+					$students=[];
+				} */
 
 				$total_io_approved=(clone $sqb)->where([
 					'io_status'=>$io_approved_status->id
@@ -651,7 +651,7 @@ class AjaxController extends Controller{
 				$tmp['total_cl_approved'] = (int) $total_cl_approved;
 				$tmp['total_task_count'] = (int) $total_task_count;
 				$tmp['projected_comm'] = (int) $projected_comm;
-	      array_push($result, $tmp);
+				array_push($result, $tmp);
 
 			}
 
@@ -2292,7 +2292,10 @@ class AjaxController extends Controller{
 				'agent_accept_remarks',
 				'agent_company',
 				'agent_company.country',
-				'list_info'
+				'list_info',
+				'agent_remarks',
+				'student_remarks',
+				'dispute_remarks'
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])
@@ -5349,6 +5352,15 @@ class AjaxController extends Controller{
 				'updated_at' => $carbon->now()
 			]);
 
+			if ($req->uni_agent_status_reason) {
+				model('AgentRemark')::create([
+					'agent_company_id' => $AgentCompany->id,
+					'remarks' => $req->uni_agent_status_reason,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now(),
+				]);
+			}
+
 			$status = get_status($req->code);
 
 			$subject = '';
@@ -7135,12 +7147,26 @@ class AjaxController extends Controller{
 			$io_status_declined = get_status('student_io_status_declined');
 
 			foreach($req->group_students as $item) {
-				$data = model('AgentStudent')::where('id', $item['id'])
+				model('AgentStudent')::where('id', $item['id'])
 									->where('id', '!=', $req->id)
 									->update([
 										'agent_tagged_status' => $agent_not_tagged_status->id,
 										'io_status' => $io_status_declined->id
 									]);
+				
+				if ($item['id'] != $req->id) {
+					$rejctedAgentStudent = model('AgentStudent')::with('list_info', 'intake')->find($item['id']);
+
+					$subject = "To resolve dispute this student rejected from intake {$rejctedAgentStudent->intake->name} and list code {$rejctedAgentStudent->list_info->list_code}";
+					
+					act_log([
+						'code'=>'agent_student_status_update',
+						'model'=>$rejctedAgentStudent,
+						'action'=>'Update',
+						'subject'=> $subject,
+						'user'=>$auth_user,
+					]);
+				}
 			}
 
 			$data = model('AgentStudent')::find($req->id);
@@ -7148,33 +7174,51 @@ class AjaxController extends Controller{
 			$data->agent_tagged_status = $agent_tagged_dr_status->id;
 			$data->update();
 
-			model('AsDuplicateEntry')::where('uni_ref_no', $req->uni_ref_no)
+			model('AsDuplicateEntry')::where([
+				'uni_ref_no' => $req->uni_ref_no,
+				// 'duplicate_as_id' => $req->id,
+			])
 			->update([
 				'resolved_as_id' => $req->id,
 				'resolved_by_id' => $auth_user->id,
-				'dispute_resolved_at' => now()
+				'dispute_resolved_at' => now(),
+				'updated_at' => now()
 			]);
 
 			act_log([
 				'code'=>'agent_student_status_update',
 				'model'=>$data,
 				'action'=>'Update',
-				'value'=> $req->code,
 				'subject'=> 'Agent student tagged from dispute list',
 				'user'=>$auth_user,
 			]);
 
-			model('StatusRemarks')::updateOrCreate([
-				'agent_student_id' => $req->id,
-				'remarks_type' => 'agent',
-				'stages' => 'IO',
-			],[
-				'agent_student_list_id' => $req->list_id,
-				'status_id' => $agent_tagged_dr_status->id,
-				'remarks' => $req->swal_input,
-				'added_by' => $auth_user->id,
-				'added_at' => $carbon->now(),
-			]);
+			foreach($req->group_students as $item) {
+				info($item['id']);
+				model('StatusRemarks')::updateOrCreate([
+					'agent_student_id' => $item['id'],
+					'remarks_type' => 'agent',
+					'stages' => 'IO',
+				],[
+					'agent_student_list_id' => $req->list_id,
+					'status_id' => $agent_tagged_dr_status->id,
+					'remarks' => $req->swal_input,
+					'added_by' => $auth_user->id,
+					'added_at' => $carbon->now(),
+				]);
+			}
+
+			// model('StatusRemarks')::updateOrCreate([
+			// 	'agent_student_id' => $req->id,
+			// 	'remarks_type' => 'dispute_remarks',
+			// 	'stages' => 'IO',
+			// ],[
+			// 	'agent_student_list_id' => $req->list_id,
+			// 	'status_id' => $agent_tagged_dr_status->id,
+			// 	'remarks' => $req->swal_input,
+			// 	'added_by' => $auth_user->id,
+			// 	'added_at' => $carbon->now(),
+			// ]);
 
 			return res_msg('Student Tagged Successfully!');
 
@@ -8376,7 +8420,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Territory deleted successfully!');
 
-		}elseif($name=="delete_uni_comm_config"){
+		} elseif($name=="delete_uni_comm_config"){
 
 			$v=validate_ajax([
 				'id'=>'required|exists:uni_commission_configs'
