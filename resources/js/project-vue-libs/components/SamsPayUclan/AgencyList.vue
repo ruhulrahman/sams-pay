@@ -447,7 +447,7 @@
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown>
-                                    <i :class="'fa fa-info-circle ml-25 text-' + status_color(item)" v-if="item.uni_agent_status_reason" v-tooltip="item.uni_agent_status_reason"></i>
+                                    <i :class="'fa fa-info-circle ml-25 text-' + status_color(item)" @click="open_agent_remarks_modal(item)" v-tooltip="item.uni_agent_status_reason"></i>
                                 </td>
                                 <td class="px-1 text-right">
                                     <!-- <div class="custom-control custom-checkbox">
@@ -590,10 +590,18 @@
                     </div>
                 </div>
             </div>
+        </b-modal>
 
-            <!-- <template #modal-footer>
+        <b-modal ref="agent_remarks_modal" size="lg" hide-footer>
+            <template #modal-title>
+                <span class="text-primary">Agent Company Remarks</span>
+            </template>
 
-            </template> -->
+            <div class="row">
+                <div class="col-12">
+                    <agent-remarks v-if="agentId" :agent_company_id="agentId" ref="agent_remarks_component"/>
+                </div>
+            </div>
         </b-modal>
 
     </main-layout>
@@ -614,6 +622,7 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import SidebarForm from '../SidebarForm';
 import ActivityLog from './Partials/ActivityLog.vue';
+import AgentRemarks from "./Partials/AgentRemarks.vue";
 
 import flatPickr from 'vue-flatpickr-component';
 import { UserPlusIcon } from 'vue-feather-icons'
@@ -625,6 +634,7 @@ export default{
     components:{
         MainLayout,
         ActivityLog,
+        AgentRemarks,
         BModal,
         BDropdown,
         BDropdownItem,
@@ -653,6 +663,7 @@ export default{
                 }        
             },
             agencyList: null,
+            agentId: '',
             agentActivitylog: [],
             usersList: [],
             statusList: [],
@@ -1423,6 +1434,11 @@ export default{
             form.agent_id=row.id;
             form.agent_name=row.name;
             this.$refs.assign_account_manager.show();
+
+        },
+        open_agent_remarks_modal: function(item){
+            this.agentId = item.id;
+            this.$refs.agent_remarks_modal.show();
 
         },
         reset_assign_am_form: function(){
