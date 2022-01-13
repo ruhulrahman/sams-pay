@@ -51,7 +51,7 @@
                                 <th width="8%" class="px-1">Deadline</th>
                                 <th width="10%" class="px-1 text-center">Total Agents</th>
                                 <th width="10%" class="px-1 text-center">Total Students</th>
-                                <th width="10%" class="px-1 text-center">Auto Verified</th>
+                                <!-- <th width="10%" class="px-1 text-center">Auto Verified</th> -->
                                 <!-- <th width="8%" class="px-1 text-center">Not Tagged</th> -->
                                 <th width="5%" class="px-1 text-center">Status</th>
                                 <th width="15%" class="px-1 text-right">Action</th>
@@ -68,9 +68,9 @@
                                 <td class="px-1" v-html="dDate(item.end_date)"></td>
                                 <td class="px-1 total-agents text-center" v-html="item.related_agent_list.length"></td>
                                 <td class="px-1 total-students text-center" v-html="item.total_submitted_students"></td>
-                                <td class="px-1 auto-verified text-center">
+                                <!-- <td class="px-1 auto-verified text-center">
                                     <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
-                                </td>
+                                </td> -->
 
                                 <!-- <td class="px-1 not-tagged text-center">
                                     <span v-if="cn(item, 'verification_status.code', null) && item.verification_status.code=='bulk_student_verified'" v-html="item.unverified_bulk_students"></span>

@@ -42,44 +42,20 @@
             </router-link>
           </div>
           <div class="card-body p-1">
-            <div class="row">
-              <div class="col">
+            <div class="row summary-section">
+              <div class="col py-2 mt-25">
 
-                <button class="btn btn-outline-primary">
-                  Total Students Found
+                <h4 class="d-inline">Total Students Found
                   <span class="badge badge-primary" v-html="integer(total_imported)"></span>
-                </button>
+                </h4>
 
-                <button class="btn btn-outline-primary ml-50">
+                <h4 class="d-inline ml-1">
                   Total Agents Found
                   <span class="badge badge-primary" v-html="integer(related_agents)"></span>
-                </button>
+                </h4>
 
-                <!-- <table class="table table-bordered">
-                  <tr>
-                    <th colspan="2" class="text-center bg-light-primary">
-                      Bulk Student Import Summary for
-                      <span v-html="cn(intake, 'name', 'Loading...')"></span>
-                      Intake
-                    </th>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <h4>Students Found</h4>
-                    </td>
-                    <th class="text-right" v-html="total_imported"></th>
-                  </tr>
-
-                  <tr>
-                    <td>
-                      <h4>Agents Found</h4>
-                    </td>
-                    <th class="text-right" v-html="related_agents"></th>
-                  </tr>
-                </table> -->
               </div>
-              <div class="col">
+              <div class="col actions-section py-2">
 
                 <div class="form-row">
                   <div class="col-4" v-if="intake">
@@ -193,6 +169,7 @@
                 pills
                 :per-page="pagination.perPage"
                 :total-rows="pagination.totalRows"
+                v-on:input="getListData()"
               >
               </b-pagination>
             </div>
@@ -347,22 +324,26 @@ export default {
         var ref = this;
         var jq = ref.jq();
 
-        ref.wait_me(".table-responsive");
+        ref.wait_me(".summary-section", {
+          effect: 'facebook',
+          text: 'Bulk verification is in progress..'
+        });
 
         try {
           const params = Object.assign({}, { intake_id: this.intake.id });
-          var res = await jq.post(
+          jq.post(
             ref.url(
               "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
             ),
             params
           );
-          ref.alert(res.msg);
+          //ref.alert(res.msg);
+          ref.alert("This process will take time. Meanwhile you can leave this page or visit other page.");
           this.$router.push('/gateway/all-application');
         } catch (err) {
           ref.alert(ref.err_msg(err), "error");
         } finally {
-          ref.wait_me(".table-responsive", "hide");
+          ref.wait_me(".summary-section", "hide");
         }
 
       }
