@@ -66,7 +66,7 @@
             </div>
         </div>
 
-        <div class="card agency-list-card">
+        <div class="card agency-list-card mt-1">
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
@@ -112,45 +112,49 @@
                         title="Edit Student"
                         >
                         <div class="mb-1">
-                            <h5 class="">
+                            <h4 class="">
                                 <span class="align-middle">Edit Agent</span>
-                            </h5>
+                            </h4>
                         </div>
                         <div class="flex-grow-1 wait_me_edit_form">
-                            <div class="row">
+                            <div class="row bg-white box-shadow p-1 mb-3">
+                                <h5 class="text-center">Business Info</h5>
                                 <div class="col-12">
                                     <div class="form-group">
                                         <label for="edit_name"><b>Business Name</b> <span class="text-danger">*</span></label>
                                         <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
                                     </div>
                                 </div>
-                                <!-- <div class="col-12">
+                                <div class="col-12">
                                     <div class="form-group">
-                                        <label for="edit_email">Email <span class="text-danger">*</span></label>
-                                        <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
+                                        <label for="edit_email"><b>Business Email</b> <span class="text-danger">*</span></label>
+                                        <input type="email" disabled v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
                                     </div>
-                                </div> -->
+                                </div>
                                 <div class="col-12">
                                     <div class="form-group">
                                         <label for="country_id"><b>Headquater</b> <span class="text-danger">*</span></label>
                                         <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="row bg-white box-shadow p-1 mb-3">
+                                <h5 class="text-center">Key Contact Person</h5>
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <label for="edit_contact_person"><b>Key Contact Person's Name</b> <span class="text-danger">*</span></label>
+                                        <label for="edit_contact_person"><b>Name</b> <span class="text-danger">*</span></label>
                                         <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <label for="edit_contact_email"><b>Key Contact Person's Email</b> <span class="text-danger">*</span></label>
+                                        <label for="edit_contact_email"><b>Email</b> <span class="text-danger">*</span></label>
                                         <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <label for="edit_contact_number"><b>Key Contact Person's Phone</b> <span class="text-danger">*</span></label>
+                                        <label for="edit_contact_number"><b>Phone</b> <span class="text-danger">*</span></label>
                                         <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                                     </div>
                                 </div>
@@ -171,16 +175,18 @@
                                         <treeselect v-model="editItem.region_id" :options="regionList" placeholder="Select region" id="region_id" autocomplete="off"/>
                                     </div>
                                 </div> -->
+                            </div>
+                            <div class="row bg-white box-shadow p-1">
+                                <h4 class="text-center">Other Info</h4>
+                                <div class="col-12 form-group">
+                                    <label for="accoun_tmanager_id"><b>Account Manager</b></label>
+                                    <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
+                                </div>
                                 <div class="col-12">
                                     <div class="form-group">
                                         <label for="territory_id"><b>Primary Terrritory For Commission</b></label>
                                         <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                                     </div>
-                                </div>
-
-                                <div class="col-12 form-group">
-                                    <label for="accoun_tmanager_id"><b>Account Manager</b></label>
-                                    <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
                                 </div>
                                 <div class="col-12 form-group">
                                     <b-form-group label="Recruitment Territory" class="font-weight-bold">
@@ -300,23 +306,23 @@
                         <thead>
                             <tr>
                                 <th width="2%" class="px-1 align-middle"><span v-tooltip="'Account Manager'">AM</span></th>
-                                <th class="px-1" width="10%">Banner code</th>
-                                <th class="px-1" width="15%">Business Name</th>
-                                <th class="px-1" width="15%">Key Contact</th>
+                                <!-- <th class="px-1" width="10%">Banner code</th> -->
+                                <th class="px-1" width="22%">Business Name</th>
+                                <th class="px-1" width="20%">Key Contact</th>
                                 <th class="px-1" width="10%">Commission Territory</th>
-                                <th class="px-1" width="10%">Recruitment Territory</th>
-                                <th width="10%" class="px-1 text-center">Agreement Expiry</th>
+                                <th class="px-1" width="12%">Recruitment Territory</th>
+                                <th width="12%" class="px-1 text-center">Agreement Expiry</th>
                                 <!-- <th>Registered</th>
                                 <th>Requested</th> -->
-                                <th class="px-1" width="11%">Status</th>
+                                <th class="px-1" width="14%">Status</th>
                                 <!-- <th class="px-1 text-right" width="13%">
                                     <div class="custom-control custom-checkbox">
                                         <input class="custom-control-input" type="checkbox" id="check-all-invitation" v-model="form.send_invitation.checked_all" v-on:change="check_all_invitaion(true)">
                                         <label class="custom-control-label" for="check-all-invitation"></label>
                                     </div>
                                 </th> -->
-                                <th class="px-1 text-center" width="13%">
-                                    Actions
+                                <th class="px-1 text-right" width="8%">
+                                    <span>Actions</span>
                                     <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i>
                                     <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i>
                                 </th>
@@ -347,9 +353,9 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-1">
-                                    <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
-                                </td>
+                                <!-- <td class="px-1">
+                                    <small @click="gotoAgentProfilePage(item)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
+                                </td> -->
                                 <td class="px-1">
                                     <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
                                         <!-- <div class="avatar-wrapper">
@@ -365,7 +371,7 @@
                                         </div>
                                         <div class="d-flex flex-column">
                                             <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
-                                                <small class="font-weight-bold" v-html="item.name"></small>
+                                                <small class="font-weight-bolder" v-html="item.name"></small>
                                                 <i class="fa fa-check ml-1 text-success" v-if="item.signed_up_at != null" v-tooltip="'Signed Up'"></i>
                                                 <!-- <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
                                                 <i class="fa fa-circle ml-1 text-danger" v-if="item.signed_up_at == null" title="Not Signed Up"></i> -->
@@ -378,6 +384,9 @@
                                                 <!-- <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i> -->
                                                 <!-- <i class="fa fa-check text-success" v-if="item.signed_up_at != null" title="Sined Up"></i> -->
                                             </small>
+                                            <div>
+                                                <small @click="gotoAgentProfilePage(item)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
+                                            </div>
                                         </div>
                                     </div>
                                     <!-- <span class="text-primary d-block" v-html="item.name"></span>
@@ -439,7 +448,7 @@
                                             <span :class="dropdown.text_color" v-html="dropdown.label"></span>                                            
                                         </b-dropdown-item>
                                     </b-dropdown> -->
-                                    <b-dropdown size="sm" :text="status_name(item)" :variant="'outline-' + status_color(item)">
+                                    <b-dropdown class="agent_status_button" size="sm" :text="status_name(item)" :variant="'outline-' + status_color(item)">
                                         <!-- <b-dropdown-item href="javascript:void(0)" v-for="dropdown in statusList" :key="dropdown.id" v-on:click="agent_uni_status_update(item, dropdown)" :disabled="statusDropdownDisable(dropdown, item)">
                                             <span :class="'text-' + dropdown.color" v-html="dropdown.name"></span>                                            
                                         </b-dropdown-item> -->
@@ -450,27 +459,32 @@
                                     <i :class="'fa fa-info-circle ml-25 text-' + status_color(item)" @click="open_agent_remarks_modal(item)" v-tooltip="item.uni_agent_status_reason"></i>
                                 </td>
                                 <td class="px-1 text-right">
-                                    <!-- <div class="custom-control custom-checkbox">
-                                        <input class="custom-control-input" type="checkbox" :id="'invitation-checkbox-'+item.id" :value="item.id" v-model="form.send_invitation.agent_ids" v-on:change="check_all_invitaion()">
-                                        <label class="custom-control-label" :for="'invitation-checkbox-'+item.id"></label>
-                                    </div> -->
-                                    <!-- <mail-icon v-on:click="send_single_mail(item)"></mail-icon> -->
-                                    <!-- <file-text-icon v-on:click="showActiviyLog()" class="ml-1"></file-text-icon> -->
-                                    <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
-                                    
                                     <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending' && permission_check('agent_send_mail')">
-                                        <!-- <mail-icon v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'" class="custom-class text-secondary"></mail-icon> -->
                                         <i class="fa fa-envelope-o custom-class text-secondary" v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'"></i>
-                                        <!-- <span class="badge badge-pill badge-secondary badge-up text-dark" v-html="item.count_invitation"></span> -->
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
-                                    <!-- <file-text-icon v-on:click="showActiviyLog()" size="1.5x" class="custom-class ml-1"></file-text-icon> -->
-                                    <!-- <clock-icon v-on:click="open_agent_activity_log(item)" size="2x" class="custom-class ml-1"></clock-icon> -->
-                                    <!-- <list-icon v-on:click="open_agent_activity_log(item)" v-tooltip="'Activity Log'" class="ml-1 text-info"></list-icon> -->
-                                    <i v-if="permission_check('aggen_edit')" v-tooltip="'Edit Agent Details'" @click="editData(item)" class="fa fa-pencil ml-1"></i>
+                                    <b-dropdown size="sm" variant="link" class="text-dark ml-1" toggle-class="text-decoration-none" no-caret>
+                                        <template #button-content>
+                                            <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('aggen_edit')" @click="editData(item)">
+                                            <i v-tooltip="'Edit Agent Details'" class="fa fa-pencil ml-1 mr-50"></i> Edit
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('agent_delete')" @click="deleteData(item)">
+                                            <i v-tooltip="'Delete Agent'" class="fa fa-trash-o text-danger ml-1 mr-50"></i> Delete
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('agent_profile')" @click="gotoAgentProfilePage(item)">
+                                            <i class="fa fa-eye text-primary ml-1 mr-50" v-tooltip="'Agent Profile'"></i> View
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-on:click="open_agent_activity_log(item)">
+                                            <i class="fa fa-clock-o cursor-pointer ml-1 mr-50" v-tooltip="'Activity Log'"></i> Activity Log
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+                                    
+                                    <!-- <i v-if="permission_check('aggen_edit')" v-tooltip="'Edit Agent Details'" @click="editData(item)" class="fa fa-pencil ml-1"></i>
                                     <i v-if="permission_check('agent_delete')" v-tooltip="'Delete Agent'" @click="deleteData(item)" class="fa fa-trash-o text-danger ml-1"></i>
                                     <i v-if="permission_check('agent_profile')" @click="gotoAgentProfilePage(item)" class="fa fa-eye text-primary ml-1" v-tooltip="'Agent Profile'"></i>
-                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_activity_log(item)" v-tooltip="'Activity Log'"></i> -->
                                 </td>
                             </tr>
                         </tbody>
@@ -620,7 +634,7 @@ import { BFormCheckbox } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
 import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
-import SidebarForm from '../SidebarForm';
+import SidebarForm from '../SidebarFormLighterBlue';
 import ActivityLog from './Partials/ActivityLog.vue';
 import AgentRemarks from "./Partials/AgentRemarks.vue";
 
@@ -1546,10 +1560,16 @@ export default{
 </script>
 
 <style>
-.btn-group, .btn-group-vertical {
+.agent_status_button {
+    position: relative !important;
+    display: inline-flex !important;
+    vertical-align: middle !important;
+    min-width: 111px !important;
+}
+/* .btn-group, .btn-group-vertical {
     position: relative;
     display: inline-flex;
     vertical-align: middle;
     min-width: 111px;
-}
+} */
 </style>

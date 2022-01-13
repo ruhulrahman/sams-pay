@@ -381,6 +381,14 @@ export default {
 .bg-light-orange {
     background: rgb(255 253 241);
 }
+
+.bg-light-gray {
+  background: rgb(212 212 212);
+}
+
+.box-shadow {
+  box-shadow: 0px 1px 3px #c2c2c2
+}
 .zoom {
   transition: 400ms;
 }
