@@ -18,6 +18,10 @@ class Territory extends Model{
        return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function manager(){
+       return $this->belongsTo(User::class, 'territory_manager_id');
+    }
+
     public function maps(){
        return $this->hasMany(TerritoryMap::class, 'territory_id');
     }

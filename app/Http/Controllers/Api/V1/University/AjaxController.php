@@ -5352,6 +5352,15 @@ class AjaxController extends Controller{
 				'updated_at' => $carbon->now()
 			]);
 
+			if ($req->uni_agent_status_reason) {
+				model('AgentRemark')::create([
+					'agent_company_id' => $AgentCompany->id,
+					'remarks' => $req->uni_agent_status_reason,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now(),
+				]);
+			}
+
 			$status = get_status($req->code);
 
 			$subject = '';
@@ -8411,7 +8420,7 @@ class AjaxController extends Controller{
 
 			return res_msg('Territory deleted successfully!');
 
-		}elseif($name=="delete_uni_comm_config"){
+		} elseif($name=="delete_uni_comm_config"){
 
 			$v=validate_ajax([
 				'id'=>'required|exists:uni_commission_configs'

@@ -194,6 +194,26 @@ class AjaxController extends Controller{
 					$result
 			);
 
+		} else if ($name == "get_territory_list_data") {
+
+			$territories = model('Territory')::with(
+				'manager',
+				'university',
+				'created_by',
+				'maps.region',
+				'maps.country'
+			)->where('uni_id', $auth_uni->id)
+			->orderBy('id', 'desc')
+			->get();
+
+			// foreach($territories as $territory) {
+			// 	$territory->regions_countries = model('RegionsCountry')::with('region')->whereIn('country_id', $territory->maps->pluck('country_id'))->get()->unique('region_id');
+			// }
+
+			return res_msg('Territory list data!', 200, [
+				'list' => $territories
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -896,6 +916,108 @@ class AjaxController extends Controller{
 			]);
 			
 			return res_msg('Bulk student verification will take few minutes.', 201);
+
+		} else if ($name == "store_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					'territory_manager_id' => 'required',
+					// 'maps' => 'required|array',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory_exist = model('Territory')::where(['name' => $req->name, 'uni_id' => $auth_uni->id])->first();
+
+			if ($territory_exist) {
+				return res_msg('Territory name already exists', 403);
+			}
+
+			$territory = model('Territory')::create([
+				'uni_id' => $auth_uni->id,
+				'name' => $req->name,
+				'territory_manager_id' => $req->territory_manager_id,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry ? $regionsCountry->region_id : NULL,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory created successfully!');
+
+		} else if ($name == "update_territory_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					'territory_manager_id' => 'required',
+					'maps.country_ids' => 'required|array',
+				],
+				[
+					'maps.country_ids.required' => 'Please insert minimum one country from countries dropdown.'
+				]
+			);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$territory = model('Territory')::find($req->id);
+
+			$territory->update([
+				'name' => $req->name,
+				'territory_manager_id' => $req->territory_manager_id,
+				'updated_at' => $carbon->now()
+			]);
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			foreach ($req->maps['country_ids'] as $country_id) {
+
+				$regionsCountry = model('RegionsCountry')::where('country_id', $country_id)->first();
+
+				model('TerritoryMap')::create([
+					'uni_id' => $auth_uni->id,
+					'territory_id' => $territory->id,
+					'region_id' => $regionsCountry ? $regionsCountry->region_id : NULL,
+					'country_id' => $country_id,
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Territory updated successfully!');
+
+		} else if ($name == "delete_territory_data") {
+
+			$territory = model('Territory')::find($req->id);
+			$territory->delete();
+
+			model('TerritoryMap')::where('territory_id', $req->id)->delete();
+
+			return res_msg('Territory deleted successfully!');
 
 		}
 

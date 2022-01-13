@@ -414,14 +414,15 @@
                                                                             <span v-for="regions_country in agentCompany.territory.regions_countries" :key="regions_country.id" class="badge badge-light-info mr-1 mt-1" v-html="regions_country.region.title"></span>
                                                                         </td> -->
                                       <td>
-                                        <!-- <span v-for="map in agentCompany.territory.maps" :key="map.id" class="badge badge-light-primary mr-1 mt-1" v-html="map.country.name"></span> -->
-                                        <div class="b-avatar-group" v-if="agentCompany.territory.maps && agentCompany.territory.maps.length">
-                                            <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                                <span v-for="map in agentCompany.territory.maps.slice(0, 5)" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
-                                                    <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
-                                                </span>
-                                                <h6 v-if="agentCompany.territory.maps.length > 5" class="align-self-center cursor-pointer ml-25" @click="showPrimaryMarketListModal(agentCompany)"> +{{ (agentCompany.territory.maps.length - 5) }} </h6>
-                                            </div>
+                                        <div v-if="agentCompany.territory">
+                                          <div class="b-avatar-group" v-if="agentCompany.territory.maps && agentCompany.territory.maps.length">
+                                              <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
+                                                  <span v-for="map in agentCompany.territory.maps.slice(0, 5)" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px">
+                                                      <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
+                                                  </span>
+                                                  <h6 v-if="agentCompany.territory.maps.length > 5" class="align-self-center cursor-pointer ml-25" @click="showPrimaryMarketListModal(agentCompany)"> +{{ (agentCompany.territory.maps.length - 5) }} </h6>
+                                              </div>
+                                          </div>
                                         </div>
                                       </td>
                                     </tr>
@@ -854,6 +855,7 @@
                 <tr>
                     <th :colspan="primaryMarketsModalTableThColSpan" class="text-center">Countries</th>
                 </tr>
+                <template v-if="primaryMarketsModalList && primaryMarketsModalList.length">
                     <tr v-for="(chunk, index) in primaryMarketsModalList" :key="index">
                         <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
                             <span class="b-avatar pull-up badge-secondary rounded-circle mr-1" style="width: 30px; height: 30px;">
@@ -862,6 +864,7 @@
                             <span v-html="chunkRow.country.name"></span>
                         </td>
                     </tr>
+                </template>
             </table>
 
           <template #modal-footer>
@@ -878,6 +881,7 @@
                 <tr>
                     <th :colspan="recruitmentMarketsModalTableThColSpan" class="text-center">Countries</th>
                 </tr>
+                <template v-if="recruitmentMarketsModalList && recruitmentMarketsModalList.length">
                     <tr v-for="(chunk, index) in recruitmentMarketsModalList" :key="index">
                         <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
                             <span class="b-avatar pull-up badge-secondary rounded-circle mr-1" style="width: 30px; height: 30px;">
@@ -886,6 +890,7 @@
                             <span v-html="chunkRow.country.name"></span>
                         </td>
                     </tr>
+                </template>
             </table>
 
             <template #modal-footer>
@@ -1057,7 +1062,6 @@ export default {
   },
   methods: {
     showPrimaryMarketListModal: function (item) {
-        this.primaryMarketsModalList = this.chunk(item.territory.maps, 2)
         if (item.territory.maps.length > 10 && item.territory.maps.length <= 28) {
             this.primaryMarketsModalList = this.chunk(item.territory.maps, 2)
             this.primaryMarketsModalTableSize = 'md'
@@ -1067,9 +1071,9 @@ export default {
             this.primaryMarketsModalTableSize = 'lg'
             this.primaryMarketsModalTableThColSpan = 3
         } else {
-            this.primaryMarketsModalList = this.chunk(item.territory.maps, 1)
-            this.primaryMarketsModalTableSize = 'sm'
-            this.primaryMarketsModalTableThColSpan = ''
+          this.primaryMarketsModalList = this.chunk(item.territory.maps, 1)
+          this.primaryMarketsModalTableSize = 'sm'
+          this.primaryMarketsModalTableThColSpan = ''
         }
         this.$refs.primary_market_list_modal.show()
     },
@@ -1189,20 +1193,22 @@ export default {
           });
         }
         
-        if (this.agentCompany.territory.maps.length) {
-          this.agentCompany.territory.maps.sort(function(a, b) {
-              var nameA = a.country.name.toUpperCase(); // ignore upper and lowercase
-              var nameB = b.country.name.toUpperCase(); // ignore upper and lowercase
-              if (nameA < nameB) {
-                  return -1;
-              }
-              if (nameA > nameB) {
-                  return 1;
-              }
+        if (this.agentCompany.territory) {
+          if (this.agentCompany.territory.maps && this.agentCompany.territory.maps.length) {
+            this.agentCompany.territory.maps.sort(function(a, b) {
+                var nameA = a.country.name.toUpperCase(); // ignore upper and lowercase
+                var nameB = b.country.name.toUpperCase(); // ignore upper and lowercase
+                if (nameA < nameB) {
+                    return -1;
+                }
+                if (nameA > nameB) {
+                    return 1;
+                }
 
-              // names must be equal
-              return 0;
-          });
+                // names must be equal
+                return 0;
+            });
+          }
         }
       } catch (err) {
         ref.alert(ref.err_msg(err), "error");
@@ -1355,12 +1361,14 @@ export default {
       var res = await jq.get(
         ref.url("api/v1/university/ajax/get_active_territory_list_data")
       );
-      this.territoryList = res.data.list.map((item) => {
-        return {
-          id: item.id,
-          label: item.name,
-        };
-      });
+      if (res.data.list.length) {
+        this.territoryList = res.data.list.map((item) => {
+          return {
+            id: item.id,
+            label: item.name,
+          };
+        });
+      }
     },
     updateFormData: async function () {
       var ref = this;
@@ -1411,14 +1419,16 @@ export default {
       return this.cn(this.$store.state, "site.auth_user", null);
     },
     treeselect_uni_users: function(){
-
+      if (this.usersList.length) {
         return this.usersList.map((row)=>{
             return {
                 id: row.id,
                 label: row.name
             }
         });
+      }
 
+      return []
     }
   },
   created: async function () {

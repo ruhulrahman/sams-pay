@@ -36,7 +36,7 @@
                         <tr>
                             <th class="text-center" width="20px">#</th>
                             <th>Territory Name</th>
-                            <!-- <th>Region</th> -->
+                            <th>Territory Manager</th>
                             <th>Countries</th>
                             <th class="text-center" width="100px">Actions</th>
                         </tr>
@@ -46,6 +46,9 @@
                             <td v-html="index+1" class="text-center"></td>
                             <td>
                                 <span v-html="item.name"></span>
+                            </td>
+                            <td>
+                                <span v-if="item.manager" v-html="item.manager.name"></span>
                             </td>
                             <!-- <td>
                                 <span v-for="regions_country in item.regions_countries" :key="regions_country.id" class="badge badge-secondary mr-1 mt-1" v-html="regions_country.region.title"></span>
@@ -122,6 +125,12 @@
                     <treeselect multiple v-model="form.territory.maps.region_ids" :options="regionTreeSelectList"/>
                 </div>
             </div> -->
+            <div class="form-row">
+                <div class="col form-group">
+                    <label for="title"><b>Territory Manager</b> <span class="text-danger">*</span></label>
+                    <treeselect v-model="form.territory.territory_manager_id" :options="usersList" id="uni_user_id" placeholder="Select user" autocomplete="off"/>
+                </div>
+            </div>
 
             <div class="form-row">
                 <div class="col form-group">
@@ -138,16 +147,14 @@
             <button type="submit" class="btn btn-success pull-right" v-if="form.territory.id" @click.prevent="updateTerritory()">Update</button>
             <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
         </div>
-
     </sidebar-form>
-
 </main-layout>
 </section>
 </template>
 
 <script>
 import MainLayout from '../MainLayout.vue';
-import { EditIcon, Trash2Icon } from 'vue-feather-icons';
+import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons';
 import SidebarForm from '../../SidebarForm.vue';
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect'
@@ -160,6 +167,7 @@ export default {
         Treeselect,
         EditIcon,
         Trash2Icon,
+        XIcon
     },
     data: ()=>{
         return {
@@ -171,6 +179,7 @@ export default {
                 territory:{
                     id:'',
                     name:'',
+                    territory_manager_id: null,
                     maps: {
                         region_ids: null,
                         country_ids: null,
@@ -180,6 +189,7 @@ export default {
             regionTreeSelectList: [],
             regionList: [],
             countryList: [],
+            usersList: [],
         };
     },
     methods:{
@@ -187,7 +197,7 @@ export default {
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/university/ajax/get_territory_list_data');
+            var url=ref.url('api/v1/uclan/ajax/get_territory_list_data');
 
             try{
                 ref.wait_me('.wait_me_territory_card');
@@ -216,6 +226,7 @@ export default {
             var territory=this.form.territory;
             territory.id = '';
             territory.name = '',
+            territory.territory_manager_id = '',
             territory.maps = {
                 region_ids: null,
                 country_ids: null,
@@ -227,7 +238,7 @@ export default {
             var jq=ref.jq();
             try{
                 ref.wait_me('.add_territory_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/store_territory_data'), ref.form.territory);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_territory_data'), ref.form.territory);
                 ref.alert(res.msg);
                 this.getListData()
                 this.formClose()
@@ -245,7 +256,7 @@ export default {
             var jq=ref.jq();
             try{
                 ref.wait_me('.add_territory_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_territory_data'), ref.form.territory);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_territory_data'), ref.form.territory);
                 this.getListData()
                 ref.alert(res.msg);
                 this.formClose()
@@ -264,6 +275,7 @@ export default {
             const editItem = {
                 id: item.id,
                 name: item.name,
+                territory_manager_id: item.territory_manager_id,
                 maps: {
                     // region_ids: item.regions_countries.length ? item.regions_countries.map(data => {
                     //     return data.region_id
@@ -335,12 +347,23 @@ export default {
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.post(ref.url('api/v1/university/ajax/delete_territory_data'), item);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/delete_territory_data'), item);
                 this.listData.splice(index, 1)
                 ref.alert(res.msg)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
+        },
+        getUsersList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
+            this.usersList = res.data.usersList.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
         },
     },
     computed:{
@@ -378,6 +401,7 @@ export default {
         this.getListData();
         this.getRegionList();
         this.getCountryList();
+        this.getUsersList()
     }
 }
 </script>

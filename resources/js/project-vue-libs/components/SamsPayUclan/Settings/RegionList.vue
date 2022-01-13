@@ -108,15 +108,15 @@
                 <h5 class="card-title text-primary" v-if="form.region.id">Edit Region</h5>
                 <div class="add_region_form">
                     <div class="form-group">
-                        <label for="title">Region Title <span class="text-danger">*</span></label>
+                        <label for="title"><b>Region Title</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.region.title" class="form-control" id="title" placeholder="Enter region title">
                     </div>
                     <div class="form-group">
-                        <label for="title">Assign Countries <span class="text-danger">*</span></label>
+                        <label for="title"><b>Assign Countries</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.region.country_ids" :options="regionExcludedCountry" multiple placeholder="Select Coutries" autocomplete="off"/>
                     </div>
                     <div class="form-group">
-                        <label for="title">Regional Supervisor <span class="text-danger">*</span></label>
+                        <label for="title"><b>Regional Supervisor</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.region.uni_user_id" :options="usersList" id="uni_user_id" placeholder="Select user" autocomplete="off"/>
                     </div>
                     
