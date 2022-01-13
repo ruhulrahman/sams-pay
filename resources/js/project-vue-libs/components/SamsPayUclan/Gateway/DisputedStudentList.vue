@@ -147,7 +147,7 @@
                                                         <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                                     </div>
                                                     <small class="emp_post text-muted" >
-                                                        <span v-html="dDate(item.student_dob)"></span>
+                                                        <span v-html="dDate(item.dob)"></span>
                                                     </small>
                                                     <small>
                                                         <small class="badge badge-light-success" v-html="item.list_info.list_code"></small>
@@ -237,11 +237,11 @@
                                                     </div>
                                                     <div v-else >
                                                         <span class="badge badge-light-danger">Rejected</span><br>
-                                                        <i class="fa fa-info-circle ml-25 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item.student_remarks)" v-if="item.student_remarks"></i>
                                                     </div>
                                                 </div>
                                                 <button v-else @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
                                             </div>
+                                            <i class="fa fa-info-circle ml-1 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item.agent_remarks)" v-if="item.agent_remarks"></i>
                                             <i class="fa fa-clock-o ml-1" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
                                         </td>
                                     </tr>

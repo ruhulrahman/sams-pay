@@ -2293,7 +2293,9 @@ class AjaxController extends Controller{
 				'agent_company',
 				'agent_company.country',
 				'list_info',
-				'student_remarks'
+				'agent_remarks',
+				'student_remarks',
+				'dispute_remarks'
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])
@@ -7136,12 +7138,26 @@ class AjaxController extends Controller{
 			$io_status_declined = get_status('student_io_status_declined');
 
 			foreach($req->group_students as $item) {
-				$data = model('AgentStudent')::where('id', $item['id'])
+				model('AgentStudent')::where('id', $item['id'])
 									->where('id', '!=', $req->id)
 									->update([
 										'agent_tagged_status' => $agent_not_tagged_status->id,
 										'io_status' => $io_status_declined->id
 									]);
+				
+				if ($item['id'] != $req->id) {
+					$rejctedAgentStudent = model('AgentStudent')::with('list_info', 'intake')->find($item['id']);
+
+					$subject = "To resolve dispute this student rejected from intake {$rejctedAgentStudent->intake->name} and list code {$rejctedAgentStudent->list_info->list_code}";
+					
+					act_log([
+						'code'=>'agent_student_status_update',
+						'model'=>$rejctedAgentStudent,
+						'action'=>'Update',
+						'subject'=> $subject,
+						'user'=>$auth_user,
+					]);
+				}
 			}
 
 			$data = model('AgentStudent')::find($req->id);
@@ -7149,33 +7165,51 @@ class AjaxController extends Controller{
 			$data->agent_tagged_status = $agent_tagged_dr_status->id;
 			$data->update();
 
-			model('AsDuplicateEntry')::where('uni_ref_no', $req->uni_ref_no)
+			model('AsDuplicateEntry')::where([
+				'uni_ref_no' => $req->uni_ref_no,
+				// 'duplicate_as_id' => $req->id,
+			])
 			->update([
 				'resolved_as_id' => $req->id,
 				'resolved_by_id' => $auth_user->id,
-				'dispute_resolved_at' => now()
+				'dispute_resolved_at' => now(),
+				'updated_at' => now()
 			]);
 
 			act_log([
 				'code'=>'agent_student_status_update',
 				'model'=>$data,
 				'action'=>'Update',
-				'value'=> $req->code,
 				'subject'=> 'Agent student tagged from dispute list',
 				'user'=>$auth_user,
 			]);
 
-			model('StatusRemarks')::updateOrCreate([
-				'agent_student_id' => $req->id,
-				'remarks_type' => 'agent',
-				'stages' => 'IO',
-			],[
-				'agent_student_list_id' => $req->list_id,
-				'status_id' => $agent_tagged_dr_status->id,
-				'remarks' => $req->swal_input,
-				'added_by' => $auth_user->id,
-				'added_at' => $carbon->now(),
-			]);
+			foreach($req->group_students as $item) {
+				info($item['id']);
+				model('StatusRemarks')::updateOrCreate([
+					'agent_student_id' => $item['id'],
+					'remarks_type' => 'agent',
+					'stages' => 'IO',
+				],[
+					'agent_student_list_id' => $req->list_id,
+					'status_id' => $agent_tagged_dr_status->id,
+					'remarks' => $req->swal_input,
+					'added_by' => $auth_user->id,
+					'added_at' => $carbon->now(),
+				]);
+			}
+
+			// model('StatusRemarks')::updateOrCreate([
+			// 	'agent_student_id' => $req->id,
+			// 	'remarks_type' => 'dispute_remarks',
+			// 	'stages' => 'IO',
+			// ],[
+			// 	'agent_student_list_id' => $req->list_id,
+			// 	'status_id' => $agent_tagged_dr_status->id,
+			// 	'remarks' => $req->swal_input,
+			// 	'added_by' => $auth_user->id,
+			// 	'added_at' => $carbon->now(),
+			// ]);
 
 			return res_msg('Student Tagged Successfully!');
 
