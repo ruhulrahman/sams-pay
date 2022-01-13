@@ -570,7 +570,7 @@ class AjaxController extends Controller{
 			$dispute_status=get_status('agent_tagged_status_dispute');
 			$fo_approved_status=get_status('student_fo_status_completed');
 
-	    foreach($qbd as $row){
+			foreach($qbd as $row){
 
 				$total_task_count = model('Task')::where('as_list_id', $row->id)->count();
 
@@ -586,22 +586,22 @@ class AjaxController extends Controller{
 					'submission_status_id'=>$as_submitted_status->id
 				]);
 
-	      $students=(clone $sqb)->first();
+				$students=(clone $sqb)->first();
 
-	      $studentCount=(clone $sqb)->count();
+				$studentCount=(clone $sqb)->count();
 
 				$projected_comm=(clone $sqb)->sum('commission');
 
-	      $verifiedStudents = model('BulkAgentStudent')::where([
+				$verifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
 					'intake_id' => $req->intake_id
 				])->WhereNotNull('verified_at')->get();
 				
-	        	$verifiedStudentsCount=$verifiedStudents->count();
+				$verifiedStudentsCount=$verifiedStudents->count();
 
-	        	/* if(empty($students)){
-	        		$students=[];
-	        	} */
+				/* if(empty($students)){
+					$students=[];
+				} */
 
 				$total_io_approved=(clone $sqb)->where([
 					'io_status'=>$io_approved_status->id
@@ -651,7 +651,7 @@ class AjaxController extends Controller{
 				$tmp['total_cl_approved'] = (int) $total_cl_approved;
 				$tmp['total_task_count'] = (int) $total_task_count;
 				$tmp['projected_comm'] = (int) $projected_comm;
-	      array_push($result, $tmp);
+				array_push($result, $tmp);
 
 			}
 
