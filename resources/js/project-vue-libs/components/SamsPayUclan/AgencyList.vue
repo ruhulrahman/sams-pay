@@ -113,7 +113,7 @@
                         >
                         <div class="mb-1">
                             <h4 class="">
-                                <span class="align-middle">Edit Agent</span>
+                                <span class="align-middle">Edit {{ editItem.name }}</span>
                             </h4>
                         </div>
                         <div class="flex-grow-1 wait_me_edit_form">
