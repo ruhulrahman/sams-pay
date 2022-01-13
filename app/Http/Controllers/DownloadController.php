@@ -1122,7 +1122,7 @@ class DownloadController extends Controller{
 
 			$agent_company_ids = model('UniAgentCompany')::where('uni_id', $args[0])->pluck('agent_company_id');
 			$qb = model('AgentCompany')::with(
-				'country', 'supervisor.user', 'uni_status', 'account_manager.user', 'region'
+				'country', 'supervisor.user', 'uni_status', 'assigned_account_manager', 'region'
 			)->whereIn('id', $agent_company_ids)
 			->orderBy(
 	            'id', 'DESC'
