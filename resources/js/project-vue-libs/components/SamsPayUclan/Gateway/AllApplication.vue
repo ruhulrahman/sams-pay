@@ -514,8 +514,9 @@ export default {
             ),
             params
           );
-          ref.alert("This process will take time. Meanwhile you can leave this page or visit other page.");
-          ref.getListData();
+
+          ref.reload_to_all_lists();
+          
         } catch (err) {
           ref.alert(ref.err_msg(err), "error");
         } finally {
@@ -635,7 +636,23 @@ export default {
 
 			}
 
-		}
+		},
+    reload_to_all_lists: function(){
+
+      Swal.fire({
+        title: 'Porcessing...',
+        text: 'This process will take time. Meanwhile you can leave this page or visit other page.',
+        showCancelButton: false,
+        confirmButtonText: 'Ok',
+				customClass: {
+					confirmButton: 'btn btn-success',
+				},
+				buttonsStyling: false
+      }).then(()=>{        
+        this.getListData();
+      });
+
+    }
   },
   computed: {
     store_countries: function () {

@@ -337,9 +337,9 @@ export default {
             ),
             params
           );
-          //ref.alert(res.msg);
-          ref.alert("This process will take time. Meanwhile you can leave this page or visit other page.");
-          this.$router.push('/gateway/all-application');
+          
+          ref.redirect_to_all_lists();
+          
         } catch (err) {
           ref.alert(ref.err_msg(err), "error");
         } finally {
@@ -388,6 +388,22 @@ export default {
 
       var color=this.cn(row, 'bulk_verification_status.parsed_data.color', 'warning');
       return `badge-light-${color}`;
+
+    },
+    redirect_to_all_lists: function(){
+
+      Swal.fire({
+        title: 'Porcessing...',
+        text: 'This process will take time. Meanwhile you can leave this page or visit other page.',
+        showCancelButton: false,
+        confirmButtonText: 'Ok',
+				customClass: {
+					confirmButton: 'btn btn-success',
+				},
+				buttonsStyling: false
+      }).then(()=>{        
+        this.$router.push('/gateway/all-application');
+      });
 
     }
   },
