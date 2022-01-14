@@ -126,10 +126,12 @@ class DownloadController extends Controller{
 			$searchingData->list_id = $req->list_id;
 			$searchingData->acc_manager = '';
 			$searchingData->intake_name = $intake->name;
+			$searchingData->total_projected_commission = 0;
 
-	        /*Pagination insilization code*/
-
-	        $qb=model('AgentStudentList')::with('agent_company', 'agent_company.account_manager')->where(
+	        $qb=model('AgentStudentList')::with(
+				'agent_company.country', 
+				'agent_company.assigned_account_manager'
+			)->where(
 	            'intake_id', $args[0]
 	        )->orderBy(
 	            'id', 'DESC'
@@ -267,8 +269,38 @@ class DownloadController extends Controller{
 	        		$students=[];
 	        	} */
 
+				$sqb=model('AgentStudent')::where([
+					'intake_id'=>$intake->id,
+					'agent_company_id'=>$row->agent_company_id,
+					'submission_status_id'=>$as_submitted_status->id
+				]);
+
+				$students=(clone $sqb)->first();
+
+				$studentCount = (clone $sqb)->count();
+
+				$projected_comm = (clone $sqb)->sum('commission');
+				$searchingData->total_projected_commission += $projected_comm;
+				$stage = '';
+
+				if ($row->io_status == NULL && $row->fo_status == NULL && $row->cl_status == NULL) {
+					$stage = 'IO';
+				} else if ($row->io_status != NULL && $row->fo_status == NULL && $row->cl_status == NULL) {
+					$stage = 'FO';
+				} else if ($row->io_status != NULL && $row->fo_status != NULL && $row->cl_status == NULL) {
+					$stage = 'CL';
+				} else if ($row->io_status != NULL && $row->fo_status != NULL && $row->cl_status != NULL) {
+					$stage = 'WI';
+				} else if ($row->io_status != NULL && $row->fo_status != NULL && $row->cl_status != NULL && $row->in_status != NULL) {
+					$stage = 'IR';
+				} else if ($row->cl_status != NULL && $row->in_status != NULL && $row->ir_status != NULL) {
+					$stage = 'IP';
+				}
+
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
+				$tmp['account_manager']=$row->agent_company->assigned_account_manager->name ?? '';
+				$tmp['projected_comm']= $projected_comm;
 				$tmp['agent_name']=@$row->agent_company->name;
 				$tmp['agent_code']=@$row->agent_company->agent_code;
 				$tmp['list_id']=$row->id;
@@ -285,7 +317,13 @@ class DownloadController extends Controller{
 				$tmp['student_commission']=number_format(10000);
 				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
-				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
+				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;$tmp['io_status'] = $row->io_status;
+				$tmp['fo_status'] = $row->fo_status;
+				$tmp['cl_status'] = $row->cl_status;
+				$tmp['in_status'] = $row->in_status;
+				$tmp['ir_status'] = $row->ir_status;
+				$tmp['pd_status'] = $row->pd_status;
+				$tmp['stage'] = $stage;
 	            array_push($result, $tmp);
 
 	        }
@@ -297,7 +335,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($auth_user->institute_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new IntakeWiseAgentExport($result, $searchingData), 'intake_wise_agents-'.date("d-m-Y-H:i:s").'.xlsx');
+            return Excel::download(new IntakeWiseAgentExport($result, $searchingData), 'agent_lists_by_intake-'.date("d-m-Y-H:i:s").'.xlsx');
 
         } else if($name =="international_office_student_list"){
             if(empty($args[0]) && empty($args[1])){

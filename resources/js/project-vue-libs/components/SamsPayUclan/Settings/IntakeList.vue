@@ -98,7 +98,7 @@
                                         <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                     </button>
 
-                                    <button v-tooltip="'Agent Notification Email'" @click="intake_email(item)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                    <button v-tooltip="'Send Intake Invitation Email to Agents'" @click="intake_email(item)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                         <mail-icon size="1.5x" class="custom-class"></mail-icon>
                                     </button>
                                 </td>

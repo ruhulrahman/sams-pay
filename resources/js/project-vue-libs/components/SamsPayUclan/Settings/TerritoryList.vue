@@ -226,7 +226,7 @@ export default {
             var territory=this.form.territory;
             territory.id = '';
             territory.name = '',
-            territory.territory_manager_id = '',
+            territory.territory_manager_id = null,
             territory.maps = {
                 region_ids: null,
                 country_ids: null,

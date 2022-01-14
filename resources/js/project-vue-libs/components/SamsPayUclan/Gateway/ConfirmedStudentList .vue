@@ -122,7 +122,7 @@
                                 </div>
                             </span>
 
-                            <span class="mr-1 font-medium-2" v-tooltip="'Agent Student List Activity Log'"> 
+                            <span class="mr-1 font-medium-2" v-tooltip="'Activity Log for the List'"> 
                                 <!-- <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon> -->
                                 <i class="fa fa-clock-o" style="font-size: 18px" v-on:click="open_agent_student_list_activity_log()"></i>
                             </span>
@@ -236,7 +236,7 @@
                             <td class="px-1 text-right">
                                 <i class="fa fa-comment-o hand mr-1" v-if="permission_check('communications')" v-tooltip="'Communicate with the agent about the student'" v-on:click="open_list_req_with_student(item)"></i>
                                 <i v-if="permission_check('student_edit')" class="fa fa-pencil hand mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
-                                <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity List for the Student'"></i>
                                 <!-- <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon> -->
                             </td>
                         </tr>

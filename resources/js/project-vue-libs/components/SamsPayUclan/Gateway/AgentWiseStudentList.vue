@@ -13,7 +13,7 @@
                                 <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Lists</router-link></li>
                                 
                                 <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.intake_id}`">{{ agentStudentListItem.list_code }}</router-link></li>
-                                <li class="breadcrumb-item active">Agent wise students</li>
+                                <li class="breadcrumb-item active">Student List</li>
                             </ol>
                         </div>
                     </div>

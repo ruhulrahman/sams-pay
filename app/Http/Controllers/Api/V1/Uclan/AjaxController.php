@@ -449,11 +449,28 @@ class AjaxController extends Controller{
 					])->count();
 				}
 
+				$stage = '';
+
+				if ($row->io_status == NULL && $row->fo_status == NULL && $row->cl_status == NULL) {
+					$stage = 'IO';
+				} else if ($row->io_status != NULL && $row->fo_status == NULL && $row->cl_status == NULL) {
+					$stage = 'FO';
+				} else if ($row->io_status != NULL && $row->fo_status != NULL && $row->cl_status == NULL) {
+					$stage = 'CL';
+				} else if ($row->io_status != NULL && $row->fo_status != NULL && $row->cl_status != NULL) {
+					$stage = 'WI';
+				} else if ($row->io_status != NULL && $row->fo_status != NULL && $row->cl_status != NULL && $row->in_status != NULL) {
+					$stage = 'IR';
+				} else if ($row->cl_status != NULL && $row->in_status != NULL && $row->ir_status != NULL) {
+					$stage = 'IP';
+				}
+
 				$tmp=$row->toArray();
 				$tmp['student_img']=default_avatar();
 				$tmp['agent_name']=@$row->agent_company->name;
 				$tmp['agent_code']=@$row->agent_company->agent_code;
 				$tmp['agent_flag_url'] = flag_url($agent_country_code);
+				$tmp['list_info']=$row;
 				$tmp['list_id']=$row->id;
 				$tmp['list_code']=$row->list_code;
 				$tmp['submission_date']= empty($students->created_at)?NULL:$students->created_at;
@@ -472,12 +489,16 @@ class AjaxController extends Controller{
 				$tmp['io_status'] = $row->io_status;
 				$tmp['fo_status'] = $row->fo_status;
 				$tmp['cl_status'] = $row->cl_status;
+				$tmp['in_status'] = $row->in_status;
+				$tmp['ir_status'] = $row->ir_status;
+				$tmp['pd_status'] = $row->pd_status;
 				$tmp['total_io_approved'] = (int) $total_io_approved;
 				$tmp['total_dispute'] = (int) $total_dispute;
 				$tmp['total_fo_approved'] = (int) $total_fo_approved;
 				$tmp['total_cl_approved'] = (int) $total_cl_approved;
 				$tmp['total_task_count'] = (int) $total_task_count;
 				$tmp['projected_comm'] = (int) $projected_comm;
+				$tmp['stage'] = $stage;
 				array_push($result, $tmp);
 
 			}

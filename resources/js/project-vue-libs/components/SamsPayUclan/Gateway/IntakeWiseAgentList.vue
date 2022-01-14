@@ -12,7 +12,7 @@
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Lists</router-link></li>
                                 <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.id}`">{{ info.intake.name }}</router-link></li>
-                                <li class="breadcrumb-item active">Intake wise Agents</li>
+                                <li class="breadcrumb-item active">Agent Lists by Intake</li>
                             </ol>
                         </div>
                     </div>
@@ -197,7 +197,10 @@
                                 </td>
 
                                 <td class="total-students">
-                                    <span style="font-size: 14px" v-html="item.student_total" class="badge badge-light-secondary"></span>
+                                    <span style="font-size: 14px" v-html="item.student_total" 
+                                    class="badge badge-light-secondary"
+                                    v-tooltip="item.student_total > 1 ? item.student_total + ' Students Submitted' :  item.student_total + ' Student Submitted'"
+                                    ></span>
 
                                     <!-- <div class="d-inline" v-if="item.total_io_approved && !item.total_fo_approved">
                                         <strong class="ml-50 text-uclan-b" v-html="'IO - ' + item.total_io_approved"></strong>
@@ -243,7 +246,7 @@
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
                                     </div>
                                     <!-- <list-icon class="ml-1" v-on:click="open_agent_student_list_activity_log(item)"></list-icon> -->
-                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_student_list_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_student_list_activity_log(item)" v-tooltip="'Activity Log for the List'"></i>
                                     
 
                                     <div v-tooltip="'Working on International Office'" v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">

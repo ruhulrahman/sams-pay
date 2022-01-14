@@ -1,7 +1,7 @@
 <table>
     <tr>
         <td colspan="7" style="text-align: center;">
-            <b>Intake Wise Agent List</b>
+            <b>Agent Lists by Intake</b>
         </td>
     </tr>
     <tr>
@@ -94,13 +94,15 @@
     <thead>
         <tr>
             <th>SL.</th>
+            <th>ACCOUNT MANAGER</th>
             <th>LIST REF</th>
             <th>BUSINESS NAME</th>
-            <th>BANNER ID</th>
+            <th>BANNER CODE</th>
             <th>TOTAL STUDENTS</th>
-            <th>AUTO VERIFIED</th>
+            {{-- <th>AUTO VERIFIED</th> --}}
             {{-- <th>DISPUTE</th> --}}
-            <th>PROJECTED COMM</th>
+            <th>PROJECTED COMMISSION</th>
+            <th>STAGE</th>
         </tr>
     </thead>
     <tbody>
@@ -108,14 +110,20 @@
     @foreach($agents as $row)
         <tr>
             <td>{{ $sl += 1 }}</td>
+            <td>{{ $row['account_manager'] }}</td>
             <td>{{ $row['list_code'] }}</td>
             <td>{{ $row['agent_name'] }}</td>
             <td>{{ $row['agent_code'] }}</td>
             <td>{{ $row['student_total'] }}</td>
-            <td>{{ $row['verified_students'] }}/{{ $row['unverified_students'] }}</td>
+            {{-- <td>{{ $row['verified_students'] }}/{{ $row['unverified_students'] }}</td> --}}
             {{-- <td>0</td> --}}
-            <td>0</td>
+            <td>{{ $row['projected_comm'] }}</td>
+            <td>{{ $row['stage'] }}</td>
         </tr>
     @endforeach
+        <tr>
+            <td colspan="6" style="text-align: right">TOTAL PROJECTED COMMISSION =</td>
+            <td>{{ $searchingData->total_projected_commission }}</td>
+        </tr>
     </tbody>
 </table>

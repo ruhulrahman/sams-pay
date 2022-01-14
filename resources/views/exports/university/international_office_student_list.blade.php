@@ -128,10 +128,8 @@
     <tbody>
     <?php
         $sl = 0;
-        $total_commission = 0; 
     ?>
     @foreach($students as $row)
-    <? $total_commission += $row['commission']; ?>
         <tr>
             <td>{{ $sl += 1 }}</td>
             <td>{{ $row['student_name'] }}</td>
