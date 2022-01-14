@@ -658,45 +658,49 @@
                   title="Edit Student"
                   >
                   <div class="mb-1">
-                      <h5 class="">
-                          <span class="align-middle">Edit Agent</span>
-                      </h5>
+                      <h4 class="">
+                          <span class="align-middle">Edit {{ editItem.name }}</span>
+                      </h4>
                   </div>
                   <div class="flex-grow-1 wait_me_edit_form">
-                      <div class="row">
+                      <div class="row bg-white box-shadow p-1 mb-3">
+                          <h5 class="text-center">Business Info</h5>
                           <div class="col-12">
                               <div class="form-group">
                                   <label for="edit_name"><b>Business Name</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
                               </div>
                           </div>
-                          <!-- <div class="col-12">
+                          <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_email">Email <span class="text-danger">*</span></label>
-                                  <input type="email" v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
+                                  <label for="edit_email"><b>Business Email</b> <span class="text-danger">*</span></label>
+                                  <input type="email" disabled v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
                               </div>
-                          </div> -->
+                          </div>
                           <div class="col-12">
                               <div class="form-group">
                                   <label for="country_id"><b>Headquater</b> <span class="text-danger">*</span></label>
                                   <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                               </div>
                           </div>
+                      </div>
+                      <div class="row bg-white box-shadow p-1 mb-3">
+                          <h5 class="text-center">Key Contact Person</h5>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_person"><b>Key Contact Person's Name</b> <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_person"><b>Name</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
                               </div>
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_email"><b>Key Contact Person's Email</b> <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_email"><b>Email</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_number"><b>Key Contact Person's Phone</b> <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_number"><b>Phone</b> <span class="text-danger">*</span></label>
                                   <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
@@ -717,16 +721,18 @@
                                   <treeselect v-model="editItem.region_id" :options="regionList" placeholder="Select region" id="region_id" autocomplete="off"/>
                               </div>
                           </div> -->
+                      </div>
+                      <div class="row bg-white box-shadow p-1">
+                          <h4 class="text-center">Other Info</h4>
+                          <div class="col-12 form-group">
+                              <label for="accoun_tmanager_id"><b>Account Manager</b></label>
+                              <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
+                          </div>
                           <div class="col-12">
                               <div class="form-group">
                                   <label for="territory_id"><b>Primary Terrritory For Commission</b></label>
                                   <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
                               </div>
-                          </div>
-
-                          <div class="col-12 form-group">
-                              <label for="accoun_tmanager_id"><b>Account Manager</b></label>
-                              <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
                           </div>
                           <div class="col-12 form-group">
                               <b-form-group label="Recruitment Territory" class="font-weight-bold">
@@ -911,7 +917,8 @@ import VueApexCharts from "vue-apexcharts";
 import apexChatData from "./Partials/apexChartData";
 import { $themeColors } from "./Partials/themeConfig";
 import Swal from "sweetalert2";
-import SidebarForm from "../SidebarForm";
+// import SidebarForm from "../SidebarForm";
+import SidebarForm from "../SidebarFormLighterBlue";
 import Treeselect from "@riophae/vue-treeselect";
 import AgentRemarks from "./Partials/AgentRemarks.vue";
 import ActivityLog from './Partials/ActivityLog.vue';

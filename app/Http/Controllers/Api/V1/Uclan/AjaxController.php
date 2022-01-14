@@ -283,9 +283,11 @@ class AjaxController extends Controller{
 			])->first();
 
 			$uni_agent_company_ids = model('UniAgentCompany')::where('uni_id', $auth_uni->id)->pluck('agent_company_id');
-			$agent_company_ids = model('AgentCompany')::where([
-				'territory_id' => $auth_user_territory->id,
-			])->whereIn('territory_id', $uni_agent_company_ids)->pluck('id');
+			if ($auth_user_territory) {
+				$agent_company_ids = model('AgentCompany')::where([
+					'territory_id' => $auth_user_territory->id,
+				])->whereIn('territory_id', $uni_agent_company_ids)->pluck('id');
+			}
 
 	        $qb=model('AgentStudentList')::with(
 				'agent_company', 
