@@ -1126,7 +1126,7 @@ export default{
         },
         send_invitation_email: async function(){
 
-            this.$refs.invitation_confirmation.hide();
+            // this.$refs.invitation_confirmation.hide();
 
             var ref=this;
             var jq=this.jq();
