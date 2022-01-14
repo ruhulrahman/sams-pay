@@ -127,7 +127,8 @@ class SendMailViaDbConfig{
     }elseif($this->driver_type=='mailgun'){
 
       $mailgun_client=Mailgun::create(
-        $this->email_config->api_key
+        $this->email_config->api_key,
+        'https://api.eu.mailgun.net'
       );
 
       $mail_from=$this->email_config->mail_from_name.' '.$this->email_config->mail_from_email;
