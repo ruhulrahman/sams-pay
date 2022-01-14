@@ -24,53 +24,36 @@
 
       <div class="content-body wait_me">
         <div id="user-profile">
-          <!-- profile header -->
-          <div class="row">
-            <div class="col-12">
-              <div class="card profile-header mb-2">
-                <!-- profile cover photo -->
-                <img
-                  class="card-img-top"
-                  :src="url('static/img/agent/agent_profile_background.png')"
-                  alt="Agent Profile background Image"
-                />
-                <!--/ profile cover photo -->
 
-                <div class="position-relative">
-                  <!-- profile picture -->
-                  <div class="profile-img-container d-flex align-items-center">
-                    <div class="profile-img">
-                      <!-- <img :src="url('static/img/agent/avatar-2.png')" class="rounded img-fluid" alt="Card image" /> -->
-                      <!-- <img :src="cn(agentCompany, 'contact_person_country.flag_url')" class="rounded img-fluid" alt="Card image" /> -->
-                      <img
-                        :src="agentCompany.logo_url"
-                        class="rounded img-fluid"
-                        style="width: 100%; height: 100%"
-                        alt="Agent Profile Image"
-                      />
-                    </div>
-                    <!-- profile title -->
-                    <div class="profile-title ml-3">
-                      <h2 class="text-white" v-html="agentCompany.name"></h2>
-                      <p
-                        class="text-white"
-                        v-html="'Banner Code: ' + agentCompany.agent_code"
-                      ></p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- tabs pill -->
-              </div>
-            </div>
-          </div>
-          <!--/ profile header -->
 
           <!-- profile info section -->
           <section id="profile-info">
             <div class="row">
               <div class="col-lg-4 col-12">
                 <div class="row">
+                  <div class="col-12 order-2 order-lg-1">
+                    <div class="card">
+                      <div class="card-body">
+                        <div class="d-flex align-items-center">
+                          <div class="profile-img">
+                            <img
+                              :src="agentCompany.logo_url"
+                              class="rounded img-fluid"
+                              style="width: 140px; height: auto"
+                              alt="Agent Profile Image"
+                            />
+                          </div>
+                          <div class="p-50">
+                            <h4 class="text-dark" v-html="agentCompany.name"></h4>
+                            <p class="text-dark" v-html="'Banner Code: ' + agentCompany.agent_code"></p>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mt-1">
                   <div class="col-12 order-2 order-lg-1">
                     <div class="card">
                       <div class="card-body">
