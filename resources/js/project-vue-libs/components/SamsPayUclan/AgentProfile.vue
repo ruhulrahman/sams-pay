@@ -276,7 +276,8 @@
                               <p class="card-text">
                                 <b>Expiry: </b>
                                 <span class="cursor-pointer" v-if="agentCompany.agreement_expiry" @click="editAgreementData(agentCompany)">
-                                  <span v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></span>
+                                  <span v-if="checkCurrentDateLessThenDate(agentCompany.agreement_expiry)" v-html="dDate(agentCompany.agreement_expiry)"></span>
+                                  <span v-else v-html="'Expired'" class="badge badge-light-danger"></span>
                                   <small class="badge badge-light-primary cursor-pointer ml-1" v-if="agentCompany.agreement_renewable == 1">Renewable</small>
                                 </span>
                                 <i v-else @click="editAgreementData(agentCompany)" class="fa fa-calendar"></i>
@@ -634,12 +635,12 @@
                 </div>
                 <div class="row mt-1">
                   <div class="col-12">
-                    <agent-remarks
-                      :agent_company_id="
-                        hash_id(this.$route.params.id, false)[0]
-                      "
-                      ref="agent_remarks_component"
-                    />
+                    <div class="card">
+                      <div class="card-body">
+                        <h5>Agent Remarks</h5>
+                        <agent-remarks :agent_company_id="hash_id(this.$route.params.id, false)[0]" ref="agent_remarks_component"/>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

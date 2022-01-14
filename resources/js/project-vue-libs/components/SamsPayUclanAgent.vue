@@ -358,10 +358,50 @@ export default {
 .badge-purple {
     background-color: #7367F0;
 }
+.avatar.bg-light-blue {
+    background-color: rgba(0, 4, 255, 0.103);
+    color: #002fff !important;
+}
+.font-size-10{
+  font-size: 10px !important;
+}
+.font-size-11{
+  font-size: 11px !important;
+}
+.font-size-12{
+  font-size: 12px !important;
+}
+.font-size-15{
+  font-size: 15px !important;
+}
+.font-size-16{
+  font-size: 16px !important;
+}
+.font-size-18{
+  font-size: 18px !important;
+}
+.font-size-20{
+  font-size: 20px !important;
+}
+
+.bg-light-orange {
+    background: rgb(255 253 241);
+}
+
+.bg-light-gray {
+  background: rgb(212 212 212);
+}
+
+.box-shadow {
+  box-shadow: 0px 1px 3px #c2c2c2
+}
 .zoom {
   transition: 400ms;
 }
 .zoom:hover {
   transform: scale(1.5);
+}
+.card {
+    box-shadow: none !important;
 }
 </style>

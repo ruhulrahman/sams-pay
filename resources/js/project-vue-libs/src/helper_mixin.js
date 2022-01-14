@@ -102,6 +102,11 @@ export default {
             ],
 		}
 	},
+	computed: {
+        auth_user:function(){
+            return this.cn(this.$store.state, 'site.auth_user', null);
+        }
+	},
 	methods:{
 		no_img: function(uri='assets/img/placeholder.png'){
 			return this.url(uri);
@@ -275,6 +280,24 @@ export default {
 		dDate: function (value, format='D MMM  YYYY') {
 			return moment(value).format(format)
 		},
+        checkCurrentDateLessThenDate: function (dateValue) {
+            const currentDate = this.dDate(new Date(), 'YYYY-MM-DD')
+            const anotherDate = this.dDate(dateValue, 'YYYY-MM-DD')
+            if (anotherDate >= currentDate) {
+                return true
+            } else {
+                return false
+            }
+        },
+        checkCurrentDateGreaterThenDate: function (dateValue) {
+            const currentDate = this.dDate(new Date(), 'YYYY-MM-DD')
+            const anotherDate = this.dDate(dateValue, 'YYYY-MM-DD')
+            if (anotherDate <= currentDate) {
+                return true
+            } else {
+                return false
+            }
+        },
 		dMonth: function (value, format='MMM  YYYY') {
 			return moment(value).format(format)
 		},

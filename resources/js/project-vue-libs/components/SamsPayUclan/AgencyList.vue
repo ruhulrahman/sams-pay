@@ -2,10 +2,10 @@
 <section class="agency-list">
     <main-layout>
         <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
+            <div class="content-header-left col-md-6 col-6 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Agent List</h2>
+                        <h2 class="content-header-title float-left mb-0">Manage Agent</h2>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
@@ -15,9 +15,15 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-6 col-6 text-right">
+                <router-link v-if="permission_check('agent_add')" class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
+                    <i data-feather="plus-square"></i>
+                    Add New Agent
+                </router-link>
+            </div>
         </div>
 
-        <div class="card">
+        <div class="card bg-light-gray">
             <div class="card-body">
                 <div class="row">
                     <div class="col">
@@ -32,19 +38,19 @@
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Agency name" autocomplete="off">
                     </div>
                     <div class="col-md-3">
-                        <treeselect v-model="search.uni_status_id" :options="treeselectStatusList" id="uni_status_id" placeholder="Select status" autocomplete="off"/>
+                        <!-- <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/> -->
+                        <treeselect v-model="search.territory_id" :options="territoryList" placeholder="Select Territory" id="territory_id" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" v-model="search.contact_email" class="form-control" id="contact_email" placeholder="Key contact email" autocomplete="off">
+                        <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="form-row mt-1">
                     <div class="col-md-3">
-                        <!-- <treeselect v-model="search.region_id" :options="regionList" id="region_id" placeholder="Select Region" autocomplete="off"/> -->
-                        <treeselect v-model="search.territory_id" :options="territoryList" placeholder="Select Territory" id="territory_id" autocomplete="off"/>
+                        <input type="text" v-model="search.contact_email" class="form-control" id="contact_email" placeholder="Key contact email" autocomplete="off">
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.country_id" :options="region_countries" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                        <treeselect v-model="search.uni_status_id" :options="treeselectStatusList" id="uni_status_id" placeholder="Select status" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.account_manager_id" :options="treeselect_uni_users" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
@@ -70,7 +76,7 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3> Agent List</h3>
+                        <!-- <h3> Agent List</h3> -->
                         <small @click="getStatusWiseListData('')" v-tooltip="'Total Agents'" v-show="agencyListCount" class="cursor-pointer badge badge-pill badge-light-primary mr-50" v-html="'Total - ' + agencyListCount"></small>
 
                         <small @click="getStatusWiseListData('new')" v-tooltip="'Pending Registration'" v-show="agencyNewlySignedUpCount" class="cursor-pointer badge badge-pill badge-light-info mr-50" v-html="'Pending - ' + agencyNewlySignedUpCount"></small>
@@ -81,10 +87,10 @@
                     </div>
                     <div class="col-6 text-right">
                         <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_agent_form()"></button> -->
-                        <router-link v-if="permission_check('agent_add')" class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
+                        <!-- <router-link v-if="permission_check('agent_add')" class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
                             <i data-feather="plus-square"></i>
                             Add New Agent
-                        </router-link>
+                        </router-link> -->
                         <!-- <button v-show="sendInvitationEmailButtonShow" class="btn btn-info waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
                             <i data-feather="send"></i>
                             Send Invitation Email
@@ -94,11 +100,12 @@
                             Send Invitation Email
                         </button>
                         
-                        <b-dropdown class="ml-2" text="Download" variant="outline-primary">
+                        <!-- <b-dropdown class="ml-2" text="Download" variant="outline-primary">
                             <b-dropdown-item  download :href="download_url">
-                                Excel                                            
+                                Excel
                             </b-dropdown-item>
-                        </b-dropdown>
+                        </b-dropdown> -->
+                        <a :href="download_url" download><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -385,7 +392,7 @@
                                                 <!-- <i class="fa fa-check text-success" v-if="item.signed_up_at != null" title="Sined Up"></i> -->
                                             </small>
                                             <div>
-                                                <small @click="gotoAgentProfilePage(item)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
+                                                <small @click="gotoAgentProfilePage(item)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer font-size-10" v-html="item.agent_code"></small>
                                             </div>
                                         </div>
                                     </div>
@@ -416,12 +423,12 @@
                                     </div>
                                 </td>
                                 <td class="text-center px-1">
-                                    <div v-if="item.agreement_expiry" @click="editAgreementData(item)">
-                                        <small class="">
-                                            {{ dDate(item.agreement_expiry) }}
-                                            <!-- <i class="fa fa-calendar"></i> -->
-                                        </small><br>
-                                        <small class="badge badge-light-primary" v-if="item.agreement_renewable == 1">Renewable</small>
+                                    <div v-if="item.agreement_expiry">
+                                        <span>
+                                            <small @click="editAgreementData(item)" v-if="checkCurrentDateLessThenDate(item.agreement_expiry)" v-html="dDate(item.agreement_expiry)"></small>
+                                            <small @click="editAgreementData(item)" v-else v-html="'Expired'" class="badge badge-light-danger"></small>
+                                        </span><br>
+                                        <small @click="editAgreementData(item)" class="badge badge-light-primary" v-if="item.agreement_renewable == 1">Renewable</small>
                                     </div>
                                     <i v-else @click="editAgreementData(item)" class="fa fa-calendar"></i>                                 
                                 </td>

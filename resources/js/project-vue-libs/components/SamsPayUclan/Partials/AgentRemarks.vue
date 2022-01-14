@@ -1,46 +1,56 @@
 <template>
     <div>
         <!-- Remarks start here -->
-        <div class="card wait_agent_remarks mt-2" v-if="permission_check('agent_remarks_view')">
+        <div class="card wait_agent_remarks" v-if="permission_check('agent_remarks_view')">
             <!-- <div class="card-header">
                 <h4 class="card-title">Blockquotes styling <small class="text-muted">Default</small></h4>
             </div> -->
             <div class="card-body">
-                <b-tabs content-class="mt-3">
-                    <b-tab title="Remarks" active>
-                        <div class="row">
-                            <div class="col-6" v-if="permission_check('agent_remarks_add')">
-                                <div class="form-group row">
-                                    <div class="col-sm-12">
-                                        <!-- <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="agent_remarks.remarks" placeholder="Enter remarks"></vue-editor> -->
-                                        <textarea style="height: 258px" v-model="agent_remarks.remarks" placeholder="Enter remarks" class="form-control"></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 p-0">
-                                    <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="saveRemarks()">Save</button>
-                                    <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearRemarks()">Clear</button>
-                                </div>
-                            </div>
-                            <div class="col-6" v-if="permission_check('agent_remarks_view')">
-                                <div class="form-group row">
-                                    <div class="col-sm-12 agent_remarks_list">
-                                    <div class="media align-items-center mt-1" v-for="(item, index) in remarksListData" :key="index">
-                                            <div class="avatar bg-light-danger  mr-50" v-if="item.created_by">
-                                                <div class="avatar-content" v-html="avatarText(item.created_by.name)" v-tooltip="item.created_by.name"></div>
-                                            </div>
-                                            <div class="media-body">
-                                                <h6 class="mb-0">
-                                                    <small class="pull-right">{{ dNow(item.created_at) }}</small>
-                                                </h6>
-                                                <p class="mb-0" v-html="item.remarks"></p>
-                                            </div>
+                <div class="row">
+                    <div class="col-sm-12 d-flex" v-if="permission_check('agent_remarks_add')">
+                        <input v-model="agent_remarks.remarks" @keyup.enter="saveRemarks()" placeholder="Enter remarks" class="form-control"/>
+                        <div class="ml-1">
+                            <button class="btn btn-primary waves-effect waves-float waves-light float-right" @click="saveRemarks()">Save</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row agent_remarks_list mt-1" v-if="permission_check('agent_remarks_view')">
+                    <div class="col-12">
+                        <div class="form-row mt-1" v-for="(item, index) in remarksListData" :key="index">
+                            <div class="col-12" v-if="item.remarks_by_me">
+                                <div class="form-row">
+                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6">
+                                        <div class="text-right">
+                                            <p class="p-0 m-0 mb-25">
+                                                <span class="remarks_text_by" v-html="item.remarks_by_me"></span>
+                                            </p>
+                                            <small class="" v-html="dNow(item.created_at)"></small>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-12" v-else>
+                                <div class="form-row" >
+                                    <div class="col-sm-6">
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar bg-light-danger mr-1" v-if="item.created_by">
+                                                <div class="avatar-content" v-html="avatarText(item.created_by.name)" v-tooltip="item.created_by.name"></div>
+                                            </div>
+                                            <div>
+                                                <div class="remarks_text_other">
+                                                    <p class="p-0 m-0 mb-25" v-html="item.remarks_by_other"></p>
+                                                </div>
+                                                <small v-html="dNow(item.created_at)"></small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6"></div>
+                                </div>
+                            </div>
                         </div>
-                    </b-tab>
-                </b-tabs>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -50,14 +60,14 @@
 
 import feather from 'feather-icons';
 // import { VueEditor } from "vue2-editor";
-import { BTabs, BTab} from 'bootstrap-vue';
+// import { BTabs, BTab} from 'bootstrap-vue';
 
 export default{
     name: 'AgentRemarks',
     props: ['agent_company_id'],
     components:{
         // VueEditor,
-        BTabs, BTab,
+        // BTabs, BTab,
     },
     data:()=>{
         return {
@@ -105,7 +115,22 @@ export default{
                 const params = Object.assign({}, { agent_company_id: this.agent_company_id })
                 ref.wait_me('.wait_agent_remarks');
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_remarks_data'), params);
-                this.remarksListData = res.data.list
+                const auth_user = this.auth_user
+                if (res.data.list.length) {
+                    this.remarksListData = res.data.list.map(item => {
+                        item.remarks_by_other = ''
+                        item.remarks_by_me = ''
+                        if (item.created_by.id == auth_user.id) {
+                            item.remarks_by_me = item.remarks
+                            console.log('remarks_by_me')
+                        } else {
+                            console.log('remarks_by_other')
+                            item.remarks_by_other = item.remarks
+                        }
+                        return Object.assign({}, item)
+                    })
+                }
+                console.log('remarksListData', this.remarksListData)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -131,7 +156,7 @@ export default{
 
 <style>
 .agent_remarks_list {
-    width: 100% !important;
+    /* width: 100% !important; */
     height: 258px !important;
     overflow-y: scroll !important;
     /* overflow-x: hidden; */
@@ -155,5 +180,20 @@ export default{
     background-color: #047EAF;
     border-radius: 10px;
     background-image: -webkit-linear-gradient(0deg,rgba(255, 255, 255, 0.5) 25%, transparent 25%, transparent 50%,rgba(255, 255, 255, 0.5) 50%,rgba(255, 255, 255, 0.5) 75%, transparent 75%,transparent)
+}
+.remarks_text_other {
+    /* background: #197CF3; */
+    background: rgb(4, 126, 175);
+    color: #FFF;
+    margin: 0px;
+    padding: 10px 10px 10px 10px;
+    border-radius: 0px 15px 15px 20px;
+}
+.remarks_text_by {
+    /* background: #197CF3; */
+    background: rgb(4, 126, 175);
+    color: #FFF;
+    padding: 10px 10px 10px 10px;
+    border-radius: 15px 0px 0px 15px;
 }
 </style>
