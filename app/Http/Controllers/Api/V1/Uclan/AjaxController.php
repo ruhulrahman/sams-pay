@@ -78,10 +78,51 @@ class AjaxController extends Controller{
 
 		}elseif($name=="bulk_student_upload_intake_info"){
 
+			$intake=model('UniversityIntake')::with(
+				'verification_status'
+			)->find($req->intake_id);
+
+			$bulk_v_status=get_status('bulk_verification_student_status_verified');
+
+			$bulk_v_agent_not_matched_status=get_status(
+				'bulk_verification_student_status_agent_not_matched'
+			);
+
+			$bulk_v_student_not_matched_status=get_status(
+				'bulk_verification_student_status_student_not_matched'
+			);
+
+			$bulk_v_intake_not_matched_status=get_status(
+				'bulk_verification_student_status_intake_not_matched'
+			);
+
+			$bs_qb=model('BulkAgentStudent')::where([
+				'bulk_intake_id'=>$intake->id
+			]);
+
+			$bulk_v_students=(clone $bs_qb)->where([
+				'bulk_verification_status_id'=>$bulk_v_status->id
+			])->count();
+
+			$bulk_v_agent_not_matched=(clone $bs_qb)->where([
+				'bulk_verification_status_id'=>$bulk_v_agent_not_matched_status->id
+			])->count();
+
+			$bulk_v_student_not_matched=(clone $bs_qb)->where([
+				'bulk_verification_status_id'=>$bulk_v_student_not_matched_status->id
+			])->count();
+
+			$bulk_v_intake_not_matched=(clone $bs_qb)->where([
+				'bulk_verification_status_id'=>$bulk_v_intake_not_matched_status->id
+			])->count();
+
 			return res_msg('Intake details', 200, [
-				'intake'=>model('UniversityIntake')::with(
-					'verification_status'
-				)->find($req->intake_id)
+				'intake'=>$intake,
+				'bulk_students'=>(clone $bs_qb)->count(),
+				'bulk_v_students'=>$bulk_v_students,
+				'bulk_v_agent_not_matched'=>$bulk_v_agent_not_matched,
+				'bulk_v_student_not_matched'=>$bulk_v_student_not_matched,
+				'bulk_v_intake_not_matched'=>$bulk_v_intake_not_matched
 			]);
 
 		}elseif($name == "gateway_all_applications"){
@@ -1071,7 +1112,7 @@ class AjaxController extends Controller{
 				'user'=>$auth_user
 			]);
 
-			return res_msg('Bulk student import summary.', 200, [
+			return res_msg('Student data uploaded successfully!.', 200, [
 				'import_result'=>TRUE,
 				'import_log_id'=>$bi_log->id
 			]);
@@ -1131,23 +1172,12 @@ class AjaxController extends Controller{
 			}
 			
 			$intake=model('UniversityIntake')::find($req->intake_id);
-			$intake_verified=get_status('bulk_student_verified');
-
-			\App\Jobs\VerifyUclanBulkStudents::dispatch($intake);
-			
+			$bulk_verfication_processing=get_status('bulk_verfication_processing');
 			$intake->update([
-				'bulk_verification_status_id' => $intake_verified->id,
-				'updated_by' => $auth_user->id,
-				'updated_at' => $carbon->now()
+				'bulk_verification_status_id'=>$bulk_verfication_processing->id
 			]);
 
-			act_log([
-				'code'=>'act_log_bulk_as_verified',
-				'model'=>$intake,
-				'action'=>'Update',
-				'subject'=>"Intake bulk student verified",
-				'user'=>$auth_user
-			]);
+			\App\Jobs\VerifyUclanBulkStudents::dispatch($intake, $auth_user);
 			
 			return res_msg('Bulk student verification will take few minutes.', 201);
 

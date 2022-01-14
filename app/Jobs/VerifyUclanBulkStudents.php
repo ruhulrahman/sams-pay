@@ -12,6 +12,7 @@ use DB;
 use Carbon\Carbon;
 
 use App\Models\UniversityIntake;
+use App\Models\User;
 use App\Models\AgentStudent;
 use App\Models\BulkAgentStudent;
 
@@ -20,6 +21,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
   use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
   protected
+    $user,
     $intake, 
     $verified,
     $intake_not_matched,
@@ -27,8 +29,9 @@ class VerifyUclanBulkStudents implements ShouldQueue{
     $student_not_matched,
     $agent_tagged;
 
-    public function __construct(UniversityIntake $intake){
+    public function __construct(UniversityIntake $intake, User $user){
 
+      $this->user=$user;
       $this->intake=$intake;
 
       $this->verified=get_status('bulk_verification_student_status_verified');
@@ -166,6 +169,22 @@ class VerifyUclanBulkStudents implements ShouldQueue{
         }
 
       }
+
+      $intake_verified=get_status('bulk_student_verified');
+
+			$this->intake->update([
+				'bulk_verification_status_id' => $intake_verified->id,
+				'updated_by' => $this->user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'act_log_bulk_as_verified',
+				'model'=>$this->intake,
+				'action'=>'Update',
+				'subject'=>"Intake bulk student verified",
+				'user'=>$this->user
+			]);
         
     }
 

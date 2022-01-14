@@ -43,7 +43,7 @@
                   <th>Found</th>
                   <!-- <th>Matched</th> -->
                   <th>Verified</th>
-                  <th>Auto-Verify</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody v-if="listData && listData.length > 0">
@@ -178,6 +178,7 @@
                         "
                         class="badge badge-light-info mr-1"
                         v-on:click="goto_bulk_import(item)"
+                        v-tooltip="'Upload data for auto verification'"
                       >
                         <upload-icon
                           size="1.5x"
@@ -190,6 +191,7 @@
                         v-if="row_vstatus_check(item, 'uploaded_bulk_student')"
                         class="badge badge-light-warning"
                         v-on:click="verify_bulk_students(item)"
+                        v-tooltip="'Click to verify bulk students'"
                       >
                         <user-check-icon
                           size="1.5x"
@@ -221,12 +223,21 @@
 
                     </div>
 
-                    <div
-                      v-show="
-                        cn(item, 'verification_status.code', null) &&
-                        item.verification_status.code == 'bulk_student_verified'
-                      "
-                    >
+                    <div v-show="row_vstatus_check(item, 'bulk_verfication_processing')">
+                      <router-link class="d-block" :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
+                        <span
+                          v-if="item.verified_at"
+                          class="badge badge-pill badge-light-warning"
+                          v-tooltip="dDate(item.verified_at.created_at)"
+                        >
+                          <i class="fa fa-clock-o" aria-hidden="true"></i>
+                          Processing...
+                        </span>
+                      </router-link>
+                      <small>You will be notified once completed</small>                      
+                    </div>
+
+                    <div v-show="row_vstatus_check(item, 'bulk_student_verified')">
                       <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
                         <span
                           v-if="item.verified_at"
@@ -497,14 +508,15 @@ export default {
 
         try {
           const params = Object.assign({}, { intake_id: item.id });
-          var res = await jq.post(
+          jq.post(
             ref.url(
               "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
             ),
             params
           );
-          this.getListData();
-          ref.alert(res.msg);
+
+          ref.reload_to_all_lists();
+          
         } catch (err) {
           ref.alert(ref.err_msg(err), "error");
         } finally {
@@ -624,7 +636,23 @@ export default {
 
 			}
 
-		}
+		},
+    reload_to_all_lists: function(){
+
+      Swal.fire({
+        title: 'Porcessing...',
+        text: 'This process will take time. Meanwhile you can leave this page or visit other page.',
+        showCancelButton: false,
+        confirmButtonText: 'Ok',
+				customClass: {
+					confirmButton: 'btn btn-success',
+				},
+				buttonsStyling: false
+      }).then(()=>{        
+        this.getListData();
+      });
+
+    }
   },
   computed: {
     store_countries: function () {

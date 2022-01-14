@@ -48,11 +48,10 @@
               </router-link>
             </div>
 
-            <div v-if="show_actions()" class="col text-right">
+            <!-- <div v-if="show_actions()" class="col text-right">
               <button class="btn btn-sm btn-danger mr-50" v-on:click="remove_imported_data(true)">Remove All Data</button>
-              <!-- <button class="btn btn-sm btn-warning mr-50" v-on:click="remove_imported_data(true)">Remove and Re-Upload</button> -->
               <button class="btn btn-sm btn-success" v-on:click="verify_bulk_students()">Verify All Data</button>
-            </div>
+            </div> -->
 
           </div>
         </div>
@@ -61,6 +60,30 @@
           <div class="table-responsive">
             <table class="table table-hover">
               <thead>
+                <tr>
+                  <th class="text-center" colspan="8">
+                    <h5 v-if="info.bulk_students" class="mb-0 d-inline mr-1">
+                      Students Found
+                      <span class="badge badge-pill badge-info" v-html="integer(info.bulk_students)"></span>
+                    </h5>
+                    <h5 v-if="info.bulk_v_students" class="mb-0 d-inline mr-1">
+                      Students Verified
+                      <span class="badge badge-pill badge-success" v-html="integer(info.bulk_v_students)"></span>
+                    </h5>
+                    <h5 v-if="info.bulk_v_agent_not_matched" class="mb-0 d-inline mr-1">
+                      Agent Not Matched
+                      <span class="badge badge-pill badge-danger" v-html="integer(info.bulk_v_agent_not_matched)"></span>
+                    </h5>
+                    <h5 v-if="info.bulk_v_intake_not_matched" class="mb-0 d-inline mr-1">
+                      Intake Not Matched
+                      <span class="badge badge-pill badge-danger" v-html="integer(info.bulk_v_intake_not_matched)"></span>
+                    </h5>
+                    <h5 v-if="info.bulk_v_student_not_matched" class="mb-0 d-inline mr-1">
+                      Students Not Matched
+                      <span class="badge badge-pill badge-info" v-html="integer(info.bulk_v_student_not_matched)"></span>
+                    </h5>
+                  </th>
+                </tr>
                 <tr>
                   <th width="75px">#</th>
                   <th>Banner Code</th>
@@ -174,6 +197,13 @@ export default {
           agent_ids: [],
         },
       },
+      info:{
+        bulk_students:0,
+        bulk_v_students:0,
+        bulk_v_agent_not_matched:0,
+        bulk_v_student_not_matched:0,
+        bulk_v_intake_not_matched:0
+      }
     };
   },
   methods: {
@@ -257,6 +287,12 @@ export default {
       try {
         var res = await jq.get(url, qstr);
         ref.intake = res.data.intake;
+        ref.info.bulk_students = res.data.bulk_students;
+        ref.info.bulk_v_students = res.data.bulk_v_students;
+        ref.info.bulk_v_agent_not_matched = res.data.bulk_v_agent_not_matched;
+        ref.info.bulk_v_student_not_matched = res.data.bulk_v_student_not_matched;
+        ref.info.bulk_v_intake_not_matched = res.data.bulk_v_intake_not_matched;
+
         await this.getListData();
       } catch (err) {
         ref.alert(ref.err_msg(err), "error");
@@ -357,23 +393,20 @@ export default {
         var ref = this;
         var jq = ref.jq();
 
-        ref.wait_me(".table-responsive");
-
         try {
           const params = Object.assign({}, { intake_id: this.intake.id });
-          var res = await jq.post(
+          jq.post(
             ref.url(
               "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
             ),
             params
           );
-          ref.alert(res.msg);
-          await ref.get_intake_info();
-          ref.getListData();
+          ref.alert("This process will take time. Meanwhile you can leave this page or visit other page.");
+          //ref.get_intake_info();
+          //ref.getListData();
+          this.$router.push('/gateway/all-application');
         } catch (err) {
           ref.alert(ref.err_msg(err), "error");
-        } finally {
-          ref.wait_me(".table-responsive", "hide");
         }
 
       }
