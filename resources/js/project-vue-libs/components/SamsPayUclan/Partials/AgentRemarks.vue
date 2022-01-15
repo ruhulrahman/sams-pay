@@ -181,18 +181,19 @@ export default{
 }
 .remarks_text_other {
     /* background: #197CF3; */
-    background: rgb(4, 126, 175);
-    color: #FFF;
+    background: #e4e6eb;
+    /* background: #d7dae0; */
+    color: #000;
     margin: 0px;
     padding: 10px 10px 10px 10px;
-    border-radius: 0px 15px 15px 20px;
+    border-radius: 20px 15px 15px 0px;
 }
 .remarks_text_by {
     /* background: #197CF3; */
     background: rgb(4, 126, 175);
     color: #FFF;
     padding: 10px 10px 10px 10px;
-    border-radius: 15px 0px 0px 15px;
+    border-radius: 15px 20px 0px 15px;
     /* width: 270px; */
     display: inline-block;
     text-align: right;
