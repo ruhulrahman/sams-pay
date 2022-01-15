@@ -22,10 +22,8 @@
                                     <div class="col-sm-6"></div>
                                     <div class="col-sm-6">
                                         <div class="text-right">
-                                            <p class="p-0 m-0 mb-25">
-                                                <span class="remarks_text_by" v-html="item.remarks_by_me"></span>
-                                            </p>
-                                            <small class="" v-html="dNow(item.created_at)"></small>
+                                            <span class="remarks_text_by" v-html="item.remarks_by_me"></span><br>
+                                            <small v-html="dNow(item.created_at)"></small>
                                         </div>
                                     </div>
                                 </div>
@@ -195,5 +193,8 @@ export default{
     color: #FFF;
     padding: 10px 10px 10px 10px;
     border-radius: 15px 0px 0px 15px;
+    width: 270px;
+    display: inline-block;
+    text-align: right;
 }
 </style>
