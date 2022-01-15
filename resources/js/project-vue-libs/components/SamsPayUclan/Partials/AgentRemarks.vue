@@ -193,7 +193,7 @@ export default{
     color: #FFF;
     padding: 10px 10px 10px 10px;
     border-radius: 15px 0px 0px 15px;
-    width: 270px;
+    /* width: 270px; */
     display: inline-block;
     text-align: right;
 }
