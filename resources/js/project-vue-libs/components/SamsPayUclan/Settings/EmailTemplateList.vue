@@ -122,7 +122,7 @@
                             <tr>
                                 <th width="1%">#</th>
                                 <th width="20%"> Template Name</th>
-                                <th>Analytics</th>
+                                <!-- <th>Analytics</th> -->
                                 <!-- <th width="30%">Subject</th> -->
                                 <th width="5%">Preview</th>
                                 <!-- <th>Analytics</th> -->
@@ -143,7 +143,7 @@
                                 <!-- <td>
                                     <span v-html="item.subject"></span>
                                 </td> -->
-                                <td class="analytics"></td>
+                                <!-- <td class="analytics"></td> -->
                                 <td  class="text-center">
                                     <i class="fa fa-eye text-primary" @click="showEmailTemplateSampleModal(item)" v-tooltip="'View Sample'"></i>
                                 </td>
