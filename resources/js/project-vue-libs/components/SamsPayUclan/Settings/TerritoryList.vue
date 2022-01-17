@@ -24,7 +24,7 @@
         <div class="content-header row p-1">
             <div class="col">
                 <h3 class="mt-0">Territory List</h3>
-                <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + listData.length"></small>
+                <small @click="getListData()" v-if="listData && listData.length" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + listData.length"></small>
             </div>
             <div class="col text-right">
                 <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="toggle_territory_form()">
