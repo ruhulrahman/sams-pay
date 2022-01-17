@@ -67,7 +67,15 @@
                                     <span class="badge badge-light-info" v-html="item.name"></span>
                                 </td>
                                 <td class="px-1" v-html="dDate(item.start_date)"></td>
-                                <td class="px-1" v-html="dDate(item.end_date)"></td>
+                                <td class="px-1">
+                                    <div v-if="checkCurrentDateLessThenDate(item.end_date)">
+                                        <span v-html="dDate(item.end_date)"></span>
+                                    </div>
+                                    <div v-else>
+                                        <span v-html="dDate(item.end_date)"></span>
+                                        <small v-html="'Expired'" class="badge badge-light-danger"></small>
+                                    </div>
+                                </td>
                                 <td class="px-1 total-agents text-center" v-html="item.related_agent_list.length"></td>
                                 <td class="px-1 total-students text-center" v-html="item.total_submitted_students"></td>
                                 <!-- <td class="px-1 auto-verified text-center">
@@ -140,8 +148,9 @@
                         <flat-pickr
                             id="start_date"
                             v-model="form.intake.start_date"
-                            :config="configs.flatpickr"
+                            :config="configs.flatpickr_start"
                             class="form-control"
+                            @input="set_intake_end_date"
                             placeholder="Select start date"/>
                     </div>
                     <div class="form-group">
@@ -227,11 +236,12 @@ export default{
             },
             statusTreeSlectList: [],
             configs: {
-                flatpickr: {
+                flatpickr_start: {
                     dateFormat: 'd M Y',
                 },
                 flatpickr_end: {
                     dateFormat: 'd M Y',
+                    minDate: ''
                 }        
             },
             intakeCountryList: [],
@@ -534,6 +544,10 @@ export default{
                 ref.wait_me('.table-responsive', 'hide');
             }
 
+        },
+        set_intake_end_date: function (ev) {
+            console.log('ev', ev)
+            this.configs.flatpickr_end.minDate = ev
         }
     },
     mounted: function(){
