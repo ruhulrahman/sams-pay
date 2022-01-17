@@ -1,7 +1,8 @@
 <template>
     <div class="sidebar-div row" v-show="show_sidebar">
             <div class="container">
-                <div class="overlay col-lg-6 col-md-4 col-sm-2" v-on:click="toggle_sidebar()"></div>
+                <!-- <div class="overlay col-lg-6 col-md-4 col-sm-2" v-on:click="toggle_sidebar()"></div> -->
+                <div class="overlay col-lg-6 col-md-4 col-sm-2"></div>
                 <div class="sidebar-form col-lg-6 col-md-8 col-sm-10 scrollbar_design">
                     <button type="button" v-on:click="toggle_sidebar()" class="close cross_button_design">
                         <x-icon></x-icon>                      
