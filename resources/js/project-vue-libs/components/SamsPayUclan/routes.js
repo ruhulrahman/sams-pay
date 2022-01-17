@@ -55,6 +55,7 @@ import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
 import Logout from './Logout.vue';
 import Invoices from './Invoices';
+import UserSignUp from './UserSignUp.vue';
 
 export default [
   { 
@@ -275,5 +276,9 @@ export default [
     path: '/invoices',
     component: Invoices,
     name: 'Invoices'
+  }, {
+    path: '/user-signup',
+    component: UserSignUp,
+    name: 'UserSignUp'
   }
 ]

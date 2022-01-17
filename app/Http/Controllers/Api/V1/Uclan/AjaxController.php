@@ -276,23 +276,24 @@ class AjaxController extends Controller{
 	        else $skip=0;
 	        /*End of Pagination insilization code*/
 
-			$auth_user_territory = model('Territory')::where([
+			/* $auth_user_territory = model('Territory')::where([
 				'uni_id' => $auth_uni->id,
 				'territory_manager_id' => $auth_user->id,
 				'active' => 1,
-			])->first();
+			])->first(); */
 
 			$uni_agent_company_ids = model('UniAgentCompany')::where('uni_id', $auth_uni->id)->pluck('agent_company_id');
-			$agent_company_ids = model('AgentCompany')::where([
-				'territory_id' => $auth_user_territory->id,
-			])->whereIn('territory_id', $uni_agent_company_ids)->pluck('id');
 
-	        $qb=model('AgentStudentList')::with(
+			/* $agent_company_ids = model('AgentCompany')::where([
+				'territory_id' => $auth_user_territory->id,
+			])->whereIn('territory_id', $uni_agent_company_ids)->pluck('id'); */
+
+	    $qb=model('AgentStudentList')::with(
 				'agent_company', 
 				'agent_company.country', 
 				'agent_company.assigned_account_manager'
 			)->where([
-	            'intake_id' => $intake->id
+	      'intake_id' => $intake->id
 			])
 			// ->whereIn('agent_company_id', $agent_company_ids)
 			->orderBy('id', 'DESC');
@@ -1021,50 +1022,59 @@ class AjaxController extends Controller{
 
 			$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
 
-			try{
+			
+			$uni_status_active=get_status('uni_agent_status_approved');
 
-				$agent_users=model('User')::where([
-					'active'=>1,
-					'user_type'=>'agent',
-					'institute_id'=>$as_list->agent_company_id
-				])->get();
-	
-				\Notification::send(
-					$agent_users,
-					new \App\Notifications\AgentStudentListConfirmation(
-						$as_list, $auth_user->name
-					)
-				);
+			if(cn($as_list, 'agent_company.uni_status_id', NULL) && $as_list->agent_company->uni_status_id==$uni_status_active->id){
 
-				$mail_from='newsletter@samsglobal.co.uk';
-				$subject="Student list confirmation notification";
+				try{
 
-				foreach($agent_users as $user){
-
-					$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
+					$agent_users=model('User')::where([
+						'active'=>1,
+						'user_type'=>'agent',
+						'institute_id'=>$as_list->agent_company_id
+					])->get();
 		
-					$html_body=$mail_view->with([
-						'mail_to'=>$user->email
-					])->render();
+					\Notification::send(
+						$agent_users,
+						new \App\Notifications\AgentStudentListConfirmation(
+							$as_list, $auth_user->name
+						)
+					);
+	
+					$mail_from='newsletter@samsglobal.co.uk';
+					$subject="Student list confirmation notification";
+	
+	
+	
+					foreach($agent_users as $user){
+	
+						$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
+			
+						$html_body=$mail_view->with([
+							'mail_to'=>$user->email
+						])->render();
+			
+						try{
+	
+							$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
 		
-					try{
-
-						$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+							$mail->setBody(
+								$html_body
+							)->setRecipient(
+								$user->email
+							)->send();
+		
+						}catch(\Exception $ex){					
+							return res_msg($ex->getMessage(), 403);					
+						}
 	
-						$mail->setBody(
-							$html_body
-						)->setRecipient(
-							$user->email
-						)->send();
-	
-					}catch(\Exception $ex){					
-						return res_msg($ex->getMessage(), 403);					
 					}
-
+	
+				}catch (\Exception $ex){
+					$ex->getMessage();
 				}
 
-			}catch (\Exception $ex){
-				$ex->getMessage();
 			}
 
 			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
@@ -1303,6 +1313,77 @@ class AjaxController extends Controller{
 			model('TerritoryMap')::where('territory_id', $req->id)->delete();
 
 			return res_msg('Territory deleted successfully!');
+
+		} else if ($name == "add_user_with_role") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'email' => 'required|email|unique:users',
+				//'password' => 'required|min:8',
+				'role_id' => 'required',
+			], [
+				'name.required' => 'Please fill the name filed',
+				'email.required' => 'Please fill the email filed',
+				'password.required' => 'Please fill the password filed',
+				'role_id.required' => 'Please select role from role dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$user = model('User')::create([
+				'name' => $req->name,
+				'email' => $req->email,
+				'password' => bcrypt(uniqid()),
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
+			]);
+
+			model('UserRole')::create([
+				'user_id' => $user->id,
+				'role_id' => $req->role_id,
+				'created_at' => $carbon->now()
+			]);
+
+			$permissions = model('RolePermit')::where('role_id', $req->role_id)->get();
+
+			foreach($permissions as $permission) {
+
+				model('UserPermission')::create([
+					'user_id' => $user->id,
+					'permission_id' => $permission->permit_id,
+				]);
+
+			}
+
+			try{
+
+				$signup_token=(string) \Str::uuid();
+
+				\DB::table('password_resets')->insert([
+					'email'=>$user->email,
+					'token'=>bcrypt($signup_token),
+					'created_at'=>now()->toDateTimeString()
+				]);
+
+
+
+			}catch(\Exception $ex) {
+				info($ex->getMessage());
+			}
+			
+			act_log([
+				'code'=>'user_type_university_user',
+				'model'=> $user,
+				'action'=>'Add',
+				'subject'=> 'User created in university',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('User created successfully!');
 
 		}
 

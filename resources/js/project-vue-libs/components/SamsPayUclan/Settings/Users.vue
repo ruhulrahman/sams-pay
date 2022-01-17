@@ -104,7 +104,7 @@
             title="Add New User Role"
         >
             
-            <div class="card-body">
+            <div class="card-body add-edit-user">
                 <h5 class="card-title text-primary" v-if="!form.user.id">Add User</h5>
                 <h5 class="card-title text-primary" v-if="form.user.id">Edit User</h5>
                 <div class="add_user_form">
@@ -116,10 +116,10 @@
                         <label for="email"><b>Email</b> <span class="text-danger">*</span></label>
                         <input type="email" v-model="form.user.email" class="form-control" id="email" placeholder="Enter email">
                     </div>
-                    <div class="form-group">
+                    <!-- <div class="form-group">
                         <label for="password"><b>Password</b> <span class="text-danger">*</span></label>
                         <input type="password" v-model="form.user.password" class="form-control" id="password" placeholder="Enter password">
-                    </div>
+                    </div> -->
                     <div class="form-group">
                         <label for="role_id"><b>Role</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.user.role_id" :options="roleList" placeholder="Select role" id="role_id" autocomplete="off"/>
@@ -171,7 +171,7 @@ export default{
                     id: '',
                     name: '',
                     email: '',
-                    password: '',
+                    // password: '',
                     role_id: null,
                 }
             },
@@ -237,8 +237,8 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_user_with_role'), ref.form.user);
+                ref.wait_me('.add-edit-user');
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/add_user_with_role'), ref.form.user);
                 this.getListData()
                 ref.alert(res.msg);
                 this.update_reset()
@@ -247,7 +247,7 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.wait_me_insert_form', 'hide');
+                ref.wait_me('.add-edit-user', 'hide');
             }
         },
         updateActiveStatus: async function (item) {
@@ -271,7 +271,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try{
-                ref.wait_me('.wait_me_edit_form');
+                ref.wait_me('.add-edit-user');
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_user_with_role'), ref.form.user);
                 this.getListData()
                 ref.alert(res.msg);
@@ -281,7 +281,7 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
             finally {
-                ref.wait_me('.wait_me_edit_form', 'hide');
+                ref.wait_me('.add-edit-user', 'hide');
             }
         },
         editData: function (item) {
