@@ -363,8 +363,8 @@
                                 <!-- <td class="px-1">
                                     <small @click="gotoAgentProfilePage(item)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="item.agent_code"></small>
                                 </td> -->
-                                <td class="px-1">
-                                    <div @click="editData(item)" class="d-flex justify-content-left align-items-center">
+                                <td class="px-1" @click="gotoAgentProfilePage(item)">
+                                    <div class="d-flex justify-content-left align-items-center">
                                         <!-- <div class="avatar-wrapper">
                                             <div class="avatar  bg-light-warning  mr-1">
                                                 <span class="avatar-content" v-html="limit_str(item.country.name, 4, '')"></span>

@@ -64,7 +64,7 @@
                                                     <div class="card-body wait_me_insert_form">
                                                         <div class="form-row">
                                                             <div class="col-12" v-if="index == 0">
-                                                                <div class="form-group">
+                                                                <div class="form-group" v-if="form.suite_email.email_code != 'intake_invitation'">
                                                                     <label for="title"><b>Header</b> <span class="text-danger"></span></label>
                                                                     <!-- <input type="text" v-model="row.title" class="form-control" id="title" placeholder="Enter header"> -->
                                                                     <input type="text" v-model="form.suite_email.header" class="form-control" id="title" placeholder="Enter header">
@@ -99,13 +99,13 @@
                                                                     <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="row.body_text" id="body_content" placeholder="Enter email body content"></vue-editor>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-12">
+                                                            <div class="col-12" v-if="form.suite_email.email_code != 'intake_invitation'">
                                                                 <div class="form-group">
                                                                     <label for="btn"><b>Button Text</b> <span class="text-danger"></span></label>
                                                                     <input type="text" v-model="row.btn" class="form-control" id="btn" placeholder="Enter button text">
                                                                 </div>
                                                             </div>
-                                                            <div class="col-12">
+                                                            <div class="col-12" v-if="form.suite_email.email_code != 'intake_invitation'">
                                                                 <div class="form-group">
                                                                     <label for="url"><b>Button Url</b> <span class="text-danger"></span></label>
                                                                     <input type="url" v-model="row.url" class="form-control" id="url" placeholder="Enter button url">
@@ -196,12 +196,12 @@
                                                                 <!-- <div v-if="authUserData.university" class="text-center mb-2">
                                                                     <img :src="authUserData.university.logo_url" width="150px" alt="logo">
                                                                 </div> -->
-                                                                <h3 class="text-center title" v-if="form.suite_email.header && index == 0" v-html="form.suite_email.header"></h3>
+                                                                <h3 class="text-center title"  v-if="form.suite_email.email_code != 'intake_invitation'" v-html="form.suite_email.header"></h3>
                                                                 <div v-if="row.image_url">
                                                                     <img :src="row.image_url" width="100%" alt="">
                                                                 </div>
                                                                 <p class="mt-1" v-if="row.body_text" v-html="row.body_text"></p>
-                                                                <div class="text-center" v-if="row.btn">
+                                                                <div class="text-center" v-if="row.btn && form.suite_email.email_code != 'intake_invitation'">
                                                                     <a :href="row.url" target="_blank" class="btn btn-outline-primary" v-html="row.btn"></a>
                                                                 </div>
                                                             </div>
@@ -596,6 +596,7 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_marketing_suite_data_by_id'), params);
                 this.msEmail = res.data.msEmail
                 ref.form.suite_email = res.data.msEmail
+                console.log('ref.form.suite_email', ref.form.suite_email)
 
                 if (ref.cn(res, 'data.msEmail.parsed_filter_query.region_ids', null)) {
                     ref.form.suite_email.region_ids = res.data.msEmail.parsed_filter_query.region_ids

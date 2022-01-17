@@ -4142,10 +4142,15 @@ class AjaxController extends Controller{
 				'start_date' => 'required',
 				'end_date' => 'required',
 				'status' => 'required',
+				'year' => 'required',
+				'month' => 'required',
 			], [
 				'name.required' => 'Please fill the name field.',
 				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
+				'status.required' => 'Please select status',
+				'year.required' => 'Please select year',
+				'month.required' => 'Please select month',
 			]);
 
 			if ($validator->fails()) {
@@ -4185,10 +4190,16 @@ class AjaxController extends Controller{
 				'name' => 'required',
 				'start_date' => 'required',
 				'end_date' => 'required',
+				'status' => 'required',
+				'year' => 'required',
+				'month' => 'required',
 			], [
 				'name.required' => 'Please fill the name field.',
 				'start_date.required' => 'Please select end date from date picker',
 				'end_date.required' => 'Please select end date from date picker',
+				'status.required' => 'Please select status',
+				'year.required' => 'Please select year',
+				'month.required' => 'Please select month',
 			]);
 
 			if ($validator->fails()) {
@@ -5664,6 +5675,13 @@ class AjaxController extends Controller{
 
 			$mail_array=[];
 
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::where([
+				'uni_id' => $auth_uni->id,
+				'email_code' => 'intake_invitation',
+				'type' => 'university',
+				'email_type' => 'template',
+			])->first();
+
 			foreach($qb->cursor() as $key=>$row){
 	  
 				if($test_email===FALSE){
@@ -5687,8 +5705,17 @@ class AjaxController extends Controller{
 				  'From'=>$mail_from,
 				  'MessageStream'=>$message_stream
 				]);
+				
+			
+				$marketingSuiteEmail->update([
+					'total_mail_sent' => $marketingSuiteEmail->total_mail_sent + 1
+				]);
 	  
 			}
+
+			$marketingSuiteEmail->update([
+				'sent_at' => now()
+			]);
 
 			$collect_mail_array=collect($mail_array);
 

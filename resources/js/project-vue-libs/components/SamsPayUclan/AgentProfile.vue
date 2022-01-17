@@ -45,7 +45,7 @@
                           </div>
                           <div class="p-50">
                             <h4 class="text-dark" v-html="agentCompany.name"></h4>
-                            <p class="text-dark" v-html="'Banner Code: ' + agentCompany.agent_code"></p>
+                            <p class="text-dark mt-1" v-html="'Banner Code: ' + agentCompany.agent_code"></p>
                           </div>
                         </div>
 

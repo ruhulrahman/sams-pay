@@ -25,6 +25,7 @@
             </div>
             <div class="col text-right">
                 <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="toggle_territory_form()">
+                    <i data-feather="plus-square"></i>
                     Add New Territory
                 </button>
             </div>

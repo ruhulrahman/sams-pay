@@ -627,6 +627,13 @@ class AjaxController extends Controller{
 			$data_array=[];
 			$mail_array=[];
 
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::where([
+				'uni_id' => $auth_uni->id,
+				'email_code' => 'agent_invitation',
+				'type' => 'university',
+				'email_type' => 'template',
+			])->first();
+
 			foreach($qb->cursor() as $key=>$row){
 
 				$signup_token=(string) \Str::uuid();
@@ -668,8 +675,17 @@ class AjaxController extends Controller{
 					'subject'=> "Invitation email sent to {$row->name} agent",
 					'user'=>$auth_user,
 				]);
+				
+			
+				$marketingSuiteEmail->update([
+					'total_mail_sent' => $marketingSuiteEmail->total_mail_sent + 1
+				]);
 	  
 			}
+			
+			$marketingSuiteEmail->update([
+				'sent_at' => now()
+			]);
 
 			model('AgentInvitation')::insert($data_array);
 

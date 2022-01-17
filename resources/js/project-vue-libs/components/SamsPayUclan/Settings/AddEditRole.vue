@@ -72,7 +72,7 @@
                             v-on:change="select_all_with_childs(permit)"
                             v-model="permit.select_all"
                         >
-                            All
+                            Select All
                         </b-form-checkbox>
                     </div>
                     <div v-if="permit.childs.length" class="card-body p-1">

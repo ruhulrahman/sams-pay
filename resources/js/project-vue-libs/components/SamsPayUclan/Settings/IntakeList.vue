@@ -130,11 +130,11 @@
                 <h5 class="card-title text-primary" v-if="form.intake.id">Edit Intake</h5>
                 <div class="add_intake_form">
                     <div class="form-group">
-                        <label for="intake_name">Intake Name <span class="text-danger">*</span></label>
+                        <label for="intake_name"><b>Intake Name</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.intake.name" class="form-control" id="intake_name" placeholder="Enter intake name">
                     </div>
                     <div class="form-group">
-                        <label for="start_date">Start Date</label>
+                        <label for="start_date"><b>Start Date</b> <span class="text-danger">*</span></label>
                         <flat-pickr
                             id="start_date"
                             v-model="form.intake.start_date"
@@ -143,24 +143,24 @@
                             placeholder="Select start date"/>
                     </div>
                     <div class="form-group">
-                        <label for="end_date">End Date</label>
+                        <label for="end_date"><b>End Date</b> <span class="text-danger">*</span></label>
                         <flat-pickr
                             id="end_date"
                             v-model="form.intake.end_date"
-                            :config="configs.flatpickr"
+                            :config="configs.flatpickr_end"
                             class="form-control"
                             placeholder="Select end date"/>
                     </div>
                     <div class="form-group">
-                        <label for="status">Status</label>
+                        <label for="status"><b>Status</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.intake.status" :options="statusTreeSlectList" placeholder="Select Status" id="status" autocomplete="off"/>
                     </div>
                     <div class="form-group">
-                        <label for="status">Intake Year</label>
+                        <label for="status"><b>Intake Year</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.intake.year" :options="yearList" placeholder="Select Year" id="status" autocomplete="off"/>
                     </div>
                     <div class="form-group">
-                        <label for="status">Intake Month</label>
+                        <label for="status"><b>Intake Month</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.intake.month" :options="monthList" placeholder="Select Month" id="status" autocomplete="off"/>
                     </div>
                     
@@ -219,13 +219,16 @@ export default{
                     intake_month: null,
                     start_date: '',
                     end_date: '',
-                    year: '',
-                    month: '',
+                    year: null,
+                    month: null,
                 }
             },
             statusTreeSlectList: [],
             configs: {
                 flatpickr: {
+                    dateFormat: 'd M Y',
+                },
+                flatpickr_end: {
                     dateFormat: 'd M Y',
                 }        
             },
@@ -372,7 +375,8 @@ export default{
             try {
                 ref.wait_me('.wait_me_insert_form');
                 const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
-                const params = Object.assign({}, ref.form.intake, { year: yearData.label })
+                const params = Object.assign({}, ref.form.intake, { year: yearData ? yearData.label : '' })
+                // const params = Object.assign({}, ref.form.intake)
                 var res = await jq.post(ref.url('api/v1/university/ajax/add_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
@@ -392,7 +396,7 @@ export default{
             try{
                 ref.wait_me('.wait_me_edit_form');
                 const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
-                const params = Object.assign({}, ref.form.intake, { year: yearData.label })
+                const params = Object.assign({}, ref.form.intake, { year: yearData ? yearData.label : '' })
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
