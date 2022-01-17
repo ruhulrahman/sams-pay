@@ -979,7 +979,7 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_agent_wise_student_list_code"){
 
-			$list_code_info = model('AgentStudentList')::with('task_count')->where(
+			$list_code_info = model('AgentStudentList')::with('task_count', 'intake')->where(
 				'id', $req->list_id
 			)->first();
 
