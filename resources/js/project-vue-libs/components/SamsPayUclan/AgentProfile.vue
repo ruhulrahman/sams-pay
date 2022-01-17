@@ -721,71 +721,72 @@
           </div>
       </div>
 
-      <!-- agreement edit -->
+      <!-- Agent Agreement Info Edit -->
       <div class="row" v-if="this.editItem">
-        <div class="col-md-6">
-            <sidebar-form 
-                :show_sidebar="flag.show_agreement_modal_form"
-                v-on:toggle-sidebar="toggle_modal_agreement()"
-                title="Edit Agreement"
-                >
-                <div class="mb-1">
-                    <h5 class="">
-                        <span class="align-middle">Edit Agent Agreement</span>
-                    </h5>
-                </div>
-                <div class="flex-grow-1 wait_me_edit_form" >
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="agreement_expiry">Agreement Expire Date</label>
-                                <flat-pickr
-                                    id="agreement_expiry"
-                                    v-model="editItem.agreement_expiry"
-                                    :config="configs.flatpickr"
-                                    class="form-control"
-                                    placeholder="Select date"/>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label for="agreement_renewable">Agreement Renewable</label>
-                                  <b-form-radio-group
-                                    id="agreement_renewable"
-                                    v-model="editItem.agreement_renewable"
-                                    :options="agreementRenewableOption"
-                                ></b-form-radio-group>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <button type="button" class="btn btn-success mr-1" @click.prevent="updateAgentAgreementData()">Update</button>
-                            <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
-                        </div>
-                    </div>
-                    <div class="row mt-2">
-                        <div class="col-md-12">
-                            <h5><span class="align-middle">Agreement History</span></h5>
-                            <ul class="timeline agent_agreement_history mt-2">
-                                <li class="timeline-item" v-for="(logItem, logIndex) in agentAgreementHisotryList" :key="logIndex">
-                                    <span class="timeline-point timeline-point-indicator"></span>
-                                    <div class="timeline-event">
-                                        <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
-                                            <h6>Agreement Expiry</h6>
-                                            <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
-                                        </div>
-                                        <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
-                                        <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
-                                        <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
-                                        <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </sidebar-form>
-        </div>
-    </div>
+          <!-- <div class="col-md-6"></div> -->
+          <div class="col-md-6">
+              <sidebar-form 
+                  :show_sidebar="flag.show_agreement_modal_form"
+                  v-on:toggle-sidebar="toggle_modal_agreement()"
+                  title="Edit Student"
+                  >
+                  <div class="mb-1">
+                      <h5 class="">
+                          <span class="align-middle">Edit Agent Agreement</span>
+                      </h5>
+                  </div>
+                  <div class="flex-grow-1 wait_me_edit_form" >
+                      <div class="row bg-white box-shadow p-1 mb-2">
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="agreement_expiry">Agreement Expire Date</label>
+                                  <flat-pickr
+                                      id="agreement_expiry"
+                                      v-model="editItem.agreement_expiry"
+                                      :config="configs.flatpickr"
+                                      class="form-control"
+                                      placeholder="Select date"/>
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <div class="form-group">
+                                  <label for="agreement_renewable">Agreement Renewable</label>
+                                      <b-form-radio-group
+                                      id="agreement_renewable"
+                                      v-model="editItem.agreement_renewable"
+                                      :options="agreementRenewableOption"
+                                  ></b-form-radio-group>
+                              </div>
+                          </div>
+                          <div class="col-12">
+                              <button type="button" class="btn btn-success mr-1" @click.prevent="updateAgentAgreementData()">Update</button>
+                              <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                          </div>
+                      </div>
+                      <div class="row mt-2 bg-white box-shadow p-1" v-if="agentAgreementHisotryList && agentAgreementHisotryList.length">
+                          <div class="col-md-12">
+                              <h5><span class="align-middle">Agreement History</span></h5>
+                              <ul class="timeline agent_agreement_history mt-2">
+                                  <li class="timeline-item" v-for="(logItem, logIndex) in agentAgreementHisotryList" :key="logIndex">
+                                      <span class="timeline-point timeline-point-indicator"></span>
+                                      <div class="timeline-event">
+                                          <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                              <h6>Agreement Expiry</h6>
+                                              <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
+                                          </div>
+                                          <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
+                                          <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
+                                          <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
+                                          <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
+                                      </div>
+                                  </li>
+                              </ul>
+                          </div>
+                      </div>
+                  </div>
+              </sidebar-form>
+          </div>
+      </div>
 
       <b-modal ref="primary_market_list_modal" :size="primaryMarketsModalTableSize" class="text-center">
           <template #modal-title>

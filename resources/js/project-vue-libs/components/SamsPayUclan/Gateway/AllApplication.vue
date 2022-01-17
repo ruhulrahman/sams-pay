@@ -61,14 +61,14 @@
                   </td>
 
                   <td class="text-center agent">
-                    <div
-                      v-if="
-                        cn(item, 'intake_status.code', null) &&
-                        item.intake_status.code == 'intake_status_published'
-                      "
-                    >
+                    <div v-if="cn(item, 'intake_status.code', null) &&item.intake_status.code == 'intake_status_published'">
                       <div>
+                        <span v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="d-block"
+                          v-show="item.related_agents"
+                          v-html="item.related_agents"
+                          v-tooltip="item.related_agents > 1 ? item.related_agents + ' Lists Submitted' : item.related_agents + ' List Submitted'"></span>
                         <strong
+                          v-else
                           class="d-block"
                           v-show="item.related_agents"
                           v-html="item.related_agents"
@@ -87,12 +87,16 @@
                   <td class="text-center students">
                     <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'">
                       <div>
+                        <span v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="d-block"
+                          v-show="item.related_students"
+                          v-html="item.related_students"
+                          v-tooltip="item.related_students > 1 ? item.related_students + ' Students Submitted' :  item.related_students + ' Student Submitted'"></span>
                         <strong
+                          v-else
                           class="d-block"
                           v-show="item.related_students"
                           v-html="item.related_students"
-                          v-tooltip="item.related_students > 1 ? item.related_students + ' Students Submitted' :  item.related_students + ' Student Submitted'"
-                        ></strong>
+                          v-tooltip="item.related_students > 1 ? item.related_students + ' Students Submitted' :  item.related_students + ' Student Submitted'"></strong>
                         <!-- <span class="text-danger" v-html="random_number()"  v-tooltip="random_number() + ' Students Have Dispute'"></span> -->
                       </div>
                       <!-- <div v-else>
@@ -105,36 +109,16 @@
 
                   <td class="timeline">
                     <div v-if="item.intake_status.color != 'danger'">
-                      <div
-                        :class="
-                          beforeStartCheck(new Date(), new Date(item.start)) ==
-                          true
-                            ? 'font-weight-bolder text-dark'
-                            : ''
-                        "
-                      >
+                      <div :class=" beforeStartCheck(new Date(), new Date(item.start)) == true ? 'font-weight-bolder text-dark' : ''">
                         <span
                           class="d-block"
                           v-html="dDate(item.start)"
                           v-tooltip="'Intake Start Date'"
                         ></span>
                       </div>
-                      <div
-                        :class="
-                          withinDeadlineCheck(
-                            new Date(),
-                            new Date(item.start),
-                            new Date(item.deadline)
-                          ) == true
-                            ? 'font-weight-bolder text-dark'
-                            : ''
-                        "
-                      >
-                        <span
-                          class="d-block"
-                          v-html="dDate(item.deadline)"
-                          v-tooltip="'Intake End Date'"
-                        ></span>
+                      <div :class="withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''">
+                        <span class="d-block" v-html="dDate(item.deadline)" v-tooltip="'Intake End Date'"></span>
+                        <small v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="badge badge-light-danger">Expired</small>
                       </div>
                     </div>
                     <div v-else class="ml-3">
@@ -248,10 +232,10 @@
                         </span>
                       </router-link>
                       <div>
-                        <small class="d-block" v-if="item.bulk_v_students ">Total Verified: {{ item.bulk_v_students }}</small>
-                        <small class="d-block" v-if="item.bulk_v_agent_not_matched ">Agent Not Matched: {{ item.bulk_v_agent_not_matched }}</small>
-                        <small class="d-block" v-if="item.bulk_v_student_not_matched ">Student Not Matched: {{ item.bulk_v_student_not_matched }}</small>
-                        <small class="d-block" v-if="item.bulk_v_intake_not_matched ">Intake Not Matched: {{ item.bulk_v_intake_not_matched }}</small>
+                        <small class="d-block" v-if="item.bulk_v_students">Total Verified: {{ item.bulk_v_students }}</small>
+                        <small class="d-block" v-if="item.bulk_v_agent_not_matched">Agent Not Matched: {{ item.bulk_v_agent_not_matched }}</small>
+                        <small class="d-block" v-if="item.bulk_v_student_not_matched">Student Not Matched: {{ item.bulk_v_student_not_matched }}</small>
+                        <small class="d-block" v-if="item.bulk_v_intake_not_matched">Intake Not Matched: {{ item.bulk_v_intake_not_matched }}</small>
                       </div>
                     </div>
 

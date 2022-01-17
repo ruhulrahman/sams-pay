@@ -199,7 +199,7 @@
                                                 <!-- <i class="fa fa-check text-success" v-if="item.signed_up_at != null" title="Sined Up"></i> -->
                                             </small>
                                             <div>
-                                                <small @click="gotoAgentProfilePage(item)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer font-size-10" v-html="item.agent_code"></small>
+                                                <small v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer font-size-10" v-html="item.agent_code"></small>
                                             </div>
                                         </div>
                                     </div>
