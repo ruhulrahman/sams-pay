@@ -107,7 +107,7 @@
                                 Excel
                             </b-dropdown-item>
                         </b-dropdown> -->
-                        <a :href="download_url" download v-tooltip="'Download Agency list'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
+                        <a :href="download_url" download v-tooltip="'Download to excel'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
                         <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i> -->
                         <i class="fa fa-envelope-o custom-class text-secondary cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation()" v-tooltip="'Send Invitation email to all pending agents'"></i>
                     </div>

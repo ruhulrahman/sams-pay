@@ -5,7 +5,8 @@
         <div class="content-header-left col-md-9 col-12 mb-2">
           <div class="row breadcrumbs-top">
             <div class="col-12">
-              <h2 class="content-header-title float-left mb-0">Agent List</h2>
+              <!-- <h2 class="content-header-title float-left mb-0">Agent Profile</h2> -->
+              <h5 class="content-header-title float-left mt-50">Agent Profile</h5>
               <div class="breadcrumb-wrapper">
                 <ol class="breadcrumb">
                   <li class="breadcrumb-item">
@@ -30,7 +31,7 @@
           <section id="profile-info">
             <div class="row">
               <div class="col-lg-4 col-12">
-                <div class="row">
+                <!-- <div class="row">
                   <div class="col-12 order-2 order-lg-1">
                     <div class="card">
                       <div class="card-body">
@@ -52,14 +53,30 @@
                       </div>
                     </div>
                   </div>
-                </div>
-                <div class="row mt-1">
+                </div> -->
+
+                <div class="row">
                   <div class="col-12 order-2 order-lg-1">
                     <div class="card">
                       <div class="card-body">
-                        <h5 class="mb-1">Company Details <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
-                        <h6 v-html="agentCompany.name" class="mb-1"></h6>
-                        <div class="d-flex">
+                        <!-- <h5 class="mb-1">Company Details <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5> -->
+                        <h5 class="mb-1"><i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
+                        
+                        <div class="d-flex align-items-center">
+                          <div class="profile-img">
+                            <img
+                              :src="agentCompany.logo_url"
+                              class="rounded img-fluid"
+                              style="width: 80px; height: auto"
+                              alt="Agent Profile Image"
+                            />
+                          </div>
+                          <div class="p-50">
+                            <h4 class="text-dark" v-html="agentCompany.name"></h4>
+                            <p class="text-dark mt-1" v-html="'Banner Code: ' + agentCompany.agent_code"></p>
+                          </div>
+                        </div>
+                        <div class="d-flex mt-1">
                           <i class="fa fa-map-marker mr-1 mt-25"></i>
                           <address>
                             {{ cn(agentCompany, "office.address_one") }}
@@ -78,27 +95,38 @@
                           </address>
                         </div>
                         <div class="d-flex" v-if="agentCompany.agent_mobile">
-                          <i
-                            class="fa fa-phone mr-1 mt-25"
-                            aria-hidden="true"
-                          ></i>
-                          <p
-                            v-html="
-                              '+' +
-                              cn(agentCompany, 'country.calling_code') +
-                              agentCompany.agent_mobile
-                            "
-                          ></p>
+                          <i class="fa fa-phone mr-1 mt-25" aria-hidden="true"></i>
+                          <p v-html="'+' + cn(agentCompany, 'country.calling_code') + agentCompany.agent_mobile"></p>
                         </div>
                         <div class="d-flex" v-if="agentCompany.email">
-                          <i
-                            class="fa fa-envelope mr-1 mt-25"
-                            aria-hidden="true"
-                          ></i>
-                          <a
-                            :href="'mailto:' + agentCompany.email"
-                            v-html="agentCompany.email"
-                          ></a>
+                          <i class="fa fa-envelope mr-1 mt-25" aria-hidden="true"></i>
+                          <a :href="'mailto:' + agentCompany.email" v-html="agentCompany.email"></a>
+                        </div>
+                        <div class="mt-1">
+                          <p class="card-text">
+                            <b>Expiry: </b>
+                            <span class="cursor-pointer" v-if="agentCompany.agreement_expiry" @click="editAgreementData(agentCompany)">
+                              <span v-if="checkCurrentDateLessThenDate(agentCompany.agreement_expiry)" v-html="dDate(agentCompany.agreement_expiry)"></span>
+                              <span v-else v-html="'Expired'" class="badge badge-light-danger"></span>
+                              <small class="badge badge-light-primary cursor-pointer ml-1" v-if="agentCompany.agreement_renewable == 1">Renewable</small>
+                            </span>
+                            <i v-else @click="editAgreementData(agentCompany)" class="fa fa-calendar"></i>
+                          </p>
+                        </div>
+                        <div class="mt-1">
+                          <p class="card-text">
+                            <b>Renewal: </b>
+                            <span v-html="agentCompany.agreement_renewable + ' times'"></span>
+                          </p>
+                        </div>
+                        <div class="mt-1">
+                          <p class="card-text">
+                            <b>Active since: </b>
+                            <span
+                              v-if="agentCompany.signed_up_at"
+                              v-html="dDate(agentCompany.signed_up_at)"
+                            ></span>
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -211,101 +239,8 @@
                             </div> -->
               </div>
               <div class="col-lg-8 col-12">
-                <div class="row">
-                  <div class="col-12">
-                    <div class="card">
-                      <div class="card-body">
-                        <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
-                        <h5 class="mb-75">Agent's Account Summary <i class="fa fa-clock-o cursor-pointer pull-right font-weight-bold mr-1" v-on:click="open_agent_activity_log(agentCompany)" v-tooltip="'Activity Log'"></i></h5>
-                        <div class="row">
-                          <div class="col-6 border-right">
-                            <div class="mt-1">
-                              <!-- <h6>Banner Code:</h6> -->
-                              <p class="card-text">
-                                <b>Banner Code: </b>
-                                <span v-html="agentCompany.agent_code"></span>
-                              </p>
-                            </div>
-                            <div class="mt-1">
-                              <!-- <h6>Account Manager: <i class="fa fa-calendar cursor-pointer pull-right" v-tooltip="'Account Manager History'"></i></h6> -->
-                              <p class="card-text">
-                                <b>Account Manager: </b>
-                                <span
-                                  v-if="agentCompany.assigned_account_manager"
-                                >
-                                  <span v-html="agentCompany.assigned_account_manager.name"></span>
-                                  <!-- <i class="fa fa-calendar cursor-pointer ml-2" v-tooltip="'Account Manager History'"></i> -->
-                                </span>
-                              </p>
-                            </div>
-                            <div class="mt-1">
-                              <!-- <h6 class="mb-75">Regional Manager:</h6> -->
-                              <!-- <p class="card-text" v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></p> -->
-                              <p class="card-text">
-                                <b>Regional Manager: </b>
-                                <span v-if="agentCompany.supervisor">
-                                  <span
-                                    v-if="agentCompany.supervisor.user"
-                                    v-html="agentCompany.supervisor.user.name"
-                                  ></span>
-                                </span>
-                              </p>
-                            </div>
-                          </div>
-                          <div class="col-6">
-                            <div class="mt-1">
-                              <!-- <h6>Expiry:</h6>
-                                  <p class="card-text" v-if="agentCompany.agreement_expiry" v-html="dDate(agentCompany.agreement_expiry)"></p> -->
-                              <p class="card-text">
-                                <b>Expiry: </b>
-                                <span class="cursor-pointer" v-if="agentCompany.agreement_expiry" @click="editAgreementData(agentCompany)">
-                                  <span v-if="checkCurrentDateLessThenDate(agentCompany.agreement_expiry)" v-html="dDate(agentCompany.agreement_expiry)"></span>
-                                  <span v-else v-html="'Expired'" class="badge badge-light-danger"></span>
-                                  <small class="badge badge-light-primary cursor-pointer ml-1" v-if="agentCompany.agreement_renewable == 1">Renewable</small>
-                                </span>
-                                <i v-else @click="editAgreementData(agentCompany)" class="fa fa-calendar"></i>
-                              </p>
-                            </div>
-                            <div class="mt-1">
-                              <!-- <h6>Renewal:</h6>
-                              <p class="card-text" v-html="agentCompany.agreement_renewable + ' times'"></p> -->
-                              <p class="card-text">
-                                <b>Renewal: </b>
-                                <span
-                                  v-html="
-                                    agentCompany.agreement_renewable + ' times'
-                                  "
-                                ></span>
-                              </p>
-                            </div>
-                            <div class="mt-1">
-                              <!-- <h6>Active since:</h6>
-                              <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
-                              <p class="card-text">
-                                <b>Active since: </b>
-                                <span
-                                  v-if="agentCompany.signed_up_at"
-                                  v-html="dDate(agentCompany.signed_up_at)"
-                                ></span>
-                              </p>
-                            </div>
-                            <div class="mt-1">
-                              <!-- <h6>Active since:</h6>
-                              <p class="card-text" v-if="agentCompany.signed_up_at" v-html="dDate(agentCompany.signed_up_at)"></p> -->
-                              <p class="card-text">
-                                <!-- <b>Commission Rate: </b>
-                                <span v-html="'0'"></span> -->
-                                <!-- <p>Note: if in special commission then a star icon/badge will be there</p> -->
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
 
-                <div class="row mt-1">
+                <div class="row">
                   <div class="col-12">
                     <div class="card">
                       <div class="card-body p-0">
@@ -313,6 +248,29 @@
                           Recruitment Territory
                           <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
                         </h5>
+                        <div class="row">
+                          <div class="col-md-6">
+                            <div class="m-1">
+                              <p class="card-text">
+                                <b>Account Manager: </b>
+                                <span v-if="agentCompany.assigned_account_manager">
+                                  <span v-html="agentCompany.assigned_account_manager.name"></span>
+                                  <!-- <i class="fa fa-calendar cursor-pointer ml-2" v-tooltip="'Account Manager History'"></i> -->
+                                </span>
+                              </p>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="m-1">
+                              <p class="card-text">
+                                <b>Regional Manager: </b>
+                                <span v-if="agentCompany.supervisor">
+                                  <span v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></span>
+                                </span>
+                              </p>
+                            </div>
+                          </div>
+                        </div>
                         <div class="row">
                           <div class="col-12">
                               <div class="table-responsive">
