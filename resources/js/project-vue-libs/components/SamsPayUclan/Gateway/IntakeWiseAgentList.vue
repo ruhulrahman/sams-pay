@@ -3,10 +3,11 @@
     <main-layout>
 
         <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
+            <div class="content-header-left col-md-6 col-6 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Gateway</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Gateway</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Gateway</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
@@ -18,6 +19,13 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-6 col-6 text-right">
+                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+                <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="gotoImportAgentMultipleStudentPage()">
+                    <i data-feather="plus-square"></i>
+                    Import Agents' Lists
+                </button>
+            </div>
         </div>
 
         <div v-show="is_intake_before_start_date()" class="card wait_me_list_data mb-1">
@@ -28,6 +36,45 @@
             </div>
         </div>
 
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
+                    </div>
+                </div>
+                <div class="form-row mt-1 mb-2 pl-2 pr-2"  v-show="flag.show_filter">
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.agent_name" class="form-control" id="agent_name" placeholder="Agency name">
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.region_id" :options="regionTreeSelectList" placeholder="Select Region" id="region_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.country_id" :options="countryTreeSelectList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="uni ref no">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.list_id" class="form-control" id="list_id" placeholder="list id">
+                    </div>
+                </div>
+
+                <div class="form-row px-2 mb-2"  v-show="flag.show_filter">
+                    <div class="col-md-2">
+                        <treeselect v-model="search.account_manager_id" :options="treeselect_uni_users" placeholder="Select Account Manager" id="country_id" autocomplete="off"/>
+                    </div>
+                    <div class="col text-right">
+                        <button class="btn btn-primary mr-50" @click="searchData()"><i data-feather='search'></i> Search</button>
+                        <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- <div v-show="is_intake_after_end_date()" class="card wait_me_list_data mb-1">
             <div class="card-body p-0">
                 <div class="alert alert-warning text-center m-1 p-1" role="alert">
@@ -58,23 +105,24 @@
                         <small @click="getStatusWiseListData('ip_status')" v-tooltip="'Invoice Paid'" class="cursor-pointer badge badge-pill badge-light-blue mr-1" v-html="'IP - ' + total_ip_status"></small>
                     </div>
                     <div class="col-md-5 text-right">
+                        <!-- <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
                         <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="gotoImportAgentMultipleStudentPage()">
                             <i data-feather="plus-square"></i>
                             Import Agents' Lists
-                        </button>
-                        <b-dropdown class="mr-2" text="Download" variant="outline-primary">
+                        </button> -->
+                        <!-- <b-dropdown class="mr-2" text="Download" variant="outline-primary">
                             <b-dropdown-item  download :href="info.download_url">
                                 Excel                                            
                             </b-dropdown-item>
-                        </b-dropdown>
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                        </b-dropdown> -->
+                        <a :href="download_url" download v-tooltip="'Download Agent Lists by Intake'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
 
             
 
-                <div class="form-row mt-1 mb-2 pl-2 pr-2"  v-show="flag.show_filter">
+                <!-- <div class="form-row mt-1 mb-2 pl-2 pr-2"  v-show="flag.show_filter">
                     <div class="col-md-2">
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner code">
                     </div>
@@ -103,7 +151,7 @@
                         <button class="btn btn-outline-danger mr-50" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
                         <button class="btn btn-primary" @click="searchData()"><i data-feather='search'></i>Search</button>
                     </div>
-                </div>
+                </div> -->
 
                 <div class="form-row px-2 mb-2" v-if="!submit_cl_to_agent_checkbox">
                     <div class="col text-right">
@@ -359,7 +407,8 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+// import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+import { BModal, BPagination } from 'bootstrap-vue';
 import moment from 'moment'
 // import SidebarForm from '../../SidebarForm';     
 import { UserPlusIcon } from 'vue-feather-icons'
@@ -376,7 +425,8 @@ export default{
     name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
-        BPagination, BDropdown, BDropdownItem,
+        // BPagination, BDropdown, BDropdownItem,
+        BPagination,
         // SidebarForm,
         UserPlusIcon, 
         // CheckSquareIcon,

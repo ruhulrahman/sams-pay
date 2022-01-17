@@ -1,7 +1,31 @@
 <template>
 <section class="region-list">
     <main-layout>
-            <div class="content-header row">
+
+        <div class="row">
+            <div class="col-md-6 col-6 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <!-- <h5 class="content-header-title float-left mb-0">Manage Agent</h5> -->
+                        <h5 class="content-header-title float-left mt-50">Import Agencies</h5>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item active"><router-link to="/agency-list">Manage Agent</router-link></li>
+                                <li class="breadcrumb-item active"><router-link to="/add-new-agent">Add Agent</router-link></li>
+                                <li class="breadcrumb-item active">Import Agencies</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-6 text-right">
+                <router-link to="/agency-list" class="btn btn-outline-primary mr-1">Go Back</router-link>
+                <router-link to="/add-new-agent" class="dt-button btn btn-primary btn-add-record mr-1">Add Agent Manually</router-link>
+            </div>
+        </div>
+
+            <!-- <div class="content-header row">
                 <div class="content-header-left col-md-6 col-12 mb-2">
                     <div class="row">
                         <div class="col-12">
@@ -15,7 +39,7 @@
                         <router-link to="/add-new-agent" class="dt-button btn btn-primary btn-add-record mr-1">Add Agent Manually</router-link>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="content-body">
                  <!-- Dropzone section start -->
                 <section id="dropzone-examples"> 
@@ -32,7 +56,7 @@
                                 <div class="card-body">
                                     <div class="row">
 
-                                        <div class="col-6">
+                                        <div class="col-6 guideline_div">
                                             <div class="row">
                                                 <div class="card">
                                                     <div class="card-body">
@@ -302,4 +326,11 @@ export default{
 <style>
     @import '../../static/vuexy/app-assets/vendors/css/file-uploaders/dropzone.min.css';
     @import '../../static/vuexy/app-assets/css/plugins/forms/form-file-uploader.css';
+
+    .guideline_div {
+        /* border: 2px dashed rgb(115 103 240) !important; */
+        border: 2px dashed rgb(4, 126, 175) !important;
+        /* width: 100% !important;
+        height: 100% !important; */
+    }
 </style>

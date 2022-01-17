@@ -19,11 +19,17 @@
                         <div class="form-row mt-1" v-for="(item, index) in remarksListData" :key="index">
                             <div class="col-12" v-if="item.remarks_by_me">
                                 <div class="form-row">
-                                    <div class="col-sm-6"></div>
                                     <div class="col-sm-6">
-                                        <div class="text-right">
-                                            <span class="remarks_text_by" v-html="item.remarks_by_me"></span><br>
-                                            <small v-html="dNow(item.created_at)"></small>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar bg-light-danger mr-1" v-if="item.created_by">
+                                                <div class="avatar-content" v-html="avatarText(item.created_by.name)" v-tooltip="item.created_by.name"></div>
+                                            </div>
+                                            <div>
+                                                <div class="remarks_text_by_me">
+                                                    <p class="p-0 m-0 mb-25" v-html="item.remarks_by_me"></p>
+                                                </div>
+                                                <small v-html="dNow(item.created_at, 'MMMM Do YYYY, h:mm:ss a')"></small>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -188,14 +194,14 @@ export default{
     padding: 10px 10px 10px 10px;
     border-radius: 20px 15px 15px 0px;
 }
-.remarks_text_by {
+.remarks_text_by_me {
     /* background: #197CF3; */
     background: rgb(4, 126, 175);
     color: #FFF;
     padding: 10px 10px 10px 10px;
     border-radius: 15px 20px 0px 15px;
     /* width: 270px; */
-    display: inline-block;
-    text-align: right;
+    /* display: inline-block; */
+    /* text-align: right; */
 }
 </style>

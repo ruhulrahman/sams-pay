@@ -1,12 +1,32 @@
 <template>
 <section class="add-new-agency">
     <main-layout>
-        
         <div class="row">
-            <div class="col-md-12 text-right">
+            <div class="col-md-6 col-6 mb-2">
+                <div class="row breadcrumbs-top">
+                    <div class="col-12">
+                        <!-- <h5 class="content-header-title float-left mb-0">Manage Agent</h5> -->
+                        <h5 class="content-header-title float-left mt-50">Add Agent</h5>
+                        <div class="breadcrumb-wrapper">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item active"><router-link to="/agency-list">Manage Agent</router-link></li>
+                                <li class="breadcrumb-item active">Add Agent</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-6 text-right">
                 <router-link to="/agency-list" class="btn btn-outline-primary mb-2">Go Back</router-link>
             </div>
         </div>
+
+        <!-- <div class="row">
+            <div class="col-md-12 text-right">
+                <router-link to="/agency-list" class="btn btn-outline-primary mb-2">Go Back</router-link>
+            </div>
+        </div> -->
 
         <div class="card">
             <div class="card-header d-block">

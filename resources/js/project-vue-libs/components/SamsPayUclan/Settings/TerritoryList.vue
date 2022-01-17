@@ -6,10 +6,12 @@
         <div class="content-header-left col-md-9 col-12 mb-2">
             <div class="row breadcrumbs-top">
                 <div class="col-12">
-                    <h2 class="content-header-title float-left mb-0">Settings</h2>
+                    <!-- <h2 class="content-header-title float-left mb-0">Settings</h2> -->
+                    <h5 class="content-header-title float-left mt-50">Manage Territory</h5>
                     <div class="breadcrumb-wrapper">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                            <li class="breadcrumb-item">Settings</li>
                             <li class="breadcrumb-item active">Territory List</li>
                         </ol>
                     </div>
@@ -21,7 +23,8 @@
     <div class="card wait_me_territory_card">
         <div class="content-header row p-1">
             <div class="col">
-                <h3 class="mt-0">Territory List</h3>                    
+                <h3 class="mt-0">Territory List</h3>
+                <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + listData.length"></small>
             </div>
             <div class="col text-right">
                 <button class="btn btn-primary waves-effect waves-float waves-light mr-1" v-on:click="toggle_territory_form()">
@@ -62,11 +65,11 @@
 
                                 <div class="b-avatar-group">
                                     <div class="b-avatar-group-inner" style="padding-left: calc(5.1px); padding-right: calc(5.1px);">
-                                        <span v-for="map in item.maps" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 34px; height: 34px; margin-right: 10px; margin-bottom: 10px">
+                                        <span v-for="map in item.maps.slice(0, 5)" :key="map.id" v-tooltip="map.country.name"  class="b-avatar pull-up badge-secondary rounded-circle" style="margin-left: calc(-5.1px); margin-right: calc(-5.1px); width: 30px; height: 30px; margin-right: 10px; margin-bottom: 10px">
                                             <span class="b-avatar-img"><img :src="map.country.flag_url" alt="avatar"></span>
                                         </span>
                                         
-                                        <!-- <h6 class="align-self-center cursor-pointer ml-1 mb-0"> +42 </h6> -->
+                                        <h6 v-if="item.maps.length > 5" class="align-self-center cursor-pointer zoom" @click="showRecruitmentTerritoryListModal(item)"> +{{ (item.maps.length - 5) }} </h6>
                                     </div>
                                 </div>
                             </td>
@@ -96,6 +99,31 @@
             </div>
         </div>
     </div>
+
+    <b-modal ref="recruitment_territory_list_modal" :size="territoryModalTableSize" class="text-center">
+        <template #modal-title>
+            <span class="text-uclan">Territory Countries</span>
+        </template>
+
+        <table class="table table-bordered table-sm">
+            <tr>
+                <th :colspan="territoryModalTableThColSpan" class="text-center">Countries</th>
+            </tr>
+                <tr v-for="(chunk, index) in territoryModalList" :key="index">
+                    <td v-for="(chunkRow, chunkIndex) in chunk" :key="chunkIndex" class="align-items-center">
+                        <span class="b-avatar pull-up badge-secondary rounded-circle mr-1" style="width: 30px; height: 30px;">
+                            <span class="b-avatar-img"><img :src="chunkRow.country.flag_url" alt="avatar"></span>
+                        </span>
+                        <span v-html="chunkRow.country.name"></span>
+                    </td>
+                </tr>
+        </table>
+
+        <template #modal-footer>
+            <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
+        </template>
+    </b-modal>
+
 
     <sidebar-form
         :show_sidebar="flag.show_sidebar_form"
@@ -156,6 +184,7 @@
 <script>
 import MainLayout from '../MainLayout.vue';
 import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons';
+import { BModal } from 'bootstrap-vue';
 import SidebarForm from '../../SidebarForm.vue';
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect'
@@ -168,7 +197,8 @@ export default {
         Treeselect,
         EditIcon,
         Trash2Icon,
-        XIcon
+        XIcon,
+        BModal
     },
     data: ()=>{
         return {
@@ -191,9 +221,28 @@ export default {
             regionList: [],
             countryList: [],
             usersList: [],
+            territoryModalList: [],
+            territoryModalTableSize: 'md',
+            territoryModalTableThColSpan: '',
         };
     },
     methods:{
+        showRecruitmentTerritoryListModal: function (item) {
+            if (item.maps.length > 10 && item.maps.length <= 28) {
+                this.territoryModalList = this.chunk(item.maps, 2)
+                this.territoryModalTableSize = 'md'
+                this.territoryModalTableThColSpan = 2
+            } else if (item.maps.length > 28) {
+                this.territoryModalList = this.chunk(item.maps, 3)
+                this.territoryModalTableSize = 'lg'
+                this.territoryModalTableThColSpan = 3
+            } else {
+                this.territoryModalList = this.chunk(item.maps, 1)
+                this.territoryModalTableSize = 'sm'
+                this.territoryModalTableThColSpan = ''
+            }
+            this.$refs.recruitment_territory_list_modal.show()
+        },
         getListData: async function(){
 
             var ref=this;

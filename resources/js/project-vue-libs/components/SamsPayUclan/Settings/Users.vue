@@ -6,10 +6,12 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Settings</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Settings</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Settings</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+									<li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+									<li class="breadcrumb-item">Settings</li>
                                 <li class="breadcrumb-item active">Users</li>
                             </ol>
                         </div>
@@ -23,6 +25,7 @@
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3>Users</h3>
+                        <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + listData.length"></small>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">

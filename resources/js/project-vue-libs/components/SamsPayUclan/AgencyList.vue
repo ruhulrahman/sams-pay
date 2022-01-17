@@ -5,7 +5,8 @@
             <div class="content-header-left col-md-6 col-6 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Manage Agent</h2>
+                        <!-- <h5 class="content-header-title float-left mb-0">Manage Agent</h5> -->
+                        <h5 class="content-header-title float-left mt-50">Manage Agent</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
@@ -16,6 +17,7 @@
                 </div>
             </div>
             <div class="col-md-6 col-6 text-right">
+                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
                 <router-link v-if="permission_check('agent_add')" class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
                     <i data-feather="plus-square"></i>
                     Add New Agent
@@ -23,7 +25,7 @@
             </div>
         </div>
 
-        <div class="card bg-light-gray">
+        <div class="card bg-light-gray" v-show="flag.show_filter">
             <div class="card-body">
                 <div class="row">
                     <div class="col">
@@ -105,205 +107,10 @@
                                 Excel
                             </b-dropdown-item>
                         </b-dropdown> -->
-                        <a :href="download_url" download><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
+                        <a :href="download_url" download v-tooltip="'Download Agency list'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
+                        <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i> -->
+                        <i class="fa fa-envelope-o custom-class text-secondary cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation()" v-tooltip="'Send Invitation email to all pending agents'"></i>
                     </div>
-                </div>
-            </div>
-            <!-- Agent Company Info Edit -->
-            <div class="row" v-if="this.editItem">
-                <div class="col-md-6"></div>
-                <div class="col-md-6">
-                    <sidebar-form 
-                        :show_sidebar="flag.show_modal_form"
-                        v-on:toggle-sidebar="toggle_modal_form()"
-                        title="Edit Student"
-                        >
-                        <div class="mb-1">
-                            <h4 class="">
-                                <span class="align-middle">Edit {{ editItem.name }}</span>
-                            </h4>
-                        </div>
-                        <div class="flex-grow-1 wait_me_edit_form">
-                            <div class="row bg-white box-shadow p-1 mb-3">
-                                <h5 class="text-center">Business Info</h5>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="edit_name"><b>Business Name</b> <span class="text-danger">*</span></label>
-                                        <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="edit_email"><b>Business Email</b> <span class="text-danger">*</span></label>
-                                        <input type="email" disabled v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="country_id"><b>Headquater</b> <span class="text-danger">*</span></label>
-                                        <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row bg-white box-shadow p-1 mb-3">
-                                <h5 class="text-center">Key Contact Person</h5>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="edit_contact_person"><b>Name</b> <span class="text-danger">*</span></label>
-                                        <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="edit_contact_email"><b>Email</b> <span class="text-danger">*</span></label>
-                                        <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="edit_contact_number"><b>Phone</b> <span class="text-danger">*</span></label>
-                                        <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
-                                    </div>
-                                </div>
-                                <!-- <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="edit_end_date">Date of Birth</label>
-                                            <flat-pickr
-                                                id="edit_end_date"
-                                                v-model="editItem.dob"
-                                                :config="configs.flatpickr"
-                                                class="form-control"
-                                                placeholder="Select end date"/>
-                                    </div>
-                                </div> -->
-                                <!-- <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="region_id">Region</label>
-                                        <treeselect v-model="editItem.region_id" :options="regionList" placeholder="Select region" id="region_id" autocomplete="off"/>
-                                    </div>
-                                </div> -->
-                            </div>
-                            <div class="row bg-white box-shadow p-1">
-                                <h4 class="text-center">Other Info</h4>
-                                <div class="col-12 form-group">
-                                    <label for="accoun_tmanager_id"><b>Account Manager</b></label>
-                                    <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="territory_id"><b>Primary Terrritory For Commission</b></label>
-                                        <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
-                                    </div>
-                                </div>
-                                <div class="col-12 form-group">
-                                    <b-form-group label="Recruitment Territory" class="font-weight-bold">
-                                        <b-form-radio-group
-                                            v-model="editItem.recruitment_market_type"
-                                            :options="recruitmentMarketTypeList"
-                                            class="demo-inline-spacing"
-                                            >
-                                        </b-form-radio-group>
-                                    </b-form-group>
-                                </div>
-
-                                <div class="col-12" v-if="editItem.recruitment_market_type == 2">
-                                    <div class="form-group">
-                                        <label for="territory_ids"><b>Select Region</b></label>
-                                        <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Region" id="territory_ids" autocomplete="off"/>
-                                    </div>
-                                </div>
-
-                                <div class="col-12" v-if="editItem.recruitment_market_type == 1">
-                                    <div class="form-group">
-                                        <label for="country_ids"><b>Select Country</b></label>
-                                        <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
-                                    </div>
-                                </div>
-
-                                <div class="col-12 form-group" v-if="editItem.recruitment_market_type">
-                                    <b-form-checkbox
-                                        id="domicile"
-                                        class="font-weight-bold"
-                                        v-model="editItem.domicile"
-                                        name="domicile"
-                                        >
-                                        UK Domicile
-                                        </b-form-checkbox>
-                                </div>
-
-                                <div class="col-12 mt-1">
-                                    <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
-                                </div>
-                            </div>
-                        </div>
-                    </sidebar-form>
-                </div>
-            </div>
-        
-            <!-- Agent Agreement Info Edit -->
-            <div class="row" v-if="this.editItem">
-                <!-- <div class="col-md-6"></div> -->
-                <div class="col-md-6">
-                    <sidebar-form 
-                        :show_sidebar="flag.show_agreement_modal_form"
-                        v-on:toggle-sidebar="toggle_modal_agreement()"
-                        title="Edit Student"
-                        >
-                        <div class="mb-1">
-                            <h5 class="">
-                                <span class="align-middle">Edit Agent Agreement</span>
-                            </h5>
-                        </div>
-                        <div class="flex-grow-1 wait_me_edit_form" >
-                            <div class="row">
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="agreement_expiry">Agreement Expire Date</label>
-                                        <flat-pickr
-                                            id="agreement_expiry"
-                                            v-model="editItem.agreement_expiry"
-                                            :config="configs.flatpickr"
-                                            class="form-control"
-                                            placeholder="Select date"/>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-group">
-                                        <label for="agreement_renewable">Agreement Renewable</label>
-                                            <b-form-radio-group
-                                            id="agreement_renewable"
-                                            v-model="editItem.agreement_renewable"
-                                            :options="agreementRenewableOption"
-                                        ></b-form-radio-group>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button type="button" class="btn btn-success mr-1" @click.prevent="updateAgentAgreementData()">Update</button>
-                                    <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
-                                </div>
-                            </div>
-                            <div class="row mt-2">
-                                <div class="col-md-12">
-                                    <h5><span class="align-middle">Agreement History</span></h5>
-                                    <ul class="timeline agent_agreement_history mt-2">
-                                        <li class="timeline-item" v-for="(logItem, logIndex) in agentAgreementHisotryList" :key="logIndex">
-                                            <span class="timeline-point timeline-point-indicator"></span>
-                                            <div class="timeline-event">
-                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
-                                                    <h6>Agreement Expiry</h6>
-                                                    <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
-                                                </div>
-                                                <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
-                                                <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
-                                                <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
-                                                <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </sidebar-form>
                 </div>
             </div>
 
@@ -316,9 +123,9 @@
                                 <!-- <th class="px-1" width="10%">Banner code</th> -->
                                 <th class="px-1" width="22%">Business Name</th>
                                 <th class="px-1" width="20%">Key Contact</th>
-                                <th class="px-1" width="10%">Commission Territory</th>
-                                <th class="px-1" width="12%">Recruitment Territory</th>
-                                <th width="12%" class="px-1 text-center">Agreement Expiry</th>
+                                <th class="px-1" width="10%"><span v-tooltip="'Commission Territory'">Com. Terri</span></th>
+                                <th class="px-1" width="12%"><span v-tooltip="'Recruitment Territory'">Recruit. Terri</span></th>
+                                <th width="12%" class="px-1 text-center"><span v-tooltip="'Agreement Expiry'">Expiry</span></th>
                                 <!-- <th>Registered</th>
                                 <th>Requested</th> -->
                                 <th class="px-1" width="14%">Status</th>
@@ -330,8 +137,8 @@
                                 </th> -->
                                 <th class="px-1 text-right" width="8%">
                                     <span>Actions</span>
-                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i>
-                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i>
+                                    <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="!send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i> -->
                                 </th>
                             </tr>
                         </thead>
@@ -522,7 +329,208 @@
                 </div>
             </div>
         </div>
-                                    
+
+
+
+            <!-- Agent Company Info Edit -->
+            <div class="row" v-if="this.editItem">
+                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <sidebar-form 
+                        :show_sidebar="flag.show_modal_form"
+                        v-on:toggle-sidebar="toggle_modal_form()"
+                        title="Edit Student"
+                        >
+                        <div class="mb-1">
+                            <h4 class="">
+                                <span class="align-middle">Edit {{ editItem.name }}</span>
+                            </h4>
+                        </div>
+                        <div class="flex-grow-1 wait_me_edit_form">
+                            <div class="row bg-white box-shadow p-1 mb-2">
+                                <h5 class="text-center">Business Info</h5>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_name"><b>Business Name</b> <span class="text-danger">*</span></label>
+                                        <input type="text" v-model="editItem.name" class="form-control" id="edit_name" placeholder="Enter Business Name">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_email"><b>Business Email</b> <span class="text-danger">*</span></label>
+                                        <input type="email" disabled v-model="editItem.email" class="form-control" id="edit_email" placeholder="Enter Email">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="country_id"><b>Headquater</b> <span class="text-danger">*</span></label>
+                                        <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row bg-white box-shadow p-1 mb-2">
+                                <h5 class="text-center">Key Contact Person</h5>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_contact_person"><b>Name</b> <span class="text-danger">*</span></label>
+                                        <input type="text" v-model="editItem.contact_person" class="form-control" id="edit_contact_person" placeholder="Enter Key Contact Person">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_contact_email"><b>Email</b> <span class="text-danger">*</span></label>
+                                        <input type="text" v-model="editItem.contact_email" class="form-control" id="edit_contact_email" placeholder="Enter Key Contact Email">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_contact_number"><b>Phone</b> <span class="text-danger">*</span></label>
+                                        <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
+                                    </div>
+                                </div>
+                                <!-- <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_end_date">Date of Birth</label>
+                                            <flat-pickr
+                                                id="edit_end_date"
+                                                v-model="editItem.dob"
+                                                :config="configs.flatpickr"
+                                                class="form-control"
+                                                placeholder="Select end date"/>
+                                    </div>
+                                </div> -->
+                                <!-- <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="region_id">Region</label>
+                                        <treeselect v-model="editItem.region_id" :options="regionList" placeholder="Select region" id="region_id" autocomplete="off"/>
+                                    </div>
+                                </div> -->
+                            </div>
+                            <div class="row bg-white box-shadow p-1">
+                                <h4 class="text-center">Other Info</h4>
+                                <div class="col-12 form-group">
+                                    <label for="accoun_tmanager_id"><b>Account Manager</b></label>
+                                    <treeselect v-model="editItem.account_manager_id" :options="treeselect_uni_users" placeholder="Select account manager" autocomplete="off" id="accoun_tmanager_id"/>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="territory_id"><b>Primary Terrritory For Commission</b></label>
+                                        <treeselect v-model="editItem.territory_id" :options="territoryList" placeholder="Select territory" id="territory_id" autocomplete="off"/>
+                                    </div>
+                                </div>
+                                <div class="col-12 form-group">
+                                    <b-form-group label="Recruitment Territory" class="font-weight-bold">
+                                        <b-form-radio-group
+                                            v-model="editItem.recruitment_market_type"
+                                            :options="recruitmentMarketTypeList"
+                                            class="demo-inline-spacing"
+                                            >
+                                        </b-form-radio-group>
+                                    </b-form-group>
+                                </div>
+
+                                <div class="col-12" v-if="editItem.recruitment_market_type == 2">
+                                    <div class="form-group">
+                                        <label for="territory_ids"><b>Select Region</b></label>
+                                        <treeselect multiple v-model="editItem.recruitment_market_territory_ids" :options="territoryList" placeholder="Select Region" id="territory_ids" autocomplete="off"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-12" v-if="editItem.recruitment_market_type == 1">
+                                    <div class="form-group">
+                                        <label for="country_ids"><b>Select Country</b></label>
+                                        <treeselect multiple v-model="editItem.recruitment_market_country_ids" :options="countryList" placeholder="Select Country" id="country_ids" autocomplete="off"/>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 form-group" v-if="editItem.recruitment_market_type">
+                                    <b-form-checkbox
+                                        id="domicile"
+                                        class="font-weight-bold"
+                                        v-model="editItem.domicile"
+                                        name="domicile"
+                                        >
+                                        UK Domicile
+                                        </b-form-checkbox>
+                                </div>
+
+                                <div class="col-12 mt-1">
+                                    <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
+                                </div>
+                            </div>
+                        </div>
+                    </sidebar-form>
+                </div>
+            </div>
+        
+            <!-- Agent Agreement Info Edit -->
+            <div class="row" v-if="this.editItem">
+                <!-- <div class="col-md-6"></div> -->
+                <div class="col-md-6">
+                    <sidebar-form 
+                        :show_sidebar="flag.show_agreement_modal_form"
+                        v-on:toggle-sidebar="toggle_modal_agreement()"
+                        title="Edit Student"
+                        >
+                        <div class="mb-1">
+                            <h5 class="">
+                                <span class="align-middle">Edit Agent Agreement</span>
+                            </h5>
+                        </div>
+                        <div class="flex-grow-1 wait_me_edit_form" >
+                            <div class="row bg-white box-shadow p-1 mb-2">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="agreement_expiry">Agreement Expire Date</label>
+                                        <flat-pickr
+                                            id="agreement_expiry"
+                                            v-model="editItem.agreement_expiry"
+                                            :config="configs.flatpickr"
+                                            class="form-control"
+                                            placeholder="Select date"/>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="agreement_renewable">Agreement Renewable</label>
+                                            <b-form-radio-group
+                                            id="agreement_renewable"
+                                            v-model="editItem.agreement_renewable"
+                                            :options="agreementRenewableOption"
+                                        ></b-form-radio-group>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-success mr-1" @click.prevent="updateAgentAgreementData()">Update</button>
+                                    <!-- <button type="button" @click="update_reset()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
+                                </div>
+                            </div>
+                            <div class="row mt-2 bg-white box-shadow p-1" v-if="agentAgreementHisotryList && agentAgreementHisotryList.length">
+                                <div class="col-md-12">
+                                    <h5><span class="align-middle">Agreement History</span></h5>
+                                    <ul class="timeline agent_agreement_history mt-2">
+                                        <li class="timeline-item" v-for="(logItem, logIndex) in agentAgreementHisotryList" :key="logIndex">
+                                            <span class="timeline-point timeline-point-indicator"></span>
+                                            <div class="timeline-event">
+                                                <div class="d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1">
+                                                    <h6>Agreement Expiry</h6>
+                                                    <span class="timeline-event-time" v-html="dNow(logItem.created_at)"></span>
+                                                </div>
+                                                <p  v-html="'Date : ' + dDate(logItem.expiry_date)"></p>
+                                                <p>Created by <b v-if="logItem.user" v-html="logItem.user.name"></b></p>
+                                                <p>University <b v-if="logItem.university" v-html="logItem.university.name"></b></p>
+                                                <p>Agent <b v-if="logItem.agent" v-html="logItem.agent.name"></b></p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </sidebar-form>
+                </div>
+            </div>
+
+
         <!-- <b-modal ref="recruitment_territory_list_modal" class="text-center">
             <template #modal-title>
                 <span class="text-uclan">Recruitment Territory Countries</span>
@@ -706,6 +714,7 @@ export default{
                 show_modal_form:false,
                 show_agreement_modal_form:false,
                 show_modal_activity_log:false,
+                show_filter: false,
             },
             form:{
                 send_invitation:{
@@ -770,6 +779,9 @@ export default{
                 this.recruitmentMarketsModalTableThColSpan = ''
             }
             this.$refs.recruitment_territory_list_modal.show()
+        },
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
         },
         send_email_action_button_show: function () {
             this.send_email_action_checkbox = !this.send_email_action_checkbox
@@ -1102,7 +1114,8 @@ export default{
         getAgentAgreementHistoryData: async function (item) {
             var ref=this;
             var jq=ref.jq();
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'), item);
+            const params = { id: item.id }
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'), params);
             this.agentAgreementHisotryList = res.data.list
         },
         invitation_confirmation: function(){

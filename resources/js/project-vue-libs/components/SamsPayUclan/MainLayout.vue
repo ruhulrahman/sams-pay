@@ -492,7 +492,7 @@ export default{
                             // },
                             {
                                 id:'intake',
-                                label:'Intake',
+                                label:'Manage Intake',
                                 icon:'linkedin',
                                 url:'/settings/intake',
                                 permission: 'intake',
@@ -532,7 +532,7 @@ export default{
                             // },
                             {
                                 id:'territory_list',
-                                label:'Territory List',
+                                label:'Manage Territory',
                                 icon:'map-pin',
                                 url:'/settings/territory-list',
                                 permission: 'territory_list',

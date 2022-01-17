@@ -6,13 +6,15 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Gateway</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Gateway</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Gateway</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item active"><router-link to="/gateway/all-application">All Lists</router-link></li>
                                 
-                                <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.intake_id}`">{{ agentStudentListItem.list_code }}</router-link></li>
+                                <!-- <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.intake_id}`">{{ agentStudentListItem.list_code }}</router-link></li> -->
+                                <li class="breadcrumb-item active"><router-link :to="`/gateway/intake-wise-agent-list/${$route.params.intake_id}`">{{ agentStudentListItem.intake ? agentStudentListItem.intake.name : '' }}</router-link></li>
                                 <li class="breadcrumb-item active">Student List</li>
                             </ol>
                         </div>

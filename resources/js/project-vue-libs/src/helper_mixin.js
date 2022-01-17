@@ -3,6 +3,7 @@ import Noty from 'noty';
 
 import waitMe from './waitMe.min.js';
 import moment from 'moment';
+// import moment from 'moment-timezone'
 import Hashids from 'hashids'
 
 waitMe($);
