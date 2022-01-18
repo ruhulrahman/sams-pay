@@ -115,7 +115,14 @@
                                 Excel                                            
                             </b-dropdown-item>
                         </b-dropdown> -->
-                        <a :href="download_url" download v-tooltip="'Download Agent Lists by Intake'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
+                            <a :href="info.download_url" download v-tooltip="'Download Agent Lists by Intake'" class="mr-1">
+                                <i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i>
+                            </a>
+                            
+                            <i class="fa fa-paper-plane text-success cursor-pointer font-size-20" v-if="total_cl_status != 0" v-on:click="submit_confirm_list_to_agents()" v-tooltip="'Send All Confirmed Lists to Agents'"></i>
+                            <!-- <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
+                                <span v-tooltip="'Send All Confirmed Lists to Agents'"><i data-feather="send"></i></span>
+                            </button> -->
                     </div>
                 </div>
             </div>
@@ -153,13 +160,13 @@
                     </div>
                 </div> -->
 
-                <div class="form-row px-2 mb-2" v-if="!submit_cl_to_agent_checkbox">
+                <!-- <div class="form-row px-2 mb-2" v-if="!submit_cl_to_agent_checkbox">
                     <div class="col text-right">
                         <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
                             <span><i data-feather="send"></i> Send All Confirmed Lists to Agents</span>
                         </button>
                     </div>
-                </div>
+                </div> -->
     
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -180,8 +187,8 @@
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
                                 <th class="text-center">
                                     Actions
-                                    <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
-                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
+                                    <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i> -->
                                 </th>
                                 <!-- <th>Accepted</th>
                                 <th>

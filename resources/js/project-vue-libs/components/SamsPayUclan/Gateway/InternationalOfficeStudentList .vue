@@ -680,22 +680,30 @@ export default{
     },
     methods:{
         showDomicile: function (item) {
+            const market_type = this.agentListInfo.agent_company.recruitment_market_type
+            const domicile = this.agentListInfo.agent_company.domicile
             // recruitment_market_type == 0 means Global
             // recruitment_market_type == 1 means country wise
-            if(this.agentListInfo.agent_company.recruitment_market_type == 1 && this.agentListInfo.agent_company.domicile == false) {
-                if (this.agentListInfo.agent_company.recruitment_markets && this.agentListInfo.agent_company.recruitment_markets.length) {
-                    const country = this.agentListInfo.agent_company.recruitment_markets.find(recMarket => recMarket.country_id == item.country_id)
-                    if (country == undefined) {
-                        return true
+            // recruitment_market_type == 2 means territory wise
+            console.log('market_type', market_type)
+                if((market_type == 1 || market_type == 2) && domicile == false) {
+                    if (this.agentListInfo.agent_company.recruitment_markets && this.agentListInfo.agent_company.recruitment_markets.length) {
+                        const country = this.agentListInfo.agent_company.recruitment_markets.find(recMarket => recMarket.country_id == item.country_id)
+                        if (country == undefined) {
+                            return true
+                        } else {
+                            return false
+                        }
                     } else {
-                        return false
+                        return true
                     }
+                } else if(market_type == 0) {
+                    return false
                 } else {
                     return true
                 }
-            } else {
-                return false
-            }
+
+                // return true
         },
         gotoAgentProfilePage: function (item) {
             if(this.permission_check('agent_profile')) {
