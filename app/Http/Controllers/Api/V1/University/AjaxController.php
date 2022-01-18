@@ -1292,7 +1292,7 @@ class AjaxController extends Controller{
 
 			$list_code_info=model('AgentStudentList')::where(
 				'id', $req->list_id
-			)->first();
+			)->with('agent_company.recruitment_markets')->first();
 
 			if(empty($list_code_info)){
 				return res_msg('Send list id.', 403);
@@ -1398,6 +1398,14 @@ class AjaxController extends Controller{
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
+			$agent_company = $list_code_info->agent_company;
+			if ($agent_company) {
+				$recruitment_country_ids = $agent_company->recruitment_markets->pluck('country_id');
+			} else {
+				$recruitment_country_ids = collect([]);
+			}
+
+
 	        $result=[];
 
 			
@@ -1470,6 +1478,21 @@ class AjaxController extends Controller{
 					$student['dispute_status']=$row->dispute_status;
 					$student['domicile']=$row->domicile;
 					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+
+					info($recruitment_country_ids);
+
+					if ($agent_company->recruitment_market_type && in_array($agent_company->recruitment_market_type, [1,2]) && !$agent_company->domicile) {
+						if ($recruitment_country_ids->contains($row->country_id)) {
+							$student['recruitment_market_type'] = false;
+						} else {
+							$student['recruitment_market_type'] = true;
+						}
+					} else {
+						$student['recruitment_market_type'] = false;
+					}
+					
+					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+
 	            array_push($result, $student);
 
 	        }

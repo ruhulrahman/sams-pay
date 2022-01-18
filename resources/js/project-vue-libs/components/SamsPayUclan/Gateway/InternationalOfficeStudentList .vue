@@ -246,7 +246,8 @@
                     </thead>
                     <tbody v-if="agentStudentListData &&agentStudentListData.length > 0">
                         <template v-for="(item, index) in agentStudentListData">
-                            <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''">
+                            <!-- <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''"> -->
+                            <tr :key="index" :class="item.recruitment_market_type ? 'bg-light-orange' : ''">
 
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
@@ -261,7 +262,7 @@
                                         </div> -->
                                         <div @click="editData(item)" class="avatar-wrapper">
                                             <div class="avatar mr-1 position-relative" v-tooltip="item.country.name">
-                                            <i v-if="showDomicile(item)" v-tooltip="'Not in Recruitment Territory'" class="fa fa-exclamation-triangle text-warning position-absolute top-0 start-100 translate-middle domicile_icon"></i>
+                                            <i v-if="item.recruitment_market_type" v-tooltip="'Not in Recruitment Territory'" class="fa fa-exclamation-triangle text-warning position-absolute top-0 start-100 translate-middle domicile_icon"></i>
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
@@ -514,7 +515,7 @@
                                     <input type="text" v-model="commission_calculate" disabled class="form-control" id="commission" placeholder="Enter commission">
                                 </div>
                             </div>
-                            <div v-if="showDomicile(editItem)" class="col-12 form-group">
+                            <div v-if="editItem.recruitment_market_type" class="col-12 form-group">
                                 <b-form-checkbox
                                     id="domicile"
                                     v-model="editItem.domicile"
@@ -680,8 +681,8 @@ export default{
     },
     methods:{
         showDomicile: function (item) {
-            const market_type = this.agentListInfo.agent_company.recruitment_market_type
-            const domicile = this.agentListInfo.agent_company.domicile
+            const market_type = this.computed_market_type
+            const domicile = this.computed_domicile
             // recruitment_market_type == 0 means Global
             // recruitment_market_type == 1 means country wise
             // recruitment_market_type == 2 means territory wise
@@ -997,7 +998,7 @@ export default{
         goto_agent_wise_bulk_students: function () {
             this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
         },
-        getInternationListData: async function(){
+        getAgentInfoData: async function(){
 
             var ref=this;
             var jq=ref.jq();
@@ -1032,6 +1033,8 @@ export default{
                         if (this.agentListInfo.io_status) {
                             this.disabled = true
                         }
+                        
+                        this.getInternationListData()
                     } catch (err) {
                         ref.alert(ref.err_msg(err), 'error');
                     }
@@ -1047,6 +1050,11 @@ export default{
 
                 }
             }
+        },
+        getInternationListData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
 
             try {
                 // console.log('list_id', list_id)
@@ -1693,6 +1701,22 @@ export default{
                         label: item.name
                     }
                 })
+        },
+        computed_market_type: function () {
+            console.log('this.agentListInfo.agent_company', this.agentListInfo.agent_company)
+            if (this.agentListInfo.agent_company && this.agentListInfo.agent_company.recruitment_market_type) {
+                return this.agentListInfo.agent_company.recruitment_market_type
+            } else {
+                return null
+            }
+        },
+        computed_domicile: function () {
+            console.log('this.agentListInfo.agent_company', this.agentListInfo.agent_company)
+            if (this.agentListInfo.agent_company && this.agentListInfo.agent_company.domicile) {
+                return this.agentListInfo.agent_company.domicile
+            } else {
+                return null
+            }
         }
     },
     created: function(){
@@ -1701,7 +1725,7 @@ export default{
     },
     mounted: async function() {
         feather.replace();
-        this.getInternationListData()
+        this.getAgentInfoData()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {
