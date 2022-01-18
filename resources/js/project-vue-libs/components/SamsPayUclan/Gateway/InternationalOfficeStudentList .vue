@@ -680,32 +680,6 @@ export default{
         };
     },
     methods:{
-        showDomicile: function (item) {
-            const market_type = this.computed_market_type
-            const domicile = this.computed_domicile
-            // recruitment_market_type == 0 means Global
-            // recruitment_market_type == 1 means country wise
-            // recruitment_market_type == 2 means territory wise
-            console.log('market_type', market_type)
-                if((market_type == 1 || market_type == 2) && domicile == false) {
-                    if (this.agentListInfo.agent_company.recruitment_markets && this.agentListInfo.agent_company.recruitment_markets.length) {
-                        const country = this.agentListInfo.agent_company.recruitment_markets.find(recMarket => recMarket.country_id == item.country_id)
-                        if (country == undefined) {
-                            return true
-                        } else {
-                            return false
-                        }
-                    } else {
-                        return true
-                    }
-                } else if(market_type == 0) {
-                    return false
-                } else {
-                    return true
-                }
-
-                // return true
-        },
         gotoAgentProfilePage: function (item) {
             if(this.permission_check('agent_profile')) {
                 // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
@@ -1701,22 +1675,6 @@ export default{
                         label: item.name
                     }
                 })
-        },
-        computed_market_type: function () {
-            console.log('this.agentListInfo.agent_company', this.agentListInfo.agent_company)
-            if (this.agentListInfo.agent_company && this.agentListInfo.agent_company.recruitment_market_type) {
-                return this.agentListInfo.agent_company.recruitment_market_type
-            } else {
-                return null
-            }
-        },
-        computed_domicile: function () {
-            console.log('this.agentListInfo.agent_company', this.agentListInfo.agent_company)
-            if (this.agentListInfo.agent_company && this.agentListInfo.agent_company.domicile) {
-                return this.agentListInfo.agent_company.domicile
-            } else {
-                return null
-            }
         }
     },
     created: function(){
