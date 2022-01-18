@@ -679,7 +679,7 @@ export default{
                 }else{
 
                     try{
-                        var server_res=await jq.get(ref.url('api/v1/university/ajax/get_uni_intake_info'), {
+                        var server_res=await jq.get(ref.url('api/v1/uclan/ajax/get_uni_intake_info'), {
                             intake_id: intake_id
                         });
                         this.loading = false

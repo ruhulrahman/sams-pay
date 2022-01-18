@@ -168,14 +168,51 @@ class AjaxController extends Controller{
 
 	    $result=[];
 
+			if(has_permission($auth_user, 'only_territory')){
+
+				$territory_ids=model('Territory')::where([
+					'territory_manager_id'=>$auth_user->id
+				])->pluck('id');
+
+				$territory_country_ids=model('TerritoryMap')::whereIn(
+					'territory_id', $territory_ids
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('country_id');
+
+				$territory_related_agent_ids=$auth_uni->agent_companies()->whereIn('agent_companies.country_id', $territory_country_ids)->pluck('agent_companies.id')->toArray();
+
+			}else{
+				$territory_related_agent_ids=NULL;
+			}
+
 	    foreach($intakes as $row){
 
-				$related_agents = model('AgentStudentList')::where(['intake_id' => $row->id])->count();
+				if(is_array($territory_related_agent_ids)){
 
-				$related_students = model('AgentStudent')::where([
-					'intake_id' => $row->id,
-					'submission_status_id'=>$as_submitted_status->id
-				])->count();
+					$related_agents = model('AgentStudentList')::where([
+						'intake_id' =>$row->id
+					])->whereIn(
+						'agent_company_id', $territory_related_agent_ids
+					)->count();
+
+					$related_students = model('AgentStudent')::where([
+						'intake_id' => $row->id,
+						'submission_status_id'=>$as_submitted_status->id
+					])->whereIn(
+						'agent_company_id', $territory_related_agent_ids
+					)->count();
+
+				}else{
+
+					$related_agents = model('AgentStudentList')::where(['intake_id' => $row->id])->count();
+
+					$related_students = model('AgentStudent')::where([
+						'intake_id' => $row->id,
+						'submission_status_id'=>$as_submitted_status->id
+					])->count();
+
+				}
 
 				$bs_qb=model('BulkAgentStudent')::where([
 					'bulk_intake_id'=>$row->id
@@ -387,10 +424,28 @@ class AjaxController extends Controller{
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
 			}
 
-	        $total_row=(clone $qb)->count();
-	        $qbd=$qb->skip($skip)->take($per_page)->get();
+			if(has_permission($auth_user, 'only_territory')){
 
-	        $result=[];
+				$territory_ids=model('Territory')::where([
+					'territory_manager_id'=>$auth_user->id
+				])->pluck('id');
+
+				$territory_country_ids=model('TerritoryMap')::whereIn(
+					'territory_id', $territory_ids
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('country_id');
+
+				$territory_related_agent_ids=$auth_uni->agent_companies()->whereIn('agent_companies.country_id', $territory_country_ids)->pluck('agent_companies.id')->toArray();
+
+				$qb->whereIn('agent_company_id', $territory_related_agent_ids);
+
+			}
+
+			$total_row=(clone $qb)->count();
+			$qbd=$qb->skip($skip)->take($per_page)->get();
+
+			$result=[];
 
 			$as_submitted_status=get_status('as_submission_submitted');
 
@@ -510,6 +565,244 @@ class AjaxController extends Controller{
 					$current_page,
 					$result
 			);
+
+		}elseif($name == "get_agency_list"){
+
+			/*Pagination insilization code*/
+			$per_page=$default_per_page;
+			$current_page=1;
+
+			if(request()->query('page')) $current_page=(int) request()->query('page');
+
+			if($current_page > 1) $skip=$per_page*($current_page-1);
+			else $skip=0;
+			/*End of Pagination insilization code*/
+
+					$qb=$auth_uni->agent_companies()->with(
+				'country',
+				'supervisor.user',
+				'uni_status',
+				'account_manager.user',
+				'region',
+				'assigned_account_manager',
+				'territory',
+				'recruitment_markets.country',
+				'recruitment_markets.territory'
+			)->orderBy(
+							'id', 'DESC'
+					);
+
+			if($req->region_id){
+
+				$region_country_ids=model('RegionsCountry')::where([
+					'region_id'=>$req->region_id
+				])->pluck('country_id');
+
+				$qb->whereIn('country_id', $region_country_ids);
+
+			}
+
+			if($req->territory_id){
+				$qb->where('territory_id', $req->territory_id);
+			}
+
+			if($req->country_id){
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if($req->account_manager_id){
+				$qb->where('account_manager_id', $req->account_manager_id);
+			}
+
+			if($req->uni_status_id){
+				$qb->where('uni_status_id', $req->uni_status_id);
+			}
+
+			if($req->agent_code){
+				$qb->where('agent_code', $req->agent_code);
+			}
+
+			if($req->name){
+				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
+
+			if($req->contact_person){
+				$qb->where('contact_person', 'like', '%'.$req->contact_person.'%');
+			}
+
+			if($req->contact_email){
+				$qb->where('contact_email', $req->contact_email);
+			}
+
+			if ($req->signed_up_id == 1){
+				$qb->whereNotNull('signed_up_at');
+			}
+
+			if ($req->signed_up_id == 2){
+				$qb->whereNull('signed_up_at');
+			}
+
+			if ($req->status == 'new'){
+				$agent_status_pending = get_status('uni_agent_status_pending');
+				$qb->where('uni_status_id', $agent_status_pending->id);
+			}
+
+			if ($req->status == 'active'){
+				$status_active = get_status('uni_agent_status_approved');
+				$qb->where('uni_status_id', $status_active->id);
+			}
+
+			if ($req->status == 'inactive'){
+				$status_inactive = get_status('uni_agent_status_inactive');
+				$status_suspended = get_status('uni_agent_status_suspended');
+				$qb->whereIn('uni_status_id', [$status_inactive->id, $status_suspended->id]);
+			}
+
+			if(has_permission($auth_user, 'only_territory')){
+
+				$territory_ids=model('Territory')::where([
+					'territory_manager_id'=>$auth_user->id
+				])->pluck('id');
+
+				$territory_country_ids=model('TerritoryMap')::whereIn(
+					'territory_id', $territory_ids
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('country_id');
+
+				$qb->whereIn('country_id', $territory_country_ids);
+
+			}
+
+			$total_row=(clone $qb)->count();
+			$qbd=$qb->skip($skip)->take($per_page)->get();
+
+			$result=[];
+
+			foreach ($qbd as $row) {
+				$row->count_invitation = $row->email_invitaions()->where('university_id', $auth_uni->id)->count();
+				$row->last_invitation = $row->email_invitaions()->where('university_id', $auth_uni->id)->latest()->first();
+				$country_code=NULL;
+				$row->recruitment_market_country_ids = model('RecruitmentMarket')::where('agent_company_id', $row->id)->pluck('country_id');
+				$row->recruitment_market_territory_ids = model('RecruitmentMarket')::where('agent_company_id', $row->id)->distinct()->pluck('territory_id');
+
+				if(cn($row, 'country.iso_3166_2', NULL)){
+					$country_code=$row->country->iso_3166_2;
+				}
+
+				$row->flag_url=flag_url($country_code);
+				$row->signed_up=$row->email_invitaions()->where('status', 'signed_up')->exists();
+
+			}
+
+			return laravel_paginate_array(
+				$total_row,
+				$per_page,
+				$current_page,
+				$qbd->toArray()
+			);
+
+		}elseif($name=="get_agency_list_count") {
+
+			$status_inactive = get_status('uni_agent_status_inactive');
+			$status_suspended = get_status('uni_agent_status_suspended');
+			$status_active = get_status('uni_agent_status_approved');
+
+			$qb=$auth_uni->agent_companies();
+
+			if(has_permission($auth_user, 'only_territory')){
+
+				$territory_ids=model('Territory')::where([
+					'territory_manager_id'=>$auth_user->id
+				])->pluck('id');
+
+				$territory_country_ids=model('TerritoryMap')::whereIn(
+					'territory_id', $territory_ids
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('country_id');
+
+				$qb->whereIn('country_id', $territory_country_ids);
+
+			}
+			
+	    $total_row = (clone $qb)->count();
+
+			$signed_up_count = (clone $qb)
+										->whereNotNull('signed_up_at')
+										->where('uni_status_id', $status_active->id)
+										->count();
+
+			$inactive_count = (clone $qb)->whereIn(
+				'uni_status_id', [$status_inactive->id, $status_suspended->id]
+			)->count();
+
+			$agent_status_pending=get_status('uni_agent_status_pending');
+
+			$newly_signed_up_count = (clone $qb)->where([
+				'uni_status_id'=>$agent_status_pending->id
+			])->count();
+
+	    return res_msg('Agency list count', 200, [
+				'list_count' => $total_row,
+				'signed_up_count' => $signed_up_count,
+				'inactive_count' => $inactive_count,
+				'newly_signed_up_count' => $newly_signed_up_count,
+			]);
+
+		} else if($name=="get_uni_intake_info"){
+
+			$intake=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id,
+				'id'=>$req->intake_id
+			])->first();
+
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			if(has_permission($auth_user, 'only_territory')){
+
+				$territory_ids=model('Territory')::where([
+					'territory_manager_id'=>$auth_user->id
+				])->pluck('id');
+
+				$territory_country_ids=model('TerritoryMap')::whereIn(
+					'territory_id', $territory_ids
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('country_id');
+
+				$territory_related_agent_ids=$auth_uni->agent_companies()->whereIn('agent_companies.country_id', $territory_country_ids)->pluck('agent_companies.id')->toArray();
+
+				$total_agents = model('AgentStudentList')::where([
+					'intake_id' => $intake->id
+				])->whereIn(
+					'agent_company_id', $territory_related_agent_ids
+				)->count();
+
+				$total_students=$intake->students()->where(
+					'submission_status_id', $as_submitted_status->id
+				)->whereIn(
+					'agent_company_id', $territory_related_agent_ids
+				)->count();
+
+			}else{
+
+				$total_agents = model('AgentStudentList')::where([
+					'intake_id' => $intake->id
+				])->count();
+
+				$total_students=$intake->students()->where(
+					'submission_status_id', $as_submitted_status->id
+				)->count();
+
+			}	
+
+
+			return res_msg('Universities intake infromation', 200, [
+				'intake'=>$intake,
+				'total_agents'=>$total_agents,
+				'total_students'=>$total_students
+			]);
 
 		}
 
