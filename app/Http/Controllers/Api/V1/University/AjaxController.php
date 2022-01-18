@@ -1487,6 +1487,8 @@ class AjaxController extends Controller{
 						} else {
 							$student['recruitment_market_type'] = true;
 						}
+					} else if(is_null($agent_company->recruitment_market_type)) {
+						$student['recruitment_market_type'] = true;
 					} else {
 						$student['recruitment_market_type'] = false;
 					}
