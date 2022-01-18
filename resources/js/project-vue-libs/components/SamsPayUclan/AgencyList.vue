@@ -109,7 +109,7 @@
                         </b-dropdown> -->
                         <a :href="download_url" download v-tooltip="'Download to excel'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
                         <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i> -->
-                        <i class="fa fa-envelope-o custom-class text-secondary cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation()" v-tooltip="'Send Invitation email to all pending agents'"></i>
+                        <i class="fa fa-envelope-o custom-class text-uclan cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation()" v-tooltip="'Send Invitation email to all pending agents'"></i>
                     </div>
                 </div>
             </div>
@@ -278,21 +278,21 @@
                                         <i class="fa fa-envelope-o custom-class text-secondary" v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'"></i>
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
-                                    <b-dropdown size="sm" variant="link" class="text-dark ml-1" toggle-class="text-decoration-none" no-caret>
+                                    <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                                         <template #button-content>
                                             <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
                                         </template>
                                         <b-dropdown-item href="javascript:void(0)" v-if="permission_check('aggen_edit')" @click="editData(item)">
-                                            <i v-tooltip="'Edit Agent Details'" class="fa fa-pencil ml-1 mr-50"></i> Edit
+                                            <i v-tooltip="'Edit Agent Details'" class="fa fa-pencil mr-50"></i> Edit
                                         </b-dropdown-item>
                                         <b-dropdown-item href="javascript:void(0)" v-if="permission_check('agent_delete')" @click="deleteData(item)">
-                                            <i v-tooltip="'Delete Agent'" class="fa fa-trash-o text-danger ml-1 mr-50"></i> Delete
+                                            <i v-tooltip="'Delete Agent'" class="fa fa-trash-o text-danger mr-50"></i> Delete
                                         </b-dropdown-item>
                                         <b-dropdown-item href="javascript:void(0)" v-if="permission_check('agent_profile')" @click="gotoAgentProfilePage(item)">
-                                            <i class="fa fa-eye text-primary ml-1 mr-50" v-tooltip="'Agent Profile'"></i> View
+                                            <i class="fa fa-eye text-primary mr-50" v-tooltip="'Agent Profile'"></i> View
                                         </b-dropdown-item>
                                         <b-dropdown-item href="javascript:void(0)" v-on:click="open_agent_activity_log(item)">
-                                            <i class="fa fa-clock-o cursor-pointer ml-1 mr-50" v-tooltip="'Activity Log'"></i> Activity Log
+                                            <i class="fa fa-clock-o cursor-pointer mr-50" v-tooltip="'Activity Log'"></i> Activity Log
                                         </b-dropdown-item>
                                     </b-dropdown>
                                     

@@ -327,6 +327,10 @@ export default {
     color: rgb(4, 126, 175) !important;
     font-weight: 500;
 }
+.text-uclan:hover {
+    color: rgb(13, 210, 245) !important;
+    font-weight: 800;
+}
 .text-uclan-b {
     color: rgb(4, 126, 175) !important;
     font-weight: 800;
@@ -413,5 +417,11 @@ export default {
 }
 .card {
     box-shadow: none !important;
+}
+.btn {
+      border-radius: 50px !important;
+}
+text-light-red-hover {
+  color: rgb(255, 71, 71) !important;
 }
 </style>

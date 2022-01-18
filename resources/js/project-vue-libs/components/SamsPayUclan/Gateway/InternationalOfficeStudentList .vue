@@ -1,5 +1,51 @@
 <template>
     <div>
+        
+        <div class="card bg-light-gray" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                     <div class="col-md-2">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3">
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <div class="col-md-12 d-flex content-header pt-2 pb-1">
             <div class="col-md-5 d-flex">
                 <div class="col-md-7">
@@ -100,7 +146,7 @@
             </div>
         </div>
 
-        <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+        <!-- <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
             <div class="col-md-2">
                 <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
             </div>
@@ -130,12 +176,11 @@
                         <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
                     </div>                            
                     <div class="col">
-                        <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
                         <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <!-- <div class="card" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id"> -->
         <div class="card">
@@ -336,12 +381,20 @@
                                     <input type="checkbox" v-model="selected" :value="item.id" number>
                                 </td> -->
                                 <td class="text-right px-1">
-                                    <i class="fa fa-comment-o hand  mr-1" v-if="permission_check('communications')" v-tooltip="'Communicate with the agent about the student'" v-on:click="open_list_req_with_student(item)"></i>
-                                    <!-- <list-icon v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity log'"></list-icon> -->
-                                    <i v-if="permission_check('student_edit')" class="fa fa-pencil hand  mr-1" v-tooltip="'Edit'" v-on:click="editData(item)"></i>
-                                    <i class="fa fa-clock-o" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity List for the Student'"></i>
-                                    <!-- <check-circle-icon size="2x" class="text-success ml-1" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon> -->
-                                     <!-- <i v-if="item.verified_at !== null" class="fa fa-check text-success ml-1" v-tooltip="'Verified'"></i> -->
+                                    <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
+                                        <template #button-content>
+                                            <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" v-on:click="open_list_req_with_student(item)">
+                                            <i class="fa fa-comment-o hand mr-50" v-tooltip="'Communicate with the agent about the student'" ></i> Communications
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('student_edit')" @click="editData(item)">
+                                            <i class="fa fa-pencil hand mr-50"></i> Edit
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-on:click="open_agent_student_activity_log(item)">
+                                            <i class="fa fa-clock-o mr-50" v-tooltip="'Activity List for the Student'"></i> Activity Log
+                                        </b-dropdown-item>
+                                    </b-dropdown>
                                 </td>
                                 <!-- <td>
                                     <check-circle-icon size="2x" class="text-success" v-if="item.verified_at !== null" v-tooltip="'Verified'"></check-circle-icon>

@@ -149,16 +149,9 @@
                   </td>
 
                   <td class="Auto-Verify">
-                    <div
-                      v-if="
-                        permission_check('auto_verification_import_n_verify')
-                      "
-                    >
+                    <div v-if="permission_check('auto_verification_import_n_verify')">
                       <span
-                        v-show="
-                          cn(item, 'verification_status.code', null) &&
-                          item.verification_status.code == 'upload_bulk_student'
-                        "
+                        v-show="cn(item, 'verification_status.code', null) && item.verification_status.code == 'upload_bulk_student'"
                         class="badge badge-light-info mr-1"
                         v-on:click="goto_bulk_import(item)"
                         v-tooltip="'Upload data for auto verification'"
@@ -176,10 +169,7 @@
                         v-on:click="verify_bulk_students(item)"
                         v-tooltip="'Click to verify bulk students'"
                       >
-                        <user-check-icon
-                          size="1.5x"
-                          class="custom-class"
-                        ></user-check-icon>
+                        <user-check-icon size="1.5x" class="custom-class"></user-check-icon>
                         Verify
                       </span>
 
@@ -221,14 +211,13 @@
                     </div>
 
                     <div v-show="row_vstatus_check(item, 'bulk_student_verified')">
+                      <span v-if="item.verified_at" class="badge badge-pill badge-light-success" v-tooltip="dDate(item.verified_at.created_at)">
+                        <i class="fa fa-check mr-25 text-success"></i>
+                        Verified
+                      </span>
                       <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
-                        <span
-                          v-if="item.verified_at"
-                          class="badge badge-pill badge-light-success"
-                          v-tooltip="dDate(item.verified_at.created_at)"
-                        >
-                          <i class="fa fa-check mr-25 text-success"></i>
-                          Verified
+                        <span v-if="item.verified_at" class="badge badge-pill badge-light-success ml-50" v-tooltip="'Bulk Verification List'">
+                          <i class="fa fa-list text-success"></i>
                         </span>
                       </router-link>
                       <div>
