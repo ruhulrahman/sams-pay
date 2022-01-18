@@ -51,7 +51,8 @@ $helpers=[
 	'tmp_aws_media',
 	'laravel_paginate_array',
 	'phone_with_code',
-	'get_commission'
+	'get_commission',
+	'has_permission'
 ];
 
 $helper_exists=FALSE;
@@ -900,6 +901,42 @@ else{
 		if($agent_stu) $uni_comm->setAgentStudent($agent_stu);
 		return $uni_comm->getCommission();
 
+	}
+
+	function has_permission(\App\Models\User $user, $permit){
+
+		$permit_disabled=config('permission.disable_role_permission');
+
+		if($permit_disabled) return TRUE;
+
+		$permit_exists=\DB::table('users')->join(
+			'user_roles', 'users.id', '=', 'user_roles.user_id'
+		)->join(
+			'role_permits', 'user_roles.id', '=', 'role_permits.role_id'
+		)->join(
+			'permits', 'role_permits.permit_id', '=', 'permits.id'
+		)->where([
+			'permits.permit_code'=>$permit,
+			'permits.active'=>1,
+			'users.id'=>$user->id
+		])->exists();
+
+		if(empty($permit_exists)){
+
+			$permit_exists=\DB::table('users')->join(
+				'user_permissions', 'users.id', '=', 'user_permissions.user_id'
+			)->join(
+				'permits', 'user_permissions.permission_id', '=', 'permits.id'
+			)->where([
+				'permits.permit_code'=>$permit,
+				'permits.active'=>1,
+				'users.id'=>$user->id
+			])->exists();
+
+		}
+
+		return $permit_exists;
+		
 	}
 
 }
