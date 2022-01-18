@@ -159,10 +159,13 @@ export default{
 </script>
 
 <style>
+.wait_agent_remarks {
+    height: 352px !important;
+}
 .agent_remarks_list {
     /* width: 100% !important; */
     height: 258px !important;
-    overflow-y: scroll !important;
+    overflow-y: auto;
     /* overflow-x: hidden; */
 }
 
