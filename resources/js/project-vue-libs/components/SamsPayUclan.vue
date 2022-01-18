@@ -421,7 +421,14 @@ export default {
 .btn {
       border-radius: 50px !important;
 }
-text-light-red-hover {
-  color: rgb(255, 71, 71) !important;
+
+.modal .modal-header {
+    background-color: #047eaf !important;
+}
+.modal-title {
+    color: #FFF !important;
+}
+.modal-title > span {
+    color: #FFF !important;
 }
 </style>
