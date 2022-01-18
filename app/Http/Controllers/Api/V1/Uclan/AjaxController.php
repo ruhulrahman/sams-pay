@@ -1340,6 +1340,7 @@ class AjaxController extends Controller{
 				'password' => bcrypt(uniqid()),
 				'user_type' => 'university',
 				'institute_id' => $auth_uni->id,
+				'active'=>0
 			]);
 
 			model('UserRole')::create([
@@ -1361,15 +1362,30 @@ class AjaxController extends Controller{
 
 			try{
 
-				$signup_token=(string) \Str::uuid();
+				do{
+
+					$signup_token=(string) \Str::uuid();
+					$token_exists=\DB::table('password_resets')->where([
+						'token'=>$signup_token
+					])->exists();
+
+				}while($token_exists);				
 
 				\DB::table('password_resets')->insert([
 					'email'=>$user->email,
-					'token'=>bcrypt($signup_token),
+					'token'=>$signup_token,
 					'created_at'=>now()->toDateTimeString()
 				]);
 
+				$mail_view=new \App\Mail\Uclan\UserSignUpToken($user, $signup_token);
 
+				$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, "User account signup");
+
+				$mail->setBody(
+					$mail_view->render()
+				)->setRecipient(
+					$user->email
+				)->send();
 
 			}catch(\Exception $ex) {
 				info($ex->getMessage());
@@ -1384,6 +1400,26 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('User created successfully!');
+
+		}elseif($name=="delete_user"){
+
+			$user=model('User')::find($req->id);
+
+			if(empty($user)){
+				return res_msg('Invalid user information.', 422);
+			}
+
+			$count_email=\DB::table('users')->where(
+				'email', 'like', "%{$user->email}%"
+			)->count();
+
+			$user->update([
+				'email'=>$user->email."_{$count_email}"
+			]);
+			
+			$user->delete();
+
+			return res_msg('Selected user information deleted successfully!.');
 
 		}
 

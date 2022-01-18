@@ -33,14 +33,14 @@
                                 <div class="add_region_form mt-2">
                                     <div class="form-group">
                                         <label class="form-label">Email <span class="text-danger">*</span></label>
-                                        <input readonly class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.agent.email"/>
+                                        <input readonly class="form-control" type="text" placeholder="Email Address" aria-describedby="login-email" autofocus="" tabindex="1" v-model="form.user.email"/>
                                     </div>
                                     <div class="form-group">
                                         <div class="d-flex justify-content-between">
                                             <label>Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.password" v-on:keyup="password_validation_check()"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.user.password" v-on:keyup="password_validation_check()"/>
                                         </div>
                                     </div>                                    
                                     <div class="form-group">
@@ -48,7 +48,7 @@
                                             <label>Confirm Password <span class="text-danger">*</span></label>
                                         </div>
                                         <div class="input-group input-group-merge form-password-toggle">
-                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.agent.confirm_password" v-on:keyup="password_validation_check()"/>
+                                            <input class="form-control form-control-merge" type="password" placeholder="Password" aria-describedby="login-password" tabindex="2" v-model="form.user.confirm_password" v-on:keyup="password_validation_check()"/>
                                         </div>
                                         <div class="mt-1">
                                             <span>
@@ -85,17 +85,14 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="custom-control custom-checkbox">
-                                            <input class="custom-control-input" v-model="form.agent.agree_check" id="register-privacy-policy" type="checkbox" tabindex="4" />
+                                            <input class="custom-control-input" v-model="form.user.agree_check" id="register-privacy-policy" type="checkbox" tabindex="4" />
                                             <label class="custom-control-label" for="register-privacy-policy">I agree to<a href="https://www.uclan.ac.uk/legal/privacy-notices" target="_blank">&nbsp;privacy policy & terms</a></label>
                                         </div>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row">
-                                            <!-- <div class="col-md-6"  style="padding-left: 0px;">
-                                                <button type="button" class="btn btn-outline-secondary btn-block" tabindex="5" v-on:click="reset_agent_form()">Reset</button>
-                                            </div> -->
                                             <div class="col-md-12 text-right">
-                                                <button type="button" class="btn btn-primary" tabindex="4" v-on:click="agent_signup()">Sign up</button>
+                                                <button type="button" class="btn btn-primary" tabindex="4" v-on:click="user_signup()">Sign up</button>
                                             </div>
                                         </div>
                                         
@@ -127,7 +124,7 @@ export default{
     data:()=>{
         return {
             form: {
-                agent: {
+                user: {
                     email: '',
                     password: '',
                     confirm_password: '',
@@ -145,92 +142,81 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try{
-                var res = await jq.post(ref.url('api/v1/agent/auth/password_validation_check'), ref.form.agent);
+                var res = await jq.post(ref.url('api/v1/uclan/auth/password_validation_check'), ref.form.user);
                 ref.errorMessages = res
                 // console.log('errorMessages', ref.errorMessages)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        agent_signup: async function () {
+        user_signup: async function () {
 
             var ref=this;
             var jq=ref.jq();
 
-            if (!ref.form.agent.agree_check) {
+            if (!ref.form.user.agree_check) {
                 // this.invalid_token = 'Please make sure have agreed to privacy policy & terms';
                 ref.alert('Please make sure have agreed to privacy policy & terms', 'warning');
             } else {
                 // this.invalid_token = '';
 
                 try{
+
                     ref.wait_me('.add_region_form');
-                    ref.form.agent.signup_token = this.$route.params.signup_token
-                    var res = await jq.post(ref.url('api/v1/agent/auth/signup'), ref.form.agent);
+                    ref.form.user.signup_token = this.$route.params.token;
+                    var res = await jq.post(ref.url('api/v1/uclan/auth/user-signup'), ref.form.user);
                     ref.alert(res.msg);
-                    ref.reset_agent_form();
-                    
-                    localStorage.setItem('agent_api_token', res.data.api_token);
-                    ref.$store.commit('setApiToken', res.data.api_token);
-                    ref.ajax_setup('agent_api_token');
+                    //ref.reset_user_form();
+                    ref.$router.push('/login');
 
-                    ref.$store.commit('siteInfo', {
-                        key: 'auth_user',
-                        val: res.data.user
-                    });
-
-                    ref.$store.commit('siteInfo', {
-                        key: 'agent_company',
-                        val: res.data.agent_company
-                    });
-
-                    ref.$router.push('/account-settings');
-                } catch (err) {
+                }catch(err){
                     ref.alert(ref.err_msg(err), 'error');
+                    ref.$router.push('/login');
                 }
-                finally {
+                finally{
                     ref.wait_me('.add_region_form', 'hide');
                 }
 
             }
         },
-        reset_agent_form: function(){
+        reset_user_form: function(){
             var ref=this;
-            ref.form.agent.email = '';
-            ref.form.agent.password = '';
-            ref.form.agent.confirm_password = '';
+            ref.form.user.email = '';
+            ref.form.user.password = '';
+            ref.form.user.confirm_password = '';
         },
         getDataByToken: async function(){
 
             var ref=this;
             var jq=ref.jq();
-            try {
-                ref.wait_me('.wait_me');
-                const params = Object.assign({}, { signup_token: this.$route.params.signup_token })
-                const res = await jq.get(ref.url('api/v1/agent/auth/get_agent_invitation_data_by_signup_token'), params);
-                //console.log('res', res)
-                ref.form.agent.email = res.data.agent_invit.agent_company.email;
-                var user_signed_up=res.data.user_signed_up;
 
-                if(user_signed_up){
-                    ref.alert('This email address already registered. Please login by using your registered password.', 'info', ()=>{
-                        ref.$router.push({name: 'Login'});
-                    });
+            try {
+
+                ref.wait_me('.wait_me');
+
+                var qstr = {
+                    signup_token: this.$route.params.token
                 }
 
+                const res = await jq.get(ref.url('api/v1/uclan/auth/signup_token_verification'), qstr);
+                console.log('res', res)
+                ref.form.user.email = res.data.email;
+
             }catch(err){
-                this.invalid_token=ref.err_msg(err, 'error');
+                ref.err_msg(err, 'error');
             }finally{
                 ref.wait_me('.wait_me', 'hide');
             }
+
         },
     },
     mounted: function(){
         var jq=this.jq();
         jq('body').addClass('blank-page');
-        //this.getDataByToken()
+        this.getDataByToken();
     },
     created () {
+        localStorage.removeItem('uni_api_token');
         this.setup_urls();
     },
 }

@@ -24,6 +24,18 @@ Route::post(
 	'auth/set_new_password', 'AuthController@set_new_password'
 )->name('auth.set_new_password');
 
+Route::get(
+	'auth/signup_token_verification', 'AuthController@signup_token_verification'
+)->name('auth.signup_token_verification');
+
+Route::post(
+	'auth/password_validation_check', 'AuthController@password_validation_check'
+)->name('auth.password_validation_check');
+
+Route::post(
+	'auth/user-signup', 'AuthController@user_signup'
+)->name('auth.user-signup');
+
 Route::group([
     'middleware'=>['auth:sanctum'],
 ], function(){

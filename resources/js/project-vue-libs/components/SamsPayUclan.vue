@@ -80,7 +80,7 @@ router.beforeEach((to, from, next)=>{
 
   var api_token=localStorage.getItem('uni_api_token');
 
-  if(to.name == 'UniversitySignup' || to.name == 'ForgotPassword' || to.name == 'ResetPassword') next();
+  if(to.name == 'UniversitySignup' || to.name == 'ForgotPassword' || to.name == 'UserSignUp' || to.name=='') next();
 
   else if(to.name!=='Login' && !api_token) next({ name: 'Login' });
   else if(to.name=='Login' && api_token) next('/dashboard');

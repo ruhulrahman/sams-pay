@@ -321,17 +321,29 @@ export default{
                 }
             })
         },
-        deleteDataConfirm: async function (item, index) {
+        deleteDataConfirm: async function(item, index){
+
             var ref=this;
-                var jq=ref.jq();
-                try {
-                    var res = await jq.get(ref.url('api/v1/university/ajax/delete_user_role'), item);
-                    this.listData.splice(index, 1)
-                    ref.alert(res.msg)
-                } catch (err) {
-                    ref.alert(ref.err_msg(err), 'error');
-                }
-        },
+            var jq=ref.jq();
+
+            var form_data={
+                id: item.id
+            }
+
+            try{
+
+                var res = await jq.post(
+                    ref.url('api/v1/uclan/ajax/delete_user'), form_data
+                );
+
+                this.listData.splice(index, 1);
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        }
     },
     mounted: function(){
         feather.replace();
