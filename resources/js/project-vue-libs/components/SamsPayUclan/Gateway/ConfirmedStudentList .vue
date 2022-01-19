@@ -76,7 +76,7 @@
                     <div class="col-md-4 border-right">
                         List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
                         <small v-html="dDate(agentListInfo.submitted_at)"></small>
-                        <h5 v-if="agentListInfo.agent_company.assigned_account_manager" v-html="agentListInfo.agent_company.assigned_account_manager.name"></h5>
+                        <h5 v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></h5>
                     </div>
 
                     <h6 class="ml-1 mt-25">

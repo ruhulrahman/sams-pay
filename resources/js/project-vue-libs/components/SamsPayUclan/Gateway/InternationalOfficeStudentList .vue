@@ -94,7 +94,7 @@
                     <div class="col-md-4 border-right">
                         List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
                         <small v-html="dDate(agentListInfo.submitted_at)"></small>
-                        <h5 v-if="agentListInfo.agent_company.assigned_account_manager" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></h5>
+                        <h5 v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></h5>
                     </div>
                     <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
                     <!-- <div class="col-md-6" style="margin-top: -24px;">
