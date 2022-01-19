@@ -1081,7 +1081,6 @@ export default{
                             this.disabled = true
                         }
                         
-                        this.getInternationListData()
                     } catch (err) {
                         ref.alert(ref.err_msg(err), 'error');
                     }
