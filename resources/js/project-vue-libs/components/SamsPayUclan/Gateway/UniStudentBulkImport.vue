@@ -27,7 +27,7 @@
                 </div>
                 <div class="card-body">
                   <div class="row">
-                    <div class="col">
+                    <div class="col guideline_div pt-1">
                       <h4 class="card-title">
                         Guidelines:
                         <small>

@@ -278,9 +278,6 @@ export default {
             this.paginationUnverified.perPage = data.per_page
             this.paginationUnverified.slOffset = data.per_page * this.paginationUnverified.currentPage - data.per_page + 1
         },
-		dDate: function (value, format='D MMM  YYYY') {
-			return moment(value).format(format)
-		},
         checkCurrentDateLessThenDate: function (dateValue) {
             const currentDate = this.dDate(new Date(), 'YYYY-MM-DD')
             const anotherDate = this.dDate(dateValue, 'YYYY-MM-DD')
@@ -299,6 +296,9 @@ export default {
                 return false
             }
         },
+		dDate: function (value, format='D MMM  YYYY') {
+			return moment.utc(value).format(format)
+		},
 		dMonth: function (value, format='MMM  YYYY') {
 			return moment(value).format(format)
 		},
@@ -306,7 +306,8 @@ export default {
 			return moment(value).format(format)
 		},
 		dNow: function (value) {
-			return moment(value).fromNow()
+			// return moment(value).fromNow()
+			return moment.utc(value).fromNow()
 		},
 		integer: function (value = 0) {
 			const integerValue = value | 0

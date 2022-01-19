@@ -200,7 +200,10 @@
                                 <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
                             </template>
                             <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_requests(agentListInfo)">
-                                <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'"></i> Communication
+                                <div class="position-relative d-inline-block mr-1">
+                                    <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
+                                    <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_communication_count"></span>
+                                </div> Communication
                             </b-dropdown-item>
                             <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)">
                                 <div class="position-relative d-inline-block mr-1">
@@ -347,8 +350,8 @@
                                             </b-dropdown-item>
                                         </b-dropdown>
                                         <div v-if="item.agent_remarks">
-                                            <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
-                                            <i :class="'fa fa-info-circle ml-1 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
                                         </div>
                                     </div>
                                 </td>
@@ -363,8 +366,8 @@
                                                 </b-dropdown-item>
                                         </b-dropdown>
                                         <div v-if="item.student_remarks">
-                                            <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
-                                            <i :class="'fa fa-info-circle ml-1 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
                                         </div>
                                     </div>
                                 </td>
@@ -383,8 +386,8 @@
                                             </b-dropdown-item>
                                         </b-dropdown>
                                         <div v-if="item.io_status_remarks">
-                                            <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
-                                            <i :class="'fa fa-info-circle ml-1 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
                                         </div>
                                     </div>
                                 </td>
@@ -991,59 +994,6 @@ export default{
         },
         goto_agent_wise_bulk_students: function () {
             this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
-        },
-        getAgentInfoData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-
-            if (!ref.$route.params.id) {
-               this.$router.push({ name: 'IntakeWiseAgentList' })
-            } else {
-                this.list_id = this.hash_id(this.$route.params.id, false)[0]
-                if (!this.list_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }
-                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
-                if (!this.intake_id) {
-                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
-                }else{
-
-                    var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
-
-                    try{
-                        var intake_res= await jq.get(url, {intake_id: this.intake_id});
-                        ref.info.intake=intake_res.data.intake;
-                    }catch(err){
-                        // console.log(err);
-                    }
-
-                    try {
-                        const params = Object.assign({}, { list_id: this.list_id })
-                        var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
-                        this.agentListInfo = response.data.data
-                        this.agentListStudentCount = response.data
-                        this.agentListInfo.list_id = response.data.data.id
-                        if (this.agentListInfo.io_status) {
-                            this.disabled = true
-                        }
-                        
-                        this.getInternationListData()
-                    } catch (err) {
-                        ref.alert(ref.err_msg(err), 'error');
-                    }
-
-                    try {
-                        const params = Object.assign({}, { list_id: this.list_id })
-                        var com_response = await jq.get(ref.url('api/v1/university/ajax/get_io_agent_all_student_io_status_completed'), params);
-                        this.completeButtonShow = com_response.data.data
-
-                    } catch (err) {
-                        ref.alert(ref.err_msg(err), 'error');
-                    }
-
-                }
-            }
         },
         getInternationListData: async function(){
 

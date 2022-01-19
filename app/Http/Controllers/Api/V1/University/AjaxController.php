@@ -1904,6 +1904,7 @@ class AjaxController extends Controller{
 	        )->first();
 
 			$agentStudentList->total_task_count = model('Task')::where('as_list_id', $req->list_id)->count();
+			$agentStudentList->total_communication_count = model('StudentListRequest')::where('list_id', $req->list_id)->count();
 
 			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');

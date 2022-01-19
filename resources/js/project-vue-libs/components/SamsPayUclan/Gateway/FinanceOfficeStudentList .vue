@@ -170,7 +170,10 @@
                                 <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
                             </template>
                             <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_requests(agentListInfo)">
-                                <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'"></i> Communication
+                                <div class="position-relative d-inline-block mr-1">
+                                    <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
+                                    <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_communication_count"></span>
+                                </div> Communication
                             </b-dropdown-item>
                             <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)">
                                 <div class="position-relative d-inline-block mr-1">
@@ -301,8 +304,8 @@
                                         </b-dropdown-item>
                                     </b-dropdown>
                                     <div v-if="item.payment_remarks">
-                                        <i :class="'fa fa-info-circle ml-1 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks" v-tooltip="item.payment_remarks.remarks"></i>
-                                        <i :class="'fa fa-info-circle ml-1 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks_date" v-tooltip="item.payment_remarks.remarks_date"></i>
+                                        <i :class="'fa fa-info-circle ml-50 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks" v-tooltip="item.payment_remarks.remarks"></i>
+                                        <i :class="'fa fa-info-circle ml-50 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks_date" v-tooltip="item.payment_remarks.remarks_date"></i>
                                     </div>
                                 </div>
                             </td>
@@ -317,8 +320,8 @@
                                         </b-dropdown-item>
                                     </b-dropdown>
                                     <div v-if="item.fo_status_remarks">
-                                        <i :class="'fa fa-info-circle ml-1 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks" v-tooltip="item.fo_status_remarks.remarks"></i>
-                                        <i :class="'fa fa-info-circle ml-1 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks_date" v-tooltip="item.fo_status_remarks.remarks_date"></i>
+                                        <i :class="'fa fa-info-circle ml-50 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks" v-tooltip="item.fo_status_remarks.remarks"></i>
+                                        <i :class="'fa fa-info-circle ml-50 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks_date" v-tooltip="item.fo_status_remarks.remarks_date"></i>
                                     </div>
                                 </div>
                             </td>

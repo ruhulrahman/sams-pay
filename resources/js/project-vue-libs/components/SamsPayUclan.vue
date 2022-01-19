@@ -431,4 +431,10 @@ export default {
 .modal-title > span {
     color: #FFF !important;
 }
+.guideline_div {
+    /* border: 2px dashed rgb(115 103 240) !important; */
+    border: 2px dashed rgb(4, 126, 175) !important;
+    /* width: 100% !important;
+    height: 100% !important; */
+}
 </style>

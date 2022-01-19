@@ -220,7 +220,7 @@
             <!-- Horizontal menu content-->
             <div class="navbar-container main-menu-content" data-menu="menu-container">
                 <!-- include includes/mixins-->
-                <ul class="nav navbar-nav" id="main-menu-navigation" data-menu="menu-navigation">
+                <ul class="nav navbar-nav navbar-right" id="main-menu-navigation" data-menu="menu-navigation">
                     <template v-for="row in list.nav_menu">
                         <li v-if="permission_check(row.permission)" class="dropdown nav-item" data-menu="dropdown" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
                                 <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
@@ -233,7 +233,7 @@
                                     <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                                     <span v-html="row.label"></span>
                                 </a>
-                            <ul class="dropdown-menu" v-if="row.children">
+                            <ul class="dropdown-menu" :class="row.class ? 'settings-dropdown' : ''" v-if="row.children">
                                 <template v-for="inner_row in row.children">
                                     <li v-if=" permission_check(inner_row.permission)" :key="inner_row.id">
                                         <div>
@@ -253,6 +253,19 @@
                         </li>
                     </template>
                 </ul>
+
+
+                <!-- <ul class="nav navbar-nav navbar-right" id="main-menu-navigation">
+                    <template>
+                        <li class="dropdown nav-item">
+
+                            <a href="#" class="dropdown-toggle nav-link d-flex align-items-center">
+                                <span v-html="'Hello'"></span>
+                            </a>
+                        </li>
+                    </template>
+                </ul> -->
+                <!-- <button>New Button</button> -->
             </div>
         </div>
     </div>
@@ -457,11 +470,13 @@ export default{
                         ]
                     } */,{
                         id:'settings',
-                        label:'Settings',
+                        // label:'Settings',
+                        label:'',
                         icon:'settings',
                         url:null,
                         expand:false,
                         permission: 'settings',
+                        class: 'ml-auto',
                         children:[
                             // {
                             //     id:'profile',
@@ -656,15 +671,19 @@ export default{
             var route_path=ref.$route.path
             var classes='';
 
+            if (row.class) {
+                classes += row.class;
+            }
+
             if(row.url && route_path==row.url){
-                classes='active';
+                classes += 'active';
             }else if(row.children){
 
                 var children_urls=row.children.map(each=>{
                     return each.url;
                 });
 
-                if(children_urls.includes(route_path)) classes='active';
+                if(children_urls.includes(route_path)) classes +='active';
 
             }
 
@@ -766,6 +785,10 @@ export default{
 .bell-n-dropdown-ul{
     height: auto;
     overflow: auto;
+}
+
+.settings-dropdown {
+    left: -140px !important
 }
 
 </style>
