@@ -1050,6 +1050,54 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'IntakeWiseAgentList' })
+            } else {
+                this.list_id = this.hash_id(this.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }
+                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
+                if (!this.intake_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }else{
+
+                    var url=ref.url('api/v1/university/ajax/get_uni_intake_info');
+
+                    try{
+                        var intake_res= await jq.get(url, {intake_id: this.intake_id});
+                        ref.info.intake=intake_res.data.intake;
+                    }catch(err){
+                        // console.log(err);
+                    }
+
+                    try {
+                        const params = Object.assign({}, { list_id: this.list_id })
+                        var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
+                        this.agentListInfo = response.data.data
+                        this.agentListStudentCount = response.data
+                        this.agentListInfo.list_id = response.data.data.id
+                        if (this.agentListInfo.io_status) {
+                            this.disabled = true
+                        }
+                        
+                        this.getInternationListData()
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+
+                    try {
+                        const params = Object.assign({}, { list_id: this.list_id })
+                        var com_response = await jq.get(ref.url('api/v1/university/ajax/get_io_agent_all_student_io_status_completed'), params);
+                        this.completeButtonShow = com_response.data.data
+
+                    } catch (err) {
+                        ref.alert(ref.err_msg(err), 'error');
+                    }
+
+                }
+            }
+
             try {
                 // console.log('list_id', list_id)
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
@@ -1703,7 +1751,7 @@ export default{
     },
     mounted: async function() {
         feather.replace();
-        this.getAgentInfoData()
+        this.getInternationListData()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {
