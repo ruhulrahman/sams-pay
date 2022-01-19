@@ -688,6 +688,7 @@ class AjaxController extends Controller{
 				$country_code=NULL;
 				$row->recruitment_market_country_ids = model('RecruitmentMarket')::where('agent_company_id', $row->id)->pluck('country_id');
 				$row->recruitment_market_territory_ids = model('RecruitmentMarket')::where('agent_company_id', $row->id)->distinct()->pluck('territory_id');
+				$row->count_agent_remarks = model('AgentRemark')::where('agent_company_id', $row->id)->count();
 
 				if(cn($row, 'country.iso_3166_2', NULL)){
 					$country_code=$row->country->iso_3166_2;
