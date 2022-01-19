@@ -44,7 +44,7 @@
                             <tr>
                                 <th width="75px"><span class="ml-1">#</span></th>
                                 <th>Intake</th>
-                                <th class="text-center">List Code</th>
+                                <th class="text-center">List Ref</th>
                                 <th class="text-center">Student</th>
                                 <th class="text-center">Dispute</th>
                                 <th class="text-center">Confirmed</th>
@@ -53,7 +53,7 @@
                                 <th class="text-center">Unverified</th> -->
                                 <!-- <th>Tution Fees</th>
                                 <th>Commission</th> -->
-                                <th class="text-center">Submission Deadline</th>
+                                <th class="text-center">Submission Timeline</th>
                                 <!-- <th class="text-center">Projected Commission</th> -->
                                 <th class="text-center">University Status</th>
                                 <th>Action</th>

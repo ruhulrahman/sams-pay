@@ -73,10 +73,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4 border-right">
+                    <div class="col-md-5 border-right">
                         List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                        <small v-html="dDate(agentListInfo.submitted_at)"></small>
-                        <h5 v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></h5>
+                        Submission: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
+                        <span v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
                     </div>
 
                     <h6 class="ml-1 mt-25">

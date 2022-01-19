@@ -61,7 +61,8 @@
                   </td>
 
                   <td class="text-center agent">
-                    <div v-if="cn(item, 'intake_status.code', null) &&item.intake_status.code == 'intake_status_published'">
+                    <!-- <div v-if="cn(item, 'intake_status.code', null) &&item.intake_status.code == 'intake_status_published'"> -->
+                    <div v-if="item.related_agents">
                       <div>
                         <span v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="d-block"
                           v-show="item.related_agents"
@@ -85,7 +86,8 @@
                   </td>
 
                   <td class="text-center students">
-                    <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'">
+                    <!-- <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'"> -->
+                    <div v-if="item.related_students">
                       <div>
                         <span v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="d-block"
                           v-show="item.related_students"
@@ -215,7 +217,7 @@
                         <i class="fa fa-check mr-25 text-success"></i>
                         Verified
                       </span>
-                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
+                      <router-link v-if="item.bulk_v_students" :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
                         <span v-if="item.verified_at" class="badge badge-pill badge-light-success ml-50" v-tooltip="'Bulk Verification List'">
                           <i class="fa fa-list text-success"></i>
                         </span>

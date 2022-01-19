@@ -91,10 +91,10 @@
                         
                     </div> -->
                     <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
-                    <div class="col-md-4 border-right">
+                    <div class="col-md-5 border-right">
                         List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                        <small v-html="dDate(agentListInfo.submitted_at)"></small>
-                        <h5 v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></h5>
+                        Submission: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
+                        <span v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
                     </div>
                     <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
                     <!-- <div class="col-md-6" style="margin-top: -24px;">
@@ -234,13 +234,13 @@
                     <thead class="thead-light">
                         <tr>
                             <th class="px-1">#</th>
-                            <th class="px-1" width="30%">
+                            <th class="px-1" width="25%">
                                 Student Details
                                 <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
                                 <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
                                 <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
                             </th>
-                            <th class="px-1" width="30%">
+                            <th class="px-1" width="25%">
                                 COURSE Details
                                 <!-- <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
                                 <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
