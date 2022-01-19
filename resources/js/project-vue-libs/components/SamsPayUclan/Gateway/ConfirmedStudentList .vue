@@ -47,12 +47,12 @@
         </div>
 
         <div class="col-md-12 d-flex content-header pt-2 pb-1">   
-            <div class="col-md-5 d-flex">
-                <div class="col-md-7">
+            <div class="col-md-6 d-flex">
+                <div class="col-md-5 border-right">
                     <div class="d-flex" v-if="agentListInfo.agent_company">
-                        <div class="avatar-wrapper align-center"  v-if="agentListInfo.agent_company.account_manager">
-                            <div class="avatar bg-light-primary mr-1">
-                                <small class="avatar-content" v-html="avatarText(agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name)" v-tooltip="agentListInfo.agent_company.account_manager.given_name + ' ' + agentListInfo.agent_company.account_manager.family_name"></small>
+                        <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
+                            <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
+                                <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
                             </div>
                         </div>
                         <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
@@ -66,47 +66,45 @@
                         </router-link>
                         <div>
                             <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
-                            <!-- <p><span v-html="agentListInfo.agent_company.agent_code"></span> / <span v-html="agentListInfo.list_code"></span></p> -->
                             <p>
-                                Banner Code: <span @click="gotoAgentProfilePage(agentListInfo)" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
-                                List Code: <span v-html="agentListInfo.list_code" class="text-uclan"></span>
+                                <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
                             </p>
                         </div>
                     </div>
-                    <!-- <h5 class="float-left mb-0" style="display: block;">
-                        Deadline: 
-                        <span v-if="cn(info.intake, 'end_date', null)" v-html="dDate(info.intake.end_date)"></span>
-                        <span v-else>Loading...</span>
-                        Agent Name: SAMS Pay
-                    </h5> -->
                 </div>
-                <span style="border-left: 1px solid rgba(0,0,0,.2); height: 35px;"></span>
-                    
-                    <h6 class="ml-1 mt-25">
-                        <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
-                            <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
-                                <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
-                            </div>
+                <div class="col-md-4 border-right">
+                    List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
+                    <small v-html="dDate(agentListInfo.submitted_at)"></small>
+                    <h5 v-if="agentListInfo.agent_company.assigned_account_manager" v-html="agentListInfo.agent_company.assigned_account_manager.name"></h5>
+                </div>
+
+                <h6 class="ml-1 mt-25">
+                    <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
+                        <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
+                            <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
                         </div>
-                        <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
-                            <img class="rounded-circle" :src="country.flag_url" height="20"/>
-                        </div> -->
-                    </h6>
+                    </div>
+                    <!-- <div class="avatar bg-light-primary mr-25">
+                        <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
+                    </div> -->
+                    <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
+                        <img class="rounded-circle" :src="country.flag_url" height="20"/>
+                    </div> -->
+                </h6>
             </div>
-            <div class="col-md-7 text-right">
-                    <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
-                    <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
-                    <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
-                    <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_agent()">
-                        <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                        <span> Send List to Agent</span>
-                    </button>
-                    
-                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-1">
-                        Completed
-                        <i class="fa fa-check mr-1 text-success"></i>
-                    </span>
-                    <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+            <div class="col-md-6 text-right">
+                <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-1">
+                    Completed
+                    <i class="fa fa-check mr-1 text-success"></i>
+                </span>
+                <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
+                <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
+                <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_agent()">
+                    <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                    <span> Send List to Agent</span>
+                </button>
+                <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
+                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
             </div> 
         </div>
 
@@ -150,28 +148,29 @@
             <div class="card-datatable table-responsive pt-0">
 
                 <div class="form-row" style="margin-top: 15px;">
-                    <div class="col-md-5 pl-2">
+                    <div class="col-md-6 pl-2">
                         <!-- <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small> -->
                         <b v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                     </div>
-                    <div class="col-md-7">
-                        <div class="d-flex align-items-center float-right  mb-1">
-                            <span class="mr-1 font-medium-2 hand" v-if="permission_check('communications')" v-tooltip="'Communicate with the agent about the list'" v-on:click="open_list_requests(agentListInfo)">
-                                <i class="fa fa-comment-o" style="font-size: 18px"></i>
-                            </span>
-
-                            <span class="mr-1 font-medium-2" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)" v-tooltip="'Assign a task'" > 
-                                <div class="position-relative d-inline-block">
-                                    <i class="fa fa-check-square-o" style="font-size: 18px"></i>
+                    <div class="col-md-6 text-right">
+                        <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
+                            <template #button-content>
+                                <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
+                                <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
+                            </template>
+                            <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_requests(agentListInfo)">
+                                <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'"></i> Communication
+                            </b-dropdown-item>
+                            <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)">
+                                <div class="position-relative d-inline-block mr-1">
+                                    <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
                                     <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_task_count"></span>
-                                </div>
-                            </span>
-
-                            <span class="mr-1 font-medium-2" v-tooltip="'Activity Log for the List'"> 
-                                <!-- <list-icon v-on:click="open_agent_student_list_activity_log()" ></list-icon> -->
-                                <i class="fa fa-clock-o" style="font-size: 18px" v-on:click="open_agent_student_list_activity_log()"></i>
-                            </span>
-                        </div>
+                                </div> Assign a task
+                            </b-dropdown-item>
+                            <b-dropdown-item href="javascript:void(0)" @click="open_agent_student_list_activity_log(agentListInfo)">
+                                <i class="fa fa-clock-o cursor-pointer mr-1" v-tooltip="'Activity Log for the List'"></i> Activity Log
+                            </b-dropdown-item>
+                        </b-dropdown>
                     </div>
                 </div>
 
@@ -189,15 +188,15 @@
                             
                             <th class="px-1" width="30%">
                                 COURSE Details
-                                <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <!-- <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
                                 <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
-                                <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
+                                <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
                             </th>
                             <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
                             <!-- <th class="px-1">Status</th> -->
                             <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
-                            <th class="px-1 text-right"  width="30%">Actions</th>
+                            <th class="px-1 text-right"  width="10%">Actions</th>
                         </tr>
                     </thead>
                     <tbody v-if="agentStudentListData && agentStudentListData.length > 0">

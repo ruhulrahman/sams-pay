@@ -488,6 +488,7 @@ class AjaxController extends Controller{
 				$tmp['accepted_by_name']= 'Not Specified';
 				$tmp['accepted_user_image']=default_avatar();
 				$tmp['accepted_date'] = empty($students->created_at)?NULL:$students->created_at;
+				$tmp['list_submitted_at'] = $row->submitted_at;
 				$tmp['io_status'] = $row->io_status;
 				$tmp['fo_status'] = $row->fo_status;
 				$tmp['cl_status'] = $row->cl_status;

@@ -119,7 +119,8 @@
                                 <i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i>
                             </a>
                             
-                            <i class="fa fa-paper-plane text-success cursor-pointer font-size-20" v-if="total_cl_status != 0" v-on:click="submit_confirm_list_to_agents()" v-tooltip="'Send All Confirmed Lists to Agents'"></i>
+                            <!-- <i class="fa fa-paper-plane text-success cursor-pointer font-size-20" v-if="total_cl_status != 0" v-on:click="submit_confirm_list_to_agents()" v-tooltip="'Send All Confirmed Lists to Agents'"></i> -->
+                            <i class="fa fa-share-square-o text-success cursor-pointer font-size-20" v-if="total_cl_status != 0" v-on:click="submit_confirm_list_to_agents()" v-tooltip="'Send All Confirmed Lists to Agents'"></i>
                             <!-- <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
                                 <span v-tooltip="'Send All Confirmed Lists to Agents'"><i data-feather="send"></i></span>
                             </button> -->
@@ -186,6 +187,9 @@
                                 <th class="text-right"><span v-tooltip="'Projected Commission'">Projected Comm</span></th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
                                 <th class="text-center">
+                                    Status
+                                </th>
+                                <th class="text-center">
                                     Actions
                                     <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i>
                                     <i class="fa fa-check-square cursor-pointer text-success ml-50" style="font-size: 20px" @click="submit_confirm_list_to_agents_button_show()" v-if="!submit_cl_to_agent_checkbox && permission_check('cl_completed_button')" v-tooltip="'Send all confirmed lists at one click'"></i> -->
@@ -225,6 +229,7 @@
                                         <!-- <span class="">12, 8, 1</span> -->
                                         <i v-if="item.total_dispute" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle mt-25 ml-50 text-warning" v-tooltip="'Dispute Case Exists'"></i>
                                     </div>
+                                    <small v-tooltip="'Submission Date'"  v-html="dDate(item.list_submitted_at)"></small>
                                 </td>
                                 <td class="business-name-and-banner-id">
                                     <div class="d-flex justify-content-left align-items-center cursor-pointer">
@@ -290,20 +295,6 @@
                                     <div v-else class="text-right">-</div>
                                 </td>
                                 <td class="text-center">
-                                    <!-- <span>5 Oct 2021</span> / <span v-if="item.accepted_date" v-html="dDate(item.accepted_date)"></span> -->
-                                    <!-- <eye-icon v-on:click="showActiviyLog(item)" size="2x" class="custom-class ml-1 text-info"></eye-icon> -->
-                                    <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
-
-                                    <div v-if="permission_check('task_add')" class="position-relative d-inline-block">
-                                        <!-- <mail-icon v-on:click="send_single_mail(item)"  class="custom-class text-secondary"></mail-icon> -->
-                                        <!-- <check-square-icon size="1.5x" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"  class="custom-class"></check-square-icon> -->
-                                        <i class="fa fa-check-square-o custom-class" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"></i>
-                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
-                                    </div>
-                                    <!-- <list-icon class="ml-1" v-on:click="open_agent_student_list_activity_log(item)"></list-icon> -->
-                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_student_list_activity_log(item)" v-tooltip="'Activity Log for the List'"></i>
-                                    
-
                                     <div v-tooltip="'Working on International Office'" v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'IO'"></b>
                                     </div>
@@ -322,9 +313,34 @@
                                     <div v-tooltip="'Invoice Paid'" class="b-avatar badge badge-light-blue rounded ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null && item.ir_status != null">
                                         <b class="avatar-content" v-html="'IP'"></b>
                                     </div>
-                                    <!-- <div class="b-avatar badge badge-light-primary rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
-                                        <b class="avatar-content" v-html="'IR'"></b>
-                                    </div> -->
+                                </td>
+                                <td class="text-center">
+                                    
+                                    <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
+                                        <template #button-content>
+                                            <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_request_form(item)">
+                                            <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'"></i> Communication
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(item)">
+                                            <div class="position-relative d-inline-block mr-1">
+                                                <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
+                                                <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
+                                            </div> Assign a task
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" @click="open_agent_student_list_activity_log(item)">
+                                            <i class="fa fa-clock-o cursor-pointer mr-1" v-on:click="open_agent_student_list_activity_log(item)" v-tooltip="'Activity Log for the List'"></i> Activity Log
+                                        </b-dropdown-item>
+                                    </b-dropdown>
+
+                                    <!-- <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'" v-if="permission_check('communications')" v-on:click="open_list_request_form(item)"></i>
+                                    <div v-if="permission_check('task_add')" class="position-relative d-inline-block">
+                                        <i class="fa fa-check-square-o custom-class" @click="open_assign_task_modal(item)" v-tooltip="'Assign a task'"></i>
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
+                                    </div>
+                                    <i class="fa fa-clock-o cursor-pointer ml-1" v-on:click="open_agent_student_list_activity_log(item)" v-tooltip="'Activity Log for the List'"></i> -->
+                                    
                                 </td>
                                 <!-- <td>
                                     <span class="text-truncate align-middle" v-html="'£ ' + item.student_fees"></span><br>
@@ -414,8 +430,8 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-// import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
-import { BModal, BPagination } from 'bootstrap-vue';
+import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+// import { BModal, BPagination } from 'bootstrap-vue';
 import moment from 'moment'
 // import SidebarForm from '../../SidebarForm';     
 import { UserPlusIcon } from 'vue-feather-icons'
@@ -432,8 +448,8 @@ export default{
     name: 'IntakeWiseAgentList',
     components:{
         MainLayout,
-        // BPagination, BDropdown, BDropdownItem,
-        BPagination,
+        BPagination, BModal, BDropdown, BDropdownItem,
+        // BPagination, BModal,
         // SidebarForm,
         UserPlusIcon, 
         // CheckSquareIcon,
@@ -443,7 +459,6 @@ export default{
         StudentListRequest,
         ActivityLog,
         AssignTask,
-        BModal
     },
     data:()=>{
         return {

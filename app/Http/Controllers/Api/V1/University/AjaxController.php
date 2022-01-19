@@ -1890,8 +1890,10 @@ class AjaxController extends Controller{
 
 	        $agentStudentList = model('AgentStudentList')::with(
 				'agent_company.recruitment_markets.country',
-				'agent_company.account_manager',
+				// 'agent_company.account_manager',
+				'agent_company.assigned_account_manager',
 				'agent_company.supervisor',
+				'agent_company.country',
 				'io_supervisor',
 				'fo_supervisor',
 				)->where(
@@ -8660,6 +8662,35 @@ class AjaxController extends Controller{
 			);
 
 			return res_msg('Default intake has been set successfully!.');
+		} else if ($name == "delete_agent_remark") {
+			model('AgentRemark')::find($req->id)->delete();
+
+			return res_msg('Agent remark deleted successfully');
+		} else if($name=="update_agent_remarks"){
+
+			$validator = Validator::make($req->all(), [
+				'remarks' => 'required',
+				'agent_company_id' => 'required',
+			], [
+				'remarks.required'=>'Please enter remarks.',
+				'agent_company_id.required'=>'Agent compnay id not found'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$agentRemark = model('AgentRemark')::find($req->id);
+			$agentRemark->update([
+				'remarks' => $req->remarks,
+				'created_by' => $auth_user->id,
+				'created_at' => now(),
+			]);
+
+			return res_msg('Agent remarks updated successfully!.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

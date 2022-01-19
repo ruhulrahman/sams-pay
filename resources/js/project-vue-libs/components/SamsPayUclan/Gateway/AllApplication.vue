@@ -52,12 +52,12 @@
                   <td v-html="index + pagination.slOffset"></td>
 
                   <td class="intake" @click="gotoIntakeWiseAgentListPage(item)">
-                    <h4>
+                    <h5>
                       <span
                         class="badge badge-pill badge-light-primary"
                         v-html="item.intake_name"
                       ></span>
-                    </h4>
+                    </h5>
                   </td>
 
                   <td class="text-center agent">
@@ -118,7 +118,7 @@
                       </div>
                       <div :class="withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''">
                         <span class="d-block" v-html="dDate(item.deadline)" v-tooltip="'Intake End Date'"></span>
-                        <small v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="badge badge-light-danger">Expired</small>
+                        <!-- <small v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="badge badge-light-danger">Expired</small> -->
                       </div>
                     </div>
                     <div v-else class="ml-3">

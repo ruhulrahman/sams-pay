@@ -244,10 +244,7 @@
                   <div class="col-12">
                     <div class="card">
                       <div class="card-body p-0">
-                        <h5 class="m-1">
-                          Recruitment Territory
-                          <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
-                        </h5>
+                        
                         <div class="row">
                           <div class="col-md-6">
                             <div class="m-1">
@@ -271,6 +268,10 @@
                             </div>
                           </div>
                         </div>
+                        <h5 class="m-1">
+                          Recruitment Territory
+                          <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i>
+                        </h5>
                         <div class="row">
                           <div class="col-12">
                               <div class="table-responsive">

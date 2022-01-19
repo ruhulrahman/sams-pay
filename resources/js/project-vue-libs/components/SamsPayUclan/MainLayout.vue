@@ -224,11 +224,13 @@
                     <template v-for="row in list.nav_menu">
                         <li v-if="permission_check(row.permission)" class="dropdown nav-item" data-menu="dropdown" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
                                 <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
-                                    <i :data-feather="row.icon"></i>
+                                    <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                                    <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                                     <span v-html="row.label"></span>
                                 </router-link>
                                 <a v-else :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" href="javascript:void(0)">
-                                    <i :data-feather="row.icon"></i>
+                                    <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                                    <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                                     <span v-html="row.label"></span>
                                 </a>
                             <ul class="dropdown-menu" v-if="row.children">
@@ -373,22 +375,7 @@ export default{
                                 url:'/gateway/dispute-list',
                                 icon:'file-text',
                                 permission: 'dispute_list',
-                            },{
-                                id: 'as_list_req',
-                                label: 'Communications',
-                                url:'/gateway/communications',
-                                icon_type: 'fontawesome',
-                                icon: 'fa fa-comment-o',
-                                permission: 'communications',
                             },
-                            {
-                                id: 'task_list',
-                                label: 'Task List',
-                                url:'/gateway/task-list',
-                                icon_type: 'fontawesome',
-                                icon: 'fa fa-check-square-o',
-                                permission: 'task_list',
-                            }
                         ]
                     },{
                         id:'invoices',
@@ -398,7 +385,29 @@ export default{
                         expand:false,
                         children: null,
                         permission: 'invoices',
-                    },{
+                    },
+                    {
+                        id: 'as_list_req',
+                        // label: 'Communications',
+                        label: 'Inbox',
+                        url:'/gateway/communications',
+                        expand:false,
+                        children: null,
+                        icon_type: 'fontawesome',
+                        icon: 'fa fa-comment-o',
+                        permission: 'communications',
+                    },
+                    {
+                        id: 'task_list',
+                        label: 'Task List',
+                        url:'/gateway/task-list',
+                        expand:false,
+                        children: null,
+                        icon_type: 'fontawesome',
+                        icon: 'fa fa-check-square-o',
+                        permission: 'task_list',
+                    },
+                    {
                         id:'email_marketing',
                         label:'Email Marketing',
                         icon:'mail',

@@ -10,7 +10,8 @@
                     <div class="col-sm-12 d-flex" v-if="permission_check('agent_remarks_add')">
                         <input v-model="agent_remarks.remarks" @keyup.enter="saveRemarks()" placeholder="Enter remarks" class="form-control"/>
                         <div class="ml-1">
-                            <button class="btn btn-primary waves-effect waves-float waves-light float-right" @click="saveRemarks()">Save</button>
+                            <button class="btn btn-primary waves-effect waves-float waves-light float-right" v-if="editItem.id" @click="updateRemarks(editItem)">Update</button>
+                            <button class="btn btn-primary waves-effect waves-float waves-light float-right" v-else @click="saveRemarks()">Save</button>
                         </div>
                     </div>
                 </div>
@@ -19,7 +20,7 @@
                         <div class="form-row mt-1" v-for="(item, index) in remarksListData" :key="index">
                             <div class="col-12" v-if="item.remarks_by_me">
                                 <div class="form-row">
-                                    <div class="col-sm-6">
+                                    <div class="col-sm-7">
                                         <div class="d-flex align-items-center">
                                             <div class="avatar bg-light-danger mr-1" v-if="item.created_by">
                                                 <div class="avatar-content" v-html="avatarText(item.created_by.name)" v-tooltip="item.created_by.name"></div>
@@ -30,13 +31,15 @@
                                                 </div>
                                                 <small v-html="dNow(item.created_at, 'MMMM Do YYYY, h:mm:ss a')"></small>
                                             </div>
+                                                <i v-tooltip="'Edit'" @click="editData(item)" class="fa fa-pencil cursor-pointer ml-1 mr-1"></i>
+                                                <i v-tooltip="'Delete'"  @click="deleteData(item)" class="fa fa-trash-o cursor-pointer text-danger"></i>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-12" v-else>
                                 <div class="form-row" >
-                                    <div class="col-sm-6">
+                                    <div class="col-sm-7">
                                         <div class="d-flex align-items-center">
                                             <div class="avatar bg-light-danger mr-1" v-if="item.created_by">
                                                 <div class="avatar-content" v-html="avatarText(item.created_by.name)" v-tooltip="item.created_by.name"></div>
@@ -65,6 +68,8 @@
 import feather from 'feather-icons';
 // import { VueEditor } from "vue2-editor";
 // import { BTabs, BTab} from 'bootstrap-vue';
+import swal from 'bootstrap-sweetalert';
+import Swal from 'sweetalert2'
 
 export default{
     name: 'AgentRemarks',
@@ -82,12 +87,17 @@ export default{
             remarksListData: [],
             agent_remarks: {
                 remarks: '',
-            }
+            },
+            editItem: {}
         };
     },
     watch: {
     },
     methods:{
+        editData: function (item) {
+            this.editItem = item
+            this.agent_remarks.remarks = item.remarks
+        },
         clearRemarks: function () {
             this.agent_remarks = {
                 remarks: '',
@@ -103,6 +113,24 @@ export default{
                 var res = await jq.post(ref.url('api/v1/university/ajax/store_agent_remarks'), params);
                 this.clearRemarks()
                 this.getRemarksListData();
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }
+
+        },
+        updateRemarks: async function(item){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                const params = Object.assign({id: item.id}, this.agent_remarks, { agent_company_id: this.agent_company_id }) 
+                var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_remarks'), params);
+                this.clearRemarks()
+                this.getRemarksListData();
+                this.editItem = {}
                 ref.alert(res.msg);
 
             }catch(err){
@@ -141,6 +169,45 @@ export default{
             }
             finally {
                 ref.wait_me('.wait_agent_remarks', 'hide');
+            }
+        },
+        
+        deleteData: function(item){
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Delete Remarks!',
+                html: `Are you sure to delete?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteDataConfirmed(item)
+                }
+            })
+        },
+        deleteDataConfirmed: async function(item){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { id: item.id })
+                var res = await jq.post(ref.url('api/v1/university/ajax/delete_agent_remark'), params);
+                this.getRemarksListData();
+                swal("Remarks Delete", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
             }
         },
     },
