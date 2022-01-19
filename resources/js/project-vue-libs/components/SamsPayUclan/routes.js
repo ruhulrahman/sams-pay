@@ -55,6 +55,7 @@ import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
 import Logout from './Logout.vue';
 import Invoices from './Invoices';
+import UserSignUp from './UserSignUp.vue';
 
 export default [
   { 
@@ -172,98 +173,79 @@ export default [
     path: '/forgot-password',
     component: ForgotPassword,
     name: 'ForgotPassword'
-  },
-  {
+  }, {
     path: '/reset-password/:password_reset_token',
     component: ResetPassword,
     name: 'ResetPassword'
-  },
-  {
+  }, {
     path: '/settings/agent-account-managers',
     component: AgentAccountManagers,
     name: 'AgentAccountManagers'
-  },
-  {
+  }, {
     path: '/reset-password',
     component: PasswordResetAfterLogin,
     name: 'PasswordResetAfterLogin'
-  },
-  {
+  }, {
     path: '/settings/users',
     component: Users,
     name: 'Users'
-  },
-  {
+  }, {
     path: '/settings/permits',
     component: Permits,
     name: 'Permits'
-  },
-  {
+  }, {
     path: '/settings/add-edit-role/:id?',
     component: AddEditRole,
     name: 'AddEditRole'
-  },
-  {
+  }, {
     path: '/settings/role-permissions',
     component: RolePermissions,
     name: 'RolePermissions'
-  },
-  {
+  }, {
     path: '/gateway/import-agent-multiple-student/:intake_id',
     component: AddAgentMultipleStudent,
     name: 'AddAgentMultipleStudent'
-  },
-  {
+  }, {
     path: '/gateway/communications',
     component: AsListReq,
     name: 'AsListReq'
-  },
-  {
+  }, {
     path: '/gateway/dispute-list/:uni_ref_no?',
     component: DisputedStudentList,
     name: 'DisputedStudentList'
-  },
-  {
+  }, {
     path: '/gateway/task-list',
     component: TaskList,
     name: 'TaskList'
-  },
-  {
+  }, {
     path: '/settings/marketing-suite/:id?',
     component: MarketingSuiteAddAndUpdate,
     name: 'MarketingSuiteAddAndUpdate'
-  },
-  {
+  }, {
     path: '/settings/marketing-suite-list',
     component: MarketingSuiteList,
     name: 'MarketingSuiteList'
-  },
-  {
+  }, {
     path: '/settings/marketing-suite-email-sample/:id',
     component: MarketingSuiteEmailSample,
     name: 'MarketingSuiteEmailSample'
-  },
-  {
+  }, {
     path: '/agent-profile/:id',
     component: AgentProfile,
     name: 'AgentProfile'
-  },
-  {
+  }, {
     path: '/settings/territory-list',
     component: TerritoryList,
     name: 'TerritoryList'
-  },
-  {
+  }, {
     path: '/settings/email-template-list',
     component: EmailTemplateList,
     name: 'EmailTemplateList'
-  },
-  {
+  }, {
     path: '/settings/email-template/:id?',
     component: EmailTemplateAddAndUpdate,
     name: 'EmailTemplateAddAndUpdate'
-  },
-  {
+  }, {
     path: '/settings/email-configuration',
     component: EmailConfiguration,
     name: 'EmailConfiguration'
@@ -275,5 +257,9 @@ export default [
     path: '/invoices',
     component: Invoices,
     name: 'Invoices'
+  }, {
+    path: '/user-signup/:token',
+    component: UserSignUp,
+    name: 'UserSignUp'
   }
 ]

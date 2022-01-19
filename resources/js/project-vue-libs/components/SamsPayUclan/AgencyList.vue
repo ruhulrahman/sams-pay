@@ -963,7 +963,7 @@ export default{
             try {
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list'), params);
                 //console.log('this.agencyList  ========', res.data)
                 this.agencyList = res.data.map(item => {
                     item.domicile = item.domicile == 1 ? true : false
@@ -1043,7 +1043,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_agency_list_count'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list_count'));
                 this.agencyListCount = res.data.list_count
                 this.agencySingUpListCount = res.data.signed_up_count
                 this.agencyInactiveListCount = res.data.inactive_count

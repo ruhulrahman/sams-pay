@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\V1\University;
+namespace App\Http\Controllers\Api\V1\Uclan;
 
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -247,6 +247,133 @@ class AuthController extends Controller{
         }
 
         return res_msg('User logged out successfully!.');
+
+    }
+
+    public function signup_token_verification(Request $req){
+
+        $password_reset=\DB::table('password_resets')->where([
+            'token'=>$req->signup_token
+        ])->first();
+
+        if(empty($password_reset)){
+            return res_msg('Invalid signup token', 422);
+        }
+
+        $user=model('User')::where([
+            'email'=>$password_reset->email
+        ])->first();
+
+        if($user){
+            return res_msg('Signup token verified successfully', 201, [
+                'email'=>$user->email
+            ]);
+        }else{
+            return res_msg('Signup token not found', 403);
+        }
+    }
+
+    public function password_validation_check(Request $request){
+
+        $data = $request->all();
+        $arr =[];
+        $arr['has_validation_error']=FALSE;
+
+        $v_min = Validator::make($data, ['password' => 'min:8']);
+        if ($v_min->fails()) {
+            $arr['character']= 0;
+        }else{
+            $arr['character']= 1;
+        }
+        $vl = Validator::make($data, ['password' => 'regex:/[a-z]/']);
+        if ($vl->fails()) {
+            $arr['lowercase']= 0;
+        }else{
+            $arr['lowercase']= 1;
+        }
+        $vu = Validator::make($data, ['password' => 'regex:/[A-Z]/']);
+        if ($vu->fails()) {
+            $arr['uppercase']= 0;
+        }else{
+            $arr['uppercase']= 1;
+        }
+        $vn = Validator::make($data, ['password' => 'regex:/[0-9]/']);
+        if ($vn->fails()) {
+            $arr['number']= 0;
+        }else{
+            $arr['number']= 1;
+        }
+        $vs = Validator::make($data, ['password' => 'regex:/[@$!%*#?&]/']);
+        if ($vs->fails()) {
+            $arr['symbol']= 0;
+        }else{
+            $arr['symbol']= 1;
+        }
+
+        if($request->password==$request->confirm_password){
+            $arr['confirm_password']=1;
+        }else{
+            $arr['confirm_password']=0;
+        }
+
+        foreach ($arr as $key=>$value){
+
+            if($value===0){
+                $arr['has_validation_error']=TRUE;
+                break;
+            }
+
+        }
+
+        return $arr;
+    }
+
+    public function user_signup(Request $req){
+
+        $validator=\Validator::make($req->all(), [
+            'email'=>'required|exists:users',
+            'password'=>'required|string|min:8|max:30',
+            'signup_token'=>'required'
+        ]);
+  
+        if($validator->fails()){
+            
+            $errors=$validator->errors()->all();
+            return response(['msg'=>$errors[0]], 422);
+  
+        }
+
+        $vu = Validator::make($req->all(), ['password' => 'regex:/[A-Z]/']);
+
+        if($vu->fails()){
+            return response(['msg'=> 'Password must be minimum 1 uppercase letter'], 422);
+        }
+
+        $password_reset=\DB::table('password_resets')->where([
+            'token'=>$req->signup_token
+        ])->first();
+
+        if(empty($password_reset)){
+            return res_msg('Invalid signup token', 422);
+        }
+
+        $user=model('User')::where([
+            'email'=>$password_reset->email
+        ])->first();
+
+        if(empty($user)){
+            return res_msg('Signup token not found', 403);
+        }
+
+        $user->active=1;
+        $user->password=bcrypt($req->password);
+        $user->update();
+
+        \DB::table('password_resets')->where([
+            'email'=>$user->email
+        ])->delete();
+
+        return res_msg('User signup process completed successfully!.');
 
     }
 
