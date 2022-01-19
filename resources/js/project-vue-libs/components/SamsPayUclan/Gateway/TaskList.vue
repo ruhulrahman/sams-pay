@@ -3,30 +3,35 @@
     <main-layout>
 
         <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
+            <div class="content-header-left col-md-6 col-6 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Task</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Task</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Task</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Gateway</router-link></li>
+                                <!-- <li class="breadcrumb-item"><router-link to="/">Gateway</router-link></li> -->
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item active">Task List</li>
                             </ol>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="col-md-6 col-6 text-right">
+                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+            </div>
         </div>
 
-        <div class="card mt-1 as-list-req">
-            <div class="card-header d-inline">
+
+        <div class="card bg-light-gray" v-show="flag.show_filter">
+            <div class="card-body">
                 <div class="row">
                     <div class="col">
-                        <button @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light pull-right"><i data-feather='filter'></i></button>
+                        <h5>Search Filter</h5>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1">
                     <div class="col-md-2">
                         <input type="text" v-model="search.list_code" class="form-control" id="list_id" placeholder="List Ref">
                     </div>
@@ -51,13 +56,31 @@
                         <treeselect v-model="search.tagged_user_id" :options="userList" placeholder="Select Tagged To" id="user_id" autocomplete="off"/>
                     </div>
                 </div>
-
-                <div class="form-row px-2 mb-2"  v-show="flag.show_filter">
-                    <div class="col text-right">
-                        <button class="btn btn-outline-danger mr-50" @click="clearSearchData()"><i data-feather='x'></i> Clear</button>
-                        <button class="btn btn-primary" @click="getTaskListData()"><i data-feather='search'></i>Search</button>
+                <div class="form-row mt-1">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3">
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <button class="btn btn-primary btn-block" @click="getTaskListData()">Search</button>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-outline-danger btn-block" @click="clearSearchData()">Clear</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="card mt-1 as-list-req">
+            <div class="card-header d-inline">
+                <!-- <div class="row">
+                    <div class="col">
+                        <button @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light pull-right"><i data-feather='filter'></i></button>
+                    </div>
+                </div> -->
 
                 <div class="row">
                     <div class="col">
@@ -97,12 +120,12 @@
                         <thead>
                             <tr>
                                 <th width="2%">#</th>
-                                <th width="10%">List Ref</th>
+                                <th width="15%">List Ref</th>
                                 <th width="40%">Title</th>
                                 <!-- <th>Description</th> -->
                                 <th width="5%" class="text-center">Responsible</th>
                                 <th width="15%">Due Date</th>
-                                <th width="5%">Priority</th>
+                                <!-- <th width="5%">Priority</th> -->
                                 <!-- <th>Tagged</th> -->
                                 <th width="5%">Status</th>
                                 <th width="5%">View</th>
@@ -114,6 +137,7 @@
                                 <td>
                                     <span v-if="item.agent_student_list" v-html="item.agent_student_list.list_code"></span><br>
                                     <!-- <span v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.name"></span><br> -->
+                                    <span @click="gotoAgentProfilePage(item.agent_student_list)" class=" cursor-pointer" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.name"></span><br/>
                                     <span @click="gotoAgentProfilePage(item.agent_student_list)" class="badge badge-pill badge-light-primary cursor-pointer" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.agent_code"></span>
                                 </td>
                                 <td>
@@ -132,11 +156,12 @@
                                 </td>
                                 <td>
                                     <span v-html="dDate(item.due_date)" :class="warningIconShow(item) && item.status < 2 ? 'text-warning' : ''"></span>
-                                    <i v-if="item.status < 2 && warningIconShow(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Due date already over'"></i>
-                                </td>
-                                <td>
+                                    <i v-if="item.status < 2 && warningIconShow(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Due date already over'"></i><br/>
                                     <span :class="'text-' + priority_status_color(item)" v-if="item.priority" v-html="item.priority.name"></span>
                                 </td>
+                                <!-- <td>
+                                    <span :class="'text-' + priority_status_color(item)" v-if="item.priority" v-html="item.priority.name"></span>
+                                </td> -->
                                 <!-- <td>
                                     <div v-for="(tagged, index2) in item.task_tagged" :key="index2">
                                         <span class="badge badge-pill badge-light-primary" v-if="tagged.user" v-html="tagged.user.name"></span>
@@ -200,10 +225,11 @@
     >
       <div>
         <div class="modal_form_heading">
-          <h5>
+          <!-- <h5>
             Task For
             <span class="badge badge-pill badge-light-secondary" v-if="editItem.agent_student_list" v-html="editItem.agent_student_list.list_code"></span>
-          </h5>
+          </h5> -->
+          <!-- <h5 v-html="editItem.title"></h5> -->
         </div>
 
         <div class="tab_section">
@@ -217,9 +243,25 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="form-group">
-                                    <label for="user_id"><b>Responsible</b> <span class="text-danger">*</span></label>
-                                    <treeselect  disabled v-model="editItem.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                <label for="description"><b>Description</b> <span class="text-danger"></span></label>
+                                <p v-html="editItem.description" style="background: #F9F9F9; border-radius: 5px; border: 1px solid lightgray; padding: 10px;"></p>
+                                <!-- <textarea disabled id="description" class="form-control" v-model="editItem.description" placeholder="Enter description"></textarea> -->
+                                <!-- <vue-editor disabled id="description editor1" :editor-toolbar="bodyContentCustomToolbar" v-model="editItem.description" placeholder="Enter description"></vue-editor> -->
+                            </div>
+                            <div class="col-12">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="user_id"><b>Responsible</b> <span class="text-danger">*</span></label>
+                                            <treeselect  disabled v-model="editItem.user_id" :options="userList" placeholder="Select user" id="user_id" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group" v-if="editItem.agent_student_list">
+                                            <label for="status_priority_id"><b>List Ref</b> <span class="text-danger">*</span></label>
+                                            <input type="text" disabled v-model="editItem.agent_student_list.list_code" class="form-control" id="title" placeholder="Enter titles">
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -229,33 +271,31 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="form-group">
-                                    <label for="edit_end_date"><b>Due Date</b> <span class="text-danger">*</span></label>
-                                        <flat-pickr
-                                            disabled
-                                            id="edit_end_date"
-                                            v-model="editItem.due_date"
-                                            :config="configs.flatpickr"
-                                            class="form-control"
-                                            placeholder="Select date"/>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="status_priority_id"><b>Priority</b> <span class="text-danger">*</span></label>
-                                    <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <label for="description"><b>Description</b> <span class="text-danger"></span></label>
-                                <p v-html="editItem.description" style="background: #F9F9F9; border-radius: 5px; border: 1px solid lightgray; padding: 10px;"></p>
-                                <!-- <textarea disabled id="description" class="form-control" v-model="editItem.description" placeholder="Enter description"></textarea> -->
-                                <!-- <vue-editor disabled id="description editor1" :editor-toolbar="bodyContentCustomToolbar" v-model="editItem.description" placeholder="Enter description"></vue-editor> -->
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="status"><b>Status</b> <span class="text-danger">*</span></label>
-                                    <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="edit_end_date"><b>Due Date</b> <span class="text-danger">*</span></label>
+                                                <flat-pickr
+                                                    disabled
+                                                    id="edit_end_date"
+                                                    v-model="editItem.due_date"
+                                                    :config="configs.flatpickr"
+                                                    class="form-control"
+                                                    placeholder="Select date"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="status_priority_id"><b>Priority</b> <span class="text-danger">*</span></label>
+                                            <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="status"><b>Status</b> <span class="text-danger">*</span></label>
+                                            <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-12" v-if="editItemFixed.status != 2">

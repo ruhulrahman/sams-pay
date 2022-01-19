@@ -93,7 +93,8 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="bs-stepper-content">
+                        <!-- <div class="bs-stepper-content"> -->
+                        <div class="">
                             <div id="bulk-student" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
 
                                 <enrolled-uni-student-list></enrolled-uni-student-list>

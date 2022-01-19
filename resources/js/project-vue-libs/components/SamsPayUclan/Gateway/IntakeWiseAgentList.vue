@@ -321,7 +321,11 @@
                                             <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
                                         </template>
                                         <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_request_form(item)">
-                                            <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'"></i> Communication
+                                            <!-- <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'"></i> Communication -->
+                                            <div class="position-relative d-inline-block mr-1">
+                                                <i class="fa fa-comment-o mr-1" v-tooltip="'Communicate with the agent about the list'"></i>
+                                                <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_communication_count"></span>
+                                            </div> Communication
                                         </b-dropdown-item>
                                         <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(item)">
                                             <div class="position-relative d-inline-block mr-1">

@@ -6,11 +6,13 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Communications</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Communications</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Communications</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Gateway</router-link></li>
-                                <li class="breadcrumb-item active">Communications</li>
+                                <!-- <li class="breadcrumb-item"><router-link to="/">Gateway</router-link></li> -->
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item active">Inbox</li>
                             </ol>
                         </div>
                     </div>

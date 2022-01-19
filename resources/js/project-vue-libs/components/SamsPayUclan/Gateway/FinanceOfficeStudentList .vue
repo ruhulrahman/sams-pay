@@ -1,7 +1,7 @@
 <template>
     <div>
 
-                <div class="card bg-light-gray" v-show="flag.show_filter">
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
             <div class="card-body">
                 <div class="row">
                     <div class="col">
@@ -46,76 +46,78 @@
             </div>
         </div>
 
-        <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
-            <div class="col-md-6 d-flex">
-                <div class="col-md-5 border-right">
-                    <div class="d-flex" v-if="agentListInfo.agent_company">
-                        <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
-                            <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
-                                <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
-                            </div>
-                        </div>
-                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
-                            <div class="avatar-wrapper align-center">
-                                <div class="avatar bg-light-warning mr-1">
-                                    <small class="avatar-content">
-                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
-                                    </small>
+        <div class="card">
+            <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
+                <div class="col-md-6 d-flex">
+                    <div class="col-md-5 border-right">
+                        <div class="d-flex" v-if="agentListInfo.agent_company">
+                            <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
+                                <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
+                                    <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
                                 </div>
                             </div>
-                        </router-link>
-                        <div>
-                            <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
-                            <p>
-                                <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
-                            </p>
+                            <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                                <div class="avatar-wrapper align-center">
+                                    <div class="avatar bg-light-warning mr-1">
+                                        <small class="avatar-content">
+                                            <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                        </small>
+                                    </div>
+                                </div>
+                            </router-link>
+                            <div>
+                                <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
+                                <p>
+                                    <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-4 border-right">
-                    List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                    <small v-html="dDate(agentListInfo.submitted_at)"></small>
-                    <h5 v-if="agentListInfo.agent_company.assigned_account_manager" v-html="agentListInfo.agent_company.assigned_account_manager.name"></h5>
-                </div>
-
-                <h6 class="ml-1 mt-25">
-                    <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
-                        <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
-                            <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
-                        </div>
+                    <div class="col-md-4 border-right">
+                        List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
+                        <small v-html="dDate(agentListInfo.submitted_at)"></small>
+                        <h5 v-if="agentListInfo.agent_company.assigned_account_manager" v-html="agentListInfo.agent_company.assigned_account_manager.name"></h5>
                     </div>
-                    <!-- <div class="avatar bg-light-primary mr-25">
-                        <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
-                    </div> -->
-                    <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
-                        <img class="rounded-circle" :src="country.flag_url" height="20"/>
-                    </div> -->
-                </h6>
 
+                    <h6 class="ml-1 mt-25">
+                        <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
+                            <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
+                                <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
+                            </div>
+                        </div>
+                        <!-- <div class="avatar bg-light-primary mr-25">
+                            <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
+                        </div> -->
+                        <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
+                            <img class="rounded-circle" :src="country.flag_url" height="20"/>
+                        </div> -->
+                    </h6>
+
+                </div>
+                <div class="col-md-6 text-right">
+                    <!-- <div class="col-md-9"> -->
+                        <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-50">
+                            Completed
+                            <i class="fa fa-check ml-1 text-success"></i>
+                        </span>
+                        <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light mr-50" v-on:click="reviewFinanceOfficeStudentList()">
+                            <span>Send Back To I.O.</span>
+                        </button>
+                        <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light mr-50'" v-on:click="submit_to_confirm_list()">
+                            <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                            <span v-if="disabled == true"> Completed</span>
+                            <span v-else> Send List to C.L</span>
+                        </button>
+                        <a download :href="info.download_url" class="btn btn-primary waves-effect mr-50"><i data-feather='download'></i> Download</a>
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                        <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
+                        <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
+                    <!-- </div> -->
+                    <!-- <div class="col-md-3">
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                    </div> -->
+                </div> 
             </div>
-            <div class="col-md-6 text-right">
-                <!-- <div class="col-md-9"> -->
-                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-50">
-                        Completed
-                        <i class="fa fa-check ml-1 text-success"></i>
-                    </span>
-                    <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light mr-50" v-on:click="reviewFinanceOfficeStudentList()">
-                        <span>Send Back To I.O.</span>
-                    </button>
-                    <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light mr-50'" v-on:click="submit_to_confirm_list()">
-                        <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                        <span v-if="disabled == true"> Completed</span>
-                        <span v-else> Send List to C.L</span>
-                    </button>
-                    <a download :href="info.download_url" class="btn btn-primary waves-effect mr-50"><i data-feather='download'></i> Download</a>
-                    <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                    <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
-                    <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
-                <!-- </div> -->
-                <!-- <div class="col-md-3">
-                    <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                </div> -->
-            </div> 
         </div>
 
         <!-- <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">

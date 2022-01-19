@@ -1,7 +1,6 @@
 <template>
     <div>
-        
-        <div class="card bg-light-gray" v-show="flag.show_filter">
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
             <div class="card-body">
                 <div class="row">
                     <div class="col">
@@ -46,102 +45,104 @@
             </div>
         </div>
         
-        <div class="col-md-12 d-flex content-header pt-2 pb-1">
-            <div class="col-md-6 d-flex">
-                <div class="col-md-5 border-right">
-                    <div class="d-flex" v-if="agentListInfo.agent_company">
-                        <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
-                            <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
-                                <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+        <div class="card">
+            <div class="col-md-12 d-flex content-header pt-2 pb-1">
+                <div class="col-md-6 d-flex">
+                    <div class="col-md-5 border-right">
+                        <div class="d-flex" v-if="agentListInfo.agent_company">
+                            <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
+                                <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
+                                    <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+                                </div>
+                            </div>
+                            <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                                <div class="avatar-wrapper align-center">
+                                    <div class="avatar bg-light-warning mr-1">
+                                        <small class="avatar-content">
+                                            <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                        </small>
+                                    </div>
+                                </div>
+                            </router-link>
+                            <div>
+                                <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
+                                <p>
+                                    <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                </p>
                             </div>
                         </div>
-                        <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
-                            <div class="avatar-wrapper align-center">
+                    </div>
+                    <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                    <div class="col-md-2">
+                        <div class="d-flex">
+                            <div class="avatar-wrapper align-center"  v-if="agentListInfo.io_supervisor">
+                                <div class="avatar bg-light-primary mr-1">
+                                    <small class="avatar-content" v-html="avatarText(agentListInfo.io_supervisor.name)" v-tooltip="agentListInfo.io_supervisor.name"></small>
+                                </div>
+                            </div>
+                            <div @click="addIoSupervisor(agentListInfo)" v-if="!agentListInfo.io_supervisor" class="avatar-wrapper align-center">
                                 <div class="avatar bg-light-warning mr-1">
                                     <small class="avatar-content">
                                         <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
                                     </small>
                                 </div>
                             </div>
-                        </router-link>
+                        </div>
+                        
+                    </div> -->
+                    <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
+                    <div class="col-md-4 border-right">
+                        List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
+                        <small v-html="dDate(agentListInfo.submitted_at)"></small>
+                        <h5 v-if="agentListInfo.agent_company.assigned_account_manager" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></h5>
+                    </div>
+                    <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
+                    <!-- <div class="col-md-6" style="margin-top: -24px;">
+                        <span class="ml-1" v-if="agentListInfo.io_supervisor"> 
+                            <treeselect v-model="agentListInfo.io_status" @select="io_status_updated(agentListInfo)" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                        </span>
+                    </div>   -->
+                    <!-- <div class="col-md-4">
                         <div>
-                            <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
-                            <p>
-                                <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
-                            </p>
+                            <treeselect v-model="agentListInfo.io_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
                         </div>
                     </div>
-                </div>
-                <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
-                <div class="col-md-2">
-                    <div class="d-flex">
-                        <div class="avatar-wrapper align-center"  v-if="agentListInfo.io_supervisor">
-                            <div class="avatar bg-light-primary mr-1">
-                                <small class="avatar-content" v-html="avatarText(agentListInfo.io_supervisor.name)" v-tooltip="agentListInfo.io_supervisor.name"></small>
+                    <div class="col-md-3">
+                        <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
+                    </div> -->
+
+                    <h6 class="ml-1 mt-25">
+                        <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
+                            <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
+                                <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
                             </div>
                         </div>
-                        <div @click="addIoSupervisor(agentListInfo)" v-if="!agentListInfo.io_supervisor" class="avatar-wrapper align-center">
-                            <div class="avatar bg-light-warning mr-1">
-                                <small class="avatar-content">
-                                    <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
-                                </small>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div> -->
-                <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
-                <div class="col-md-4 border-right">
-                    List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                    <small v-html="dDate(agentListInfo.submitted_at)"></small>
-                    <h5 v-if="agentListInfo.agent_company.assigned_account_manager" v-html="agentListInfo.agent_company.assigned_account_manager.name"></h5>
-                </div>
-                <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
-                <!-- <div class="col-md-6" style="margin-top: -24px;">
-                    <span class="ml-1" v-if="agentListInfo.io_supervisor"> 
-                        <treeselect v-model="agentListInfo.io_status" @select="io_status_updated(agentListInfo)" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
-                    </span>
-                </div>   -->
-                <!-- <div class="col-md-4">
-                    <div>
-                        <treeselect v-model="agentListInfo.io_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
-                </div> -->
+                        <!-- <div class="avatar bg-light-primary mr-25">
+                            <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
+                        </div> -->
+                        <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
+                            <img class="rounded-circle" :src="country.flag_url" height="20"/>
+                        </div> -->
+                    </h6>
 
-                <h6 class="ml-1 mt-25">
-                    <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
-                        <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
-                            <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
-                        </div>
-                    </div>
-                    <!-- <div class="avatar bg-light-primary mr-25">
-                        <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
-                    </div> -->
-                    <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
-                        <img class="rounded-circle" :src="country.flag_url" height="20"/>
-                    </div> -->
-                </h6>
-
-            </div>
-            <div class="col-md-6 text-right">
-                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-1">
-                        Completed
-                        <i class="fa fa-check ml-1 text-success"></i>
-                    </span>
-                    <button v-if="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_finance_office()">
-                        <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                        <!-- <span v-if="disabled == true"> Completed</span> -->
-                        <span> Send List to Finance Office</span>
-                    </button>
-                    <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
-                    
-                    <i v-if="info.review_reason" class="fa fa-info-circle text-warning fa-lg mr-1" aria-hidden="true" v-tooltip="'Review Reason: '+info.review_reason"></i>
-                    
-                    <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
-                    <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                </div>
+                <div class="col-md-6 text-right">
+                        <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-1">
+                            Completed
+                            <i class="fa fa-check ml-1 text-success"></i>
+                        </span>
+                        <button v-if="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_finance_office()">
+                            <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                            <!-- <span v-if="disabled == true"> Completed</span> -->
+                            <span> Send List to Finance Office</span>
+                        </button>
+                        <!-- <button @click="io_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect" style="margin-left: 4%;">Save </button> -->
+                        
+                        <i v-if="info.review_reason" class="fa fa-info-circle text-warning fa-lg mr-1" aria-hidden="true" v-tooltip="'Review Reason: '+info.review_reason"></i>
+                        
+                        <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                </div>
             </div>
         </div>
 
@@ -866,6 +867,7 @@ export default{
                 // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
                 const params = { list_id: this.list_id }
                 var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), params);
+                this.getAgentInfoData();
                 this.getInternationListData();
                 // ref.alert(res.msg);
                 Swal.fire({

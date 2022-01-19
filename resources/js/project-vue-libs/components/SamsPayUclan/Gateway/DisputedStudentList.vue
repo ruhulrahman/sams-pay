@@ -1,10 +1,11 @@
 <template>
     <main-layout>
         <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
+            <div class="content-header-left col-md-6 col-6 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Gateway</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Gateway</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Gateway</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
@@ -14,26 +15,21 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-6 col-6 text-right">
+                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+            </div>
         </div>
-        <div class="card student-list-card">
-            <div class="card-body p-0">
-                <div class="row p-2">
-                    <div class="col-md-6">
-                        <h3>Dispute List</h3>
-                    </div>
-                    <div class="col-md-6 text-right">
 
-                        <!-- <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
-                            <b-dropdown-item download :href="info.download_url">
-                                Excel                                            
-                            </b-dropdown-item>
-                        </b-dropdown> -->
 
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+
+        <div class="card bg-light-gray" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
@@ -47,16 +43,7 @@
                         <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <!-- <div class="col-md-3">
-                        <flat-pickr
-                        id="edit_end_date"
-                        v-model="search.start_date"
-                        :config="configs.flatpickr2"
-                        class="form-control"
-                        placeholder="Select start date"/>
-                    </div> -->
+                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <div class="form-row">
                             <div class="col-6 form-group">
@@ -77,17 +64,38 @@
                         <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
                     </div>
                     <div class="col-md-3">
-                        <div class="form-row">
-                            <div class="col">
-                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
-                            </div>                            
+                        <div class="form-row">                         
                             <div class="col">
                                 <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
                                 <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
+                            <div class="col">
+                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                            </div>   
                         </div>
                     </div>
-                </div>     
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card student-list-card">
+            <div class="card-body p-0">
+                <div class="row p-2">
+                    <div class="col-md-6">
+                        <h3>Dispute List</h3>
+                    </div>
+                    <div class="col-md-6 text-right">
+
+                        <!-- <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
+                            <b-dropdown-item download :href="info.download_url">
+                                Excel                                            
+                            </b-dropdown-item>
+                        </b-dropdown> -->
+
+                        <!-- <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button> -->
+                    </div>
+                </div> 
 
                 <div class="table-responsive">
                     <table class="table" style="width:100%;">

@@ -573,6 +573,7 @@ class AjaxController extends Controller{
 			foreach($qbd as $row){
 
 				$total_task_count = model('Task')::where('as_list_id', $row->id)->count();
+				$total_communication_count = model('StudentListRequest')::where('list_id', $row->id)->count();
 
 				$agent_country_code=NULL;
 
@@ -650,6 +651,7 @@ class AjaxController extends Controller{
 				$tmp['total_fo_approved'] = (int) $total_fo_approved;
 				$tmp['total_cl_approved'] = (int) $total_cl_approved;
 				$tmp['total_task_count'] = (int) $total_task_count;
+				$tmp['total_communication_count'] = (int) $total_communication_count;
 				$tmp['projected_comm'] = (int) $projected_comm;
 				array_push($result, $tmp);
 
@@ -2205,7 +2207,7 @@ class AjaxController extends Controller{
 			])->where('finance_office_status', $fo_status_completed->id)
 			->count();
 
-			if ($fo_status == $fo_status_completed_data) {
+			if ($fo_status > 0 &&  ($fo_status == $fo_status_completed_data)) {
 				return res_msg('Total Commission', 200, [
 					'data' => TRUE
 				]);
