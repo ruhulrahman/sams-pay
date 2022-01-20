@@ -6,7 +6,7 @@ use App\Models\UniversityIntake;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
-class MakeIntakeDraft extends Command
+class MakeIntakeClose extends Command
 {
     /**
      * The name and signature of the console command.
@@ -43,6 +43,7 @@ class MakeIntakeDraft extends Command
         $status_closed = get_status('intake_status_closed');
         $status_draft = get_status('intake_status_draft');
         $status_active = get_status('intake_status_published');
+        
         UniversityIntake::whereDate('end_date', '<', new Carbon())
         ->whereIn('status', [$status_active->id, $status_draft->id])->update([
             'status' => $status_closed->id
