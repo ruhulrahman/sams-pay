@@ -57,6 +57,8 @@ import Logout from './Logout.vue';
 import Invoices from './Invoices';
 import UserSignUp from './UserSignUp.vue';
 
+import ChangePassword from './User/ChangePassword.vue';
+
 export default [
   { 
     path: '/',
@@ -261,5 +263,9 @@ export default [
     path: '/user-signup/:token',
     component: UserSignUp,
     name: 'UserSignUp'
+  }, {
+    path: '/user/change-password',
+    component: ChangePassword,
+    name: 'ChangePassword'
   }
 ]

@@ -101,7 +101,7 @@
                 </li>
                 
                 <li class="nav-item dropdown dropdown-user" :class="flag.acc_dropdown?'show':''">
-                    <a class="nav-link dropdown-toggle dropdown-user-link" id="dropdown-user" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" v-on:click="acc_dropdown()">
+                    <a class="nav-link dropdown-toggle dropdown-user-link" id="dropdown-user" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" v-on:click="acc_dropdown()"  v-click-outside="close_acc_dropdown">
 
                         <div class="user-nav d-sm-flex d-none">
                             <span class="user-name font-weight-bolder" v-html="cn(store_auth_user, 'name', 'User')"></span>
@@ -116,6 +116,9 @@
                     <div class="dropdown-menu dropdown-menu-right" :class="flag.acc_dropdown?'show':''" aria-labelledby="dropdown-user">
                         <!-- <a class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="user"></i> Profile</a> -->
                         <!-- <a v-on:click="logout()" class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="power"></i> Logout</a> -->
+                        <router-link to="/user/change-password" class="dropdown-item">
+                            <i class="mr-50" data-feather="key"></i> Change Password
+                        </router-link>
                         <router-link to="/logout" class="dropdown-item">
                             <i class="mr-50" data-feather="power"></i> Logout
                         </router-link>
@@ -741,6 +744,9 @@ export default{
             if (row.url) {
                 window.location.href = row.url;
             }
+        },
+        close_acc_dropdown: function(){
+            this.flag.acc_dropdown=false;
         }
     },
     computed:{

@@ -1734,6 +1734,64 @@ class AjaxController extends Controller{
 
 			return res_msg('Selected user information deleted successfully!.');
 
+		}elseif($name=="reset_user_password"){
+
+			$validator = Validator::make($req->all(), [
+				'old_password'=>'required',
+				'password'=>'required|string|min:8|max:30|								required_with:confirm_password|same:confirm_password',
+				'confirm_password'=>'required|string|min:8|max:30',
+			]);
+
+			if($validator->fails()){
+            
+				$errors=$validator->errors()->all();
+				return response(['msg'=>$errors[0]], 422);
+	  
+			}
+
+			if (!\Hash::check($req->old_password, $auth_user->password)) {
+				return res_msg('Old password do not matched', 403);
+			}
+
+			$auth_user->password = \Hash::make($req->password);
+			$auth_user->update();
+
+			/* $mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($auth_uni, $user);
+			
+			$subject="Your password has been changed";
+
+			$html_body=$mail_view->with([
+					'time'=>now()->toDateTimeString()
+			])->render();
+
+			postmark_tsn_email($mail_from, $user->email, $subject, $html_body); */
+
+			try{
+
+				$mail_view=new \App\Mail\University\AfterPasswordUpdateEmail($auth_uni, $auth_user);
+			
+				$subject="Your password has been changed";
+	
+				$html_body=$mail_view->with([
+						'time'=>now()->toDateTimeString()
+				])->render();
+
+				$mail=new \App\Helpers\SendMailViaDbConfig(
+					$auth_uni, $subject
+				);
+
+				$mail->setBody(
+					$html_body
+				)->setRecipient(
+					$auth_user->email
+				)->send();
+
+			}catch(\Exception $ex) {
+				info($ex->getMessage());
+			}
+
+			return res_msg('Login password updated successfully!');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
