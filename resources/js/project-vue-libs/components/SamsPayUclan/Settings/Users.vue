@@ -25,7 +25,7 @@
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3>Users</h3>
-                        <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + listData ? listData.length : '0'"></small>
+                        <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + getListTotalLength(listData)"></small>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
@@ -189,6 +189,13 @@ export default{
         this.setup_urls();
     },
     methods:{
+        getListTotalLength: function (listData) {
+            if (listData && listData.length) {
+                return listData.length
+            } else {
+                return '0'
+            }
+        },
         toggle_right_sidebar_form: function(){
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
             this.form.user = {}
