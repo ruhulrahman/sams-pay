@@ -808,6 +808,15 @@ class AjaxController extends Controller{
 				'total_students'=>$total_students
 			]);
 
+		} else if ($name = "get_auth_university_users_count") {
+			$users_count = model('User')::where([
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
+			])->count();
+
+			return res_msg('Auth University Users count', 200, [
+				'users_count'=>$users_count,
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

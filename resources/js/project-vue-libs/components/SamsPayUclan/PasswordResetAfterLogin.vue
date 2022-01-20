@@ -27,11 +27,11 @@
                                                     <label for="confirm_password">Confirm password <span class="text-danger">*</span></label>
                                                     <input type="password" v-model="form.user.confirm_password" class="form-control" id="confirm_password" placeholder="Enter confirm password" @keyup.enter="resetPassword()"/>
                                                 </div>
-                                                <dib class="form-row">
+                                                <div class="form-row">
                                                     <div class="col text-right">
                                                         <button type="button" class="btn btn-success" @click.prevent="resetPassword()">Reset Password</button>
                                                     </div>
-                                                </dib>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -80,6 +80,7 @@ export default{
                     confirm_password: '',
                 }
             },
+            users_count: 0,
         };
     },
     computed: {
@@ -99,8 +100,26 @@ export default{
     },
     created: async function () {
         this.setup_urls();
+        this.universityUsers()
     },
     methods:{
+        universityUsers: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.wait_me_insert_form');
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_auth_university_users_count'));
+                ref.users_count = res.data.users_count
+                if (ref.users_count > 1) {
+                    this.$router.push('/dashboard')
+                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.wait_me_insert_form', 'hide');
+            }
+        },
         getUniversityProfileData: async function () {
             var ref=this;
             var jq=ref.jq();
@@ -123,7 +142,7 @@ export default{
                 ref.wait_me('.wait_me_edit_form');
                 var res = await jq.post(ref.url('api/v1/university/ajax/reset_user_password'), ref.form.user);
                 this.$router.push('/dashboard')
-                this.$router.reload()
+                // this.$router.reload()
                 ref.alert(res.msg);
 
             } catch (err) {
