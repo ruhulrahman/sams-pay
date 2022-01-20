@@ -33,7 +33,7 @@ class University extends Model
     public function getLogoUrlAttribute(){
 
       if($this->logo_media_id){
-        return tmp_aws_media($this->logo);
+        return tmp_aws_media($this->logo_media_id);
       }else return no_img();
 
     }
