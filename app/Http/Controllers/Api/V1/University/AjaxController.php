@@ -5782,6 +5782,21 @@ class AjaxController extends Controller{
 			$user->password = Hash::make($req->password);
 			$user->reset_password = 0;
 			$user->update();
+
+			$super_admin_role = model('Role')::where('role_code', 'uni_role_1')->first();
+			$role_permits = model('RolePermit')::where('role_id', $super_admin_role->id)->get();
+			model('UserRole')::create([
+				'user_id' => $user->id,
+				'role_id' => $super_admin_role->id,
+			]);
+
+			foreach($role_permits as $role_permit) {
+				model('UserPermission')::create([
+					'user_id' => $user->id,
+					'permission_id' => $role_permit->permit_id,
+				]);
+			}
+			
 			
             $uni=$auth_uni;
             if(empty($uni)){

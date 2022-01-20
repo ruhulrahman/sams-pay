@@ -26,7 +26,9 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        $schedule->command('command:submit_intake_student')->everyMinute();
+        // $schedule->command('command:submit_intake_student')->everyMinute();
+        $schedule->command('command:submit_intake_student')->daily();
+        $schedule->command('command:make_intake_close')->daily();
     }
 
     /**

@@ -123,6 +123,7 @@ export default{
                 ref.wait_me('.wait_me_edit_form');
                 var res = await jq.post(ref.url('api/v1/university/ajax/reset_user_password'), ref.form.user);
                 this.$router.push('/dashboard')
+                this.$router.reload()
                 ref.alert(res.msg);
 
             } catch (err) {
