@@ -799,7 +799,10 @@ export default{
 
             try{
                 ref.wait_me('.wait_me_form');
-                const params = Object.assign({}, this.form.suite_email, { total_receiver: this.form.suite_email.agent_company_ids.length })
+                const othersData = { 
+                    total_receiver: this.form.suite_email.agent_company_ids ? this.form.suite_email.agent_company_ids.length : 0
+                }
+                const params = Object.assign({}, this.form.suite_email, othersData)
                 var res = await jq.post(ref.url('api/v1/university/ajax/draft_marketing_suite_data'), params);
                 // ref.alert(res.msg);
                 this.msEmail = res.data.data

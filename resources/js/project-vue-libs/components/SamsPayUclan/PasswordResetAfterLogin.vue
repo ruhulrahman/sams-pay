@@ -141,6 +141,20 @@ export default{
             try{
                 ref.wait_me('.wait_me_edit_form');
                 var res = await jq.post(ref.url('api/v1/university/ajax/reset_user_password'), ref.form.user);
+                ref.$store.commit('siteInfo', {
+                    key: 'auth_user',
+                    val: res.data.user
+                });
+                
+                ref.$store.commit('siteInfo', {
+                    key: 'permission_disable',
+                    val: res.data.permission_disable
+                });
+
+                ref.$store.commit('siteInfo', {
+                    key: 'university',
+                    val: res.data.university
+                });
                 this.$router.push('/dashboard')
                 // this.$router.reload()
                 ref.alert(res.msg);

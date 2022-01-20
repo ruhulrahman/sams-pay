@@ -741,7 +741,9 @@ export default{
 							label: item.name
 						}
 					})
-					this.search.intake_id = this.treeselectIntakeList[0].id
+					if (this.treeselectIntakeList && this.treeselectIntakeList.length) {
+						this.search.intake_id = this.treeselectIntakeList[0].id
+					}
 				}
 
             } catch (err) {

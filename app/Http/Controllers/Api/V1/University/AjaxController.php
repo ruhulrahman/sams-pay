@@ -5827,7 +5827,11 @@ class AjaxController extends Controller{
 
             postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
-			return res_msg('Password has been reset successfully!');
+			return res_msg('Password has been reset successfully!', 200, [
+				'user'=>$user,
+                'permission_disable' => config('permission.disable_role_permission'),
+                'university'=>$user->university
+			]);
 
 		} else if ($name == "add_user_with_role") {
 
@@ -7886,11 +7890,11 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				'campaign_name' => 'required',
 				'subject' => 'required',
-				'agent_company_ids' => 'required',
+				// 'agent_company_ids' => 'required',
 			], [
 				'campaign_name.required'=>'Please fill the campaign name filed.',
 				'subject.required'=>'Please fill the Subject filed.',
-				'agent_company_ids.required'=>'Please select Recipients.',
+				// 'agent_company_ids.required'=>'Please select Recipients.',
 			]);
 
 			if ($validator->fails()) {
