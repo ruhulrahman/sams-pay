@@ -389,17 +389,17 @@ export default {
 }
 
 .bg-light-gray {
-  background: rgb(212 212 212);
+  background: rgb(212 212 212) !important;
 }
 
 .box-shadow {
-  box-shadow: 0px 1px 3px #c2c2c2
+  box-shadow: 0px 1px 3px #c2c2c2 !important;
 }
 .zoom {
-  transition: 400ms;
+  transition: 400ms !important;
 }
 .zoom:hover {
-  transform: scale(1.5);
+  transform: scale(1.5) !important;
 }
 .card {
     box-shadow: none !important;

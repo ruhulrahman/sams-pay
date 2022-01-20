@@ -1393,6 +1393,37 @@ export default{
                 }
             }
 
+            if (dropdown.code == 'student_io_status_tagged_for_future') {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger ml-2'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Tagged For Future!',
+                    html: `Are you sure do you want tagged for future student <b>${item.student_name}</b>?<br/><br/><p>Remeber, If you make io status as tagged for future, this student will be out of this list.</p>`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    // reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+        
+                        this.io_status_call_by_condition(item, dropdown)
+
+                    }
+                })
+            } else {
+                this.io_status_call_by_condition(item, dropdown)
+            }
+
+
+        },
+        io_status_call_by_condition: function(item, dropdown) {
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',

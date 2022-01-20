@@ -77,7 +77,8 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="bs-stepper-content">
+                        <!-- <div class="bs-stepper-content"> -->
+                        <div class="">
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
                                 <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></submitted-unsubmitted-student-list>
                             </div>

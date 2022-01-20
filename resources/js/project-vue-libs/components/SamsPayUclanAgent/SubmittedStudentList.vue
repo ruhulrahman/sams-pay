@@ -1,27 +1,14 @@
 <template>
 
     <div>
-
-        <div class="card agency-list-card">
-            <div class="card-body p-0">
-                <div class="row p-2">
-                    <div class="col-md-6">
-                        <h3>Submitted Student List</h3>
-                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
-                    </div>
-                    <div class="col-md-6 text-right">
-
-                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
-                            <b-dropdown-item download :href="info.download_url">
-                                Excel
-                            </b-dropdown-item>
-                        </b-dropdown>
-
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
@@ -40,8 +27,7 @@
                         placeholder="Select start date"/>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
                     </div>
@@ -51,13 +37,34 @@
                     <div class="col-md-3">
                         <div class="form-row">
                             <div class="col">
-                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>                            
                             <div class="col">
                                 <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
-                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card agency-list-card">
+            <div class="card-body p-0">
+                <div class="row p-2">
+                    <div class="col-md-6">
+                        <h3>Submitted Student List</h3>
+                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
+                    </div>
+                    <div class="col-md-6 text-right">
+
+                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
+                            <b-dropdown-item download :href="info.download_url">
+                                Excel
+                            </b-dropdown-item>
+                        </b-dropdown>
+
+                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
 
@@ -204,10 +211,10 @@
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                                 </td> -->
                                 <td class="text-center px-1">
-                                    <span v-html="dMonth(item.start_date)"></span>
+                                    <span v-html="dDate(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center py-1">
-                                    <button type="button" class="btn btn-outline-primary btn-sm mr-25"          v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
+                                    <button type="button" class="btn btn-outline-primary btn-sm mr-25" v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
                                     >
                                         <i aria-hidden="true" class="fa fa-list-ul"></i>
                                     </button>
