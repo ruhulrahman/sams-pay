@@ -146,15 +146,16 @@ export default{
                     val: res.data.user
                 });
                 
-                ref.$store.commit('siteInfo', {
-                    key: 'permission_disable',
-                    val: res.data.permission_disable
-                });
+                // ref.$store.commit('siteInfo', {
+                //     key: 'permission_disable',
+                //     val: res.data.permission_disable
+                // });
 
-                ref.$store.commit('siteInfo', {
-                    key: 'university',
-                    val: res.data.university
-                });
+                // ref.$store.commit('siteInfo', {
+                //     key: 'university',
+                //     val: res.data.university
+                // });
+
                 this.$router.push('/dashboard')
                 // this.$router.reload()
                 ref.alert(res.msg);

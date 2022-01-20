@@ -686,7 +686,10 @@ export default{
         },
 		getDataByIntake: async function(intake_id) {
 			// const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
-			const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
+			let ObjectIntake
+			if (this.intakeList && this.intakeList.length) {
+				ObjectIntake = this.intakeList.find(item => item.id == intake_id)
+			}
 			this.intakeItem = ObjectIntake ? ObjectIntake : {}
 			this.dashboard_init_data(intake_id)
 			this.dashboard_gateway_statistics(intake_id)
@@ -762,7 +765,7 @@ export default{
 				this.auto_verified_statistics.series = [res.data.auto_verify_data.total_verify_percentage]
 				this.conversionData = res.data.conversion_data
 				this.conversion_statistics.series = [res.data.conversion_data.total_approved_percentage]
-				console.log('Res', res)
+				// console.log('Res', res)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             } finally {

@@ -5827,6 +5827,8 @@ class AjaxController extends Controller{
 
             postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
+			$user = model('User')::with('user_permissions.permission', 'university')->find($req->id);
+
 			return res_msg('Password has been reset successfully!', 200, [
 				'user'=>$user,
                 'permission_disable' => config('permission.disable_role_permission'),
