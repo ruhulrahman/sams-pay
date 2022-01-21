@@ -422,18 +422,20 @@ export default{
             var jq=ref.jq();
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_university_course_level_list'));
-                this.courseLevelList = res.data.list.map(item => {
-                    return {
-                        id: item.course_level.id,
-                        label: item.course_level.name
-                    }
-                });
-                this.courseTitleList = res.data.list.map(item => {
-                    return {
-                        id: item.course_level.id,
-                        label: item.course_level.name
-                    }
-                });
+                if (res.data.list && res.data.list.length) {
+                    this.courseLevelList = res.data.list.map(item => {
+                        return {
+                            id: item.course_level.id,
+                            label: item.course_level.name
+                        }
+                    });
+                    this.courseTitleList = res.data.list.map(item => {
+                        return {
+                            id: item.course_level.id,
+                            label: item.course_level.name
+                        }
+                    });
+                }
                 // console.log('this.courseLevelList', res.data.list)
 
             } catch (err) {
