@@ -128,7 +128,7 @@
                     </span>
                     <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
                     <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
-                    <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_agent()">
+                    <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_agent(list_id)">
                         <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                         <span> Send List to Agent</span>
                     </button>
@@ -603,7 +603,7 @@ export default{
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
         },
-        submit_to_agent: function(){
+        submit_to_agent: function(list_id){
             if(!this.permission_check('cl_completed_button')) {
                 return;
             }
@@ -626,17 +626,17 @@ export default{
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.submit_to_agent_confirm()
+                    this.submit_to_agent_confirm(list_id)
                 }
             })
         },
-        submit_to_agent_confirm: async function(){
+        submit_to_agent_confirm: async function(list_id){
 
             var ref=this;
             var jq=this.jq();
 
             try{
-                const params = { list_id: this.list_id }
+                const params = { list_id: list_id }
                 var res = await jq.post(ref.url('api/v1/uclan/ajax/agent_student_submit_to_agent'), params);
 
                 this.getConfirmedListData();

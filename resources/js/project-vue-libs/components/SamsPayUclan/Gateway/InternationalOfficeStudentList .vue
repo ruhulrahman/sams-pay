@@ -852,7 +852,7 @@ export default{
                 // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
                 const params = { list_id: this.list_id }
                 var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_finance_office'), params);
-                this.getAgentInfoData();
+                // this.getAgentInfoData();
                 this.getInternationListData();
                 // ref.alert(res.msg);
                 Swal.fire({

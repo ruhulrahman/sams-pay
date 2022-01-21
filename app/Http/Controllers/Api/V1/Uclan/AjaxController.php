@@ -1325,7 +1325,6 @@ class AjaxController extends Controller{
 			return res_msg('Marketing suite email has been sent successfully!.');
 
 		}elseif($name=="agent_student_submit_to_agent"){
-
 			$cl_status_confirmed =get_status('cl_status_confirmed');
 			$fo_status_completed =get_status('student_fo_status_completed');
 
@@ -1343,18 +1342,17 @@ class AjaxController extends Controller{
 			]);
 
 			$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
-
 			
 			$uni_status_active=get_status('uni_agent_status_approved');
-
+			info($as_list);
 			if(cn($as_list, 'agent_company.uni_status_id', NULL) && $as_list->agent_company->uni_status_id==$uni_status_active->id){
-
+				// info($as_list);
 				try{
 
 					$agent_users=model('User')::where([
 						'active'=>1,
 						'user_type'=>'agent',
-						'institute_id'=>$as_list->agent_company_id
+						'institute_id'=> $as_list->agent_company_id
 					])->get();
 		
 					\Notification::send(
@@ -1366,18 +1364,13 @@ class AjaxController extends Controller{
 	
 					$mail_from='newsletter@samsglobal.co.uk';
 					$subject="Student list confirmation notification";
-
-					$io_status_tagged_for_future = get_status('student_io_status_tagged_for_future');	
-					$agent_students_for_future_payment = model('AgentStudent')::where([
-						'agent_company_id' => $as_list->agent_company_id,
-						'io_status' => $io_status_tagged_for_future->id,
-					])->where('list_id', $as_list->id)->get();
 	
+	
+					$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
+					
 					foreach($agent_users as $user){
-	
-						$mail_view=new \App\Mail\University\StudentListConfirmation($as_list);
 			
-						$html_body=$mail_view->with([
+						$html_body= (clone $mail_view)->with([
 							'mail_to'=>$user->email
 						])->render();
 			
@@ -1398,7 +1391,7 @@ class AjaxController extends Controller{
 					}
 	
 				}catch (\Exception $ex){
-					$ex->getMessage();
+					return res_msg($ex->getMessage(), 403);
 				}
 
 			}
