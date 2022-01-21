@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="col-md-6 col-6 text-right">
-                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+                <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
                 <router-link v-if="permission_check('agent_add')" class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
                     <i data-feather="plus-square"></i>
                     Add New Agent

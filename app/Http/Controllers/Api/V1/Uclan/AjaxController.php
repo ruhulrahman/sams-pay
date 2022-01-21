@@ -1366,8 +1366,12 @@ class AjaxController extends Controller{
 	
 					$mail_from='newsletter@samsglobal.co.uk';
 					$subject="Student list confirmation notification";
-	
-	
+
+					$io_status_tagged_for_future = get_status('student_io_status_tagged_for_future');	
+					$agent_students_for_future_payment = model('AgentStudent')::where([
+						'agent_company_id' => $as_list->agent_company_id,
+						'io_status' => $io_status_tagged_for_future->id,
+					])->where('list_id', $as_list->id)->get();
 	
 					foreach($agent_users as $user){
 	

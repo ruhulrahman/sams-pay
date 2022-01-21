@@ -77,7 +77,7 @@
                             Add All Students To Intake
                         </button> -->
 
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
 
@@ -473,7 +473,7 @@ export default{
                 intake_id: null,
             }
 
-            this.getListData();
+            this.searchData();
         },
         async searchData () {
             this.getListData();

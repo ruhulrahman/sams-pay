@@ -20,7 +20,7 @@
                 </div>
             </div>
             <div class="col-md-6 col-6 text-right">
-                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+                <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
                 <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="gotoImportAgentMultipleStudentPage()">
                     <i data-feather="plus-square"></i>
                     Import Agents' Lists
