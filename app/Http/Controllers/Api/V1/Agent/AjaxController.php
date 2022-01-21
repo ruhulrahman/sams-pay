@@ -190,7 +190,7 @@ class AjaxController extends Controller
 						'agent_company_id' => $agent_company->id,
 						'io_status' => $io_status_tagged_for_future->id,
 					])
-					// ->whereIn('list_id', $list_ids)
+					->whereIn('list_id', $list_ids)
 					->orderBy('id', 'desc');
 	
 				if ($req->country_id) {

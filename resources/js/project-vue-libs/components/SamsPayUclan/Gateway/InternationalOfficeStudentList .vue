@@ -1386,7 +1386,7 @@ export default{
 
                 swalWithBootstrapButtons.fire({
                     title: 'Tagged For Future!',
-                    html: `Are you sure do you want tagged for future student <b>${item.student_name}</b>?<br/><br/><p>Remeber, If you make io status as tagged for future, this student will be out of this list.</p>`,
+                    html: `Are you sure you want to tagged for future student <b>${item.student_name}</b>?<br/><br/><p>Remeber, If you make io status as tagged for future, this student will be out of this list.</p>`,
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonText: 'Yes',
