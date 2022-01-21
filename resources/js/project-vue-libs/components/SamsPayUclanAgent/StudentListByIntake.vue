@@ -28,6 +28,7 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Student List</h3>
+                        <p>This list is not submitted yet</p>
                     </div>
                     <div class="col-md-6 text-right" v-show="inDeadline" >
 
@@ -244,7 +245,7 @@
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                                 </td>
                                 <td class="text-center px-1">
-                                    <span v-html="dMonth(item.start_date)"></span>
+                                    <span v-html="dDate(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small><br>

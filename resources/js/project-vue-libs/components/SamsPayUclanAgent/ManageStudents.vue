@@ -28,6 +28,50 @@
             </div>
         </div>
 
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-2">
+                        <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <!-- <div class="col-md-2">
+                        <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
+                    </div> -->
+                    <div class="col-md-2">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
+                    </div>
+                    <div class="col-md-1">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
+                    </div>
+                    <div class="col-md-1">
+                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.intake_id" :options="intakeTreeselectList" id="intake_id" placeholder="Select Intake" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-row">
+                            <div class="col">
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                            </div>                            
+                            <div class="col">
+                                <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
+                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="card agency-list-card">
             <div class="card-body p-0">
                 <div class="row p-2">
@@ -58,41 +102,6 @@
                         <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
                             <div class="alert-body">
                                 <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-2">
-                        <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-2">
-                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
-                    </div>
-                    <!-- <div class="col-md-2">
-                        <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
-                    </div> -->
-                    <div class="col-md-2">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
-                    </div>
-                    <div class="col-md-1">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
-                    </div>
-                    <div class="col-md-1">
-                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
-                    </div>
-                    <div class="col-md-2">
-                        <treeselect v-model="search.intake_id" :options="intakeTreeselectList" id="intake_id" placeholder="Select Intake" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="form-row">
-                            <div class="col">
-                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
-                            </div>                            
-                            <div class="col">
-                                <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
-                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>
                         </div>
                     </div>
@@ -253,10 +262,11 @@
                                 </td> -->
                                 <td class="text-center px-1">
                                     <!-- <span v-html="dMonth(item.start_date)"></span> -->
-                                    <span v-html="dDate(item.start_date)"></span>
+                                    <span v-html="dDate(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center">
-                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
+                                    <small v-if="item.submission_status.name == '-'" v-html="item.submission_status.name"></small>
+                                    <small v-else :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                     <!-- <small class="d-block text-muted" v-html="dMonth(item.intake_month)"></small> -->
                                     <small v-if="cn(item, 'intake.intake_month', null)" class="d-block text-muted" v-html="dMonth(item.intake.intake_month)"></small>
                                 </td>

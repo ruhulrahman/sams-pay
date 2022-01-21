@@ -48,7 +48,7 @@
         <div class="card">
             <div class="col-md-12 d-flex content-header pt-2 pb-1">
                 <div class="col-md-6 d-flex">
-                    <div class="col-md-5 border-right">
+                    <div class="col-md-7 border-right">
                         <div class="d-flex" v-if="agentListInfo.agent_company">
                             <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
                                 <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
@@ -91,10 +91,10 @@
                         
                     </div> -->
                     <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
-                    <div class="col-md-5 border-right">
+                    <div class="col-md-5">
                         List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                        Submission: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
-                        <span v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
+                        Submitted: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
+                        <span v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
                     </div>
                     <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
                     <!-- <div class="col-md-6" style="margin-top: -24px;">
@@ -111,23 +111,17 @@
                         <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
                     </div> -->
 
-                    <h6 class="ml-1 mt-25">
+                    <!-- <h6 class="ml-1 mt-25">
                         <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
                             <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
                                 <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
                             </div>
                         </div>
-                        <!-- <div class="avatar bg-light-primary mr-25">
-                            <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
-                        </div> -->
-                        <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
-                            <img class="rounded-circle" :src="country.flag_url" height="20"/>
-                        </div> -->
-                    </h6>
+                    </h6> -->
 
                 </div>
                 <div class="col-md-6 text-right">
-                        <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-1">
+                        <span v-if="disabled == true" class="badge badge-pill badge-light-success font-size-15 p-75 mr-1">
                             Completed
                             <i class="fa fa-check ml-1 text-success"></i>
                         </span>
@@ -292,19 +286,7 @@
                                         <div class="d-flex flex-column">
                                             <div @click="editData(item)" class="text-dark">
                                                 <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="14"
-                                                    height="14"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-check"
-                                                >
-                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                </span>
                                             </div>
                                             <small @click="editData(item)" class="emp_post text-muted" >
                                                 <span v-html="dDate(item.student_dob)"></span> ★
@@ -313,8 +295,8 @@
                                             <small class="text-truncate align-middle cursor-pointer">
                                                 <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
                                                     <strong v-html="item.uni_ref_no"></strong>
-                                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                                 </span>
+                                                <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-50 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                             </small>
                                         </div>
                                     </div>
@@ -1393,6 +1375,37 @@ export default{
                 }
             }
 
+            if (dropdown.code == 'student_io_status_tagged_for_future') {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger ml-2'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Tagged For Future!',
+                    html: `Are you sure do you want tagged for future student <b>${item.student_name}</b>?<br/><br/><p>Remeber, If you make io status as tagged for future, this student will be out of this list.</p>`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    // reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+        
+                        this.io_status_call_by_condition(item, dropdown)
+
+                    }
+                })
+            } else {
+                this.io_status_call_by_condition(item, dropdown)
+            }
+
+
+        },
+        io_status_call_by_condition: function(item, dropdown) {
             const swalWithBootstrapButtons = Swal.mixin({
                 customClass: {
                     confirmButton: 'btn btn-success',

@@ -189,7 +189,8 @@ class AjaxController extends Controller
 					)->where([
 						'agent_company_id' => $agent_company->id,
 						'io_status' => $io_status_tagged_for_future->id,
-					])->whereIn('list_id', $list_ids)
+					])
+					// ->whereIn('list_id', $list_ids)
 					->orderBy('id', 'desc');
 	
 				if ($req->country_id) {
@@ -2526,6 +2527,8 @@ class AjaxController extends Controller
 
 			if($v->error) return $v->msg;
 
+			$status_not_submitted = get_status('as_submission_not_submitted');
+
 			if ($req->id == 'all') {
 				model('AgentStudent')::with('country','course_level', 'submission_status', 'intake')
 				->where([
@@ -2533,6 +2536,7 @@ class AjaxController extends Controller
 				])->whereNull('intake_id')
 				->update([
 					'intake_id'=>$req->intake_id,
+					'submission_status_id' => $status_not_submitted->id,
 					'added_to_intake_at' => $carbon->now()
 				]);
 	
@@ -2541,6 +2545,7 @@ class AjaxController extends Controller
 				$AgentStudent = model('AgentStudent')::find($req->id);
 				$AgentStudent->update([
 					'intake_id'=>$req->intake_id,
+					'submission_status_id' => $status_not_submitted->id,
 					'added_to_intake_at' => $carbon->now()
 				]);
 	

@@ -271,7 +271,7 @@
                                         </b-dropdown-item>
                                     </b-dropdown>
                                     <!-- <i :class="'fa fa-info-circle ml-25 text-' + status_color(item)" @click="open_agent_remarks_modal(item)" v-tooltip="item.uni_agent_status_reason"></i> -->
-                                    <i :class="'fa fa-comment-o ml-25 text-' + status_color(item)" v-if="item.count_agent_remarks" @click="open_agent_remarks_modal(item)" v-tooltip="'Add Remarks'"></i>
+                                    <i :class="'fa fa-comment-o ml-25 text-' + status_color(item)" v-if="item.count_agent_remarks" @click="open_agent_remarks_modal(item)" v-tooltip="'View Remarks'"></i>
                                     <i :class="'fa fa-plus-circle ml-25 text-' + status_color(item)" v-else @click="open_agent_remarks_modal(item)" v-tooltip="'Add Remarks'"></i>
                                 </td>
                                 <td class="px-1 text-right">

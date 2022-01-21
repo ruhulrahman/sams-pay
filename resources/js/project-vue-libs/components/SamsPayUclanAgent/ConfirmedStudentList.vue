@@ -1,6 +1,53 @@
 <template>
-
     <div>
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
+                    </div>
+                    <div class="col-md-3">
+                        <flat-pickr
+                        id="edit_end_date"
+                        v-model="search.start_date"
+                        :config="configs.flatpickr2"
+                        class="form-control"
+                        placeholder="Select start date"/>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-row">
+                            <div class="col">
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                            </div>                            
+                            <div class="col">
+                                <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
+                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="card agency-list-card">
             <div class="card-body p-0">
                 <div class="row p-2">
@@ -22,47 +69,6 @@
                         <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
-                        <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
-                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-3">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Reference">
-                    </div>
-                    <div class="col-md-3">
-                        <flat-pickr
-                        id="edit_end_date"
-                        v-model="search.start_date"
-                        :config="configs.flatpickr2"
-                        class="form-control"
-                        placeholder="Select start date"/>
-                    </div>
-                </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-                    <div class="col-md-3">
-                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
-                    </div>
-                    <div class="col-md-3">
-                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last name">
-                    </div>
-                    <div class="col-md-3">
-                        <div class="form-row">
-                            <div class="col">
-                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
-                            </div>                            
-                            <div class="col">
-                                <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
-                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 
                 <div class="row" v-if="this.editItem">
                     <div class="col-md-6"></div>
@@ -202,7 +208,7 @@
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                                 </td>
                                 <td class="text-center px-1">
-                                    <span v-html="dMonth(item.start_date)"></span>
+                                    <span v-html="dDate(item.intake_month)"></span>
                                 </td>
                             </tr>
                         </tbody>
