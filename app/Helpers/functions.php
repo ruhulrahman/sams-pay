@@ -499,14 +499,14 @@ else{
 		return strtolower($intake_year_month.$agent->agent_code);
 	}
 	
-	function act_log(Array $args){
+	function act_log(Array $args, Bool $return_data=FALSE){
 	
 		$log_code=\App\Models\Status::where([
 			'active'=>1,
 			'code'=>empty($args['code'])?NULL:$args['code']
 		])->first();
-	
-		return \App\Models\ActivityLog::create([
+
+		$data=[
 			'model'=>empty($args['model'])?NULL:get_class($args['model']),
 			'model_id'=>empty($args['model'])?NULL:$args['model']->id,
 			'log_type_id'=>$log_code?$log_code->id:NULL,
@@ -516,7 +516,13 @@ else{
 			'description'=>empty($args['desc'])?NULL:$args['desc'],
 			'creator_id'=>empty($args['user'])?NULL:$args['user']->id,
 			'value'=>empty($args['value'])?NULL:$args['value']
-		]);
+		];
+
+		if(!$return_data){
+
+			return \App\Models\ActivityLog::create($data);
+
+		}else return $data;
 	
 	}
 	

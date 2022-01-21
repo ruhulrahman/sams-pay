@@ -1803,6 +1803,8 @@ class AjaxController extends Controller{
 
 		}elseif($name=="mulitiple_uni_agent_student_store"){
 
+			//info($req->all());
+
 			$validator = Validator::make($req->all(), [
 				'agent_students'=> 'required|array',
 				'agent_students.*.agent_banner_code' => 'required',
@@ -1844,6 +1846,13 @@ class AjaxController extends Controller{
 				'code', 'as_submission_submitted'
 			)->first();
 
+			$agents=$auth_uni->agent_companies()->get();
+			$as_lists=model('AgentStudentList')::where([
+				'intake_id' => $req->intake_id
+			])->get();
+
+			$act_logs=[];
+
 			foreach($req->agent_students as $item){
 
 				$intake_month=\Carbon\Carbon::createFromFormat(
@@ -1851,22 +1860,27 @@ class AjaxController extends Controller{
 					$item['intake_year'].'-'.$item['intake_month'].'-01'
 				)->toDateTimeString();
 
-				$agentCompany = model('AgentCompany')::where('agent_code', $item['agent_banner_code'])->first();
+				$agentCompany=$agents->where('agent_code', $item['agent_banner_code'])->first();
 
-				$AgentStudentList = model('AgentStudentList')::where([
-					'intake_id' => $req->intake_id,
-					'agent_company_id' => $agentCompany->id,
-				])->first();
+				$AgentStudentList=$as_lists->where(
+					'intake_id', $req->intake_id,
+				)->where(
+					'agent_company_id', $agentCompany->id
+				)->first();
 
-				if ($AgentStudentList) {
-					act_log([
+				if($AgentStudentList){
+
+					array_push($act_logs,
+						act_log([
 						'code'=>'agent_student_list',
 						'model'=> $AgentStudentList,
 						'action'=>'Update',
 						'subject'=> 'Students added to the list',
 						'user'=>$auth_user,
-					]);
-				} else {
+						], TRUE)
+					);
+
+				}else{
 					$AgentStudentList = model('AgentStudentList')::firstOrCreate([
 						'intake_id' => $req->intake_id,
 						'agent_company_id' => $agentCompany->id,
@@ -1876,13 +1890,16 @@ class AjaxController extends Controller{
 						'created_at' => $now
 					]);
 
-					act_log([
-						'code'=> 'agent_student_list',
-						'model'=> $AgentStudentList,
-						'action'=>'Add',
-						'subject'=> 'List has been created',
-						'user'=>$auth_user,
-					]);
+					array_push($act_logs,
+						act_log([
+							'code'=> 'agent_student_list',
+							'model'=> $AgentStudentList,
+							'action'=>'Add',
+							'subject'=> 'List has been created',
+							'user'=>$auth_user,
+						], TRUE)
+					);
+
 				}
 
 				if ($AgentStudentList->submitted_at == NULL) {
@@ -1961,6 +1978,8 @@ class AjaxController extends Controller{
 				}
 
 			}
+
+			model('ActivityLog')::insert($act_logs);
 
 			return res_msg('Student Lists Successfully Uploaded!');
 

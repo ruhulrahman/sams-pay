@@ -168,7 +168,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-6">
+                                        <div class="col-6 dropzone-section">
                                             <button @click="clearDropzone()" id="clear-dropzone" class="btn btn-outline-primary mb-1">
                                                 <i data-feather="trash" class="mr-25"></i>
                                                 <span class="align-middle">Clear Dropzone</span>
@@ -186,7 +186,7 @@
                                                 >
                                                 <div class="dropzone-custom-content">
                                                     <h1 class="dropzone-custom-title text-primary">Click to upload.</h1>
-                                                    <h2 class="dropzone-custom-title text-primary">Maximum 50 rows</h2>
+                                                    <h2 class="dropzone-custom-title text-primary">Maximum 200 rows</h2>
                                                 </div>
                                             </vue-dropzone>
                                         </div>
