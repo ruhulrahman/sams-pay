@@ -551,7 +551,7 @@ export default{
                         intake_id: this.intakeInfo.id,
                     }
                     ref.wait_me('.wait_me_to_process');
-                    var res = await jq.post(ref.url('api/v1/university/ajax/mulitiple_uni_agent_student_store'), formData);
+                    var res = await jq.post(ref.url('api/v1/uclan/ajax/mulitiple_uni_agent_student_store'), formData);
                     ref.alert(res.msg);
                     this.$router.push('/gateway/intake-wise-agent-list/' + this.$route.params.intake_id)
                     this.excelFileImported = false

@@ -1801,6 +1801,169 @@ class AjaxController extends Controller{
 
 			return res_msg('Login password updated successfully!');
 
+		}elseif($name=="mulitiple_uni_agent_student_store"){
+
+			$validator = Validator::make($req->all(), [
+				'agent_students'=> 'required|array',
+				'agent_students.*.agent_banner_code' => 'required',
+				'agent_students.*.uni_ref_no' => 'required',
+				'agent_students.*.first_name' => 'required',
+				'agent_students.*.last_name' => 'required',
+				'agent_students.*.dob' => 'required|date',
+				'agent_students.*.country_id' => 'required',
+				'agent_students.*.subject' => 'required',
+				'agent_students.*.course_level' => 'required',
+				'agent_students.*.intake_month' => 'required',
+				'agent_students.*.intake_year' => 'required',
+				//'agent_students.*.intake_id' => 'required',
+				'agent_students.*.tuition_fee' => 'required',
+				'agent_students.*.funding_source' => 'required|string',
+			], [
+				'agent_students.*.agent_banner_code.required' => 'Please fill the banner code field.',
+				'agent_students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
+				'agent_students.*.first_name.required' => 'Please fill the first name field.',
+				'agent_students.*.last_name.required' => 'Please fill the last name field.',
+				'agent_students.*.dob.required' => 'Please fill the dob field.',
+				'agent_students.*.country_id.required' => 'Please fill the country_id field.',
+				'agent_students.*.subject.required' => 'Please fill the subject field.',
+				'agent_students.*.course_level.required' => 'Please enter course_level number.',
+				'agent_students.*.intake_month.required' => 'intake month Not match or empty.',
+				'agent_students.*.intake_year.required' => 'intake year Not match or empty.',
+				'agent_students.*.tuition_fee.required' => 'Please fill the tuition_fee field.',
+			]);
+
+			if($validator->fails()){
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$insert_data = [];
+			$now=$carbon->now()->toDateTimeString();
+
+			$status = model('Status')::where(
+				'code', 'as_submission_submitted'
+			)->first();
+
+			foreach($req->agent_students as $item){
+
+				$intake_month=\Carbon\Carbon::createFromFormat(
+					'Y-m-d',
+					$item['intake_year'].'-'.$item['intake_month'].'-01'
+				)->toDateTimeString();
+
+				$agentCompany = model('AgentCompany')::where('agent_code', $item['agent_banner_code'])->first();
+
+				$AgentStudentList = model('AgentStudentList')::where([
+					'intake_id' => $req->intake_id,
+					'agent_company_id' => $agentCompany->id,
+				])->first();
+
+				if ($AgentStudentList) {
+					act_log([
+						'code'=>'agent_student_list',
+						'model'=> $AgentStudentList,
+						'action'=>'Update',
+						'subject'=> 'Students added to the list',
+						'user'=>$auth_user,
+					]);
+				} else {
+					$AgentStudentList = model('AgentStudentList')::firstOrCreate([
+						'intake_id' => $req->intake_id,
+						'agent_company_id' => $agentCompany->id,
+					], [
+						'list_code' => gen_agent_student_list_code($agentCompany->id, $req->intake_id),
+						'added_by' => $auth_user->id,
+						'created_at' => $now
+					]);
+
+					act_log([
+						'code'=> 'agent_student_list',
+						'model'=> $AgentStudentList,
+						'action'=>'Add',
+						'subject'=> 'List has been created',
+						'user'=>$auth_user,
+					]);
+				}
+
+				if ($AgentStudentList->submitted_at == NULL) {
+					$agentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id);
+					$agentStudent->delete();
+
+					$AgentStudentList->update([
+						'submitted_at' => $now
+					]);
+				}
+
+				$funding_source=empty($item['funding_source'])?'Self Funded':$item['funding_source'];
+
+				$student_info = model('AgentStudent')::create([
+					'agent_code' => $item['agent_banner_code'],
+					'uni_ref_no' => $item['uni_ref_no'],
+					'first_name' => $item['first_name'],
+					'last_name' => $item['last_name'],
+					'dob' => new Carbon($item['dob']),
+					'funding_source'=>$funding_source,
+					'country_id' => $item['country_id'],
+					'subject' => $item['subject'],
+					'course_level_id' => $item['course_level_id'],
+					'tuition_fee' => $item['tuition_fee'],
+					'domicile' => $item['domicile'],
+					'intake_id' => $req->intake_id,
+					'intake_month'=> $intake_month,
+					//'intake_year' => $item['intake_year'],
+					'submission_status_id' => $status->id,
+					'added_by' => $auth_user->id,
+					'agent_company_id' => $agentCompany->id,
+					'list_id'=> $AgentStudentList->id,
+					'created_at' => $now
+				]);
+
+				$duplicate_agent_students=model('AgentStudent')::where([
+					'uni_ref_no'=>$student_info->uni_ref_no,
+					['agent_company_id', '!=', $agentCompany->id]
+				])->whereMonth(
+					'intake_month', $item['intake_month']
+				)->whereYear(
+					'intake_month', $item['intake_year']
+				)->get();
+
+				$agent_tagged_status=get_status('agent_tagged_status_dispute');
+
+				foreach($duplicate_agent_students as $agent_student){
+
+					\DB::table('as_duplicate_entries')->insert([
+						[
+							'uni_id'=>$auth_uni->id,
+							'agent_company_id'=>$student_info->agent_company_id,
+							'uni_ref_no'=>$student_info->uni_ref_no,
+							'source_as_id'=>$student_info->id,
+							'duplicate_as_id'=>$agent_student->id
+						]/* , [
+							'uni_id'=>$auth_uni->id,
+							'agent_company_id'=>$agent_student->agent_company_id,
+							'source_as_id'=>$agent_student->id,
+							'duplicate_as_id'=>$student_info->id
+						] */
+					]);
+
+					$student_info->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1,
+						'agent_tagged_status'=>$agent_tagged_status->id
+					]);
+
+					$agent_student->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1,
+						'agent_tagged_status'=>$agent_tagged_status->id
+					]);
+
+				}
+
+			}
+
+			return res_msg('Student Lists Successfully Uploaded!');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
