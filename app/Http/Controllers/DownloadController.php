@@ -107,6 +107,180 @@ class DownloadController extends Controller{
 
             return Excel::download(new ManageStudentExport($studentList, $searchingData), 'manage_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
 
+        } else if($name == 'agent_students_by_intake_export_excel'){
+            if(empty($args[0])){
+                abort(404);
+            }
+			$query=model('AgentStudent')::with(
+				'country','course_level_data', 'submission_status'
+			)->where(
+				'agent_company_id', $args[0]
+			);
+
+			$searchingData = new \stdClass;
+			$searchingData->heading = 'Student List By Intake';
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->intake_name = '';
+            
+            
+            foreach($req->all() as $key=> $value){
+                if($value == "null"){
+                    $req->$key= NULL;
+                }
+            }
+
+			if ($req->country_id) {
+				$country = model('Country')::find($req->country_id);
+				$searchingData->country = $country ? $country->name : '';
+
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->course_level_id) {
+				$courseLevel = model('CourseLevel')::find($req->course_level_id);
+				$searchingData->course_level = $courseLevel ? $courseLevel->name : '';
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->intake_id) {
+				$intake = model('UniversityIntake')::find($req->intake_id);
+				$searchingData->intake_name = $intake ? $intake->name : '';
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->submission_status_id) {
+				$query->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				}
+			}
+
+			$studentList=$query->get();
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+
+			$university = model('University')::find($uniAgentCompany->uni_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new ManageStudentExport($studentList, $searchingData), 'student_list_by_intake-'.date("d-m-Y-H:i:s").'.xlsx');
+
+        } else if($name == 'agent_submitted_unsubmitted_students_export_excel'){
+            if(empty($args[0])){
+                abort(404);
+            }
+			$query=model('AgentStudent')::with(
+				'country','course_level_data', 'submission_status'
+			)->where(
+				'agent_company_id', $args[0]
+			);
+
+			$searchingData = new \stdClass;
+			$searchingData->heading = 'Submitted & Unsubmitted Student List By Intake';
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->intake_name = '';
+            
+            
+            foreach($req->all() as $key=> $value){
+                if($value == "null"){
+                    $req->$key= NULL;
+                }
+            }
+
+			if ($req->country_id) {
+				$country = model('Country')::find($req->country_id);
+				$searchingData->country = $country ? $country->name : '';
+
+				$query->where('country_id', $req->country_id);
+			}
+
+			if ($req->course_level_id) {
+				$courseLevel = model('CourseLevel')::find($req->course_level_id);
+				$searchingData->course_level = $courseLevel ? $courseLevel->name : '';
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->intake_id) {
+				$intake = model('UniversityIntake')::find($req->intake_id);
+				$searchingData->intake_name = $intake ? $intake->name : '';
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->submission_status_id) {
+				$query->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				}
+			}
+
+			$studentList=$query->get();
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+
+			$university = model('University')::find($uniAgentCompany->uni_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new ManageStudentExport($studentList, $searchingData), 'submitted_and_unsubmitted_student_list_by_intake-'.date("d-m-Y-H:i:s").'.xlsx');
+
         } else if($name =="intake_wise_agent_list"){
             if(empty($args[0]) && empty($args[1])){
                 abort(404);

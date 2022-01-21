@@ -63,7 +63,7 @@
                             </b-dropdown-item>
                         </b-dropdown> -->
 
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
                 
@@ -459,6 +459,7 @@ export default{
             this.search.start_date = ''
             this.search.submission_status_id = null
             this.search.intake_id = null
+            this.searchData()
         },
         check_all_invitaion: function(check_all=false){
 

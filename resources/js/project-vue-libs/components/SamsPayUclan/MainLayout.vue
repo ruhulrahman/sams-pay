@@ -425,7 +425,7 @@ export default{
                     },
                     {
                         id:'email_marketing',
-                        label:'Email Marketing',
+                        label:'Email Campaign',
                         icon:'mail',
                         expand:false,
                         children: null,

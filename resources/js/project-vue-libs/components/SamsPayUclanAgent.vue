@@ -383,7 +383,21 @@ export default {
 .font-size-20{
   font-size: 20px !important;
 }
-
+.font-size-22{
+  font-size: 22px !important;
+}
+.font-size-24{
+  font-size: 24px !important;
+}
+.font-size-26{
+  font-size: 26px !important;
+}
+.font-size-28{
+  font-size: 28px !important;
+}
+.font-size-30{
+  font-size: 30px !important;
+}
 .bg-light-orange {
     background: rgb(255 253 241);
 }

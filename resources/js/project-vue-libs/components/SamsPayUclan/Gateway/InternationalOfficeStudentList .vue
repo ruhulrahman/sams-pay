@@ -135,7 +135,7 @@
                         <i v-if="info.review_reason" class="fa fa-info-circle text-warning fa-lg mr-1" aria-hidden="true" v-tooltip="'Review Reason: '+info.review_reason"></i>
                         
                         <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                 </div>
             </div>
         </div>

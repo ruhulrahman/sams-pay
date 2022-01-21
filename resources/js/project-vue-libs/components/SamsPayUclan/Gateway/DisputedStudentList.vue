@@ -16,7 +16,7 @@
                 </div>
             </div>
             <div class="col-md-6 col-6 text-right">
-                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+                <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
             </div>
         </div>
 
@@ -158,7 +158,7 @@
                                                         <span v-html="dDate(item.dob)"></span>
                                                     </small>
                                                     <small>
-                                                        <small class="badge badge-light-success" v-html="item.list_info.list_code"></small>
+                                                        <small v-on:click="gotoAgentWiseStudentListPage(item)" class="badge badge-light-success" v-html="item.list_info.list_code"></small>
                                                     </small>
                                                 </div>
                                             </div>
@@ -430,6 +430,20 @@ export default{
     watch: {
     },
     methods:{
+        gotoAgentWiseStudentListPage: function (item) {
+            if(this.permission_check('agent_wise_students')) {
+                if (item.list_info) {
+                    
+                    let routeData = this.$router.resolve({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_info.id),
+                        intake_id: this.hash_id(item.list_info.intake_id),
+                        // active_tab: 'one',
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                }
+            }
+        },
         showDisputeRemarksModal: function (item) {
             this.studentDisputeRemark = item
             this.$refs.dispute_remarks_modal.show()

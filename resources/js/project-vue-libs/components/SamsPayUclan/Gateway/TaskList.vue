@@ -234,7 +234,7 @@
         </div>
 
         <div class="tab_section">
-                <div class="row wait_me_insert_form">
+                <div class="row wait_me_insert_form mt-1">
                     <div class="col-12">
                         <div class="form-group row bg-white box-shadow p-1 mb-2">
                             <div class="col-12">
@@ -310,7 +310,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group row bg-white box-shadow p-1 mb-2">
+                        <div class="form-group row bg-white box-shadow p-1">
                             <div class="col-12">
                                 <label for="remarks"><b>Remarks</b> <span class="text-danger">*</span></label>
                                 <textarea id="remarks" class="form-control" v-model="editItem.remarks" placeholder="Enter remarks"></textarea>
