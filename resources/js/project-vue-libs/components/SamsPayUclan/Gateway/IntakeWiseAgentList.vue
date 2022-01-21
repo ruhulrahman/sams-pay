@@ -314,8 +314,17 @@
                                         <b class="avatar-content" v-html="'IP'"></b>
                                     </div>
                                 </td>
-                                <td class="text-center">
-                                    
+                                <td class="text-right">
+                                    <div v-if="permission_check('communications') && item.total_communication_count" @click="open_list_request_form(item)" class="position-relative d-inline-block mr-1">
+                                        <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_communication_count"></span>
+                                    </div>
+
+                                    <div v-if="permission_check('task_add') && item.total_task_count" @click="open_assign_task_modal(item)" class="position-relative d-inline-block mr-1">
+                                        <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
+                                    </div>
+
                                     <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                                         <template #button-content>
                                             <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>

@@ -395,7 +395,8 @@ export default {
 }
 
 .bg-light-orange {
-    background: rgb(255 253 241) !important;
+    /* background: rgb(255 253 241) !important; */
+    background: rgb(252 234 234) !important;
 }
 
 .bg-light-gray {

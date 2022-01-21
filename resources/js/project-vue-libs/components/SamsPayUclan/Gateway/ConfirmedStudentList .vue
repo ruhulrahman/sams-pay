@@ -49,7 +49,7 @@
         <div class="card">
             <div class="col-md-12 d-flex content-header pt-2 pb-1">   
                 <div class="col-md-6 d-flex">
-                    <div class="col-md-5 border-right">
+                    <div class="col-md-7 border-right">
                         <div class="d-flex" v-if="agentListInfo.agent_company">
                             <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
                                 <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
@@ -73,28 +73,56 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-5 border-right">
+                    <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                    <div class="col-md-2">
+                        <div class="d-flex">
+                            <div class="avatar-wrapper align-center"  v-if="agentListInfo.io_supervisor">
+                                <div class="avatar bg-light-primary mr-1">
+                                    <small class="avatar-content" v-html="avatarText(agentListInfo.io_supervisor.name)" v-tooltip="agentListInfo.io_supervisor.name"></small>
+                                </div>
+                            </div>
+                            <div @click="addIoSupervisor(agentListInfo)" v-if="!agentListInfo.io_supervisor" class="avatar-wrapper align-center">
+                                <div class="avatar bg-light-warning mr-1">
+                                    <small class="avatar-content">
+                                        <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div> -->
+                    <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
+                    <div class="col-md-5">
                         List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                        Submission: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
-                        <span v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
+                        Submitted: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
+                        <span v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
                     </div>
+                    <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
+                    <!-- <div class="col-md-6" style="margin-top: -24px;">
+                        <span class="ml-1" v-if="agentListInfo.io_supervisor"> 
+                            <treeselect v-model="agentListInfo.io_status" @select="io_status_updated(agentListInfo)" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                        </span>
+                    </div>   -->
+                    <!-- <div class="col-md-4">
+                        <div>
+                            <treeselect v-model="agentListInfo.io_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
+                    </div> -->
 
-                    <h6 class="ml-1 mt-25">
+                    <!-- <h6 class="ml-1 mt-25">
                         <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
                             <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
                                 <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
                             </div>
                         </div>
-                        <!-- <div class="avatar bg-light-primary mr-25">
-                            <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
-                        </div> -->
-                        <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
-                            <img class="rounded-circle" :src="country.flag_url" height="20"/>
-                        </div> -->
-                    </h6>
+                    </h6> -->
+
                 </div>
                 <div class="col-md-6 text-right">
-                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-1">
+                    <span  v-if="disabled == true" class="badge badge-pill badge-light-success font-size-15 p-75 mr-1">
                         Completed
                         <i class="fa fa-check mr-1 text-success"></i>
                     </span>

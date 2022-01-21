@@ -106,9 +106,9 @@
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="20%">Agent</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
-                                <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>  
-                                <th style="width:10%;" class="text-center">Start Date</th>
-                                <th style="width:7%;" class="text-center" >Intake</th>
+                                <!-- <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>   -->
+                                <th style="width:12%;" class="text-center">Start Date</th>
+                                <th style="width:10%;" class="text-center" >Intake</th>
                                 <th style="width:2%;" class="text-center">Communication</th>
                                 <th style="width:10%;" class="text-center">Actions</th>
                             </tr>
@@ -209,13 +209,13 @@
                                                 <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                             </small>
                                         </td>
-                                        <td class="px-1" :key="'item4' + index2"> 
+                                        <!-- <td class="px-1" :key="'item4' + index2"> 
                                             <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                             <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
                                             <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
-                                        </td>     
+                                        </td> -->
                                         <td class="text-center"  :key="'item5' + index2">
-                                            <span v-html="dMonth(item.start_date)"></span>
+                                            <span v-html="dDate(item.intake_month)"></span>
                                         </td>
                                         <td class="text-center" :key="'item6' + index2">
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>

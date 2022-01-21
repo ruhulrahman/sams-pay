@@ -28,6 +28,7 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Student List</h3>
+                        <p>This list is not submitted yet</p>
                     </div>
                     <div class="col-md-6 text-right" v-show="inDeadline" >
 
