@@ -168,7 +168,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-6">
+                                        <div class="col-6 dropzone-section">
                                             <button @click="clearDropzone()" id="clear-dropzone" class="btn btn-outline-primary mb-1">
                                                 <i data-feather="trash" class="mr-25"></i>
                                                 <span class="align-middle">Clear Dropzone</span>
@@ -186,7 +186,7 @@
                                                 >
                                                 <div class="dropzone-custom-content">
                                                     <h1 class="dropzone-custom-title text-primary">Click to upload.</h1>
-                                                    <h2 class="dropzone-custom-title text-primary">Maximum 50 rows</h2>
+                                                    <h2 class="dropzone-custom-title text-primary">Maximum 200 rows</h2>
                                                 </div>
                                             </vue-dropzone>
                                         </div>
@@ -553,7 +553,7 @@ export default{
                         intake_id: this.intakeInfo.id,
                     }
                     ref.wait_me('.wait_me_to_process');
-                    var res = await jq.post(ref.url('api/v1/university/ajax/mulitiple_uni_agent_student_store'), formData);
+                    var res = await jq.post(ref.url('api/v1/uclan/ajax/mulitiple_uni_agent_student_store'), formData);
                     ref.alert(res.msg);
                     this.$router.push('/gateway/intake-wise-agent-list/' + this.$route.params.intake_id)
                     this.excelFileImported = false
