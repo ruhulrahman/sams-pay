@@ -2474,6 +2474,11 @@ class AjaxController extends Controller{
 						'student_id'=>$student_item->id
 					])->count();
 
+					$student_item['communication_count']=model('StudentListRequest')::where([
+						'student_id'=>$student_item->id,
+						'list_id'=>$student_item->list_id,
+					])->count();
+
 				}
 
 
