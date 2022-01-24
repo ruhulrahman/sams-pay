@@ -638,7 +638,8 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            const params = Object.assign({}, this.editItem)
+            const params = Object.assign({id: this.editItem ? this.editItem.id : ''}, this.search)
+            console.log('params', params)
 
             try{
                 ref.wait_me('.student_remarks_list',);
