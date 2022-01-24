@@ -205,6 +205,9 @@ import Swal from 'sweetalert2'
 
 export default{
     name: 'BankAccountList',
+    metaInfo: {
+        titleTemplate: '%s | Bank Account'
+    },
     components:{
         MainLayout,
         Treeselect,
