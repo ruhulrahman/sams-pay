@@ -872,6 +872,14 @@ import moment from 'moment';
 
 export default {
   name: "AgentProfile",
+  // metaInfo: {
+  //   titleTemplate: '%s | Agent Profile'
+  // },
+  metaInfo () {
+    return {
+      titleTemplate: '%s | ' + this.cn(this.agentCompany, 'name', 'Agent Profile')
+    }
+  },
   components: {
     MainLayout,
     VueApexCharts,
@@ -1127,6 +1135,10 @@ export default {
         const params = { id: agent_id };
         var res = await jq.get(ref.url("api/v1/university/ajax/get_agent_company_details_by_id"),params);
         this.agentCompany = res.data.agent_company;
+        this.metaInfo = {
+          title: 'OK',
+          titleTemplate: res.data.agent_company.name
+        }
         this.agentCompany.domicile = this.agentCompany.domicile == 1 ? true : false
         if (this.agentCompany.recruitment_markets.length) {
           this.agentCompany.recruitment_markets.sort(function(a, b) {

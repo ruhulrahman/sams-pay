@@ -12,6 +12,9 @@ import Routes from './SamsPayUclanAgent/routes.js';
 import $ from 'jquery';
 import vClickOutside from 'v-click-outside';
 
+import VueMeta from 'vue-meta'
+Vue.use(VueMeta)
+
 //import AppJs from '../src/custom/vuexy/app.js';
 //import AppMenuJs from '../src/custom/vuexy/app-menu.js';
 import feather from 'feather-icons';
@@ -94,6 +97,17 @@ export default {
 	router,
 	name: 'SamsPayAgent',
 	props: ['api_url', 'base_url', 'api_token'/*, 'api_key'*/],
+  metaInfo: {
+    title: 'Sams Pay',
+    htmlAttrs: {
+      lang: 'en-US'
+    },
+    meta: [
+      { charset: 'utf-8' },
+      { name: 'description', content: 'Sams pay Uclan Agent is a student submission manage solution.' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+    ]
+  },
 	created: async function(){
 
     var ref=this;

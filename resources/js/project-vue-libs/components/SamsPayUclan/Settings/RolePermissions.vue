@@ -122,6 +122,9 @@ import { BFormCheckbox } from 'bootstrap-vue'
 
 export default{
     name: 'RolePermissions',
+    metaInfo: {
+        titleTemplate: '%s | Role Permissions'
+    },
     components:{
         MainLayout,
         // Treeselect,

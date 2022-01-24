@@ -203,6 +203,9 @@ import swal from 'bootstrap-sweetalert';
 
 export default{
     name: 'IntakeList',
+    metaInfo: {
+        titleTemplate: '%s | Manage Intake'
+    },
     components:{
         MainLayout,
         Treeselect,

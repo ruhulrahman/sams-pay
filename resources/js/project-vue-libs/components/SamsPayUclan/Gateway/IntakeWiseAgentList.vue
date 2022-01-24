@@ -459,6 +459,9 @@ import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'IntakeWiseAgentList',
+    metaInfo: {
+        titleTemplate: '%s | Agent Lists by Intake'
+    },
     components:{
         MainLayout,
         BPagination, BModal, BDropdown, BDropdownItem,

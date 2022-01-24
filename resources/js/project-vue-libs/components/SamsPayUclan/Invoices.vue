@@ -43,6 +43,9 @@ import feather from 'feather-icons';
 
 export default{
 	name: 'Logout',
+    metaInfo: {
+        titleTemplate: '%s | Invoices'
+    },
 	components:{
 		MainLayout
 	},

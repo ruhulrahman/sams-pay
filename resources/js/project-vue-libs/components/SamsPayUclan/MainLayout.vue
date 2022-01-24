@@ -679,14 +679,14 @@ export default{
             }
 
             if(row.url && route_path==row.url){
-                classes += 'active';
+                classes += ' active';
             }else if(row.children){
 
                 var children_urls=row.children.map(each=>{
                     return each.url;
                 });
 
-                if(children_urls.includes(route_path)) classes +='active';
+                if(children_urls.includes(route_path)) classes +=' active';
 
             }
 

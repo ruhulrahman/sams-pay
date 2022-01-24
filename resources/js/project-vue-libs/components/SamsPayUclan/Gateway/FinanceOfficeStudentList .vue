@@ -529,7 +529,10 @@ import AssignTask from '../Partials/AssignTask.vue';
 import Hashids from 'hashids';
 
 export default{
-    name: 'InternationalOfficeStudentList',
+    name: 'FinanceOfficeStudentList',
+    metaInfo: {
+        titleTemplate: '%s | Finance Office'
+    },
     props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
     components:{
         BPagination,

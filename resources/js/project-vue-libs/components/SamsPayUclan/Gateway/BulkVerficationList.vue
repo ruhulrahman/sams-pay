@@ -170,6 +170,9 @@ import Swal from 'sweetalert2';
 
 export default {
   name: "BulkVerficationList",
+  metaInfo: {
+      titleTemplate: '%s | Bulk Verfication List'
+  },
   components: {
     MainLayout,
     BPagination

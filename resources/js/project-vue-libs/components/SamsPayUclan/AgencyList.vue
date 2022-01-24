@@ -662,6 +662,9 @@ import Hashids from 'hashids';
 
 export default{
     name: 'AgencyList',
+    metaInfo: {
+        titleTemplate: '%s | Manage Agent'
+    },
     components:{
         MainLayout,
         ActivityLog,

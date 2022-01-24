@@ -445,6 +445,9 @@ import Swal from 'sweetalert2';
 
 export default{
     name: 'AsListReq',
+    metaInfo: {
+        titleTemplate: '%s | Inbox'
+    },
     components:{
         MainLayout, BPagination, SidebarForm, Treeselect
     },

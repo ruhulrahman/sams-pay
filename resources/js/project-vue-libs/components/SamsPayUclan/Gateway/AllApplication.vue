@@ -281,6 +281,9 @@ import Swal from 'sweetalert2';
 
 export default {
   name: "AllApplication",
+  metaInfo: {
+      titleTemplate: '%s | All List'
+  },
   components: {
     MainLayout,
     BPagination,

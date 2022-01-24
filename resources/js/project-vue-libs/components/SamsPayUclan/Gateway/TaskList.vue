@@ -360,6 +360,9 @@ import moment from 'moment';
 
 export default{
     name: 'TaskList',
+    metaInfo: {
+        titleTemplate: '%s | Task List'
+    },
     components:{
         MainLayout, BPagination,
         // BTabs, BTab,

@@ -214,6 +214,9 @@ import Treeselect from "@riophae/vue-treeselect";
 
 export default {
   name: "EmailConfiguration",
+  metaInfo: {
+      titleTemplate: '%s | Email Configuration'
+  },
   components: {
     MainLayout,
     Treeselect,

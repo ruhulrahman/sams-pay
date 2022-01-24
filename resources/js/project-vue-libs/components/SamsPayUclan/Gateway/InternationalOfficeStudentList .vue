@@ -564,6 +564,9 @@ import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'InternationalOfficeStudentList',
+    metaInfo: {
+        titleTemplate: '%s | StudentList'
+    },
     props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
     components:{
         BPagination,

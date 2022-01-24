@@ -326,6 +326,9 @@ import ActivityLog from '../Partials/ActivityLog.vue';
 
 export default{
     name: 'DisputedStudentList',
+    metaInfo: {
+        titleTemplate: '%s | Disputed List'
+    },
     components:{
         MainLayout,
         StudentListRequest,

@@ -154,6 +154,9 @@ import Swal from 'sweetalert2'
 
 export default{
     name: 'UserRole',
+    metaInfo: {
+        titleTemplate: '%s | Users'
+    },
     components:{
         MainLayout,
         Treeselect,

@@ -397,6 +397,9 @@ import Treeselect from '@riophae/vue-treeselect';
 
 export default{
 	name: 'Dashbaord',
+    metaInfo: {
+        titleTemplate: '%s | Dashbaord'
+    },
 	components:{
 		MainLayout,
 		VueApexCharts,

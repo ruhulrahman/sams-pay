@@ -72,6 +72,9 @@ import { BPagination } from 'bootstrap-vue'
 
 export default{
     name: 'EnrolledUniStudentList',
+    metaInfo: {
+        titleTemplate: '%s | Enrolled List by Uni List'
+    },
     components:{
         BPagination
     },
