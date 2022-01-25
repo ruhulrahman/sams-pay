@@ -808,7 +808,7 @@ class AjaxController extends Controller{
 				'total_students'=>$total_students
 			]);
 
-		} else if ($name = "get_auth_university_users_count") {
+		} else if ($name == "get_auth_university_users_count") {
 			$users_count = model('User')::where([
 				'user_type' => 'university',
 				'institute_id' => $auth_uni->id,
@@ -817,6 +817,30 @@ class AjaxController extends Controller{
 			return res_msg('Auth University Users count', 200, [
 				'users_count'=>$users_count,
 			]);
+		}elseif($name=="get_stu_reqs"){
+
+			$stu_reqs=model('StudentRequirement')::with(
+				'uni', 'as_list', 'agent_student', 'media', 'added_by'
+			)->where('uni_id', $auth_uni->id);
+
+			if($req->as_list_id){
+				$stu_reqs->where('as_list_id', $req->as_list_id);
+			}
+
+			if($req->student_id){
+				$stu_reqs->where('student_id', $req->student_id);
+			}
+
+			$stu_reqs=$stu_reqs->latest()->get();
+
+			foreach($stu_reqs as $stu_req){
+				$stu_req->change_status=FALSE;
+			}
+
+			return res_msg('Student\'s requirement list.', 200, [
+				'stu_reqs'=>$stu_reqs
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -1979,6 +2003,131 @@ class AjaxController extends Controller{
 			model('ActivityLog')::insert($act_logs);
 
 			return res_msg('Student Lists Successfully Uploaded!');
+
+		}elseif($name=="save_stu_req"){
+
+			//info($req->all());
+			//return res_msg('Working...', 403);
+
+			$validator = Validator::make($req->all(), [
+				//'visible_type' => 'required|string|in:user_type_agent,user_type_university',
+				'description' => 'required|string|max:255',
+				//'list_id' => 'required',
+				//'attachment'=>'nullable|file',
+				'attachments'=>'nullable|array',
+				'attachments.*'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt',
+				'need_to_upload'=>'required'
+				//'req_type_id'=>'required'
+			], [
+				'visible_type.required' => 'Please select user type.',
+				'attachments.*.file'=>'Add vaild file format for attachments',
+				'attachments.*.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.mimes'=>'Please upload permitted file type only',
+				'need_to_upload.required'=>'Please select requirement type.'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$as_list=model('AgentStudentList')::find($req->as_list_id);
+
+			/* if($req->attachment){
+				$aws_media=upload_aws_media($req->attachment);
+			}else{
+				$aws_media=NULL;
+			} */		
+
+			$stu_req=model('StudentRequirement')::create([
+				'uni_id'=>$auth_uni->id,
+				'agent_company_id'=>cn($as_list, 'agent_company_id', NULL),
+				'as_list_id'=>$req->as_list_id,
+				'student_id'=>$req->student_id,
+				'creator_id'=>$auth_user->id,
+				'description'=>$req->description,
+				'need_to_upload'=>$req->need_to_upload,
+				//'attachment_id'=>cn($aws_media, 'id', NULL)
+			]);
+
+			/* $attachments = $req->attachments;
+
+			if ($attachments) {
+				foreach($attachments as $key=>$attachment){
+
+					upload_aws_media($attachment, [
+						'model'=>get_class($as_list_req),
+						'model_id'=>$as_list_req->id
+					]);
+
+				}
+			} */
+
+			/* \Notification::send(
+				$agent_users,
+				new \App\Notifications\StudentListRequest($as_list_req)
+			); */
+
+			/* $agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>$as_list->agent_company_id
+			])->get();*/
+
+			$agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>cn($as_list, 'agent_company_id', NULL),
+				'user_type'=>'agent'
+			])->get();
+
+			\Notification::send(
+				$agent_users,
+				new \App\Notifications\AsReqNotification($stu_req)
+			);
+
+			$student=model('AgentStudent')::find($req->student_id);
+
+			act_log([
+				'code'=>'activity_log_student_requirement',
+				'model'=>$student,
+				'action'=>'Add',
+				'subject'=>'Added agent student requirement for '.$req->description,
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('Student requirement added successfully!.');
+
+		}elseif($name=="update_stu_req_status"){
+
+			$stu_req=model('StudentRequirement')::find($req->id);
+
+			if(empty($stu_req)){
+				return res_msg('Invalid student requirement information.', 403);
+			} 
+
+			if($req->completed==1){
+
+				if($stu_req->need_to_upload){
+
+					if(!$stu_req->aws_media_id){
+						return res_msg('Need to provide required document to complete this requirement.', 403);
+					}
+
+				}elseif(!$stu_req->information){
+					return res_msg('Need to provide required information to complete this requirement.', 403);
+				}else{
+					$stu_req->completed_at=now()->toDateTimeString();
+				}
+
+			}else{
+				$stu_req->completed_at=NULL;
+			}
+
+			$stu_req->update();
+
+			return res_msg(
+				'Agent student requirement status updated successfully!.'
+			);
 
 		}
 
