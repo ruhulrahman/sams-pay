@@ -835,6 +835,7 @@ class AjaxController extends Controller{
 
 			foreach($stu_reqs as $stu_req){
 				$stu_req->change_status=FALSE;
+				$stu_req->show_info=FALSE;
 			}
 
 			return res_msg('Student\'s requirement list.', 200, [

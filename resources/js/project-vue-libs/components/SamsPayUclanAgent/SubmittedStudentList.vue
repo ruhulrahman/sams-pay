@@ -215,10 +215,14 @@
                                     <span v-html="dDate(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center py-1">
-                                    <button type="button" class="btn btn-outline-primary btn-sm mr-25" v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
+                                    <!-- <button type="button" class="btn btn-outline-primary btn-sm mr-25" v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
                                     >
                                         <i aria-hidden="true" class="fa fa-list-ul"></i>
-                                    </button>
+                                    </button> -->
+                                    <div class="position-relative d-inline-block  mr-1">
+                                    <i class="fa fa-list-ul hand" v-tooltip="'Requirements'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
+                                    <span v-show="item.as_requirements" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements"></span>
+                                    </div>
                                 </td>
                             </tr>
                             </template>
