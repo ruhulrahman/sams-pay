@@ -1,6 +1,6 @@
 <template>
 <section class="main-header">
-
+    <!-- {{ windowWidth }} -->
     <!-- BEGIN: Header-->
     <nav class="header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center" data-nav="brand-center">
         <!-- <div class="navbar-header d-xl-block d-none">
@@ -12,6 +12,19 @@
                 </li>
             </ul>
         </div> -->
+    <!-- <ul class="nav navbar-nav d-xl-none">
+      <li class="nav-item">
+        <b-link
+          class="nav-link"
+          @click="toggleVerticalMenuActive"
+        >
+          <feather-icon
+            icon="MenuIcon"
+            size="21"
+          />
+        </b-link>
+      </li>
+    </ul> -->
         <div class="navbar-container d-flex content">
             <div class="bookmark-wrapper d-flex align-items-center">
                 <!-- <ul class="nav navbar-nav d-xl-none">
@@ -22,7 +35,7 @@
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-calendar.html" data-toggle="tooltip" data-placement="top" title="Calendar"><i class="ficon" data-feather="calendar"></i></a></li>
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-todo.html" data-toggle="tooltip" data-placement="top" title="Todo"><i class="ficon" data-feather="check-square"></i></a></li>
                 </ul> -->
-                <ul class="nav navbar-nav">
+                <ul class="nav navbar-nav mr-auto">
                     <!-- <li class="nav-item d-none d-lg-block"><a class="nav-link bookmark-star"><i class="ficon text-warning" data-feather="star"></i></a>
                         <div class="bookmark-input search-input">
                             <div class="bookmark-input-icon"><i data-feather="search"></i></div>
@@ -200,9 +213,14 @@
             </a></li>
     </ul> -->
     <ul class="main-search-list-defaultlist-other-list d-none">
-        <li class="auto-suggestion justify-content-between"><a class="d-flex align-items-center justify-content-between w-100 py-50">
-                <div class="d-flex justify-content-start"><span class="mr-75" data-feather="alert-circle"></span><span>No results found.</span></div>
-            </a></li>
+        <li class="auto-suggestion justify-content-between">
+            <a class="d-flex align-items-center justify-content-between w-100 py-50">
+                <div class="d-flex justify-content-start">
+                    <span class="mr-75" data-feather="alert-circle"></span>
+                    <span>No results found.</span>
+                </div>
+            </a>
+        </li>
     </ul>
     <!-- END: Header-->
 
@@ -256,7 +274,6 @@
                         </li>
                     </template>
                 </ul>
-
 
                 <!-- <ul class="nav navbar-nav navbar-right" id="main-menu-navigation">
                     <template>
@@ -314,13 +331,23 @@
 
 <script>
 import feather from 'feather-icons';
+// import { Slide } from 'vue-burger-menu'
 
 export default{
     name: 'MainLayout',
-    props:[],
-    components:{},
+    // props: {
+    //     toggleVerticalMenuActive: {
+    //         type: Function,
+    //         default: () => {},
+    //     },
+    // },
+    components:{
+        // Slide
+    },
     data:()=>{
         return {
+            windowWidth: window.innerHeight,
+            success: false,
             list:{
                 nav_menu: [
                     {
@@ -337,6 +364,9 @@ export default{
                         icon:'users',
                         url: '/agency-list',
                         permission: 'agent_management',
+                        active_routes: [
+                            'AddNewAgent', 'AddNewMultipleAgent'
+                        ],
                         // expand:false,
                         // children:[
                         //     {
@@ -363,6 +393,14 @@ export default{
                         url:null,
                         expand:false,
                         permission: 'gateway',
+                        active_routes: [
+                            'AddAgentMultipleStudent',
+                            'DisputedStudentList',
+                            'IntakeWiseAgentList',
+                            'AddAgentMultipleStudent',
+                            'AgentWiseStudentList',
+                            'BulkVerficationUpload',
+                        ],
                         children:[
                             {
                                 id:'all_lists',
@@ -430,7 +468,10 @@ export default{
                         expand:false,
                         children: null,
                         url:'/settings/marketing-suite-list',
-                        permission: 'marketing_suite'
+                        permission: 'marketing_suite',
+                        active_routes: [
+                            'MarketingSuiteAddAndUpdate',
+                        ],
                     }/* ,{
                         id:'communication',
                         label:'Communication',
@@ -480,6 +521,9 @@ export default{
                         expand:false,
                         permission: 'settings',
                         class: 'ml-auto',
+                        active_routes: [
+                            'EmailTemplateAddAndUpdate',
+                        ],
                         children:[
                             // {
                             //     id:'profile',
@@ -672,6 +716,8 @@ export default{
 
             var ref=this;
             var route_path=ref.$route.path
+            var route_name = ref.$route.name
+            console.log('route_name', route_name)
             var classes='';
 
             if (row.class) {
@@ -688,6 +734,13 @@ export default{
 
                 if(children_urls.includes(route_path)) classes +=' active';
 
+            }
+            
+            if (row.active_routes && row.active_routes.length) {
+                var route_matched = row.active_routes.find(item => item == route_name)
+                if (route_matched) {
+                    classes += ' active';
+                }
             }
 
             if(row.expand) classes+=' show';
@@ -766,6 +819,10 @@ export default{
         jq('body').removeClass('blank-page');
         feather.replace();
         // this.list.nav_menu = this.nav_static_menu
+
+        window.onresize = () => {
+            this.windowWidth = window.innerWidth
+        }
         
     },
     created: function(){
