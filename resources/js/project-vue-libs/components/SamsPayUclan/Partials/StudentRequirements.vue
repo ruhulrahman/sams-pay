@@ -48,8 +48,8 @@
                       <i class="fa fa-search text-muted hand" v-on:click="show_stu_req_details(row)"></i>
                     </td>
                   </tr>
-                  <tr v-show="row.change_status">
-                    <td colspan="5">
+                  <tr v-if="row.change_status">
+                    <td colspan="6" class="p-1 bg-light-warning">
                       <div class="form-check form-check-inline">
                         <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'open_'+row.id" value="0" v-model="form.stu_req_status.completed">
                         <label class="form-check-label" :for="'open_'+row.id">
@@ -62,9 +62,15 @@
                           Completed
                         </label>
                       </div>
-                      <span class="badge badge-primary hand float-right" v-on:click="update_stu_req_status()">
+
+                      <span class="badge badge-primary hand float-right ml-50" v-on:click="update_stu_req_status()">
                         Update
                       </span>
+
+                      <span class="badge badge-secondary hand float-right" v-on:click="toggle_req_status(row)">
+                        Cancel
+                      </span>
+
                     </td>
                   </tr>
                 </tbody>
@@ -415,7 +421,7 @@ export default {
 
         var ref=this;
         var jq=ref.jq();
-        var url=ref.url('api/v1/university/ajax/save_stu_req');
+        var url=ref.url('api/v1/uclan/ajax/save_stu_req');
 
         var form_data=new FormData();
 
@@ -474,13 +480,14 @@ export default {
             student_id: form.student_id
         }
 
-        var url=ref.url('api/v1/university/ajax/get_stu_reqs');
+        var url=ref.url('api/v1/uclan/ajax/get_stu_reqs');
 
         try{
             ref.list.stu_reqs=[];
             ref.wait_me('.stu-req-section');
             var res=await jq.get(url, qstr);
             ref.list.stu_reqs=res.data.stu_reqs;
+
         }catch(err){
             ref.alert(ref.err_msg(err), 'error');
         }finally{
@@ -607,18 +614,21 @@ export default {
     toggle_req_status: function(row){
 
       var ref=this;
-      var form=ref.form.stu_req_status;
+      var form=ref.form;
       var change_status=row.change_status;
-      ref.list.stu_reqs.forEach(row=>row.change_status=false);
+
+      //row.description+=' working...';
+      
+      ref.list.stu_reqs.forEach(item=>item.change_status=false);
 
       row.change_status=!change_status;
 
       if(row.change_status){
-        form.id=row.id;
-        form.status=row.status
+        form.stu_req_status.id=row.id;
+        form.stu_req_status.completed=row.completed_at?1:0;
       }else{
-        form.id='';
-        form.status='';
+        form.stu_req_status.id='';
+        form.stu_req_status.completed='';
       }
 
     },
@@ -626,7 +636,7 @@ export default {
 
         var ref=this;
         var jq=ref.jq();
-        var url=ref.url('api/v1/university/ajax/update_stu_req_status');
+        var url=ref.url('api/v1/uclan/ajax/update_stu_req_status');
 
         try{
             ref.wait_me('.sidebar-form');

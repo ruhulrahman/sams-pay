@@ -222,8 +222,8 @@
                                         </td>
                                         <td class="text-center" :key="'item7' + index2">
 
-                                            <div class="position-relative d-inline-block  mr-50">
-                                                <i class="fa fa-list-ul" v-tooltip="'Requirements for Agent'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
+                                            <div class="position-relative d-inline-block mr-50">
+                                                <i class="fa fa-list-ul hand" v-tooltip="'Requirements for Agent'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
                                                 <span v-show="item.as_requirements" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements"></span>
                                             </div>
                                             
