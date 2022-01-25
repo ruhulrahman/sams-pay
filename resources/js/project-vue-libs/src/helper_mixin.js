@@ -297,7 +297,7 @@ export default {
             }
         },
 		dDate: function (value, format='D MMM  YYYY') {
-			return moment.utc(value).format(format)
+			return moment.utc(value).local().format(format)
 		},
 		dMonth: function (value, format='MMM  YYYY') {
 			return moment(value).format(format)
@@ -307,7 +307,7 @@ export default {
 		},
 		dNow: function (value) {
 			// return moment(value).fromNow()
-			return moment.utc(value).fromNow()
+			return moment.utc(value).local().fromNow()
 		},
 		integer: function (value = 0) {
 			const integerValue = value | 0

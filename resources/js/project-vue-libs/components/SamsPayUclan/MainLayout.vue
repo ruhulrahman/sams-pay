@@ -26,11 +26,16 @@
       </li>
     </ul> -->
         <div class="navbar-container d-flex content">
-            <div class="bookmark-wrapper d-flex align-items-center">
-                <!-- <ul class="nav navbar-nav d-xl-none">
-                    <li class="nav-item"><a class="nav-link menu-toggle" href="javascript:void(0);"><i class="ficon" data-feather="menu"></i></a></li>
+            <div class="d-flex align-items-center">
+                <ul class="nav navbar-nav d-xl-none mr-50">
+                    <li class="nav-item">
+                        <!-- <a class="nav-link menu-toggle" href="javascript:void(0);">
+                            <i class="ficon" data-feather="menu"></i>
+                        </a> -->
+                        <i class="fa fa-bars font-size-20 hand text-uclan" @click="toggle_modal_form()"></i>
+                    </li>
                 </ul>
-                <ul class="nav navbar-nav bookmark-icons">
+                <!-- <ul class="nav navbar-nav bookmark-icons">
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-chat.html" data-toggle="tooltip" data-placement="top" title="Chat"><i class="ficon" data-feather="message-square"></i></a></li>
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-calendar.html" data-toggle="tooltip" data-placement="top" title="Calendar"><i class="ficon" data-feather="calendar"></i></a></li>
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-todo.html" data-toggle="tooltip" data-placement="top" title="Todo"><i class="ficon" data-feather="check-square"></i></a></li>
@@ -233,6 +238,7 @@
                         <!-- <a class="navbar-brand" href="#">
                             <img src="images/logo.png" width="70">
                         </a> -->
+                        
                     </li>
                     <li class="nav-item nav-toggle"><a class="nav-link modern-nav-toggle pr-0" data-toggle="collapse"><i class="d-block d-xl-none text-primary toggle-icon font-medium-4" data-feather="x"></i></a></li>
                 </ul>
@@ -241,6 +247,7 @@
             <!-- Horizontal menu content-->
             <div class="navbar-container main-menu-content" data-menu="menu-container">
                 <!-- include includes/mixins-->
+
                 <ul class="nav navbar-nav navbar-right" id="main-menu-navigation" data-menu="menu-navigation">
                     <template v-for="row in list.nav_menu">
                         <li v-if="permission_check(row.permission)" class="dropdown nav-item" data-menu="dropdown" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
@@ -326,12 +333,61 @@
     <button class="btn btn-primary btn-icon scroll-top" type="button"><i data-feather="arrow-up"></i></button>
     <!-- END: Footer-->
 
+    <div class="row">
+                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <sidebar-left 
+                        :show_sidebar="flag.show_modal_form"
+                        v-on:toggle-sidebar="toggle_modal_form()"
+                        title="Mobile Menu"
+                        >
+                        <h4>
+                            <span class="align-middle">Menu</span>
+                        </h4>
+                        <ul class="nav navbar-nav">
+                            <template v-for="row in list.nav_menu">
+                                <li v-if="permission_check(row.permission)" class="dropdown nav-item" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
+                                        <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
+                                            <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                                            <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
+                                            <span v-html="row.label"></span>
+                                        </router-link>
+                                        <a v-else :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" href="javascript:void(0)">
+                                            <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                                            <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
+                                            <span v-html="row.label"></span>
+                                        </a>
+                                    <ul class="dropdown-menu" v-if="row.children">
+                                        <template v-for="inner_row in row.children">
+                                            <li v-if=" permission_check(inner_row.permission)" :key="inner_row.id">
+                                                <div>
+                                                    <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
+                                                        <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
+                                                        <i v-if="inner_row.icon_type=='fontawesome'" :class="inner_row.icon"></i>
+                                                        <span v-html="inner_row.label"></span>
+                                                    </router-link>
+                                                    <a v-else class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
+                                                        <i :data-feather="inner_row.icon"></i>
+                                                        <span v-html="inner_row.label"></span>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </li>
+                            </template>
+                        </ul>
+                    </sidebar-left>
+                </div>
+            </div>
+
 </section>
 </template>
 
 <script>
 import feather from 'feather-icons';
 // import { Slide } from 'vue-burger-menu'
+import SidebarLeft from '../SidebarLeft';
 
 export default{
     name: 'MainLayout',
@@ -343,6 +399,7 @@ export default{
     // },
     components:{
         // Slide
+        SidebarLeft
     },
     data:()=>{
         return {
@@ -678,11 +735,15 @@ export default{
             },
             flag:{
                 acc_dropdown: false,
-                show_bell_notifications: false
+                show_bell_notifications: false,
+                show_modal_form:false,
             }
         };
     },
     methods:{
+        toggle_modal_form: function(){
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+        },
         acc_dropdown: function(){
             this.flag.acc_dropdown=!this.flag.acc_dropdown;
         },
