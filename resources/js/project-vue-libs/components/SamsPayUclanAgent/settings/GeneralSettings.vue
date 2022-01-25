@@ -450,6 +450,9 @@ import feather from "feather-icons";
 
 export default {
   name: "GeneralSettings",
+    metaInfo: {
+        titleTemplate: '%s | General Setting'
+    },
   components: {
     MainLayout,
     VueUploadAvatar,

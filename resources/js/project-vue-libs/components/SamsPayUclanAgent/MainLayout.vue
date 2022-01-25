@@ -243,7 +243,7 @@
                             <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                             <span v-html="row.label"></span>
                         </a>
-                        <ul class="dropdown-menu" v-if="row.children">
+                        <ul class="dropdown-menu" :class="row.class ? 'settings-dropdown' : ''" v-if="row.children">
                             <li v-for="inner_row in row.children" :key="inner_row.id">
                                 <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
                                     <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
@@ -327,6 +327,10 @@ export default{
                         icon:'users',
                         url:'/student-list',
                         expand:false,
+                        active_routes: [
+                            'AddStudent',
+                            'AddNewMultipleStudent'
+                        ],
                         // children:[
                         //     {
                         //         id:'student_list',
@@ -352,7 +356,11 @@ export default{
                         icon:'send',
                         url:'/submit-to-university',
                         expand:false,
-                        children: null
+                        children: null,
+                        active_routes: [
+                            'StudentListByIntake',
+                            'IntakeWiseStudentList'
+                        ],
                     },
                     {
                         id:'future_payment_student_list',
@@ -374,11 +382,12 @@ export default{
                     },
                     {
                         id:'general_information_setting',
-                        label:'Settings',
+                        label:'',
                         icon_type: 'fontawesome',
                         icon:'fa fa-cogs',
                         url: null,
                         expand:false,
+                        class: 'ml-auto',
                         children: [
                             {
                                 id:'general_account',
@@ -477,18 +486,31 @@ export default{
 
             var ref=this;
             var route_path=ref.$route.path
+            var route_name = ref.$route.name
+            console.log('route_name', route_name)
             var classes='';
 
+            if (row.class) {
+                classes += row.class;
+            }
+
             if(row.url && route_path==row.url){
-                classes='active';
+                classes += ' active';
             }else if(row.children){
 
                 var children_urls=row.children.map(each=>{
                     return each.url;
                 });
 
-                if(children_urls.includes(route_path)) classes='active';
+                if(children_urls.includes(route_path)) classes +=' active';
 
+            }
+            
+            if (row.active_routes && row.active_routes.length) {
+                var route_matched = row.active_routes.find(item => item == route_name)
+                if (route_matched) {
+                    classes += ' active';
+                }
             }
 
             if(row.expand) classes+=' show';
@@ -605,5 +627,9 @@ export default{
     overflow: visible !important;
     position: relative !important;
     transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+}
+
+.settings-dropdown {
+    left: -140px !important
 }
 </style>

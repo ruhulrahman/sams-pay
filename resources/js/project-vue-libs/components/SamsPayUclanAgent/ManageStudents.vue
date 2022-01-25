@@ -324,6 +324,9 @@ import moment from 'moment';
 
 export default{
     name: 'ManageStudents',
+    metaInfo: {
+        titleTemplate: '%s | Manage Students'
+    },
     components:{
         MainLayout,
         BPagination,

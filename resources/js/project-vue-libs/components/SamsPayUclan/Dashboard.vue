@@ -408,6 +408,7 @@ export default{
 	},
 	data:()=>{
 		return {
+            windowWidth: window.innerHeight,
 			treeselectIntakeList: [],
 			flag: {
 				show_filter: false

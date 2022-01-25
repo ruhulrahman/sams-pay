@@ -283,7 +283,10 @@ import Hashids from 'hashids';
 import moment from 'moment';
 
 export default{
-    name: 'ManageStudents',
+    name: 'FuturePaymentStudentList',
+    metaInfo: {
+        titleTemplate: '%s | For Future Payment'
+    },
     components:{
         MainLayout,
         BPagination,

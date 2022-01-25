@@ -6,7 +6,8 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Submit List</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Submit List</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
@@ -115,6 +116,9 @@ import DisputedStudentList from './DisputedStudentList.vue';
 
 export default{
     name: 'IntakeWiseStudentList',
+    metaInfo: {
+        titleTemplate: '%s | Intake wise students'
+    },
     components:{
         MainLayout,
         SubmittedUnsubmittedStudentList,

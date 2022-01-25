@@ -222,12 +222,17 @@
                                         </td>
                                         <td class="text-center" :key="'item7' + index2">
 
-                                            <div class="position-relative d-inline-block mr-50">
+                                            <div class="position-relative d-inline-block  mr-1">
                                                 <i class="fa fa-list-ul hand" v-tooltip="'Requirements for Agent'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
                                                 <span v-show="item.as_requirements" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements"></span>
                                             </div>
+
+                                            <div class="position-relative d-inline-block">
+                                                <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                                <span v-show="item.communication_count" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.communication_count"></span>
+                                            </div>
                                             
-                                            <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
+                                            <!-- <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i> -->
                                         </td>
                                         <td class="text-center d-flex align-items-center" :key="'item8' + index2">
                                             <div>
@@ -249,7 +254,7 @@
                                                 </div>
                                                 <button v-else @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
                                             </div>
-                                            <i class="fa fa-info-circle ml-1 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item.agent_remarks)" v-if="item.agent_remarks"></i>
+                                            <i class="fa fa-info-circle ml-1 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item, student_item)" v-if="item.agent_remarks"></i>
                                             <i class="fa fa-clock-o ml-1" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
                                         </td>
                                     </tr>
@@ -285,11 +290,11 @@
 
         <b-modal ref="dispute_remarks_modal" class="text-center">
             <template #modal-title>
-                <span class="text-uclan">Dispute Remarks</span>
+                <span class="text-uclan">Dispute Resolution Summary - Uni Ref: {{ studentDisputeModalObj.uni_ref_no }}</span>
             </template>
             <div>
-                <p class="text-right">Resolve Date: <span v-html="dDate(studentDisputeRemark.added_at)"></span></p>
-                <p class="text-justify" v-if="studentDisputeRemark.remarks" v-html="studentDisputeRemark.remarks"></p>
+                <p class="text-right">Resolve at <span v-html="dDate(studentDisputeModalObj.agent_remarks.added_at)"></span> by <span v-if="studentDisputeModalObj.student_item.resolved_by" v-html="studentDisputeModalObj.student_item.resolved_by.name"></span></p>
+                <p class="text-justify" v-if="studentDisputeModalObj.agent_remarks.remarks" v-html="studentDisputeModalObj.agent_remarks.remarks"></p>
                 <p class="text-center" v-else>
                     <span class="text-warning">Remarks Empty</span>
                 </p>
@@ -358,7 +363,11 @@ export default{
             agentAcceptStatusList: [],
             inDeadline: true,
             disabled: false,
-            studentDisputeRemark: {},
+            studentDisputeModalObj: {
+                uni_ref_no: '',
+                agent_remarks: {},
+                student_item: {},
+            },
             intakeItem: {},
             studentListItem: {},
             flag:{
@@ -447,8 +456,10 @@ export default{
                 }
             }
         },
-        showDisputeRemarksModal: function (item) {
-            this.studentDisputeRemark = item
+        showDisputeRemarksModal: function (item, student_item) {
+            this.studentDisputeModalObj.student_item = student_item
+            this.studentDisputeModalObj.agent_remarks = item.agent_remarks
+            this.studentDisputeModalObj.uni_ref_no = item.uni_ref_no
             this.$refs.dispute_remarks_modal.show()
         },
         open_agent_student_activity_log: async function (item) {

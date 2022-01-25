@@ -169,6 +169,9 @@ import StudentListRequest from './Partials/StudentListRequest';
 
 export default {
     name: 'SubmitToUniversity',
+    metaInfo: {
+        titleTemplate: '%s | Intake Lists'
+    },
     components:{
         MainLayout,
         BPagination,
