@@ -2851,6 +2851,36 @@ class AjaxController extends Controller
 				new \App\Notifications\StudentListReqComment($comment)
 			);
 
+			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($as_list_req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->comment' Communication message replied",
+				'user' => $auth_user,
+			]);
+
 			return res_msg('Communications reply submitted successfully!.');
 
 		}elseif($name=="update_list_req_status"){
@@ -2873,6 +2903,38 @@ class AjaxController extends Controller
 			])->update([
 				'status'=>$req->status,
 				'status_note'=>$req->status_remarks
+			]);
+
+			$as_list_req=model('StudentListRequest')::find($req->id);
+			
+			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->status_remarks' Communication message $req->status",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($as_list_req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->status_remarks' Communication message $req->status",
+					'user' => $auth_user,
+				]);
+			}
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->status_remarks' Communication message $req->status",
+				'user' => $auth_user,
 			]);
 
 			return res_msg('Student list request status updated.');

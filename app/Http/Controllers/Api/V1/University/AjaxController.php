@@ -6458,6 +6458,37 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListRequest($comment)
 			); */
 
+			$agentStudent = model('AgentStudent')::find($req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->message' Communication message added",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->message' Communication message added",
+					'user' => $auth_user,
+				]);
+			}
+
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->message' Communication message added",
+				'user' => $auth_user,
+			]);
+
 			return res_msg('Communication message to agent submitted successfully.');
 
 		} else if ($name == "multiple_uni_agent_student_excel_file_import") {
@@ -6711,6 +6742,38 @@ class AjaxController extends Controller{
 				$agent_users,
 				new \App\Notifications\StudentListReqComment($comment)
 			);
+
+			
+			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($as_list_req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->comment' Communication message replied",
+				'user' => $auth_user,
+			]);
 
 			return res_msg('Communications reply submitted successfully!.');
 
@@ -7176,6 +7239,40 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListRequest($comment)
 			); */
 
+
+
+			$as_list_req=model('StudentListRequest')::find($req->id);
+			
+			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->status_remarks' Communication message $req->status",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($as_list_req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->status_remarks' Communication message $req->status",
+					'user' => $auth_user,
+				]);
+			}
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->status_remarks' Communication message $req->status",
+				'user' => $auth_user,
+			]);
+
 			return res_msg('Student list request status updated.');
 
 		} else if($name=="review_finance_office_student_list"){
@@ -7260,7 +7357,7 @@ class AjaxController extends Controller{
 					act_log([
 						'code'=>'agent_student_status_update',
 						'model'=>$rejctedAgentStudent,
-						'action'=>'Update',
+						'action'=>'Dispute',
 						'subject'=> $subject,
 						'user'=>$auth_user,
 					]);
@@ -7286,7 +7383,7 @@ class AjaxController extends Controller{
 			act_log([
 				'code'=>'agent_student_status_update',
 				'model'=>$data,
-				'action'=>'Update',
+				'action'=>'Dispute',
 				'subject'=> 'Agent student tagged from dispute list',
 				'user'=>$auth_user,
 			]);
