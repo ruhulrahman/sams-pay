@@ -136,8 +136,10 @@
                                 <td v-html="index + pagination.slOffset"></td>
                                 <td>
                                     <!-- <span v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.name"></span><br> -->
-                                    <span @click="gotoAgentProfilePage(item.agent_student_list)" class=" cursor-pointer" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.name"></span><br/>
-                                    <span @click="gotoAgentProfilePage(item.agent_student_list)" class="badge badge-pill badge-light-primary cursor-pointer" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.agent_code"></span>
+                                    <div v-if="item.agent_student_list">
+                                        <span @click="gotoAgentProfilePage(item.agent_student_list)" class=" cursor-pointer" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.name"></span><br/>
+                                        <span @click="gotoAgentProfilePage(item.agent_student_list)" class="badge badge-pill badge-light-primary cursor-pointer" v-if="item.agent_student_list.agent_company" v-html="item.agent_student_list.agent_company.agent_code"></span>
+                                    </div>
                                     
                                 </td>
                                 <td>

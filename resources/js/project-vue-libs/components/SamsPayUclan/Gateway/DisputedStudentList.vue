@@ -235,28 +235,28 @@
                                             <!-- <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i> -->
                                         </td>
                                         <td class="text-center d-flex align-items-center" :key="'item8' + index2">
-                                            <div class="">
+                                            <div>
                                                 <div v-if="student_item.dispute_resolved_at">
-                                                    <div class="solve" v-if="item.id == student_item.resolved_as_id" >
+                                                    <div v-if="item.id == student_item.resolved_as_id" >
                                                         <span class="badge badge-light-success">Dispute Resolved</span><br>
                                                         <div v-if="student_item.resolved_by" class="d-flex justify-content-left align-items-center mt-25">
-                                                            <div class="avatar-wrapper align-center">
+                                                            <div class="avatar-wrapper">
                                                                 <div class="avatar bg-light-primary mr-50">
-                                                                    <small class="avatar-content dispute_avater" v-html="avatarText(student_item.resolved_by.name)" v-tooltip="student_item.resolved_by.name"></small>
+                                                                    <small class="avatar-content avater_size_25" v-html="avatarText(student_item.resolved_by.name)" v-tooltip="student_item.resolved_by.name"></small>
                                                                 </div>
                                                             </div>
                                                             <small v-if="item.id == student_item.resolved_as_id" v-html="dDate(student_item.dispute_resolved_at)"></small>
                                                         </div>
                                                     </div>
-                                                    <div v-else >
+                                                    <div v-else class=" mt-1">
                                                         <span class="badge badge-light-danger">Rejected</span><br>
                                                     </div>
                                                 </div>
-                                                <button v-else @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
+                                                <button v-if="!student_item.dispute_resolved_at" @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success mt-1">Resolve</button>
                                             </div>
                                             <div>
-                                                <i class="fa fa-info-circle ml-1 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item, student_item)" v-if="item.agent_remarks"></i>
-                                                <i class="fa fa-clock-o ml-1" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                                <i class="fa fa-info-circle ml-1 text-info hand mt-1" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item, student_item)" v-if="item.agent_remarks"></i>
+                                                <i class="fa fa-clock-o hand ml-1 mt-1" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
                                             </div>
                                         </td>
                                     </tr>
@@ -501,7 +501,7 @@ export default{
             if (item.uni_ref_no == item.uni_ref_no) {
                 rowCount ++
             }
-            console.log('rowCount', rowCount)
+            // console.log('rowCount', rowCount)
             return rowCount
         },
         rowSpanMergeTrue: function (item) {
@@ -516,7 +516,7 @@ export default{
             if (item.uni_ref_no == item.uni_ref_no) {
                 uni_ref_no = item.uni_ref_no
             }
-            console.log('uni_ref_no', uni_ref_no)
+            // console.log('uni_ref_no', uni_ref_no)
             return uni_ref_no
         },
         toggleDetails: function (item) {
@@ -749,7 +749,7 @@ export default{
                 //     return Object.assign({}, item, extraData, { submission_status: submissionStatusData, financial_office_status: financialStatusData })
                 // });
 
-                console.log('this.studentList', this.studentList)
+                // console.log('this.studentList', this.studentList)
                 this.paginationData(res.data.studentList)
 
             } catch (err) {
@@ -1106,7 +1106,7 @@ export default{
     .btn-sm, .btn-group-sm > .btn {
         padding: 0.486rem .7rem !important; 
     }
-    .dispute_avater {
+    .avater_size_25 {
         width: 25px !important;
         height: 25px !important;
         font-size: 10px !important;

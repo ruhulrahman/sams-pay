@@ -778,7 +778,7 @@ export default{
             var ref=this;
             var route_path=ref.$route.path
             var route_name = ref.$route.name
-            console.log('route_name', route_name)
+            // console.log('route_name', route_name)
             var classes='';
 
             if (row.class) {
