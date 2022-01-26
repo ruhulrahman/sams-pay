@@ -202,6 +202,7 @@
               <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_status()">
                 Update
               </button>
+              <i v-on:click="toggle_change_list_status(info.active_list_req)" class="fa fa-times-circle font-size-22 cursor-pointer text-danger ml-1" aria-hidden="true"></i>
             </div>
           </div>
           <!-- /Change communication status within details -->
