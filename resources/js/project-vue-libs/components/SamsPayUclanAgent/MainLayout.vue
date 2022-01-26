@@ -74,7 +74,8 @@
                                     </div>
                                     <div class="media-body">
                                         <p class="media-heading">
-                                            <span class="font-weight-bolder" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder text-uclan" v-if="row.url" v-on:click="goto_url(row)" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder" v-else v-html="row.subject+': '"></span>
                                             <span v-html="row.msg"></span>
                                         </p>
                                         <small class="notification-text">
@@ -567,7 +568,12 @@ export default{
         },
         goto_comms: function(){
             this.$router.push('/communications');
-        }
+        },
+        goto_url: function(row){
+            if (row.url) {
+                window.location.href = row.url;
+            }
+        },
     },
     computed:{
         agent_company:function(){
