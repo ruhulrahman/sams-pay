@@ -2280,7 +2280,7 @@ class AjaxController extends Controller
 				DB::table('agent_students')->where([
 					'agent_company_id' => $agent_company->id,
 					'intake_id' => $req->intake_id,
-					'submission_status_id' => $as_submission_not_submitted_status->id,
+					// 'submission_status_id' => $as_submission_not_submitted_status->id,
 				])->WhereNotNull('added_to_intake_at')
 				->whereNotNull('intake_id')
 				->update([
