@@ -391,7 +391,7 @@ export default{
                         children: [
                             {
                                 id:'general_account',
-                                label:'General Setting',
+                                label:'Agent Details',
                                 url:'/settings/general-settings',
                                 icon:'settings'
                             },

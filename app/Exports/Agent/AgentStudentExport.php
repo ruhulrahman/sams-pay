@@ -8,10 +8,11 @@ use Maatwebsite\Excel\Concerns\FromView;
 
 class AgentStudentExport implements FromView
 {
-    protected $student_list=[];
+    protected $student_list=[], $searchingData;
 
-    public function __construct($studentList){
-        $this->student_list=$studentList;
+    public function __construct($result, $searchingData){
+        $this->student_list=$result;
+        $this->searchingData = $searchingData;
     }
 
 

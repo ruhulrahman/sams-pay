@@ -8,6 +8,7 @@ use App\Exports\Agent\StudentListExport;
 use App\Exports\University\AgencyExport;
 use App\Exports\Agent\AgentStudentExport;
 use App\Exports\Agent\ManageStudentExport;
+use App\Exports\Agent\StudentSubmittedListExport;
 use App\Exports\University\IntakeWiseAgentExport;
 use App\Exports\University\ConfirmedStudentExport;
 use App\Exports\University\FinanceOfficeStudentExport;
@@ -1140,7 +1141,8 @@ class DownloadController extends Controller{
 			$university = model('University')::find($uniAgentCompany->uni_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new StudentListExport($result, $searchingData), 'submitted_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
+            // return Excel::download(new StudentListExport($result, $searchingData), 'submitted_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
+            return Excel::download(new StudentSubmittedListExport($result, $searchingData), 'submitted_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
         } else if($name =="confirmed_student_list_from_agent_side"){
 			if(empty($args[0])){
                 abort(404);
