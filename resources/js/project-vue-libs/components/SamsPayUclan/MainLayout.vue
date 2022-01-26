@@ -82,7 +82,7 @@
                         </li>
                         <li class="scrollable-container media-list" v-if="list.bell_notifications.length">
                             <a class="d-flex" v-for="(row, index) in list.bell_notifications" :key="index">
-                                <div v-on:click="goto_url(row)" class="media d-flex align-items-start">
+                                <div class="media d-flex align-items-start">
                                     <div class="media-left">
                                         <div class="avatar bg-light-primary">
                                             <div class="avatar-content" v-html="avatarText(row.creator)"></div>
@@ -90,7 +90,8 @@
                                     </div>
                                     <div class="media-body">
                                         <p class="media-heading">
-                                            <span class="font-weight-bolder" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder text-uclan" v-if="row.url" v-on:click="goto_url(row)" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder" v-else v-html="row.subject+': '"></span>
                                             <span v-html="row.msg"></span>
                                         </p>
                                         <small class="notification-text">
