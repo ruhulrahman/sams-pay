@@ -2232,6 +2232,56 @@ class AjaxController extends Controller
 				$as_list->agent_submitted = 1;
 				$as_list->save();
 
+
+				$agent_students = DB::table('agent_students')->where([
+					'agent_company_id' => $agent_company->id,
+					'intake_id' => $req->intake_id,
+					'submission_status_id' => $as_submission_not_submitted_status->id,
+				])->WhereNotNull('added_to_intake_at')
+				->whereNotNull('intake_id')
+				->get();
+
+				$uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+
+				foreach($agent_students as $student_info) {
+
+
+					$duplicate_agent_students=model('AgentStudent')::where([
+						'uni_ref_no'=>$student_info->uni_ref_no,
+						['agent_company_id', '!=', $agent_company->id],
+						'intake_id' => $student_info->intake_id
+					])->get();
+	
+					$agent_tagged_status=get_status('agent_tagged_status_dispute');
+	
+					foreach($duplicate_agent_students as $agent_student){
+	
+						\DB::table('as_duplicate_entries')->insert([
+							[
+								'uni_id'=> $uniAgentCompany->uni_id,
+								'agent_company_id'=>$student_info->agent_company_id,
+								'uni_ref_no'=>$student_info->uni_ref_no,
+								'source_as_id'=>$student_info->id,
+								'duplicate_as_id'=>$agent_student->id
+							]
+						]);
+	
+						$student_info->update([
+							'duplicate_exists'=>1,
+							'dispute_status'=>1,
+							'agent_tagged_status'=>$agent_tagged_status->id
+						]);
+	
+						$agent_student->update([
+							'duplicate_exists'=>1,
+							'dispute_status'=>1,
+							'agent_tagged_status'=>$agent_tagged_status->id
+						]);
+	
+					}
+				}
+
+
 				DB::table('agent_students')->where([
 					'agent_company_id' => $agent_company->id,
 					'intake_id' => $req->intake_id,
