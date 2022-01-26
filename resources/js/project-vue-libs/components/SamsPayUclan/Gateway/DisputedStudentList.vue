@@ -224,12 +224,12 @@
 
                                             <div class="position-relative d-inline-block  mr-1">
                                                 <i class="fa fa-list-ul hand" v-tooltip="'Requirements for Agent'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
-                                                <span v-show="item.as_requirements" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements"></span>
+                                                <span v-show="item.as_requirements" class="badge badge-pill badge-light-success badge-up text-success" v-html="item.as_requirements"></span>
                                             </div>
 
                                             <div class="position-relative d-inline-block">
                                                 <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i>
-                                                <span v-show="item.communication_count" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.communication_count"></span>
+                                                <span v-show="item.communication_count" class="badge badge-pill badge-light-success badge-up text-success" v-html="item.communication_count"></span>
                                             </div>
                                             
                                             <!-- <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i> -->
