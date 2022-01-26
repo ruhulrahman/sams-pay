@@ -835,6 +835,7 @@ class AjaxController extends Controller{
 
 			foreach($stu_reqs as $stu_req){
 				$stu_req->change_status=FALSE;
+				$stu_req->show_info=FALSE;
 			}
 
 			return res_msg('Student\'s requirement list.', 200, [
@@ -2105,12 +2106,16 @@ class AjaxController extends Controller{
 				return res_msg('Invalid student requirement information.', 403);
 			} 
 
+			info($req->all());
+
 			if($req->completed==1){
 
 				if($stu_req->need_to_upload){
 
 					if(!$stu_req->aws_media_id){
 						return res_msg('Need to provide required document to complete this requirement.', 403);
+					}else{
+						$stu_req->completed_at=now()->toDateTimeString();
 					}
 
 				}elseif(!$stu_req->information){
@@ -2124,6 +2129,24 @@ class AjaxController extends Controller{
 			}
 
 			$stu_req->update();
+
+			if($stu_req->agent_student){				
+
+				if($stu_req->completed_at){
+					$act_log_msg="Agent's student requirement status updated to Completed";
+				}else{
+					$act_log_msg="Agent's student requirement status updated to Pending";
+				}
+
+				act_log([
+					'code'=>'activity_log_student_requirement',
+					'model'=>$stu_req->agent_student,
+					'action'=>'Add',
+					'subject'=>$act_log_msg,
+					'user'=>$auth_user,
+				]);
+
+			}
 
 			return res_msg(
 				'Agent student requirement status updated successfully!.'

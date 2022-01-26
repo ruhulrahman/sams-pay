@@ -35,10 +35,23 @@
                     <td>
                       <span v-show="row.need_to_upload" class="badge badge-light-info badge-pill">Document</span>
                       <span v-show="!row.need_to_upload" class="badge badge-light-success badge-pill">Information</span>
+
+                      <span v-if="row.information" class="badge badge-light-primary badge-pill ml-25 hand" v-on:click="toggle_info(row)">
+                        <i class="fa fa-info" aria-hidden="true"></i>
+                      </span>
+
+                      <a v-if="row.media_url" :href="row.media_url" target="_blank" >
+                        <span class="badge badge-light-primary badge-pill ml-25 hand" v-tooltip="'Download Document'">
+                          <i class="fa fa-paperclip" aria-hidden="true"></i>
+                        </span>
+                      </a>
+
                     </td>
                     <td class="text-center">
-                      <span v-show="!row.completed_at" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_req_status(row)">Pending</span>
-                      <span v-show="row.status=='Closed'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_req_status(row)">Completed</span>
+                      
+                      <span v-if="row.completed_at" class="badge badge-light-success badge-pill">Completed</span>
+                      <span v-else class="badge badge-light-warning badge-pill">Pending</span>
+
                     </td>
                     <td class="text-center">
                       <small class="text-muted" v-html="dDate(row.created_at)"></small><br>
@@ -48,23 +61,10 @@
                       <i class="fa fa-search text-muted hand" v-on:click="show_stu_req_details(row)"></i>
                     </td>
                   </tr>
-                  <tr v-show="row.change_status">
-                    <td colspan="5">
-                      <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'open_'+row.id" value="0" v-model="form.stu_req_status.completed">
-                        <label class="form-check-label" :for="'open_'+row.id">
-                          Pending
-                        </label>
-                      </div>
-                      <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'closed_'+row.id" value="1" v-model="form.stu_req_status.completed">
-                        <label class="form-check-label" :for="'closed_'+row.id">
-                          Completed
-                        </label>
-                      </div>
-                      <span class="badge badge-primary hand float-right" v-on:click="update_stu_req_status()">
-                        Update
-                      </span>
+                  <tr v-if="row.show_info">
+                    <td class="align-middle" colspan="6">
+                      <strong>Provided Information:</strong>
+                      <p class="p-0 m-0" v-html="row.information"></p>
                     </td>
                   </tr>
                 </tbody>
@@ -169,28 +169,10 @@
               <span v-show="info.active_stu_req.need_to_upload" class="badge badge-pill badge-light-info">Document</span>
               <span v-show="!info.active_stu_req.need_to_upload" class="badge badge-pill badge-light-success">Information</span>
           </div>
-          <!-- <div class="card-header p-1">
-            <strong v-html="info.active_list_req.message"></strong>
-          </div>
-          <div class="card-body p-50 bg-light-info" style="border-radius: 0px 0px 5px 5px;">
-            <span v-show="info.active_list_req.status=='Open'" class="badge badge-success badge-pill">Open</span>
-            <span v-show="info.active_list_req.status=='Closed'" class="badge badge-danger badge-pill">Closed</span>
 
-            <small>
-            <i class="fa fa-user-o mx-25"></i>
-            <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span>
-            <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-            <span v-html="cn(info.active_list_req, 'created_at', 'N/A')"></span>
-            </small>
-
-          </div> -->
           <div class="card-body px-1 py-50">
               <span v-html="info.active_stu_req.description"></span>
-              <!-- <div v-if="info.active_stu_req.attachments.length">
-                <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
-                    <i class="fa fa-paperclip" aria-hidden="true"></i>
-                </a>
-              </div> -->
+
           </div>
           <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
 
@@ -281,90 +263,6 @@
             <strong v-html="info.active_stu_req.information"></strong>
           </div>
         </div>
-
-        <!-- <div class="row" v-show="info.active_list_req.status=='Open'">
-          <div class="col text-right mt-50">
-            <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
-          </div>
-        </div>
-
-        <div class="list-req-comment-form" v-show="form.list_req_comment.show_form">
-          <div class="row mt-50">
-            <div class="col form-group">
-              <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Reply text here..."></textarea>
-            </div>
-          </div>
-
-          <div class="attachment-list d-flex justify-content-between align-items-center mb-50" v-for="(attachment, index) in form.attachments" :key="index">
-            <div>
-              <span class="fa-stack fa-lg">
-                <i class="fa fa-circle fa-stack-2x text-info"></i>
-                <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
-              </span>
-              <span v-html="attachment.name"></span>
-            </div>
-            <div>
-              <i class="fa fa-times-circle text-danger fa-2x hand mr-25" aria-hidden="true" v-on:click="remove_attachment(index)"></i>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col form-group">
-                <label for="req_attachment" class="form-label">
-                    Attachments: 
-                    <span class="text-warning ml-25 d-block">
-                      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                      Each attached file size limt is <strong>5MB</strong>.
-                    </span>
-                    <span class="text-warning ml-25 d-block">
-                      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                      File extension must have to be <strong>.png, .jpg, .pdf, .xlsx, .xls, .doc, .docx, .csv or .txt</strong>
-                    </span>
-                </label>
-                <input type="file" class="form-control-file" placeholder="Attachment" ref="comment_attachment" v-on:change="add_attachment"/>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col form-group">
-              <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
-                Save
-              </button>
-              <button class="btn btn-light btn-sm waves-effect waves-float waves-light ml-50"
-                v-on:click="toggle_comment_form(false)"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="req-comments-section">
-
-          <div class="comment-block" v-for="row in list.list_req_comments" :key="row.id">
-            <div class="d-flex justify-content-left align-items-center">
-              <div class="avatar-wrapper">
-                <div class="avatar  bg-light-primary  mr-1">
-                  <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
-                </div>
-              </div>
-              <div class="d-flex flex-column">
-                  <small class="font-weight-bold" v-html="row.comment"></small>
-                  <small class="emp_post text-muted">
-
-                    <a class="mr-25" v-for="(attachment, index) in row.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
-                        <i class="fa fa-paperclip mx-25" aria-hidden="true"  v-tooltip="'Attachment'"></i>
-                    </a>
-
-                    <i class="fa fa-calendar-plus-o mx-25" aria-hidden="true"></i>
-                    <span v-html="row.created_at_date"></span>
-                    <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                    <span v-html="row.created_at"></span>
-                  </small>
-              </div>
-            </div>
-          </div>
-
-        </div> -->
 
       </div>
 
@@ -500,7 +398,7 @@ export default {
             student_id: form.student_id
         }
 
-        var url=ref.url('api/v1/agent/ajax/get_stu_reqs');
+        var url=ref.url('api/v1/agent/ajax/uclan_get_stu_reqs');
 
         try{
             ref.list.stu_reqs=[];
@@ -543,40 +441,12 @@ export default {
       //ref.list.list_req_comments=[];
 
     },
-    toggle_req_status: function(row){
+    toggle_info: function(row){
 
       var ref=this;
-      var form=ref.form.stu_req_status;
-      var change_status=row.change_status;
-      ref.list.stu_reqs.forEach(row=>row.change_status=false);
-
-      row.change_status=!change_status;
-
-      if(row.change_status){
-        form.id=row.id;
-        form.status=row.status
-      }else{
-        form.id='';
-        form.status='';
-      }
-
-    },
-    update_stu_req_status: async function(){
-
-        var ref=this;
-        var jq=ref.jq();
-        var url=ref.url('api/v1/agent/ajax/update_stu_req_status');
-
-        try{
-            ref.wait_me('.sidebar-form');
-            var res=await jq.post(url, ref.form.stu_req_status);
-            ref.alert(res.msg);
-            ref.get_stu_reqs();
-        }catch(err){
-            ref.alert(ref.err_msg(err), 'error');
-        }finally{
-            ref.wait_me('.sidebar-form', 'hide');
-        }
+      var show_info=row.show_info;
+      ref.list.stu_reqs.forEach(item=>item.show_info=false);
+      row.show_info=!show_info;
 
     },
     add_attachment: function(e){
@@ -638,6 +508,7 @@ export default {
                 //ref.get_stu_reqs();
                 ref.reset_upload_or_info_form();
                 ref.info.active_stu_req=res.data.active_stu_req;
+                ref.get_stu_reqs();
 
             }
         }).fail(

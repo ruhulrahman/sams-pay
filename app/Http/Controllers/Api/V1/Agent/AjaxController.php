@@ -947,7 +947,8 @@ class AjaxController extends Controller
 				'finance_office_status_data',
 				'intake',
 				'agent_accept_remarks',
-				'list_info'
+				'list_info',
+				'requirements'
 				)->where([
 					'agent_company_id' => $agent_company->id,
 					'list_id' => $req->list_id,
@@ -1013,6 +1014,8 @@ class AjaxController extends Controller
 				$agentStudentList = model('AgentStudentList')::find($student->list_id);
 
 				$student->cl_status = $agentStudentList->cl_status;
+
+				$student->as_requirements=$student->requirements->count();
 				
 			}
 
@@ -1228,7 +1231,7 @@ class AjaxController extends Controller
 
 			]);
 
-		}elseif($name=="get_stu_reqs"){
+		}elseif($name=="uclan_get_stu_reqs"){
 
 			$stu_reqs=model('StudentRequirement')::with(
 				'uni', 'as_list', 'agent_student', 'media', 'added_by'
@@ -1242,8 +1245,14 @@ class AjaxController extends Controller
 				$stu_reqs->where('student_id', $req->student_id);
 			}
 
+			$stu_reqs=$stu_reqs->latest()->get();
+
+			foreach($stu_reqs as $stu_req){
+				$stu_req->show_info=FALSE;
+			}
+
 			return res_msg('Student\'s requirement list.', 200, [
-				'stu_reqs'=>$stu_reqs->latest()->get()
+				'stu_reqs'=>$stu_reqs
 			]);
 
 		} else if($name=="get_student_remarks_list_id_wise_data"){
