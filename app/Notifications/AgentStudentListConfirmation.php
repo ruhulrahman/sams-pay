@@ -41,9 +41,8 @@ class AgentStudentListConfirmation extends Notification{
 
         $msg="Student list {$this->as_list->list_code} under intake {$intake->name} is confirmed by {$uni->short_name}";
 
-        $hash_ids=new Hashids('hashids_for_passing_url_id', 32);
-        $list_hash_id=$hash_ids->encode($this->as_list->id);
-        $intake_hash_id=$hash_ids->encode($intake->id);
+        $list_hash_id = hash_ids($this->as_list->id);
+        $intake_hash_id = hash_ids($intake->id);
 
         $url="{$uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}";
 

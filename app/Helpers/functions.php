@@ -1,5 +1,7 @@
 <?php
 
+
+
 $helpers=[
 	'dDate',
 	'crud_log',
@@ -943,6 +945,15 @@ else{
 
 		return $permit_exists;
 		
+	}
+
+	function hash_ids ($value, $encode = TRUE) {
+		$hash_ids=new Hashids\Hashids('hashids_for_passing_url_id', 32);
+		if ($encode) {
+			return $hash_ids->encode($value);
+		} else {
+			return $hash_ids->decode($value);
+		}
 	}
 
 }

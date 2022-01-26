@@ -2854,10 +2854,14 @@ class AjaxController extends Controller
 				'institute_id'=>cn($as_list, 'intake.uni_id', NULL),
 				'user_type'=>'university'
 			])->get();
+			
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/communications/";
 
 			\Notification::send(
 				$uni_users,
-				new \App\Notifications\StudentListRequest($as_list_req)
+				new \App\Notifications\StudentListRequest($as_list_req, $url)
 			);
 
 			return res_msg('Communication message to university submitted successfully.');
@@ -2913,9 +2917,13 @@ class AjaxController extends Controller
 
 			//info($uni_users);
 
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/communications/";
+
 			\Notification::send(
 				$uni_users,
-				new \App\Notifications\StudentListReqComment($comment)
+				new \App\Notifications\StudentListReqComment($comment, $url)
 			);
 
 			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);

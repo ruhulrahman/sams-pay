@@ -10,10 +10,11 @@ use Illuminate\Notifications\Notification;
 class StudentListRequest extends Notification{
 
     use Queueable;
-    protected $list_req;
+    protected $list_req, $url;
 
-    public function __construct($list_req){
+    public function __construct($list_req, $url = NULL){
         $this->list_req=$list_req;
+        $this->url=$url;
     }
 
     public function via($notifiable){
@@ -41,7 +42,7 @@ class StudentListRequest extends Notification{
             'subject'=>$uni_ref_no,
             'model'=>get_class($this->list_req),
             'model_id'=>$this->list_req->id,
-            'url'=>NULL,
+            'url'=> $this->url,
             'msg'=>$this->list_req->message,
             'creator'=>cn($this->list_req, 'added_by.name', 'N/A'),
             'created_at'=>$this->list_req->created_at
