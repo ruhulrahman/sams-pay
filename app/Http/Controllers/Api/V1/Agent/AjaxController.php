@@ -1936,7 +1936,7 @@ class AjaxController extends Controller
 					'created_at' =>$now
 				]);
 
-				$duplicate_agent_students=model('AgentStudent')::where([
+/* 				$duplicate_agent_students=model('AgentStudent')::where([
 					'uni_ref_no'=>$student_info->uni_ref_no,
 					['agent_company_id', '!=', $agent_company->id]
 				])->whereMonth(
@@ -1956,12 +1956,7 @@ class AjaxController extends Controller
 							'uni_ref_no'=>$student_info->uni_ref_no,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id
-						]/* , [
-							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
-							'agent_company_id'=>$agent_student->agent_company_id,
-							'source_as_id'=>$agent_student->id,
-							'duplicate_as_id'=>$student_info->id
-						] */
+						]
 					]);
 
 					$student_info->update([
@@ -1976,7 +1971,7 @@ class AjaxController extends Controller
 						'agent_tagged_status'=>$agent_tagged_status->id
 					]);
 
-				}
+				} */
 
 			}
 
@@ -2233,7 +2228,7 @@ class AjaxController extends Controller
 				$as_list->save();
 
 
-				$agent_students = DB::table('agent_students')->where([
+				$agent_students = model('AgentStudent')::where([
 					'agent_company_id' => $agent_company->id,
 					'intake_id' => $req->intake_id,
 					'submission_status_id' => $as_submission_not_submitted_status->id,
