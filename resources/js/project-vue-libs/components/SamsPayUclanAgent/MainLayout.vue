@@ -383,8 +383,8 @@ export default{
                     {
                         id:'general_information_setting',
                         label:'',
-                        icon_type: 'fontawesome',
-                        icon:'fa fa-cogs',
+                        // icon_type: 'fontawesome',
+                        icon:'settings',
                         url: null,
                         expand:false,
                         class: 'ml-auto',
@@ -393,7 +393,9 @@ export default{
                                 id:'general_account',
                                 label:'Agent Details',
                                 url:'/settings/general-settings',
-                                icon:'settings'
+                                // icon:'settings'
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-id-card-o',
                             },
                             {
                                 id:'bank_account',

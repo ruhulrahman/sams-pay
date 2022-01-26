@@ -1270,7 +1270,7 @@ class AjaxController extends Controller{
 				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
-			])->oldest()->get()->toArray();
+			])->latest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
 

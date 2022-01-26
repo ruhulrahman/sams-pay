@@ -352,6 +352,7 @@ class AjaxController extends Controller
 	        )->orderBy(
 	            'intake_month', 'DESC'
 	        );
+
 	        $intake_count=(clone $qb)->count();
 	        $intakes=$qb->skip($skip)->take($per_page)->get();
 
@@ -408,14 +409,24 @@ class AjaxController extends Controller
 
 				$unverified_students=(clone $asqb)->whereNull('verified_at')->count();
 
+				$as_list_req_count = 0;
+				$as_list_exists = FALSE;
+
 				if($agentStudentList){
 
 					$as_list_req_exists=model('StudentListRequest')::where([
 						'list_id'=>$agentStudentList->id
 					])->exists();
 
+					$as_list_req_count = model('StudentListRequest')::where([
+						'list_id'=>$agentStudentList->id
+					])->count();
+					
+					$as_list_exists = TRUE;
+
 				}else{
 					$as_list_req_exists=FALSE;
+					$as_list_exists = FALSE;
 				}
 
 	            array_push($result, [
@@ -441,6 +452,8 @@ class AjaxController extends Controller
 					'list_req_exists'=>$as_list_req_exists,
 					'as_list'=>$agentStudentList,
 					'dispute_count' => $dispute_count,
+					'as_list_req_count' => $as_list_req_count,
+					'as_list_exists' => $as_list_exists,
 	            ]);
 
 	        }
@@ -843,7 +856,7 @@ class AjaxController extends Controller
 				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
-			])->oldest()->get()->toArray();
+			])->latest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
 
@@ -2231,7 +2244,7 @@ class AjaxController extends Controller
 				$agent_students = model('AgentStudent')::where([
 					'agent_company_id' => $agent_company->id,
 					'intake_id' => $req->intake_id,
-					'submission_status_id' => $as_submission_not_submitted_status->id,
+					// 'submission_status_id' => $as_submission_not_submitted_status->id,
 				])->WhereNotNull('added_to_intake_at')
 				->whereNotNull('intake_id')
 				->get();
