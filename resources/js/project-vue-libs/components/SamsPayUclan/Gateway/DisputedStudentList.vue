@@ -235,7 +235,7 @@
                                             <!-- <i class="fa fa-comment-o hand mx-25" v-tooltip="'Communicate with the agent about the student'" aria-hidden="true" v-on:click="open_list_req_with_student(item)"></i> -->
                                         </td>
                                         <td class="text-center d-flex align-items-center" :key="'item8' + index2">
-                                            <div>
+                                            <div class="">
                                                 <div v-if="student_item.dispute_resolved_at">
                                                     <div class="solve" v-if="item.id == student_item.resolved_as_id" >
                                                         <span class="badge badge-light-success">Dispute Resolved</span><br>
@@ -254,8 +254,10 @@
                                                 </div>
                                                 <button v-else @click="disputeResoved(item, student_item.agent_students, student_item.uni_ref_no)" class="btn btn-sm btn-success">Resolve</button>
                                             </div>
-                                            <i class="fa fa-info-circle ml-1 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item, student_item)" v-if="item.agent_remarks"></i>
-                                            <i class="fa fa-clock-o ml-1" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                            <div>
+                                                <i class="fa fa-info-circle ml-1 text-info cursor-pointer" v-tooltip="'Click to view remarks'" @click="showDisputeRemarksModal(item, student_item)" v-if="item.agent_remarks"></i>
+                                                <i class="fa fa-clock-o ml-1" v-on:click="open_agent_student_activity_log(item)" v-tooltip="'Activity Log'"></i>
+                                            </div>
                                         </td>
                                     </tr>
                                 </template>

@@ -2197,8 +2197,8 @@ class AjaxController extends Controller
 
 		} else if ($name == "submit_agent_all_student_uclan_agent") {
 
-			$agentStudentCurrentStatus = model('Status')::where('code', 'as_submission_pending')->first();
-			$agentStudentSubmissionStatus = model('Status')::where('code', 'as_submission_submitted')->first();
+			$as_submission_not_submitted_status = get_status('as_submission_not_submitted');
+			$agentStudentSubmissionStatus = get_status('as_submission_submitted');
 
 			$intake=model('UniversityIntake')::find($req->intake_id);
 
@@ -2226,7 +2226,7 @@ class AjaxController extends Controller
 				DB::table('agent_students')->where([
 					'agent_company_id' => $agent_company->id,
 					'intake_id' => $req->intake_id,
-					'submission_status_id' => $agentStudentCurrentStatus->id,
+					'submission_status_id' => $as_submission_not_submitted_status->id,
 				])->WhereNotNull('added_to_intake_at')
 				->whereNotNull('intake_id')
 				->update([
