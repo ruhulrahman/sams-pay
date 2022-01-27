@@ -816,6 +816,12 @@ export default{
         },
         open_stu_requirements: function(agent_student){
             this.$refs.stu_reqs.open_stu_reqs(agent_student);
+        },
+        processQueryString: function () {
+            const query = this.$route.query
+            if (query && query.action == 'requirement') {
+                this.$refs.stu_reqs.open_stu_reqs(query);
+            }
         }
     },
     computed: {
@@ -861,6 +867,7 @@ export default{
         this.getCourseLevelList()
         this.getStatusList()
         feather.replace();
+        this.processQueryString()
     }
 }
 </script>

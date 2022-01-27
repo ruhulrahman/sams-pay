@@ -6443,7 +6443,10 @@ class AjaxController extends Controller{
 				'user_type'=>'agent'
 			])->get();
 
-			$url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+			// $url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+			$list_hash_id = hash_ids($as_list->id);
+        	$intake_hash_id = hash_ids($as_list->intake_id);
+			$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/one";
 
 			\Notification::send(
 				$agent_users,

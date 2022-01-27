@@ -212,7 +212,7 @@ export default [
     component: AsListReq,
     name: 'AsListReq'
   }, {
-    path: '/gateway/dispute-list/:uni_ref_no?',
+    path: '/gateway/dispute-list/:query?',
     component: DisputedStudentList,
     name: 'DisputedStudentList'
   }, {

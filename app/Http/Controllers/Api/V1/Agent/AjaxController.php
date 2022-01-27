@@ -1264,8 +1264,11 @@ class AjaxController extends Controller
 				$stu_req->show_info=FALSE;
 			}
 
+			$agentStudent = model('AgentStudent')::find($req->student_id);
+
 			return res_msg('Student\'s requirement list.', 200, [
-				'stu_reqs'=>$stu_reqs
+				'stu_reqs'=>$stu_reqs,
+				'agent_student_item' => $agentStudent,
 			]);
 
 		} else if($name=="get_student_remarks_list_id_wise_data"){
@@ -3136,9 +3139,13 @@ class AjaxController extends Controller
 				'user_type'=>'university'
 			])->get();
 
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/";
+
 			\Notification::send(
 				$uni_users,
-				new \App\Notifications\AsReqNotification($stu_req)
+				new \App\Notifications\AsReqNotification($stu_req, $url)
 			);
 
 			return res_msg('Student requirement added successfully!.');
@@ -3195,6 +3202,7 @@ class AjaxController extends Controller
 			}else{
 
 				$stu_req->information=$req->information;
+				$stu_req->req_provided_at = Carbon::now();
 				$stu_req->save();
 
 				$msg="Student's required infromation submitted successfully!.";
@@ -3213,6 +3221,24 @@ class AjaxController extends Controller
 			$stu_req=model('StudentRequirement')::with(
 				'uni', 'as_list', 'agent_student', 'media', 'added_by'
 			)->find($req->id);
+
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			// $url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/";
+			$query = "uni_ref_no={$stu_req->agent_student->uni_ref_no}&id={$stu_req->agent_student->id}&list_id={$stu_req->agent_student->list_id}&action=requirement";
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/query?".$query;
+			// $url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/query?id={$stu_req->agent_student->id}&list_id={$stu_req->agent_student->list_id}&action=requirement";
+
+			$uni_users=model('User')::where([
+				'active'=>1,
+				'user_type'=>'university',
+				'institute_id'=>$uniAgentCompany->uni_id
+			])->get();
+
+			\Notification::send(
+				$uni_users,
+				new \App\Notifications\AsReqNotification($stu_req, $url)
+			);
 
 			return res_msg($msg, 200, [
 				'active_stu_req'=>$stu_req

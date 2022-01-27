@@ -7,13 +7,22 @@
       <div class="stu-req-section" v-if="!flag.show_stu_req_details">
         <div class="mb-1">
           <h5>
-            <span class="align-middle">Requirement List for the Agent</span>
+            <span class="align-middle">Requirement List</span>
             <span class="badge badge-primary hand ml-50" v-on:click="form.stu_req.show_form=true" v-show="!form.stu_req.show_form">Add New</span>
           </h5>
         </div>
 
         <div class="row" v-show="!form.stu_req.show_form">
           <div class="col">
+            <div class="alert alert-primary p-1">
+              <span>Requirement for student
+                <b v-html="agentStudentItem.first_name"></b> <b v-html="agentStudentItem.last_name"></b>
+              </span>
+              <span>- Uni Ref: 
+                <b v-html="agentStudentItem.uni_ref_no"></b>
+              </span>
+              belongs to agent <b v-html="agentStudentItem.agent_company.name"></b>.
+            </div>
             <div class="table-responsive" v-if="list.stu_reqs.length">
               <table class="table table-sm table-bordered">
                 <thead>
@@ -32,9 +41,9 @@
                     <td>
                       <small v-html="limit_str(row.description, 36)"></small>
                     </td>
-                    <td>
-                      <span v-show="row.need_to_upload" class="badge badge-light-info badge-pill">Document</span>
-                      <span v-show="!row.need_to_upload" class="badge badge-light-success badge-pill">Information</span>
+                    <td>                      
+                      <span v-show="row.need_to_upload" v-tooltip="'Document'" class="badge badge-light-info badge-pill">Doc</span>
+                      <span v-show="!row.need_to_upload" v-tooltip="'Information'" class="badge badge-light-success badge-pill">Info</span>
 
                       <span v-if="row.information" class="badge badge-light-primary badge-pill ml-25 hand" v-on:click="toggle_info(row)">
                         <i class="fa fa-info" aria-hidden="true"></i>
@@ -45,11 +54,14 @@
                           <i class="fa fa-paperclip" aria-hidden="true"></i>
                         </span>
                       </a>
+                      <span class="badge badge-light-secondary badge-pill ml-25" v-if="row.req_provided_at">
+                        <i class="fa fa-clock-o"  v-tooltip="dDateTime(row.req_provided_at)"></i>
+                      </span>
 
                     </td>
                     <td class="text-center">
-                      <span v-if="!row.completed_at" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_req_status(row)">Pending</span>
-                      <span v-else class="badge badge-light-success badge-pill hand" v-on:click="toggle_req_status(row)">Completed</span>
+                      <span v-if="!row.completed_at"  class="badge badge-light-warning badge-pill hand" v-on:click="toggle_req_status(row)">Pending</span>
+                      <span v-else class="badge badge-light-success badge-pill hand" v-tooltip="'Completed At ' + dNow(row.completed_at)" v-on:click="toggle_req_status(row)">Completed</span>
                     </td>
                     <td class="text-center">
                       <small class="text-muted" v-html="dDate(row.created_at)"></small><br>
@@ -168,18 +180,24 @@
 
         <div class="mb-1">
           <h5>
-            <span class="align-middle">Communication Details</span>
+            <span class="align-middle">Requirement Details</span>
             <span class="badge badge-light-primary hand ml-50" v-on:click="close_stu_req_details()">Go Back</span>
           </h5>
         </div>
 
         <div class="card">
-          <div class="card-header p-50 border-bottom">
+          <div class="card-header p-50 border-bottom d-block">
               <span v-show="info.active_stu_req.need_to_upload" class="badge badge-pill badge-light-info">Document</span>
               <span v-show="!info.active_stu_req.need_to_upload" class="badge badge-pill badge-light-success">Information</span>
+              <span> Student requirements for 
+                <b v-html="agentStudentItem.first_name"></b> <b v-html="agentStudentItem.last_name"></b>
+              </span>
+              <span>- Uni Ref: 
+                <b v-html="agentStudentItem.uni_ref_no"></b>
+              </span>
           </div>
           <div class="card-body px-1 py-50">
-              <span v-html="info.active_stu_req.description"></span>
+              <span class="font-size-16 font-weight-bolder" v-html="info.active_stu_req.description"></span>
           </div>
           <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
 
@@ -199,7 +217,7 @@
         
         <div class="card mt-1" v-if="info.active_stu_req.media_url">
           <div class="card-body p-1">
-            <span>Provided Document</span><br>
+            <span>Provided Document</span> at <span v-if="info.active_stu_req.req_provided_at" v-html="dDateTime(info.active_stu_req.req_provided_at)"></span><br>
             <a :href="info.active_stu_req.media_url">
               <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
               <span v-html="cn(info.active_stu_req, 'media.original_name')"></span>
@@ -209,7 +227,7 @@
 
         <div class="card mt-1" v-else-if="info.active_stu_req.information">
           <div class="card-body p-1">
-            <span>Provided Information:</span><br>
+            <span>Provided Information:</span> at <span v-if="info.active_stu_req.req_provided_at" v-html="dDateTime(info.active_stu_req.req_provided_at)"></span><br>
             <strong v-html="info.active_stu_req.information"></strong>
           </div>
         </div>
@@ -235,6 +253,7 @@ export default {
   },
   data: () => {
     return {
+      agentStudentItem: {},
       list: {
         stu_reqs:[],
         list_req_comments:[],
@@ -403,7 +422,7 @@ export default {
             ref.wait_me('.stu-req-section');
             var res=await jq.get(url, qstr);
             ref.list.stu_reqs=res.data.stu_reqs;
-
+            ref.agentStudentItem=res.data.agent_student_item;
         }catch(err){
             ref.alert(ref.err_msg(err), 'error');
         }finally{

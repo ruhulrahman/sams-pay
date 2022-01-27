@@ -1042,6 +1042,12 @@ export default{
             }
 
         },
+        processQueryString: function () {
+            const query = this.$route.query
+            if (query && query.action == 'requirement') {
+                this.$refs.stu_reqs.open_stu_reqs(query);
+            }
+        }
     },
     computed: {
         store_countries: function(){
@@ -1063,8 +1069,9 @@ export default{
     },
     created: async function(){
         this.setup_urls();
-    
+        
         this.search.uni_ref_no = this.hash_id(this.$route.params.uni_ref_no, false)[0]
+        // this.search.uni_ref_no = this.$route.query.uni_ref_no        
             
         const countries = await this.countries()
         this.countryList = countries.map(item => {
@@ -1087,6 +1094,7 @@ export default{
         this.getIntakeList()
         this.getMonthYearData()
         feather.replace();
+        this.processQueryString()
     }
 }
 </script>

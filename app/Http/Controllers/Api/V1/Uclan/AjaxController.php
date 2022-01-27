@@ -838,8 +838,11 @@ class AjaxController extends Controller{
 				$stu_req->show_info=FALSE;
 			}
 
+			$agentStudent = model('AgentStudent')::with('agent_company')->find($req->student_id);
+
 			return res_msg('Student\'s requirement list.', 200, [
-				'stu_reqs'=>$stu_reqs
+				'stu_reqs'=>$stu_reqs,
+				'agent_student_item' => $agentStudent,
 			]);
 
 		}
@@ -2081,9 +2084,19 @@ class AjaxController extends Controller{
 				'user_type'=>'agent'
 			])->get();
 
+			$list_hash_id = hash_ids($as_list->id);
+			$intake_hash_id = hash_ids($as_list->intake_id);
+
+			$query = "tab=one&uni_ref_no={$stu_req->agent_student->uni_ref_no}&
+			id={$stu_req->agent_student->id}&
+			list_id={$stu_req->agent_student->list_id}&
+			action=requirement";
+
+			$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
+
 			\Notification::send(
 				$agent_users,
-				new \App\Notifications\AsReqNotification($stu_req)
+				new \App\Notifications\AsReqNotification($stu_req, $url)
 			);
 
 			$student=model('AgentStudent')::find($req->student_id);
@@ -2128,7 +2141,7 @@ class AjaxController extends Controller{
 				$stu_req->completed_at=NULL;
 			}
 
-			$stu_req->update();
+			$stu_req->save();
 
 			if($stu_req->agent_student){				
 
