@@ -345,15 +345,15 @@
                         <h4>
                             <span class="align-middle">Menu</span>
                         </h4>
-                        <ul class="nav navbar-nav">
+                        <ul class="nav navbar-nav mobile_menu">
                             <template v-for="row in list.nav_menu">
                                 <li v-if="permission_check(row.permission)" class="dropdown nav-item" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
-                                        <router-link v-if="row.url" :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" :to="row.url">
+                                        <router-link v-if="row.url" class="nav-link d-flex align-items-center" :to="row.url">
                                             <i v-if="!row.icon_type" :data-feather="row.icon"></i>
                                             <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                                             <span v-html="row.label"></span>
                                         </router-link>
-                                        <a v-else :class="row.children?'dropdown-toggle':''" class="nav-link d-flex align-items-center" href="javascript:void(0)">
+                                        <a v-else class="nav-link d-flex align-items-center" href="javascript:void(0)">
                                             <i v-if="!row.icon_type" :data-feather="row.icon"></i>
                                             <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                                             <span v-html="row.label"></span>
@@ -916,4 +916,25 @@ export default{
     left: -140px !important
 }
 
+ul.mobile_menu {
+    /* background: rgb(228, 228, 228); */
+    margin-left: -6px;
+    /* margin-right: -0px; */
+}
+ul.mobile_menu li{
+    padding: 10px 20px;
+}
+ul.mobile_menu li a{
+    color: rgb(58, 58, 58);
+    font-size: 15px;
+    font-weight: 400;
+    transition: 400ms;
+}
+ul.mobile_menu li a:hover{
+    padding-left: 10px;
+}
+
+ul.mobile_menu li a span{
+    padding-left: 10px !important;
+}
 </style>

@@ -44,7 +44,7 @@ class AgentStudentListConfirmation extends Notification{
         $list_hash_id = hash_ids($this->as_list->id);
         $intake_hash_id = hash_ids($intake->id);
 
-        $url="{$uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}";
+        $url="{$uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/two";
 
         return [
             'subject'=>'Student List Confirmation',
