@@ -3124,6 +3124,7 @@ class AjaxController extends Controller
 				}
 
 				$msg="Student's required document submitted successfully!.";
+				$act_log_msg="Required document attached by {$agent_company->name}";
 
 			}else{
 
@@ -3131,8 +3132,17 @@ class AjaxController extends Controller
 				$stu_req->save();
 
 				$msg="Student's required infromation submitted successfully!.";
+				$act_log_msg="Required information provided by {$agent_company->name}";
 
 			}
+
+			act_log([
+				'code'=>'activity_log_student_requirement',
+				'model'=>$stu_req->agent_student,
+				'action'=>'Add',
+				'subject'=>$act_log_msg,
+				'user'=>$auth_user,
+			]);
 
 			$stu_req=model('StudentRequirement')::with(
 				'uni', 'as_list', 'agent_student', 'media', 'added_by'
