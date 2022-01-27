@@ -10,10 +10,11 @@ use Illuminate\Notifications\Notification;
 class StudentListReqComment extends Notification{
 
     use Queueable;
-    protected $req_comment;
+    protected $req_comment, $url;
 
-    public function __construct($req_comment){
+    public function __construct($req_comment, $url = NULL){
         $this->req_comment=$req_comment;
+        $this->url=$url;
     }
 
     public function via($notifiable){
@@ -35,7 +36,7 @@ class StudentListReqComment extends Notification{
             'subject'=>cn($this->req_comment, 'student_list_request.agent_student_list.list_code','Communication Reply'),
             'model'=>get_class($this->req_comment),
             'model_id'=>$this->req_comment->id,
-            'url'=>NULL,
+            'url'=> $this->url,
             'msg'=>$this->req_comment->comment,
             'creator'=>cn($this->req_comment, 'added_by.name', 'N/A'),
             'created_at'=>$this->req_comment->created_at

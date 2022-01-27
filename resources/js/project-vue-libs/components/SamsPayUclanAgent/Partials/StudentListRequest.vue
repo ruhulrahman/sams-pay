@@ -39,8 +39,19 @@
                       <span v-show="row.status=='Closed'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(row)">Closed</span>
                     </td>
                     <td class="text-center">
-                      <small class="text-muted" v-html="dDate(row.created_at)"></small><br>
-                      <small class="text-muted" v-html="dDate(row.created_at, 'LT')"></small>
+                        <!-- <small class="text-muted" v-html="dDate(row.created_at)"></small><br>
+                        <small class="text-muted" v-html="dDate(row.created_at, 'LT')"></small> -->
+                      <div class="d-flex align-items-center">
+                        <div class="mr-50">
+                          <small class="text-muted" v-html="dDate(row.created_at)"></small><br>
+                          <small class="text-muted" v-html="dDate(row.created_at, 'LT')"></small>
+                        </div>
+                        <div class="avatar-wrapper" v-if="row.added_by">
+                            <div class="avatar bg-light-primary">
+                                <small class="avatar-content avater_size_25" v-html="avatarText(row.added_by.name)"  v-tooltip="row.added_by.name"></small>
+                            </div>
+                        </div>
+                      </div>
                     </td>
                     <td class="text-center">
                       <i class="fa fa-search text-muted hand" v-on:click="show_list_req_details(row)"></i>
@@ -69,6 +80,7 @@
                         <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_status()">
                           Update
                         </button>
+                        <i v-on:click="toggle_change_list_status(row)" class="fa fa-times-circle font-size-22 cursor-pointer text-danger ml-1" aria-hidden="true"></i>
                       </div>
                     </td>
                   </tr>
@@ -201,6 +213,7 @@
               <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_status()">
                 Update
               </button>
+              <i v-on:click="toggle_change_list_status(info.active_list_req)" class="fa fa-times-circle font-size-22 cursor-pointer text-danger ml-1" aria-hidden="true"></i>
             </div>
           </div>
           <!-- /Change communication status within details -->
@@ -824,5 +837,12 @@ export default {
   background-color: rgb(255, 255, 255);
   box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
   border-radius: 16px;
+}
+
+.avater_size_25 {
+    width: 25px !important;
+    height: 25px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
 }
 </style>

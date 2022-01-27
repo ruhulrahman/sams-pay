@@ -352,6 +352,7 @@ class AjaxController extends Controller
 	        )->orderBy(
 	            'intake_month', 'DESC'
 	        );
+
 	        $intake_count=(clone $qb)->count();
 	        $intakes=$qb->skip($skip)->take($per_page)->get();
 
@@ -408,14 +409,24 @@ class AjaxController extends Controller
 
 				$unverified_students=(clone $asqb)->whereNull('verified_at')->count();
 
+				$as_list_req_count = 0;
+				$as_list_exists = FALSE;
+
 				if($agentStudentList){
 
 					$as_list_req_exists=model('StudentListRequest')::where([
 						'list_id'=>$agentStudentList->id
 					])->exists();
 
+					$as_list_req_count = model('StudentListRequest')::where([
+						'list_id'=>$agentStudentList->id
+					])->count();
+					
+					$as_list_exists = TRUE;
+
 				}else{
 					$as_list_req_exists=FALSE;
+					$as_list_exists = FALSE;
 				}
 
 	            array_push($result, [
@@ -441,6 +452,8 @@ class AjaxController extends Controller
 					'list_req_exists'=>$as_list_req_exists,
 					'as_list'=>$agentStudentList,
 					'dispute_count' => $dispute_count,
+					'as_list_req_count' => $as_list_req_count,
+					'as_list_exists' => $as_list_exists,
 	            ]);
 
 	        }
@@ -843,7 +856,7 @@ class AjaxController extends Controller
 				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
-			])->oldest()->get()->toArray();
+			])->latest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
 
@@ -1936,7 +1949,7 @@ class AjaxController extends Controller
 					'created_at' =>$now
 				]);
 
-				$duplicate_agent_students=model('AgentStudent')::where([
+/* 				$duplicate_agent_students=model('AgentStudent')::where([
 					'uni_ref_no'=>$student_info->uni_ref_no,
 					['agent_company_id', '!=', $agent_company->id]
 				])->whereMonth(
@@ -1956,12 +1969,7 @@ class AjaxController extends Controller
 							'uni_ref_no'=>$student_info->uni_ref_no,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id
-						]/* , [
-							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
-							'agent_company_id'=>$agent_student->agent_company_id,
-							'source_as_id'=>$agent_student->id,
-							'duplicate_as_id'=>$student_info->id
-						] */
+						]
 					]);
 
 					$student_info->update([
@@ -1976,7 +1984,7 @@ class AjaxController extends Controller
 						'agent_tagged_status'=>$agent_tagged_status->id
 					]);
 
-				}
+				} */
 
 			}
 
@@ -2206,8 +2214,8 @@ class AjaxController extends Controller
 
 		} else if ($name == "submit_agent_all_student_uclan_agent") {
 
-			$agentStudentCurrentStatus = model('Status')::where('code', 'as_submission_pending')->first();
-			$agentStudentSubmissionStatus = model('Status')::where('code', 'as_submission_submitted')->first();
+			$as_submission_not_submitted_status = get_status('as_submission_not_submitted');
+			$agentStudentSubmissionStatus = get_status('as_submission_submitted');
 
 			$intake=model('UniversityIntake')::find($req->intake_id);
 
@@ -2232,10 +2240,60 @@ class AjaxController extends Controller
 				$as_list->agent_submitted = 1;
 				$as_list->save();
 
+
+				$agent_students = model('AgentStudent')::where([
+					'agent_company_id' => $agent_company->id,
+					'intake_id' => $req->intake_id,
+					// 'submission_status_id' => $as_submission_not_submitted_status->id,
+				])->WhereNotNull('added_to_intake_at')
+				->whereNotNull('intake_id')
+				->get();
+
+				$uniAgentCompany = model('UniAgentCompany')::where('agent_company_id', $auth_user->institute_id)->first();
+
+				foreach($agent_students as $student_info) {
+
+
+					$duplicate_agent_students=model('AgentStudent')::where([
+						'uni_ref_no'=>$student_info->uni_ref_no,
+						['agent_company_id', '!=', $agent_company->id],
+						'intake_id' => $student_info->intake_id
+					])->get();
+	
+					$agent_tagged_status=get_status('agent_tagged_status_dispute');
+	
+					foreach($duplicate_agent_students as $agent_student){
+	
+						\DB::table('as_duplicate_entries')->insert([
+							[
+								'uni_id'=> $uniAgentCompany->uni_id,
+								'agent_company_id'=>$student_info->agent_company_id,
+								'uni_ref_no'=>$student_info->uni_ref_no,
+								'source_as_id'=>$student_info->id,
+								'duplicate_as_id'=>$agent_student->id
+							]
+						]);
+	
+						$student_info->update([
+							'duplicate_exists'=>1,
+							'dispute_status'=>1,
+							'agent_tagged_status'=>$agent_tagged_status->id
+						]);
+	
+						$agent_student->update([
+							'duplicate_exists'=>1,
+							'dispute_status'=>1,
+							'agent_tagged_status'=>$agent_tagged_status->id
+						]);
+	
+					}
+				}
+
+
 				DB::table('agent_students')->where([
 					'agent_company_id' => $agent_company->id,
 					'intake_id' => $req->intake_id,
-					'submission_status_id' => $agentStudentCurrentStatus->id,
+					// 'submission_status_id' => $as_submission_not_submitted_status->id,
 				])->WhereNotNull('added_to_intake_at')
 				->whereNotNull('intake_id')
 				->update([
@@ -2796,10 +2854,14 @@ class AjaxController extends Controller
 				'institute_id'=>cn($as_list, 'intake.uni_id', NULL),
 				'user_type'=>'university'
 			])->get();
+			
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/communications/";
 
 			\Notification::send(
 				$uni_users,
-				new \App\Notifications\StudentListRequest($as_list_req)
+				new \App\Notifications\StudentListRequest($as_list_req, $url)
 			);
 
 			return res_msg('Communication message to university submitted successfully.');
@@ -2855,9 +2917,13 @@ class AjaxController extends Controller
 
 			//info($uni_users);
 
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/communications/";
+
 			\Notification::send(
 				$uni_users,
-				new \App\Notifications\StudentListReqComment($comment)
+				new \App\Notifications\StudentListReqComment($comment, $url)
 			);
 
 			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);

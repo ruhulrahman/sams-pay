@@ -1270,7 +1270,7 @@ class AjaxController extends Controller{
 				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
-			])->oldest()->get()->toArray();
+			])->latest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
 
@@ -6443,9 +6443,11 @@ class AjaxController extends Controller{
 				'user_type'=>'agent'
 			])->get();
 
+			$url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+
 			\Notification::send(
 				$agent_users,
-				new \App\Notifications\StudentListRequest($as_list_req)
+				new \App\Notifications\StudentListRequest($as_list_req, $url)
 			);
 
 			/* $agent_users=model('User')::where([
@@ -6738,9 +6740,11 @@ class AjaxController extends Controller{
 				'user_type'=>'agent'
 			])->get();
 
+			$url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+
 			\Notification::send(
 				$agent_users,
-				new \App\Notifications\StudentListReqComment($comment)
+				new \App\Notifications\StudentListReqComment($comment, $url)
 			);
 
 			
