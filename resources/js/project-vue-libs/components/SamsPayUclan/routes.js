@@ -208,7 +208,7 @@ export default [
     component: AddAgentMultipleStudent,
     name: 'AddAgentMultipleStudent'
   }, {
-    path: '/gateway/communications',
+    path: '/gateway/communications/:query?',
     component: Communications,
     name: 'Communications'
   }, {

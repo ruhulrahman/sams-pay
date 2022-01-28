@@ -503,7 +503,8 @@ export default{
             flag:{
                 show_list_req_comments: false,
                 show_new_req_form: false
-            }
+            },
+            listData: []
         };
     },
     methods:{
@@ -539,6 +540,8 @@ export default{
                 ref.wait_me('.as-list-req');
                 var res=await jq.get(url, qstr);
                 ref.list.as_list_requests=res;
+                this.listData = res
+                console.log('listData 1', res)
                 ref.pagination.currentPage=res.current_page;
                 ref.pagination.perPage=res.per_page;
                 ref.pagination.totalRows=res.total;
@@ -968,6 +971,26 @@ export default{
 
             return attachment_exists;
 
+        },
+        processQueryString: async function () {
+            console.log('this.listData', this.listData)
+            const query = this.$route.query
+            if (query && query.action == 'communication_request') {
+                // this.$refs.stu_reqs.open_stu_reqs(query);
+                    console.log('query', query)
+                var ref=this;
+                var jq=ref.jq();
+                
+                var qstr=Object.assign({ id: query.list_request_id });
+
+                try{
+                    ref.wait_me('.as-list-req');
+                    var res=await jq.get(ref.url('api/v1/uclan/ajax/get_as_list_requests_item_by_id'), qstr);
+                    this.toggle_list_req_comments(true, res.data.studentListRequestItem)
+                }catch(err){
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            }
         }
     },
     computed: {
@@ -987,8 +1010,9 @@ export default{
         this.init_data();
     },
     mounted: function(){
-        feather.replace();
         this.get_as_list_requests();
+        feather.replace();
+        this.processQueryString()
     }
 }
 </script>

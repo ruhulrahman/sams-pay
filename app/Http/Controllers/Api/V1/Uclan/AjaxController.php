@@ -845,6 +845,39 @@ class AjaxController extends Controller{
 				'agent_student_item' => $agentStudent,
 			]);
 
+		} else if($name=="get_as_list_requests_item_by_id"){
+
+			$studentListRequest=model('StudentListRequest')::where([
+				'id'=> $req->id
+			])->with([
+				'agent_student_list', 'agent_student',
+				'request_type', 'added_by', 'attachments', 'comments.attachments'
+			])->first();
+
+			$last_comment=$studentListRequest->comments()->latest()->first();
+
+			if($last_comment){
+				$studentListRequest->last_comment_at_diff=$carbon->parse($last_comment->created_at)->diffForHumans();
+			}else{
+				$studentListRequest->last_comment_at_diff=NULL;
+			}
+
+			$studentListRequest->last_comment=$last_comment;
+
+			$studentListRequest->created_at_diff=$carbon->parse(
+				$studentListRequest->created_at
+			)->diffForHumans();
+
+			foreach($studentListRequest->attachments as $attchment){
+				tmp_aws_media($attchment);
+			}
+
+			$studentListRequest->change_status=false;
+
+			return res_msg('Student request item.', 200, [
+				'studentListRequestItem'=>$studentListRequest,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2164,6 +2197,161 @@ class AjaxController extends Controller{
 			return res_msg(
 				'Agent student requirement status updated successfully!.'
 			);
+
+		} else if($name=="save_student_list_request"){
+
+			//info($req->all());
+			//return res_msg('Working...', 403);
+
+			$validator = Validator::make($req->all(), [
+				//'visible_type' => 'required|string|in:user_type_agent,user_type_university',
+				'message' => 'required|string',
+				//'list_id' => 'required',
+				//'attachment'=>'nullable|file',
+				'attachments'=>'nullable|array',
+				'attachments.*.file'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
+				//'req_type_id'=>'required'
+			], [
+				//'visible_type.required' => 'Please select user type.',
+				'attachments.*.file.required'=>'Add vaild file format for attachments',
+				'attachments.*.file.file'=>'Add vaild file format for attachments',
+				'attachments.*.file.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.file.mimes'=>'Please upload permitted file type only'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$as_list=model('AgentStudentList')::find($req->list_id);
+
+			$creator_type=get_status('user_type_university');
+			//$visible_type=get_status($req->visible_type);
+
+			if($req->req_type_id){
+				$as_list_req_type=get_status((int) $req->req_type_id);
+			}else{
+				// $as_list_req_type=get_status('as_list_req_others');
+				return res_msg('Please select communication type', 422);
+			}
+
+			if (empty($as_list_req_type->id)) {
+				return res_msg('Please select communication type', 422);
+			}
+
+			/* if($req->attachment){
+				$aws_media=upload_aws_media($req->attachment);
+			}else{
+				$aws_media=NULL;
+			} */		
+
+			$as_list_req=model('StudentListRequest')::create([
+				'uni_id'=>$auth_uni->id,
+				'agent_id'=>cn($as_list, 'agent_company_id', NULL),
+				'list_id'=>$req->list_id,
+				'creator_type_id'=>$creator_type->id,
+				'creator_id'=>$auth_user->id,
+				'student_id'=>$req->student_id,
+				//'visible_type_id'=>$visible_type->id,
+				'message'=>$req->message,
+				'req_type_id'=> $as_list_req_type->id,
+				//'attachment_id'=>cn($aws_media, 'id', NULL)
+			]);
+
+			$attachments = $req->attachments;
+
+			if ($attachments) {
+				foreach($attachments as $row){
+
+					upload_aws_media($row['file'], [
+						'model'=>get_class($as_list_req),
+						'model_id'=>$as_list_req->id,
+						'note'=>empty($row['remarks'])?NULL:$row['remarks']
+					]);
+
+				}
+			}
+
+			$agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>cn($as_list, 'agent_company_id', NULL),
+				'user_type'=>'agent'
+			])->get();
+
+			// $url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+			// $list_hash_id = hash_ids($as_list->id);
+        	// $intake_hash_id = hash_ids($as_list->intake_id);
+			// $url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/one";
+
+			$list_hash_id = hash_ids($as_list->id);
+			$intake_hash_id = hash_ids($as_list->intake_id);
+
+			$query = "";
+			$url = "";
+
+			if ($req->student_id) {
+				$agent_student = model('AgentStudent')::find($req->student_id);
+				$query = "tab=one&uni_ref_no={$agent_student->uni_ref_no}&
+				id={$req->student_id}&
+				list_id={$agent_student->list_id}&
+				action=communication_request";
+
+				$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
+			} else {
+				$query = "list_id={$req->list_id}&action=communication_request";
+				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+			}
+
+
+			\Notification::send(
+				$agent_users,
+				new \App\Notifications\StudentListRequest($as_list_req, $url)
+			);
+
+			/* $agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>$as_list->agent_company_id
+			])->get();
+
+			\Notification::send(
+				$agent_users,
+				new \App\Notifications\StudentListRequest($comment)
+			); */
+
+			$agentStudent = model('AgentStudent')::find($req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->message' Communication message added",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->message' Communication message added",
+					'user' => $auth_user,
+				]);
+			}
+
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->message' Communication message added",
+				'user' => $auth_user,
+			]);
+
+			return res_msg('Communication message to agent submitted successfully.');
 
 		}
 

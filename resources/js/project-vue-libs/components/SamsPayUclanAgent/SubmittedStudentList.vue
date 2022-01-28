@@ -832,6 +832,11 @@ export default{
             if (query && query.action == 'requirement') {
                 this.$refs.stu_reqs.open_stu_reqs(query);
             }
+console.log('query', query)
+            if (query && query.action == 'communication_request') {
+                console.log('query', query)
+                this.$refs.student_list_request.open_list_req_with_student(query);
+            }
         }
     },
     computed: {
