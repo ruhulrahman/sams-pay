@@ -278,7 +278,7 @@
             <strong v-html="info.active_stu_req.information"></strong>
         </div>
         
-        <div class="p-25 border-0">
+        <div class="p-25 border-0" v-if="info.active_stu_req.req_provided_at">
             <small>
               <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
               <span v-html="dDateTime(info.active_stu_req.req_provided_at) + ' (' + dNow(info.active_stu_req.req_provided_at) + ')'"></span>
