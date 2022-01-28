@@ -219,9 +219,13 @@
                                     >
                                         <i aria-hidden="true" class="fa fa-list-ul"></i>
                                     </button> -->
-                                    <div class="position-relative d-inline-block  mr-1">
-                                    <i class="fa fa-list-ul hand" v-tooltip="'Requirements'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
-                                    <span v-show="item.as_requirements" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements"></span>
+                                    <div v-if="item.as_requirements_count" class="position-relative d-inline-block  mr-1">
+                                        <i class="fa fa-list-ul hand" v-tooltip="'Requirements'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
+                                        <span v-if="item.as_requirements_count" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements_count"></span>
+                                    </div>
+                                    <div @click="open_list_requests(item)" class="position-relative d-inline-block">
+                                        <i class="fa fa-comment-o" v-tooltip="'Communicate with university'"></i>
+                                        <span v-if="item.as_requests_count" class="badge badge-pill badge-light-success badge-up text-success" v-html="item.as_requests_count"></span>
                                     </div>
                                 </td>
                             </tr>
@@ -256,6 +260,7 @@
 
         <student-requirements ref="stu_reqs"/>
         <student-remarks :list_id="search.list_id"/>
+        <student-list-request ref="student_list_request"/>
 
     </div>
 </template>
@@ -276,6 +281,7 @@ import moment from 'moment';
 
 import StudentRequirements from './Partials/StudentRequirements.vue';
 import StudentRemarks from './Partials/StudentRemarks.vue';
+import StudentListRequest from './Partials/StudentListRequest';
 
 export default{
     name: 'SubmittedStudentList',
@@ -287,7 +293,8 @@ export default{
         SidebarForm,
         flatPickr,
         StudentRequirements,
-        StudentRemarks
+        StudentRemarks,
+        StudentListRequest
         // MoreVerticalIcon
         // EditIcon,
         // MinusSquareIcon
@@ -816,6 +823,9 @@ export default{
         },
         open_stu_requirements: function(agent_student){
             this.$refs.stu_reqs.open_stu_reqs(agent_student);
+        },
+        open_list_requests: function(as_list){
+            this.$refs.student_list_request.open_list_req_with_student(as_list);
         },
         processQueryString: function () {
             const query = this.$route.query

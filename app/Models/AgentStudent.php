@@ -114,5 +114,9 @@ class AgentStudent extends Model{
     public function requirements(){
         return $this->hasMany(StudentRequirement::class, 'student_id');
     }
+
+    public function list_requests(){
+        return $this->hasMany(StudentListRequest::class, 'student_id');
+    }
     
 }

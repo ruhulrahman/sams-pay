@@ -961,7 +961,8 @@ class AjaxController extends Controller
 				'intake',
 				'agent_accept_remarks',
 				'list_info',
-				'requirements'
+				'requirements',
+				'list_requests',
 				)->where([
 					'agent_company_id' => $agent_company->id,
 					'list_id' => $req->list_id,
@@ -1028,7 +1029,8 @@ class AjaxController extends Controller
 
 				$student->cl_status = $agentStudentList->cl_status;
 
-				$student->as_requirements=$student->requirements->count();
+				$student->as_requirements_count = $student->requirements->count();
+				$student->as_requests_count = $student->list_requests->count();
 				
 			}
 
