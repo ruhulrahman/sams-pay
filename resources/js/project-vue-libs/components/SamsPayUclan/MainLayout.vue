@@ -98,13 +98,13 @@
                                             <i class="fa fa-user-o mr-25" aria-hidden="true"></i>
                                             <span v-html="row.creator"></span>
                                             <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                                            <span v-html="dDate(row.created_at)"></span>
-                                            &bull;
-                                            <span v-html="dDate(row.created_at, 'hh:mm A')"></span>
+                                            <span v-html="dNow(row.created_at)"></span>
+                                            <!-- &bull;
+                                            <span v-html="dDate(row.created_at, 'hh:mm A')"></span> -->
                                         </small>
                                     </div>
                                     <div class="my-auto">                               
-                                        <i class="fa fa-check-square-o" aria-hidden="true" v-tooltip="'Mark as Read'" v-on:click="bell_notification_mark_as_read(row.id, index)"></i>
+                                        <i class="fa fa-times-circle text-secondary font-size-18" aria-hidden="true" v-tooltip="'Close'" v-on:click="bell_notification_mark_as_read(row.id, index)"></i>
                                     </div>
                                 </div>
                             </a>
