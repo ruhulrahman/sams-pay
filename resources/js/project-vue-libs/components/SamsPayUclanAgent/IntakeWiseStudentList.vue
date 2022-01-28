@@ -227,10 +227,12 @@ export default{
         if (this.$route.params.active_tab) {
             this.activeItem = this.$route.params.active_tab
         }
-        console.log('this.$route.query', this.$route.query)
         const query = this.$route.query
         if (query) {
-            this.activeItem = this.$route.query.tab
+            // console.log('this.$route.query', this.$route.query)
+            if (this.$route.query.tab) {
+                this.activeItem = this.$route.query.tab
+            }
         }
     },
     mounted: function(){

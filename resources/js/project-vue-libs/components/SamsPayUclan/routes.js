@@ -50,7 +50,7 @@ import EmailTemplateList from './Settings/EmailTemplateList.vue';
 import EmailTemplateAddAndUpdate from './Settings/EmailTemplateAddAndUpdate.vue';
 import EmailConfiguration from './Settings/EmailConfiguration.vue';
 
-import AsListReq from './Gateway/AsListReq.vue';
+import Communications from './Gateway/Communications.vue';
 import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
 import Logout from './Logout.vue';
@@ -209,8 +209,8 @@ export default [
     name: 'AddAgentMultipleStudent'
   }, {
     path: '/gateway/communications',
-    component: AsListReq,
-    name: 'AsListReq'
+    component: Communications,
+    name: 'Communications'
   }, {
     path: '/gateway/dispute-list/:query?',
     component: DisputedStudentList,

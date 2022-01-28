@@ -186,7 +186,7 @@
 
             <div class="card">
 
-                <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
+                <div class="card-header p-50" v-if="cn(info.active_list_req, 'request_type', null)">
 
                     <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
 
@@ -196,7 +196,7 @@
                 </div>
 
                 <!-- Change communication status within details  -->
-                <div class="card-body border-bottom p-50" v-if="info.active_list_req.change_status">
+                <div class="card-body p-50" v-if="info.active_list_req.change_status">
                     <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <div class="form-check form-check-inline">
@@ -218,11 +218,12 @@
                     <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_details_status()">
                         Update
                     </button>
+                    <i v-on:click="toggle_change_list_status(info.active_list_req)" class="fa fa-times-circle font-size-22 cursor-pointer text-danger ml-1" aria-hidden="true"></i>
                     </div>
                 </div>
                 <!-- /Change communication status within details -->
 
-                <div class="card-body py-50">
+                <div class="text_by_me py-50">
                     <span v-html="info.active_list_req.message"></span>
 
                     <!-- <div v-if="cn(info.active_list_req, 'attachments.length', 0)">
@@ -232,7 +233,7 @@
                     </div> -->
 
                 </div>
-                <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
+                <div class="p-25 border-0">
                     <!-- <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
                     <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span> -->
 
@@ -241,7 +242,8 @@
                     <i v-else class="fa fa-university mx-25"></i>
                     <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span>
                     <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                    <span v-html="info.active_list_req.created_at_diff"></span>
+                    <!-- <span v-html="info.active_list_req.created_at_diff"></span> -->
+                    <span v-html="dDateTime(info.active_list_req.created_at) + ' (' + dNow(info.active_list_req.created_at) + ')'"></span>
                     </small>
                 </div>
             </div>
@@ -261,7 +263,8 @@
 
             <div class="req-comments-section">
                 <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
-                    <div class="comment-block mt-1 mb-25 p-2">
+                    <!-- <div class="comment-block mt-1 mb-25 p-2"> -->
+                    <div class="mt-1 mb-25 p-2" :class="auth_user.id == row.added_by.id ? 'comment_block_gray' : 'comment_block_white'">
                         <div class="d-flex justify-content-left align-items-center">
                         <div class="avatar-wrapper">
                             <div class="avatar  bg-light-primary  mr-1">

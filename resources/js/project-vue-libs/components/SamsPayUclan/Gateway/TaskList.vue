@@ -144,7 +144,7 @@
                                 </td>
                                 <td>
                                     <span v-html="item.title"></span><br>
-                                    <span v-tooltip="'List Ref'" v-if="item.agent_student_list" v-html="item.agent_student_list.list_code"></span>
+                                    <span v-tooltip="'List Ref'" class="hand text-uclan" @click="gotoAgentWiseStudentListPage(item)" v-if="item.agent_student_list" v-html="item.agent_student_list.list_code"></span>
                                 <!-- </td>
                                 <td>
                                     <span v-html="item.description"></span>
@@ -242,6 +242,17 @@
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="title"><b>{{ editItem.title }}</b></label>
+                                    <div class="d-flex">
+                                        <div v-if="editItem.agent_student_list">
+                                            <label for="status_priority_id"><b>List Ref</b></label>: <span class="hand text-uclan" @click="gotoAgentWiseStudentListPage(editItem)" v-html="editItem.agent_student_list.list_code"></span>
+                                        </div>
+                                        <div class="ml-1">
+                                            <label for="edit_end_date"><b>Due Date</b></label>: <span v-html="editItem.due_date"></span>
+                                        </div>
+                                        <div class="ml-1">
+                                            <label for="status_priority_id"><b>Priority</b>:</label> <span v-if="editItem.priority" v-html="editItem.priority.name"></span>
+                                        </div>
+                                    </div>
                                     <!-- <input type="text" disabled v-model="editItem.title" class="form-control" id="title" placeholder="Enter titles"> -->
                                 </div>
                             </div>
@@ -260,10 +271,6 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="form-group" v-if="editItem.agent_student_list">
-                                            <label for="status_priority_id"><b>List Ref</b></label>: <span v-html="editItem.agent_student_list.list_code"></span>
-                                            <!-- <input type="text" disabled v-model="editItem.agent_student_list.list_code" class="form-control" id="title" placeholder="Enter titles"> -->
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -282,33 +289,16 @@
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="edit_end_date"><b>Due Date</b></label>: <span v-html="editItem.due_date"></span>
-                                                <!-- <flat-pickr
-                                                    disabled
-                                                    id="edit_end_date"
-                                                    v-model="editItem.due_date"
-                                                    :config="configs.flatpickr"
-                                                    class="form-control"
-                                                    placeholder="Select date"/> -->
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label for="status_priority_id"><b>Priority</b>:</label> <span v-if="editItem.priority" v-html="editItem.priority.name"></span>
-                                            <!-- <treeselect disabled v-model="editItem.status_priority_id" :options="priorityStatusesTreeselect" placeholder="Select priority" id="status_priority_id" autocomplete="off"/> -->
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
                                             <label for="status"><b>Status</b> <span class="text-danger">*</span></label>
                                             <treeselect :disabled="editItemFixed.status == 2 ? true : false" v-model="editItem.status" :options="taskStatusList" placeholder="Select status" id="status" autocomplete="off"/>
                                         </div>
                                     </div>
+                                    <div class="col-md-4" v-if="editItemFixed.status != 2">
+                                        <div class="mt-2">
+                                            <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="updateFormData()">Update</button>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12" v-if="editItemFixed.status != 2">
-                                <button class="btn btn-primary mr-1 waves-effect waves-float waves-light float-right" @click="updateFormData()">Update</button>
-                                <!-- <button class="btn btn-outline-secondary waves-effect float-right mr-2"  @click="clearFormData()">Clear</button> -->
                             </div>
                         </div>
 
@@ -320,9 +310,9 @@
                             <div class="col-12 mt-1">
                                 <button class="btn btn-primary btn-sm mr-1 waves-effect waves-float waves-light float-right" @click="saveRemarksData()">Save Remarks</button>
                             </div>
-                            <div class="col-sm-12 student_remarks_list">
-                            <h4>Remarks</h4>
-                            <div class="media align-items-center mt-1" v-for="(item, index) in taskRemarksListData" :key="index">
+                            <div class="col-sm-12 student_remarks_list" v-if="taskRemarksListData && taskRemarksListData.length">
+                                <h4>Remarks</h4>
+                                <div class="media align-items-center mt-1" v-for="(item, index) in taskRemarksListData" :key="index">
                                     <div class="avatar bg-light-danger mr-50" v-if="item.created_by">
                                         <div class="avatar-content" v-html="avatarText(item.created_by.name)" v-tooltip="item.created_by.name"></div>
                                     </div>
@@ -420,6 +410,20 @@ export default{
         };
     },
     methods:{
+        gotoAgentWiseStudentListPage: function (item) {
+            if(this.permission_check('agent_wise_students')) {
+                if (item.agent_student_list) {
+                    
+                    let routeData = this.$router.resolve({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.agent_student_list.id),
+                        intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        // active_tab: 'one',
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                }
+            }
+        },
         gotoAgentProfilePage: function (item) {
             if (item.agent_company) {
                 // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company.id) } })

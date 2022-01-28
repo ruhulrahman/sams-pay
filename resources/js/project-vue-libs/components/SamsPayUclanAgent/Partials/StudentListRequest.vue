@@ -233,7 +233,7 @@
             </small>
 
           </div> -->
-          <div class="card-body px-1 py-50">
+          <div class="text_by_me px-1 py-50">
               <span v-html="info.active_list_req.message"></span>
               <!-- <div v-if="info.active_list_req.attachments.length">
                 <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
@@ -241,14 +241,15 @@
                 </a>
               </div> -->
           </div>
-          <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
+          <div class="p-50 border-0">
 
               <small>
                 <i v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
                 <i v-else class="fa fa-university mx-25"></i>
                 <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span>
                 <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                <span v-html="info.active_list_req.created_at_diff"></span>
+                <!-- <span v-html="info.active_list_req.created_at_diff"></span> -->
+                <span v-html="dDateTime(info.active_list_req.created_at) + ' (' + dNow(info.active_list_req.created_at) + ')'"></span>
               </small>
 
           </div>
@@ -271,7 +272,8 @@
         <div class="req-comments-section">
 
           <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
-            <div class="comment-block mt-1 mb-25 p-2">
+            <!-- <div class="comment-block mt-1 mb-25 p-2"> -->
+            <div class="mt-1 mb-25 p-2" :class="auth_user.id == row.added_by.id ? 'comment_block_gray' : 'comment_block_white'">
               <div class="d-flex justify-content-left align-items-center">
                 <div class="avatar-wrapper">
                   <div class="avatar  bg-light-primary  mr-1">

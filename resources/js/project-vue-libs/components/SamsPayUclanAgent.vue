@@ -335,6 +335,10 @@ export default {
     color: rgb(4, 126, 175) !important;
     font-weight: 500;
 }
+.text-uclan:hover {
+    color: rgb(13, 210, 245) !important;
+    font-weight: 800;
+}
 .text-uclan-b {
     color: rgb(4, 126, 175) !important;
     font-weight: 800;
@@ -450,5 +454,41 @@ export default {
     border: 2px dashed rgb(4, 126, 175) !important;
     /* width: 100% !important;
     height: 100% !important; */
+}
+.text_by_other {
+    background: #e4e6eb;
+    color: #000;
+    margin: 0px;
+    padding: 10px 10px 10px 10px;
+    border-radius: 20px 15px 15px 0px;
+}
+.text_by_other a{
+    color: rgb(0, 225, 255);
+}
+.text_by_me {
+    background: rgb(4, 126, 175);
+    color: #FFF;
+    padding: 10px 10px 10px 10px;
+    border-radius: 15px 20px 0px 15px;
+}
+.text_by_me a{
+    color: rgb(200, 255, 0);
+}
+.text_by_me a:hover{
+    color: rgba(200, 255, 0, 0.651);
+}
+.comment_block_white{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
+}
+.comment_block_gray{
+  padding: 5px;
+  background-color: #e4e6eb;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
 }
 </style>

@@ -84,11 +84,11 @@ export default{
     },
     data:()=>{
         return {
-            auth_user: {}
+            // auth_user: {}
         };
     },
     created () {
-        this.auth_user = this.$store.state.site.auth_user
+        // this.auth_user = this.$store.state.site.auth_user
     },
     methods:{},
     computed: {

@@ -186,7 +186,7 @@
         </div>
 
         <div class="card">
-          <div class="card-header p-50 border-bottom d-block">
+          <div class="card-header p-50 d-block">
               <span v-show="info.active_stu_req.need_to_upload" class="badge badge-pill badge-light-info">Document</span>
               <span v-show="!info.active_stu_req.need_to_upload" class="badge badge-pill badge-light-success">Information</span>
               <span> Student requirements for 
@@ -196,10 +196,10 @@
                 <b v-html="agentStudentItem.uni_ref_no"></b>
               </span>
           </div>
-          <div class="card-body px-1 py-50">
-              <span class="font-size-16 font-weight-bolder" v-html="info.active_stu_req.description"></span>
+          <div class="card-body px-1 py-50 text_by_me">
+              <span class="font-weight-bolder" v-html="info.active_stu_req.description"></span>
           </div>
-          <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
+          <div class="p-25 border-0">
 
               <span v-show="!info.active_stu_req.completed_at" class="badge badge-light-warning badge-pill">Pending</span>
               <span v-show="info.active_stu_req.completed_at" class="badge badge-light-success badge-pill">Completed</span>
@@ -209,28 +209,32 @@
                 <i v-else class="fa fa-university mx-25"></i>
                 <span v-html="cn(info.active_stu_req, 'added_by.name', 'N/A')"></span>
                 <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                <span v-html="info.active_stu_req.created_at_diff"></span>
+                <span v-html="dDateTime(info.active_stu_req.created_at) + ' (' + dNow(info.active_stu_req.created_at) + ')'"></span>
               </small>
 
           </div>
         </div>
         
-        <div class="card mt-1" v-if="info.active_stu_req.media_url">
-          <div class="card-body p-1">
-            <span>Provided Document</span> at <span v-if="info.active_stu_req.req_provided_at" v-html="dDateTime(info.active_stu_req.req_provided_at)"></span><br>
-            <a :href="info.active_stu_req.media_url">
+        <div class="text_by_other mt-1" v-if="info.active_stu_req.media_url">
+            <span>Provided Document</span><br>
+            <a :href="info.active_stu_req.media_url" target="_blank">
               <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
               <span v-html="cn(info.active_stu_req, 'media.original_name')"></span>
             </a>
-          </div>
         </div>
 
-        <div class="card mt-1" v-else-if="info.active_stu_req.information">
-          <div class="card-body p-1">
-            <span>Provided Information:</span> at <span v-if="info.active_stu_req.req_provided_at" v-html="dDateTime(info.active_stu_req.req_provided_at)"></span><br>
+        <div class="text_by_other mt-1" v-else-if="info.active_stu_req.information">
+            <span>Provided Information:</span><br>
             <strong v-html="info.active_stu_req.information"></strong>
-          </div>
         </div>
+        
+        <div class="p-25 border-0">
+            <small>
+              <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
+              <span v-html="dDateTime(info.active_stu_req.req_provided_at) + ' (' + dNow(info.active_stu_req.req_provided_at) + ')'"></span>
+            </small>
+        </div>
+        
 
       </div>
 

@@ -830,7 +830,7 @@ class AjaxController extends Controller
 
 			if($req->student_id){
 				$qb->where('student_id', $req->student_id);
-			}else $qb->whereNull('student_id');
+			}
 
 			$student_list_requests=$qb->latest()->get()->toArray();
 
