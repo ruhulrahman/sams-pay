@@ -847,8 +847,10 @@ export default{
                 await jq.post(url, {
                     notification_id: id
                 });
+                console.log(index)
 
-                ref.remove_row(ref.list.bell_notifications, index);
+                // ref.remove_row(ref.list.bell_notifications, index);
+                this.get_bell_notifications()
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
