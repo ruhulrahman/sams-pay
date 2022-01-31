@@ -179,8 +179,8 @@
 
         <!-- <div class="card" v-if="$store.state.site.auth_user.id == agentListInfo.io_supervisor_id"> -->
         <div class="card">
-            <div class="card-datatable table-responsive pt-0">
-                <div class="form-row mt-1 mb-1">
+            
+                <div class="form-row mt-1">
                     <div class="col-md-6 pl-2">
                         <small @click="getStatusWiseListData('')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
                         <small @click="getStatusWiseListData('tagged')" v-tooltip="'Agent Properly Tagged'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
@@ -190,7 +190,7 @@
                     </div>
                     <div class="col-md-6 text-right">
                         
-                        <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
+                        <b-dropdown id="dropdown-dropleft" dropleft size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                             <template #button-content>
                                 <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
                                 <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
@@ -228,7 +228,7 @@
                             </span> -->
                     </div>
                 </div>
-                    
+            <div class="card-datatable table-responsive p-0">
                 <table class="table"> 
                     <thead class="thead-light">
                         <tr>
@@ -265,7 +265,7 @@
                     <tbody v-if="agentStudentListData &&agentStudentListData.length > 0">
                         <template v-for="(item, index) in agentStudentListData">
                             <!-- <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''"> -->
-                            <tr :key="index" :class="item.recruitment_market_type ? 'bg-light-orange' : ''">
+                            <tr :key="index" :class="checkNotInTerritory(item)">
 
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
@@ -713,6 +713,17 @@ export default{
             this.search.funding_source = null
             this.search.intake_id = null
             this.searchData()
+        },
+        checkNotInTerritory: function(item){
+            if(item.recruitment_market_type) {
+                if (!item.io_status) {
+                    return 'bg-light-orange'
+                } else {
+                    return ''
+                }
+            } else {
+                return ''
+            }
         },
         open_assign_task_modal: function(agent_student_list){
             if(!this.permission_check('task_add')) {

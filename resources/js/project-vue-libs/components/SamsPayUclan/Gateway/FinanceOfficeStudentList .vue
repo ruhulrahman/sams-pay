@@ -185,38 +185,37 @@
         </div> -->
 
         <div class="card">
-            <div class="card-datatable table-responsive pt-0">
-                <div class="form-row" style="margin-top: 15px;">
-                    <div class="col-md-6 pl-2">
-                        <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small>
-                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount == 0" v-html="'Total Commission: - '"></b>
-                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
-                    </div>
-                    <div class="col-md-6 text-right">
-                        <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
-                            <template #button-content>
-                                <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
-                                <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
-                            </template>
-                            <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_requests(agentListInfo)">
-                                <div class="position-relative d-inline-block mr-1">
-                                    <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
-                                    <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_communication_count"></span>
-                                </div> Communication
-                            </b-dropdown-item>
-                            <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)">
-                                <div class="position-relative d-inline-block mr-1">
-                                    <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
-                                    <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_task_count"></span>
-                                </div> Assign a task
-                            </b-dropdown-item>
-                            <b-dropdown-item href="javascript:void(0)" @click="open_agent_student_list_activity_log(agentListInfo)">
-                                <i class="fa fa-clock-o cursor-pointer mr-1" v-tooltip="'Activity Log for the List'"></i> Activity Log
-                            </b-dropdown-item>
-                        </b-dropdown>
-                    </div>
+            <div class="form-row mt-1">
+                <div class="col-md-6 pl-2">
+                    <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small>
+                    <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount == 0" v-html="'Total Commission: - '"></b>
+                    <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                 </div>
-            
+                <div class="col-md-6 text-right">
+                    <b-dropdown id="dropdown-dropleft" dropleft size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
+                        <template #button-content>
+                            <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
+                            <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
+                        </template>
+                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_requests(agentListInfo)">
+                            <div class="position-relative d-inline-block mr-1">
+                                <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
+                                <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_communication_count"></span>
+                            </div> Communication
+                        </b-dropdown-item>
+                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)">
+                            <div class="position-relative d-inline-block mr-1">
+                                <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
+                                <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_task_count"></span>
+                            </div> Assign a task
+                        </b-dropdown-item>
+                        <b-dropdown-item href="javascript:void(0)" @click="open_agent_student_list_activity_log(agentListInfo)">
+                            <i class="fa fa-clock-o cursor-pointer mr-1" v-tooltip="'Activity Log for the List'"></i> Activity Log
+                        </b-dropdown-item>
+                    </b-dropdown>
+                </div>
+            </div>
+            <div class="card-datatable table-responsive p-0">
                 <!-- <table class="finance-ofice-list-table table">
                     <thead class="thead-light">
                         <tr>

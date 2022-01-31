@@ -176,43 +176,41 @@
         </div> -->
 
         <div class="card">
-            <div class="card-datatable table-responsive pt-0">
-
-                <div class="form-row" style="margin-top: 15px;">
-                    <div class="col-md-6 pl-2">
-                        <!-- <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small> -->
-                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount == 0" v-html="'Total Commission: - '"></b>
-                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
-                    </div>
-                    <div class="col-md-6 text-right">
-                        <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
-                            <template #button-content>
-                                <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
-                                <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
-                            </template>
-                            <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_requests(agentListInfo)">
-                                <div class="position-relative d-inline-block mr-1">
-                                    <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
-                                    <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_communication_count"></span>
-                                </div> Communication
-                            </b-dropdown-item>
-                            <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)">
-                                <div class="position-relative d-inline-block mr-1">
-                                    <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
-                                    <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_task_count"></span>
-                                </div> Assign a task
-                            </b-dropdown-item>
-                            <b-dropdown-item href="javascript:void(0)" @click="open_agent_student_list_activity_log(agentListInfo)">
-                                <i class="fa fa-clock-o cursor-pointer mr-1" v-tooltip="'Activity Log for the List'"></i> Activity Log
-                            </b-dropdown-item>
-                        </b-dropdown>
-                    </div>
+            <div class="form-row mt-1">
+                <div class="col-md-6 pl-2">
+                    <!-- <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small> -->
+                    <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount == 0" v-html="'Total Commission: - '"></b>
+                    <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                 </div>
-
+                <div class="col-md-6 text-right">
+                    <b-dropdown id="dropdown-dropleft" dropleft size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
+                        <template #button-content>
+                            <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
+                            <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
+                        </template>
+                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" @click="open_list_requests(agentListInfo)">
+                            <div class="position-relative d-inline-block mr-1">
+                                <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
+                                <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_communication_count"></span>
+                            </div> Communication
+                        </b-dropdown-item>
+                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('task_add')" @click="open_assign_task_modal(agentListInfo)">
+                            <div class="position-relative d-inline-block mr-1">
+                                <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
+                                <span class="badge badge-pill badge-light-success badge-up text-success" v-html="agentListInfo.total_task_count"></span>
+                            </div> Assign a task
+                        </b-dropdown-item>
+                        <b-dropdown-item href="javascript:void(0)" @click="open_agent_student_list_activity_log(agentListInfo)">
+                            <i class="fa fa-clock-o cursor-pointer mr-1" v-tooltip="'Activity Log for the List'"></i> Activity Log
+                        </b-dropdown-item>
+                    </b-dropdown>
+                </div>
+            </div>
+            <div class="card-datatable table-responsive p-0">
                 <table class="user-list-table table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th class="px-1">#</th>
+                            <th width="4%" class="px-1">#</th>
                             
                             <th class="px-1"  width="30%">
                                 Student Details
@@ -227,8 +225,8 @@
                                 <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
                                 <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
                             </th>
-                            <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>
-                            <th width="5%" class="text-right px-1">Commission</th>
+                            <th width="10%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>
+                            <th width="10%" class="text-right px-1">Commission</th>
                             <!-- <th class="px-1">Status</th> -->
                             <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
                             <th class="px-1 text-right"  width="10%">Actions</th>
