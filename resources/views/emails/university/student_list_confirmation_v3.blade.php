@@ -258,7 +258,7 @@
                                                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
                                                     <tr>
                                                         <td align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
-                                                            <a href="{{ $redirect_url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank">
+                                                            <a href="{{ $confirmed_students_redirect_url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank">
                                                                 Check Your Confirmed List
                                                             </a>
                                                         </td>
@@ -281,7 +281,7 @@
                         <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
 
                             <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
-                                <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">This students are for future payments.</p>
+                                <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">These students are for future payments.</p>
                                 
                                 <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
                                   
@@ -307,6 +307,51 @@
                                                         <td align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
                                                             <a href="{{ $future_payment_redirect_url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank">
                                                                 Future Payment Student List
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                        </td>
+                      </tr>
+                    @endif
+
+                    @if($dispute_students->isNotEmpty())
+                      <tr>
+                        <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+
+                            <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;">
+                                <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">These students are for disputed for the list.</p>
+                                
+                                <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
+                                  
+                                  @foreach($dispute_students as $student)
+                                    <strong>{{ $student->first_name }} {{ $student->last_name }}@if($loop->last).@else,@endif</strong>
+                                  @endforeach
+                                </p>
+                            </div>
+
+                        </td>
+                      </tr>
+                      
+                      <tr>
+                        <td style="text-align: justify;">
+                            <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+                                    <tbody>
+
+                                        <tr>
+                                            <td align="center" vertical-align="middle" style="font-size:0px;padding:10px 25px;padding-bottom:10px;word-break:break-word;">
+
+                                                <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
+                                                    <tr>
+                                                        <td align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
+                                                            <a href="{{ $disputed_students_redirect_url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank">
+                                                                Check Disputed Student List
                                                             </a>
                                                         </td>
                                                     </tr>

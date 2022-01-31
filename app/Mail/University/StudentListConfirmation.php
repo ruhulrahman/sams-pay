@@ -33,12 +33,18 @@ class StudentListConfirmation extends Mailable{
             'io_status' => $io_status_tagged_for_future->id,
         ])->where('list_id', $as_list->id)->get();
 
-        $hash_ids=new Hashids('hashids_for_passing_url_id', 32);
-        $list_hash_id=$hash_ids->encode($as_list->id);
-        $intake_hash_id=$hash_ids->encode($as_list->intake->id);
+        $agent_tagged_status_dispute = get_status('agent_tagged_status_dispute');
+        $this->dispute_students = model('AgentStudent')::where([
+            'list_id' => $as_list->id,
+            'agent_tagged_status' => $agent_tagged_status_dispute->id,
+        ])->get();
 
-        $this->redirect_url="{$this->uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}";
+        $list_hash_id = hash_ids($as_list->id);
+		$intake_hash_id = hash_ids($as_list->intake_id);
+
+        $this->confirmed_students_redirect_url="{$this->uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?tab=two";
         $this->future_payment_redirect_url="{$this->uni->samspay_url_for_agent}/#/future-payment-student-list";
+        $this->disputed_students_redirect_url="{$this->uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?tab=three";
 
         //$this->mail_to="asraful3161@gmail.com";
 
