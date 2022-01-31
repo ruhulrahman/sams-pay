@@ -94,9 +94,13 @@ class AjaxController extends Controller
 	            $qbd->toArray()
 	        ); */
 
+			$sort_by_status_ids = [14, 100, 15];
+			$sort_by_status_ids = implode(',', $sort_by_status_ids);
+
 			$query=model('AgentStudent')::with('country','course_level', 'submission_status', 'intake')
 										->where('agent_company_id', $agent_company->id)
 										// ->whereNull('intake_id')
+										->orderByRaw("FIELD(submission_status_id, $sort_by_status_ids)")
 										->orderBy('id', 'desc');
 
 			// if ($req->intake_id) {
