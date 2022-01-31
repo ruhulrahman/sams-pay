@@ -317,16 +317,13 @@
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + getComTuition(item)"></small>
                                 </td>
                                 <td class="px-1">
-                                    <div v-if="item.commission == 0">
-                                        <small class="text-truncate align-middle float-right" v-html="'-'"></small><br>
-                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'-'"></small>
-                                    </div>
-                                    <div v-else>
-                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
-                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small>
+                                    <div>
+                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + getComAmount(item)"></small><br>
+                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-if="item.commission_percentage" v-html="float2(item.commission_percentage)+'%'"></small>
+                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-else v-html="float2(item.uni_comm_percentage)+'%'"></small>
                                     </div>
                                 </td>
                                 <td class="px-1">
@@ -1654,6 +1651,26 @@ export default{
                 console.log(err);
             }
 
+        },
+        getComAmount: function (item) {
+            if (item.uni_comm_percentage) {
+                console.log('item.uni_comm_percentage', item.uni_comm_percentage)
+                if(item.commission) {
+                    return this.float2(item.commission)
+                } else {
+                    const commissionPercentage = (item.tuition_fee * (item.uni_comm_percentage/100))
+                    return this.float2(commissionPercentage)
+                }
+            } else {
+                return this.float2(item.commission)
+            }
+        },
+        getComTuition: function (item) {
+            if (item.scholarship) {
+                return this.float2(item.tuition_fee - item.scholarship)
+            } else {
+                return this.float2(item.tuition_fee)
+            }
         }
     },
     computed: {

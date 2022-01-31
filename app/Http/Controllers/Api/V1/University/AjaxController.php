@@ -1301,6 +1301,16 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
+
+			$agent=model('AgentCompany')::find($list_code_info->agent_company_id);
+			//$stu=model('AgentStudent')::find($req->student_id);
+
+			$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+				$auth_uni, $agent
+			);
+
+			$agent_commissoin = $uclan_comm->getCommission();
+
 	        /*Pagination insilization code*/
 	        $per_page=$default_per_page;
 	        $current_page=1;
@@ -1480,7 +1490,8 @@ class AjaxController extends Controller{
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status']=$row->dispute_status;
 					$student['domicile']=$row->domicile;
-					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+					$student['uni_comm_percentage'] = $agent_commissoin->percentage;
 
 					info($recruitment_country_ids);
 
@@ -1496,7 +1507,7 @@ class AjaxController extends Controller{
 						$student['recruitment_market_type'] = false;
 					}
 					
-					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
 
 	            array_push($result, $student);
 

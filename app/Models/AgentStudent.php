@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class AgentStudent extends Model{
 
     protected $guarded=['id'];
+    protected $casts = [
+        'tuition_fee' => 'float',
+        'scholarship' => 'float',
+        'commissionable_tuition_fee' => 'float',
+        'commission' => 'float',
+        'commission_percentage' => 'float',
+    ];
 
     public function country()
     {
