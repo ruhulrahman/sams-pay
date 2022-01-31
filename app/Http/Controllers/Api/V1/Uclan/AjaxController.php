@@ -2371,7 +2371,7 @@ class AjaxController extends Controller{
 			$student_io_status_tagged_for_future = get_status('student_io_status_tagged_for_future');
 			$agentStudentCountTotalByTaggedForFuture = model('AgentStudent')::where([
 				'list_id' => $AgentStudentList->id,
-				'io_status' => $$student_io_status_tagged_for_future->id,
+				'io_status' => $student_io_status_tagged_for_future->id,
 			])->count();
 
 			if ($agentStudentCountTotalByList == $agentStudentCountTotalByTaggedForFuture) {
