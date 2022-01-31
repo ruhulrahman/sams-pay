@@ -88,7 +88,7 @@
                             <tr v-for="(row, index) in list.as_list_requests.data" :key="index">
                                 <td v-html="index+1"></td>
                                 <td>
-                                    <span v-if="row.agent_student_list" v-html="row.agent_student_list.list_code"></span>
+                                    <span v-if="row.agent_student_list" v-html="row.agent_student_list.list_code" class="text-uclan hand" @click="gotoAgentWiseStudentListPage(row)"></span>
                                     <span v-else>-</span>
                                 </td>
                                 <td class="text-center">
@@ -508,6 +508,35 @@ export default{
         };
     },
     methods:{
+        gotoAgentWiseStudentListPage: function (item) {
+            console.log('request_type', item.request_type)
+            if (item.request_type.code == "as_list_req_dispute") {
+                if(this.permission_check('dispute_list')) {
+                    if (item.agent_student_list) {
+                        
+                        let routeData = this.$router.resolve({ name: 'DisputedStudentList', params: { 
+                            list_id: this.hash_id(item.agent_student_list.id),
+                            intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        }})
+
+                        window.open(routeData.href, '_blank');
+                    }
+                }
+            } else {
+                if(this.permission_check('agent_wise_students')) {
+                    if (item.agent_student_list) {
+                        
+                        let routeData = this.$router.resolve({ name: 'AgentWiseStudentList', params: { 
+                            id: this.hash_id(item.agent_student_list.id),
+                            intake_id: this.hash_id(item.agent_student_list.intake_id),
+                            // active_tab: 'one',
+                        }})
+
+                        window.open(routeData.href, '_blank');
+                    }
+                }
+            }
+        },
         init_data: async function(){
 
             var ref=this;

@@ -1405,7 +1405,6 @@ class AjaxController extends Controller{
 			$agentStudentCount = model('AgentStudent')::where('list_id', $as_list->id)->where('finance_office_status', $fo_status_completed->id)->count();
 			
 			$uni_status_active=get_status('uni_agent_status_approved');
-			info($as_list);
 			if(cn($as_list, 'agent_company.uni_status_id', NULL) && $as_list->agent_company->uni_status_id==$uni_status_active->id){
 				// info($as_list);
 				try{
@@ -1457,7 +1456,7 @@ class AjaxController extends Controller{
 
 			}
 
-			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
+			return res_msg($agentStudentCount.' Students from this list successfully send to the agent.');
 
 		}elseif($name=="uni_student_bulk_import"){
 
