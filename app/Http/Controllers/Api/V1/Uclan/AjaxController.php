@@ -143,9 +143,12 @@ class AjaxController extends Controller{
 
 			$qb = model('UniversityIntake')::with('intake_status', 'verification_status', 'university.agent_companies', 'intake_status')->where(
 					'uni_id', $auth_user->institute_id
-			)->orderBy(
-					'intake_month', 'DESC'
-			);
+			)->orderBy('intake_month', 'DESC');
+
+			if ($req->status) {
+				$status = get_status($req->status);
+				$qb->where('status', $status->id);
+			}
 
 			$intake_count=(clone $qb)->count();
 			$intakes=$qb->skip($skip)->take($per_page)->get();

@@ -25,6 +25,10 @@
           <div class="row">
             <div class="col-6 col-md-6">
               <h3>All Lists</h3>
+              <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + filterCountData.total_count"></small>
+              <small @click="getStatusWiseIntakeListData('intake_status_published')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Active - ' + filterCountData.active_count"></small>
+              <small @click="getStatusWiseIntakeListData('intake_status_draft')" class="cursor-pointer badge badge-pill badge-light-warning mr-1" v-html="'Draft - ' + filterCountData.draft_count"></small>
+              <small @click="getStatusWiseIntakeListData('intake_status_closed')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Closed - ' + filterCountData.closed_count"></small>
             </div>
           </div>
         </div>
@@ -294,6 +298,7 @@ export default {
   },
   data: () => {
     return {
+      filterCountData: {},
       agencyList: [],
       listData: null,
       bv_status: [],
@@ -398,33 +403,12 @@ export default {
       var ref = this;
       var jq = ref.jq();
       try {
-        const params = Object.assign(
-          {},
-          {
-            page: this.pagination.currentPage,
-            per_page: this.pagination.perPage,
-          }
-        );
+        const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage });
         ref.wait_me(".wait_me_list_data");
-        var res = await jq.get(
-          ref.url("api/v1/uclan/ajax/gateway_all_applications"),
-          params
-        );
+        var res = await jq.get(ref.url("api/v1/uclan/ajax/gateway_all_applications"), params);
         this.listData = res.data.map((item) => {
-          // const instakeStatus = {
-          //     instake_status: item.intake_status,
-          // }
-          const instakeStatus = Object.assign(
-            {},
-            item.intake_status,
-            JSON.parse(item.intake_status.data)
-          );
-          return Object.assign(
-            {},
-            item,
-            JSON.parse(item.bulk_verification_status_data),
-            { intake_status: instakeStatus }
-          );
+          const instakeStatus = Object.assign({}, item.intake_status, JSON.parse(item.intake_status.data));
+          return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus });
         });
         this.paginationData(res);
         // console.log('this.listData', this.listData)
@@ -629,7 +613,41 @@ export default {
         this.getListData();
       });
 
-    }
+    },
+    getIntakeStatusCount: async function () {
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            ref.wait_me('.intake-list-table');
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
+            this.filterCountData = res.data
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.intake-list-table', 'hide');
+        }
+    },
+    getStatusWiseIntakeListData: async function(status){
+
+        var ref=this;
+        var jq=ref.jq();
+
+        try {
+          const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status });
+          ref.wait_me(".wait_me_list_data");
+          var res = await jq.get(ref.url("api/v1/uclan/ajax/gateway_all_applications"), params);
+          this.listData = res.data.map((item) => {
+            const instakeStatus = Object.assign({}, item.intake_status, JSON.parse(item.intake_status.data));
+            return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus });
+          });
+          this.paginationData(res);
+        } catch (err) {
+          ref.alert(ref.err_msg(err), "error");
+        } finally {
+          ref.wait_me(".wait_me_list_data", "hide");
+        }
+    },
   },
   computed: {
     store_countries: function () {
@@ -651,6 +669,7 @@ export default {
     feather.replace();
     this.getBulkStudentVerificationStatusList();
     this.getListData();
+    this.getIntakeStatusCount()
   },
 };
 </script>

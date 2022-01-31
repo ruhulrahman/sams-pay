@@ -130,7 +130,8 @@
                     <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
                     <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_agent(list_id)">
                         <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                        <span> Send List to Agent</span>
+                        <!-- <span> Send List to Agent</span> -->
+                        <span> Mark as Complete</span>
                     </button>
                     <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
                     <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
@@ -180,7 +181,8 @@
                 <div class="form-row" style="margin-top: 15px;">
                     <div class="col-md-6 pl-2">
                         <!-- <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small> -->
-                        <b v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
+                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount == 0" v-html="'Total Commission: - '"></b>
+                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                     </div>
                     <div class="col-md-6 text-right">
                         <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
@@ -225,7 +227,7 @@
                                 <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
                                 <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
                             </th>
-                            <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
+                            <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>
                             <th width="5%" class="text-right px-1">Commission</th>
                             <!-- <th class="px-1">Status</th> -->
                             <!-- <th><div class="custom-control custom-checkbox"> <input class="custom-control-input" type="checkbox" value="" id="checkboxSelectAll"><label class="custom-control-label" for="checkboxSelectAll"></label></div></th> -->
@@ -296,11 +298,17 @@
                             <td class="px-1"> 
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
                                 <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
+                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small>
                             </td>
                             <td class="px-1">
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
+                                <div v-if="item.commission == 0">
+                                        <small class="text-truncate align-middle float-right" v-html="'-'"></small><br>
+                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'-'"></small>
+                                    </div>
+                                    <div v-else>
+                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small>
+                                    </div>
                             </td>
 
 
