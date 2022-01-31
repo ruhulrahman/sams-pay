@@ -2352,6 +2352,106 @@ class AjaxController extends Controller{
 
 			return res_msg('Communication message to agent submitted successfully.');
 
+		} else if($name=="agent_student_submit_to_finance_office"){
+			//statuses
+			$io_status_completed = get_status('student_io_status_completed');
+			$fo_status_completed = get_status('student_fo_status_completed');
+			$cl_status_confirmed = get_status('cl_status_confirmed');
+
+			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
+			$AgentStudentList->io_status = $io_status_completed->id;
+			$AgentStudentList->io_accepted_at = $carbon::now();
+			$AgentStudentList->save();
+
+			$agentStudentCountTotalByList = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
+
+			$student_io_status_tagged_for_future = get_status('student_io_status_tagged_for_future');
+			$agentStudentCountTotalByTaggedForFuture = model('AgentStudent')::where([
+				'list_id' => $AgentStudentList->id,
+				'io_status' => $$student_io_status_tagged_for_future->id,
+			])->count();
+
+			if ($agentStudentCountTotalByList == $agentStudentCountTotalByTaggedForFuture) {
+				$AgentStudentList->fo_status = $fo_status_completed->id;
+				$AgentStudentList->fo_accepted_at = $carbon::now();
+				$AgentStudentList->cl_status = $cl_status_confirmed->id;
+				$AgentStudentList->cl_accepted_at = $carbon::now();
+				$AgentStudentList->save();
+				
+				act_log([
+					'code'=>'agent_student_list',
+					'model'=> $AgentStudentList,
+					'action'=>'Update',
+					'subject'=> 'List send from International Office to agent directly',
+					'user'=>$auth_user,
+				]);
+
+				$uni_status_active=get_status('uni_agent_status_approved');
+				if(cn($AgentStudentList, 'agent_company.uni_status_id', NULL) && $AgentStudentList->agent_company->uni_status_id==$uni_status_active->id){
+					// info($as_list);
+					try{
+
+						$agent_users=model('User')::where([
+							'active'=>1,
+							'user_type'=>'agent',
+							'institute_id'=> $AgentStudentList->agent_company_id
+						])->get();
+			
+						\Notification::send(
+							$agent_users,
+							new \App\Notifications\AgentStudentListConfirmation(
+								$AgentStudentList, $auth_user->name
+							)
+						);
+		
+						$mail_from='newsletter@samsglobal.co.uk';
+						$subject="Student list confirmation notification";
+		
+		
+						$mail_view=new \App\Mail\University\StudentListConfirmation($AgentStudentList);
+						
+						foreach($agent_users as $user){
+				
+							$html_body= (clone $mail_view)->with([
+								'mail_to'=>$user->email
+							])->render();
+				
+							try{
+		
+								$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+			
+								$mail->setBody(
+									$html_body
+								)->setRecipient(
+									$user->email
+								)->send();
+			
+							}catch(\Exception $ex){					
+								return res_msg($ex->getMessage(), 403);					
+							}
+		
+						}
+		
+					}catch (\Exception $ex){
+						return res_msg($ex->getMessage(), 403);
+					}
+
+				}
+
+				return res_msg($agentStudentCountTotalByList.' Students from this list successfully send to the agent.');
+			} else {
+				act_log([
+					'code'=>'agent_student_list',
+					'model'=> $AgentStudentList,
+					'action'=>'Update',
+					'subject'=> 'List send from International Office to Finance Office',
+					'user'=>$auth_user,
+				]);
+				return res_msg($agentStudentCountTotalByList.' Students from this list successfully submitted to the Finance Office.');
+			}
+
+			// return res_msg($agentStudentCountTotalByList.' Students from this list successfully submitted to the Finance Office.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
