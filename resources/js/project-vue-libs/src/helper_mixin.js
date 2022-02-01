@@ -411,15 +411,9 @@ export default {
 					if (permit_code == 'permitted') {
 						return true
 					} else {
-						const authUser = this.$store.state.site.auth_user;
-						if (authUser.user_permissions.length) {
-							const userPermission = authUser.user_permissions.find(item => {
-								if (item.permission) {
-									return item.permission.permit_code == permit_code
-								} else {
-									return false
-								}
-							})
+						const permissions = this.$store.state.site.permissions
+						if (permissions && permissions.length) {
+							const userPermission = permissions.find(permission => permission == permit_code)
 							return userPermission == undefined ? false : true
 						} else {
 							return false

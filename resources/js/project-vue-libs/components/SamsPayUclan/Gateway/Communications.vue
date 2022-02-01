@@ -181,8 +181,12 @@
         >
             <div class="mb-1">
             <h5>
-                <span class="align-middle">Communication Details</span>
+                <span class="align-middle">Communication Details</span><br>
+                <small class="text-uclan hand" v-tooltip="'List Ref'" @click="gotoAgentWiseStudentListPage(info.active_list_req)" v-if="info.active_list_req.agent_student_list" v-html="info.active_list_req.agent_student_list.list_code"></small>
+                <span class="ml-1 mr-1" v-if="info.active_list_req.agent_student"><i class="fa fa-long-arrow-right"></i></span>
+                <small class="text-uclan hand" v-tooltip="'Uni Ref'" @click="gotoAgentWiseStudentListPage(info.active_list_req)" v-if="info.active_list_req.agent_student" v-html="'Uni Ref: ' + info.active_list_req.agent_student.uni_ref_no"></small>
             </h5>
+
             </div>
 
             <div class="card">
@@ -269,7 +273,7 @@
                         <div class="d-flex justify-content-left align-items-center">
                         <div class="avatar-wrapper">
                             <div class="avatar  bg-light-primary  mr-1">
-                            <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
+                                <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
                             </div>
                         </div>
                         <div class="d-flex flex-column">
@@ -512,9 +516,18 @@ export default{
             console.log('request_type', item.request_type)
             if (item.request_type.code == "as_list_req_dispute") {
                 if(this.permission_check('dispute_list')) {
-                    if (item.agent_student_list) {
+                    if (item.agent_student) {
                         
-                        let routeData = this.$router.resolve({ name: 'DisputedStudentList', params: { 
+                        let routeData = this.$router.resolve({ name: 'DisputedStudentList', query: { 
+                            uni_ref_no: item.agent_student.uni_ref_no,
+                            list_id: this.hash_id(item.agent_student.list_id),
+                            intake_id: this.hash_id(item.agent_student.intake_id),
+                        }})
+
+                        window.open(routeData.href, '_blank');
+                    } else {
+                        
+                        let routeData = this.$router.resolve({ name: 'DisputedStudentList', query: { 
                             list_id: this.hash_id(item.agent_student_list.id),
                             intake_id: this.hash_id(item.agent_student_list.intake_id),
                         }})
@@ -681,6 +694,7 @@ export default{
 
         },
         toggle_list_req_comments: async function(overwrite=null, row){
+            console.log('row', row)
 
             var ref=this;
 

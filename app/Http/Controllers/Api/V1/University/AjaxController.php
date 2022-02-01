@@ -31,11 +31,25 @@ class AjaxController extends Controller{
 
 		if ($name == "auth_user_info") {
 			$user = model('User')::with('user_permissions.permission', 'university')->find($auth_user->id);
+			$permissions = \DB::table('users')->join(
+				'user_roles', 'users.id', '=', 'user_roles.user_id'
+			)->join(
+				'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
+			)->join(
+				'permits', 'role_permits.permit_id', '=', 'permits.id'
+			)->where([
+				'users.id'=>$user->id,
+				'permits.active' => 1,
+			])->select('permits.permit_code as permit_code')->pluck('permit_code');
+
+
 			return res_msg('Authenticated user information', 200, [
 				'auth_user' => $user,
 				'permission_disable' => config('permission.disable_role_permission'),
-				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get()
+				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get(),
+				'permissions' => $permissions,
 			]);
+
 		} else if ($name == "get_region_countries_list") {
 
 			return res_msg('Region Country data list', 200, [
@@ -6347,27 +6361,27 @@ class AjaxController extends Controller{
 
 			model('RolePermit')::insert($role_permit_data);
 
-			if ($req->id) {
+			// if ($req->id) {
 
-				$userRole = model('UserRole')::where('role_id', $req->id)->first();
-				if ($userRole) {
-					model('UserPermission')::where([
-						'user_id' => $userRole->user_id,
-						'is_default' => 1,
-					])->delete();
+			// 	$userRole = model('UserRole')::where('role_id', $req->id)->first();
+			// 	if ($userRole) {
+			// 		model('UserPermission')::where([
+			// 			'user_id' => $userRole->user_id,
+			// 			'is_default' => 1,
+			// 		])->delete();
 		
-					$permissions = model('RolePermit')::where('role_id', $req->id)->get();
+			// 		$permissions = model('RolePermit')::where('role_id', $req->id)->get();
 					
-					foreach($permissions as $permission) {
+			// 		foreach($permissions as $permission) {
 		
-						model('UserPermission')::create([
-							'user_id' => $userRole->user_id,
-							'permission_id' => $permission->permit_id,
-						]);
+			// 			model('UserPermission')::create([
+			// 				'user_id' => $userRole->user_id,
+			// 				'permission_id' => $permission->permit_id,
+			// 			]);
 		
-					}
-				}
-			}
+			// 		}
+			// 	}
+			// }
 
 
 			return res_msg($msg);

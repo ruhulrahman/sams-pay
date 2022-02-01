@@ -40,11 +40,23 @@ class AuthController extends Controller{
             //$user->tokens()->delete();
             $sanctum_token=$user->createToken('uni_api_login_token');
 
+            $permissions = \DB::table('users')->join(
+				'user_roles', 'users.id', '=', 'user_roles.user_id'
+			)->join(
+				'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
+			)->join(
+				'permits', 'role_permits.permit_id', '=', 'permits.id'
+			)->where([
+				'users.id'=>$user->id,
+				'permits.active' => 1,
+			])->select('permits.permit_code as permit_code')->pluck('permit_code');
+
             return res_msg('User authenticated successfully!.', 200, [
                 'api_token'=>$sanctum_token->plainTextToken,
                 'user'=>$user,
                 'permission_disable' => config('permission.disable_role_permission'),
-                'university'=>$user->university
+                'university'=>$user->university,
+                'permissions'=>$permissions,
             ]);
 
         }else return res_msg($err_txt, 422);

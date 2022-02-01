@@ -51,7 +51,8 @@
                         <input type="text" v-model="search.agent_name" class="form-control" id="agent_name" placeholder="Agency name">
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.region_id" :options="regionTreeSelectList" placeholder="Select Region" id="region_id" autocomplete="off"/>
+                        <!-- <treeselect v-model="search.region_id" :options="regionTreeSelectList" placeholder="Select Region" id="region_id" autocomplete="off"/> -->
+                        <treeselect v-model="search.territory_id" :options="territoryList" placeholder="Select Territory" id="territory_id" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.country_id" :options="countryTreeSelectList" placeholder="Select Country" id="country_id" autocomplete="off"/>
@@ -227,7 +228,7 @@
                                     <div class="d-flex">
                                         <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
                                         <!-- <span class="">12, 8, 1</span> -->
-                                        <i v-if="item.total_dispute" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle mt-25 ml-50 text-warning" v-tooltip="'Dispute Case Exists'"></i>
+                                        <i v-if="item.total_dispute" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle mt-25 ml-50 text-warning" v-tooltip="'Dispute Case Exists'"></i>
                                     </div>
                                     <small v-tooltip="'Submission Date'"  v-html="dDate(item.list_submitted_at)"></small>
                                 </td>
@@ -499,10 +500,12 @@ export default{
             counterList: [],
             countryList: [],
             accountManagerList: [],
+            territoryList: [],
             search: {
                 agent_code: '',
                 agent_name: '',
                 region_id: null,
+                territory_id: null,
                 country_id: null,
                 account_manager_id: null,
                 uni_ref_no: '',
@@ -557,9 +560,9 @@ export default{
                 window.open(routeData.href, '_blank');
             }
         },
-        gotoDisputeListPage: function () {
+        gotoDisputeListPage: function (item) {
             if (this.permission_check('intake_wise_agents')) {
-                this.$router.push('/gateway/dispute-list')
+                this.$router.push({ name: 'DisputedStudentList', query: { intake_id: this.hash_id(item.intake_id) } })
             }
         },
         filterIoStatus: function () {
@@ -585,6 +588,7 @@ export default{
             this.search.agent_code= '';
             this.search.agent_name= '';
             this.search.region_id= null;
+            this.search.territory_id= null;
             this.search.country_id= null;
             this.search.account_manager_id= null;
             this.search.uni_ref_no= '';
@@ -1069,6 +1073,17 @@ export default{
             }
 
         },
+        getTerritoryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_active_territory_list_data'));
+            this.territoryList = res.data.list.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
+        },
     },
     computed: {
         countryTreeSelectList: function () {
@@ -1174,6 +1189,7 @@ export default{
         this.getListData();
         this.getRegionList()
         this.getUsersList();
+        this.getTerritoryList();
 
         this.$root.$on('bv::modal::hide', () => {
             this.reset_assign_am_form();

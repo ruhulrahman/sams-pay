@@ -47,6 +47,7 @@ const store=new Vuex.Store({
       auth_user:{
         name: 'Unknown',
         user_permissions: [],
+        permissions: [],
       },
       university:{
         logo_url:'#',
@@ -140,6 +141,11 @@ export default {
         ref.$store.commit('siteInfo', {
           key: 'permission_disable',
           val: res.data.permission_disable
+        });
+
+        ref.$store.commit('siteInfo', {
+          key: 'permissions',
+          val: res.data.permissions
         });
 
         ref.$store.commit('siteInfo', {

@@ -123,6 +123,10 @@ export default {
                     key: 'permission_disable',
                     val: res.data.permission_disable
                 });
+                ref.$store.commit('siteInfo', {
+                    key: 'permissions',
+                    val: res.data.permissions
+                });
 
                 ref.$store.commit('siteInfo', {
                     key: 'university',

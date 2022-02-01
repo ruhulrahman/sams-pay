@@ -1044,6 +1044,12 @@ export default{
         },
         processQueryString: function () {
             const query = this.$route.query
+            this.search.intake_id = this.hash_id(query.intake_id, false)[0]
+            if (query && query.uni_ref_no) {
+                this.search.uni_ref_no = query.uni_ref_no
+                this.getListData()
+            }
+
             if (query && query.action == 'requirement') {
                 this.$refs.stu_reqs.open_stu_reqs(query);
             }
@@ -1070,7 +1076,7 @@ export default{
     created: async function(){
         this.setup_urls();
         
-        this.search.uni_ref_no = this.hash_id(this.$route.params.uni_ref_no, false)[0]
+        this.search.uni_ref_no = this.$route.params.uni_ref_no
         // this.search.uni_ref_no = this.$route.query.uni_ref_no        
             
         const countries = await this.countries()

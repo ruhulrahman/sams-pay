@@ -372,6 +372,15 @@ class AjaxController extends Controller{
 				}
 			}
 			
+			if ($req->territory_id) {
+				$agentCompanyIds = model('AgentCompany')::where('territory_id', $req->territory_id)->pluck('id');
+				if ($agentCompanyIds) {
+					$qb->whereIn('agent_company_id', $agentCompanyIds);
+				} else {
+					$qb->where('id', NULL);
+				}
+			}
+			
 			if ($req->country_id) {
 				$agentCompanyIds = model('AgentCompany')::where('country_id', $req->country_id)->pluck('id');
 				if ($agentCompanyIds) {
@@ -584,7 +593,7 @@ class AjaxController extends Controller{
 			else $skip=0;
 			/*End of Pagination insilization code*/
 
-					$qb=$auth_uni->agent_companies()->with(
+			$qb=$auth_uni->agent_companies()->with(
 				'country',
 				'supervisor.user',
 				'uni_status',
@@ -594,9 +603,7 @@ class AjaxController extends Controller{
 				'territory',
 				'recruitment_markets.country',
 				'recruitment_markets.territory'
-			)->orderBy(
-							'id', 'DESC'
-					);
+			)->orderBy('id', 'DESC');
 
 			if($req->region_id){
 
