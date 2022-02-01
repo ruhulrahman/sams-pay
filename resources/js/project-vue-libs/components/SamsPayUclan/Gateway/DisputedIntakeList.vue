@@ -36,7 +36,7 @@
                   <th>SL</th>
                   <th>Intake Name</th>
                   <th class="text-center">Agent</th>
-                  <th>Student</th>
+                  <th class="text-center">Student</th>
                 </tr>
               </thead>
               <tbody v-if="listData && listData.length > 0">
@@ -142,7 +142,7 @@ import feather from "feather-icons";
 import { BPagination } from "bootstrap-vue";
 // import { BPagination } from 'bootstrap-vue'
 import swal from "bootstrap-sweetalert";
-import { UploadIcon, UserCheckIcon } from "vue-feather-icons";
+// import { UserCheckIcon } from "vue-feather-icons";
 
 // import { BModal } from 'bootstrap-vue';
 
@@ -151,15 +151,14 @@ import Swal from 'sweetalert2';
 export default {
   name: "AllApplication",
   metaInfo: {
-      titleTemplate: '%s | All List'
+      titleTemplate: '%s | Dispute Intake List'
   },
   components: {
     MainLayout,
     BPagination,
     //BDropdown,
     //BDropdownItem,
-    UploadIcon,
-    UserCheckIcon,
+    // UserCheckIcon,
   },
   data: () => {
     return {

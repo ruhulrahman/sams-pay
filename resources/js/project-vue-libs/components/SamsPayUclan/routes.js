@@ -32,7 +32,8 @@ import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
 
 // import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
-import DisputedStudentList from './Gateway/DisputedStudentList.vue';
+import DisputedStudentList from './Gateway/DisputedStudentListByIntake.vue';
+import DisputedIntakeList from './Gateway/DisputedIntakeList.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 
@@ -211,11 +212,18 @@ export default [
     path: '/gateway/communications/:query?',
     component: Communications,
     name: 'Communications'
-  }, {
+  },
+  {
     path: '/gateway/dispute-list/:query?',
+    component: DisputedIntakeList,
+    name: 'DisputedIntakeList'
+  },
+  {
+    path: '/gateway/dispute-list-by-intake/:query?',
     component: DisputedStudentList,
     name: 'DisputedStudentList'
-  }, {
+  },
+  {
     path: '/gateway/task-list',
     component: TaskList,
     name: 'TaskList'

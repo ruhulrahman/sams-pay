@@ -40,7 +40,7 @@
                   <th>SL</th>
                   <th>Intake Name</th>
                   <th class="text-center">Agent</th>
-                  <th>Student</th>
+                  <th class="text-center">Student</th>
                   <!-- <th class="text-center">Auto Verified</th> -->
                   <!-- <th>Dispute Req</th> -->
                   <th>Timeline</th>
