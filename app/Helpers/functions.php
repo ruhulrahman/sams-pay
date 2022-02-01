@@ -920,7 +920,7 @@ else{
 		$permit_exists=\DB::table('users')->join(
 			'user_roles', 'users.id', '=', 'user_roles.user_id'
 		)->join(
-			'role_permits', 'user_roles.id', '=', 'role_permits.role_id'
+			'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
 		)->join(
 			'permits', 'role_permits.permit_id', '=', 'permits.id'
 		)->where([
@@ -929,7 +929,7 @@ else{
 			'users.id'=>$user->id
 		])->exists();
 
-		if(empty($permit_exists)){
+		/* if(empty($permit_exists)){
 
 			$permit_exists=\DB::table('users')->join(
 				'user_permissions', 'users.id', '=', 'user_permissions.user_id'
@@ -941,7 +941,7 @@ else{
 				'users.id'=>$user->id
 			])->exists();
 
-		}
+		} */
 
 		return $permit_exists;
 		
