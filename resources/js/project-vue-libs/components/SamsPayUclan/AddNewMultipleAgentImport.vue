@@ -90,7 +90,7 @@
                                                 >
                                                 <div class="dropzone-custom-content">
                                                     <h1 class="dropzone-custom-title text-primary">Click to upload.</h1>
-                                                    <h2 class="dropzone-custom-title text-primary">Maximum 100 rows</h2>
+                                                    <h2 class="dropzone-custom-title text-primary">Maximum 200 rows</h2>
                                                 </div>
                                             </vue-dropzone>
                                         </div>
