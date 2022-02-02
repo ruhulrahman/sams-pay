@@ -1431,20 +1431,15 @@ class AjaxController extends Controller
 
 				foreach($duplicate_agent_students as $agent_student){
 
-					\DB::table('as_duplicate_entries')->insert([
-						[
-							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
-							'agent_company_id'=>$student_data->agent_company_id,
-							'uni_ref_no'=>$student_data->uni_ref_no,
-							'source_as_id'=>$student_data->id,
-							'duplicate_as_id'=>$agent_student->id
-						]/* , [
-							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
-							'agent_company_id'=>$agent_student->agent_company_id,
-							'source_as_id'=>$agent_student->id,
-							'duplicate_as_id'=>$student_data->id
-						] */
-					]);
+					// \DB::table('as_duplicate_entries')->insert([
+					// 	[
+					// 		'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
+					// 		'agent_company_id'=>$student_data->agent_company_id,
+					// 		'uni_ref_no'=>$student_data->uni_ref_no,
+					// 		'source_as_id'=>$student_data->id,
+					// 		'duplicate_as_id'=>$agent_student->id
+					// 	]
+					// ]);
 
 					$student_data->update([
 						'duplicate_exists'=>1,
@@ -2277,6 +2272,7 @@ class AjaxController extends Controller
 							[
 								'uni_id'=> $uniAgentCompany->uni_id,
 								'agent_company_id'=>$student_info->agent_company_id,
+								'intake_id'=>$student_info->intake_id,
 								'uni_ref_no'=>$student_info->uni_ref_no,
 								'source_as_id'=>$student_info->id,
 								'duplicate_as_id'=>$agent_student->id

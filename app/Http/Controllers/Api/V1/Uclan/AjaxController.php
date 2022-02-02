@@ -888,6 +888,509 @@ class AjaxController extends Controller{
 				'studentListRequestItem'=>$studentListRequest,
 			]);
 
+		}  else if ($name == "get_dispute_intake_list") {
+
+			$as_submitted_status = get_status('as_submission_submitted');
+
+			$as_duplicate_entries = model('AsDuplicateEntry')::where('uni_id', $auth_uni->id)->get();
+
+			$source_as_ids = $as_duplicate_entries->pluck('source_as_id')->unique();
+			$source_as_ids = $source_as_ids->merge($as_duplicate_entries->pluck('duplicate_as_id')->unique());
+			$query = model('UniversityIntake')::whereIn('id', $as_duplicate_entries->pluck('intake_id'))
+					->orderBy('intake_month', 'DESC');
+
+			if ($req->intake_id) {
+				$query->where('id', $req->intake_id);
+			}
+
+			if ($req->status) {
+				$status = get_status($req->status);
+				$query->where('status', $status->id);
+			}
+
+			$dispute_intakes = $query->paginate($default_per_page);
+
+			foreach($dispute_intakes as $row){
+
+					$row->related_students = model('AgentStudent')::where([
+						'intake_id' => $row->id,
+						'submission_status_id'=>$as_submitted_status->id
+					])->whereIn('id', $source_as_ids)->count();
+
+					// $row->related_agents = $as_duplicate_entries->where('intake_id', $row->id)->pluck('agent_company_id')->unique()->count();
+					$agent_company_ids = model('AgentStudent')::where([
+						'intake_id' => $row->id,
+						'submission_status_id'=>$as_submitted_status->id
+					])->whereIn('id', $source_as_ids)->pluck('agent_company_id');
+					
+					$row->related_agents = model('AgentCompany')::whereIn('id', $agent_company_ids)->count();
+					
+			}
+			// $studentData = $studentList->paginate($default_per_page);
+
+
+			return res_msg('Agent student data list', 200, [
+				'dispute_intakes' => $dispute_intakes
+			]);
+
+		} else if ($name == "get_disputed_agent_student_list_by_intake") {
+
+			$as_status_submitted = get_status('as_submission_submitted');
+
+			$as_duplicate_entries = model('AsDuplicateEntry')::where('uni_id', $auth_uni->id)
+								->select('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at',)
+								->groupBy('uni_ref_no', 'resolved_as_id', 'dispute_resolved_at')
+								->where('intake_id', $req->intake_id)
+								->get();
+
+			// $source_as_ids = $as_duplicate_entries->pluck('source_as_id')->unique();
+			// $source_as_ids = $source_as_ids->merge($as_duplicate_entries->pluck('duplicate_as_id')->unique());
+
+			$studentList = [];
+
+			$agent_company = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+
+			$query = model('AgentStudent')::with(
+				'country',
+				'course_level_data', 
+				'submission_status',
+				'finance_office_status_data',
+				'intake',
+				'agent_accept_remarks',
+				'agent_company',
+				'agent_company.country',
+				'list_info',
+				'agent_remarks',
+				'student_remarks',
+				'dispute_remarks'
+				)->where([
+					'submission_status_id' => $as_status_submitted->id,
+				])
+				->orderBy('uni_ref_no', 'desc');
+			
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+			
+			if ($agent_company) {
+				$query->where('agent_company_id', $agent_company->id);
+			}
+
+			if ($req->agent_code) {
+				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+				if ($agentCompany) {
+					$query->where('agent_company_id', $agentCompany->id);
+				} else {
+					$query->where('agent_company_id', 0);
+				}
+			}
+
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->list_id) {
+				$query->where('list_id', $req->list_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				} else {
+					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+				}
+			}
+
+			foreach($as_duplicate_entries as $uni_ref) {
+				$data = model('AsDuplicateEntry')::where(
+					'uni_ref_no', $uni_ref->uni_ref_no
+				)->get();
+				$studentIds = $data->pluck('source_as_id');
+				$studentIds = $studentIds->merge($data->pluck('duplicate_as_id'))->unique();
+				
+				$agentStudents = (clone $query)->whereIn('id', $studentIds)->get();
+
+				$duplicateData = model('AsDuplicateEntry')::with('resolved_by')->where(
+					'uni_ref_no', $uni_ref->uni_ref_no
+				)->first();
+
+				foreach ($agentStudents as $student_item) {
+
+					$country_code=NULL;
+					$agent_country_code=NULL;
+	
+					if(cn($student_item, 'country.iso_3166_2', NULL)){
+						$country_code = $student_item->country->iso_3166_2;
+					}
+					
+					if(cn($student_item, 'agent_company.country.iso_3166_2', NULL)){
+						$agent_country_code = $student_item->agent_company->country->iso_3166_2;
+					}
+	
+					$student_item['flag_url']=flag_url($country_code);
+					$student_item['agent_flag_url']=flag_url($agent_country_code);
+	
+					$agentStudentList = model('AgentStudentList')::find($student_item->list_id);
+	
+					$student_item['cl_status'] = $agentStudentList->cl_status;
+
+					$student_item['as_requirements']=model('StudentRequirement')::where([
+						'student_id'=>$student_item->id
+					])->count();
+
+					$student_item['communication_count']=model('StudentListRequest')::where([
+						'student_id'=>$student_item->id,
+						'list_id'=>$student_item->list_id,
+					])->count();
+
+				}
+
+
+				array_push($studentList, [
+					'uni_ref_no' => $uni_ref->uni_ref_no,
+					'resolved_as_id' => $uni_ref->resolved_as_id,
+					'resolved_by' => $duplicateData->resolved_by,
+					'dispute_resolved_at' => $uni_ref->dispute_resolved_at,
+					'agent_students' => $agentStudents,
+				]);
+			}
+
+			// $studentData = $studentList->paginate($default_per_page);
+
+
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
+			]);
+
+		} else if ($name == "get_disputed_resolved_student_list_by_intake") {
+
+			$as_status_submitted = get_status('as_submission_submitted');
+
+			$as_duplicate_entries = model('AsDuplicateEntry')::with('resolved_by')->where([
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id
+			])->whereNotNull('resolved_as_id')->get();
+
+			$resolved_as_ids = $as_duplicate_entries->pluck('resolved_as_id');
+
+			// $source_as_ids = $as_duplicate_entries->pluck('source_as_id')->unique();
+			// $source_as_ids = $source_as_ids->merge($as_duplicate_entries->pluck('duplicate_as_id')->unique());
+
+			$studentList = [];
+
+			$agent_company = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+
+			$query = model('AgentStudent')::with(
+				'country',
+				'course_level_data', 
+				'submission_status',
+				'finance_office_status_data',
+				'intake',
+				'agent_accept_remarks',
+				'agent_company',
+				'agent_company.country',
+				'list_info',
+				'agent_remarks',
+				'student_remarks',
+				'dispute_remarks'
+				)->where([
+					'submission_status_id' => $as_status_submitted->id,
+				])->whereIn('id', $resolved_as_ids)
+				->orderBy('uni_ref_no', 'desc');
+			
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+			
+			if ($agent_company) {
+				$query->where('agent_company_id', $agent_company->id);
+			}
+
+			if ($req->agent_code) {
+				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+				if ($agentCompany) {
+					$query->where('agent_company_id', $agentCompany->id);
+				} else {
+					$query->where('agent_company_id', 0);
+				}
+			}
+
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->list_id) {
+				$query->where('list_id', $req->list_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				} else {
+					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+				}
+			}
+
+			foreach($as_duplicate_entries as $as_duplicate_entry) {
+				$data = model('AsDuplicateEntry')::where([
+					'resolved_as_id' => $as_duplicate_entry->resolved_as_id,
+				])->whereNotNull('resolved_as_id')
+				->get();
+				$studentIds = $data->pluck('source_as_id');
+				$studentIds = $studentIds->merge($data->pluck('duplicate_as_id'))->unique();
+				
+				$agentStudents = (clone $query)->whereIn('id', $studentIds)->get();
+				
+
+				foreach ($agentStudents as $student_item) {
+
+					$country_code=NULL;
+					$agent_country_code=NULL;
+	
+					if(cn($student_item, 'country.iso_3166_2', NULL)){
+						$country_code = $student_item->country->iso_3166_2;
+					}
+					
+					if(cn($student_item, 'agent_company.country.iso_3166_2', NULL)){
+						$agent_country_code = $student_item->agent_company->country->iso_3166_2;
+					}
+	
+					$student_item['flag_url']=flag_url($country_code);
+					$student_item['agent_flag_url']=flag_url($agent_country_code);
+	
+					$agentStudentList = model('AgentStudentList')::find($student_item->list_id);
+	
+					$student_item['cl_status'] = $agentStudentList->cl_status;
+
+					$student_item['as_requirements']=model('StudentRequirement')::where([
+						'student_id'=>$student_item->id
+					])->count();
+
+					$student_item['communication_count']=model('StudentListRequest')::where([
+						'student_id'=>$student_item->id,
+						'list_id'=>$student_item->list_id,
+					])->count();
+
+				}
+
+
+				array_push($studentList, [
+					'uni_ref_no' => $as_duplicate_entry->uni_ref_no,
+					'resolved_as_id' => $as_duplicate_entry->resolved_as_id,
+					'resolved_by' => $as_duplicate_entry->resolved_by,
+					'dispute_resolved_at' => $as_duplicate_entry->dispute_resolved_at,
+					'agent_students' => $agentStudents,
+				]);
+			}
+
+			// $studentData = $studentList->paginate($default_per_page);
+
+
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
+			]);
+
+		} else if ($name == "get_disputed_rejected_student_list_by_intake") {
+
+			$as_status_submitted = get_status('as_submission_submitted');
+
+			$as_duplicate_entries = model('AsDuplicateEntry')::with('resolved_by')->where([
+				'uni_id' => $auth_uni->id,
+				'intake_id' => $req->intake_id
+			])->whereNotNull('resolved_as_id')->get();
+
+			$resolved_as_ids = $as_duplicate_entries->pluck('resolved_as_id');
+
+			// $source_as_ids = $as_duplicate_entries->pluck('source_as_id')->unique();
+			// $source_as_ids = $source_as_ids->merge($as_duplicate_entries->pluck('duplicate_as_id')->unique());
+
+			$studentList = [];
+
+			$agent_company = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+
+			$query = model('AgentStudent')::with(
+				'country',
+				'course_level_data', 
+				'submission_status',
+				'finance_office_status_data',
+				'intake',
+				'agent_accept_remarks',
+				'agent_company',
+				'agent_company.country',
+				'list_info',
+				'agent_remarks',
+				'student_remarks',
+				'dispute_remarks'
+				)->where([
+					'submission_status_id' => $as_status_submitted->id,
+				])
+				->orderBy('uni_ref_no', 'desc');
+			
+			if ($req->country_id) {
+				$query->where('country_id', $req->country_id);
+			}
+			
+			if ($agent_company) {
+				$query->where('agent_company_id', $agent_company->id);
+			}
+
+			if ($req->agent_code) {
+				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_code)->first();
+				if ($agentCompany) {
+					$query->where('agent_company_id', $agentCompany->id);
+				} else {
+					$query->where('agent_company_id', 0);
+				}
+			}
+
+			if ($req->intake_id) {
+				$query->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->list_id) {
+				$query->where('list_id', $req->list_id);
+			}
+
+			if ($req->course_level_id) {
+				$query->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->name) {
+				$query->where('first_name', 'like', "{$req->name}%")
+					->orwhere('last_name', 'like', "{$req->name}%");
+			}
+
+			if ($req->last_name) {
+				$query->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->start_date) {
+				$date_range = explode('to', $req->start_date);
+
+				$intake = model('UniversityIntake')::whereBetween(
+					'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+				)->first();
+
+				if ($intake) {
+					$query->where('intake_id', $intake->id);
+				} else {
+					$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+				}
+			}
+
+			foreach($as_duplicate_entries as $as_duplicate_entry) {
+				$duplicate_as_id = model('AsDuplicateEntry')::where('source_as_id', $as_duplicate_entry->resolved_as_id)
+				->whereNotNull('resolved_as_id')
+				->pluck('duplicate_as_id');
+				// info($duplicate_as_id);
+				$source_as_id = model('AsDuplicateEntry')::where('duplicate_as_id', $as_duplicate_entry->resolved_as_id)
+				->whereNotNull('resolved_as_id')
+				->pluck('source_as_id');
+
+				$studentIds = $duplicate_as_id->merge($source_as_id);
+				info($studentIds);
+				
+				$agentStudents = (clone $query)->whereIn('id', $studentIds)->get();
+				
+
+				foreach ($agentStudents as $student_item) {
+
+					$country_code=NULL;
+					$agent_country_code=NULL;
+	
+					if(cn($student_item, 'country.iso_3166_2', NULL)){
+						$country_code = $student_item->country->iso_3166_2;
+					}
+					
+					if(cn($student_item, 'agent_company.country.iso_3166_2', NULL)){
+						$agent_country_code = $student_item->agent_company->country->iso_3166_2;
+					}
+	
+					$student_item['flag_url']=flag_url($country_code);
+					$student_item['agent_flag_url']=flag_url($agent_country_code);
+	
+					$agentStudentList = model('AgentStudentList')::find($student_item->list_id);
+	
+					$student_item['cl_status'] = $agentStudentList->cl_status;
+
+					$student_item['as_requirements']=model('StudentRequirement')::where([
+						'student_id'=>$student_item->id
+					])->count();
+
+					$student_item['communication_count']=model('StudentListRequest')::where([
+						'student_id'=>$student_item->id,
+						'list_id'=>$student_item->list_id,
+					])->count();
+
+				}
+
+
+				array_push($studentList, [
+					'uni_ref_no' => $as_duplicate_entry->uni_ref_no,
+					'resolved_as_id' => $as_duplicate_entry->resolved_as_id,
+					'resolved_by' => $as_duplicate_entry->resolved_by,
+					'dispute_resolved_at' => $as_duplicate_entry->dispute_resolved_at,
+					'agent_students' => $agentStudents,
+				]);
+			}
+
+			// $studentData = $studentList->paginate($default_per_page);
+
+
+			return res_msg('Agent student data list', 200, [
+				'studentList' => $studentList
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -2019,6 +2522,7 @@ class AjaxController extends Controller{
 						[
 							'uni_id'=>$auth_uni->id,
 							'agent_company_id'=>$student_info->agent_company_id,
+							'intake_id'=>$student_info->intake_id,
 							'uni_ref_no'=>$student_info->uni_ref_no,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id

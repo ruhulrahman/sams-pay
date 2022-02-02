@@ -45,9 +45,9 @@
                   <!-- <th>Dispute Req</th> -->
                   <th>Timeline</th>
                   <th>Status</th>
-                  <th>Found</th>
+                  <th class="text-center">Found</th>
                   <!-- <th>Matched</th> -->
-                  <th>Verified</th>
+                  <th class="text-center">Verified</th>
                   <th>Actions</th>
                 </tr>
               </thead>

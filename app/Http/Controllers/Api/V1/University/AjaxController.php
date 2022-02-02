@@ -6681,6 +6681,7 @@ class AjaxController extends Controller{
 						[
 							'uni_id'=>$auth_uni->id,
 							'agent_company_id'=>$student_info->agent_company_id,
+							'intake_id'=>$student_info->intake_id,
 							'uni_ref_no'=>$student_info->uni_ref_no,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id
@@ -7396,13 +7397,14 @@ class AjaxController extends Controller{
 				}
 			}
 
-			$data = model('AgentStudent')::find($req->id);
-			$data->duplicate_exists = 0;
-			$data->agent_tagged_status = $agent_tagged_dr_status->id;
-			$data->update();
+			$agentStudent = model('AgentStudent')::find($req->id);
+			$agentStudent->duplicate_exists = 0;
+			$agentStudent->agent_tagged_status = $agent_tagged_dr_status->id;
+			$agentStudent->update();
 
 			model('AsDuplicateEntry')::where([
-				'uni_ref_no' => $req->uni_ref_no,
+				'uni_ref_no' => $agentStudent->uni_ref_no,
+				'intake_id' => $agentStudent->intake_id,
 				// 'duplicate_as_id' => $req->id,
 			])
 			->update([
@@ -7414,7 +7416,7 @@ class AjaxController extends Controller{
 
 			act_log([
 				'code'=>'agent_student_status_update',
-				'model'=>$data,
+				'model'=>$agentStudent,
 				'action'=>'Dispute',
 				'subject'=> 'Agent student tagged from dispute list',
 				'user'=>$auth_user,

@@ -32,7 +32,7 @@ import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
 
 // import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
-import DisputedStudentList from './Gateway/DisputedStudentListByIntake.vue';
+import DisputedStudentListByIntake from './Gateway/DisputedStudentListByIntake.vue';
 import DisputedIntakeList from './Gateway/DisputedIntakeList.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
@@ -220,8 +220,8 @@ export default [
   },
   {
     path: '/gateway/dispute-list-by-intake/:query?',
-    component: DisputedStudentList,
-    name: 'DisputedStudentList'
+    component: DisputedStudentListByIntake,
+    name: 'DisputedStudentListByIntake'
   },
   {
     path: '/gateway/task-list',

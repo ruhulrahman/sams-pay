@@ -12,7 +12,7 @@
                   <li class="breadcrumb-item">
                     <router-link to="/">Dashboard</router-link>
                   </li>
-                  <li class="breadcrumb-item active">Dispute List</li>
+                  <li class="breadcrumb-item active">Dispute Intake List</li>
                 </ol>
               </div>
             </div>
@@ -43,11 +43,11 @@
                 <tr v-for="(item, index) in listData" :key="index">
                   <td v-html="index + pagination.slOffset"></td>
 
-                  <td class="intake" @click="gotoIntakeWiseAgentListPage(item)">
+                  <td class="intake" @click="gotoDisputeStudentListPage(item)">
                     <h5>
                       <span
                         class="badge badge-pill badge-light-primary"
-                        v-html="item.intake_name"
+                        v-html="item.name"
                       ></span>
                     </h5>
                   </td>
@@ -141,12 +141,12 @@ import feather from "feather-icons";
 //import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 import { BPagination } from "bootstrap-vue";
 // import { BPagination } from 'bootstrap-vue'
-import swal from "bootstrap-sweetalert";
+// import swal from "bootstrap-sweetalert";
 // import { UserCheckIcon } from "vue-feather-icons";
 
 // import { BModal } from 'bootstrap-vue';
 
-import Swal from 'sweetalert2';
+// import Swal from 'sweetalert2';
 
 export default {
   name: "AllApplication",
@@ -175,106 +175,33 @@ export default {
           agent_ids: [],
         },
       },
+      search: {
+        intake_id: null
+      }
     };
   },
   methods: {
     async searchData() {
       this.getListData();
     },
-    gotoIntakeWiseAgentListPage: function (item) {
+    gotoDisputeStudentListPage: function (item) {
       if (this.permission_check("intake_wise_agents")) {
         this.$router.push({
-          name: "IntakeWiseAgentList",
-          params: { id: this.hash_id(item.id) },
+          name: "DisputedStudentListByIntake",
+          query: { intake_id: this.hash_id(item.id) },
         });
-      }
-    },
-    beforeStartCheck: function (currentDate, startDate) {
-      if (currentDate < startDate) {
-        return true;
-      } else {
-        return false;
-      }
-    },
-    withinDeadlineCheck: function (currentDate, startDate, endDate) {
-      if (currentDate >= startDate && currentDate <= endDate) {
-        return true;
-      } else {
-        return false;
-      }
-    },
-    verifiedCount: function (item) {
-      const verfiedData = item.filter((data) => data.verified_at != null);
-      return verfiedData.length;
-    },
-    unverifiedCount: function (item) {
-      const verfiedData = item.filter((data) => data.verified_at == null);
-      return verfiedData.length;
-    },
-    verification_status_name: function (row) {
-      var ref = this;
-      const status = ref.bv_status.find((item) => {
-        if (item.id == row.bulk_verification_status_id) {
-          return item;
-        }
-      });
-
-      if (!status) {
-        return "Loading ...";
-      } else {
-        return status.name;
-      }
-    },
-    verification_status_color: function (row) {
-      var ref = this;
-      const status = ref.bv_status.find((item) => {
-        if (item.id == row.bulk_verification_status_id) {
-          return item;
-        }
-      });
-
-      if (!status) {
-        return "dark";
-      } else {
-        return status.color;
-      }
-    },
-    statusDropdownDisable: function (dropdown, item) {
-      if (
-        dropdown.code == "uploaded_bulk_student" ||
-        dropdown.code == "bulk_student_verified" ||
-        item.bulk_verification_status_code == "bulk_student_verified"
-      ) {
-        return true;
-      } else {
-        return false;
-      }
-    },
-    uni_course_level_insert_or_delete: async function (item) {
-      var ref = this;
-      var jq = ref.jq();
-      try {
-        var res = await jq.post(
-          ref.url("api/v1/university/ajax/uni_course_level_insert_or_delete")
-        );
-        ref.alert(res.msg);
-      } catch (err) {
-        ref.alert(ref.err_msg(err), "error");
-        item.mapped_with_uni = !item.mapped_with_uni;
       }
     },
     getListData: async function () {
       var ref = this;
       var jq = ref.jq();
       try {
-        const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage });
+        const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage });
         ref.wait_me(".wait_me_list_data");
-        var res = await jq.get(ref.url("api/v1/uclan/ajax/gateway_all_applications"), params);
-        this.listData = res.data.map((item) => {
-          const instakeStatus = Object.assign({}, item.intake_status, JSON.parse(item.intake_status.data));
-          return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus });
-        });
-        this.paginationData(res);
+        var res = await jq.get(ref.url("api/v1/uclan/ajax/get_dispute_intake_list"), params);
+        console.log('res.data.dispute_intakes', res.data.dispute_intakes)
+        this.listData = res.data.dispute_intakes.data
+        this.paginationData(res.data.dispute_intakes);
         // console.log('this.listData', this.listData)
       } catch (err) {
         ref.alert(ref.err_msg(err), "error");
@@ -282,208 +209,12 @@ export default {
         ref.wait_me(".wait_me_list_data", "hide");
       }
     },
-    getBulkStudentVerificationStatusList: async function () {
-      var ref = this;
-      var jq = ref.jq();
-      try {
-        var res = await jq.get(
-          ref.url(
-            "api/v1/university/ajax/get_bulk_student_verification_status_list"
-          )
-        );
-        this.bv_status = res.data.bv_status.map((item) => {
-          return Object.assign({}, item, JSON.parse(item.data));
-        });
-
-        // console.log('this.bv_status', this.bv_status)
-      } catch (err) {
-        ref.alert(ref.err_msg(err), "error");
-      }
-    },
-    goto_bulk_import: function (item) {
-      this.$router.push({
-        name: "BulkVerficationUpload",
-        params: { id: this.hash_id(item.id) },
-      });
-    },
-    verify_bulk_students: async function (item) {
-
-			var swal_confirm = Swal.mixin({
-				customClass: {
-					confirmButton: 'btn btn-success mr-1',
-					cancelButton: 'btn btn-light'
-				},
-				buttonsStyling: false
-			});
-
-			var {isConfirmed} = await swal_confirm.fire({
-				title: 'Are you sure you want to auto verify the uploaded data?',
-				text: 'This action will take time and can not be reverse or undo. Press Verify to start this operation or Cancel to close.',
-				icon: 'warning',
-				showCancelButton: true,
-				confirmButtonText: 'Verify'
-			});
-
-			if(isConfirmed){
-
-        var ref = this;
-        var jq = ref.jq();
-
-        ref.wait_me(".table-responsive");
-
-        try {
-          const params = Object.assign({}, { intake_id: item.id });
-          jq.post(
-            ref.url(
-              "api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify"
-            ),
-            params
-          );
-
-          ref.reload_to_all_lists();
-          
-        } catch (err) {
-          ref.alert(ref.err_msg(err), "error");
-        } finally {
-          ref.wait_me(".table-responsive", "hide");
-        }
-
-      }
-    },
-    bulk_student_status_update: async function (item, dropdown) {
-      var ref = this;
-      var jq = ref.jq();
-
-      if (dropdown.code == "upload_bulk_student") {
-        this.$router.push({
-          name: "BulkVerficationUpload",
-          params: { id: this.hash_id(item.id) },
-        });
-      } else if (dropdown.code == "verify_bulk_student") {
-        try {
-          const params = Object.assign(
-            {},
-            { intake_id: item.id, status_id: dropdown.id }
-          );
-          var response = await jq.post(
-            ref.url(
-              "api/v1/university/ajax/intake_wise_bulk_agent_student_verify"
-            ),
-            params
-          );
-          this.getListData();
-          // ref.alert(res.msg);
-          swal("Bulk Student Verify!", response.msg, "success");
-        } catch (err) {
-          ref.alert(ref.err_msg(err), "error");
-        }
-      } else {
-        try {
-          const params = Object.assign(
-            {},
-            { id: item.id, bulk_verification_status_id: dropdown.id }
-          );
-          var res = await jq.post(
-            ref.url("api/v1/university/ajax/update_bulk_student_verification"),
-            params
-          );
-          this.getListData();
-          // ref.alert(res.msg);
-          swal("Bulk Student Verify!", res.msg, "success");
-        } catch (err) {
-          ref.alert(ref.err_msg(err), "error");
-        }
-      }
-    },
-    uni_course_level_email: async function () {
-      this.$refs.invitation_confirmation.hide();
-
-      var ref = this;
-      var jq = this.jq();
-      var url = ref.url("api/v1/university/ajax/uni_course_level_emails");
-
-      try {
-        ref.wait_me(".wait_me_list_data");
-        var res = await jq.post(url, ref.form.uni_course_level);
-
-        ref.form.uni_course_level.checked_all = false;
-        ref.form.uni_course_level.agent_ids = [];
-        ref.alert(res.msg);
-      } catch (err) {
-        ref.alert(ref.err_msg(err), "error");
-      } finally {
-        ref.wait_me(".wait_me_list_data", "hide");
-      }
-    },
-    row_vstatus_check: function(row, code){
-      return this.cn(row, 'verification_status.code', null) && row.verification_status.code==code
-    },
-    remove_imported_data: async function(intake){
-
-			var swal_confirm = Swal.mixin({
-				customClass: {
-					confirmButton: 'btn btn-danger mr-1',
-					cancelButton: 'btn btn-light'
-				},
-				buttonsStyling: false
-			});
-
-			var {isConfirmed} = await swal_confirm.fire({
-				title: 'Confirmation!',
-				text: 'Do you want to remove this imported data.',
-				icon: 'question',
-				showCancelButton: true,
-				confirmButtonText: 'Remove'
-			});
-
-			if(isConfirmed){
-
-				var ref=this;
-				var jq=ref.jq();
-				var url=ref.url('api/v1/uclan/ajax/remove_imported_bulk_student_data');
-
-				var form_data={
-          intake_id: intake.id
-				};
-
-				try{
-
-					ref.wait_me('.uni-comm-configs');
-					var res=await jq.post(url, form_data);
-					ref.alert(res.msg);
-          ref.getListData();
-
-				}catch(err){
-					ref.alert(ref.err_msg(err), 'error');
-				}finally{
-					ref.wait_me('.uni-comm-configs', 'hide');
-				}
-
-			}
-
-		},
-    reload_to_all_lists: function(){
-
-      Swal.fire({
-        title: 'Porcessing...',
-        text: 'This process will take time. Meanwhile you can leave this page or visit other page.',
-        showCancelButton: false,
-        confirmButtonText: 'Ok',
-				customClass: {
-					confirmButton: 'btn btn-success',
-				},
-				buttonsStyling: false
-      }).then(()=>{        
-        this.getListData();
-      });
-
-    },
     getIntakeStatusCount: async function () {
         var ref=this;
         var jq=ref.jq();
         try {
             ref.wait_me('.intake-list-table');
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'), this.search);
             this.filterCountData = res.data
         } catch (err) {
             ref.alert(ref.err_msg(err), 'error');
@@ -498,7 +229,7 @@ export default {
         var jq=ref.jq();
 
         try {
-          const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status });
+          const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status });
           ref.wait_me(".wait_me_list_data");
           var res = await jq.get(ref.url("api/v1/uclan/ajax/gateway_all_applications"), params);
           this.listData = res.data.map((item) => {
@@ -531,7 +262,6 @@ export default {
   },
   mounted: function () {
     feather.replace();
-    this.getBulkStudentVerificationStatusList();
     this.getListData();
     this.getIntakeStatusCount()
   },
