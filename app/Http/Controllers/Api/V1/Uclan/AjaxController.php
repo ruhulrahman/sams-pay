@@ -1648,6 +1648,26 @@ class AjaxController extends Controller{
 				]);
 			}
 
+			try{
+
+				$mail_view=new \App\Mail\Uclan\TerritoryAssignmentNotification(
+					$territory
+				);
+
+				$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, "Territory related notification");
+
+				$mail->setBody(
+					$mail_view->render()
+				)->setRecipient(
+					$mail_view->ttm->email
+				)->send();
+				
+			}catch(\Exception $ex){
+
+				info($ex->getMessage());
+				
+			}
+
 			return res_msg('Territory created successfully!');
 
 		} else if ($name == "update_territory_data") {
@@ -1670,6 +1690,8 @@ class AjaxController extends Controller{
 
 			$territory = model('Territory')::find($req->id);
 
+			$old_territory_manager_id=$territory->territory_manager_id;
+
 			$territory->update([
 				'name' => $req->name,
 				'territory_manager_id' => $req->territory_manager_id,
@@ -1690,6 +1712,32 @@ class AjaxController extends Controller{
 					'created_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
+			}
+
+			try{
+
+				if($old_territory_manager_id==$territory->territory_manager_id){
+					$mail_view=new \App\Mail\Uclan\TerritoryAssignmentNotification(
+						$territory, FALSE
+					);
+				}else{
+					$mail_view=new \App\Mail\Uclan\TerritoryAssignmentNotification(
+						$territory
+					);
+				}
+
+				$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, "Territory related notification");
+
+				$mail->setBody(
+					$mail_view->render()
+				)->setRecipient(
+					$mail_view->ttm->email
+				)->send();
+				
+			}catch(\Exception $ex){
+
+				info($ex->getMessage());
+				
 			}
 
 			return res_msg('Territory updated successfully!');
