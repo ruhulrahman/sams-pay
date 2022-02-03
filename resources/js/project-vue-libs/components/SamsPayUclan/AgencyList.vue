@@ -212,7 +212,7 @@
                                 </td> -->
                                 <td class="px-1">
                                     <small v-if="item.contact_person" class="d-block" v-html="item.contact_person"></small>
-                                    <small v-if="item.contact_number" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small><br>
+                                    <small v-if="item.contact_number" class="emp_post text-muted d-block" v-html="'+' + item.country.calling_code + item.contact_number"></small>
                                     <small v-if="item.contact_email" class="emp_post text-muted" v-html="item.contact_email"></small>
                                 </td>
                                 <td class="px-1">
