@@ -3174,7 +3174,8 @@ class AjaxController extends Controller
 
 			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
 
-			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/";
+			$query = "uni_ref_no={$stu_req->agent_student->uni_ref_no}&id={$stu_req->agent_student->id}&list_id={$stu_req->agent_student->list_id}&action=requirement";
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list-by-intake/query?".$query;
 
 			\Notification::send(
 				$uni_users,
@@ -3257,10 +3258,8 @@ class AjaxController extends Controller
 
 			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
 
-			// $url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/";
 			$query = "uni_ref_no={$stu_req->agent_student->uni_ref_no}&id={$stu_req->agent_student->id}&list_id={$stu_req->agent_student->list_id}&action=requirement";
-			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/query?".$query;
-			// $url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list/query?id={$stu_req->agent_student->id}&list_id={$stu_req->agent_student->list_id}&action=requirement";
+			$url = "{$uniAgentCompany->university->samspay_url_for_university}/#/gateway/dispute-list-by-intake/query?".$query;
 
 			$uni_users=model('User')::where([
 				'active'=>1,
