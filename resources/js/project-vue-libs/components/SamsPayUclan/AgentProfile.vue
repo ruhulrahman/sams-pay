@@ -287,7 +287,7 @@
                                     </tr>
                                   </thead>
                                   <tbody>
-                                    <tr>
+                                    <tr v-if="agentCompany.recruitment_market_type">
                                       <td>
                                         <span v-if="agentCompany.domicile == 1" class="badge badge-light-success mt-1" v-html="'Yes'"></span>
                                         <span v-else-if="agentCompany.domicile == 0" class="badge badge-light-danger mt-1" v-html="'No'"></span>
@@ -315,6 +315,20 @@
                                               </div>
                                           </div>
                                       </td>
+                                    </tr>
+                                    <tr v-else>
+                                      <th colspan="3" class="text-center">
+                                        <span>
+                                          <i
+                                            class="
+                                              fa fa-exclamation-triangle
+                                              text-danger
+                                            "
+                                            aria-hidden="true"
+                                          ></i>
+                                          Found no recruitment territory.
+                                        </span>
+                                      </th>
                                     </tr>
                                   </tbody>
                                 </table>

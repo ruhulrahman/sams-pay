@@ -211,9 +211,9 @@
                                     <span v-if="item.agent_mobile" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td> -->
                                 <td class="px-1">
-                                    <small class="d-block" v-html="item.contact_person"></small>
-                                    <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small><br>
-                                    <small class="emp_post text-muted" v-html="item.contact_email" v-if="item.contact_email"></small>
+                                    <small v-if="item.contact_person" class="d-block" v-html="item.contact_person"></small>
+                                    <small v-if="item.contact_number" class="emp_post text-muted d-block" v-html="'+' + item.country.calling_code + item.contact_number"></small>
+                                    <small v-if="item.contact_email" class="emp_post text-muted" v-html="item.contact_email"></small>
                                 </td>
                                 <td class="px-1">
                                     <!-- <small class="d-block" v-if="item.region" v-html="item.region.title"></small> -->
