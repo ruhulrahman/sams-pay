@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\models\AsDuplicateEntry;
 use Illuminate\Database\Eloquent\Model;
 
 class AgentStudent extends Model{
@@ -124,6 +125,10 @@ class AgentStudent extends Model{
 
     public function list_requests(){
         return $this->hasMany(StudentListRequest::class, 'student_id');
+    }
+
+    public function as_duplicate_entry_resolved(){
+        return $this->hasMany(AsDuplicateEntry::class, 'resolved_as_id');
     }
     
 }
