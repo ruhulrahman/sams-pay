@@ -4007,17 +4007,14 @@ class AjaxController extends Controller{
 
 			$validator = Validator::make($req->all(), [
 				'agents' => 'required|array',
-				'agents.*.country_id' => 'required',
-				// 'agents.*.territory_id' => 'required',
+				//'agents.*.country_id' => 'required',
 				'agents.*.agent_code' => 'required',
-				'agents.*.name' => 'required',
-				'agents.*.email' => 'required|email|unique:users,email',
-				'agents.*.email' => 'required|email|unique:agent_companies,email',
-				// 'agents.*.email' => 'required|email',
-				//'agents.*.agent_mobile' => 'required|numeric',
-				'agents.*.contact_person' => 'required',
-				'agents.*.contact_number' => 'required|numeric',
-				'agents.*.contact_email' => 'required|email',
+				//'agents.*.name' => 'required',
+				//'agents.*.email' => 'required|email|unique:users,email',
+				//'agents.*.email' => 'required|email|unique:agent_companies,email',
+				//'agents.*.contact_person' => 'required',
+				//'agents.*.contact_number' => 'required|numeric',
+				//'agents.*.contact_email' => 'required|email',
 			], [
 				'agents.*.country_id.required' => 'Please select country from dropdown.',
 				// 'agents.*.territory_id.required' => 'Please select territory from dropdown.',
@@ -4067,29 +4064,35 @@ class AjaxController extends Controller{
 
 					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
 
+					if(empty($agent['agreement_expiry'])){
+						$agreement_expiry=NULL;
+					}else{
+						$agreement_expiry=now()->parse($agent['agreement_expiry'])->toDateString();
+					}
+
 					$agent_company = model('AgentCompany')::create([
 						'country_id' => $agent['country_id'],
 						'territory_id' => $agent['territory_id'],
 						'region_id' => !empty($regionalCountry) ? $regionalCountry->region_id : NULL,
 						'supervisor_id' => $supervisor ? $supervisor->id : NULL,
 						'account_manager_id' => $agentAccountManager ? $agentAccountManager->id : NULL,
-						'name' => $agent['name'],
-						'email' => $agent['email'],
+						'name' => empty($agent['name'])?NULL:$agent['name'],
+						'email' => empty($agent['email'])?NULL:$agent['email'],
 						// 'agent_mobile_country_id' => $country->calling_code,
-						'agreement_expiry'=>now()->parse($agent['agreement_expiry'])->toDateString(),
-						'agent_mobile_country_id' => $agent['country_id'],
+						'agreement_expiry'=>$agreement_expiry,
+						'agent_mobile_country_id'=>empty($agent['country_id'])?NULL:$agent['country_id'],
 						//'agent_mobile' => $agent['agent_mobile'],
-						'contact_person' => $agent['contact_person'],
-						'contact_number_country_id' => $agent['country_id'],
-						'contact_email' => $agent['contact_email'],
-						'contact_number' => $agent['contact_number'],
+						'contact_person' => empty($agent['contact_person'])?NULL:$agent['contact_person'],
+						'contact_number_country_id' =>empty($agent['country_id'])?NULL:$agent['country_id'],
+						'contact_email' => empty($agent['contact_email'])?NULL:$agent['contact_email'],
+						'contact_number' =>empty($agent['contact_number'])?NULL:$agent['contact_number'],
 						'uni_status_id' => $status->id,
 						'created_at' => $carbon->now()
 					]);
 
 					model('AgentOffice')::create([
 						'agent_company_id' => $agent_company->id,
-						'country_id' => $agent['country_id'],
+						'country_id' => empty($agent['country_id'])?NULL:$agent['country_id'],
 						'added_by' => $auth_user->id,
 						'created_at' => $carbon->now()
 					]);
