@@ -50,7 +50,7 @@ export default{
         left: 0;
         width: 100%;
         height: 100%;
-        z-index: 9999;;
+        z-index: 999;
     }
     .overlay {
         position: fixed;
@@ -60,7 +60,7 @@ export default{
         height: 100%;
         opacity: 1;
         background: #66666663;
-        z-index: 99999;
+        z-index: 999;
         transition: 1s ease;
     }
     .sidebar-form {

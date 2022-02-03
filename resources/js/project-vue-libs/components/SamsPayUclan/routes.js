@@ -1,5 +1,6 @@
 
 import Login from './Login.vue';
+import NotFound from './NotFound.vue';
 import Dashboard from './Dashboard.vue';
 import AgencyList from './AgencyList.vue';
 import AddNewAgent from './AddNewAgent.vue';
@@ -69,10 +70,16 @@ export default [
     path: '/login',
     component: Login,
     name: 'Login'
-  },{
+  },
+  {
+    path: '*',
+    component: NotFound
+  },
+  {
     path: '/dashboard',
     component: Dashboard
-  },{
+  },
+  {
     path: '/agency-list',
     component: AgencyList,
     name: 'AgencyList'

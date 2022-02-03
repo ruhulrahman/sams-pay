@@ -189,15 +189,14 @@
 
             </div>
 
-            <div class="card">
+            <div class="card p-2" style="z-index: 99999">
+                <div class="row">
+                    <div class="col-lg-12 text-right pb-50" v-if="cn(info.active_list_req, 'request_type', null)">
+                        <span v-html="info.active_list_req.request_type.name" class="badge badge-pill mr-1" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
 
-                <div class="card-header p-50" v-if="cn(info.active_list_req, 'request_type', null)">
-
-                    <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
-
-                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Open</span>
-                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Closed</span>
-
+                        <span v-show="info.active_list_req.status=='Open'" v-tooltip="'Click to update status'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Open</span>
+                        <span v-show="info.active_list_req.status=='Closed'" v-tooltip="'Click to update status'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Closed</span>
+                    </div>
                 </div>
 
                 <!-- Change communication status within details  -->
@@ -253,65 +252,12 @@
                 </div>
             </div>
 
-            <div class="form-row mt-25" v-if="cn(info.active_list_req, 'attachments.length', null)">
-            <div class="col">
-                <a style="font-size: 13px" v-for="(attachment, index) in info.active_list_req.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
-                <span class="fa-stack mr-25">
-                    <i class="fa fa-circle fa-stack-2x"></i>
-                    <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
-                </span>
-                <span v-if="attachment.note" v-html="attachment.note"></span>
-                <span v-else v-html="attachment.original_name"></span>
-                </a>
-            </div>
-            </div>
-
-            <div class="req-comments-section">
-                <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
-                    <!-- <div class="comment-block mt-1 mb-25 p-2"> -->
-                    <div class="mt-1 mb-25 p-2" :class="auth_user.id == row.added_by.id ? 'comment_block_gray' : 'comment_block_white'">
-                        <div class="d-flex justify-content-left align-items-center">
-                        <div class="avatar-wrapper">
-                            <div class="avatar  bg-light-primary  mr-1">
-                                <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
-                            </div>
-                        </div>
-                        <div class="d-flex flex-column">
-                            <small class="font-weight-bold text-justify" v-html="row.comment"></small>
-                            <small class="emp_post text-muted mt-1">
-
-                                <!-- <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
-                                    <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
-                                </a> -->
-
-                                <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
-                                <i v-else class="fa fa-university mx-25"></i>
-                                <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
-
-                                <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
-                                <span v-html="row.created_at_date"></span>
-                                <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
-                                <span v-html="row.created_at"></span>
-                            </small>
-                        </div>
-                        </div>
-                    </div>
-                    <a style="font-size: 13px" v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
-                    <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
-                    <span class="fa-stack mr-25">
-                        <i class="fa fa-circle fa-stack-2x"></i>
-                        <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
-                    </span>              
-                    <span v-if="attachment.note" v-html="attachment.note"></span>
-                    <span v-else v-html="attachment.original_name"></span>
-                    </a>
-                </div>
-            </div>
+            
 
             <div class="row" v-show="info.active_list_req.status=='Open'">
-            <div class="col text-right mt-50">
-                <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
-            </div>
+                <div class="col text-right mt-50">
+                    <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
+                </div>
             </div>
 
             <div class="list-req-comment-form" v-show="form.list_req_comment.show_form">
@@ -364,6 +310,61 @@
                             Cancel
                         </button>
                     </div>
+                </div>
+            </div>
+
+            <div class="form-row mt-25" v-if="cn(info.active_list_req, 'attachments.length', null)">
+            <div class="col">
+                <a style="font-size: 13px" v-for="(attachment, index) in info.active_list_req.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
+                <span class="fa-stack mr-25">
+                    <i class="fa fa-circle fa-stack-2x"></i>
+                    <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                </span>
+                <span v-if="attachment.note" v-html="attachment.note"></span>
+                <span v-else v-html="attachment.original_name"></span>
+                </a>
+            </div>
+            </div>
+
+            <div class="req-comments-section">
+                <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
+                    <!-- <div class="comment-block mt-1 mb-25 p-2"> -->
+                    <div class="mt-1 mb-25 p-2" :class="auth_user.id == row.added_by.id ? 'comment_block_white' : 'comment_block_white'">
+                        <div class="d-flex justify-content-left align-items-center">
+                        <div class="avatar-wrapper">
+                            <div class="avatar  bg-light-primary  mr-1">
+                                <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column">
+                            <small class="font-weight-bold text-justify" v-html="row.comment"></small>
+                            <small class="emp_post text-muted mt-1">
+
+                                <!-- <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
+                                    <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
+                                </a> -->
+
+                                <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                                <i v-else class="fa fa-university mx-25"></i>
+                                <span :class="auth_user.id == row.added_by.id ? 'text_by_me' : 'comment_block_white'" v-html="cn(row, 'added_by.name', 'N/A')"></span>
+
+                                <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
+                                <span v-html="row.created_at_date"></span>
+                                <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
+                                <span v-html="row.created_at"></span>
+                            </small>
+                        </div>
+                        </div>
+                    </div>
+                    <a style="font-size: 13px" v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
+                    <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
+                    <span class="fa-stack mr-25">
+                        <i class="fa fa-circle fa-stack-2x"></i>
+                        <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                    </span>              
+                    <span v-if="attachment.note" v-html="attachment.note"></span>
+                    <span v-else v-html="attachment.original_name"></span>
+                    </a>
                 </div>
             </div>
 
@@ -443,7 +444,7 @@
 <script>
 
 import MainLayout from '../MainLayout.vue';
-import SidebarForm from '../../SidebarForm.vue';
+import SidebarForm from '../../SidebarFormLighterBlue.vue';
 import feather from 'feather-icons';
 import { BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
