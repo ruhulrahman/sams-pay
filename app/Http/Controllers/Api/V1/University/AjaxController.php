@@ -3413,6 +3413,7 @@ class AjaxController extends Controller{
 					'institute_id' => $auth_uni->id,
 				])
 				// ->where('email', '!=', 'dev@gmail.com')
+				->orderBy('name', 'asc')
 				->latest()
 				->get()
 			]);
