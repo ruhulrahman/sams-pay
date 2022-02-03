@@ -355,6 +355,10 @@ export default {
     color: rgb(4, 126, 175) !important;
     font-weight: 800;
 }
+.text-uclan-b5 {
+    color: rgb(4, 126, 175) !important;
+    font-weight: 500;
+}
 .text-primary{
     color: rgb(4, 126, 175) !important;
 }
@@ -400,6 +404,12 @@ export default {
 }
 .font-size-12{
   font-size: 12px !important;
+}
+.font-size-13{
+  font-size: 13px !important;
+}
+.font-size-14{
+  font-size: 14px !important;
 }
 .font-size-15{
   font-size: 15px !important;

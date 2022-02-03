@@ -180,16 +180,52 @@
             v-on:toggle-sidebar="toggle_list_req_comments()"
         >
             <div class="mb-1">
-            <h5>
-                <span class="align-middle">Communication Details</span><br>
-                <small class="text-uclan hand" v-tooltip="'List Ref'" @click="gotoAgentWiseStudentListPage(info.active_list_req)" v-if="info.active_list_req.agent_student_list" v-html="info.active_list_req.agent_student_list.list_code"></small>
-                <span class="ml-1 mr-1" v-if="info.active_list_req.agent_student"><i class="fa fa-long-arrow-right"></i></span>
-                <small class="text-uclan hand" v-tooltip="'Uni Ref'" @click="gotoAgentWiseStudentListPage(info.active_list_req)" v-if="info.active_list_req.agent_student" v-html="'Uni Ref: ' + info.active_list_req.agent_student.uni_ref_no"></small>
-            </h5>
-
+                <h5>
+                    <span class="align-middle">Communication Details</span><br>
+                    <small class="text-uclan hand" v-tooltip="'List Ref'" @click="gotoAgentWiseStudentListPage(info.active_list_req)" v-if="info.active_list_req.agent_student_list" v-html="info.active_list_req.agent_student_list.list_code"></small>
+                    <span class="ml-1 mr-1" v-if="info.active_list_req.agent_student"><i class="fa fa-long-arrow-right"></i></span>
+                    <small class="text-uclan hand" v-tooltip="'Uni Ref'" @click="gotoAgentWiseStudentListPage(info.active_list_req)" v-if="info.active_list_req.agent_student" v-html="'Uni Ref: ' + info.active_list_req.agent_student.uni_ref_no"></small>
+                </h5>
             </div>
 
-            <div class="card p-2" style="z-index: 99999">
+            <div class="card mb-1" v-if="info.active_list_req.agent_student_list">
+                <div class="card-body">
+                    <div class="row mb-75">
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-left align-items-center" v-if="info.active_list_req.agent_student_list">
+                                <div class="avatar-wrapper" v-if="info.active_list_req.agent_student_list.agent_company.country">
+                                    <div class="avatar  mr-1" v-tooltip="info.active_list_req.agent_student_list.agent_company.country ? 'Agent Country: ' + info.active_list_req.agent_student_list.agent_company.country.name : ''">
+                                        <img :src="info.active_list_req.agent_student_list.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column">
+                                    <small v-tooltip="'Agent Company Name'" class="font-weight-bolder" v-html="info.active_list_req.agent_student_list.agent_company.name"></small>
+                                    <div>
+                                        <small v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer font-size-10" v-html="info.active_list_req.agent_student_list.agent_company.agent_code"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row pt-75 border-top" v-if="info.active_list_req.agent_student">
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-left align-items-center">
+                                <div class="avatar-wrapper" v-if="info.active_list_req.agent_student.country">
+                                    <div class="avatar  mr-1" v-tooltip="info.active_list_req.agent_student.country ? 'Student Country: ' + info.active_list_req.agent_student.country.name : ''">
+                                        <img :src="info.active_list_req.agent_student.country.flag_url" alt="Avatar" height="32" width="32">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column">
+                                    <small v-tooltip="'Student Name'" class="font-weight-bolder" v-html="info.active_list_req.agent_student.first_name + ' ' + info.active_list_req.agent_student.last_name"></small>
+                                    <small v-tooltip="'Student Uni Ref No'" class="font-weight-bolder" v-html="info.active_list_req.agent_student.uni_ref_no"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-2">
                 <div class="row">
                     <div class="col-lg-12 text-right pb-50" v-if="cn(info.active_list_req, 'request_type', null)">
                         <span v-html="info.active_list_req.request_type.name" class="badge badge-pill mr-1" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
@@ -337,21 +373,32 @@
                             </div>
                         </div>
                         <div class="d-flex flex-column">
-                            <small class="font-weight-bold text-justify" v-html="row.comment"></small>
+                            <small class="font-weight-bolder font-size-13 text-justify" v-html="row.comment"></small>
                             <small class="emp_post text-muted mt-1">
 
                                 <!-- <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
                                     <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
                                 </a> -->
+                                <div v-if="auth_user.id == row.added_by.id" class="text-uclan-b5">
+                                    <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                                    <i v-else class="fa fa-university mx-25"></i>
+                                    <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
 
-                                <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
-                                <i v-else class="fa fa-university mx-25"></i>
-                                <span :class="auth_user.id == row.added_by.id ? 'text_by_me' : 'comment_block_white'" v-html="cn(row, 'added_by.name', 'N/A')"></span>
+                                    <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at_date"></span>
+                                    <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at"></span>
+                                </div>
+                                <div v-else class="font-weight-bold">
+                                    <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                                    <i v-else class="fa fa-university mx-25"></i>
+                                    <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
 
-                                <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
-                                <span v-html="row.created_at_date"></span>
-                                <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
-                                <span v-html="row.created_at"></span>
+                                    <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at_date"></span>
+                                    <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at"></span>
+                                </div>
                             </small>
                         </div>
                         </div>

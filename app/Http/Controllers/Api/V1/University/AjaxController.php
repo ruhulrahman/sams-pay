@@ -2116,7 +2116,8 @@ class AjaxController extends Controller{
 	        $qb=model('StudentListRequest')::where([
 				'uni_id'=>$auth_uni->id
 			])->with([
-				'agent_student_list', 'agent_student',
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
 				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			])->orderBy(
 	            'id', 'DESC'
