@@ -603,7 +603,7 @@ class AjaxController extends Controller{
 				'territory',
 				'recruitment_markets.country',
 				'recruitment_markets.territory'
-			)->orderBy('id', 'DESC');
+			)->orderBy('name', 'ASC');
 
 			if($req->region_id){
 
