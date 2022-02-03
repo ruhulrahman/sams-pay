@@ -11,6 +11,35 @@
     </h5>
   </div>
 
+  <section v-if="flag.show_copy_section" id="configuration-copy-section" class=" mb-1">
+
+    <div class="form-row">
+      <div class="col">
+        <button class="btn btn-sm btn-outline-primary btn-block" v-on:click="create_from_scratch()">
+          Create New Configuration
+        </button>
+      </div>
+      <div class="col">
+        <button class="btn btn-sm btn-outline-warning btn-block">
+          Copy From Previous Configuration
+        </button>
+      </div>
+    </div>
+    <div class="form-row mt-1">
+      <div class="col-md-10">
+        <label for="">Select Previous Configuration</label>
+        <treeselect :options="treeselect_prev_comm_configs" placeholder="Select Previous Configuration" autocomplete="off" v-model="form.copy_ucomm.comm_config_id"/>
+      </div>
+      <div class="col">
+        <button class="btn btn-primary btn-block mt-2">
+          <i class="fa fa-clone" aria-hidden="true"></i>
+          Copy
+        </button>
+      </div>
+    </div>
+
+  </section>
+
   <!-- <p>
     <strong>Select Commission Type</strong>				
   </p> -->
@@ -26,192 +55,194 @@
     </div>
   </div> -->
 
-  <div class="form-row mb-1">
-    <div class="col-md-12">
-      <label class="form-row">Configuration Title</label>
-      <input type="text" class="form-control form-control-sm" placeholder="Enter configuration title" v-model="form.ucomm.title"/>
+  <section v-else id="comm-config-form-section">
+    <div class="form-row mb-1">
+      <div class="col-md-12">
+        <label class="form-row">Configuration Title</label>
+        <input type="text" class="form-control form-control-sm" placeholder="Enter configuration title" v-model="form.ucomm.title"/>
+      </div>
     </div>
-  </div>
 
-  <div class="form-row mb-3">
-    <div class="col">
-      <label class="form-row">Intake Duration</label>
-      <flat-pickr
-        id="edit_end_date"
-        v-model="form.ucomm.intake_from"
-        :config="configs.flatpickr"
-        class="form-control form-control-sm"
-        placeholder="From"
-      />
+    <div class="form-row mb-3">
+      <div class="col">
+        <label class="form-row">Intake Duration</label>
+        <flat-pickr
+          id="edit_end_date"
+          v-model="form.ucomm.intake_from"
+          :config="configs.flatpickr"
+          class="form-control form-control-sm"
+          placeholder="From"
+        />
 
+      </div>
+      <div class="col">
+        <!-- <label class="form-row">Intake Duration</label> -->
+        <flat-pickr
+          id="edit_end_date"
+          v-model="form.ucomm.intake_to"
+          :config="configs.flatpickr"
+          class="form-control form-control-sm mt-2"
+          placeholder="To"
+        />
+      </div>
     </div>
-    <div class="col">
-      <!-- <label class="form-row">Intake Duration</label> -->
-      <flat-pickr
-        id="edit_end_date"
-        v-model="form.ucomm.intake_to"
-        :config="configs.flatpickr"
-        class="form-control form-control-sm mt-2"
-        placeholder="To"
-      />
-    </div>
-  </div>
 
-  <!-- <div class="form-row mb-25">
-    <div class="col">
-      <strong>Select Territories:</strong>
-    </div>
-  </div> -->
-  <div class="form-row mb-3 bg-light-orange" v-for="(row, index) in form.ucomm.territories" :key="index">
-    <div class="col">
-      <table class="mb-0 table_edit_commission">
-        <tr class="">
-          <td width="38%" style="padding-left: 15px">
-              <label for="territory_ids">Territory</label>
-              <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
-          </td>
-          <td>
-              <tr v-for="(pd_row, pd_index) in row.percentage_distributions" :key="pd_index">
-                <td>
-                  <div class="form-row" v-if="pd_index == 0">
-                    <div class="col text-center">
-                      <label for="stu_range_from">Student Range</label>
-                    </div>
-                  </div>
-                  <div class="form-row">
-                    <div class="col">
-                      <input type="text" id="stu_range_from" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
-                    </div>
-                    <div class="col">
-                      <input type="text" class="form-control form-control-sm text-right" placeholder="To" v-model="pd_row.stu_range_to"/>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <div class="form-row">
-                    <div class="col text-center">
-                        <label for="percentage"  v-if="pd_index == 0">Commission</label>
-                        <div class="input-group">
-                          <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
-                          <div class="input-group-append ">
-                            <span class="input-group-text form-control form-control-sm">%</span>
-                          </div>
-                        </div>
-                    </div>
-                  </div>
-                </td>
-                <td width="50" class="text-center">
-                  <span v-if="!pd_index" class="badge badge-primary hand mt-1" v-on:click="add_ucomm_pd(row)">
-                    <i class="fa fa-plus" aria-hidden="true"></i>
-                  </span>
-                  <span v-if="pd_index" class="badge badge-light-danger hand" v-on:click="remove_ucomm_pd(row.percentage_distributions, pd_index)">
-                    <i class="fa fa-times" aria-hidden="true"></i>
-                  </span>
-                </td>
-              </tr>
-          </td>
-          <td width="80px" class="text-center">
-              <span
-                v-if="form.ucomm.territories.length == index + 1"
-                class="badge badge-primary hand mr-50"
-                v-on:click="add_ucomm_details(form.ucomm.territories)"
-              >
-                <i class="fa fa-plus" aria-hidden="true"></i>
-              </span>
-
-              <span class="badge badge-light-danger hand" v-on:click="remove_tt(form.ucomm.territories, index)">
-                <i class="fa fa-times" aria-hidden="true"></i>
-              </span>
-          </td>
-        </tr>
-      </table>
-      <!-- <table class="table table-bordered table-sm mb-0">
-        <thead>
+    <!-- <div class="form-row mb-25">
+      <div class="col">
+        <strong>Select Territories:</strong>
+      </div>
+    </div> -->
+    <div class="form-row mb-3 bg-light-orange" v-for="(row, index) in form.ucomm.territories" :key="index">
+      <div class="col">
+        <table class="mb-0 table_edit_commission">
           <tr class="">
-            <td width="50%" class="align-middle"></td>
-            <td colspan="2" class="align-middle"></td>
-            <td class="text-center align-middle" width="50">
-              <span
-                class="badge badge-primary hand d-block"
-                v-on:click="add_ucomm_details(form.ucomm.territories)"
-              >
-                <i class="fa fa-plus" aria-hidden="true"></i>
-              </span>
-            </td>
-          </tr>
-        </thead>
-        <tbody v-show="!form.ucomm.territories.length">
-          <tr>
-            <td colspan="4" class="bg-light-warning text-center">
-              <strong>Please add territories.</strong>              
-            </td>
-          </tr>
-        </tbody>
-        <tbody v-for="(row, index) in form.ucomm.territories" :key="index">
-          <tr v-if="index" style="height: 35px; border: 0px;">
-            <td colspan="4"></td>
-          </tr>
-          <tr>
-            <td colspan="3">
-              <label for="territory_ids">Territory</label>
-              <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
+            <td width="38%" style="padding-left: 15px">
+                <label for="territory_ids">Territory</label>
+                <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
             </td>
             <td>
-              <span class="badge badge-light-danger d-block hand" v-on:click="remove_tt(form.ucomm.territories, index)">
-                <i class="fa fa-times" aria-hidden="true"></i>
-              </span>
-            </td>
-          </tr>
-          <tr v-for="(pd_row, pd_index) in row.percentage_distributions" :key="pd_index">
-            <td>
-              <div class="form-row">
-                <div class="col text-center">
-                  <label for="stu_range_from">Student Range</label>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="col">
-                  <input type="text" id="stu_range_from" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
-                </div>
-                <div class="col">
-                  <input type="text" class="form-control form-control-sm text-right" placeholder="To" v-model="pd_row.stu_range_to"/>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div class="form-row">
-                <div class="col text-center">
-                    <label for="percentage">Commission %</label>
-                    <div class="input-group">
-                      <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
-                      <div class="input-group-append ">
-                        <span class="input-group-text form-control form-control-sm">%</span>
+                <tr v-for="(pd_row, pd_index) in row.percentage_distributions" :key="pd_index">
+                  <td>
+                    <div class="form-row" v-if="pd_index == 0">
+                      <div class="col text-center">
+                        <label for="stu_range_from">Student Range</label>
                       </div>
                     </div>
-                </div>
-              </div>
+                    <div class="form-row">
+                      <div class="col">
+                        <input type="text" id="stu_range_from" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
+                      </div>
+                      <div class="col">
+                        <input type="text" class="form-control form-control-sm text-right" placeholder="To" v-model="pd_row.stu_range_to"/>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="form-row">
+                      <div class="col text-center">
+                          <label for="percentage"  v-if="pd_index == 0">Commission</label>
+                          <div class="input-group">
+                            <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
+                            <div class="input-group-append ">
+                              <span class="input-group-text form-control form-control-sm">%</span>
+                            </div>
+                          </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td width="50" class="text-center">
+                    <span v-if="!pd_index" class="badge badge-primary hand mt-1" v-on:click="add_ucomm_pd(row)">
+                      <i class="fa fa-plus" aria-hidden="true"></i>
+                    </span>
+                    <span v-if="pd_index" class="badge badge-light-danger hand" v-on:click="remove_ucomm_pd(row.percentage_distributions, pd_index)">
+                      <i class="fa fa-times" aria-hidden="true"></i>
+                    </span>
+                  </td>
+                </tr>
             </td>
-            <td width="50">
-              <span v-if="!pd_index" class="badge badge-primary hand d-block" v-on:click="add_ucomm_pd(row)">
-                <i class="fa fa-plus" aria-hidden="true"></i>
-              </span>
-              <span v-if="pd_index" class="badge badge-light-danger d-block hand" v-on:click="remove_ucomm_pd(row.percentage_distributions, pd_index)">
-                <i class="fa fa-times" aria-hidden="true"></i>
-              </span>
-            </td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table> -->
-    </div>
-  </div>
+            <td width="80px" class="text-center">
+                <span
+                  v-if="form.ucomm.territories.length == index + 1"
+                  class="badge badge-primary hand mr-50"
+                  v-on:click="add_ucomm_details(form.ucomm.territories)"
+                >
+                  <i class="fa fa-plus" aria-hidden="true"></i>
+                </span>
 
-  <div class="row mt-2">
-    <div class="col text-right">
-      <button class="btn btn-light btn-sm mr-25" v-on:click="reset_comm_form()">Reset</button>
-      <button class="btn btn-primary btn-sm" v-on:click="save_comm()" :disabled="flag.disable_submit">Save</button>
+                <span class="badge badge-light-danger hand" v-on:click="remove_tt(form.ucomm.territories, index)">
+                  <i class="fa fa-times" aria-hidden="true"></i>
+                </span>
+            </td>
+          </tr>
+        </table>
+        <!-- <table class="table table-bordered table-sm mb-0">
+          <thead>
+            <tr class="">
+              <td width="50%" class="align-middle"></td>
+              <td colspan="2" class="align-middle"></td>
+              <td class="text-center align-middle" width="50">
+                <span
+                  class="badge badge-primary hand d-block"
+                  v-on:click="add_ucomm_details(form.ucomm.territories)"
+                >
+                  <i class="fa fa-plus" aria-hidden="true"></i>
+                </span>
+              </td>
+            </tr>
+          </thead>
+          <tbody v-show="!form.ucomm.territories.length">
+            <tr>
+              <td colspan="4" class="bg-light-warning text-center">
+                <strong>Please add territories.</strong>              
+              </td>
+            </tr>
+          </tbody>
+          <tbody v-for="(row, index) in form.ucomm.territories" :key="index">
+            <tr v-if="index" style="height: 35px; border: 0px;">
+              <td colspan="4"></td>
+            </tr>
+            <tr>
+              <td colspan="3">
+                <label for="territory_ids">Territory</label>
+                <treeselect id="territory_ids" :options="treeselect_territories" placeholder="Select terriories" autocomplete="off" multiple v-model="row.territory_ids"/>
+              </td>
+              <td>
+                <span class="badge badge-light-danger d-block hand" v-on:click="remove_tt(form.ucomm.territories, index)">
+                  <i class="fa fa-times" aria-hidden="true"></i>
+                </span>
+              </td>
+            </tr>
+            <tr v-for="(pd_row, pd_index) in row.percentage_distributions" :key="pd_index">
+              <td>
+                <div class="form-row">
+                  <div class="col text-center">
+                    <label for="stu_range_from">Student Range</label>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="col">
+                    <input type="text" id="stu_range_from" class="form-control form-control-sm text-right" placeholder="From" v-model="pd_row.stu_range_from"/>
+                  </div>
+                  <div class="col">
+                    <input type="text" class="form-control form-control-sm text-right" placeholder="To" v-model="pd_row.stu_range_to"/>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="form-row">
+                  <div class="col text-center">
+                      <label for="percentage">Commission %</label>
+                      <div class="input-group">
+                        <input type="text" id="percentage" class="form-control form-control-sm text-right" placeholder="Percentage" v-model="pd_row.percentage"/>
+                        <div class="input-group-append ">
+                          <span class="input-group-text form-control form-control-sm">%</span>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+              </td>
+              <td width="50">
+                <span v-if="!pd_index" class="badge badge-primary hand d-block" v-on:click="add_ucomm_pd(row)">
+                  <i class="fa fa-plus" aria-hidden="true"></i>
+                </span>
+                <span v-if="pd_index" class="badge badge-light-danger d-block hand" v-on:click="remove_ucomm_pd(row.percentage_distributions, pd_index)">
+                  <i class="fa fa-times" aria-hidden="true"></i>
+                </span>
+              </td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table> -->
+      </div>
     </div>
-  </div>
+
+    <div class="row mt-2">
+      <div class="col text-right">
+        <button class="btn btn-light btn-sm mr-25" v-on:click="reset_comm_form()">Reset</button>
+        <button class="btn btn-primary btn-sm" v-on:click="save_comm()" :disabled="flag.disable_submit">Save</button>
+      </div>
+    </div>
+  </section>
 
 </sidebar-form>
 </template>
@@ -233,7 +264,8 @@ export default {
       info:{},
       flag:{
         comm_form: false,
-        disable_submit: false
+        disable_submit: false,
+        show_copy_section: false
       },
       form: {
 				comm: null,
@@ -242,13 +274,16 @@ export default {
           intake_from:'',
           intake_to:'',
           territories:[{
-                  territory_ids:null,
-                  percentage_distributions:[{
-                    stu_range_from:'',
-                    stu_range_to:'',
-                    percentage:''
-                  }]
-                }]
+            territory_ids:null,
+            percentage_distributions:[{
+              stu_range_from:'',
+              stu_range_to:'',
+              percentage:''
+            }]
+          }]
+        },
+        copy_ucomm:{
+          comm_config_id: null
         }
 			},
       configs: {
@@ -273,6 +308,9 @@ export default {
 				ref.reset_comm_form();
 			}else if(edit_comm_id){
         ref.get_comm_data_to_edit(edit_comm_id);
+        ref.flag.show_copy_section=false;
+      }else{
+        ref.flag.show_copy_section=true;
       }
 
 		},
@@ -374,6 +412,9 @@ export default {
 				row_pd,
 				index
 			);
+    },
+    create_from_scratch: function(){
+      this.flag.show_copy_section=false;
     }
   },
   computed: {
@@ -383,6 +424,18 @@ export default {
           return {
             id: row.id,
             label: row.name
+          }
+        });
+      } else {
+        return []
+      }
+    },
+    treeselect_prev_comm_configs: function(){
+      if (this.args.uni_comm_configs.length) {
+        return this.args.uni_comm_configs.map(row=>{
+          return {
+            id: row.id,
+            label: row.parsed_comm_configs.title
           }
         });
       } else {
