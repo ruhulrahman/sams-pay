@@ -1250,8 +1250,9 @@ class AjaxController extends Controller{
 			$visible_type=get_status($req->visible_type);
 
 			$qb=model('StudentListRequest')::with(
-				'agent_student_list', 'agent_student',
-				'request_type', 'added_by', 'attachments'
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
+				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			)->where([
 				'list_id'=>$req->list_id
 			]);

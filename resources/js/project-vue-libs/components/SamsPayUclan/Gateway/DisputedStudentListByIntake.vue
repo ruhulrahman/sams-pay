@@ -23,34 +23,28 @@
                 <section class="modern-horizontal-wizard">
                     <div class="bs-stepper wizard-modern modern-wizard-example">
                         <div class="bs-stepper-header">
-                            <div v-if="permission_check('international_office')" class="step" :class="{ active: isActive('one') }">
-                                <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
-                                    <span class="bs-stepper-box">1</span>
-                                    <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Dispute All Students</span>
-                                    </span>
+                            <div v-if="permission_check('international_office')" class="step ulan_custom_steper" :class="[isActive('one') ? activeClass : '', errorClass]">
+                                <button  @click="setActive('one')" class="step-trigger">
+                                    <span class="bs-stepper-box">Dispute All Students</span>
+                                    <!-- <span class="bs-stepper-label">
+                                        <span class="bs-stepper-title">Dispute All Students</span> 
+                                    </span> -->
                                 </button>
                             </div>
-                            <div v-if="permission_check('finance_office')" class="line">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
-                            <div v-if="permission_check('finance_office')" class="step" :class="{ active: isActive('two') }">
-                                <button  @click="setActive('two')" type="button" class="step-trigger" aria-selected="false">
-                                    <span class="bs-stepper-box">2</span>
-                                    <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Dispute Resolved Students</span> 
-                                    </span>
+                            <div v-if="permission_check('finance_office')" class="step ulan_custom_steper" :class="[isActive('two') ? activeClass : '', errorClass]">
+                                <button  @click="setActive('two')" type="button" class="step-trigger">
+                                    <span class="bs-stepper-box">Resolved Students</span>
+                                    <!-- <span class="bs-stepper-label">
+                                        <span class="bs-stepper-title">Resolved Students</span> 
+                                    </span> -->
                                 </button>
                             </div>
-                            <div v-if="permission_check('confirmed_list')" class="line">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
-                            <div v-if="permission_check('confirmed_list')" class="step" :class="{ active: isActive('three') }">
-                                <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
-                                    <span class="bs-stepper-box">3</span>
-                                    <span class="bs-stepper-label">
-                                        <span class="bs-stepper-title">Dispute Rejected Students</span> 
-                                    </span>
+                            <div v-if="permission_check('confirmed_list')" class="step ulan_custom_steper" :class="[isActive('three') ? activeClass : '', errorClass]">
+                                <button @click="setActive('three')" type="button" class="step-trigger">
+                                    <span class="bs-stepper-box">Rejected Students</span>
+                                    <!-- <span class="bs-stepper-label">
+                                        <span class="bs-stepper-title">Rejected Students</span> 
+                                    </span> -->
                                 </button>
                             </div>
                         </div>
@@ -109,6 +103,8 @@ export default{
     },
     data:()=>{
         return {
+            activeClass: 'border_bottom_5',
+            errorClass: 'text-danger',
             activeItem: 'one',
             intakeItem: {},
             studentListItem: {},
@@ -221,4 +217,36 @@ export default{
         font-size: 10px !important;
         font-weight: 700 !important;
     }
+    /* .ulan_custom_steper {
+        padding: 8px !important;
+    }
+    .ulan_custom_steper, .active {
+        border-bottom: 4px solid rgb(4, 126, 175) !important;
+    } */
+
+    .bs-stepper .bs-stepper-header .ulan_custom_steper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.35rem !important;
+        margin-right: 2px !important;
+    }
+    .border_bottom_5 {
+        border-bottom: 5px solid rgb(0, 128, 160);
+        color: #ff0000 !important;
+    }
+    .ulan_custom_steper .bs-stepper-box {
+        min-width: 38px !important;
+        min-height: 38px !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 8px !important;
+        font-weight: 800 !important;
+        background-color: rgb(108 108 108 / 12%) !important;
+        color: #606060 !important;
+    }
+    .border_bottom_5 > button > span.bs-stepper-box {
+        color: rgb(0, 128, 160) !important;
+    }
+    
 </style>

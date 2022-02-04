@@ -826,8 +826,9 @@ class AjaxController extends Controller
 		}elseif($name=="get_student_list_requests"){
 
 			$qb=model('StudentListRequest')::with(
-				'agent_student_list', 'agent_student',
-				'request_type', 'added_by', 'attachments'
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
+				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			)->where([
 				'list_id'=>$req->list_id
 			]);
@@ -1174,7 +1175,8 @@ class AjaxController extends Controller
 			$qb=model('StudentListRequest')::whereIn(
 				'list_id', $as_list_ids
 			)->with([
-				'agent_student_list', 'agent_student',
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
 				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			])->orderBy(
 	            'id', 'DESC'

@@ -52,6 +52,7 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Dispute Rejected Student List</h3>
+                        <span v-html="intakeItem.name"></span>
                     </div>
                     <div class="col-md-6 text-right">
                         <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
@@ -296,6 +297,7 @@ export default{
     metaInfo: {
         titleTemplate: '%s | Disputed All Student List By Intake'
     },
+    props: ['intakeItem'],
     components:{
         StudentListRequest,
         StudentRequirements,

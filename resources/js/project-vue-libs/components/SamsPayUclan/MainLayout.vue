@@ -458,6 +458,7 @@ export default{
                             'AddAgentMultipleStudent',
                             'AgentWiseStudentList',
                             'BulkVerficationUpload',
+                            'DisputedStudentListByIntake',
                         ],
                         children:[
                             {
