@@ -8796,35 +8796,6 @@ class AjaxController extends Controller{
 
 			return res_msg("{$uni_user->name} assigned as account manager on {$agent->name} agent.");
 
-		}elseif($name=="save_uclan_commission"){
-
-			/* info($req->all());
-			return res_msg('Working...', 403); */
-
-			try{
-
-				$process_comm=new \App\Helpers\ProcessUclanCommission($auth_uni);
-
-				if($req->id){
-					$process_comm->setId($req->id);
-					$msg="Selected commission configuration updated successfully.";
-				}else{
-					$msg="New commission configuration added successfully.";
-				}
-
-				$process_comm->setCommConfigs($req);
-
-				if($process_comm->saveUniComm($auth_user)){
-					return res_msg($msg);
-				}else{
-					return res_msg('Request submission failed please try again later.', 403);
-				}
-				
-			}catch(\Exception $ex){
-				info($ex->getLine());
-				return res_msg($ex->getMessage(), 403);
-			}
-
 		} else if ($name == "delete_agent_company") {
 			model('AgentCompany')::find($req->id)->delete();
 

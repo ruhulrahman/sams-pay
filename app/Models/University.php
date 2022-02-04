@@ -54,4 +54,8 @@ class University extends Model
       return $this->hasOne(EmailDriverConfig::class, 'uni_id');
     }
 
+    public function commission_configs(){
+      return $this->hasMany(UniCommissionConfig::class, 'uni_id');
+    }
+
 }
