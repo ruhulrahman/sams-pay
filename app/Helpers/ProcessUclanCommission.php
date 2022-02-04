@@ -194,9 +194,15 @@ class ProcessUclanCommission{
 
     if(empty($req->intake_from) || empty($req->intake_to)){
       throw new Exception("Please insert intake duration from and to date.");
-    }{
+    }else{
+
+      $this->check_intake_duration_overlapping(
+        $req->intake_from, $req->intake_to
+      );
+
       $this->cfg_map['intake_from']=$req->intake_from;
       $this->cfg_map['intake_to']=$req->intake_to;
+
     }
 
     if(empty($req->territories)){
@@ -275,6 +281,42 @@ class ProcessUclanCommission{
       }
 
       array_push($this->cfg_map['territories'], $temp);
+
+    }
+
+  }
+
+  protected function check_intake_duration_overlapping($intake_from, $intake_to){
+
+    $prev_comm_configs=$this->uni->commission_configs()->get();
+
+    $intake_from=Carbon::parse($intake_from);
+    $intake_to=Carbon::parse($intake_to);
+
+    foreach($prev_comm_configs as $prev_comm_config){
+
+      $prev_parsed_config=$prev_comm_config->parsed_comm_configs;
+
+      $prev_intake_from=Carbon::parse($prev_parsed_config->intake_from);
+      $prev_intake_to=Carbon::parse($prev_parsed_config->intake_to);
+
+      if($this->id && $this->id==$prev_comm_config->id){
+        continue;
+      }else{
+
+        if($intake_from->gte($prev_intake_from) && $intake_from->lte($prev_intake_to)){
+          throw new Exception("Intake duration overlapping with '{$prev_parsed_config->title}' commission configuration.");
+        }
+
+        if($intake_to->gte($prev_intake_from) && $intake_to->lte($prev_intake_to)){
+          throw new Exception("Intake duration overlapping with '{$prev_parsed_config->title}' commission configuration.");
+        }
+
+        if($intake_from->lte($prev_intake_from) && $intake_to->gte($prev_intake_to)){
+          throw new Exception("Intake duration overlapping with '{$prev_parsed_config->title}' commission configuration.");
+        }
+
+      }
 
     }
 

@@ -275,7 +275,7 @@
                                     <i :class="'fa fa-plus-circle ml-25 text-' + status_color(item)" v-else @click="open_agent_remarks_modal(item)" v-tooltip="'Add Remarks'"></i>
                                 </td>
                                 <td class="px-1 text-right">
-                                    <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending' && permission_check('agent_send_mail')">
+                                    <div class="position-relative d-inline-block" v-if="show_invitation_email(item)">
                                         <i class="fa fa-envelope-o custom-class text-secondary" v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'"></i>
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
@@ -1507,6 +1507,13 @@ export default{
             }finally{
                  ref.wait_me('.assign_account_manager', 'hide');
             }
+        },
+        show_invitation_email: function(row){
+
+            if(row.uni_status.code=='uni_agent_status_pending' && this.permission_check('agent_send_mail') && row.email){
+                return true;
+            }else return false;
+             
         }
     },
     computed: {

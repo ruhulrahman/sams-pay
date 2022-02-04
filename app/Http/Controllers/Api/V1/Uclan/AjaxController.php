@@ -1515,6 +1515,10 @@ class AjaxController extends Controller{
 
 			foreach($qb->cursor() as $key=>$row){
 
+				if(empty($row->email)){
+					continue;
+				}
+
 				$signup_token=(string) \Str::uuid();
 
 				array_push($data_array, [
@@ -3013,6 +3017,35 @@ class AjaxController extends Controller{
 			}
 
 			// return res_msg($agentStudentCountTotalByList.' Students from this list successfully submitted to the Finance Office.');
+
+		}elseif($name=="save_commission_config"){
+
+			/* info($req->all());
+			return res_msg('Working...', 403); */
+
+			try{
+
+				$process_comm=new \App\Helpers\ProcessUclanCommission($auth_uni);
+
+				if($req->id){
+					$process_comm->setId($req->id);
+					$msg="Selected commission configuration updated successfully.";
+				}else{
+					$msg="New commission configuration added successfully.";
+				}
+
+				$process_comm->setCommConfigs($req);
+
+				if($process_comm->saveUniComm($auth_user)){
+					return res_msg($msg);
+				}else{
+					return res_msg('Request submission failed please try again later.', 403);
+				}
+				
+			}catch(\Exception $ex){
+				info($ex->getLine());
+				return res_msg($ex->getMessage(), 403);
+			}
 
 		}
 

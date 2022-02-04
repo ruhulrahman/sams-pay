@@ -20,18 +20,18 @@
         </button>
       </div>
       <div class="col">
-        <button class="btn btn-sm btn-outline-warning btn-block">
+        <button class="btn btn-sm btn-outline-warning btn-block" v-on:click="form.copy_ucomm.copy_from_prev=!form.copy_ucomm.copy_from_prev">
           Copy From Previous Configuration
         </button>
       </div>
     </div>
-    <div class="form-row mt-1">
+    <div class="form-row mt-1" v-if="form.copy_ucomm.copy_from_prev">
       <div class="col-md-10">
         <label for="">Select Previous Configuration</label>
         <treeselect :options="treeselect_prev_comm_configs" placeholder="Select Previous Configuration" autocomplete="off" v-model="form.copy_ucomm.comm_config_id"/>
       </div>
       <div class="col">
-        <button class="btn btn-primary btn-block mt-2">
+        <button class="btn btn-primary btn-block mt-2" v-on:click="copy_prev_uni_config()">
           <i class="fa fa-clone" aria-hidden="true"></i>
           Copy
         </button>
@@ -283,6 +283,7 @@ export default {
           }]
         },
         copy_ucomm:{
+          copy_from_prev: false,
           comm_config_id: null
         }
 			},
@@ -306,6 +307,7 @@ export default {
 
 			if(!ref.flag.comm_form){
 				ref.reset_comm_form();
+        ref.reset_copy_config_form();
 			}else if(edit_comm_id){
         ref.get_comm_data_to_edit(edit_comm_id);
         ref.flag.show_copy_section=false;
@@ -336,7 +338,7 @@ export default {
 
       var ref=this;
       var jq=ref.jq();
-      var url=ref.url('api/v1/university/ajax/save_uclan_commission');
+      var url=ref.url('api/v1/uclan/ajax/save_commission_config');
 
       try {
         ref.flag.disable_submit=true;
@@ -415,6 +417,34 @@ export default {
     },
     create_from_scratch: function(){
       this.flag.show_copy_section=false;
+    },
+    copy_prev_uni_config: async function(){
+
+      var ref=this;
+
+      if(!ref.form.copy_ucomm.comm_config_id){
+        ref.alert('Please select previous commission configuration.', 'error');
+        return;
+      }
+
+      await ref.get_comm_data_to_edit(
+        ref.form.copy_ucomm.comm_config_id
+      );
+
+      this.flag.show_copy_section=false;
+      ref.reset_copy_config_form();
+
+      ref.form.ucomm.id='';
+      ref.form.ucomm.intake_from='';
+      ref.form.ucomm.intake_to='';
+
+
+    },
+    reset_copy_config_form: function(){
+
+      this.form.copy_ucomm.copy_from_prev=false;
+      this.form.copy_ucomm.comm_config_id=null;
+
     }
   },
   computed: {
