@@ -3047,6 +3047,105 @@ class AjaxController extends Controller{
 				return res_msg($ex->getMessage(), 403);
 			}
 
+		} elseif($name=="save_student_list_req_comment"){
+
+			$v=Validator::make($req->all(), [
+				'list_request_id'=>'required',
+				'comment' => 'required',
+				//'attachment'=>'nullable|file',
+				'attachments'=>'nullable|array',
+				'attachments.*.file'=>'required|file|max:5000|mimes:png,jpg,pdf,xlsx,xls,doc,docx,csv,txt'
+			], [
+				//'visible_type.required' => 'Please select user type.',
+				'attachments.*.file.required'=>'Add vaild file format for attachments',
+				'attachments.*.file.file'=>'Add vaild file format for attachments',
+				'attachments.*.file.max'=>'Each attached file size can\'t exceed 5MB.',
+				'attachments.*.file.mimes'=>'Please upload permitted file type only'
+			]);
+
+			if($v->fails()){
+				$errors = $v->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$as_list_req=model('StudentListRequest')::find($req->list_request_id);
+
+			/* if($req->attachment){
+				$aws_media=upload_aws_media($req->attachment);
+			}else{
+				$aws_media=NULL;
+			} */
+
+			$comment=model('StudentListRequestComment')::create([
+				'list_request_id'=>$req->list_request_id,
+				'comment'=>$req->comment,
+				//'attachment_id'=>cn($aws_media, 'id', NULL),
+				'creator_id'=>$auth_user->id
+			]);
+
+			$attachments=$req->attachments;
+
+			if($attachments){
+
+				foreach($attachments as $row){
+
+					upload_aws_media($row['file'], [
+						'model'=>get_class($comment),
+						'model_id'=>$comment->id,
+						'note'=>empty($row['remarks'])?NULL:$row['remarks']
+					]);
+	
+				}
+
+			}
+
+			$agent_users=model('User')::where([
+				'active'=>1,
+				'institute_id'=>cn($as_list_req, 'agent_student_list.agent_company_id', NULL),
+				'user_type'=>'agent'
+			])->get();
+
+			$url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+
+			\Notification::send(
+				$agent_users,
+				new \App\Notifications\StudentListReqComment($comment, $url)
+			);
+
+			
+			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($as_list_req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->comment' Communication message replied",
+				'user' => $auth_user,
+			]);
+
+			return res_msg('Communications reply submitted successfully!.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
