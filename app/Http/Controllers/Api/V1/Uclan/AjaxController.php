@@ -2952,6 +2952,7 @@ class AjaxController extends Controller{
 			$AgentStudentList = model('AgentStudentList')::with('without_commission_overwrite_students', 'agent_company')->find($req->list_id);
 			$AgentStudentList->io_status = $io_status_completed->id;
 			$AgentStudentList->io_accepted_at = $carbon::now();
+			$AgentStudentList->io_review = 0;
 			$AgentStudentList->save();
 
 			$agentStudentCountTotalByList = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();

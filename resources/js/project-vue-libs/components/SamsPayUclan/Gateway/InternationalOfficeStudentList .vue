@@ -705,7 +705,7 @@ export default{
     },
     methods:{
         checkHaveFinanceOfficeStudent: function (agentStudentListData) {
-            if (agentStudentListData && agentStudentListData.length) {
+            if (this.agentListInfo.io_review == 1 && agentStudentListData && agentStudentListData.length) {
                 const findStudent = agentStudentListData.find(student => student.finance_office_status != null)
                 if (findStudent) {
                     return true

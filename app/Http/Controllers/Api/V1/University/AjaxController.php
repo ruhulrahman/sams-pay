@@ -7334,6 +7334,7 @@ class AjaxController extends Controller{
 
 				$agentStudentList = model('AgentStudentList')::find($item['list_id']);
 				$agentStudentList->io_status = NULL;
+				$agentStudentList->io_review = 1;
 				$agentStudentList->save();
 
 			}
