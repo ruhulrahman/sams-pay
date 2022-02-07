@@ -562,7 +562,7 @@ export default{
                 if(this.permission_check('dispute_list')) {
                     if (item.agent_student) {
                         
-                        let routeData = this.$router.resolve({ name: 'DisputedStudentList', query: { 
+                        let routeData = this.$router.resolve({ name: 'DisputedStudentListByIntake', query: { 
                             uni_ref_no: item.agent_student.uni_ref_no,
                             list_id: this.hash_id(item.agent_student.list_id),
                             intake_id: this.hash_id(item.agent_student.intake_id),
@@ -571,7 +571,7 @@ export default{
                         window.open(routeData.href, '_blank');
                     } else {
                         
-                        let routeData = this.$router.resolve({ name: 'DisputedStudentList', query: { 
+                        let routeData = this.$router.resolve({ name: 'DisputedStudentListByIntake', query: { 
                             list_id: this.hash_id(item.agent_student_list.id),
                             intake_id: this.hash_id(item.agent_student_list.intake_id),
                         }})
