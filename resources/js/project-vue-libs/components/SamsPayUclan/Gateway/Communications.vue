@@ -226,13 +226,13 @@
                     <div class="row mb-75">
                         <div class="col-md-12">
                             <div class="d-flex justify-content-left align-items-center" v-if="info.active_list_req.agent_student_list">
-                                <div class="avatar-wrapper" v-if="info.active_list_req.agent_student_list.agent_company.country">
+                                <div class="avatar-wrapper" v-if="info.active_list_req.agent_student_list.agent_company">
                                     <div class="avatar  mr-1" v-tooltip="info.active_list_req.agent_student_list.agent_company.country ? 'Agent Country: ' + info.active_list_req.agent_student_list.agent_company.country.name : ''">
                                         <img :src="info.active_list_req.agent_student_list.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-column">
-                                    <small v-tooltip="'Agent Company Name'" class="font-weight-bolder font-size-16" v-html="info.active_list_req.agent_student_list.agent_company.name"></small>
+                                <div class="d-flex flex-column" v-if="cn(info, 'active_list_req.agent_student_list.agent_company')">
+                                    <small v-tooltip="'Agent Company Name'" class="font-weight-bolder font-size-16" v-html="cn(info, 'active_list_req.agent_student_list.agent_company.name', 'Company Name')"></small>
                                     <div>
                                         <small v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer font-size-12" @click="gotoAgentProfilePage(info.active_list_req.agent_student_list.agent_company)" v-html="info.active_list_req.agent_student_list.agent_company.agent_code"></small>
                                     </div>

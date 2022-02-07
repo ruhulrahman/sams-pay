@@ -860,7 +860,8 @@ class AjaxController extends Controller{
 			$studentListRequest=model('StudentListRequest')::where([
 				'id'=> $req->id
 			])->with([
-				'agent_student_list', 'agent_student',
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
 				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			])->first();
 
