@@ -251,6 +251,7 @@
                             <th class="px-1" width="7%">Student</th> 
                             <!-- <th>V.Status</th>  -->
                             <th class="px-1" width="7%">IO.Status</th>
+                            <th class="px-1" width="7%" v-if="checkHaveFinanceOfficeStudent(agentStudentListData)">FO.Status</th>
                             <!-- <th>
                                 <div class="custom-control custom-checkbox">
                                     <input class="custom-control-input" type="checkbox" id="check-all-bulk-student" v-model="form.student_approval_status.checked_all" v-on:change="check_all_student_approval_status(true)">
@@ -262,7 +263,7 @@
                             <!-- <th class="px-1" width="1%"></th> -->
                         </tr>
                     </thead>
-                    <tbody v-if="agentStudentListData &&agentStudentListData.length > 0">
+                    <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <template v-for="(item, index) in agentStudentListData">
                             <!-- <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''"> -->
                             <tr :key="index" :class="checkNotInTerritory(item)">
@@ -375,6 +376,17 @@
                                         <div v-if="item.io_status_remarks">
                                             <i :class="'fa fa-info-circle ml-50 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
                                             <i :class="'fa fa-info-circle ml-50 text-' + io_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-1" v-if="checkHaveFinanceOfficeStudent(agentStudentListData)">
+                                    <div class="d-flex">
+                                        <div v-if="item.finance_office_status_data">
+                                            <small class="badge badge-pill font-size-11" :class="'badge-light-' + item.finance_office_status_data.parsed_data.color" v-html="item.finance_office_status_data.name"></small>
+                                        </div>
+                                        <div v-if="item.fo_status_remarks">
+                                            <i :class="'fa fa-info-circle ml-50 text-' + io_status_color(item)" v-if="item.fo_status_remarks.remarks" v-tooltip="item.fo_status_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + io_status_color(item)" v-if="item.fo_status_remarks.remarks_date" v-tooltip="item.fo_status_remarks.remarks_date"></i>
                                         </div>
                                     </div>
                                 </td>
@@ -692,6 +704,18 @@ export default{
         };
     },
     methods:{
+        checkHaveFinanceOfficeStudent: function (agentStudentListData) {
+            if (agentStudentListData && agentStudentListData.length) {
+                const findStudent = agentStudentListData.find(student => student.finance_office_status != null)
+                if (findStudent) {
+                    return true
+                } else {
+                    return false
+                }
+            } else {
+                return false
+            }
+        },
         gotoAgentProfilePage: function (item) {
             if(this.permission_check('agent_profile')) {
                 // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })

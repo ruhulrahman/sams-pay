@@ -87,7 +87,24 @@ class ProcessUclanCommission{
 
   }
 
-  protected function processCommission(){
+  public function getPreIoStatusCommission(){
+
+    $this->resetReturnResult();
+
+    $this->uni_comm_config=UniCommissionConfig::where([
+      'uni_id'=>$this->uni->id,
+      'active'=>1
+    ])->first();
+
+    if(!empty($this->uni_comm_config)){
+      $this->processCommission(FALSE);      
+    }
+
+    return $this->getReturnResult();
+
+  }
+
+  protected function processCommission($check_io_status = TRUE){
 
     $comm_configs=$this->uni_comm_config->parsed_comm_configs;
     $territory_id=$this->agent->territory_id;
@@ -103,11 +120,15 @@ class ProcessUclanCommission{
       Carbon::parse($comm_configs->intake_to)->toDateString()
     ])->pluck('id');
 
-    $io_status = get_status('student_io_status_completed');
+    if ($check_io_status) {
+      $io_status = get_status('student_io_status_completed');
+    } else {
+      $io_status = NULL;
+    }
 
     $submitted_students=DB::table('agent_students')->where([
       'agent_company_id'=>$this->agent->id,
-      'io_status' => $io_status->id
+      'io_status' => empty($io_status) ? NULL : $io_status->id
       // 'submission_status_id'=> 15
     ])->whereNotNull('list_id')->whereIn(
       'intake_id', $intake_ids

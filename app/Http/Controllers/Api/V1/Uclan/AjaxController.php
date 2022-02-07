@@ -2427,7 +2427,6 @@ class AjaxController extends Controller{
 		}elseif($name=="mulitiple_uni_agent_student_store"){
 
 			//info($req->all());
-
 			$validator = Validator::make($req->all(), [
 				'agent_students'=> 'required|array',
 				'agent_students.*.agent_banner_code' => 'required',
@@ -2475,6 +2474,8 @@ class AjaxController extends Controller{
 			])->get();
 
 			$act_logs=[];
+
+			$as_list_ids = [];
 
 			foreach($req->agent_students as $item){
 
@@ -2524,6 +2525,8 @@ class AjaxController extends Controller{
 					);
 
 				}
+
+				array_push($as_list_ids, $AgentStudentList->id);
 
 				if ($AgentStudentList->submitted_at == NULL) {
 					$agentStudent = model('AgentStudent')::where('list_id', $AgentStudentList->id);
@@ -2604,6 +2607,30 @@ class AjaxController extends Controller{
 			}
 
 			model('ActivityLog')::insert($act_logs);
+
+			$as_lists = model('AgentStudentList')::with('agent_students', 'agent_company')->whereIn('id', $as_list_ids)->get();
+
+			foreach($as_lists as $as_list) {
+				foreach($as_list->agent_students as $student) {
+					
+					$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+						$auth_uni, $as_list->agent_company
+					);
+
+					$ulcan_commission=$uclan_comm->getPreIoStatusCommission();
+					if ($ulcan_commission->percentage > 0) {
+						$commission = ($student->tuition_fee * ($ulcan_commission->percentage / 100));
+					} else {
+						$commission = 0;
+					}
+
+					$student->update([
+						'commissionable_tuition_fee' => $student->tuition_fee,
+						'commission_percentage' => $ulcan_commission->percentage,
+						'commission' => $commission,
+					]);
+				}
+			}
 
 			return res_msg('Student Lists Successfully Uploaded!');
 
@@ -2925,7 +2952,7 @@ class AjaxController extends Controller{
 			$fo_status_completed = get_status('student_fo_status_completed');
 			$cl_status_confirmed = get_status('cl_status_confirmed');
 
-			$AgentStudentList = model('AgentStudentList')::find($req->list_id);
+			$AgentStudentList = model('AgentStudentList')::with('without_commission_overwrite_students', 'agent_company')->find($req->list_id);
 			$AgentStudentList->io_status = $io_status_completed->id;
 			$AgentStudentList->io_accepted_at = $carbon::now();
 			$AgentStudentList->save();
@@ -2937,6 +2964,27 @@ class AjaxController extends Controller{
 				'list_id' => $AgentStudentList->id,
 				'io_status' => $student_io_status_tagged_for_future->id,
 			])->count();
+
+			// Set Student percentage with commission
+			foreach($AgentStudentList->without_commission_overwrite_students as $student) {
+				
+				$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+					$auth_uni, $AgentStudentList->agent_company
+				);
+
+				$ulcan_commission=$uclan_comm->getCommission();
+				if ($ulcan_commission->percentage > 0) {
+					$commission = ($student->tuition_fee * ($ulcan_commission->percentage / 100));
+				} else {
+					$commission = 0;
+				}
+
+				$student->update([
+					'commissionable_tuition_fee' => $student->tuition_fee,
+					'commission_percentage' => $ulcan_commission->percentage,
+					'commission' => $commission,
+				]);
+			}
 
 			if ($agentStudentCountTotalByList == $agentStudentCountTotalByTaggedForFuture) {
 				$AgentStudentList->fo_status = $fo_status_completed->id;
@@ -3146,6 +3194,51 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Communications reply submitted successfully!.');
+
+		} else if($name=="agent_student_submit_to_confirm_list"){
+
+			$fo_status_completed = get_status('student_fo_status_completed');
+
+			$as_list = model('AgentStudentList')::with('without_commission_overwrite_students', 'agent_company')->find($req->list_id);
+			$as_list->fo_status = $fo_status_completed->id;
+			$as_list->fo_accepted_at = $carbon::now();
+			$as_list->save();
+
+			// Set Student percentage with commission
+			foreach($as_list->without_commission_overwrite_students as $student) {
+	
+				$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+					$auth_uni, $as_list->agent_company
+				);
+
+				$ulcan_commission=$uclan_comm->getCommission();
+				if ($ulcan_commission->percentage > 0) {
+					$commission = ($student->tuition_fee * ($ulcan_commission->percentage / 100));
+				} else {
+					$commission = 0;
+				}
+
+				$student->update([
+					'commissionable_tuition_fee' => $student->tuition_fee,
+					'commission_percentage' => $ulcan_commission->percentage,
+					'commission' => $commission,
+				]);
+			}
+
+			$agentStudentCount = model('AgentStudent')::where([
+				'list_id'=>$as_list->id,
+				'finance_office_status'=>$fo_status_completed->id
+			])->count();
+			
+			act_log([
+				'code'=>'agent_student_list',
+				'model'=> $as_list,
+				'action'=>'Update',
+				'subject'=> 'List send from Finance Office to Confirmed List',
+				'user'=>$auth_user,
+			]);
+
+			return res_msg($agentStudentCount.' Students from this list successfully submitted to the Confirm List.');
 
 		}
 

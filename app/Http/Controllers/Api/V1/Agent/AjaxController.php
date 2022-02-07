@@ -2310,6 +2310,30 @@ class AjaxController extends Controller
 					'list_id'=>$as_list->id
 				]);
 
+				// Set Student percentage with commission
+				$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $agent_company->id)->first();
+				$as_list = model('AgentStudentList')::with('agent_students', 'agent_company')->where('id', $as_list->id)->first();
+
+				foreach($as_list->agent_students as $student) {
+					
+					$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+						$uniAgentCompany->university, $as_list->agent_company
+					);
+
+					$ulcan_commission=$uclan_comm->getPreIoStatusCommission();
+					if ($ulcan_commission->percentage > 0) {
+						$commission = ($student->tuition_fee * ($ulcan_commission->percentage / 100));
+					} else {
+						$commission = 0;
+					}
+
+					$student->update([
+						'commissionable_tuition_fee' => $student->tuition_fee,
+						'commission_percentage' => $ulcan_commission->percentage,
+						'commission' => $commission,
+					]);
+				}
+
 				DB::commit();
 				// all good
 			}catch(\Exception $ex){
@@ -2629,11 +2653,13 @@ class AjaxController extends Controller
 			
 
 		} else if ($name == "delete_from_intake_agent_student") {
+			$as_submission_pending = get_status('as_submission_pending');
 			
 			$AgentStudent = model('AgentStudent')::find($req->id);
 			$AgentStudent->update([
 				'added_to_intake_at' => NULL,
-				'intake_id'=>NULL
+				'intake_id'=>NULL,
+				'submission_status_id'=> $as_submission_pending->id,
 			]);
 
 			return res_msg('Student deleted from intake successfully!');

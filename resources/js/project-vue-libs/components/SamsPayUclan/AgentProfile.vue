@@ -1206,6 +1206,7 @@ export default {
           params
         );
         this.intakeStudnetList = res.data.list;
+        console.log('res.data=', res.data)
 
         this.$refs.intake_wise_students_appex_chart.updateSeries([
           {

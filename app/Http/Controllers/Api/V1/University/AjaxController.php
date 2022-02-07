@@ -1344,6 +1344,7 @@ class AjaxController extends Controller{
 				'student_remarks',
 				'io_status_remarks',
 				'fo_status_remarks',
+				'finance_office_status_data',
 				'payment_remarks',
 				)->where([
 					'agent_company_id' => $list_code_info->agent_company_id,
@@ -1501,6 +1502,7 @@ class AjaxController extends Controller{
 					$student['student_remarks'] = $row->student_remarks;
 					$student['io_status_remarks'] = $row->io_status_remarks;
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
+					$student['finance_office_status_data'] = $row->finance_office_status_data;
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status']=$row->dispute_status;
@@ -2233,7 +2235,9 @@ class AjaxController extends Controller{
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
 				'io_status' => $io_status_completed->id
-			])->where('finance_office_status', $fo_status_completed->id)
+			])
+			// ->whereNotNull('finance_office_status')
+			->where('finance_office_status', $fo_status_completed->id)
 			->count();
 
 			if ($fo_status > 0 &&  ($fo_status == $fo_status_completed_data)) {
@@ -6595,7 +6599,6 @@ class AjaxController extends Controller{
 
 			$status = model('Status')::where('code', 'as_submission_submitted')->first();
 
-
 			foreach ($req->agent_students as $item) {
 
 				$intake_month=\Carbon\Carbon::createFromFormat(
@@ -7084,6 +7087,10 @@ class AjaxController extends Controller{
 			}
 			
 			$AgentStudent = model('AgentStudent')::find($req->id);
+			$commission_overwrite = $AgentStudent->commission_overwrite;
+			$commission_percentage_old = $AgentStudent->commission_percentage;
+			$commission_percentage_new = $req->commission_percentage;
+
 			$AgentStudent->update([
 				// 'uni_id' => $auth_user->institute_id,
 				'first_name' => $req->first_name,
@@ -7100,6 +7107,12 @@ class AjaxController extends Controller{
 				'domicile' => $req->domicile == 'true' ? 1 : 0,
 				'updated_at' => $carbon->now()
 			]);
+
+			
+			if ($commission_overwrite == 0 && $commission_percentage_old != $commission_percentage_new) {
+				$AgentStudent->commission_overwrite = 1;
+				$AgentStudent->save();
+			}
 
 			return res_msg('Data updated successfully!');
 
