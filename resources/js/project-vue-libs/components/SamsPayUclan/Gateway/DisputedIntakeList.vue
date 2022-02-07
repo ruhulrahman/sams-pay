@@ -37,6 +37,9 @@
                   <th>Intake Name</th>
                   <th class="text-center">Agent</th>
                   <th class="text-center">Student</th>
+                  <th class="text-center">Total Case</th>
+                  <th class="text-center">Case Solved</th>
+                  <th class="text-center">Case Unsolved</th>
                 </tr>
               </thead>
               <tbody v-if="listData && listData.length > 0">
@@ -99,6 +102,15 @@
                                         </div> -->
                     </div>
                     <span v-else>-</span>
+                  </td>
+                  <td class="text-center">
+                    <span class="font-weight-bolder" v-html="item.total_case"></span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge badge-light-success font-weight-bolder" v-html="item.case_solved"></span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge badge-light-danger font-weight-bolder" v-html="item.case_unsolved"></span>
                   </td>
                 </tr>
               </tbody>

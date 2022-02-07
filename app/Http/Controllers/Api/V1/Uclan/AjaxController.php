@@ -894,6 +894,7 @@ class AjaxController extends Controller{
 			$as_submitted_status = get_status('as_submission_submitted');
 
 			$as_duplicate_entries = model('AsDuplicateEntry')::where('uni_id', $auth_uni->id)->get();
+			
 
 			$source_as_ids = $as_duplicate_entries->pluck('source_as_id')->unique();
 			$source_as_ids = $source_as_ids->merge($as_duplicate_entries->pluck('duplicate_as_id')->unique());
@@ -925,6 +926,21 @@ class AjaxController extends Controller{
 					])->whereIn('id', $source_as_ids)->pluck('agent_company_id');
 					
 					$row->related_agents = model('AgentCompany')::whereIn('id', $agent_company_ids)->count();
+
+					
+					$row->case_solved = model('AsDuplicateEntry')::where([
+						'uni_id' => $auth_uni->id,
+						'intake_id' => $row->id
+					])->whereNotNull('resolved_as_id')->count();
+
+					$row->case_unsolved = model('AsDuplicateEntry')::where([
+						'uni_id' => $auth_uni->id,
+						'intake_id' => $row->id
+					])->whereNull('resolved_as_id')->count();
+					$row->total_case = model('AsDuplicateEntry')::where([
+						'uni_id' => $auth_uni->id,
+						'intake_id' => $row->id
+					])->count();
 					
 			}
 			// $studentData = $studentList->paginate($default_per_page);
