@@ -808,7 +808,6 @@ export default{
             if(!this.permission_check('student_edit')) {
                 return;
             }
-            console.log('item', item)
             // if (!this.disabled) {
                 // console.log(item);
                 this.editItem = JSON.parse(JSON.stringify(item))
@@ -1089,7 +1088,6 @@ export default{
                     item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                     return Object.assign({}, item)
                 });
-                console.log('this.agentStudentListData', this.agentStudentListData)
                 if (res.total) {
                     this.totalAgentStudent = res.total
                 }
@@ -1493,7 +1491,6 @@ export default{
         ioStatusUpdateConfirm: async function(item, dropdown, swal_input){
             var ref=this;
             var jq=ref.jq();
-            console.log('item', item)
 
             try {
                 const params = Object.assign({}, item, { swal_input: swal_input, io_status: dropdown.id, code: dropdown.code})
@@ -1685,7 +1682,6 @@ export default{
         },
         getComAmount: function (item) {
             if (item.uni_comm_percentage) {
-                console.log('item.uni_comm_percentage', item.uni_comm_percentage)
                 if(item.commission) {
                     return this.float2(item.commission)
                 } else {

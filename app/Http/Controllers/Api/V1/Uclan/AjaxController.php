@@ -1339,7 +1339,6 @@ class AjaxController extends Controller{
 				->pluck('source_as_id');
 
 				$studentIds = $duplicate_as_id->merge($source_as_id);
-				info($studentIds);
 				
 				$agentStudents = (clone $query)->whereIn('id', $studentIds)->get();
 				
@@ -2744,8 +2743,6 @@ class AjaxController extends Controller{
 			if(empty($stu_req)){
 				return res_msg('Invalid student requirement information.', 403);
 			} 
-
-			info($req->all());
 
 			if($req->completed==1){
 

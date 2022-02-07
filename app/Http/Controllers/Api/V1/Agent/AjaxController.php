@@ -1786,7 +1786,6 @@ class AjaxController extends Controller
 			$imported_list = $agent_student_import->getImportedRows();
 
 			foreach ($imported_list as $item) {
-				info($item['intake_id']);
 				
 				if (!$item['intake_id']) {
 					$item['match'] = 0;

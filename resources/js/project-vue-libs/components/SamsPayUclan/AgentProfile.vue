@@ -1113,7 +1113,6 @@ export default {
         }
     },
     open_agent_activity_log: async function (item) {
-      console.log('item', item)
         var ref=this;
         var jq=ref.jq();
         this.agentActivitylog = []
@@ -1206,7 +1205,6 @@ export default {
           params
         );
         this.intakeStudnetList = res.data.list;
-        console.log('res.data=', res.data)
 
         this.$refs.intake_wise_students_appex_chart.updateSeries([
           {
@@ -1275,7 +1273,7 @@ export default {
           item
         );
         ref.alert(res.msg);
-        console.log("res.data.bank_item_data", res.data.bank_item_data);
+        // console.log("res.data.bank_item_data", res.data.bank_item_data);
         this.getAgentItemDataById(this.agent_id);
         // this.agentCompany.banks.map(bankItem => {
         //     if (bankItem.id == item.id) {
@@ -1375,13 +1373,12 @@ export default {
         agent_id: agent_id,
       };
 
-      console.log();
 
       try {
         var res = await jq.get(url, qstr);
         ref.comm_structure = res.data.comm_structure;
       } catch (err) {
-        console.log(err);
+        // console.log(err);
       }
     },
     getUsersList: async function () {

@@ -1510,8 +1510,6 @@ class AjaxController extends Controller{
 					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
 					$student['uni_comm_percentage'] = $agent_commissoin->percentage;
 
-					info($recruitment_country_ids);
-
 					if ($agent_company->recruitment_market_type && in_array($agent_company->recruitment_market_type, [1,2]) && !$agent_company->domicile) {
 						if ($recruitment_country_ids->contains($row->country_id)) {
 							$student['recruitment_market_type'] = false;
@@ -7442,7 +7440,6 @@ class AjaxController extends Controller{
 			]);
 
 			foreach($req->group_students as $item) {
-				info($item['id']);
 				model('StatusRemarks')::updateOrCreate([
 					'agent_student_id' => $item['id'],
 					'remarks_type' => 'agent',
@@ -7790,7 +7787,6 @@ class AjaxController extends Controller{
 
 		}elseif($name=="save_uni_commission"){
 
-			info($req->all());
 			return res_msg('Working....', 403);
 
 			$comm_configs=[

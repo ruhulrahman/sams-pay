@@ -557,7 +557,7 @@ export default{
             }
         },
         gotoAgentWiseStudentListPage: function (item) {
-            console.log('request_type', item.request_type)
+            // console.log('request_type', item.request_type)
             if (item.request_type.code == "as_list_req_dispute") {
                 if(this.permission_check('dispute_list')) {
                     if (item.agent_student) {
@@ -627,7 +627,6 @@ export default{
                 var res=await jq.get(url, qstr);
                 ref.list.as_list_requests=res;
                 this.listData = res
-                console.log('listData 1', res)
                 ref.pagination.currentPage=res.current_page;
                 ref.pagination.perPage=res.per_page;
                 ref.pagination.totalRows=res.total;
@@ -738,8 +737,6 @@ export default{
 
         },
         toggle_list_req_comments: async function(overwrite=null, row){
-            console.log('row', row)
-
             var ref=this;
 
             if(overwrite===null){        
@@ -891,7 +888,7 @@ export default{
 
             if(formValues){
 
-                console.log(formValues);
+                // console.log(formValues);
 
                 var ref=this;
                 //var jq=ref.jq();
@@ -951,7 +948,7 @@ export default{
                 filter_data.active=true;
                 filter_data.type=type;
 
-                console.log(ref.form.comm_filter.type);
+                // console.log(ref.form.comm_filter.type);
 
             }else if(overwrite===true){
 
@@ -1060,11 +1057,10 @@ export default{
 
         },
         processQueryString: async function () {
-            console.log('this.listData', this.listData)
+            // console.log('this.listData', this.listData)
             const query = this.$route.query
             if (query && query.action == 'communication_request') {
                 // this.$refs.stu_reqs.open_stu_reqs(query);
-                    console.log('query', query)
                 var ref=this;
                 var jq=ref.jq();
                 

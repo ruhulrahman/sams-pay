@@ -135,7 +135,6 @@ export default{
     methods:{
         setActive: function (menuItem) {
             this.activeItem = menuItem // no need for Vue.set()
-            console.log('menuItem', menuItem)
             if (menuItem == 'one') {
                 this.$refs.disputed_all_student_list_by_intake.getListData();
             } else if (menuItem == 'two') {
