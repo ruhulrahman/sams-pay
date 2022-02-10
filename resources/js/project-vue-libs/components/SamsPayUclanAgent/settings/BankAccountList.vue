@@ -23,17 +23,13 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Bank Account List</h3>
+                        <h3>Bank Account Information</h3>
                     </div>
                     <div class="col-6 text-right">
-                        <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
+                        <!-- <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
                             <i data-feather="plus-square"></i>
                             Add New Bank Account
-                        </button>
-                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-permits">
-                            <i data-feather="plus-square"></i>
-                            Add New Region
-                        </router-link> -->
+                        </button> -->
                     </div>
                 </div>
             </div>
@@ -44,13 +40,12 @@
                             <tr>
                                 <th><span class="ml-1">#</span></th>
                                 <th>bank name</th>
-                                <th width="20%"><span>beneficiary name</span><br/><span>account number</span></th>
-                                <th width="15%">iban number <br/> swift code <br/> sort code</th>
+                                <th ><span>beneficiary name</span></th>
+                                <th><span>account number</span></th>
+                                <th>iban number</th>
+                                <th>swift code</th>
+                                <th>sort code</th>
                                 <th>address</th>
-                                <!-- <th>country</th> -->
-                                <th>Primary</th>
-                                <th>Active</th>
-                                <th class="text-center" width="205">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData && listData.length > 0">
@@ -60,52 +55,23 @@
                                     <span class="text-dark" v-html="item.bank_name"></span>
                                 </td>
                                 <td>
-                                    <span class="font-weight-bold text-dark" v-html="item.beneficiary_name"></span><br/>
+                                    <span class="font-weight-bold text-dark" v-html="item.beneficiary_name"></span>
+                                </td>
+                                <td>
                                     <span class="text-truncate" v-html="item.account_number"></span>
                                 </td>
                                 <td>
-                                    <span v-html="item.iban_number" v-tooltip="'Iban Number'"></span><br/>
-                                    <span v-html="item.swift_code" v-tooltip="'Swift Code'"></span><br/>
+                                    <span v-html="item.iban_number" v-tooltip="'Iban Number'"></span>
+                                </td>
+                                <td>
+                                    <span v-html="item.swift_code" v-tooltip="'Swift Code'"></span>
+                                </td>
+                                <td>
                                     <span v-html="item.sort_code" v-tooltip="'Sort Code'"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.address"></span><br/>
                                     <span v-if="item.country" v-html="item.country.name"></span>
-                                </td>
-                                <td>
-                                    <!-- <span v-if="item.active == 1" class="badge badge-pill badge-light-success">Active</span>
-                                    <span v-else class="badge badge-pill badge-light-danger">Deactive</span> -->
-                                    <b-form-checkbox
-                                        v-model="item.is_primary"
-                                        v-on:change="updateIsPrimaryStatus(item)"
-                                        :id="'is_primary'+item.id"
-                                        class="custom-control-success"
-                                        name="check-is_primary"
-                                        switch
-                                    />
-                                </td>
-                                <td>
-                                    <b-form-checkbox
-                                        v-model="item.active"
-                                        v-on:change="updateActiveStatus(item)"
-                                        :id="'active'+item.id"
-                                        class="custom-control-success"
-                                        name="check-active"
-                                        switch
-                                    />
-                                </td>
-                                <td class="text-center">
-
-                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
-                                        <edit-icon size="1.5x" class="custom-class"></edit-icon>
-                                    </button>                                                
-
-                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
-                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
-                                    </button>
-
-                                    <!-- <i v-tooltip="'Edit'" @click="editData(item)" class="fa fa-pencil"></i>
-                                    <i v-tooltip="'Delete'" @click="deleteData(item, index)" class="fa fa-trash-o text-danger ml-1"></i> -->
                                 </td>
                             </tr>
                         </tbody>
@@ -124,6 +90,40 @@
                 </div>
             </div>
         </div>
+
+        
+        <!-- <div class="card">
+            <div class="card-body">
+                <h5 class="mb-1">Bank Account List</h5>
+                <div class="row mt-1 bank_account_info" v-if="listData">
+                    <div class="col-4" v-for="(bank, index) in listData" :key="index">
+                        <div class="mb-2" :class=" bank.verified_at ? 'bank_block_verified' : 'bank_block'">
+                        <h6 class="mb-1 text-dark font-weight-bold">
+                            <i class="fa fa-university"></i>
+                            {{ bank.bank_name }}
+                            <i class="fa fa-square-o cursor-pointer ml-1 text-warning" @click="verify_agent_bank_data(bank)"
+                            v-if="!bank.verified_at && permission_check('agent_bank_verification')" v-tooltip="'Verify Bank Acount'"></i>
+                            <i v-if="bank.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i>
+                            <small class="badge badge-light-success pull-right" v-if="bank.is_primary">Primary</small>
+                            <small @click="make_agent_bank_primary(bank)" class="badge badge-light-info cursor-pointer pull-right" v-else>Make Primary</small>
+                        </h6>
+                        <p class="card-text" v-html="'Account Name: ' + bank.beneficiary_name"></p>
+                        <p class="card-text" v-html="'Account Number: ' + bank.account_number"></p>
+                        <p class="card-text">
+                            {{ "Iban Number/Sort Code/Swift Code: " + bank.iban_number + " / " + bank.sort_code + " / " + bank.swift_code }}
+                        </p>
+                        <p class="card-text" v-html="'Address: ' + bank.address"></p>
+                        <p class="card-text" v-html="'Country: ' + bank.country.name"></p>
+                        </div>
+                    </div>
+                </div>
+                <div v-else>
+                    <span><i class="fa fa-exclamation-triangle text-danger"></i>Bank data not found.</span>
+                </div>
+            </div>
+        </div> -->
+
+        
         <sidebar-form
             :show_sidebar="flag.show_right_sidebar_form"
             v-on:toggle-sidebar="toggle_right_sidebar_form()"
@@ -155,7 +155,7 @@
                         <input type="text" v-model="form.bankAccountInfo.swift_code" class="form-control" id="swift_code" placeholder="Enter swift code">
                     </div>
                     <div class="form-group">
-                        <label for="sort_code"><b>Sort Code</b> <span class="text-danger">*</span></label>
+                        <label for="sort_code"><b>Sort Code</b> <span class="text-danger"></span></label>
                         <input type="text" v-model="form.bankAccountInfo.sort_code" class="form-control" id="sort_code" placeholder="Enter sort code">
                     </div>
                     <div class="form-group">
@@ -166,16 +166,6 @@
                         <label for="country_id"><b>Country</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.bankAccountInfo.country_id" :options="countryList" placeholder="Select country" id="country_id" autocomplete="off"/>
                     </div>
-                    <!-- <div class="form-group">
-                        <label for="active">Active</label>
-                        <b-form-checkbox
-                            v-model="form.permits.active"
-                            id="active"
-                            class="custom-control-success"
-                            name="check-button"
-                            switch
-                        />
-                    </div> -->
                     
                     <button type="submit" class="btn btn-success pull-right" v-if="!form.bankAccountInfo.id" @click.prevent="insertFormData()">Save</button>
 
@@ -196,8 +186,8 @@ import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
-import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
-import { BFormCheckbox } from 'bootstrap-vue'
+// import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+// import { BFormCheckbox } from 'bootstrap-vue'
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 
@@ -210,10 +200,10 @@ export default{
         MainLayout,
         Treeselect,
         SidebarForm,
-        EditIcon,
-        Trash2Icon,
-        XIcon,
-        BFormCheckbox
+        // EditIcon,
+        // Trash2Icon,
+        // XIcon,
+        // BFormCheckbox
     },
     data:()=>{
         return {
@@ -262,7 +252,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/agent/ajax/get_bank_account_informations'));
+                var res = await jq.get(ref.url('api/v1/agent/ajax/get_bank_primary_account_informations'));
                 this.listData = res.data.list.map(item => {
                     const objData = { 
                         active : item.active == 1 ? true : false,
@@ -462,3 +452,20 @@ export default{
     }
 }
 </script>
+
+<style>
+.bank_block {
+  /* border: 2px solid #3BAAFF;
+    background: #F6FCFF; */
+  border: 2px solid #acacac;
+  background: #f3f2f7;
+  padding: 15px;
+  border-radius: 10px;
+}
+.bank_block_verified {
+  border: 2px solid #28c76f;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f6fff8;
+}
+</style>

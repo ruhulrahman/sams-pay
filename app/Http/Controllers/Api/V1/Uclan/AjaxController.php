@@ -937,6 +937,7 @@ class AjaxController extends Controller{
 						'uni_id' => $auth_uni->id,
 						'intake_id' => $row->id
 					])->whereNull('resolved_as_id')->count();
+					
 					$row->total_case = model('AsDuplicateEntry')::where([
 						'uni_id' => $auth_uni->id,
 						'intake_id' => $row->id

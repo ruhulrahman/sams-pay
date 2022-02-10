@@ -100,7 +100,7 @@
                                                                     <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="row.body_text" id="body_content" placeholder="Enter email body content"></vue-editor>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-12" v-if="form.suite_email.email_code != 'intake_invitation'">
+                                                            <!-- <div class="col-12" v-if="form.suite_email.email_code != 'intake_invitation'">
                                                                 <div class="form-group">
                                                                     <label for="btn"><b>Button Text</b> <span class="text-danger"></span></label>
                                                                     <input type="text" v-model="row.btn" class="form-control" id="btn" placeholder="Enter button text">
@@ -111,7 +111,7 @@
                                                                     <label for="url"><b>Button Url</b> <span class="text-danger"></span></label>
                                                                     <input type="url" v-model="row.url" class="form-control" id="url" placeholder="Enter button url">
                                                                 </div>
-                                                            </div>
+                                                            </div> -->
                                                             <!-- <div class="col-12">
                                                                 <div class="form-group">
                                                                     <label for="footer_text">Footer Text <span class="text-danger"></span></label>

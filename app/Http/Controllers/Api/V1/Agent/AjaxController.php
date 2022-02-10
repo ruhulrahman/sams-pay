@@ -1313,7 +1313,18 @@ class AjaxController extends Controller
 				'list'=> $bankAccountInformation
 			]);
 
-		}  else if($name=="get_as_list_requests_item_by_id"){
+		} else if($name=="get_bank_primary_account_informations"){
+
+			$bankAccountInformation = model('BankAccountInformation')::with('agent_company', 'country', 'created_by')->where([
+				'agent_company_id' => $auth_user->institute_id,
+				'is_primary' => 1,
+			])->latest()->get();
+
+			return res_msg('get bank account information list.', 200, [
+				'list'=> $bankAccountInformation
+			]);
+
+		} else if($name=="get_as_list_requests_item_by_id"){
 
 			$studentListRequest=model('StudentListRequest')::where([
 				'id'=> $req->id
