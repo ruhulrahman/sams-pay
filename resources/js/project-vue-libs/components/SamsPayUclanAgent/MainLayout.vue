@@ -374,7 +374,7 @@ export default{
                     },
                     {
                         id: 'comm_with_uni',
-                        label: 'Communications',
+                        label: 'Inbox',
                         icon_type: 'fontawesome',
                         icon:'fa fa-comment-o',
                         url:'/communications',

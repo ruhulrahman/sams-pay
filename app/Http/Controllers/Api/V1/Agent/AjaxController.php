@@ -405,10 +405,6 @@ class AjaxController extends Controller
 					'submission_status_id'=>$as_submission_submitted->id
 				])->count();
 
-				$dispute_count = (clone $asqb)->where([
-					'submission_status_id'=>$as_submission_submitted->id
-				])->whereBetween('dispute_status',[1, 10])->count();
-
 				$verified_students=(clone $asqb)->whereNotNull('verified_at')->count();
 
 				$unverified_students=(clone $asqb)->whereNull('verified_at')->count();
@@ -431,6 +427,22 @@ class AjaxController extends Controller
 				}else{
 					$as_list_req_exists=FALSE;
 					$as_list_exists = FALSE;
+				}
+
+				$cl_status_confirmed = get_status('cl_status_confirmed');
+
+				$agentStudentListConfirmed = model('AgentStudentList')::where([
+					'intake_id' => $row->id,
+					'agent_company_id' => $agent_company->id,
+					'cl_status' => $cl_status_confirmed->id,
+				])->first();
+
+				if ($agentStudentListConfirmed) {
+					$dispute_count = (clone $asqb)->where([
+						'submission_status_id'=>$as_submission_submitted->id
+					])->whereBetween('dispute_status',[1, 10])->count();
+				} else {
+					$dispute_count = 0;
 				}
 
 	            array_push($result, [
@@ -1299,6 +1311,40 @@ class AjaxController extends Controller
 
 			return res_msg('get bank account information list.', 200, [
 				'list'=> $bankAccountInformation
+			]);
+
+		}  else if($name=="get_as_list_requests_item_by_id"){
+
+			$studentListRequest=model('StudentListRequest')::where([
+				'id'=> $req->id
+			])->with([
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
+				'request_type', 'added_by', 'attachments', 'comments.attachments'
+			])->first();
+
+			$last_comment=$studentListRequest->comments()->latest()->first();
+
+			if($last_comment){
+				$studentListRequest->last_comment_at_diff=$carbon->parse($last_comment->created_at)->diffForHumans();
+			}else{
+				$studentListRequest->last_comment_at_diff=NULL;
+			}
+
+			$studentListRequest->last_comment=$last_comment;
+
+			$studentListRequest->created_at_diff=$carbon->parse(
+				$studentListRequest->created_at
+			)->diffForHumans();
+
+			foreach($studentListRequest->attachments as $attchment){
+				tmp_aws_media($attchment);
+			}
+
+			$studentListRequest->change_status=false;
+
+			return res_msg('Student request item.', 200, [
+				'studentListRequestItem'=>$studentListRequest,
 			]);
 
 		}
@@ -3339,7 +3385,7 @@ class AjaxController extends Controller
 				'iban_number' => 'required',
 				'sort_code' => 'required',
 				'country_id' => 'required',
-				'address' => 'required',
+				// 'address' => 'required',
 			], [
 				'bank_name.required' => 'Please fill the bank name field',
 				'beneficiary_name.required' => 'Please fill the beneficiary name field',
@@ -3347,7 +3393,7 @@ class AjaxController extends Controller
 				'iban_number.required' => 'Please fill the iban number field',
 				'sort_code.required' => 'Please fill the sort code field',
 				'country_id.required' => 'Please select the country from country dropdown field',
-				'address.required' => 'Please fill the address field',
+				// 'address.required' => 'Please fill the address field',
 			]);
 
 			if ($validator->fails()) {
@@ -3384,7 +3430,7 @@ class AjaxController extends Controller
 				'iban_number' => 'required',
 				'sort_code' => 'required',
 				'country_id' => 'required',
-				'address' => 'required',
+				// 'address' => 'required',
 			], [
 				'bank_name.required' => 'Please fill the bank name field',
 				'beneficiary_name.required' => 'Please fill the beneficiary name field',
@@ -3392,7 +3438,7 @@ class AjaxController extends Controller
 				'iban_number.required' => 'Please fill the iban number field',
 				'sort_code.required' => 'Please fill the sort code field',
 				'country_id.required' => 'Please select the country from country dropdown field',
-				'address.required' => 'Please fill the address field',
+				// 'address.required' => 'Please fill the address field',
 			]);
 
 			if ($validator->fails()) {

@@ -1017,6 +1017,62 @@ export default{
 
             return attachment_exists;
 
+        },
+        gotoAgentWiseStudentListPage: function (item) {
+            // console.log('request_type', item.request_type)
+            if (item.request_type.code == "as_list_req_dispute") {
+                if (item.agent_student) {
+                    
+                    let routeData = this.$router.resolve({ name: 'IntakeWiseStudentList', params: { 
+                        list_id: this.hash_id(item.agent_student_list.id),
+                        intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        active_tab: 'two',
+                    }, query: {
+                        uni_ref_no: item.agent_student.uni_ref_no,
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                } else {
+                    
+                    let routeData = this.$router.resolve({ name: 'IntakeWiseStudentList', params: { 
+                        list_id: this.hash_id(item.agent_student_list.id),
+                        intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        active_tab: 'two',
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                }
+            } else {
+                if (item.agent_student_list) {
+                    
+                    let routeData = this.$router.resolve({ name: 'IntakeWiseStudentList', params: { 
+                        list_id: this.hash_id(item.agent_student_list.id),
+                        intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        active_tab: 'one',
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                }
+            }
+        },
+        processQueryString: async function () {
+            // console.log('this.listData', this.listData)
+            const query = this.$route.query
+            if (query && query.action == 'communication_request') {
+                // this.$refs.stu_reqs.open_stu_reqs(query);
+                var ref=this;
+                var jq=ref.jq();
+                
+                var qstr=Object.assign({ id: query.list_request_id });
+
+                try{
+                    ref.wait_me('.as-list-req');
+                    var res=await jq.get(ref.url('api/v1/agent/ajax/get_as_list_requests_item_by_id'), qstr);
+                    this.toggle_list_req_comments(true, res.data.studentListRequestItem)
+                }catch(err){
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            }
         }
     },
     computed: {
@@ -1043,6 +1099,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.get_as_list_requests();
+        this.processQueryString()
     }
 }
 </script>

@@ -44,10 +44,10 @@
                             <tr>
                                 <th><span class="ml-1">#</span></th>
                                 <th>bank name</th>
-                                <th width="20%">beneficiary name & account number</th>
-                                <th width="10%">iban number / swift code / sort code</th>
+                                <th width="20%"><span>beneficiary name</span><br/><span>account number</span></th>
+                                <th width="15%">iban number <br/> swift code <br/> sort code</th>
                                 <th>address</th>
-                                <th>country</th>
+                                <!-- <th>country</th> -->
                                 <th>Primary</th>
                                 <th>Active</th>
                                 <th class="text-center" width="205">Action</th>
@@ -69,9 +69,7 @@
                                     <span v-html="item.sort_code" v-tooltip="'Sort Code'"></span>
                                 </td>
                                 <td>
-                                    <span v-html="item.address"></span>
-                                </td>
-                                <td>
+                                    <span v-html="item.address"></span><br/>
                                     <span v-if="item.country" v-html="item.country.name"></span>
                                 </td>
                                 <td>
@@ -161,7 +159,7 @@
                         <input type="text" v-model="form.bankAccountInfo.sort_code" class="form-control" id="sort_code" placeholder="Enter sort code">
                     </div>
                     <div class="form-group">
-                        <label for="address"><b>Address</b> <span class="text-danger">*</span></label>
+                        <label for="address"><b>Address</b> <span class="text-danger"></span></label>
                         <input type="text" v-model="form.bankAccountInfo.address" class="form-control" id="address" placeholder="Enter address">
                     </div>
                     <div class="form-group">

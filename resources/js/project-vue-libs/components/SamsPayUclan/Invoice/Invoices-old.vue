@@ -38,11 +38,11 @@
 </template>
 
 <script>
-import MainLayout from './MainLayout.vue';
+import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 
 export default{
-	name: 'Logout',
+	name: 'Invoices',
     metaInfo: {
         titleTemplate: '%s | Invoices'
     },

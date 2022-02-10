@@ -6776,7 +6776,22 @@ class AjaxController extends Controller{
 				'user_type'=>'agent'
 			])->get();
 
-			$url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+			$query = "";
+			$url = "";
+
+			if ($as_list_req->student_id) {
+				$agent_student = model('AgentStudent')::find($as_list_req->student_id);
+				$query = "uni_ref_no={$agent_student->uni_ref_no}&
+				id={$agent_student->student_id}&
+				list_id={$agent_student->list_id}&
+				list_request_id={$as_list_req->id}&
+				action=communication_request";
+
+				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+			} else {
+				$query = "list_id={$as_list_req->list_id}&list_request_id={$as_list_req->id}&action=communication_request";
+				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+			}
 
 			\Notification::send(
 				$agent_users,

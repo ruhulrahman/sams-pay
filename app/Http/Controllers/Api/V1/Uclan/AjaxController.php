@@ -889,7 +889,7 @@ class AjaxController extends Controller{
 				'studentListRequestItem'=>$studentListRequest,
 			]);
 
-		}  else if ($name == "get_dispute_intake_list") {
+		} else if ($name == "get_dispute_intake_list") {
 
 			$as_submitted_status = get_status('as_submission_submitted');
 

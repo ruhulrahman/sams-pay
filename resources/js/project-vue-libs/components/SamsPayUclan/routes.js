@@ -56,7 +56,7 @@ import Communications from './Gateway/Communications.vue';
 import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
 import Logout from './Logout.vue';
-import Invoices from './Invoices';
+import Invoices from './Invoice/Invoices-old';
 import UserSignUp from './UserSignUp.vue';
 
 import ChangePassword from './User/ChangePassword.vue';
