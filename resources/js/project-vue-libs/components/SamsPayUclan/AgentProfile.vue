@@ -172,11 +172,11 @@
                   <div class="col-12 order-lg-1">
                     <div class="card">
                       <div class="card-body">
-                        <div class="d-flex justify-content-between mb-1">
+                        <div class="d-flex justify-content-between mb-50">
                             <h5 class="mb-1">Bank Details </h5>
                             <div>
-                              <i @click="showBankDetailsListModal()" class="fa fa-th-list mr-50 font-size-18 btn btn-outline-primary btn-sm"></i>
-                              <i @click="toggle_agent_bank_modal_form()" class="fa fa-plus-square font-size-18 btn btn-outline-primary btn-sm"></i>
+                              <i @click="showBankDetailsListModal()" class="fa fa-th-list mr-50 font-size-11 btn btn-outline-primary btn-sm"></i>
+                              <i @click="toggle_agent_bank_modal_form()" class="fa fa-plus-square font-size-11 btn btn-outline-primary btn-sm"></i>
                             </div>
                         </div>
                         <div v-if="agentCompany.active_banks">

@@ -602,11 +602,11 @@ export default{
 .navbar-nav{
     margin-right: 7px;
 }
-.avatar .avatar-content {
+/* .avatar .avatar-content {
     width: 40px !important;
     height: 40px !important;
     font-size: 1.2rem!important;
-}
+} */
 .text-uclan {
     color: rgb(4, 126, 175) !important;
     font-weight: 500;

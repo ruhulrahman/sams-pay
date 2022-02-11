@@ -85,7 +85,7 @@
                             </b-dropdown-item>
                         </b-dropdown>                        
 
-                        <button v-if="studentNotAddIntakeCheck(studentList)" @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                        <button v-if="studentNotAddIntakeCheck()" @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                             Add All Students To Intake
                         </button>
 
@@ -455,10 +455,9 @@ export default{
         feather.replace();
     },
     methods:{
-        studentNotAddIntakeCheck (studentList) {
-            console.log('studentList', studentList)
-            if (studentList) {
-                const withoutIntakeStudents = studentList.filter(item => item.intake_id == null)
+        studentNotAddIntakeCheck () {
+            if (this.studentList) {
+                const withoutIntakeStudents = this.studentList.filter(item => item.intake_id == null)
                 if (withoutIntakeStudents.length) {
                     return true
                 } else {
@@ -613,7 +612,8 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
-                if (res.data.studentList.data.length) {
+                if (res.data.studentList.data && res.data.studentList.data.length) {
+                console.log('res.data.studentList.data', res.data.studentList.data)
                     this.studentList = res.data.studentList.data.map(item => {
                         const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
                         return Object.assign({}, item, { submission_status: StatusData })

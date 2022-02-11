@@ -75,10 +75,11 @@
                             <tr>
                                 <th width="2%">#</th>
                                 <th>List Ref</th>
-                                <th class="text-center">Student Ref</th>
+                                <th>Student Details</th>
                                 <th width="40%">Title</th>
-                                <th class="text-center">Type</th>
                                 <th width="20%">Last Reply</th>
+                                <th class="text-center">Type</th>
+                                <th class="text-center">User</th>
                                 <th>Status</th>
                                 <th>View</th>
                             </tr>
@@ -87,11 +88,14 @@
                             <tr v-for="(row, index) in list.as_list_requests.data" :key="index">
                                 <td v-html="index+1"></td>
                                 <td>
-                                    <span v-if="row.agent_student_list" v-html="row.agent_student_list.list_code"></span>
+                                    <span class="badge badge-light-primary hand" @click="gotoAgentWiseStudentListPage(row)" v-if="row.agent_student_list" v-html="row.agent_student_list.list_code"></span>
                                     <span v-else>-</span>
                                 </td>
-                                <td class="text-center">
-                                    <span v-if="row.agent_student" v-html="row.agent_student.uni_ref_no"></span>
+                                <td>
+                                    <div v-if="row.agent_student" >
+                                        <span v-tooltip="'Student Name'" v-html="row.agent_student.first_name  + ' ' + row.agent_student.last_name"></span><br/>
+                                        <span v-tooltip="'Uni Ref'" v-html="row.agent_student.uni_ref_no"></span>
+                                    </div>
                                     <span v-else>-</span>
                                 </td>
                                 <td>
@@ -117,10 +121,8 @@
                                         </span> 
                                         All
                                     </span>
-                                </td>
-                                <td class="text-center">
                                     <span v-if="row.request_type" v-html="row.request_type.name" class="badge badge-pill" :class="'badge-light-'+row.request_type.parsed_data.color"></span>
-                                    <span v-else>-</span>    
+                                    <span v-else>-</span>
                                 </td>
                                 <td >
                                     <span v-if="row.last_comment" v-html="row.last_comment.comment"></span>
@@ -130,6 +132,21 @@
                                         </small>                                      
                                         <small class="text-muted" v-html="row.last_comment_at_diff"></small>
                                     </div>                                    
+                                </td>
+                                <td class="text-center">
+                                    <div v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'">
+                                        <span class="badge badge-light-secondary badge-pill" v-tooltip="'Agent'">A</span>
+                                    </div>
+                                    <div v-else>
+                                        <span class="badge badge-light-primary badge-pill" v-tooltip="'University'">U</span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="avatar-wrapper" v-if="row.added_by">
+                                        <div class="avatar  bg-light-primary">
+                                            <span class="avatar-content" v-html="avatarText(row.added_by.name)" v-tooltip="row.added_by.name"></span>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td>
                                     <span v-show="row.status=='Open'" class="badge badge-pill badge-light-warning hand" v-on:click="update_list_req_status(row)">Open</span>
@@ -253,6 +270,11 @@
                                     <small v-tooltip="'Student Country'" class="font-weight-bolder" v-if="info.active_list_req.agent_student.country" v-html="info.active_list_req.agent_student.country.name"></small>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row pt-50 border-top" v-else>
+                        <div class="col-md-12">
+                            <small><i v-html="'This comment is related to a list.'"></i></small>
                         </div>
                     </div>
                 </div>

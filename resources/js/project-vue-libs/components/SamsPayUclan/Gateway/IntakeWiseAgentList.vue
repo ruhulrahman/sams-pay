@@ -561,8 +561,15 @@ export default{
             }
         },
         gotoDisputeListPage: function (item) {
+            console.log('item', item)
             if (this.permission_check('intake_wise_agents')) {
-                this.$router.push({ name: 'DisputedStudentList', query: { intake_id: this.hash_id(item.intake_id) } })
+                let routeData = this.$router.resolve({ name: 'DisputedStudentListByIntake', query: { 
+                    list_id: this.hash_id(item.list_id),
+                    intake_id: this.hash_id(item.intake_id),
+                }})
+
+                window.open(routeData.href, '_blank');
+                // this.$router.push({ name: 'DisputedStudentList', query: { intake_id: this.hash_id(item.intake_id) } })
             }
         },
         filterIoStatus: function () {

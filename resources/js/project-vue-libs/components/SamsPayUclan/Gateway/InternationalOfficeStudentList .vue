@@ -758,11 +758,11 @@ export default{
         gotoDisputeListPage: function (item) {
             // this.$router.push(`/gateway/dispute-list/${item.uni_ref_no}`)
             // this.$router.push({ name: 'DisputedStudentList', params: { uni_ref_no: item.uni_ref_no } })
-            let routeData = this.$router.resolve({ name: 'DisputedStudentList', query: { 
-                            uni_ref_no: item.uni_ref_no,
-                            list_id: this.hash_id(item.list_id),
-                            intake_id: this.hash_id(item.intake_id),
-                        }})
+            let routeData = this.$router.resolve({ name: 'DisputedStudentListByIntake', query: { 
+                uni_ref_no: item.uni_ref_no,
+                list_id: this.hash_id(item.list_id),
+                intake_id: this.hash_id(item.intake_id),
+            }})
 
             window.open(routeData.href, '_blank');
         },

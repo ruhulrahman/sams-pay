@@ -1015,6 +1015,15 @@ export default{
         },
         processQueryString: function () {
             const query = this.$route.query
+            if (query && query.list_id) {
+                this.search.list_id = this.hash_id(query.list_id, false)[0]
+                this.getListData()
+            }
+            if (query && query.uni_ref_no) {
+                this.search.uni_ref_no = query.uni_ref_no
+                this.getListData()
+            }
+
             if (query && query.action == 'requirement') {
                 this.$refs.stu_reqs.open_stu_reqs(query);
             }
