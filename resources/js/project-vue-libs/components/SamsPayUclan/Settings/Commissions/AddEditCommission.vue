@@ -434,6 +434,7 @@ export default {
       this.flag.show_copy_section=false;
       ref.reset_copy_config_form();
 
+      ref.form.ucomm.title='Copy of '+ref.form.ucomm.title;
       ref.form.ucomm.id='';
       ref.form.ucomm.intake_from='';
       ref.form.ucomm.intake_to='';
