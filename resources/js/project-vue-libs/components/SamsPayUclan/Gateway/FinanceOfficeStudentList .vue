@@ -49,7 +49,7 @@
         <div class="card">
             <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
                 <div class="col-md-6 d-flex">
-                    <div class="col-md-7 border-right">
+                    <div class="col-md-7 border-right mr-1 p-50 border-radius-10 box-shadow-inset">
                         <div class="d-flex" v-if="agentListInfo.agent_company">
                             <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
                                 <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
@@ -92,7 +92,7 @@
                         
                     </div> -->
                     <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
-                    <div class="col-md-5">
+                    <div class="col-md-5 p-50 border-radius-10 box-shadow-inset">
                         List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
                         Submitted: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
                         <span v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>

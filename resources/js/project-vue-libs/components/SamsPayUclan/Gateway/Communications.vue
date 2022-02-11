@@ -75,7 +75,7 @@
                         <thead>
                             <tr>
                                 <th width="2%">#</th>
-                                <th>List Ref</th>
+                                <th>Agent Company</th>
                                 <th class="text-center">Uni Ref</th>
                                 <th width="40%">Title</th>
                                 <th class="text-left">Type</th>
@@ -88,7 +88,10 @@
                             <tr v-for="(row, index) in list.as_list_requests.data" :key="index">
                                 <td v-html="index+1"></td>
                                 <td>
-                                    <span v-if="row.agent_student_list" v-html="row.agent_student_list.list_code" class="text-uclan hand" @click="gotoAgentWiseStudentListPage(row)"></span>
+                                    <div v-if="row.agent_student_list">
+                                        <span v-if="row.agent_student_list.agent_company" v-tooltip="'Agent Company'" v-html="row.agent_student_list.agent_company.name" class="text-uclan hand" @click="gotoAgentWiseStudentListPage(row)"></span><br>
+                                        <span v-html="row.agent_student_list.list_code" class="badge badge-light-primary hand" v-tooltip="'List Ref'" @click="gotoAgentWiseStudentListPage(row)"></span>
+                                    </div>
                                     <span v-else>-</span>
                                 </td>
                                 <td class="text-center">

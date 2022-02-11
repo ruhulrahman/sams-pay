@@ -2962,6 +2962,7 @@ class AjaxController extends Controller{
 				'contact_person_country',
 				'office',
 				'banks.country',
+				'active_banks.country',
 				'agent_student_list_invoices.intake',
 				'territory.maps.region',
 				'territory.maps.country',
