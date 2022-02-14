@@ -255,6 +255,11 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row pt-50 border-top" v-else>
+                        <div class="col-md-12">
+                            <small><i v-html="'This comment is related to a list.'"></i></small>
+                        </div>
+                    </div>
                 </div>
             </div>
 
