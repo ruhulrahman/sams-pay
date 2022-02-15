@@ -531,7 +531,18 @@ export default{
                         active_routes: [
                             'MarketingSuiteAddAndUpdate',
                         ],
-                    }/* ,{
+                    },
+                    {
+                        id:'report',
+                        label:'Report',
+                        icon_type: 'fontawesome',
+                        icon:'fa fa-flag',
+                        expand:false,
+                        children: null,
+                        url:'/report-list',
+                        permission: 'report_list',
+                    }
+                    /* ,{
                         id:'communication',
                         label:'Communication',
                         icon:'mail',

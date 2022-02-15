@@ -288,9 +288,9 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import Hashids from 'hashids';
 import moment from 'moment';
-import StudentListRequest from '../Partials/StudentListRequest.vue';
-import StudentRequirements from '../Partials/StudentRequirements.vue';
-import ActivityLog from '../Partials/ActivityLog.vue';
+import StudentListRequest from '../../Partials/StudentListRequest.vue';
+import StudentRequirements from '../../Partials/StudentRequirements.vue';
+import ActivityLog from '../../Partials/ActivityLog.vue';
 
 export default{
     name: 'DisputedAllStudentListByIntake',

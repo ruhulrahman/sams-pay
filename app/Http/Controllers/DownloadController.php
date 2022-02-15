@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\Agent\StudentListExport;
 use App\Exports\University\AgencyExport;
@@ -12,6 +13,7 @@ use App\Exports\Agent\StudentSubmittedListExport;
 use App\Exports\University\IntakeWiseAgentExport;
 use App\Exports\University\ConfirmedStudentExport;
 use App\Exports\University\FinanceOfficeStudentExport;
+use App\Exports\University\UniversityAgentStudentReport;
 use App\Exports\University\InternationalOfficeStudentExport;
 
 class DownloadController extends Controller{
@@ -420,25 +422,24 @@ class DownloadController extends Controller{
 			$as_submitted_status=get_status('as_submission_submitted');
 
 	        foreach($qbd as $row){
+				
 
-	        	$students = model('AgentStudent')::where([
+	        	$agentstudents = model('AgentStudent')::where([
 					'intake_id'=>$args[0],
 					'agent_company_id'=>$row->agent_company_id,
 					'submission_status_id'=>$as_submitted_status->id
-				])->first();
+				]);
 
-	        	$studentCount = model('AgentStudent')::where([
-					'agent_company_id'=>$row->agent_company_id,
-					'intake_id'=>$args[0],
-					'submission_status_id'=>$as_submitted_status->id
-				])->count();
+	        	$students=(clone $agentstudents)->first();
+				$studentCount = (clone $agentstudents)->count();
+				$verifiedStudentCount = (clone $agentstudents)->whereNotNull('verified_at')->count();
 
-	        	$verifiedStudents = model('BulkAgentStudent')::where([
+	        	$bulkVerifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
 					'intake_id' => $args[0]
 				])->WhereNotNull('verified_at')->get();
 				
-	        	$verifiedStudentsCount=$verifiedStudents->count();
+	        	$bulkVerifiedStudentsCount=$bulkVerifiedStudents->count();
 
 	        	/* if(empty($students)){
 	        		$students=[];
@@ -483,8 +484,9 @@ class DownloadController extends Controller{
 				$tmp['submission_date']= empty($students->created_at)?NULL:$students->created_at;
 				$tmp['dispute_icon']=1;
 				$tmp['student_total'] = $studentCount;
-				$tmp['verified_students'] = $verifiedStudentsCount;
-				$tmp['unverified_students'] = ($studentCount - $verifiedStudentsCount);
+				$tmp['verified_students'] = $verifiedStudentCount;
+				$tmp['bulk_verified_students'] = $bulkVerifiedStudentsCount;
+				$tmp['bulk_unverified_students'] = ($studentCount - $bulkVerifiedStudentsCount);
 				$tmp['student_total_confirmed']=1;
 				$tmp['student_total_partially_paid']=1;
 				$tmp['student_total_dispute']=1;
@@ -1439,7 +1441,118 @@ class DownloadController extends Controller{
 
             return Excel::download(new AgencyExport($result, $searchingData), 'agent company list-'.date("d-m-Y-H:i:s").'.xlsx');
 
-        }
+        } else if ($name == "download_agent_country_territory_wise_report_list") {
+			if(empty($args[0])){
+                abort(404);
+            }
+			$searchingData = new \stdClass;
+			if ($req->tab == 'agent_wise') {
+				$searchingData->page_title = 'Agent Wise Report';
+			} else if ($req->tab == 'country_wise') {
+				$searchingData->page_title = 'Country Wise Report';
+			} else if ($req->tab == 'territory_wise') {
+				$searchingData->page_title = 'Territory Wise Report';
+			}
+			$searchingData->tab = $req->tab;
+			$searchingData->col_number = $req->tab == 'agent_wise' ? 7 : 6;
+			$searchingData->agent_code = $req->agent_code;
+			$searchingData->agent_name = $req->agent_name;
+			$searchingData->intake_year = $req->intake_year;
+			$searchingData->intake_name = '';
+			$searchingData->country = '';
+			$searchingData->territory = '';
+			$searchingData->acc_manager = '';
+			$searchingData->grand_total_commission = 0;
+
+
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
+
+			$query = DB::table('agent_student_lists') 
+						->join('uni_intakes', 'agent_student_lists.intake_id', '=', 'uni_intakes.id')
+						->join('agent_companies', 'agent_student_lists.agent_company_id', '=', 'agent_companies.id')
+						->join('countries', 'agent_companies.country_id', '=', 'countries.id')
+						->join('territories', 'agent_companies.territory_id', '=', 'territories.id')
+						->join('users', 'agent_companies.account_manager_id', '=', 'users.id')
+						->join('uni_agent_company', 'agent_student_lists.agent_company_id', '=', 'uni_agent_company.agent_company_id')
+						->where('uni_agent_company.uni_id', $args[0])
+						->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
+						->select(
+							'uni_intakes.name as intake_name', 'uni_intakes.id as intake_id',
+							'agent_student_lists.id as list_id',
+							'agent_student_lists.agent_company_id',
+							'agent_companies.name as agent_name', 'agent_companies.agent_code',
+							'users.name as account_manager_name',
+							'countries.name as country_name', 'countries.iso_3166_2 as country_code',
+							'territories.name as territory_name',
+						);
+
+			if ($req->intake_id) {
+				$query = $query->where('uni_intakes.id', $req->intake_id);
+				$intake = model('UniversityIntake')::find($req->intake_id);
+				$searchingData->intake_name = $intake->name;
+			}
+
+			if ($req->intake_year) {
+				$query = $query->whereYear('uni_intakes.intake_month', $req->intake_year);
+			}
+
+			if ($req->agent_code) {
+				$query = $query->where('agent_companies.agent_code', $req->agent_code);
+			}
+
+			if ($req->agent_name) {
+				$query = $query->where('agent_companies.name', 'like', "{$req->agent_name}%");
+			}
+						
+			if ($req->country_id) {
+				$query = $query->where('countries.id', $req->country_id);
+				$country = model('Country')::find($req->country_id);
+				$searchingData->country = $country->name;
+			}
+						
+			if ($req->territory_id) {
+				$query = $query->where('territories.id', $req->territory_id);
+				$territory = model('Territory')::find($req->territory_id);
+				$searchingData->territory = $territory->name;
+			}
+						
+			if ($req->account_manager_id) {
+				$query = $query->where('users.id', $req->account_manager_id);
+				$user = model('User')::find($req->account_manager_id);
+				$searchingData->acc_manager = $user->name;
+			}
+
+        	$report_list = $query->orderBy('uni_intakes.intake_month', 'DESC')
+							->orderBy('agent_companies.name', 'ASC')
+							->get();
+
+			foreach($report_list as $item) {
+
+				$item->student_count = model('AgentStudent')::where([
+						'finance_office_status' => $fo_status_completed->id,
+						'list_id' => $item->list_id,
+					])->count();
+
+				$item->total_commission = model('AgentStudent')::where([
+						'finance_office_status' => $fo_status_completed->id,
+						'list_id' => $item->list_id,
+					])->sum('commission');
+
+				$searchingData->grand_total_commission += $item->total_commission;
+			}
+
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new UniversityAgentStudentReport($report_list, $searchingData), 'Agent Wise Report-'.date("d-m-Y-H:i:s").'.xlsx');
+
+		}
         
     }
 

@@ -329,6 +329,7 @@ class AjaxController extends Controller{
 			])->whereIn('territory_id', $uni_agent_company_ids)->pluck('id'); */
 
 	    $qb=model('AgentStudentList')::with(
+				'intake', 
 				'agent_company', 
 				'agent_company.country', 
 				'agent_company.assigned_account_manager'
@@ -485,15 +486,16 @@ class AjaxController extends Controller{
 				$students=(clone $sqb)->first();
 
 				$studentCount=(clone $sqb)->count();
+				$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
 
 				$projected_comm=(clone $sqb)->sum('commission');
 
-				$verifiedStudents = model('BulkAgentStudent')::where([
+				$bulkVerifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
 					'intake_id' => $req->intake_id
 				])->WhereNotNull('verified_at')->get();
 				
-				$verifiedStudentsCount=$verifiedStudents->count();
+				$bulkVerifiedStudentsCount=$bulkVerifiedStudents->count();
 
 				/* if(empty($students)){
 					$students=[];
@@ -545,8 +547,9 @@ class AjaxController extends Controller{
 				$tmp['submission_date']= empty($students->created_at)?NULL:$students->created_at;
 				$tmp['dispute_icon']=1;
 				$tmp['student_total'] = $studentCount;
-				$tmp['verified_students'] = $verifiedStudentsCount;
-				$tmp['unverified_students'] = ($studentCount - $verifiedStudentsCount);
+				$tmp['verified_students'] = $verifiedStudentCount;
+				$tmp['bulk_verified_students'] = $bulkVerifiedStudentsCount;
+				$tmp['bulk_unverified_students'] = ($studentCount - $bulkVerifiedStudentsCount);
 				$tmp['student_total_confirmed']=1;
 				$tmp['student_total_partially_paid']=1;
 				$tmp['student_total_dispute']=1;
@@ -1406,6 +1409,96 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent student data list', 200, [
 				'studentList' => $studentList
+			]);
+
+		} else if ($name == "get_agent_country_territory_wise_report_list") {
+
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
+
+			$query = DB::table('agent_student_lists') 
+						->join('uni_intakes', 'agent_student_lists.intake_id', '=', 'uni_intakes.id')
+						->join('agent_companies', 'agent_student_lists.agent_company_id', '=', 'agent_companies.id')
+						->join('countries', 'agent_companies.country_id', '=', 'countries.id')
+						->join('territories', 'agent_companies.territory_id', '=', 'territories.id')
+						->join('users', 'agent_companies.account_manager_id', '=', 'users.id')
+						->join('uni_agent_company', 'agent_student_lists.agent_company_id', '=', 'uni_agent_company.agent_company_id')
+						->where('uni_agent_company.uni_id', $auth_uni->id)
+						->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
+						->select(
+							'uni_intakes.name as intake_name', 'uni_intakes.id as intake_id',
+							'agent_student_lists.id as list_id',
+							'agent_student_lists.agent_company_id',
+							'agent_companies.name as agent_name', 'agent_companies.agent_code',
+							'users.name as account_manager_name',
+							'countries.name as country_name', 'countries.iso_3166_2 as country_code',
+							'territories.name as territory_name',
+						);
+
+			if ($req->intake_id) {
+				$query = $query->where('uni_intakes.id', $req->intake_id);
+			}
+
+			if ($req->intake_year) {
+				$query = $query->whereYear('uni_intakes.intake_month', $req->intake_year);
+			}
+
+			if ($req->agent_code) {
+				$query = $query->where('agent_companies.agent_code', $req->agent_code);
+			}
+
+			if ($req->agent_name) {
+				$query = $query->where('agent_companies.name', 'like', "{$req->agent_name}%");
+			}
+			
+			if ($req->country_id) {
+				$query = $query->where('countries.id', $req->country_id);
+			}
+			
+			if ($req->territory_id) {
+				$query = $query->where('territories.id', $req->territory_id);
+			}
+			
+			if ($req->account_manager_id) {
+				$query = $query->where('users.id', $req->account_manager_id);
+			}
+			
+			// if ($req->start_date) {
+			// 	$date_range = explode('to', $req->start_date);
+
+			// 	$intake = model('UniversityIntake')::whereBetween(
+			// 		'start_date', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]
+			// 	)->first();
+
+			// 	if ($intake) {
+			// 		$query->where('intake_id', $intake->id);
+			// 	} else {
+			// 		$query->whereBetween('intake_month', [now()->parse(trim($date_range[0]))->toDateString(), now()->parse(trim($date_range[1]))->toDateString()]);
+			// 	}
+			// }
+
+        	$report_list = $query->orderBy('uni_intakes.intake_month', 'DESC')
+							->orderBy('agent_companies.name', 'ASC')
+							->get();
+
+			foreach($report_list as $item) {
+
+				$item->student_count = model('AgentStudent')::where([
+						'finance_office_status' => $fo_status_completed->id,
+						'list_id' => $item->list_id,
+					])->count();
+
+				$item->total_commission = model('AgentStudent')::where([
+						'finance_office_status' => $fo_status_completed->id,
+						'list_id' => $item->list_id,
+					])->sum('commission');
+
+				$item->flag_url = flag_url($item->country_code);
+			}
+
+
+			return res_msg('Agent Wise Report data list', 200, [
+				'report_list' => $report_list,
 			]);
 
 		}

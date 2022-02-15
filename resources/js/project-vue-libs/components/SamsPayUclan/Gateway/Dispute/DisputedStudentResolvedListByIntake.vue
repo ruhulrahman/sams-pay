@@ -51,7 +51,7 @@
             <div class="card-body p-0">
                 <div class="row p-2">
                     <div class="col-md-6">
-                        <h3>Dispute Rejected Student List</h3>
+                        <h3>Dispute Resolved Student List</h3>
                         <span v-html="intakeItem.name"></span>
                     </div>
                     <div class="col-md-6 text-right">
@@ -83,7 +83,7 @@
                                     </td>
                                 </tr> -->
                                 <template v-for="(item, index2) in student_item.agent_students">
-                                    <tr :key="item.id" :class="index % 2 ? 'bg-light-primary' : ''">
+                                    <tr :key="item.id" :class="index % 2 ? '' : ''">
                                         <td v-if="index2 == 0" :rowspan="student_item.agent_students.length" class="border">
                                             <small class="badge badge-pill badge-light-primary" v-html="student_item.uni_ref_no"></small>
                                         </td>
@@ -288,9 +288,9 @@ import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
 import Hashids from 'hashids';
 import moment from 'moment';
-import StudentListRequest from '../Partials/StudentListRequest.vue';
-import StudentRequirements from '../Partials/StudentRequirements.vue';
-import ActivityLog from '../Partials/ActivityLog.vue';
+import StudentListRequest from '../../Partials/StudentListRequest.vue';
+import StudentRequirements from '../../Partials/StudentRequirements.vue';
+import ActivityLog from '../../Partials/ActivityLog.vue';
 
 export default{
     name: 'DisputedAllStudentListByIntake',
@@ -705,7 +705,7 @@ export default{
             try {
                 ref.wait_me('.student-list-card');
                 const params = Object.assign({}, this.search)
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_disputed_rejected_student_list_by_intake'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_disputed_resolved_student_list_by_intake'), params);
                 this.studentList = res.data.studentList
                 // this.studentList = res.data.studentList.data.map(item => {
                 //     let submissionStatusData = {}

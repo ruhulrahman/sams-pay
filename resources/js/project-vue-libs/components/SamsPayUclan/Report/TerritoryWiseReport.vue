@@ -1,0 +1,296 @@
+<template>
+    <div>
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-2">
+                        <treeselect v-model="search.territory_id" :options="territoryList" placeholder="Select Territory" id="territory_id" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.intake_id" :options="intakeList" id="intake_id" placeholder="Select Intake" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.intake_year" :options="yearList" id="year_id" placeholder="Select Year" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.account_manager_id" :options="treeselect_uni_users" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
+                    </div>
+                    <div class="col text-right">
+                        <button class="btn btn-primary mr-50" @click="searchData()"><i data-feather='search'></i> Search</button>
+                        <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card wait_me_list_data">
+            <div class="card-body p-0">
+                <div class="row p-2">
+                    <div class="col-md-6">
+                        <h3>Territory Wise Report</h3>
+                    </div>
+                    <div class="col-md-6 d-flex justify-content-end">
+                        <a :href="download_url" download v-tooltip="'Download to excel'" class="mr-1">
+                          <i class="fa fa-cloud-download text-uclan font-size-30" aria-hidden="true"></i>
+                        </a>
+                        <div>
+                          <button type="button" @click="toggle_filter()" class="btn btn-secondary btn-sm waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                        </div>
+                    </div>
+                </div> 
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                              <th>SL</th>
+                              <th>Territory Name</th>
+                              <th>Account Manager</th>
+                              <th class="text-center">Intake</th>
+                              <th class="text-center">Students</th>
+                              <th class="text-center">Comission</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="listData && listData.length > 0">
+                            <tr v-for="(item, index) in listData" :key="index">
+                            <td v-html="index + pagination.slOffset"></td>
+                            <td>
+                                <span v-html="item.territory_name"></span>
+                            </td>
+                            <td>
+                                <span v-html="item.account_manager_name"></span>
+                            </td>
+                            <td class="text-center">
+                                <span v-html="item.intake_name"></span>
+                            </td>
+                            <td class="text-center">
+                                <span @click="gotoAgentWiseStudentListPageClTab(item)" class="badge badge-light-success font-weight-bolder hand" v-html="item.student_count"></span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge badge-light-success font-weight-bolder" v-html="item.total_commission"></span>
+                            </td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                            <th colspan="9" class="text-center">
+                                <span v-if="listData === null">Processing...</span>
+                                <span v-else>
+                                <i
+                                    class="fa fa-exclamation-triangle text-danger"
+                                    aria-hidden="true"
+                                ></i>
+                                Found no agent data.
+                                </span>
+                            </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</template>
+
+<script>
+import feather from "feather-icons";
+import Treeselect from '@riophae/vue-treeselect';
+import Hashids from 'hashids';
+
+export default {
+  name: "CountryWiseReport",
+  metaInfo: {
+      titleTemplate: '%s | Country Wise Report'
+  },
+  components: {
+    Treeselect
+    //BDropdown,
+    //BDropdownItem,
+    // UserCheckIcon,
+  },
+  data: () => {
+    return {
+      listData: null,
+      territoryList: [],
+      intakeList: [],
+      flag: {
+        show_filter: false,
+      },
+      search: {
+          territory_id: null,
+          agent_name: '',
+          agent_code: '',
+          start_date: '',
+          intake_month: null,
+          intake_year: null,
+          intake_id: null,
+          account_manager_id: null,
+          tab: 'territory_wise',
+      },
+      monthList: [],
+      yearList: [],
+      treeselect_uni_users: [],
+      download_url:'#',
+    };
+  },
+  methods: {
+    gotoAgentProfilePage: function (item) {
+        if (this.permission_check('agent_profile')) {
+            let routeData = this.$router.resolve({name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) }});
+            window.open(routeData.href, '_blank');
+        }
+    },
+    gotoAgentWiseStudentListPageClTab: function (item) {
+        if(this.permission_check('confirmed_list')) {
+            let routeData = this.$router.resolve({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.hash_id(item.intake_id),
+                active_tab: 'three',
+            }})
+            window.open(routeData.href, '_blank');
+        }
+    },
+    toggle_filter : function(){
+        this.flag.show_filter=!this.flag.show_filter;
+    },
+    ClearSearchData () {
+        this.search = {
+            territory_id: null,
+            agent_name: '',
+            agent_code: '',
+            start_date: '',
+            intake_month: null,
+            intake_year: null,
+            intake_id: null,
+            account_manager_id: null,
+        }
+        this.getListData();
+    },
+    async searchData() {
+      this.getListData();
+    },
+    gotoDisputeStudentListPage: function (item) {
+      if (this.permission_check("intake_wise_agents")) {
+        this.$router.push({
+          name: "DisputedStudentListByIntake",
+          query: { intake_id: this.hash_id(item.id) },
+        });
+      }
+    },
+    getListData: async function () {
+      var ref = this;
+      var jq = ref.jq();
+      try {
+        // const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage });
+        const params = Object.assign({}, this.search);
+        ref.wait_me(".wait_me_list_data");
+        var res = await jq.get(ref.url("api/v1/uclan/ajax/get_agent_country_territory_wise_report_list"), params);
+        this.listData = res.data.report_list
+        this.gen_download_url();
+      } catch (err) {
+        ref.alert(ref.err_msg(err), "error");
+      } finally {
+        ref.wait_me(".wait_me_list_data", "hide");
+      }
+    },
+    getIntakeList: async function () {
+        var ref=this;
+        var jq=ref.jq();
+
+        try {
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_list'));
+            this.intakeList = res.data.list.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name,
+                }
+            })
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+    },
+    getMonthYearData: async function(){
+
+        var ref=this;
+        var jq=ref.jq();
+        var url=ref.url('api/v1/university/ajax/mulitiple_uni_agent_student_import_init_data');
+
+        try{
+            var res=await jq.get(url);
+            this.monthList = res.data.months;
+            this.yearList = res.data.years;
+
+        } catch (err){
+            ref.alert(ref.err_msg(err), 'error');
+        }
+
+    },
+    getUsersList: async function () {
+        var ref=this;
+        var jq=ref.jq();
+        var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
+        if (res.data.usersList && res.data.usersList.length) {
+            this.treeselect_uni_users = res.data.usersList.map((row)=>{
+                return {
+                    id: row.id,
+                    label: row.name
+                }
+            });
+        }
+    },
+    getTerritoryList: async function () {
+        var ref=this;
+        var jq=ref.jq();
+        var res = await jq.get(ref.url('api/v1/university/ajax/get_active_territory_list_data'));
+        this.territoryList = res.data.list.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        })
+    },
+    gen_download_url: function () {
+        var ref=this;
+        var jq=this.jq();
+        var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+        var institute_id = ref.auth_user.institute_id;
+        this.download_url = ref.url('download/download_agent_country_territory_wise_report_list/'+hash_ids.encode(institute_id));
+        this.search.auth_id = ref.auth_user.id
+        var search_query = jq.param(this.search)
+        this.download_url += '?' + search_query
+
+    },
+  },
+  computed: {
+    store_countries: function () {
+      return this.$store.state.site.countries;
+    },
+    treeselect_countries: function () {
+      return this.store_countries.map((each) => {
+        return {
+          id: each.id,
+          label: each.name,
+        };
+      });
+    },
+  },
+  created: function () {
+    this.setup_urls();
+  },
+  mounted: function () {
+    feather.replace();
+    this.getListData();
+    this.getIntakeList();
+    this.getMonthYearData()
+    this.getUsersList()
+    this.getTerritoryList()
+  },
+};
+</script>
+

@@ -10,8 +10,8 @@
                         <h5 class="content-header-title float-left mt-50">Settings</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-									<li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-									<li class="breadcrumb-item">Settings</li>
+                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
+                                <li class="breadcrumb-item">Settings</li>
                                 <li class="breadcrumb-item active">Role Permissions</li>
                             </ol>
                         </div>
