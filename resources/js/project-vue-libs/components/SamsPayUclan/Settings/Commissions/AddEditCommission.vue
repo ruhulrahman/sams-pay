@@ -25,18 +25,47 @@
         </button>
       </div>
     </div>
-    <div class="form-row mt-1" v-if="form.copy_ucomm.copy_from_prev">
-      <div class="col-md-10">
-        <label for="">Select Previous Configuration</label>
-        <treeselect :options="treeselect_prev_comm_configs" placeholder="Select Previous Configuration" autocomplete="off" v-model="form.copy_ucomm.comm_config_id"/>
+
+    <section v-if="form.copy_ucomm.copy_from_prev">
+
+      <div class="form-row mt-1">
+        <div class="col">
+          <label class="form-row">Intake Duration</label>
+          <flat-pickr
+            id="edit_end_date"
+            v-model="form.copy_ucomm.intake_from"
+            :config="configs.flatpickr"
+            class="form-control form-control-sm"
+            placeholder="From"
+          />
+
+        </div>
+        <div class="col">
+          <!-- <label class="form-row">Intake Duration</label> -->
+          <flat-pickr
+            id="edit_end_date"
+            v-model="form.copy_ucomm.intake_to"
+            :config="configs.flatpickr"
+            class="form-control form-control-sm mt-2"
+            placeholder="To"
+          />
+        </div>
       </div>
-      <div class="col">
-        <button class="btn btn-primary btn-block mt-2" v-on:click="copy_prev_uni_config()">
-          <i class="fa fa-clone" aria-hidden="true"></i>
-          Copy
-        </button>
+
+      <div class="form-row mt-1">
+        <div class="col-md-9">
+          <label for="">Select Previous Configuration</label>
+          <treeselect :options="treeselect_prev_comm_configs" placeholder="Select Previous Configuration" autocomplete="off" v-model="form.copy_ucomm.comm_config_id"/>
+        </div>
+        <div class="col">
+          <button class="btn btn-primary btn-block mt-2" v-on:click="copy_prev_uni_config()">
+            <i class="fa fa-clone" aria-hidden="true"></i>
+            Copy
+          </button>
+        </div>
       </div>
-    </div>
+
+    </section>
 
   </section>
 
@@ -284,7 +313,9 @@ export default {
         },
         copy_ucomm:{
           copy_from_prev: false,
-          comm_config_id: null
+          comm_config_id: null,
+          intake_from:'',
+          intake_to:'',
         }
 			},
       configs: {
@@ -422,7 +453,13 @@ export default {
 
       var ref=this;
 
-      if(!ref.form.copy_ucomm.comm_config_id){
+      if(!ref.form.copy_ucomm.intake_from){
+        ref.alert('Please select intake duration form (start) date.', 'error');
+        return;
+      }else if(!ref.form.copy_ucomm.intake_to){
+        ref.alert('Please select intake duration to (end) date.', 'error');
+        return;
+      }else if(!ref.form.copy_ucomm.comm_config_id){
         ref.alert('Please select previous commission configuration.', 'error');
         return;
       }
@@ -436,8 +473,8 @@ export default {
 
       ref.form.ucomm.title='Copy of '+ref.form.ucomm.title;
       ref.form.ucomm.id='';
-      ref.form.ucomm.intake_from='';
-      ref.form.ucomm.intake_to='';
+      ref.form.ucomm.intake_from=ref.form.copy_ucomm.intake_from;
+      ref.form.ucomm.intake_to=ref.form.copy_ucomm.intake_to;
 
 
     },
