@@ -551,4 +551,7 @@ export default {
   margin-top: 8px;
   border-radius: 25px;
 }
+.border-right-light-gray{
+  border-right: 2px solid #b8b8b8;
+}
 </style>

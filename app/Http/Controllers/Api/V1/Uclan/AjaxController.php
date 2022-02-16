@@ -1578,8 +1578,19 @@ class AjaxController extends Controller{
 				}
 			}
 
+
+			$grand_total = new \stdClass;
+			$grand_total->student_count = 0;
+			$grand_total->commission = 0;
+			
+			foreach($report_list as $item) {
+				$grand_total->student_count += $item->student_count;
+				$grand_total->commission += $item->total_commission;
+			}
+
 			return res_msg('Agent Wise Report data list', 200, [
 				'report_list' => $report_list,
+				'grand_total' => $grand_total,
 			]);
 
 		}  else if($name=="get_intake_list"){

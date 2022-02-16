@@ -36,6 +36,16 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Agent Wise Report</h3>
+                        <div class="d-flex">
+                            <div class="pr-1 border-right-light-gray">
+                                <b v-if="grandTotal.student_count" v-html="'Total Students: ' + float2(grandTotal.student_count)"></b>
+                                <b v-else v-html="'Total Students: - '"></b>
+                            </div>
+                            <div class="pl-1">
+                                <b v-if="grandTotal.commission" v-html="'Total Commission: £ ' + float2(grandTotal.commission)"></b>
+                                <b v-else v-html="'Total Commission: - '"></b>
+                            </div>
+                       </div>
                     </div>
                     <div class="col-md-6 d-flex justify-content-end">
                         <div style="width: 365px;" class="mr-1 form-group row justify-content-end">
@@ -121,6 +131,7 @@ export default {
   },
   data: () => {
     return {
+      grandTotal: null,
       listData: null,
       intakeList: [],
       flag: {
@@ -203,6 +214,7 @@ export default {
         ref.wait_me(".wait_me_list_data");
         var res = await jq.get(ref.url("api/v1/uclan/ajax/get_report_list_by_territory_country_agent_wise"), params);
         this.listData = res.data.report_list
+        this.grandTotal = res.data.grand_total
         this.gen_download_url();
       } catch (err) {
         ref.alert(ref.err_msg(err), "error");
