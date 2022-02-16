@@ -103,8 +103,8 @@
             <th>BANNER CODE</th>
             @endif
 
-            <th>ACCOUNT MANAGER</th>
-            <th>INTAKE</th>
+            {{-- <th>ACCOUNT MANAGER</th>
+            <th>INTAKE</th> --}}
             <th>STUDENTS</th>
             <th>COMISSION</th>
         </tr>
@@ -126,8 +126,8 @@
             <td>{{ $row->agent_code }}</td>
             @endif
             
-            <td>{{ $row->account_manager_name }}</td>
-            <td>{{ $row->intake_name }}</td>
+            {{-- <td>{{ $row->account_manager_name }}</td>
+            <td>{{ $row->intake_name }}</td> --}}
             <td>{{ $row->student_count }}</td>
             <td>{{ $row->total_commission }}</td>
         </tr>

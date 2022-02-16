@@ -1424,7 +1424,7 @@ class AjaxController extends Controller{
 						->join('users', 'agent_companies.account_manager_id', '=', 'users.id')
 						->join('uni_agent_company', 'agent_student_lists.agent_company_id', '=', 'uni_agent_company.agent_company_id')
 						->where('uni_agent_company.uni_id', $auth_uni->id)
-						->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
+						// ->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
 						->select(
 							'uni_intakes.name as intake_name', 'uni_intakes.id as intake_id',
 							'agent_student_lists.id as list_id',
@@ -1434,6 +1434,7 @@ class AjaxController extends Controller{
 							'countries.name as country_name', 'countries.iso_3166_2 as country_code',
 							'territories.name as territory_name',
 						);
+			
 
 			if ($req->intake_id) {
 				$query = $query->where('uni_intakes.id', $req->intake_id);
@@ -1477,9 +1478,14 @@ class AjaxController extends Controller{
 			// 	}
 			// }
 
+			// info($query);
+
         	$report_list = $query->orderBy('uni_intakes.intake_month', 'DESC')
 							->orderBy('agent_companies.name', 'ASC')
 							->get();
+							
+							// $report_list = $query->groupBy('territory_name');
+							// info($report_list);
 
 			foreach($report_list as $item) {
 
@@ -1499,6 +1505,115 @@ class AjaxController extends Controller{
 
 			return res_msg('Agent Wise Report data list', 200, [
 				'report_list' => $report_list,
+			]);
+
+		} else if ($name == "get_report_list_by_territory_country_agent_wise") {
+
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
+
+			$query = DB::table('agent_student_lists') 
+						->join('uni_intakes', 'agent_student_lists.intake_id', '=', 'uni_intakes.id')
+						->join('agent_companies', 'agent_student_lists.agent_company_id', '=', 'agent_companies.id')
+						->join('territories', 'agent_companies.territory_id', '=', 'territories.id')
+						->join('countries', 'agent_companies.country_id', '=', 'countries.id')
+						->join('uni_agent_company', 'agent_student_lists.agent_company_id', '=', 'uni_agent_company.agent_company_id')
+						->join('agent_students', 'agent_student_lists.id', '=', 'agent_students.list_id')
+						->where('uni_agent_company.uni_id', $auth_uni->id)
+						->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
+						->where('agent_students.finance_office_status', $fo_status_completed->id);
+
+
+			if ($req->tab == 'territory_wise') {
+				$query = $query->selectRaw(
+					"territories.name as territory_name, count(agent_students.id) as student_count, sum(agent_students.commission) as total_commission"
+				)->groupBy('territories.id');
+			}
+
+			if ($req->tab == 'country_wise') {
+				$query = $query->selectRaw(
+					"countries.name as country_name, countries.iso_3166_2 as country_code, count(agent_students.id) as student_count, sum(agent_students.commission) as total_commission"
+				)->groupBy('countries.id');
+			}
+
+			if ($req->tab == 'agent_wise') {
+				$query = $query->selectRaw(
+					"agent_companies.name as agent_name, agent_companies.agent_code, count(agent_students.id) as student_count, sum(agent_students.commission) as total_commission"
+				)->groupBy('agent_companies.id');
+			}
+
+			if ($req->intake_id) {
+				$query = $query->where('uni_intakes.id', $req->intake_id);
+			}
+
+			if ($req->intake_year) {
+				$query = $query->whereYear('uni_intakes.intake_month', $req->intake_year);
+			}
+
+			if ($req->agent_code) {
+				$query = $query->where('agent_companies.agent_code', $req->agent_code);
+			}
+
+			if ($req->agent_name) {
+				$query = $query->where('agent_companies.name', 'like', "{$req->agent_name}%");
+			}
+			
+			if ($req->country_id) {
+				$query = $query->where('countries.id', $req->country_id);
+			}
+			
+			if ($req->territory_id) {
+				$query = $query->where('territories.id', $req->territory_id);
+			}
+			
+			if ($req->account_manager_id) {
+				$query = $query->where('users.id', $req->account_manager_id);
+			}
+
+        	$report_list = $query->get();
+
+			if ($req->tab == 'country_wise') {
+				foreach($report_list as $item) {
+					$item->flag_url = flag_url($item->country_code);
+				}
+			}
+
+			return res_msg('Agent Wise Report data list', 200, [
+				'report_list' => $report_list,
+			]);
+
+		}  else if($name=="get_intake_list"){
+			$intake_status_published = get_status('intake_status_published');
+			$intake_status_draft = get_status('intake_status_draft');
+
+			$list=model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id,
+				// 'status' => $intake_status_published->id
+			])->where('status', '!=', $intake_status_draft->id)->orderBy(
+				'intake_month', 'DESC'
+			)->get();
+
+			$cl_status_confirmed =get_status('cl_status_confirmed');
+			$fo_status_completed =get_status('student_fo_status_completed');
+
+						// ->where('agent_students.finance_office_status', $fo_status_completed->id);
+			foreach($list as $intake) {
+				$confirmed_list_exist = $intake->related_agent_list()->where([
+					'cl_status' => $cl_status_confirmed->id
+				])->exists();
+
+				$confirmed_student_exist = $intake->students()->where([
+					'finance_office_status' => $fo_status_completed->id
+				])->exists();
+				if ($confirmed_list_exist && $confirmed_student_exist) {
+					$intake->confirmed_student_exist = TRUE;
+				} else {
+					$intake->confirmed_student_exist = FALSE;
+				}
+			}
+
+			return res_msg('University intake data list', 200, [
+				'list' => $list
 			]);
 
 		}
@@ -3470,6 +3585,109 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Bank account information updated successfully!');
+		} else if ($name == "store_faculty_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required|unique:uni_faculties,name',
+				]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$faculty = model('UniFaculty')::create([
+				'name' => $req->name,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Faculty created successfully!');
+
+		} else if ($name == "update_faculty_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required|unique:uni_faculties,name,'.$req->id,
+				]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$faculty = model('UniFaculty')::find($req->id);
+
+			$faculty->update([
+				'name' => $req->name,
+				'status' => $req->status == TRUE ? 1 : 0,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Faculty updated successfully!');
+
+		} else if ($name == "delete_faculty_data") {
+
+			$faculty = model('UniFaculty')::find($req->id);
+			$faculty->delete();
+
+			return res_msg('Faculty deleted successfully!');
+
+		} else if ($name == "store_course_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required|unique:uni_courses,name',
+					'short_name' => 'required',
+					'faculty_id' => 'required',
+				]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			model('UnCourse')::create([
+				'faculty_id' => $req->faculty_id,
+				'name' => $req->name,
+				'short_name' => $req->name,
+				'created_at' => $carbon->now()
+			]);
+
+			return res_msg('Course created successfully!');
+
+		} else if ($name == "update_course_data") {
+			
+			$validator = Validator::make($req->all(),[
+					'name' => 'required|unique:uni_courses,name,'.$req->id,
+					'short_name' => 'required',
+					'faculty_id' => 'required',
+				]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$course = model('UnCourse')::find($req->id);
+
+			$course->update([
+				'faculty_id' => $req->faculty_id,
+				'name' => $req->name,
+				'short_name' => $req->name,
+				'updated_at' => $carbon->now()
+			]);
+
+			return res_msg('Course updated successfully!');
+
+		} else if ($name == "delete_course_data") {
+
+			$course = model('UniCourse')::find($req->id);
+			$course->delete();
+
+			return res_msg('Course deleted successfully!');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

@@ -534,9 +534,9 @@ export default{
                     },
                     {
                         id:'report',
-                        label:'Report',
+                        label:'Reports',
                         icon_type: 'fontawesome',
-                        icon:'fa fa-flag',
+                        icon:'fa fa-bar-chart',
                         expand:false,
                         children: null,
                         url:'/report-list',

@@ -1454,7 +1454,7 @@ class DownloadController extends Controller{
 				$searchingData->page_title = 'Territory Wise Report';
 			}
 			$searchingData->tab = $req->tab;
-			$searchingData->col_number = $req->tab == 'agent_wise' ? 7 : 6;
+			$searchingData->col_number = $req->tab == 'agent_wise' ? 5 : 4;
 			$searchingData->agent_code = $req->agent_code;
 			$searchingData->agent_name = $req->agent_name;
 			$searchingData->intake_year = $req->intake_year;
@@ -1468,24 +1468,53 @@ class DownloadController extends Controller{
 			$cl_status_confirmed =get_status('cl_status_confirmed');
 			$fo_status_completed =get_status('student_fo_status_completed');
 
+			// $query = DB::table('agent_student_lists') 
+			// 			->join('uni_intakes', 'agent_student_lists.intake_id', '=', 'uni_intakes.id')
+			// 			->join('agent_companies', 'agent_student_lists.agent_company_id', '=', 'agent_companies.id')
+			// 			->join('countries', 'agent_companies.country_id', '=', 'countries.id')
+			// 			->join('territories', 'agent_companies.territory_id', '=', 'territories.id')
+			// 			->join('users', 'agent_companies.account_manager_id', '=', 'users.id')
+			// 			->join('uni_agent_company', 'agent_student_lists.agent_company_id', '=', 'uni_agent_company.agent_company_id')
+			// 			->where('uni_agent_company.uni_id', $args[0])
+			// 			->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
+			// 			->select(
+			// 				'uni_intakes.name as intake_name', 'uni_intakes.id as intake_id',
+			// 				'agent_student_lists.id as list_id',
+			// 				'agent_student_lists.agent_company_id',
+			// 				'agent_companies.name as agent_name', 'agent_companies.agent_code',
+			// 				'users.name as account_manager_name',
+			// 				'countries.name as country_name', 'countries.iso_3166_2 as country_code',
+			// 				'territories.name as territory_name',
+			// 			);
+
 			$query = DB::table('agent_student_lists') 
-						->join('uni_intakes', 'agent_student_lists.intake_id', '=', 'uni_intakes.id')
-						->join('agent_companies', 'agent_student_lists.agent_company_id', '=', 'agent_companies.id')
-						->join('countries', 'agent_companies.country_id', '=', 'countries.id')
-						->join('territories', 'agent_companies.territory_id', '=', 'territories.id')
-						->join('users', 'agent_companies.account_manager_id', '=', 'users.id')
-						->join('uni_agent_company', 'agent_student_lists.agent_company_id', '=', 'uni_agent_company.agent_company_id')
-						->where('uni_agent_company.uni_id', $args[0])
-						->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
-						->select(
-							'uni_intakes.name as intake_name', 'uni_intakes.id as intake_id',
-							'agent_student_lists.id as list_id',
-							'agent_student_lists.agent_company_id',
-							'agent_companies.name as agent_name', 'agent_companies.agent_code',
-							'users.name as account_manager_name',
-							'countries.name as country_name', 'countries.iso_3166_2 as country_code',
-							'territories.name as territory_name',
-						);
+					->join('uni_intakes', 'agent_student_lists.intake_id', '=', 'uni_intakes.id')
+					->join('agent_companies', 'agent_student_lists.agent_company_id', '=', 'agent_companies.id')
+					->join('territories', 'agent_companies.territory_id', '=', 'territories.id')
+					->join('countries', 'agent_companies.country_id', '=', 'countries.id')
+					->join('uni_agent_company', 'agent_student_lists.agent_company_id', '=', 'uni_agent_company.agent_company_id')
+					->join('agent_students', 'agent_student_lists.id', '=', 'agent_students.list_id')
+					->where('uni_agent_company.uni_id', $args[0])
+					->where('agent_student_lists.cl_status', $cl_status_confirmed->id)
+					->where('agent_students.finance_office_status', $fo_status_completed->id);
+
+			if ($req->tab == 'territory_wise') {
+				$query = $query->selectRaw(
+					"territories.name as territory_name, count(agent_students.id) as student_count, sum(agent_students.commission) as total_commission"
+				)->groupBy('territories.id');
+			}
+
+			if ($req->tab == 'country_wise') {
+				$query = $query->selectRaw(
+					"countries.name as country_name, countries.iso_3166_2 as country_code, count(agent_students.id) as student_count, sum(agent_students.commission) as total_commission"
+				)->groupBy('countries.id');
+			}
+
+			if ($req->tab == 'agent_wise') {
+				$query = $query->selectRaw(
+					"agent_companies.name as agent_name, agent_companies.agent_code, count(agent_students.id) as student_count, sum(agent_students.commission) as total_commission"
+				)->groupBy('agent_companies.id');
+			}
 
 			if ($req->intake_id) {
 				$query = $query->where('uni_intakes.id', $req->intake_id);
@@ -1523,22 +1552,14 @@ class DownloadController extends Controller{
 				$searchingData->acc_manager = $user->name;
 			}
 
-        	$report_list = $query->orderBy('uni_intakes.intake_month', 'DESC')
-							->orderBy('agent_companies.name', 'ASC')
-							->get();
+        	$report_list = $query->get();
 
+			if ($req->tab == 'country_wise') {
+				foreach($report_list as $item) {
+					$item->flag_url = flag_url($item->country_code);
+				}
+			}
 			foreach($report_list as $item) {
-
-				$item->student_count = model('AgentStudent')::where([
-						'finance_office_status' => $fo_status_completed->id,
-						'list_id' => $item->list_id,
-					])->count();
-
-				$item->total_commission = model('AgentStudent')::where([
-						'finance_office_status' => $fo_status_completed->id,
-						'list_id' => $item->list_id,
-					])->sum('commission');
-
 				$searchingData->grand_total_commission += $item->total_commission;
 			}
 
@@ -1550,7 +1571,7 @@ class DownloadController extends Controller{
 			$university = model('University')::find($auth_user->institute_id);
 			$searchingData->university = $university->name;
 
-            return Excel::download(new UniversityAgentStudentReport($report_list, $searchingData), 'Agent Wise Report-'.date("d-m-Y-H:i:s").'.xlsx');
+            return Excel::download(new UniversityAgentStudentReport($report_list, $searchingData), "{$searchingData->page_title}-".date("d-m-Y-H:i:s").'.xlsx');
 
 		}
         

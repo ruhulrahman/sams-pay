@@ -11,15 +11,12 @@
                     <div class="col-md-2">
                         <treeselect v-model="search.territory_id" :options="territoryList" placeholder="Select Territory" id="territory_id" autocomplete="off"/>
                     </div>
-                    <div class="col-md-2">
-                        <treeselect v-model="search.intake_id" :options="intakeList" id="intake_id" placeholder="Select Intake" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-2">
+                    <!-- <div class="col-md-2">
                         <treeselect v-model="search.intake_year" :options="yearList" id="year_id" placeholder="Select Year" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.account_manager_id" :options="treeselect_uni_users" id="supervisor_id" placeholder="Account Manager" autocomplete="off"/>
-                    </div>
+                    </div> -->
                     <div class="col text-right">
                         <button class="btn btn-primary mr-50" @click="searchData()"><i data-feather='search'></i> Search</button>
                         <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
@@ -35,6 +32,12 @@
                         <h3>Territory Wise Report</h3>
                     </div>
                     <div class="col-md-6 d-flex justify-content-end">
+                        <div style="width: 365px;" class="mr-1 form-group row justify-content-end">
+                            <label for="intake_id" class="col-sm-4 col-form-label">Select Intake</label>
+                            <div class="col-sm-7 p-0">
+                                <treeselect v-model="search.intake_id" :options="intakeList" id="intake_id" placeholder="Select Intake" autocomplete="off"/>
+                            </div>
+                        </div>
                         <a :href="download_url" download v-tooltip="'Download to excel'" class="mr-1">
                           <i class="fa fa-cloud-download text-uclan font-size-30" aria-hidden="true"></i>
                         </a>
@@ -50,8 +53,6 @@
                             <tr>
                               <th>SL</th>
                               <th>Territory Name</th>
-                              <th>Account Manager</th>
-                              <th class="text-center">Intake</th>
                               <th class="text-center">Students</th>
                               <th class="text-center">Comission</th>
                             </tr>
@@ -62,17 +63,11 @@
                             <td>
                                 <span v-html="item.territory_name"></span>
                             </td>
-                            <td>
-                                <span v-html="item.account_manager_name"></span>
+                            <td class="text-center">
+                                <span v-html="float2(item.student_count)"></span>
                             </td>
                             <td class="text-center">
-                                <span v-html="item.intake_name"></span>
-                            </td>
-                            <td class="text-center">
-                                <span @click="gotoAgentWiseStudentListPageClTab(item)" class="badge badge-light-success font-weight-bolder hand" v-html="item.student_count"></span>
-                            </td>
-                            <td class="text-center">
-                                <span class="badge badge-light-success font-weight-bolder" v-html="item.total_commission"></span>
+                                &#163; <span v-html="float2(item.total_commission)"></span>
                             </td>
                             </tr>
                         </tbody>
@@ -139,7 +134,17 @@ export default {
       download_url:'#',
     };
   },
+  watch: {
+    'search.intake_id': function () {
+        this.getListData()
+    },
+  },
   methods: {
+    // onChangeData: function(intake_id) {
+    //     console.log(intake_id)
+    //     console.log('Ruhul')
+    //     this.getListData()
+    // },
     gotoAgentProfilePage: function (item) {
         if (this.permission_check('agent_profile')) {
             let routeData = this.$router.resolve({name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) }});
@@ -167,10 +172,12 @@ export default {
             start_date: '',
             intake_month: null,
             intake_year: null,
-            intake_id: null,
+            // intake_id: null,
             account_manager_id: null,
+            tab: 'territory_wise',
         }
-        this.getListData();
+        this.getIntakeList()
+        this.getListData()
     },
     async searchData() {
       this.getListData();
@@ -189,8 +196,9 @@ export default {
       try {
         // const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage });
         const params = Object.assign({}, this.search);
+        console.log('params', params)
         ref.wait_me(".wait_me_list_data");
-        var res = await jq.get(ref.url("api/v1/uclan/ajax/get_agent_country_territory_wise_report_list"), params);
+        var res = await jq.get(ref.url("api/v1/uclan/ajax/get_report_list_by_territory_country_agent_wise"), params);
         this.listData = res.data.report_list
         this.gen_download_url();
       } catch (err) {
@@ -204,13 +212,17 @@ export default {
         var jq=ref.jq();
 
         try {
-            var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_list'));
+            var res = await jq.get(ref.url('api/v1/uclan/ajax/get_intake_list'));
             this.intakeList = res.data.list.map(item => {
                 return {
                     id: item.id,
                     label: item.name,
                 }
             })
+            if (res.data.list && res.data.list.length) {
+                const intakeObj = res.data.list.find(item => item.confirmed_student_exist == true)
+                this.search.intake_id = intakeObj.id
+            }
         } catch (err) {
             ref.alert(ref.err_msg(err), 'error');
         }
@@ -285,11 +297,11 @@ export default {
   },
   mounted: function () {
     feather.replace();
-    this.getListData();
     this.getIntakeList();
     this.getMonthYearData()
     this.getUsersList()
     this.getTerritoryList()
+    this.getListData();
   },
 };
 </script>
