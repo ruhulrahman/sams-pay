@@ -61,6 +61,9 @@ import UserSignUp from './UserSignUp.vue';
 
 import ChangePassword from './User/ChangePassword.vue';
 import ReportList from './Report/ReportList.vue';
+import Faculty from './Settings/Faculty.vue';
+import Course from './Settings/Course.vue';
+import CourseTuitionFees from './Settings/CourseTuitionFees.vue';
 
 export default [
   { 
@@ -289,5 +292,20 @@ export default [
     path: '/report-list',
     component: ReportList,
     name: 'ReportList'
-  }
+  },
+  {
+    path: '/settings/faculty_list',
+    component: Faculty,
+    name: 'Faculty'
+  }, 
+  {
+    path: '/settings/course_list',
+    component: Course,
+    name: 'Course'
+  }, 
+  {
+    path: '/settings/course_tuition_fees_list',
+    component: CourseTuitionFees,
+    name: 'CourseTuitionFees'
+  }, 
 ]
