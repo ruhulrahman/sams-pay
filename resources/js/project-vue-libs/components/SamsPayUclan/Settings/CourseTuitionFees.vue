@@ -340,12 +340,11 @@ export default{
 
             const editItem = {
                 id: item.id,
-                faculty_id: item.course ? item.course.faculty_id : null,
+                faculty_id: item.faculty_id,
                 course_id: item.course_id,
                 session_start_date: moment(item.session_start_date).format("DD MMM YYYY"),
                 session_end_date: moment(item.session_end_date).format("DD MMM YYYY"),
                 tuition_fees: item.tuition_fees,
-                role_id: item.user_role ? item.user_role.role_id : null,
             }
 
             this.form.course_tuition_fees = JSON.parse(JSON.stringify(editItem))

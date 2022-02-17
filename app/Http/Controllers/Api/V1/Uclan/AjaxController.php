@@ -3719,6 +3719,7 @@ class AjaxController extends Controller{
 			$faculty = model('UniFaculty')::create([
 				'uni_id' => $auth_uni->id,
 				'name' => $req->name,
+				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
@@ -3741,6 +3742,7 @@ class AjaxController extends Controller{
 			$faculty->update([
 				'name' => $req->name,
 				'active' => $req->active == 'true' ? 1 : 0,
+				'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
 
@@ -3752,6 +3754,7 @@ class AjaxController extends Controller{
 
 			$UniFaculty->update([
 				'active' => $req->active == 'true' ? 1 : 0,
+				'updated_by' => $auth_user->id,
 			]);
 
 			return res_msg('Faculty active status updated successfully!');
@@ -3782,6 +3785,7 @@ class AjaxController extends Controller{
 				'faculty_id' => $req->faculty_id,
 				'name' => $req->name,
 				'short_name' => $req->short_name,
+				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
@@ -3808,6 +3812,7 @@ class AjaxController extends Controller{
 				'faculty_id' => $req->faculty_id,
 				'name' => $req->name,
 				'short_name' => $req->short_name,
+				'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
 
@@ -3841,6 +3846,7 @@ class AjaxController extends Controller{
 				'session_start_date' => new Carbon($req->session_start_date),
 				'session_end_date' => new Carbon($req->session_end_date),
 				'tuition_fees' => $req->tuition_fees,
+				'created_by' => $auth_user->id,
 				'created_at' => $carbon->now()
 			]);
 
@@ -3869,6 +3875,7 @@ class AjaxController extends Controller{
 				'session_start_date' => new Carbon($req->session_start_date),
 				'session_end_date' => new Carbon($req->session_end_date),
 				'tuition_fees' => $req->tuition_fees,
+				'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()
 			]);
 
@@ -3881,7 +3888,28 @@ class AjaxController extends Controller{
 
 			return res_msg('Course Tuition Fee deleted successfully!');
 
-		}
+		} 
+		// else if ($name == "course_tuition_fee_data_insert_query") {
+
+		// 	$courses = model('UniCourse')::get();
+
+		// 	foreach ($courses as $course) {
+				
+		// 		model('UniCourseTuitionFee')::create([
+		// 			'uni_id' => 1,
+		// 			'course_id' => $course->id,
+		// 			'session_start_date' => new Carbon('2021-08-01'),
+		// 			'session_end_date' => new Carbon('2022-07-31'),
+		// 			'tuition_fees' => 0,
+		// 			'created_by' => 1,
+		// 			'created_at' => $carbon->now()
+		// 		]);
+		// 	}
+
+
+		// 	return res_msg('Course Tuition Fee updated successfully!');
+
+		// }
 
 		return response(['msg' => 'Name argument not specified.'], 403);
 
