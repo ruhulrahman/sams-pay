@@ -114,6 +114,17 @@
                             </tr>
                         </tbody>
                     </table>
+                    
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
                 </div>
             </div>
         </div>
@@ -180,6 +191,7 @@ import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
 import moment from 'moment';
+import { BPagination } from 'bootstrap-vue';
 
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
@@ -196,6 +208,7 @@ export default{
         EditIcon,
         Trash2Icon,
         XIcon,
+        BPagination
     },
     data:()=>{
         return {
