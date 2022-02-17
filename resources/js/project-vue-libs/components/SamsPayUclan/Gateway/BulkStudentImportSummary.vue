@@ -98,8 +98,8 @@
                 <thead>
                   <tr>
                     <th width="75px">#</th>
+                    <th>Student ID</th>
                     <th>Banner Code</th>
-                    <th>Uni Ref.</th>
                     <th>Student</th>
                     <th>Intake</th>
                     <!-- <th>University</th> -->
@@ -113,12 +113,22 @@
                 <tbody v-if="listData && listData.length > 0">
                   <tr v-for="(item, index) in listData" :key="index">
                     <td v-html="index + pagination.slOffset"></td>
+                    <td v-html="item.uni_ref_no"></td>
                     <td>
                       <span v-html="item.agent_ref_no"></span>
                       <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
                     </td>
-                    <td v-html="item.uni_ref_no"></td>
-                    <td v-html="item.first_name + ' ' + item.last_name"></td>
+                    <td>
+                      <span v-if="item.first_name && item.last_name">
+                        {{ item.first_name }} {{ item.last_name }}
+                      </span>
+                      <span v-else-if="item.first_name">
+                        {{ item.first_name }}
+                      </span>
+                      <span v-else-if="item.last_name">
+                        {{ item.last_name }}
+                      </span>
+                    </td>
                     <td>
 
                       <span v-if="item.intake" v-html="item.intake.name"></span>
