@@ -46,10 +46,9 @@
                             <tr>
                                 <th>SL</th>
                                 <th>Faculty</th>
-                                <th>Course Name</th>
-                                <th>Session Start</th>
-                                <th>Session End</th>
-                                <th>Tuition Fees</th>
+                                <th>Course Title</th>
+                                <th class="text-center">Academic Year</th>
+                                <th class="text-right">Tuition Fees</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
                         </thead>
@@ -62,13 +61,11 @@
                                 <td>
                                     <span v-if="item.course" v-html="item.course.name"></span>
                                 </td>
-                                <td>
-                                    <span v-html="dDate(item.session_start_date)"></span>
+                                <td class="text-center">
+                                    <span v-html="dYear(item.session_start_date)"></span> / 
+                                    <span v-html="dYear(item.session_end_date)"></span>
                                 </td>
-                                <td>
-                                    <span v-html="dDate(item.session_end_date)"></span>
-                                </td>
-                                <td>
+                                <td class="text-right">
                                     <span v-html="float(item.tuition_fees)"></span>
                                 </td>
                                 <td class="text-center">
