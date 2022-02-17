@@ -88,7 +88,7 @@
                                     <span v-html="dYear(item.session_end_date)"></span>
                                 </td>
                                 <td class="text-right">
-                                    <span v-html="float(item.tuition_fees)"></span>
+                                    <span v-html="'£ ' + float(item.tuition_fees)"></span>
                                 </td>
                                 <td class="text-center">
 
@@ -114,7 +114,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    
+
                     <b-pagination
                         class="mt-1 mr-1"
                         align="right"

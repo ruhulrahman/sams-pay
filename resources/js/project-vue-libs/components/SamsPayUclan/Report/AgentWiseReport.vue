@@ -236,7 +236,9 @@ export default {
             })
             if (res.data.list && res.data.list.length) {
                 const intakeObj = res.data.list.find(item => item.confirmed_student_exist == true)
-                this.search.intake_id = intakeObj.id
+                if (intakeObj) {
+                    this.search.intake_id = intakeObj.id
+                }
             }
         } catch (err) {
             ref.alert(ref.err_msg(err), 'error');

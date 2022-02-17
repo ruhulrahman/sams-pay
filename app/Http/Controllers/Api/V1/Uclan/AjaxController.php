@@ -1724,7 +1724,7 @@ class AjaxController extends Controller{
 				$query->where('uni_course_tuition_fees.tuition_fees', $req->tuition_fees);
 			}
 
-			// $query->orderBy('uni_faculties.name', 'ASC')->orderBy('uni_courses.name', 'ASC');
+			$query->orderBy('uni_faculties.name', 'ASC')->orderBy('uni_courses.name', 'ASC');
 			$total_row_count = (clone $query)->count();
 			$list = $query->paginate($default_per_page);
 
