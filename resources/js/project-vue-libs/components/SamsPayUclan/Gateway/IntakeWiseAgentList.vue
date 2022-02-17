@@ -182,8 +182,8 @@
                                 <th><span v-tooltip="'List Reference ID'">List Ref</span></th>
                                 <th>Business Name &#38; Banner CODE</th>
                                 <!-- <th>Total Students</th> -->
-                                <th class="px-1">Students</th>
-                                <!-- <th class="text-center">Auto Verified</th> -->
+                                <th class="px-1" v-tooltip="'Submitted Students'">S.Students</th>
+                                <th class="text-center" v-tooltip="'Verified Students'">V.Students</th>
                                 <!-- <th>Dispute</th> -->
                                 <th class="text-right"><span v-tooltip="'Projected Commission'">Projected Comm</span></th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
@@ -278,9 +278,11 @@
                                     </div> -->
                                 </td>
 
-                                <!-- <td class="text-center auto-verified">
-                                    <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
-                                </td> -->
+                                <td class="text-center auto-verified">
+                                    <!-- <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span> -->
+                                    <span v-if="item.intake.bulk_verification_status_id == 10" class="badge badge-light-success" v-tooltip="item.verified_students > 1 ? item.verified_students + ' Students Verified' :  item.verified_students + ' Student Verified'" v-html="item.verified_students"></span>
+                                    <span v-else v-html="'-'"></span>
+                                </td>
 
                                 <!-- <td>
                                     <small class="badge badge-light-secondary" v-html="item.student_total"></small><br>

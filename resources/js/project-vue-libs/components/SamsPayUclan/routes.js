@@ -33,8 +33,8 @@ import BulkVerficationList from './Gateway/BulkVerficationList.vue';
 import AddAgentMultipleStudent from './Gateway/AddAgentMultipleStudent.vue';
 
 // import AgencyWiseBulkStudent from './Gateway/AgencyWiseBulkStudent.vue';
-import DisputedStudentListByIntake from './Gateway/DisputedStudentListByIntake.vue';
-import DisputedIntakeList from './Gateway/DisputedIntakeList.vue';
+import DisputedStudentListByIntake from './Gateway/Dispute/DisputedStudentListByIntake.vue';
+import DisputedIntakeList from './Gateway/Dispute/DisputedIntakeList.vue';
 import ForgotPassword from './ForgotPassword.vue';
 import ResetPassword from './ResetPassword.vue';
 
@@ -60,6 +60,10 @@ import Invoices from './Invoice/Invoices-old';
 import UserSignUp from './UserSignUp.vue';
 
 import ChangePassword from './User/ChangePassword.vue';
+import ReportList from './Report/ReportList.vue';
+import Faculty from './Settings/Faculty.vue';
+import Course from './Settings/Course.vue';
+import CourseTuitionFees from './Settings/CourseTuitionFees.vue';
 
 export default [
   { 
@@ -278,9 +282,30 @@ export default [
     path: '/user-signup/:token',
     component: UserSignUp,
     name: 'UserSignUp'
-  }, {
+  },
+  {
     path: '/user/change-password',
     component: ChangePassword,
     name: 'ChangePassword'
-  }
+  },
+  {
+    path: '/report-list',
+    component: ReportList,
+    name: 'ReportList'
+  },
+  {
+    path: '/settings/faculty_list',
+    component: Faculty,
+    name: 'Faculty'
+  }, 
+  {
+    path: '/settings/course_list',
+    component: Course,
+    name: 'Course'
+  }, 
+  {
+    path: '/settings/course_tuition_fees_list',
+    component: CourseTuitionFees,
+    name: 'CourseTuitionFees'
+  }, 
 ]

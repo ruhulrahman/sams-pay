@@ -965,7 +965,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.agency-list-card');
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list'), params);
                 //console.log('this.agencyList  ========', res.data)
                 this.agencyList = res.data.map(item => {

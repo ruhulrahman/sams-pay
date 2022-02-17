@@ -23,7 +23,7 @@
                 <section class="modern-horizontal-wizard">
                     <div class="bs-stepper wizard-modern modern-wizard-example">
                         <div class="bs-stepper-header">
-                            <div v-if="permission_check('international_office')" class="step ulan_custom_steper" :class="[isActive('one') ? activeClass : '', errorClass]">
+                            <div class="step ulan_custom_steper" :class="[isActive('one') ? activeClass : '', errorClass]">
                                 <button  @click="setActive('one')" class="step-trigger">
                                     <span class="bs-stepper-box">Dispute All Students</span>
                                     <!-- <span class="bs-stepper-label">
@@ -31,7 +31,7 @@
                                     </span> -->
                                 </button>
                             </div>
-                            <div v-if="permission_check('finance_office')" class="step ulan_custom_steper" :class="[isActive('two') ? activeClass : '', errorClass]">
+                            <div  class="step ulan_custom_steper" :class="[isActive('two') ? activeClass : '', errorClass]">
                                 <button  @click="setActive('two')" type="button" class="step-trigger">
                                     <span class="bs-stepper-box">Resolved Students</span>
                                     <!-- <span class="bs-stepper-label">
@@ -39,7 +39,7 @@
                                     </span> -->
                                 </button>
                             </div>
-                            <div v-if="permission_check('confirmed_list')" class="step ulan_custom_steper" :class="[isActive('three') ? activeClass : '', errorClass]">
+                            <div class="step ulan_custom_steper" :class="[isActive('three') ? activeClass : '', errorClass]">
                                 <button @click="setActive('three')" type="button" class="step-trigger">
                                     <span class="bs-stepper-box">Rejected Students</span>
                                     <!-- <span class="bs-stepper-label">
@@ -82,7 +82,7 @@
 </template>
 
 <script>
-import MainLayout from '../MainLayout.vue';
+import MainLayout from '../../MainLayout.vue';
 import feather from 'feather-icons';
 
 

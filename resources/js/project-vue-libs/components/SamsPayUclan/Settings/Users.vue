@@ -221,6 +221,8 @@ export default{
                         const objData = { active : item.active == 1 ? true : false }
                         return Object.assign({}, item, objData)
                     })
+                } else {
+                    this.listData = []
                 }
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

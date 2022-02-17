@@ -147,7 +147,7 @@
 </template>
 
 <script>
-import MainLayout from "../MainLayout.vue";
+import MainLayout from "../../MainLayout.vue";
 import feather from "feather-icons";
 // import { BFormCheckbox } from 'bootstrap-vue'
 //import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';

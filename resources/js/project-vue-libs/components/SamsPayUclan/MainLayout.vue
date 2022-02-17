@@ -531,7 +531,18 @@ export default{
                         active_routes: [
                             'MarketingSuiteAddAndUpdate',
                         ],
-                    }/* ,{
+                    },
+                    {
+                        id:'report',
+                        label:'Reports',
+                        icon_type: 'fontawesome',
+                        icon:'fa fa-bar-chart',
+                        expand:false,
+                        children: null,
+                        url:'/report-list',
+                        permission: 'report_list',
+                    }
+                    /* ,{
                         id:'communication',
                         label:'Communication',
                         icon:'mail',
@@ -694,13 +705,38 @@ export default{
                                 icon: 'lock',
                                 url:'/settings/role-permissions',
                                 permission: 'role_permissions',
-                            }, {
+                            },
+                            {
                                 id: 'user_role',
                                 label: 'Users',
                                 icon_type: 'fontawesome',
                                 icon: 'fa fa-users',
                                 url:'/settings/users',
                                 permission: 'user_management',
+                            },
+                            {
+                                id: 'faculty_list',
+                                label: 'Faculty',
+                                icon_type: 'fontawesome',
+                                icon: 'fa fa-bookmark',
+                                url:'/settings/faculty_list',
+                                permission: 'faculty_list',
+                            },
+                            {
+                                id: 'course_list',
+                                label: 'Course',
+                                icon_type: 'fontawesome',
+                                icon: 'fa fa-book',
+                                url:'/settings/course_list',
+                                permission: 'course_list',
+                            },
+                            {
+                                id: 'course_tuition_fees_list',
+                                label: 'Course Tuition Fees',
+                                icon_type: 'fontawesome',
+                                icon: 'fa fa-gbp',
+                                url:'/settings/course_tuition_fees_list',
+                                permission: 'course_tuition_fees_list',
                             },
                             // {
                             //     id: 'role_permit',
