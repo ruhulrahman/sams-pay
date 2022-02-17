@@ -20,22 +20,44 @@
             </div>
         </div>
 
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.faculty_id" :options="facultyList" id="faculty_id" placeholder="Select faculty" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.course_id" :options="courseList" id="course_id" placeholder="Select course" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.tuition_fees" class="form-control" id="tuition_fees" placeholder="Tuition fees">
+                    </div>
+                    <div class="col text-right">
+                        <button class="btn btn-primary mr-50" @click="searchData()"><i data-feather='search'></i> Search</button>
+                        <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3>Course Tuition Fees List</h3>
-                        <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + getListTotalLength(listData)"></small>
+                        <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalRowCount"></small>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
                             <i data-feather="plus-square"></i>
                             Add New Course Tuition Fees
                         </button>
-                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-user">
-                            <i data-feather="plus-square"></i>
-                            Add New Region
-                        </router-link> -->
+                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light ml-1"><i data-feather='filter'></i></button>
                     </div>
                 </div>
             </div>
@@ -54,12 +76,12 @@
                         </thead>
                         <tbody v-if="listData && listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
-                                <td v-html="index + 1"></td>
+                                <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <span v-if="item.course" v-html="item.course.faculty.name"></span>
+                                    <span v-html="item.faculty_name"></span>
                                 </td>
                                 <td>
-                                    <span v-if="item.course" v-html="item.course.name"></span>
+                                    <span v-html="item.course_name"></span>
                                 </td>
                                 <td class="text-center">
                                     <span v-html="dYear(item.session_start_date)"></span> / 
@@ -178,8 +200,10 @@ export default{
     data:()=>{
         return {
             saveData: true,
+            totalRowCount: 0,
             flag:{
-                show_right_sidebar_form:false
+                show_right_sidebar_form:false,
+                show_filter:false
             },
             form: {
                 course_tuition_fees: {
@@ -200,6 +224,11 @@ export default{
                     minDate: ''
                 }        
             },
+            search: {
+                faculty_id: null,
+                course_id: null,
+                tuition_fees: '',
+            },
             listData: null,
             facultyList:[],
             courseAllDataList:[],
@@ -214,9 +243,26 @@ export default{
     watch: {
         'form.course_tuition_fees.faculty_id': function(faculty_id) {
             this.findCourseListByFacultyId(faculty_id)
+        },
+        'search.faculty_id': function(faculty_id) {
+            this.findCourseListByFacultyId(faculty_id)
         }
     },
     methods:{
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
+        searchData: function() {
+            this.getListData()
+        },
+        ClearSearchData () {
+            this.search = {
+                faculty_id: null,
+                course_id: null,
+                tuition_fees: '',
+            }
+            this.getListData()
+        },
         getListTotalLength: function (listData) {
             if (listData && listData.length) {
                 return listData.length
@@ -240,8 +286,11 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_course_tuition_fees_list'));
-                this.listData = res.data.list
+                const params = Object.assign({ page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_course_tuition_fees_list'), params);
+                this.listData = res.data.list.data
+                this.totalRowCount = res.data.total_row_count
+                this.paginationData(res.data.list)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -353,7 +402,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_course_list'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_dropdown_course_list'));
                 this.courseAllDataList = res.data.list
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

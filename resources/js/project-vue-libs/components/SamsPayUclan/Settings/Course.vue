@@ -20,22 +20,45 @@
             </div>
         </div>
 
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
+                    </div>
+                </div>
+                <div class="form-row mt-1">
+                    <div class="col-md-3">
+                        <treeselect v-model="search.faculty_id" :options="facultyList" id="faculty_id" placeholder="Select faculty" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Course name">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="search.short_name" class="form-control" id="short_name" placeholder="Course short name">
+                    </div>
+                    <div class="col text-right">
+                        <button class="btn btn-primary mr-50" @click="searchData()"><i data-feather='search'></i> Search</button>
+                        <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
                         <h3>Course List</h3>
-                        <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + getListTotalLength(listData)"></small>
+                        <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalRowCount"></small>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
                             <i data-feather="plus-square"></i>
                             Add New Course
                         </button>
-                        <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-user">
-                            <i data-feather="plus-square"></i>
-                            Add New Region
-                        </router-link> -->
+                        
+                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light ml-1"><i data-feather='filter'></i></button>
                     </div>
                 </div>
             </div>
@@ -53,9 +76,9 @@
                         </thead>
                         <tbody v-if="listData && listData.length > 0">
                             <tr v-for="(item, index) in listData" :key="index">
-                                <td v-html="index + 1"></td>
+                                <td v-html="index + pagination.slOffset"></td>
                                 <td>
-                                    <span v-if="item.faculty" v-html="item.faculty.name"></span>
+                                    <span v-html="item.faculty_name"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.name"></span>
@@ -87,6 +110,16 @@
                             </tr>
                         </tbody>
                     </table>
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
                 </div>
             </div>
         </div>
@@ -133,6 +166,7 @@ import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
 import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+import { BPagination } from 'bootstrap-vue';
 
 // import swal from 'bootstrap-sweetalert';
 import Swal from 'sweetalert2'
@@ -149,12 +183,15 @@ export default{
         EditIcon,
         Trash2Icon,
         XIcon,
+        BPagination
     },
     data:()=>{
         return {
             saveData: true,
+            totalRowCount: 0,
             flag:{
-                show_right_sidebar_form:false
+                show_right_sidebar_form:false,
+                show_filter:false
             },
             form: {
                 course: {
@@ -163,6 +200,11 @@ export default{
                     short_name: '',
                     faculty_id: null,
                 }
+            },
+            search: {
+                name: '',
+                short_name: '',
+                faculty_id: null,
             },
             listData: null,
             facultyList:[],
@@ -175,6 +217,20 @@ export default{
         this.setup_urls();
     },
     methods:{
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
+        searchData: function() {
+            this.getListData()
+        },
+        ClearSearchData () {
+            this.search = {
+                name: '',
+                short_name: '',
+                faculty_id: null,
+            }
+            this.getListData()
+        },
         getListTotalLength: function (listData) {
             if (listData && listData.length) {
                 return listData.length
@@ -198,8 +254,11 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_course_list'));
-                this.listData = res.data.list
+                const params = Object.assign({ page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_course_list'), params);
+                this.listData = res.data.list.data
+                this.totalRowCount = res.data.total_row_count
+                this.paginationData(res.data.list)
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }

@@ -1652,13 +1652,45 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_course_list"){
 
-			$list=model('UniCourse')::with('faculty')->where([
-				'uni_id'=>$auth_uni->id,
-			])->orderBy('id', 'DESC')
-			->get();
+			// $query = model('UniCourse')::with('faculty')->where([
+			// 	'uni_id'=>$auth_uni->id,
+			// ])->orderBy('name', 'ASC');
+
+			$query = DB::table('uni_courses') 
+						->join('uni_faculties', 'uni_courses.faculty_id', '=', 'uni_faculties.id')
+						->where('uni_courses.uni_id', $auth_uni->id)
+						->select('uni_courses.*', 'uni_faculties.name as faculty_name');
+
+			if($req->name) {
+				$query->where('uni_courses.name', 'like', "%{$req->name}%");
+			}
+
+			if($req->short_name) {
+				$query->where('uni_courses.short_name', 'like', "%{$req->short_name}%");
+			}
+
+			if($req->faculty_id) {
+				$query->where('uni_courses.faculty_id', $req->faculty_id);
+			}
+
+			// $query->orderBy('uni_faculties.name', 'ASC')->orderBy('uni_courses.name', 'ASC')->get();
+			$query->orderBy('uni_faculties.name', 'ASC')->orderBy('uni_courses.name', 'ASC');
+			$total_row_count = (clone $query)->count();
+			$list = $query->paginate($default_per_page);
 
 			return res_msg('Course data list', 200, [
-				'list' => $list
+				'list' => $list,
+				'total_row_count' => $total_row_count,
+			]);
+
+		} else if($name=="get_dropdown_course_list"){
+
+			$list = model('UniCourse')::where([
+				'uni_id'=>$auth_uni->id,
+			])->orderBy('name', 'ASC')->get();
+
+			return res_msg('Course data list', 200, [
+				'list' => $list,
 			]);
 
 		} else if($name=="get_course_tuition_fees_list"){
@@ -1668,9 +1700,40 @@ class AjaxController extends Controller{
 			])->orderBy('id', 'DESC')
 			->get();
 
-			return res_msg('Course tuition fees data list', 200, [
-				'list' => $list
+			$query = DB::table('uni_course_tuition_fees') 
+						->join('uni_courses', 'uni_course_tuition_fees.course_id', '=', 'uni_courses.id')
+						->join('uni_faculties', 'uni_courses.faculty_id', '=', 'uni_faculties.id')
+						->where('uni_courses.uni_id', $auth_uni->id)
+						->select(
+							'uni_course_tuition_fees.*',
+							'uni_courses.name as course_name', 'uni_courses.short_name as course_short_name',
+							'uni_faculties.name as faculty_name', 'uni_faculties.id as faculty_id'
+						);
+
+			if($req->faculty_id) {
+				$query->where('uni_courses.faculty_id', $req->faculty_id);
+			}
+
+			if($req->course_id) {
+				$query->where('uni_courses.id', $req->course_id);
+			}
+
+			if($req->tuition_fees) {
+				$query->where('uni_course_tuition_fees.tuition_fees', $req->tuition_fees);
+			}
+
+			$query->orderBy('uni_faculties.name', 'ASC')->orderBy('uni_courses.name', 'ASC');
+			$total_row_count = (clone $query)->count();
+			$list = $query->paginate($default_per_page);
+
+			return res_msg('Course data list', 200, [
+				'list' => $list,
+				'total_row_count' => $total_row_count,
 			]);
+
+			// return res_msg('Course tuition fees data list', 200, [
+			// 	'list' => $list
+			// ]);
 
 		}
 
