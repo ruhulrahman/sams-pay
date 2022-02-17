@@ -49,9 +49,13 @@ WithValidation, SkipsOnFailure{
 
     //info($row);
 
-    $agent=$this->agents->firstWhere(
-      'agent_code', $row['banner_code']
-    );
+    if(isset($row['banner_code']) && $row['banner_code']){
+
+      $agent=$this->agents->firstWhere(
+        'agent_code', $row['banner_code']
+      );
+
+    }
 
     $course_level=$this->args->course_levels->firstWhere(
       'name', $row['course_level']
@@ -100,11 +104,12 @@ WithValidation, SkipsOnFailure{
 
     return new BulkAgentStudent([
       'bulk_intake_id'=>cn($this->args, 'intake.id', NULL),
-      'agent_ref_no'=>$row['banner_code'],
-      'first_name'=>$row['first_name'],
-      'last_name'=>$row['last_name'],
+      'agent_ref_no'=>empty($row['banner_code'])?NULL:$row['banner_code'],
+      'first_name'=>empty($row['first_name'])?NULL:$row['first_name'],
+      'middle_name'=>empty($row['middle_name'])?NULL:$row['middle_name'],
+      'last_name'=>empty($row['last_name'])?NULL:$row['last_name'],
       'start_date'=>$start_date,
-      'uni_ref_no'=>$row['uni_ref_no'],
+      'uni_ref_no'=>$row['student_id'],
       'intake_id'=>$intake_id,
       'uni_id'=>$this->args->user->institute_id,
       'bulk_verification_status_id'=>$this->verification_status->id,
@@ -113,7 +118,8 @@ WithValidation, SkipsOnFailure{
       'created_at'=>$this->now,
       'import_log_id'=>$this->args->bi_log->id,
       'course_level_id'=>$course_level_id,
-      'subject'=>$row['course_name']
+      'programme_short_name'=>empty($row['programme_short_name'])?NULL:$row['programme_short_name'],
+      'subject'=>empty($row['course_name'])?NULL:$row['course_name']
     ]);
 
   }
@@ -129,14 +135,14 @@ WithValidation, SkipsOnFailure{
   public function rules(): array{
 
     return [
-      'banner_code'=>['required'],
-      'first_name'=>['required'],
-      'last_name'=>['required'],
+      //'banner_code'=>['required'],
+      //'first_name'=>['required'],
+      //'last_name'=>['required'],
       'start_month'=>['required'],
       'start_year'=>['required'],
-      'uni_ref_no'=>['required'],
+      'student_id'=>['required'],
       'course_level'=>['required'],
-      'course_name'=>['required']
+      //'course_name'=>['required']
     ];
 
   }
