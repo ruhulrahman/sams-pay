@@ -1458,7 +1458,7 @@ class AjaxController extends Controller{
 					$student['student_name']= $row->first_name.' '.$row->last_name;
 					$student['first_name']= $row->first_name;
 					$student['last_name']= $row->last_name;
-					$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+					$student['student_dob'] = empty($row->dob)?NULL:now()->parse($row->dob)->format('d M Y');
 					$student['dob'] = $row->dob;
 					$student['country_id']=$row->country_id;
 					$student['student_code'] = $row->student_no;

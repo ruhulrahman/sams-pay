@@ -266,7 +266,8 @@
                     <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <template v-for="(item, index) in agentStudentListData">
                             <!-- <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''"> -->
-                            <tr :key="index" :class="checkNotInTerritory(item)">
+                            <!-- <tr :key="index" :class="checkNotInTerritory(item)"> -->
+                            <tr :key="index">
 
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
@@ -292,7 +293,7 @@
                                                 </span>
                                             </div>
                                             <small @click="editData(item)" class="emp_post text-muted" >
-                                                
+
                                             <template v-if="item.student_dob">
                                                 <span v-html="dDate(item.student_dob)"></span> ★
                                             </template>
