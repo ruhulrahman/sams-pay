@@ -229,7 +229,7 @@
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">
                                                 <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
-                                                    <strong v-tooltip="'Uni Ref No'" v-html="item.uni_ref_no"></strong>
+                                                    <strong v-tooltip="'Student ID'" v-html="item.uni_ref_no"></strong>
                                                     <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                                 </span>
                                             </small>

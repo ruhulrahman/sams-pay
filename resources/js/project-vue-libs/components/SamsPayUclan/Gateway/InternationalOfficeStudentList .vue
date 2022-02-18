@@ -9,7 +9,7 @@
                 </div>
                 <div class="form-row mt-1">
                      <div class="col-md-2">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
                     </div>
                     <div class="col-md-2">
                         <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">

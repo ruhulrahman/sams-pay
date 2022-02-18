@@ -43,8 +43,8 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="uni_ref_no"><b>Uni Ref No</b> <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Enter uni ref no">
+                                    <label for="uni_ref_no"><b>Student ID</b> <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Enter student ID">
                                 </div>
                             </div>
                             <div class="col-12">
@@ -532,7 +532,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            const countryCheck = data.filter(item => item.country_id == null)
+            // const countryCheck = data.filter(item => item.country_id == null)
             /* if (countryCheck.length) {
                 ref.alert('Student nationality cannot be empty', 'error')
                 return;

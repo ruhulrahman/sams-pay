@@ -38,7 +38,7 @@
                         <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
                     </div> -->
                     <div class="col-md-2">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
                     </div>
                     <div class="col-md-1">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">

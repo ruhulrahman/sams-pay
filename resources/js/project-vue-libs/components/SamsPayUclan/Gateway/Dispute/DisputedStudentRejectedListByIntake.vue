@@ -15,7 +15,7 @@
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-3">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
                     </div>
                     <div class="col-md-3">
                         <input type="text" v-model="search.agent_code" class="form-control" id="agent_code" placeholder="Banner Code">
@@ -64,7 +64,7 @@
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th class="px-1 text-center" width="10%">Uni Ref</th>
+                                <th class="px-1 text-center" width="10%">Student ID</th>
                                 <th class="px-1" width="20%">Student Details</th>
                                 <th class="px-1" width="20%">Agent</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
@@ -254,7 +254,7 @@
 
         <b-modal ref="dispute_remarks_modal" class="text-center">
             <template #modal-title>
-                <span class="text-uclan">Dispute Resolution Summary - Uni Ref: {{ studentDisputeModalObj.uni_ref_no }}</span>
+                <span class="text-uclan">Dispute Resolution Summary - Student ID: {{ studentDisputeModalObj.uni_ref_no }}</span>
             </template>
             <div>
                 <p class="text-right">Resolve at <span v-html="dDate(studentDisputeModalObj.agent_remarks.added_at)"></span> by <span v-if="studentDisputeModalObj.student_item.resolved_by" v-html="studentDisputeModalObj.student_item.resolved_by.name"></span></p>
@@ -538,7 +538,7 @@ export default{
   
             swalWithBootstrapButtons.fire({
                 title: 'Resolve Dispute Case?',
-                html: 'Do you want to resolve the dispute of uni ref no: <b>' + uni_ref_no + '</b> and tag to agent <br/><b>' + item.agent_company.name +' (' + item.agent_company.agent_code + ')</b>',
+                html: 'Do you want to resolve the dispute of Student ID: <b>' + uni_ref_no + '</b> and tag to agent <br/><b>' + item.agent_company.name +' (' + item.agent_company.agent_code + ')</b>',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',

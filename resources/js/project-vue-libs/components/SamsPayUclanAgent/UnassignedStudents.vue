@@ -175,7 +175,7 @@
                                         <!-- <label for="checked_all">All</label> -->
                                     </div>
                                 </th>
-                                <th class="align-middle" style="width:7%;"><span class="ml-1">Uni Ref</span></th>
+                                <th class="align-middle" style="width:7%;"><span class="ml-1">Student ID</span></th>
                                 <th class="align-middle" style="width:16%;">Name</th>
                                 <th class="align-middle" style="width:8%;">DOB</th>
                                 <th class="align-middle" style="width:16%;">Course Level</th>

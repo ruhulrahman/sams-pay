@@ -94,7 +94,7 @@
                                 <td>
                                     <div v-if="row.agent_student" >
                                         <span v-tooltip="'Student Name'" v-html="row.agent_student.first_name  + ' ' + row.agent_student.last_name"></span><br/>
-                                        <span v-tooltip="'Uni Ref'" v-html="row.agent_student.uni_ref_no"></span>
+                                        <span v-tooltip="'Student ID'" v-html="row.agent_student.uni_ref_no"></span>
                                     </div>
                                     <span v-else>-</span>
                                 </td>
@@ -266,7 +266,7 @@
                                 </div> -->
                                 <div>
                                     <small v-tooltip="'Student Name'" class="font-weight-bolder" v-html="info.active_list_req.agent_student.first_name + ' ' + info.active_list_req.agent_student.last_name"></small>
-                                    (<small v-tooltip="'Student Uni Ref No'" v-html="'Uni Ref: ' + info.active_list_req.agent_student.uni_ref_no"></small>), 
+                                    (<small v-tooltip="'Student ID'" v-html="'Student ID: ' + info.active_list_req.agent_student.uni_ref_no"></small>), 
                                     <small v-tooltip="'Student Country'" class="font-weight-bolder" v-if="info.active_list_req.agent_student.country" v-html="info.active_list_req.agent_student.country.name"></small>
                                 </div>
                             </div>

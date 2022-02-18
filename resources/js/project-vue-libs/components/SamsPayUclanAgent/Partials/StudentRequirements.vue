@@ -19,7 +19,7 @@
               <span>Student requirements for 
                 <b v-html="agentStudentItem.first_name"></b> <b v-html="agentStudentItem.last_name"></b>
               </span>
-              <span>- Uni Ref: 
+              <span>- Student ID: 
                 <b v-html="agentStudentItem.uni_ref_no"></b>
               </span>
             </div>
@@ -183,7 +183,7 @@
               <span> Student requirements for 
                 <b v-html="agentStudentItem.first_name"></b> <b v-html="agentStudentItem.last_name"></b>
               </span>
-              <span>- Uni Ref: 
+              <span>- Student ID: 
                 <b v-html="agentStudentItem.uni_ref_no"></b>
               </span>
           </div>

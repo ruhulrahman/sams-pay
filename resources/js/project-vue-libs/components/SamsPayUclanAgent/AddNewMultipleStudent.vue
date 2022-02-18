@@ -61,8 +61,8 @@
                         <div class="row">
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="uni_ref_no"><b>Uni Ref</b> <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Enter uni ref no">
+                                    <label for="uni_ref_no"><b>Student ID</b> <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="editItem.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Enter Student ID">
                                 </div>
                             </div>
                             <div class="col-12">
@@ -227,7 +227,7 @@
                                             <thead>
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>Uni Ref No</th>
+                                                    <th>Student ID</th>
                                                     <th>First Name</th>
                                                     <th>Last Name</th>
                                                     <th>DOB</th>
@@ -244,7 +244,7 @@
                                                 <tr v-for="(item, index) in importedList" :key="index">
                                                     <td v-html="index + 1"></td>
                                                     <td>
-                                                        <span v-tooltip="'Uni Ref No'" v-html="item.uni_ref_no" class="mr-1"></span>
+                                                        <span v-tooltip="'Student ID'" v-html="item.uni_ref_no" class="mr-1"></span>
                                                         <i v-if="item.duplicate == 1" class="fa fa-exclamation-triangle text-warning" v-tooltip="'Duplicate entry'"></i>
                                                     </td>
                                                     <td v-html="item.first_name"></td>

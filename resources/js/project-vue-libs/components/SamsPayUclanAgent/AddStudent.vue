@@ -64,7 +64,7 @@
                 <table class="table table-hover" style="min-width: 1700px;">
                   <thead class="bg-primary">
                     <tr>
-                      <th>Uni Ref</th>
+                      <th>Student ID</th>
                       <th>First Name</th>
                       <th>Last Name</th>
                       <th>DOB</th>
@@ -80,7 +80,7 @@
                   </thead>
                   <tbody>
                     <tr v-for="(row, index) in form.students" :key="index">
-                      <td class="uni ref">
+                      <td>
                         <input
                           type="text"
                           id="uni_ref_no"

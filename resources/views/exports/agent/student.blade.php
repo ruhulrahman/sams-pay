@@ -52,7 +52,7 @@
     @if($searchingData->uni_ref_no)
     <tr>
         <td colspan="12" style="text-align: center">
-            <span>Uni ref no: {{ $searchingData->uni_ref_no }}</span>
+            <span>Student ID: {{ $searchingData->uni_ref_no }}</span>
         </td>
     </tr>
     @endif
@@ -88,7 +88,7 @@
         <th>Name</th>
         <th>Country</th>
         <th>DOB</th>
-        <th>Uni Ref</th>
+        <th>Student ID</th>
         <th>Subject</th>
         <th>Course Level</th>
         <th>Funding Source</th>

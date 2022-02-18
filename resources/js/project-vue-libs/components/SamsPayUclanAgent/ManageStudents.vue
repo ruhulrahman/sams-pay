@@ -46,7 +46,7 @@
                         <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
                     </div> -->
                     <div class="col-md-2">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
                     </div>
                     <div class="col-md-1">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
@@ -236,7 +236,7 @@
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">
                                                 <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
-                                                    <strong v-tooltip="'Uni Ref No'" v-html="item.uni_ref_no"></strong>
+                                                    <strong v-tooltip="'Student ID'" v-html="item.uni_ref_no"></strong>
                                                 </span>
                                             </small>
                                         </div>

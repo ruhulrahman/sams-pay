@@ -126,7 +126,7 @@
                 <tr>
                   <th width="75px">#</th>
                   <th>Banner Code</th>
-                  <th>Uni Ref.</th>
+                  <th>Student ID</th>
                   <th>Student</th>
                   <th>Intake</th>
                   <!-- <th>University</th> -->

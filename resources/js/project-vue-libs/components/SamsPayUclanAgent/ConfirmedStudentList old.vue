@@ -164,7 +164,7 @@
                         <thead>
                             <tr>
                                 <!-- <th width="2%">#</th> -->
-                                <th style="width:7%;"><span class="ml-1">Uni Ref</span></th>
+                                <th style="width:7%;"><span class="ml-1">Student ID</span></th>
                                 <th class="align-middle"  style="width:20%;">Name</th>
                                 <th style="width:8%;">DOB</th>
                                 <th style="width:17%;">Course Info</th>
