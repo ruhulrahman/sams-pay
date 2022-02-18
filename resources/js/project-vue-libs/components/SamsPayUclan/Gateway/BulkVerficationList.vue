@@ -80,24 +80,24 @@
 
                   </th>
                   <th>
-                    <button type="button" class="btn btn-secondary btn-sm waves-effect waves-float waves-light btn-block">
+                    <button type="button" @click="toggle_filter()" class="btn btn-secondary btn-sm waves-effect waves-float waves-light btn-block">
                       <i class="fa fa-filter" aria-hidden="true"></i>
                     </button>
                   </th>
                 </tr>
 
                 <!-- Search form -->
-                <tr id="filter-form" v-if="flag.show_filter_form">
+                <tr id="filter-form" v-if="flag.show_filter">
                   <th colspan="8">
                     <div class="form-row">
                         <div class="col-md-2">
-                            <input type="text" v-model="search.agent" class="form-control" placeholder="Agent name or code" autocomplete="off">
-                        </div>
-                        <div class="col-md-2">
-                            <input type="text" v-model="search.student_name" class="form-control" placeholder="Student name" autocomplete="off">
+                            <input type="text" v-model="search.agent_name_or_code" class="form-control" placeholder="Agent name or code" autocomplete="off">
                         </div>
                         <div class="col-md-2">
                             <input type="text" v-model="search.uni_ref_no" class="form-control" placeholder="Student ID" autocomplete="off">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.student_name" class="form-control" placeholder="Student name" autocomplete="off">
                         </div>
                         <div class="col-md-2">
                             <treeselect v-model="search.course_level" :options="list.course_levels" placeholder="Select Course Level" autocomplete="off"/>
@@ -235,7 +235,7 @@ export default {
       agencyList: [],
       listData: null,
       flag: {
-        show_filter_form: false
+        show_filter: false
       },
       form: {
         uni_course_level: {
@@ -251,7 +251,7 @@ export default {
         bulk_v_intake_not_matched:0,
       },
       search:{
-        agent: '',
+        agent_name_or_code: '',
         student_name: '',
         uni_ref_no: '',
         course_level: null,
@@ -260,21 +260,28 @@ export default {
       },
       list:{
         course_levels:[],
-        verification_statuses:[
-          {
-            id: 'verified',
-            label: 'Verified'
-          },{
-            id: 'unverified',
-            label: 'Unverified'
-          }
-        ]
+        verification_statuses:[]
       }
     };
   },
   methods: {
+    toggle_filter : function(){
+        this.flag.show_filter=!this.flag.show_filter;
+    },
+    clearSearchData: function () {
+        this.search = {
+            agent_name_or_code: '',
+            student_name: '',
+            uni_ref_no: '',
+            course_level: null,
+            course_name: '',
+            verification_status: null,
+        }
+        this.getListData()
+    },
     async searchData() {
-      this.getListData();
+      // this.getListData();
+      this.get_intake_info();
     },
     gotoIntakeWiseAgentListPage: function (item) {
       this.$router.push({
@@ -287,7 +294,7 @@ export default {
       var jq = ref.jq();
       try {
         const params = Object.assign(
-          {},
+          this.search,
           {
             page: this.pagination.currentPage,
             per_page: this.pagination.perPage,
@@ -346,12 +353,11 @@ export default {
       var url = ref.url(
         "api/v1/uclan/ajax/bulk_student_upload_intake_info"
       );
-      var qstr = {
-        intake_id: intake_id,
-      };
+
+      const params = Object.assign({}, this.search, { intake_id: intake_id } )
 
       try {
-        var res = await jq.get(url, qstr);
+        var res = await jq.get(url, params);
         ref.intake = res.data.intake;
         ref.info.bulk_students = res.data.bulk_students;
         ref.info.bulk_v_students = res.data.bulk_v_students;
@@ -477,7 +483,25 @@ export default {
         }
 
       }
-    }
+    },
+    getStatusesByGroup: async function(){
+
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_status_groups_with_statuses'));
+            const bulk_verification_student_statuses = res.data.status_groups.find(item => item.code == 'bulk_verification_student_statuses')
+            console.log('bulk_verification_student_statuses', bulk_verification_student_statuses)
+            this.list.verification_statuses = bulk_verification_student_statuses.statuses.map(item => {
+                        return {
+                          id: item.id,
+                          label: item.name,
+                        }
+            })
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+    },
   },
   computed: {
     store_countries: function () {
@@ -498,6 +522,7 @@ export default {
   mounted: async function () {
     feather.replace();
     await this.get_intake_info();
+    this.getStatusesByGroup()
   },
 };
 </script>

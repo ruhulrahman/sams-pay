@@ -32,25 +32,62 @@ class AjaxController extends Controller{
 			$intake=model('UniversityIntake')::find($req->intake_id);
 			$bi_log=model('BatchImportLog')::find($req->import_log_id);
 
-			$total_imported=model('BulkAgentStudent')::where([
+			$query = model('BulkAgentStudent')::where([
 				'import_log_id'=>$bi_log->id
-			])->count();
+			]);
 
-			$related_agents=model('BulkAgentStudent')::where([
-				'import_log_id'=>$bi_log->id
-			])->whereNotNull(
+
+			if ($req->student_name) {
+				$student_names = explode(" ", $req->student_name);
+
+				foreach($student_names as $student_name) {
+					$query->where('first_name', 'LIKE', "%$student_name%")
+					->orwhere('middle_name', 'LIKE', "%$student_name%")
+					->orwhere('last_name', 'LIKE', "%$student_name%");
+				}
+			}
+
+			if ($req->uni_ref_no) {
+				$query->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->course_level) {
+				$query->where('course_level_id', $req->course_level);
+			}
+
+			if ($req->verification_status) {
+				$query->where('bulk_verification_status_id', $req->verification_status);
+			}
+
+			if ($req->agent_name_or_code) {
+				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_name_or_code)
+				->orWhere('name', 'LIKE', "%$req->agent_name_or_code%")->first();
+
+				if ($agentCompany) {
+					$query->where('agent_company_id', $agentCompany->id);
+				}
+			}
+
+			$total_imported = (clone $query)->count();
+
+			$related_agents = (clone $query)->whereNotNull(
 				'agent_company_id'
-			)->select('agent_company_id')->groupBy('agent_company_id')->count();
+			)->distinct('agent_company_id')->count();
 
 			if(empty($intake) && empty($ba_log)){
 				return res_msg('Unable to import this data please try again.', 403);
 			}
 
+			$course_levels=$auth_uni->course_levels()->select(
+				"course_levels.id AS id", "course_levels.name AS label"
+			)->get();
+
 			return res_msg('Unable to import this data please try again.', 200, [
 				'intake'=>$intake,
 				'bi_log'=>$bi_log,
 				'total_imported'=>$total_imported,
-				'related_agents'=>$related_agents
+				'related_agents'=>$related_agents,
+				'course_levels' => $course_levels
 			]);
 
 		}elseif($name=="get_bulk_agent_student_list"){
@@ -72,6 +109,37 @@ class AjaxController extends Controller{
 			)->where([
 				'bulk_intake_id'=>$req->intake_id
 			])->orderBy('id', 'DESC');
+
+			if ($req->student_name) {
+				$student_names = explode(" ", $req->student_name);
+
+				foreach($student_names as $student_name) {
+					$qb->where('first_name', 'LIKE', "%$student_name%")
+					->orwhere('middle_name', 'LIKE', "%$student_name%")
+					->orwhere('last_name', 'LIKE', "%$student_name%");
+				}
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->course_level) {
+				$qb->where('course_level_id', $req->course_level);
+			}
+
+			if ($req->verification_status) {
+				$qb->where('bulk_verification_status_id', $req->verification_status);
+			}
+
+			if ($req->agent_name_or_code) {
+				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_name_or_code)
+				->orWhere('name', 'LIKE', "%$req->agent_name_or_code%")->first();
+
+				if ($agentCompany) {
+					$qb->where('agent_company_id', $agentCompany->id);
+				}
+			}
 			
 			$list_count=(clone $qb)->count();
 			$list = $qb->skip($skip)->take($per_page)->get();
@@ -101,6 +169,44 @@ class AjaxController extends Controller{
 			$bs_qb=model('BulkAgentStudent')::where([
 				'bulk_intake_id'=>$intake->id
 			]);
+
+			if ($req->student_name) {
+				
+					$bs_qb->where(function ($q) use($req) {
+						$student_names = explode(" ", $req->student_name);
+
+						foreach($student_names as $student_name) {
+							$q->where('first_name', 'LIKE', "%$student_name%")
+							->orwhere('middle_name', 'LIKE', "%$student_name%")
+							->orwhere('last_name', 'LIKE', "%$student_name%");
+						}
+						// $q->where('first_name', 'LIKE', "%$req->student_name%")
+						// ->orwhere('middle_name', 'LIKE', "%$req->student_name%")
+						// ->orwhere('last_name', 'LIKE', "%$req->student_name%");
+					});
+					
+			}
+
+			if ($req->uni_ref_no) {
+				$bs_qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->course_level) {
+				$bs_qb->where('course_level_id', $req->course_level);
+			}
+
+			if ($req->verification_status) {
+				$bs_qb->where('bulk_verification_status_id', $req->verification_status);
+			}
+
+			if ($req->agent_name_or_code) {
+				$agentCompany = model('AgentCompany')::where('agent_code', $req->agent_name_or_code)
+				->orWhere('name', 'LIKE', "%$req->agent_name_or_code%")->first();
+
+				if ($agentCompany) {
+					$bs_qb->where('agent_company_id', $agentCompany->id);
+				}
+			}
 
 			$bulk_v_students=(clone $bs_qb)->where([
 				'bulk_verification_status_id'=>$bulk_v_status->id
