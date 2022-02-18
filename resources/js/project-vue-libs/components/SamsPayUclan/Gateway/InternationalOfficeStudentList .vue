@@ -245,7 +245,8 @@
                                 <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
                                 <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
                             </th>
-                            <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>  
+                            <!-- <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>   -->
+                            <th width="5%" class="text-right px-1">Fees</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
                             <th class="px-1" width="7%">Agent</th>
                             <th class="px-1" width="7%">Student</th> 
@@ -322,8 +323,8 @@
                                 </td>
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                                    <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + getComTuition(item)"></small>
+                                    <!-- <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + getComTuition(item)"></small> -->
                                 </td>
                                 <td class="px-1">
                                     <div>
@@ -515,7 +516,7 @@
                                     <input :disabled="disabled" type="text" v-model="editItem.tuition_fee" class="form-control" id="tuition_fee" placeholder="Enter tuition fee">
                                 </div>
                             </div>
-                            <div class="col-12">
+                            <!-- <div class="col-12">
                                 <div class="form-group">
                                     <label for="scholarship"><b>Scholarship</b> <span class="text-danger">*</span></label>
                                     <input :disabled="disabled" type="text" v-model="editItem.scholarship" class="form-control" id="scholarship" placeholder="Enter scholarship">
@@ -524,10 +525,9 @@
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="commissionable_tuition_fee"><b>Commissionable Tuition Fee</b> <span class="text-danger">*</span></label>
-                                    <!-- <input type="text" v-model="editItem.commissionable_tuition_fee" class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee"> -->
                                     <input type="text" v-model="commissionable_tuition_fee_calculate" disabled class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee">
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-12" v-if="editItem.io_status && editItem.io_status_code == 'student_io_status_completed'">
                                 <div class="form-group">
                                     <label for="commission_percentage"><b>Commission Percentage (%)</b> <span class="text-danger">*</span></label>
