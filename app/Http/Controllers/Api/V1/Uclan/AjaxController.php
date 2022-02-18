@@ -734,6 +734,72 @@ class AjaxController extends Controller{
 
 			$qb=$auth_uni->agent_companies();
 
+			if($req->region_id){
+
+				$region_country_ids=model('RegionsCountry')::where([
+					'region_id'=>$req->region_id
+				])->pluck('country_id');
+				
+				$qb->whereIn('country_id', $region_country_ids);
+				
+			}
+				
+			if($req->territory_id){
+				$qb->where('territory_id', $req->territory_id);
+			}
+			
+			if($req->country_id){
+				$qb->where('country_id', $req->country_id);
+			}
+			
+			if($req->account_manager_id){
+				$qb->where('account_manager_id', $req->account_manager_id);
+			}
+			
+			if($req->uni_status_id){
+				$qb->where('uni_status_id', $req->uni_status_id);
+			}
+			
+			if($req->agent_code){
+				$qb->where('agent_code', $req->agent_code);
+			}
+			
+			if($req->name){
+				$qb->where('name', 'like', '%'.$req->name.'%');
+			}
+			
+			if($req->contact_person){
+				$qb->where('contact_person', 'like', '%'.$req->contact_person.'%');
+			}
+			
+			if($req->contact_email){
+				$qb->where('contact_email', $req->contact_email);
+			}
+			
+			if ($req->signed_up_id == 1){
+				$qb->whereNotNull('signed_up_at');
+			}
+			
+			if ($req->signed_up_id == 2){
+				$qb->whereNull('signed_up_at');
+			}
+			
+			if ($req->status == 'new'){
+				$agent_status_pending = get_status('uni_agent_status_pending');
+				$qb->where('uni_status_id', $agent_status_pending->id);
+			}
+			
+			if ($req->status == 'active'){
+				$status_active = get_status('uni_agent_status_approved');
+				$qb->where('uni_status_id', $status_active->id);
+			}
+			
+			if ($req->status == 'inactive'){
+				$status_inactive = get_status('uni_agent_status_inactive');
+				$status_suspended = get_status('uni_agent_status_suspended');
+				$qb->whereIn('uni_status_id', [$status_inactive->id, $status_suspended->id]);
+			}
+
 			if(has_permission($auth_user, 'only_territory')){
 
 				$territory_ids=model('Territory')::where([
@@ -750,7 +816,7 @@ class AjaxController extends Controller{
 
 			}
 			
-	    $total_row = (clone $qb)->count();
+	    	$total_row = (clone $qb)->count();
 
 			$signed_up_count = (clone $qb)
 										->whereNotNull('signed_up_at')
@@ -767,7 +833,7 @@ class AjaxController extends Controller{
 				'uni_status_id'=>$agent_status_pending->id
 			])->count();
 
-	    return res_msg('Agency list count', 200, [
+	    	return res_msg('Agency list count', 200, [
 				'list_count' => $total_row,
 				'signed_up_count' => $signed_up_count,
 				'inactive_count' => $inactive_count,

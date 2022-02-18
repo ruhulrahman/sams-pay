@@ -109,7 +109,10 @@ class AgentCompany extends Model
     public function banks ()
     {
         return $this->hasMany(BankAccountInformation::class)
-        ->orderBy('id', 'desc');
+        ->orderBy('is_primary', 'desc')
+        ->orderBy('verified_at', 'desc')
+        ->orderBy('active', 'desc');
+        // ->orderBy('id', 'desc');
     }
         
     public function agent_student_list_invoices ()

@@ -175,13 +175,13 @@
                         <div class="d-flex justify-content-between mb-50">
                             <h5 class="mb-1">Bank Details </h5>
                             <div>
-                              <i @click="showBankDetailsListModal()" class="fa fa-th-list mr-50 font-size-11 btn btn-outline-primary btn-sm"></i>
+                              <!-- <i @click="showBankDetailsListModal()" class="fa fa-th-list mr-50 font-size-11 btn btn-outline-primary btn-sm"></i> -->
                               <i @click="toggle_agent_bank_modal_form()" class="fa fa-plus-square font-size-11 btn btn-outline-primary btn-sm"></i>
                             </div>
                         </div>
-                        <div v-if="agentCompany.active_banks">
+                        <div v-if="bankModalList">
                           <div class="mb-2" :class=" bank.verified_at ? 'bank_block_verified' : 'bank_block'"
-                            v-for="(bank, index) in agentCompany.active_banks" :key="index">
+                            v-for="(bank, index) in bankModalList" :key="index">
                             <!-- <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p> -->
                             <h6 class="mb-1 text-dark font-weight-bold">
                               <i class="fa fa-university"></i>
@@ -199,6 +199,14 @@
                             </p>
                             <p class="card-text" v-html="'Address: ' + bank.address"></p>
                             <p class="card-text" v-html="'Country: ' + bank.country.name"></p>
+                            <div class="d-flex justify-content-between">
+                              <span v-if="bank.active" class="badge badge-light-success" v-html="'Active'"></span>
+                              <span v-else class="badge badge-light-danger" v-html="'Inactive'"></span>
+                              <div>
+                                <i @click="editAgentBankData(bank)" class="fa fa-pencil-square-o font-size-16  text-info hand mr-1"></i>
+                                <i @click="deleteAgentBankData(bank, index)" class="fa fa-trash font-size-16 text-danger hand"></i>
+                              </div>
+                            </div>
                           </div>
                         </div>
                         <div v-else>
@@ -933,6 +941,16 @@
                             <label for="country_id"><b>Country</b> <span class="text-danger">*</span></label>
                             <treeselect v-model="form.bankAccountInfo.country_id" :options="countryList" placeholder="Select country" id="country_id" autocomplete="off"/>
                         </div>
+                        <div class="col-12 form-group">
+                            <label for="active"><b>Active</b> <span class="text-danger">*</span></label>
+                            <b-form-checkbox
+                                v-model="form.bankAccountInfo.active"
+                                id="active"
+                                class="custom-control-success"
+                                name="check-active"
+                                switch
+                            />
+                        </div>
                         <div class="col-12">
                             <button type="submit" class="btn btn-success pull-right" v-if="!form.bankAccountInfo.id" @click.prevent="insertAgentAccountData()">Save</button>
                             <button type="submit" class="btn btn-success pull-right" v-if="form.bankAccountInfo.id" @click.prevent="updateAgentAccountData()">Update</button>
@@ -1082,7 +1100,7 @@ export default {
               country_id: null,
               address: '',
               is_primary: '',
-              active: '',
+              active: true,
           }
       },
       editItem: {},
@@ -1575,7 +1593,7 @@ export default {
             var res = await jq.post(ref.url('api/v1/uclan/ajax/add_agent_bank_account_information'), params);
             this.getAgentItemDataById(this.agent_id);
             this.toggle_agent_bank_modal_form()
-            this.$refs.bank_details_list_modal.show()
+            // this.$refs.bank_details_list_modal.show()
             ref.alert(res.msg);
             // this.update_reset()
 
@@ -1595,7 +1613,7 @@ export default {
             var res = await jq.post(ref.url('api/v1/uclan/ajax/update_agent_bank_account_information'), ref.form.bankAccountInfo);
             this.getAgentItemDataById(this.agent_id);
             this.toggle_agent_bank_modal_form()
-            this.$refs.bank_details_list_modal.show()
+            // this.$refs.bank_details_list_modal.show()
             ref.alert(res.msg);
             // this.update_reset()
 

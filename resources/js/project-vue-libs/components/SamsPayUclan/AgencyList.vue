@@ -950,11 +950,13 @@ export default{
                 uni_status_id: null,
                 signed_up_id: null,
                 status: '',
-            },
+            }
             this.getListData()
+            this.getListCount()
         },
         async searchData () {
             this.getListData()
+            this.getListCount()
         },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
@@ -1046,7 +1048,8 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list_count'));
+                const params = Object.assign({}, this.search)
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list_count'), params);
                 this.agencyListCount = res.data.list_count
                 this.agencySingUpListCount = res.data.signed_up_count
                 this.agencyInactiveListCount = res.data.inactive_count
