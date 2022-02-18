@@ -554,9 +554,9 @@ class AjaxController extends Controller
 				'id', $req->country_id
 			)->first();
 
-			$level = model('CourseLevel')::where(
-				'id', $req->course_level_id
-			)->first();
+			// $level = model('CourseLevel')::where(
+			// 	'id', $req->course_level_id
+			// )->first();
 
 			$domicile = 0;
 
@@ -572,8 +572,8 @@ class AjaxController extends Controller
 			return res_msg('Agent student duplicate check!', 201, [
 				'success' => true,
 				'duplicate' => $as_exists ? 1 : 0,
-				'nationality' => $country->citizenship,
-				'course_level' => $level->name,
+				'nationality' => $country ? NULL : $country->citizenship,
+				// 'course_level' => $level->name,
 				'domicile' => $domicile,
 			]);
 
@@ -1379,42 +1379,42 @@ class AjaxController extends Controller
 				'students.*.first_name' => 'required',
 				'students.*.last_name' => 'required',
 				//'students.*.email' => 'required|email',
-				'students.*.dob' => 'required',
+				// 'students.*.dob' => 'required',
 				//'students.*.mobile' => 'required|numeric',
 				//'students.*.gender' => 'required',
 				//'students.*.passport_no' => 'required',
-				'students.*.nationality_id' => 'required',
+				// 'students.*.nationality_id' => 'required',
 				//'students.*.intake_id' => 'required',
 				'students.*.intake_month' => 'required',
 				'students.*.intake_year' => 'required',
-				'students.*.course_level_id' => 'required',
-				'students.*.subject_name' => 'required',
+				// 'students.*.course_level_id' => 'required',
+				// 'students.*.subject_name' => 'required',
 				//'students.*.tuition_fee' => 'required',
 				//'students.*.progression' => 'required',
-				'students.*.commission_type' => 'required',
-				'students.*.funding_source' => 'required|string|in:Sponsored,Self Funded',
+				// 'students.*.commission_type' => 'required',
+				// 'students.*.funding_source' => 'required|string|in:Sponsored,Self Funded',
 			]
 			, [
-				'students.*.uni_ref_no.required' => 'Please fill the uni ref no field.',
+				'students.*.uni_ref_no.required' => 'Please fill the student ID field.',
 				'students.*.first_name.required' => 'Please fill the given name field.',
 				'students.*.last_name.required' => 'Please fill the family name field.',
 				//'students.*.email.required' => 'Please fill the email field.',
 				//'students.*.email.email' => 'Enter valid email address.',
-				'students.*.dob.required' => 'Please fill the dob field.',
+				// 'students.*.dob.required' => 'Please fill the dob field.',
 				//'students.*.mobile.required' => 'Please fill the mobile field.',
 				//'students.*.mobile.numeric' => 'Please enter valid mobile.',
 				//'students.*.gender.required' => 'The gender field is required.',
 				//'students.*.passport_no.required' => 'Please fill the passport no field.',
-				'students.*.nationality_id' => 'Please select nationality.',
+				// 'students.*.nationality_id' => 'Please select nationality.',
 				//'students.*.intake_id' => 'Please select intake.',
 				'students.*.intake_month' => 'Please select intake month.',
 				'students.*.intake_year' => 'Please select intake year.',
-				'students.*.course_level_id' => 'Please select course level.',
-				'students.*.subject_name' => 'Please fill the subject name field.',
+				// 'students.*.course_level_id' => 'Please select course level.',
+				// 'students.*.subject_name' => 'Please fill the subject name field.',
 				//'students.*.tuition_fee' => 'Please fill the tuition fee field.',
 				//'students.*.progression' => 'The progression field is required.',
-				'students.*.commission_type' => 'Please fill the commission type field.',
-				'students.*.funding_source.required' => 'Please select funding source from dropdown.',
+				// 'students.*.commission_type' => 'Please fill the commission type field.',
+				// 'students.*.funding_source.required' => 'Please select funding source from dropdown.',
 			]
 			);
 
@@ -1455,21 +1455,21 @@ class AjaxController extends Controller
 					'first_name' => $student['first_name'],
 					'last_name' => $student['last_name'],
 					//'email' => $student['email'],
-					'dob' => now()->parse($student['dob']),
+					'dob' => empty($student['dob']) ? NULL : now()->parse($student['dob']),
 					//'mobile_country_id' => $student['nationality_id'],
 					//'mobile' => $student['mobile'],
 					//'gender' => $student['gender'],
 					//'passport_no' => $student['passport_no'],
 					//'intake_id' => $student['intake_id'],
-					'submission_status_id' => $status?$status->id:NULL,
+					'submission_status_id' => $status ? $status->id : NULL,
 					// 'intake_month' => now()->parse($student['intake_month'])->toDateString(),
 					'intake_month' => $intake_month,
-					'course_level_id' => $student['course_level_id'],
+					// 'course_level_id' => $student['course_level_id'],
 					'subject' => $student['subject_name'],
-					'tuition_fee' => $student['tuition_fee'],
+					// 'tuition_fee' => $student['tuition_fee'],
 					//'progression' => $student['progression'],
-					'commission_type' => $student['commission_type'],
-					'funding_source' => $student['funding_source'],
+					// 'commission_type' => $student['commission_type'],
+					// 'funding_source' => $student['funding_source'],
 					'added_by' => $auth_user->id,
 					'created_at' => $carbon->now()
 				]);
@@ -2441,10 +2441,10 @@ class AjaxController extends Controller
 			$validator = Validator::make($req->all(), [
 				'first_name' => 'required',
 				'last_name' => 'required',
-				'dob' => 'required',
-				'course_level_id' => 'required',
-				'subject' => 'required',
-				'country_id' => 'required',
+				// 'dob' => 'required',
+				// 'course_level_id' => 'required',
+				// 'subject' => 'required',
+				// 'country_id' => 'required',
 			]);
 
 			if ($validator->fails()) {
@@ -2458,8 +2458,8 @@ class AjaxController extends Controller
 				'uni_id' => $auth_user->institute_id,
 				'first_name' => $req->first_name,
 				'last_name' => $req->last_name,
-				'dob' => new Carbon($req->dob),
-				'course_level_id' => $req->course_level_id,
+				'dob' => empty($req->dob) ? NULL : new Carbon($req->dob),
+				// 'course_level_id' => $req->course_level_id,
 				'subject' => $req->subject,
 				'country_id' => $req->country_id,
 				'updated_at' => $carbon->now()
@@ -3509,6 +3509,165 @@ class AjaxController extends Controller
 			]);
 
 			return res_msg('Bank account primary status updated successfully!');
+		} else if ($name == "uclan_mulitiple_agent_student_excel_file_import") {
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+			
+
+            $agentCompany = model('AgentCompany')::where('id', $auth_user->institute_id)->first();
+
+			$agent_student_import = new \App\Imports\UclanAgentStudentImport($agentCompany);
+
+			$agent_student_import->import($file);
+
+			$imported_list = $agent_student_import->getImportedRows();
+
+			foreach($imported_list as $key => $item){
+		
+				$agent_student_exists=model('AgentStudent')::where([
+					'uni_ref_no'=>$item['uni_ref_no'],
+					'agent_company_id'=>$agent_company->id
+				])->exists();
+
+				$imported_list[$key]['duplicate'] =$agent_student_exists?1:0;
+
+			}
+
+			return res_msg('Agent student Excel file imported successfully!', 201, [
+				'success' => true,
+				'imported_list' => $imported_list,
+			]);
+
+		} elseif($name=="uclan_mulitiple_agent_student_store"){
+
+	        $validator = Validator::make($req->all(), [
+	            'agent_students'=> 'required|array',
+	            'agent_students.*.uni_ref_no' => 'required',
+	            'agent_students.*.first_name' => 'required',
+	            'agent_students.*.last_name' => 'required',
+	            // 'agent_students.*.dob' => 'required|date',
+	            // 'agent_students.*.country_id' => 'required',
+	            // 'agent_students.*.subject' => 'required',
+	            // 'agent_students.*.course_level' => 'required',
+	            'agent_students.*.intake_month' => 'required',
+	            'agent_students.*.intake_year' => 'required',
+	            //'agent_students.*.intake_id' => 'required',
+	            // 'agent_students.*.tuition_fee' => 'required',
+	            // 'agent_students.*.funding_source' => 'required',
+	        ], [
+				'agent_students.*.uni_ref_no.required' => 'Please fill the uni_ref_no field.',
+				'agent_students.*.first_name.required' => 'Please fill the first_name field.',
+				'agent_students.*.last_name.required' => 'Please fill the last_name field.',
+				// 'agent_students.*.dob.required' => 'Please fill the dob field.',
+				// 'agent_students.*.country_id.required' => 'Please fill the country_id field.',
+				// 'agent_students.*.subject.required' => 'Please fill the subject field.',
+				// 'agent_students.*.course_level.required' => 'Please enter course_level number.',
+				'agent_students.*.intake_month.required' => 'intake_month Not match or empty.',
+				'agent_students.*.intake_year.required' => 'intake_year Not match or empty.',
+				// 'agent_students.*.tuition_fee.required' => 'Please fill the tuition_fee field.',
+				// 'agent_students.*.funding_source.required' => 'Funding source is missing in given document.',
+			]);
+
+	        if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$now=$carbon->now()->toDateTimeString();
+
+			$status = model('Status')::where('code', 'as_submission_pending')->first();
+
+			$agent_uni=$agent_company->agent_universities()->first();
+
+			foreach ($req->agent_students as $item) {
+
+				/* $as_list=model('AgentStudentList')::firstOrCreate([
+					'intake_id'=> $item['intake_id'],
+					'agent_company_id'=> $auth_user->institute_id,
+				], [
+					'list_code'=>gen_agent_student_list_code($auth_user->institute_id, $item['intake_id']),
+					'added_by'=>$auth_user->id,
+					'created_at'=>$now
+				]); */
+
+				$intake_month=\Carbon\Carbon::createFromFormat(
+					'Y-m-d',
+					$item['intake_year'].'-'.$item['intake_month'].'-01'
+				)->toDateTimeString();
+
+				$student_info = model('AgentStudent')::create([
+					'uni_ref_no' => $item['uni_ref_no'],
+					'first_name' => $item['first_name'],
+					'last_name' => $item['last_name'],
+					'dob' => empty($item['dob']) ? NULL : new Carbon($item['dob']),
+					'country_id' => $item['country_id'],
+					'subject' => $item['subject'],
+					// 'course_level_id' => $item['course_level_id'],
+					// 'tuition_fee' => $item['tuition_fee'],
+					// 'funding_source' => $item['funding_source'],
+					'domicile' => $item['domicile'],
+					//'intake_id' => $item['intake_id'],
+					'intake_month'=>$intake_month,
+					//'intake_year' => $item['intake_year'],
+					'submission_status_id' => $status->id,
+					'added_by' => $auth_user->id,
+					'agent_company_id' => $auth_user->institute_id,
+					//'list_id'=>$as_list->id,
+					'created_at' =>$now
+				]);
+
+/* 				$duplicate_agent_students=model('AgentStudent')::where([
+					'uni_ref_no'=>$student_info->uni_ref_no,
+					['agent_company_id', '!=', $agent_company->id]
+				])->whereMonth(
+					'intake_month', $item['intake_month']
+				)->whereYear(
+					'intake_month', $item['intake_year']
+				)->get();
+
+				$agent_tagged_status=get_status('agent_tagged_status_dispute');
+
+				foreach($duplicate_agent_students as $agent_student){
+
+					\DB::table('as_duplicate_entries')->insert([
+						[
+							'uni_id'=>empty($agent_uni)?NULL:$agent_uni->id,
+							'agent_company_id'=>$student_info->agent_company_id,
+							'uni_ref_no'=>$student_info->uni_ref_no,
+							'source_as_id'=>$student_info->id,
+							'duplicate_as_id'=>$agent_student->id
+						]
+					]);
+
+					$student_info->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1,
+						'agent_tagged_status'=>$agent_tagged_status->id
+					]);
+
+					$agent_student->update([
+						'duplicate_exists'=>1,
+						'dispute_status'=>1,
+						'agent_tagged_status'=>$agent_tagged_status->id
+					]);
+
+				} */
+
+			}
+
+			return res_msg('Students Added Successfully!.');
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

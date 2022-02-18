@@ -154,7 +154,7 @@
                                 </td>
                                 <td class="px-1">
                                     <div class="d-flex justify-content-left align-items-center cursor-pointer">
-                                        <div class="avatar-wrapper">
+                                        <div v-if="item.country" class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
@@ -177,8 +177,9 @@
                                                     <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                             </div>
                                             <small class="emp_post text-muted" >
-                                                <span v-html="dDate(item.dob)"></span> ★
-                                            <span v-html="item.funding_source"></span>
+                                                <span v-if="item.dob" v-html="dDate(item.dob)"></span>
+                                                 <!-- ★
+                                                <span v-html="item.funding_source"></span> -->
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">
                                                 <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
@@ -195,7 +196,7 @@
                                     </span>
                                     <br />
 
-                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"></small>
+                                    <!-- <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"></small> -->
                                 </td>
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>

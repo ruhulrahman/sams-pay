@@ -79,7 +79,7 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="edit_end_date"><b>Date of Birth</b> <span class="text-danger">*</span></label>
+                                    <label for="edit_end_date"><b>Date of Birth</b> <span class="text-danger"></span></label>
                                         <flat-pickr
                                             id="edit_end_date"
                                             v-model="editItem.dob"
@@ -108,30 +108,30 @@
                                 </div>
                             </div> -->
 
-                            <div class="col-12">
+                            <!-- <div class="col-12">
                                 <div class="form-group">
                                     <label for="course_level_id"><b>Course Level</b> <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="course_title"><b>Course Title</b> <span class="text-danger">*</span></label>
+                                    <label for="course_title"><b>Course Title</b> <span class="text-danger"></span></label>
                                     <input type="text" v-model="editItem.subject" class="form-control" id="course_title" placeholder="Enter course title">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
-                                    <label for="country_id"><b>Country</b> <span class="text-danger">*</span></label>
+                                    <label for="country_id"><b>Country</b> <span class="text-danger"></span></label>
                                     <treeselect v-model="editItem.country_id" :options="countryList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="col-12">
+                            <!-- <div class="col-12">
                                 <div class="form-group">
                                     <label for="funding_source"><b>Funding Source</b> <span class="text-danger">*</span></label>
                                     <treeselect v-model="editItem.funding_source" :options="fundingSourceList" placeholder="Select Funding Source" id="funding_source" autocomplete="off"/>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-12">
                                 <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                             </div>
@@ -175,7 +175,7 @@
                                                         <h4 class="card-title m-0">Guidelines:</h4>
                                                     </div>
                                                     <div class="card-body">
-                                                        <p class="card-text">1.<a :href="url('static/agent_student_upload_file_sample.xlsx')"> Click here to download the sample excel file</a>.</p>
+                                                        <p class="card-text">1.<a :href="url('static/agent_student_upload_file_sample_v2.xlsx')"> Click here to download the sample excel file</a>.</p>
                                                         <p class="card-text">2. Please don't remove the header section in the excel.</p>
                                                         <p class="card-text">3. The example data is dummy for your understanding. This is just to guide you how to fill up the form. Please remove that example data.</p>
                                                         <p class="card-text">4. Please keep the date format as it is in the sample data.</p>
@@ -233,10 +233,10 @@
                                                     <th>DOB</th>
                                                     <th>Nationality</th>
                                                     <th>Subject Name</th>
-                                                    <th>Course Level</th>
+                                                    <!-- <th>Course Level</th> -->
                                                     <th class="text-center">Intake Month</th>
-                                                    <th>Tuition Fee</th>
-                                                    <th class="text-center">Fuding Source</th>
+                                                    <!-- <th>Tuition Fee</th>
+                                                    <th class="text-center">Fuding Source</th> -->
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -253,14 +253,14 @@
                                                         <span v-html="item.email"></span>
                                                         <i v-if="item.duplicate_item == 1" title="This email already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
                                                     </td> -->
-                                                    <td v-html="dDate(item.dob)"></td>
+                                                    <td><span v-if="item.dob" v-html="dDate(item.dob)"></span></td>
                                                     <td v-html="item.nationality"></td>
                                                     <td v-html="item.subject"></td>
-                                                    <td v-html="item.course_level"></td>
+                                                    <!-- <td v-html="item.course_level"></td> -->
                                                     <!-- <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td> -->
                                                     <td class="text-center" v-html="dDate(item.intake_month+'/01/'+item.intake_year, 'MMM  YYYY')"></td>
-                                                    <td v-html="item.tuition_fee"></td>
-                                                    <td v-html="item.funding_source"></td>
+                                                    <!-- <td v-html="item.tuition_fee"></td>
+                                                    <td v-html="item.funding_source"></td> -->
                                                     <td>
                                                         <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
                                                             <i v-tooltip="'Edit'" class="fa fa-pencil" aria-hidden="true"></i>
@@ -364,7 +364,7 @@ export default{
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
-                url: ref.url('api/v1/agent/ajax/mulitiple_agent_student_excel_file_import'),
+                url: ref.url('api/v1/agent/ajax/uclan_mulitiple_agent_student_excel_file_import'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
                 multipleUpload: false,
@@ -482,7 +482,7 @@ export default{
 
                 this.importedList[objIndex].duplicate = res.data.duplicate
                 this.importedList[objIndex].nationality = res.data.nationality
-                this.importedList[objIndex].course_level = res.data.course_level
+                // this.importedList[objIndex].course_level = res.data.course_level
                 this.importedList[objIndex].domicile = res.data.domicile
 
                 this.show_modal_form = !this.show_modal_form;
@@ -506,13 +506,11 @@ export default{
             var ref=this;
             var jq=ref.jq();
 
-            console.log('data', data)
-
-            const countryCheck = data.filter(item => item.country_id == null)
-            if (countryCheck.length) {
-                ref.alert('Student nationality cannot be empty', 'error')
-                return;
-            }
+            // const countryCheck = data.filter(item => item.country_id == null)
+            // if (countryCheck.length) {
+            //     ref.alert('Student nationality cannot be empty', 'error')
+            //     return;
+            // }
 
             const duplicate = data.find(item => item.duplicate == 1)
             if (duplicate != undefined) {
@@ -523,7 +521,7 @@ export default{
                         agent_students: data
                     }
                     ref.wait_me('.wait_me_to_process');
-                    var res = await jq.post(ref.url('api/v1/agent/ajax/mulitiple_agent_student_store'), formData);
+                    var res = await jq.post(ref.url('api/v1/agent/ajax/uclan_mulitiple_agent_student_store'), formData);
                     ref.alert(res.msg);
                     this.$router.push({ name: 'AllStudentList' })
                     this.excelFileImported = false

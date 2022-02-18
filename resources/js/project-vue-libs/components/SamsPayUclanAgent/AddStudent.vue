@@ -64,17 +64,17 @@
                 <table class="table table-hover" style="min-width: 1700px;">
                   <thead class="bg-primary">
                     <tr>
-                      <th>Student ID</th>
-                      <th>First Name</th>
-                      <th>Last Name</th>
+                      <th>Student ID<span class="text-danger">*</span></th>
+                      <th>First Name<span class="text-danger">*</span></th>
+                      <th>Last Name<span class="text-danger">*</span></th>
                       <th>DOB</th>
                       <th>Nationality</th>
-                      <th>Intake</th>
-                      <th>Course Level</th>
+                      <th>Intake<span class="text-danger">*</span></th>
+                      <!-- <th>Course Level</th> -->
                       <th>Subject Name</th>
-                      <th>Tuition fee</th>
-                      <th>Commission Type</th>
-                      <th>Funding</th>
+                      <!-- <th>Tuition fee</th> -->
+                      <!-- <th>Commission Type</th> -->
+                      <!-- <th>Funding</th> -->
                       <th></th>
                     </tr>
                   </thead>
@@ -145,13 +145,13 @@
                         </div>
                       </td>
 
-                      <td width="130">
+                      <!-- <td width="130">
                         <v-select
                           v-model="row.course_level_id"
                           :options="courseLevelList"
                           :reduce="(item) => item.id"
                         ></v-select>
-                      </td>
+                      </td> -->
 
                       <td>
                         <input
@@ -162,30 +162,30 @@
                         />
                       </td>
 
-                      <td>
+                      <!-- <td>
                         <input
                           type="text"
                           id="tuition_fee"
                           class="form-control form-control-sm"
                           v-model="row.tuition_fee"
                         />
-                      </td>
+                      </td> -->
 
-                      <td width="180">
+                      <!-- <td width="180">
                         <v-select
                           v-model="row.commission_type"
                           :options="commissionTypeList"
                           :reduce="(item) => item.id"
                         ></v-select>
-                      </td>
+                      </td> -->
 
-                      <td width="180">
+                      <!-- <td width="180">
                         <v-select
                           v-model="row.funding_source"
                           :options="list.funding_sources"
                           :reduce="(item) => item.id"
                         ></v-select>
-                      </td>
+                      </td> -->
 
                       <td class="text-center">
                         <button
