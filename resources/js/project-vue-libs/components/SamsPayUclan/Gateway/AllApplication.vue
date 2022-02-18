@@ -221,7 +221,7 @@
                         <i class="fa fa-check mr-25 text-success"></i>
                         Verified
                       </span>
-                      <router-link v-if="item.bulk_v_students" :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
+                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
                         <span v-if="item.verified_at" class="badge badge-pill badge-light-success ml-50" v-tooltip="'Bulk Verification List'">
                           <i class="fa fa-list text-success"></i>
                         </span>
