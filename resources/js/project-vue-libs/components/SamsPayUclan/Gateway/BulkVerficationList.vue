@@ -87,7 +87,7 @@
                 </tr>
 
                 <!-- Search form -->
-                <tr id="filter-form">
+                <tr id="filter-form" v-if="flag.show_filter_form">
                   <th colspan="8">
                     <div class="form-row">
                         <div class="col-md-2">
@@ -234,7 +234,9 @@ export default {
       },
       agencyList: [],
       listData: null,
-      flag: {},
+      flag: {
+        show_filter_form: false
+      },
       form: {
         uni_course_level: {
           checked_all: false,

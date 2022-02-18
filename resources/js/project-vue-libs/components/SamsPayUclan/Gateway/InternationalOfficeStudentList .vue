@@ -266,7 +266,8 @@
                     <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <template v-for="(item, index) in agentStudentListData">
                             <!-- <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''"> -->
-                            <tr :key="index" :class="checkNotInTerritory(item)">
+                            <!-- <tr :key="index" :class="checkNotInTerritory(item)"> -->
+                            <tr :key="index">
 
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
@@ -281,7 +282,7 @@
                                         </div> -->
                                         <div @click="editData(item)" class="avatar-wrapper">
                                             <div class="avatar mr-1 position-relative" v-tooltip="cn(item, 'country.name', '')">
-                                            <i v-if="item.recruitment_market_type" v-tooltip="'Not in Recruitment Territory'" class="fa fa-exclamation-triangle text-warning position-absolute top-0 start-100 translate-middle domicile_icon"></i>
+                                            <!-- <i v-if="item.recruitment_market_type" v-tooltip="'Not in Recruitment Territory'" class="fa fa-exclamation-triangle text-warning position-absolute top-0 start-100 translate-middle domicile_icon"></i> -->
                                                 <img v-if="item.country" :src="item.flag_url" height="32" width="32">
                                             </div>
                                         </div>
@@ -292,7 +293,11 @@
                                                 </span>
                                             </div>
                                             <small @click="editData(item)" class="emp_post text-muted" >
+
+                                            <template v-if="item.student_dob">
                                                 <span v-html="dDate(item.student_dob)"></span> ★
+                                            </template>
+                                                
                                             <span v-html="item.funding_source"></span>
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">

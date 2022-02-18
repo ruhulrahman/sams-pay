@@ -144,7 +144,7 @@
 
                   <td class="found text-center">
                     <router-link v-if="item.bulk_students" :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
-                        <span v-if="item.verified_at" v-tooltip="'Open Bulk Verification List'" v-html="item.bulk_students">
+                        <span v-tooltip="'Open Bulk Verification List'" v-html="item.bulk_students">
                         </span>
                     </router-link>
                     <span v-else>-</span>
