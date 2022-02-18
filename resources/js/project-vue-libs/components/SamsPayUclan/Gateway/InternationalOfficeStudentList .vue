@@ -280,9 +280,9 @@
                                             </div>
                                         </div> -->
                                         <div @click="editData(item)" class="avatar-wrapper">
-                                            <div class="avatar mr-1 position-relative" v-tooltip="item.country.name">
+                                            <div class="avatar mr-1 position-relative" v-tooltip="cn(item, 'country.name', '')">
                                             <i v-if="item.recruitment_market_type" v-tooltip="'Not in Recruitment Territory'" class="fa fa-exclamation-triangle text-warning position-absolute top-0 start-100 translate-middle domicile_icon"></i>
-                                                <img :src="item.flag_url" alt="Avatar" height="32" width="32">
+                                                <img v-if="item.country" :src="item.flag_url" height="32" width="32">
                                             </div>
                                         </div>
                                         <!-- <span v-if="showDomicile(item)" v-tooltip="'Not in Recruitment Territory'" class="text-danger font-weight-bold p-50 mr-1" v-html="'!'"></span> -->

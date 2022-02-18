@@ -218,10 +218,10 @@
                                                     <th>Last Name</th>
                                                     <th>DOB</th>
                                                     <th>Nationality</th>
-                                                    <th>Subject Name</th>
-                                                    <th>Course Level</th>
+                                                    <!-- <th>Subject Name</th> -->
+                                                    <!-- <th>Course Level</th> -->
                                                     <th class="text-center">Intake Month</th>
-                                                    <th>Tuition Fee</th>
+                                                    <!-- <th>Tuition Fee</th> -->
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -247,11 +247,11 @@
                                                     </td> -->
                                                     <td v-html="dDate(item.dob)"></td>
                                                     <td v-html="item.nationality"></td>
-                                                    <td v-html="item.subject"></td>
-                                                    <td v-html="item.course_level"></td>
+                                                    <!-- <td v-html="item.subject"></td> -->
+                                                    <!-- <td v-html="item.course_level"></td> -->
                                                     <!-- <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td> -->
                                                     <td class="text-center" v-html="dDate(item.intake_month+'/01/'+item.intake_year, 'MMM  YYYY')"></td>
-                                                    <td v-html="item.tuition_fee"></td>
+                                                    <!-- <td v-html="item.tuition_fee"></td> -->
                                                     <td>
                                                         <button @click="editData(item)" class="btn btn-outline-info btn-sm mr-1">
                                                             <i v-tooltip="'Edit'" class="fa fa-pencil" aria-hidden="true"></i>
@@ -359,7 +359,7 @@ export default{
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
-                url: ref.url('api/v1/university/ajax/multiple_uni_agent_student_excel_file_import'),
+                url: ref.url('api/v1/uclan/ajax/multiple_uni_agent_student_excel_file_import'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
                 multipleUpload: false,
@@ -533,10 +533,10 @@ export default{
             var jq=ref.jq();
 
             const countryCheck = data.filter(item => item.country_id == null)
-            if (countryCheck.length) {
+            /* if (countryCheck.length) {
                 ref.alert('Student nationality cannot be empty', 'error')
                 return;
-            }
+            } */
             
             const duplicate_uni_ref_no = data.find(item => item.duplicate_uni_ref_no == 1)
             const match_agent_banner_code = data.find(item => item.match_agent_banner_code == 0)

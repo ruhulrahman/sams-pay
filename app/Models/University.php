@@ -58,4 +58,12 @@ class University extends Model
       return $this->hasMany(UniCommissionConfig::class, 'uni_id');
     }
 
+    public function course_levels(){
+
+      return $this->belongsToMany(
+        CourseLevel::class, 'uni_course_levels', 'university_id', 'course_level_id'
+      );
+
+    }
+
 }

@@ -56,7 +56,7 @@
             <table class="table table-hover">
               <thead>
                 <tr>
-                  <th class="text-center" colspan="8">
+                  <th class="text-center" colspan="7">
                     <h5 v-if="info.bulk_students" class="mb-0 d-inline mr-1">
                       Students Found
                       <span class="badge badge-pill badge-info" v-html="integer(info.bulk_students)"></span>
@@ -77,8 +77,52 @@
                       Students Not Matched
                       <span class="badge badge-pill badge-info" v-html="integer(info.bulk_v_student_not_matched)"></span>
                     </h5>
+
+                  </th>
+                  <th>
+                    <button type="button" class="btn btn-secondary btn-sm waves-effect waves-float waves-light btn-block">
+                      <i class="fa fa-filter" aria-hidden="true"></i>
+                    </button>
                   </th>
                 </tr>
+
+                <!-- Search form -->
+                <tr id="filter-form">
+                  <th colspan="8">
+                    <div class="form-row">
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.agent" class="form-control" placeholder="Agent name or code" autocomplete="off">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.student_name" class="form-control" placeholder="Student name" autocomplete="off">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.uni_ref_no" class="form-control" placeholder="Student ID" autocomplete="off">
+                        </div>
+                        <div class="col-md-2">
+                            <treeselect v-model="search.course_level" :options="list.course_levels" placeholder="Select Course Level" autocomplete="off"/>
+                        </div>
+
+                        <div class="col-md-2">
+                            <treeselect v-model="search.verification_status" :options="list.verification_statuses" placeholder="Verification Status" autocomplete="off"/>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="form-row">
+                                <div class="col-md-6">
+                                    <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-outline-danger btn-block" @click="clearSearchData()">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                  </th>
+                </tr>
+                <!-- End of Search form -->
+
                 <tr>
                   <th width="75px">#</th>
                   <th>Banner Code</th>
@@ -167,6 +211,7 @@ import MainLayout from "../MainLayout.vue";
 import feather from "feather-icons";
 import { BPagination } from "bootstrap-vue";
 import Swal from 'sweetalert2';
+import Treeselect from '@riophae/vue-treeselect';
 
 export default {
   name: "BulkVerficationList",
@@ -175,7 +220,8 @@ export default {
   },
   components: {
     MainLayout,
-    BPagination
+    BPagination,
+    Treeselect
   },
   data: () => {
     return {
@@ -200,7 +246,27 @@ export default {
         bulk_v_students:0,
         bulk_v_agent_not_matched:0,
         bulk_v_student_not_matched:0,
-        bulk_v_intake_not_matched:0
+        bulk_v_intake_not_matched:0,
+      },
+      search:{
+        agent: '',
+        student_name: '',
+        uni_ref_no: '',
+        course_level: null,
+        course_name: '',
+        verification_status: null
+      },
+      list:{
+        course_levels:[],
+        verification_statuses:[
+          {
+            id: 'verified',
+            label: 'Verified'
+          },{
+            id: 'unverified',
+            label: 'Unverified'
+          }
+        ]
       }
     };
   },
@@ -290,6 +356,7 @@ export default {
         ref.info.bulk_v_agent_not_matched = res.data.bulk_v_agent_not_matched;
         ref.info.bulk_v_student_not_matched = res.data.bulk_v_student_not_matched;
         ref.info.bulk_v_intake_not_matched = res.data.bulk_v_intake_not_matched;
+        ref.list.course_levels=res.data.course_levels;
 
         await this.getListData();
       } catch (err) {
