@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\AgentStudent;
 use App\Models\BulkAgentStudent;
 use App\Models\UniCourseTuitionFee;
+use App\Models\UniCourse;
 use App\Helpers\ProcessUclanCommission;
 
 class VerifyUclanBulkStudents implements ShouldQueue{
@@ -200,6 +201,28 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
       $uni=$this->intake->university;
       $agent=$as->agent_company;
+
+      if(empty($bas->programme_id) && $bas->programme_short_name){
+
+        $uni_course=UniCourse::where([
+          'short_name'=>$bas->programme_short_name
+        ])->first();
+
+        if($uni_course){
+          $bas->programme_id=$uni_course;
+          $bas->update();
+        }
+
+      }elseif($bas->programme_id && empty($bas->programme_short_name)){
+
+        $uni_course=UniCourse::find($bas->programme_id);
+
+        if($uni_course){
+          $bas->programme_short_name=$uni_course->short_name;
+          $bas->update();
+        }
+
+      }
 
       if($bas->programme_id){
 
