@@ -30,7 +30,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
     $intake_not_matched,
     $agent_not_matched,
     $student_not_matched,
-    $agent_tagged;
+    $agent_tagged,
+    $enroll_status;
 
     public function __construct(UniversityIntake $intake, User $user){
 
@@ -52,6 +53,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
       );
 
       $this->agent_tagged=get_status('agent_tagged_status_confirmed');
+      $this->enroll_status=get_status('student_enroll_status_enrolled');
+
 
     }
 
@@ -113,8 +116,9 @@ class VerifyUclanBulkStudents implements ShouldQueue{
             ){
 
               $as->update([
-                'verified_at' => $carbon->now(),
-                'agent_tagged_status'=>$this->agent_tagged->id
+                'verified_at'=>$carbon->now(),
+                'agent_tagged_status'=>$this->agent_tagged->id,
+                'student_enrollment_status'=>$this->enroll_status->id
               ]);
 
             }else{
