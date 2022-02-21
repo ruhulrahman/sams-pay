@@ -15,6 +15,8 @@ use App\Models\UniversityIntake;
 use App\Models\User;
 use App\Models\AgentStudent;
 use App\Models\BulkAgentStudent;
+use App\Models\UniCourseTuitionFee;
+use App\Helpers\ProcessUclanCommission;
 
 class VerifyUclanBulkStudents implements ShouldQueue{
 
@@ -76,9 +78,9 @@ class VerifyUclanBulkStudents implements ShouldQueue{
             'intake_id'=>$bas->intake_id
           ])->orWhere([
             'uni_ref_no'=>$bas->uni_ref_no
-          ])->orWhere([
+          ])/* ->orWhere([
             'agent_company_id'=>$bas->agent_company_id
-          ])->get();
+          ]) */->get();
 
           if($matched_students->isEmpty()){
             $bas->update([
@@ -91,9 +93,9 @@ class VerifyUclanBulkStudents implements ShouldQueue{
             'intake_id', $bas->intake_id
           )->where(
             'uni_ref_no', $bas->uni_ref_no
-          )->where(
+          )/* ->where(
             'agent_company_id', $bas->agent_company_id
-          )->first();
+          ) */->first();
 
           if($as){
 
@@ -122,10 +124,13 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
             }
 
+            $this->set_programme_and_commission($bas, $as);
+
             continue;
 
           }
 
+          /* 
           $as=$matched_students->where(
             'intake_id', '!=', $bas->intake_id
           )->where(
@@ -161,6 +166,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
             continue;
 
           }
+          */
 
           $bas->update([
             'bulk_verification_status_id'=>$this->student_not_matched->id
@@ -168,7 +174,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
         }
 
-      }
+      } //end of the bas list foreach loop
 
       $intake_verified=get_status('bulk_student_verified');
 
@@ -186,6 +192,50 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 				'user'=>$this->user
 			]);
         
+    }
+
+    protected function set_programme_and_commission(
+      BulkAgentStudent $bas, AgentStudent $as
+    ){
+
+      $uni=$this->intake->university;
+      $agent=$as->agent_company;
+
+      if($bas->programme_id){
+
+        $as->programme_id=$bas->programme_id;
+
+        $uni_course_tuition_fee=UniCourseTuitionFee::where([
+          'course_id'=>$bas->programme_id
+        ])->whereDate(
+          'session_start_date', '<=', $bas->start_date
+        )->whereDate(
+          'session_end_date', '>=', $bas->start_date
+        )->first();
+
+        if($uni_course_tuition_fee/*  && empty($as->tuition_fee) */){
+
+          $as->tuition_fee=$uni_course_tuition_fee->tuition_fees;
+
+          $uclan_comm=ProcessUclanCommission::init($uni, $agent);  
+          $ulcan_commission=$uclan_comm->getPreIoStatusCommission();
+
+          if($ulcan_commission->percentage > 0){
+            $commission=($as->tuition_fee * ($ulcan_commission->percentage / 100));
+          }else{
+            $commission = 0;
+          }
+
+          $as->commissionable_tuition_fee=$as->tuition_fee;
+          $as->commission_percentage=$ulcan_commission->percentage;
+          $as->commission=$commission;
+
+        }
+
+        $as->update();
+
+      }
+
     }
 
 }

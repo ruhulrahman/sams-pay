@@ -130,5 +130,9 @@ class AgentStudent extends Model{
     public function as_duplicate_entry_resolved(){
         return $this->hasMany(AsDuplicateEntry::class, 'resolved_as_id');
     }
+
+    public function programme(){
+        return $this->belongsTo(UniCourse::class, 'programme_id');
+    }
     
 }

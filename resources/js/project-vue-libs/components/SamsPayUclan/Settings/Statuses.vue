@@ -31,7 +31,8 @@
                             <table class="table table-sm">
                                 <thead>
                                     <tr>
-                                        <th>SL</th>
+                                        <!-- <th>SL</th> -->
+                                        <th>ID</th>
                                         <th>Name</th>
                                         <th>Code</th>
                                         <th>Active</th>
@@ -40,8 +41,9 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(row, index) in list.status_groups" :key="row.id">
-                                        <td v-html="index+1"></td>
+                                    <tr v-for="(row, index) in list.status_groups" :key="index">
+                                        <!-- <td v-html="index+1"></td> -->
+                                        <td v-html="row.id"></td>
                                         <td v-html="row.name"></td>
                                         <td>
                                             <span class="badge badge-pill badge-light-primary" v-html="row.code"></span>
@@ -89,7 +91,8 @@
                             <table class="table table-sm">
                                 <thead>
                                     <tr>
-                                        <th>SL</th>
+                                        <!-- <th>SL</th> -->
+                                        <th>ID</th>
                                         <th>Name</th>
                                         <th>Code</th>
                                         <th>Active</th>
@@ -97,8 +100,9 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(row, index) in computed_filtered_statuses" :key="row.id">
-                                        <td v-html="index+1"></td>
+                                    <tr v-for="(row, index) in computed_filtered_statuses" :key="index">
+                                        <!-- <td v-html="index+1"></td> -->
+                                        <td v-html="row.id"></td>
                                         <td>
                                             <span class="d-block" v-html="row.name"></span>
                                             <span class="badge badge-pill badge-light-dark" v-html="row.group.name"></span>

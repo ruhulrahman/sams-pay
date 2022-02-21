@@ -251,8 +251,8 @@
                                         </div>
                                     </div> -->
                                     <div class="avatar-wrapper">
-                                        <div class="avatar  mr-1" v-tooltip="item.country.name">
-                                            <img :src="item.flag_url" alt="Avatar" height="32" width="32">
+                                        <div class="avatar  mr-1" v-tooltip="cn(item, 'country.name', '')">
+                                            <img v-if="item.country" :src="item.flag_url" alt="Avatar" height="32" width="32">
                                         </div>
                                     </div>
                                     <div class="d-flex flex-column">
@@ -273,7 +273,9 @@
                                             <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                         </div>
                                         <small class="emp_post text-muted" >
-                                            <span v-html="dDate(item.student_dob)"></span> ★
+                                            <template v-if="item.student_dob">
+                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                            </template>
                                           <span v-html="item.funding_source"></span>
                                         </small>
                                         <small class="text-truncate align-middle cursor-pointer">
