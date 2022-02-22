@@ -385,7 +385,7 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <label for="edit_contact_number"><b>Phone</b> <span class="text-danger">*</span></label>
+                                        <label for="edit_contact_number"><b>Phone</b> <span class="text-danger"></span></label>
                                         <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                                     </div>
                                 </div>

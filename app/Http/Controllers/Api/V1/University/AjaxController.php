@@ -5510,7 +5510,7 @@ class AjaxController extends Controller{
 				'contact_person' => 'required',
 				'contact_email' => 'required',
 				// 'region_id' => 'required',
-				'contact_number' => 'required',
+				// 'contact_number' => 'required',
 			]);
 
 			if ($validator->fails()) {
