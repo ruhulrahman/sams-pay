@@ -61,21 +61,21 @@
 
             <div class="card-body">
               <div class="table-responsive" style="min-height: 250px">
-                <table class="table table-hover" style="min-width: 1700px;">
+                <table class="table table-hover">
                   <thead class="bg-primary">
                     <tr>
-                      <th>Student ID<span class="text-danger">*</span></th>
+                      <th width="150px">Student ID<span class="text-danger">*</span></th>
                       <th>First Name<span class="text-danger">*</span></th>
                       <th>Last Name<span class="text-danger">*</span></th>
                       <th>DOB</th>
                       <th>Nationality</th>
                       <th>Intake<span class="text-danger">*</span></th>
                       <!-- <th>Course Level</th> -->
-                      <th>Subject Name</th>
+                      <th width="250px">Subject Name</th>
                       <!-- <th>Tuition fee</th> -->
                       <!-- <th>Commission Type</th> -->
                       <!-- <th>Funding</th> -->
-                      <th></th>
+                      <th width="30px"></th>
                     </tr>
                   </thead>
                   <tbody>
