@@ -68,6 +68,10 @@ export default {
 				{ id: 4, label: '2024' },
 				{ id: 5, label: '2025' },
 			],
+			verificationStatusList: [
+				{ id: 'verified', label: 'Verified' },
+				{ id: 'unverified', label: 'Unverified' },
+			],
 			fundingSourceList: [
 				{ id: 'Sponsored', label: 'Sponsored' },
 				{ id: 'Self Funded', label: 'Self Funded' },

@@ -1339,6 +1339,7 @@ class AjaxController extends Controller{
 	        $qb=model('AgentStudent')::with(
 				'approval_status', 
 				'course_level_data', 
+				'programme',
 				'country', 
 				'agent_remarks', 
 				'student_remarks',
@@ -1394,6 +1395,14 @@ class AjaxController extends Controller{
 
 			if ($req->status == 'not_tagged') {
 				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
 			}
 
 			if ($req->status == 'student_name') {
@@ -1509,6 +1518,8 @@ class AjaxController extends Controller{
 					$student['domicile']=$row->domicile;
 					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
 					$student['uni_comm_percentage'] = $agent_commissoin->percentage;
+					$student['programme_name']= $row->programme ? $row->programme->name : '';
+					$student['programme_id']=$row->programme_id;
 
 					if ($agent_company->recruitment_market_type && in_array($agent_company->recruitment_market_type, [1,2]) && !$agent_company->domicile) {
 						if ($recruitment_country_ids->contains($row->country_id)) {
@@ -1567,6 +1578,7 @@ class AjaxController extends Controller{
 				$qb=model('AgentStudent')::with(
 					'approval_status', 
 					'course_level_data', 
+					'programme',
 					'country', 
 					'agent_remarks', 
 					'student_remarks',
@@ -1601,6 +1613,14 @@ class AjaxController extends Controller{
 
 				if ($req->funding_source) {
 					$qb->where('funding_source', $req->funding_source);
+				}
+
+				if ($req->verification_status == 'verified') {
+					$qb->whereNotNull('verified_at');
+				}
+
+				if ($req->verification_status == 'unverified') {
+					$qb->whereNull('verified_at');
 				}
 
 				if ($req->first_name) {
@@ -1707,6 +1727,9 @@ class AjaxController extends Controller{
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status'] = $row->dispute_status;
+					$student['programme_name']= $row->programme ? $row->programme->name : '';
+					$student['programme_id']=$row->programme_id;
+					
 					array_push($result, $student);
 				}
 
@@ -1758,6 +1781,7 @@ class AjaxController extends Controller{
 				$qb=model('AgentStudent')::with(
 					'approval_status', 
 					'course_level_data', 
+					'programme',
 					'country', 
 					'agent_remarks', 
 					'student_remarks',
@@ -1797,6 +1821,15 @@ class AjaxController extends Controller{
 				if ($req->first_name) {
 					$qb->where('first_name', 'like', "{$req->first_name}%")
 						->orwhere('last_name', 'like', "{$req->first_name}%");
+				}
+				
+
+				if ($req->verification_status == 'verified') {
+					$qb->whereNotNull('verified_at');
+				}
+
+				if ($req->verification_status == 'unverified') {
+					$qb->whereNull('verified_at');
 				}
 	
 				if ($req->last_name) {
@@ -1902,6 +1935,8 @@ class AjaxController extends Controller{
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status'] = $row->dispute_status;
+					$student['programme_name']= $row->programme ? $row->programme->name : '';
+					$student['programme_id']=$row->programme_id;
 					array_push($result, $student);
 				}
 	
@@ -7082,6 +7117,7 @@ class AjaxController extends Controller{
 				'last_name' => $req->last_name,
 				'dob' => new Carbon($req->dob),
 				'course_level_id' => $req->course_level_id,
+				'programme_id' => $req->programme_id,
 				'subject' => $req->subject,
 				// 'country_id' => $req->country_id,
 				'tuition_fee' => $req->tuition_fee,

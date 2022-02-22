@@ -25,8 +25,11 @@
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
+                        <treeselect v-model="search.verification_status" :options="verificationStatusList" id="verify" placeholder="Select verification Status" autocomplete="off"/>
                     </div>
+                    <!-- <div class="col-md-2">
+                        <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
+                    </div> -->
                 </div>
                 <div class="form-row mt-1">
                     <div class="col-md-3"></div>
@@ -305,10 +308,13 @@
                                 </div>
                             </td>
                             <td class="px-1">
-                                <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                <!-- <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                     <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                </span> -->
+                                
+                                <span v-if="item.programme_name" class="text-truncate align-middle cursor-pointer d-block" style="font-size: 13px">
+                                    <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
                                 </span>
-                                <br />
                                 <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
                                     <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
                                 </small>
@@ -464,10 +470,16 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-group">
+                                    <label for="course_level_id"><b>Programme</b> <span class="text-danger"></span></label>
+                                    <treeselect :disabled="disabled" v-model="editItem.programme_id" :options="programmeList" placeholder="Select programme" id="programme_id" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <!-- <div class="col-12">
+                                <div class="form-group">
                                     <label for="subject"><b>Course Title</b> <span class="text-danger">*</span></label>
                                     <input :disabled="disabled" type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="col-12">
                                 <div class="form-group">
                                     <label for="tuition_fee"><b>Tuition Fee</b> <span class="text-danger">*</span></label>
@@ -540,7 +552,7 @@ export default{
     metaInfo: {
         titleTemplate: '%s | Finance Office'
     },
-    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
+    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList', 'programmeList'],
     components:{
         BPagination,
         BDropdown,
@@ -631,6 +643,7 @@ export default{
                 funding_source: null,
                 intake_id: null,
                 list_id: null,
+                verification_status: null,
             },
         };
     },
@@ -652,6 +665,7 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+            this.search.verification_status = null
             this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){

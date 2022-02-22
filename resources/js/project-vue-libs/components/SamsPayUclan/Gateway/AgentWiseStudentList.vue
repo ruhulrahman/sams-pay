@@ -106,6 +106,7 @@
                                     :userTreeselect="userTreeselectList"
                                     :statusGroupList="statusGroupList"
                                     :courseLevelList="courseLevelList"
+                                    :programmeList="programmeList"
                                     :list_id="list_id">
                                 </international-office-student-list>
                             </div>
@@ -116,6 +117,7 @@
                                     :userTreeselect="userTreeselectList"
                                     :statusGroupList="statusGroupList"
                                     :courseLevelList="courseLevelList"
+                                    :programmeList="programmeList"
                                     :list_id="list_id"
                                     v-on:s-confirm="getAgentListInfoByListId">
                                 </finance-office-student-list>
@@ -127,6 +129,7 @@
                                     :userTreeselect="userTreeselectList"
                                     :statusGroupList="statusGroupList"
                                     :courseLevelList="courseLevelList"
+                                    :programmeList="programmeList"
                                     :list_id="list_id">
                                 </confirmed-student-list>
                             </div>
@@ -171,6 +174,7 @@ export default{
             activeItem: 'one',
             statusGroupList: [],
             courseLevelList: [],
+            programmeList: [],
             userTreeselectList: [],
             asVisitorListInfo: [],
             agentStudentListItem: {},
@@ -335,6 +339,27 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getProgrammeList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.user-role-table');
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_dropdown_course_list'));
+                if (res.data.list && res.data.list.length) {
+                    this.programmeList = res.data.list.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.name
+                        }
+                    })
+                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.user-role-table', 'hide');
+            }
+        },
     },
     computed: {
     },
@@ -353,6 +378,7 @@ export default{
         this.getUniversityUsers();
         this.getAgentStudentListVisitorList();
         this.getCourseLevelList()
+        this.getProgrammeList()
         // this.getAgentListInfoByListId()
     }
 }
