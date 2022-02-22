@@ -2651,7 +2651,8 @@ class AjaxController extends Controller{
 
 			$as_list_ids=(clone $asl_qb)->pluck('id');
 
-			$agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
+			// $agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
+			$agents_submitted = (clone $asl_qb)->count();
 			// $agent_due_to_submit = (clone $asl_qb)->where('agent_submitted', 0)->count();
 
 			$agentStudentList = new \stdClass;
