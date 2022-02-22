@@ -3062,7 +3062,7 @@ class AjaxController extends Controller{
 				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
 			}
 
-			$agentStudent = $qb->get();
+			// $agentStudent = $qb->get();
 			$total_commission = (clone $qb)->sum('commission');
 
 			return res_msg('Total Commission', 200, [
@@ -3080,97 +3080,87 @@ class AjaxController extends Controller{
 			}
 
 			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
-			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+			// $agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
 
 			$total_commission = 0;
 
-			if ($agentStudentList) {
-				$qb =model('AgentStudent')::where([
-					'agent_company_id' => $list_code_info->agent_company_id,
-					'list_id' => $list_code_info->id,
-					'io_status' => $io_status_completed->id
-				]);
+			$qb =model('AgentStudent')::where([
+				'agent_company_id' => $list_code_info->agent_company_id,
+				'list_id' => $list_code_info->id,
+				// 'io_status' => $io_status_completed->id
+			]);
 
-				if ($req->country_id) {
-					$qb->where('country_id', $req->country_id);
-				}
-	
-				if ($req->intake_id) {
-					$qb->where('intake_id', $req->intake_id);
-				}
-	
-				if ($req->course_level_id) {
-					$qb->where('course_level_id', $req->course_level_id);
-				}
-	
-				if ($req->submission_status_id) {
-					$qb->where('submission_status_id', $req->submission_status_id);
-				}
-	
-				if ($req->uni_ref_no) {
-					$qb->where('uni_ref_no', $req->uni_ref_no);
-				}
-	
-				if ($req->funding_source) {
-					$qb->where('funding_source', $req->funding_source);
-				}
-	
-				if ($req->first_name) {
-					$qb->where('first_name', 'like', "{$req->first_name}%")
-						->orwhere('last_name', 'like', "{$req->first_name}%");
-				}
-	
-				if ($req->last_name) {
-					$qb->where('last_name', 'like', "{$req->last_name}%");
-				}
-	
-				
-				$agent_tagged_status = get_status('agent_tagged_status_confirmed');
-				$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
-	
-				if ($req->status == 'tagged') {
-					$qb->where('agent_tagged_status', $agent_tagged_status->id);
-				}
-	
-				if ($req->status == 'not_tagged') {
-					$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
-				}
-	
-				if ($req->status == 'student_name') {
-					$qb->orderBy(
-						'first_name', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'course_name') {
-					$qb->orderBy(
-						'subject', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'student_name_desc') {
-					$qb->orderBy(
-						'first_name', 'DESC'
-					);
-				}
-	
-				if ($req->status == 'course_name_desc') {
-					$qb->orderBy(
-						'subject', 'DESC'
-					);
-				}
-
-				$agentStudent = $qb->get();
-
-				foreach($agentStudent as $item){
-					$total_commission += $item->commission;					
-				}
-
-			} else {
-				return res_msg('Data not found', 200, [
-					'total_commission' => $total_commission
-				]);
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
 			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'student_name') {
+				$qb->orderBy(
+					'first_name', 'ASC'
+				);
+			}
+
+			if ($req->status == 'course_name') {
+				$qb->orderBy(
+					'subject', 'ASC'
+				);
+			}
+
+			if ($req->status == 'student_name_desc') {
+				$qb->orderBy(
+					'first_name', 'DESC'
+				);
+			}
+
+			if ($req->status == 'course_name_desc') {
+				$qb->orderBy(
+					'subject', 'DESC'
+				);
+			}
+
+			// $agentStudent = $qb->get();
+			$total_commission = (clone $qb)->sum('commission');
 
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
@@ -3187,97 +3177,87 @@ class AjaxController extends Controller{
 			}
 
 			$fo_status_completed = get_status('student_fo_status_completed');
-			$agentStudentList = model('AgentStudentList')::where('fo_status', $fo_status_completed->id)->first();
+			// $agentStudentList = model('AgentStudentList')::where('fo_status', $fo_status_completed->id)->first();
 
 			$total_commission = 0;
 
-			if ($agentStudentList) {
-				$qb =model('AgentStudent')::where([
-					'agent_company_id' => $list_code_info->agent_company_id,
-					'list_id' => $list_code_info->id,
-					'finance_office_status' => $fo_status_completed->id
-				]);
+			$qb =model('AgentStudent')::where([
+				'agent_company_id' => $list_code_info->agent_company_id,
+				'list_id' => $list_code_info->id,
+				'finance_office_status' => $fo_status_completed->id
+			]);
 
-				if ($req->country_id) {
-					$qb->where('country_id', $req->country_id);
-				}
-	
-				if ($req->intake_id) {
-					$qb->where('intake_id', $req->intake_id);
-				}
-	
-				if ($req->course_level_id) {
-					$qb->where('course_level_id', $req->course_level_id);
-				}
-	
-				if ($req->submission_status_id) {
-					$qb->where('submission_status_id', $req->submission_status_id);
-				}
-	
-				if ($req->uni_ref_no) {
-					$qb->where('uni_ref_no', $req->uni_ref_no);
-				}
-	
-				if ($req->funding_source) {
-					$qb->where('funding_source', $req->funding_source);
-				}
-	
-				if ($req->first_name) {
-					$qb->where('first_name', 'like', "{$req->first_name}%")
-						->orwhere('last_name', 'like', "{$req->first_name}%");
-				}
-	
-				if ($req->last_name) {
-					$qb->where('last_name', 'like', "{$req->last_name}%");
-				}
-	
-				
-				$agent_tagged_status = get_status('agent_tagged_status_confirmed');
-				$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
-	
-				if ($req->status == 'tagged') {
-					$qb->where('agent_tagged_status', $agent_tagged_status->id);
-				}
-	
-				if ($req->status == 'not_tagged') {
-					$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
-				}
-	
-				if ($req->status == 'student_name') {
-					$qb->orderBy(
-						'first_name', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'course_name') {
-					$qb->orderBy(
-						'subject', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'student_name_desc') {
-					$qb->orderBy(
-						'first_name', 'DESC'
-					);
-				}
-	
-				if ($req->status == 'course_name_desc') {
-					$qb->orderBy(
-						'subject', 'DESC'
-					);
-				}
-
-				$agentStudent = $qb->get();
-
-				foreach($agentStudent as $item){
-					$total_commission += $item->commission;					
-				}
-
-			} else {
-				return res_msg('Data not found', 200, [
-					'total_commission' => $total_commission
-				]);
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
 			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'student_name') {
+				$qb->orderBy(
+					'first_name', 'ASC'
+				);
+			}
+
+			if ($req->status == 'course_name') {
+				$qb->orderBy(
+					'subject', 'ASC'
+				);
+			}
+
+			if ($req->status == 'student_name_desc') {
+				$qb->orderBy(
+					'first_name', 'DESC'
+				);
+			}
+
+			if ($req->status == 'course_name_desc') {
+				$qb->orderBy(
+					'subject', 'DESC'
+				);
+			}
+
+			// $agentStudent = $qb->get();
+			$total_commission = (clone $qb)->sum('commission');
 
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
