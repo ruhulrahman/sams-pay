@@ -64,14 +64,14 @@
                 <table class="table table-hover">
                   <thead class="bg-primary">
                     <tr>
-                      <th width="150px">Student ID<span class="text-danger">*</span></th>
+                      <th width="120px">Student ID<span class="text-danger">*</span></th>
                       <th>First Name<span class="text-danger">*</span></th>
                       <th>Last Name<span class="text-danger">*</span></th>
                       <th>DOB</th>
                       <th>Nationality</th>
                       <th>Intake<span class="text-danger">*</span></th>
                       <!-- <th>Course Level</th> -->
-                      <th width="250px">Subject Name</th>
+                      <!-- <th width="250px">Subject Name</th> -->
                       <!-- <th>Tuition fee</th> -->
                       <!-- <th>Commission Type</th> -->
                       <!-- <th>Funding</th> -->
@@ -153,14 +153,14 @@
                         ></v-select>
                       </td> -->
 
-                      <td>
+                      <!-- <td>
                         <input
                           type="text"
                           id="subject_name"
                           class="form-control form-control-sm"
                           v-model="row.subject_name"
                         />
-                      </td>
+                      </td> -->
 
                       <!-- <td>
                         <input

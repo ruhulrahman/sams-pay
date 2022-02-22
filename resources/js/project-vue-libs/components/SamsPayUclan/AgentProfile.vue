@@ -62,16 +62,16 @@
                         <!-- <h5 class="mb-1">Company Details <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5> -->
                         <h5 class="mb-1"><i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
                         
-                        <div class="d-flex align-items-center">
-                          <div class="profile-img">
+                        <div class="d-flex align-items-start">
+                          <div class="profile-img" style="width: 80px">
                             <img
                               :src="agentCompany.logo_url"
-                              class="rounded img-fluid"
-                              style="width: 80px; height: auto"
+                              class="rounded"
+                              style="width: 80px;"
                               alt="Agent Profile Image"
                             />
                           </div>
-                          <div class="p-50">
+                          <div class="pl-50">
                             <h4 class="text-dark" v-html="agentCompany.name"></h4>
                             <p class="text-dark mt-1" v-html="'Banner Code: ' + agentCompany.agent_code"></p>
                           </div>
@@ -1907,10 +1907,10 @@ export default {
 }
 
 @media (max-width: 575.98px) {
-  #user-profile .profile-header .profile-img-container .profile-img {
+  /* #user-profile .profile-header .profile-img-container .profile-img {
     height: 100px;
     width: 100px;
-  }
+  } */
   #user-profile .profile-header .profile-img-container .profile-title h2 {
     font-size: 1.5rem;
   }

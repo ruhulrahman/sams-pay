@@ -50,12 +50,12 @@ class UclanAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, 
         }
 
         $insertArray = [
-            'uni_ref_no' => $row['uni_ref_no'],
+            'uni_ref_no' => $row['student_id'],
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
             'dob' => empty($row['dob']) ? NULL : $now->parse($row['dob'])->toDateTimeString(),
             'country_id' => $country ? $country->id : NULL,
-            'subject' => $row['subject'],
+            'subject' => '',
             // 'course_level' => $row['course_level'],
             // 'tuition_fee' => $row['tuition_fee'],
             // 'course_level_id' => $course_level ? $course_level->id : NULL,

@@ -175,7 +175,7 @@
                                                         <h4 class="card-title m-0">Guidelines:</h4>
                                                     </div>
                                                     <div class="card-body">
-                                                        <p class="card-text">1.<a :href="url('static/agent_student_upload_file_sample_v2.xlsx')"> Click here to download the sample excel file</a>.</p>
+                                                        <p class="card-text">1.<a :href="url('static/agent_student_upload_file_sample_v3.xlsx')"> Click here to download the sample excel file</a>.</p>
                                                         <p class="card-text">2. Please don't remove the header section in the excel.</p>
                                                         <p class="card-text">3. The example data is dummy for your understanding. This is just to guide you how to fill up the form. Please remove that example data.</p>
                                                         <p class="card-text">4. Please keep the date format as it is in the sample data.</p>
@@ -232,7 +232,7 @@
                                                     <th>Last Name</th>
                                                     <th>DOB</th>
                                                     <th>Nationality</th>
-                                                    <th>Subject Name</th>
+                                                    <!-- <th>Subject Name</th> -->
                                                     <!-- <th>Course Level</th> -->
                                                     <th class="text-center">Intake Month</th>
                                                     <!-- <th>Tuition Fee</th>
@@ -255,7 +255,7 @@
                                                     </td> -->
                                                     <td><span v-if="item.dob" v-html="dDate(item.dob)"></span></td>
                                                     <td v-html="item.nationality"></td>
-                                                    <td v-html="item.subject"></td>
+                                                    <!-- <td v-html="item.subject"></td> -->
                                                     <!-- <td v-html="item.course_level"></td> -->
                                                     <!-- <td v-html="dDate(item.intake_month, 'MMM  YYYY')"></td> -->
                                                     <td class="text-center" v-html="dDate(item.intake_month+'/01/'+item.intake_year, 'MMM  YYYY')"></td>

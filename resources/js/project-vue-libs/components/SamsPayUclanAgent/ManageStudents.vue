@@ -193,8 +193,8 @@
                             <tr>
                                 <th class="px-1" width="2%">#</th>
                                 <th class="px-1" width="20%">Student Details</th>
-                                <th class="px-1" width="15%">COURSE Details</th>
-                                <th width="10%" class="text-right px-1">Tuition Fees</th>  
+                                <!-- <th class="px-1" width="15%">COURSE Details</th> -->
+                                <!-- <th width="10%" class="text-right px-1">Tuition Fees</th> -->
                                 <!-- <th width="5%" class="text-right px-1">Commission</th> -->
                                 <th width="10%" class="text-center px-1">Start Date</th>
                                 <th class="text-center"  style="width:7%;">Status</th>
@@ -243,18 +243,18 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-1">
+                                <!-- <td class="px-1">
                                     <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                         <span v-tooltip="item.subject" v-html="item.subject"></span>
                                     </span>
                                     <br />
 
-                                    <!-- <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')">
-                                    </small> -->
-                                </td>
-                                <td class="px-1"> 
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')">
+                                    </small>
+                                </td> -->
+                                <!-- <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
-                                </td>
+                                </td> -->
                                 <!-- <td class="px-1">
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
