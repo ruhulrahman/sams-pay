@@ -85,7 +85,7 @@
         </div> -->
 
         <div v-if="!is_intake_before_start_date()" class="card wait_me_list_data">
-            <div class="card-header d-block">
+            <div class="card-header d-block pb-0">
                 <div class="row">
                     <div class="col-md-7">
                         <p>
@@ -125,7 +125,7 @@
                             <!-- <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
                                 <span v-tooltip="'Send All Confirmed Lists to Agents'"><i data-feather="send"></i></span>
                             </button> -->
-                            <div class="d-block">
+                            <div class="d-block pt-2">
                                 <b-form-group>
                                     <b-form-radio-group
                                         id="radio-slots"
