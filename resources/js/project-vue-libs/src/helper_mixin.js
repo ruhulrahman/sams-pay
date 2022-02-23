@@ -72,6 +72,11 @@ export default {
 				{ id: 'verified', label: 'Verified' },
 				{ id: 'unverified', label: 'Unverified' },
 			],
+			issueStatusList: [
+				{ value: 'all', text: 'All' },
+				{ value: 'with_issue', text: 'With Issue' },
+				{ value: 'no_issue', text: 'No Issues' },
+			],
 			fundingSourceList: [
 				{ id: 'Sponsored', label: 'Sponsored' },
 				{ id: 'Self Funded', label: 'Self Funded' },

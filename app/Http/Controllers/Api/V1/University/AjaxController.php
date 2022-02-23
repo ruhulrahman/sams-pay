@@ -574,6 +574,7 @@ class AjaxController extends Controller{
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
 			}
 
+
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
@@ -1960,7 +1961,7 @@ class AjaxController extends Controller{
 				'agent_company.country',
 				'io_supervisor',
 				'fo_supervisor',
-				)->where(
+			)->where(
 	            'id', $req->list_id
 	        )->first();
 
@@ -1970,23 +1971,63 @@ class AjaxController extends Controller{
 			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
 
-	        $total_students = model('AgentStudent')::where([
+	        $agentStudent = model('AgentStudent')::where([
 				'list_id' => $req->list_id,
-			])->count();
+			]);
 
-	        $total_student_tagged = model('AgentStudent')::where([
-				'list_id' => $req->list_id,
+
+			if ($req->country_id) {
+				$agentStudent->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$agentStudent->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$agentStudent->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$agentStudent->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$agentStudent->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$agentStudent->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$agentStudent->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$agentStudent->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->verification_status == 'verified') {
+				$agentStudent->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$agentStudent->whereNull('verified_at');
+			}
+
+	        $total_students = $agentStudent->count();
+
+	        $total_student_tagged = $agentStudent->where([
 				'agent_tagged_status' => $agent_tagged_status->id,
 			])->count();
 
-	        $total_student_not_tagged = model('AgentStudent')::where([
-				'list_id' => $req->list_id,
+	        $total_student_not_tagged = $agentStudent->where([
 				'agent_tagged_status' => $agent_not_tagged_status->id,
 			])->count();
 
-	        $total_student_untagged = model('AgentStudent')::where([
-				'list_id' => $req->list_id,
-			])->whereNull('agent_tagged_status')->count();
+	        $total_student_untagged = $agentStudent->whereNull('agent_tagged_status')->count();
 
 			return res_msg('Student list comments history', 200, [
 				'data' => $agentStudentList,
@@ -2344,6 +2385,32 @@ class AjaxController extends Controller{
 				}
 			}
 
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			$list_ids = (clone $qb)->select('id')->get();
+			$issue_related_list_ids = [];
+
+			if ($req->issue_type == 'all') {
+				$issue_related_list_ids = $list_ids->pluck('id');
+			} else {
+				foreach($list_ids as $item_list_id) {
+					$sqb=model('AgentStudent')::where([
+						'intake_id'=>$req->intake_id,
+						'submission_status_id'=>$as_submitted_status->id,
+						'list_id' => $item_list_id->id
+					]);
+					$studentCount = (clone $sqb)->count();
+					$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
+					
+					if($req->issue_type == 'with_issue' && $studentCount != $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+					} else if($req->issue_type == 'no_issue' && $studentCount == $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+					}
+				}
+			}
+
+			$qb->whereIn('id', $issue_related_list_ids);
 
 	        $total_list_data = (clone $qb)->count();
 	        $total_io_status = (clone $qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
@@ -3085,6 +3152,13 @@ class AjaxController extends Controller{
 				$qb->where('last_name', 'like', "{$req->last_name}%");
 			}
 
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
 			
 			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');

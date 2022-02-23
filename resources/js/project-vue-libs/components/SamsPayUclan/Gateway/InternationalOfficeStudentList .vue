@@ -24,7 +24,7 @@
                         <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.verification_status" :options="verificationStatusList" id="verify" placeholder="Select verification Status" autocomplete="off"/>
+                        <treeselect v-model="search.verification_status" :options="verificationStatusList" id="verify" placeholder="Verification Status" autocomplete="off"/>
                     </div>
                     <!-- <div class="col-md-2">
                         <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
@@ -1071,7 +1071,7 @@ export default{
                     }
 
                     try {
-                        const params = Object.assign({}, { list_id: this.list_id })
+                        const params = Object.assign({}, this.search, { list_id: this.list_id })
                         var response = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
                         this.agentListInfo = response.data.data
                         this.agentListStudentCount = response.data

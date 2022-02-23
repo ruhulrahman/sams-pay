@@ -521,7 +521,52 @@ class AjaxController extends Controller{
 					$qb->where('id', NULL);
 				}
 			}
-			
+
+			if(has_permission($auth_user, 'only_territory')){
+
+				$territory_ids=model('Territory')::where([
+					'territory_manager_id'=>$auth_user->id
+				])->pluck('id');
+
+				$territory_country_ids=model('TerritoryMap')::whereIn(
+					'territory_id', $territory_ids
+				)->where([
+					'uni_id'=>$auth_uni->id
+				])->pluck('country_id');
+
+				$territory_related_agent_ids=$auth_uni->agent_companies()->whereIn('agent_companies.country_id', $territory_country_ids)->pluck('agent_companies.id')->toArray();
+
+				$qb->whereIn('agent_company_id', $territory_related_agent_ids);
+
+			}
+
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			$list_ids = (clone $qb)->select('id')->get();
+			$issue_related_list_ids = [];
+
+			if ($req->issue_type == 'all') {
+				$issue_related_list_ids = $list_ids->pluck('id');
+			} else {
+				foreach($list_ids as $item_list_id) {
+					$sqb=model('AgentStudent')::where([
+						'intake_id'=>$intake->id,
+						'submission_status_id'=>$as_submitted_status->id,
+						'list_id' => $item_list_id->id
+					]);
+					$studentCount = (clone $sqb)->count();
+					$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
+					
+					if($req->issue_type == 'with_issue' && $studentCount != $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+					} else if($req->issue_type == 'no_issue' && $studentCount == $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+					}
+				}
+			}
+
+			$qb->whereIn('id', $issue_related_list_ids);
+
 			if ($req->status == 'io_status') {
 				$qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
 			}
@@ -550,30 +595,13 @@ class AjaxController extends Controller{
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
 			}
 
-			if(has_permission($auth_user, 'only_territory')){
-
-				$territory_ids=model('Territory')::where([
-					'territory_manager_id'=>$auth_user->id
-				])->pluck('id');
-
-				$territory_country_ids=model('TerritoryMap')::whereIn(
-					'territory_id', $territory_ids
-				)->where([
-					'uni_id'=>$auth_uni->id
-				])->pluck('country_id');
-
-				$territory_related_agent_ids=$auth_uni->agent_companies()->whereIn('agent_companies.country_id', $territory_country_ids)->pluck('agent_companies.id')->toArray();
-
-				$qb->whereIn('agent_company_id', $territory_related_agent_ids);
-
-			}
-
 			$total_row=(clone $qb)->count();
+			// $total_agent_company_ids = (clone $qb)->pluck('agent_company_id');
+			
+
 			$qbd=$qb->skip($skip)->take($per_page)->get();
 
 			$result=[];
-
-			$as_submitted_status=get_status('as_submission_submitted');
 
 			$io_approved_status=get_status('student_io_status_completed');
 			$dispute_status=get_status('agent_tagged_status_dispute');
@@ -595,6 +623,11 @@ class AjaxController extends Controller{
 					'agent_company_id'=>$row->agent_company_id,
 					'submission_status_id'=>$as_submitted_status->id
 				]);
+				
+				if ($req->issue_type == 'with_issue') {
+					$studentCount=(clone $sqb)->count();
+					$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
+				}
 
 				$students=(clone $sqb)->first();
 

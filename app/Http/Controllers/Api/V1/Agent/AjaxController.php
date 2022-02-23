@@ -190,6 +190,7 @@ class AjaxController extends Controller
 					'submission_status', 
 					'intake',
 					'agent_accept_remarks',
+					'programme',
 					)->where([
 						'agent_company_id' => $agent_company->id,
 						'io_status' => $io_status_tagged_for_future->id,
@@ -752,6 +753,7 @@ class AjaxController extends Controller
 					'submission_status', 
 					'intake',
 					'agent_accept_remarks',
+					'programme',
 					)->where([
 						'agent_company_id' => $agent_company->id,
 						'finance_office_status' => $fo_status_completed->id,
@@ -1096,6 +1098,7 @@ class AjaxController extends Controller
 				'finance_office_status_data',
 				'intake',
 				'agent_accept_remarks',
+				'programme',
 				)->where([
 					'agent_company_id' => $agent_company->id,
 					'list_id' => $req->list_id,
