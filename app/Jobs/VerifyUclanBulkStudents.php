@@ -78,13 +78,13 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
         }else{
 
-          $matched_students=AgentStudent::where([
+          /* $matched_students=AgentStudent::where([
             'intake_id'=>$bas->intake_id
           ])->orWhere([
             'uni_ref_no'=>$bas->uni_ref_no
-          ])/* ->orWhere([
+          ])->orWhere([
             'agent_company_id'=>$bas->agent_company_id
-          ]) */->get();
+          ])->get();
 
           if($matched_students->isEmpty()){
             $bas->update([
@@ -97,9 +97,18 @@ class VerifyUclanBulkStudents implements ShouldQueue{
             'intake_id', $bas->intake_id
           )->where(
             'uni_ref_no', $bas->uni_ref_no
-          )/* ->where(
+          )->where(
             'agent_company_id', $bas->agent_company_id
-          ) */->first();
+          )->first();
+           */
+
+          $as=AgentStudent::where(
+            'intake_id', $bas->intake_id
+          )->where(
+            'uni_ref_no', $bas->uni_ref_no
+          )->whereNotNull(
+            'list_id'
+          )->first();
 
           if($as){
 
@@ -181,6 +190,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
       } //end of the bas list foreach loop
 
+      $this->set_unverified_as_not_tagged();
+
       $intake_verified=get_status('bulk_student_verified');
 
 			$this->intake->update([
@@ -228,9 +239,12 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
       }
 
+      $as->course_level_id=$bas->course_level_id;
+
       if($bas->programme_id){
 
         $as->programme_id=$bas->programme_id;
+        
 
         $uni_course_tuition_fee=UniCourseTuitionFee::where([
           'course_id'=>$bas->programme_id
@@ -259,9 +273,26 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
         }
 
-        $as->update();
-
+        
       }
+      
+      $as->update();
+      
+    }
+
+    protected function set_unverified_as_not_tagged(){
+
+      $as_not_tagged_status=get_status('agent_tagged_status_not_tagged');
+
+      AgentStudent::where([
+        'intake_id'=>$this->intake->id
+      ])->whereNotNull(
+        'list_id'
+      )->whereNull(
+        'agent_tagged_status'
+      )->update([
+        'agent_tagged_status'=>$as_not_tagged_status->id
+      ]);
 
     }
 
