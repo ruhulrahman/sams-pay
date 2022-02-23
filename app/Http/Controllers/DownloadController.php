@@ -28,7 +28,7 @@ class DownloadController extends Controller{
                 abort(404);
             }
 			$query=model('AgentStudent')::with(
-				'country','course_level_data', 'submission_status'
+				'country','course_level_data', 'submission_status', 'programme'
 			)->where(
 				'agent_company_id', $args[0]
 			);
@@ -115,7 +115,7 @@ class DownloadController extends Controller{
                 abort(404);
             }
 			$query=model('AgentStudent')::with(
-				'country','course_level_data', 'submission_status'
+				'country','course_level_data', 'submission_status', 'programme'
 			)->where(
 				'agent_company_id', $args[0]
 			);
@@ -202,7 +202,7 @@ class DownloadController extends Controller{
                 abort(404);
             }
 			$query=model('AgentStudent')::with(
-				'country','course_level_data', 'submission_status'
+				'country','course_level_data', 'submission_status', 'programme'
 			)->where(
 				'agent_company_id', $args[0]
 			);
@@ -303,6 +303,8 @@ class DownloadController extends Controller{
 			$searchingData->list_id = $req->list_id;
 			$searchingData->acc_manager = '';
 			$searchingData->intake_name = $intake->name;
+			$searchingData->issue_type = '';
+			$searchingData->list_status = '';
 			$searchingData->total_projected_commission = 0;
 
 	        $qb=model('AgentStudentList')::with(
@@ -386,40 +388,75 @@ class DownloadController extends Controller{
 					$qb->where('id', NULL);
 				}
 			}
+
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			$list_ids = (clone $qb)->select('id')->get();
+			$issue_related_list_ids = [];
+
+			if ($req->issue_type == 'all') {
+				$issue_related_list_ids = $list_ids->pluck('id');
+				$searchingData->issue_type = 'All';
+			} else {
+				foreach($list_ids as $item_list_id) {
+					$sqb=model('AgentStudent')::where([
+						'intake_id'=>$intake->id,
+						'submission_status_id'=>$as_submitted_status->id,
+						'list_id' => $item_list_id->id
+					]);
+					$studentCount = (clone $sqb)->count();
+					$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
+					
+					if($req->issue_type == 'with_issue' && $studentCount != $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+						$searchingData->issue_type = 'With Issue';
+					} else if($req->issue_type == 'no_issue' && $studentCount == $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+						$searchingData->issue_type = 'No Issues';
+					}
+				}
+			}
+
+			$qb->whereIn('id', $issue_related_list_ids);
 			
 			if ($req->status == 'io_status') {
 				$qb->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+				$searchingData->list_status = 'IO';
 			}
 			
 			if ($req->status == 'fo_status') {
 				$qb->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status');
+				$searchingData->list_status = 'FO';
 			}
 			
 			if ($req->status == 'cl_status') {
 				$qb->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status');
+				$searchingData->list_status = 'CL';
 			}
 			
 			if ($req->status == 'in_status') {
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('cl_status');
+				$searchingData->list_status = 'IN';
 			}
 			
 			if ($req->status == 'ir_status') {
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status');
+				$searchingData->list_status = 'IR';
 			}
 			
 			if ($req->status == 'ip_status') {
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status');
+				$searchingData->list_status = 'IP';
 			}
 			
 			if ($req->status == 'pd_status') {
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
+				$searchingData->list_status = 'PD';
 			}
 
 	        $qbd=$qb->get();
 
 	        $result=[];
-
-			$as_submitted_status=get_status('as_submission_submitted');
 
 	        foreach($qbd as $row){
 				
@@ -533,6 +570,7 @@ class DownloadController extends Controller{
 				'related_io_status',
 				'payment_status_data',
 				'finance_office_status_data',
+				'programme',
 			)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $args[0],
@@ -688,6 +726,7 @@ class DownloadController extends Controller{
 				'related_io_status',
 				'payment_status_data',
 				'finance_office_status_data',
+				'programme',
 			)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $args[0],
@@ -846,6 +885,7 @@ class DownloadController extends Controller{
 				'related_io_status',
 				'payment_status_data',
 				'finance_office_status_data',
+				'programme',
 			)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'list_id' => $args[0],
@@ -1179,6 +1219,7 @@ class DownloadController extends Controller{
 				'related_io_status',
 				'payment_status_data',
 				'finance_office_status_data',
+				'programme',
 			)->where([
 	            'agent_company_id' => $list_code_info->agent_company_id,
 	            'finance_office_status' => $fo_status_completed->id,

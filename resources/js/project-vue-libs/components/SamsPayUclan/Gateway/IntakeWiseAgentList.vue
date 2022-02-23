@@ -97,7 +97,7 @@
 
                             <!-- <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span> -->
                         </p>
-                        <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + info.total_agents"></small>
+                        <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + total_list_data"></small>
                         <small @click="getStatusWiseListData('io_status')" v-tooltip="'Working on International Office'" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IO - ' + total_io_status"></small>
                         <small @click="getStatusWiseListData('fo_status')" v-tooltip="'Working on Finance Office'" class="cursor-pointer badge badge-pill badge-light-warning mr-1" v-html="'FO - ' + total_fo_status"></small>
                         <small @click="getStatusWiseListData('cl_status')" v-tooltip="'Preparing Confirmed List'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
@@ -125,6 +125,18 @@
                             <!-- <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
                                 <span v-tooltip="'Send All Confirmed Lists to Agents'"><i data-feather="send"></i></span>
                             </button> -->
+                            <div class="d-block">
+                                <b-form-group>
+                                    <b-form-radio-group
+                                        id="radio-slots"
+                                        v-model="search.issue_type"
+                                        :options="issueStatusList"
+                                        @change="searchData()"
+                                        name="radio-options-slots"
+                                    >
+                                    </b-form-radio-group>
+                                </b-form-group>
+                            </div>
                     </div>
                 </div>
             </div>
@@ -446,7 +458,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+import { BModal, BPagination, BDropdown, BDropdownItem, BFormGroup, BFormRadioGroup } from 'bootstrap-vue';
 // import { BModal, BPagination } from 'bootstrap-vue';
 import moment from 'moment'
 // import SidebarForm from '../../SidebarForm';     
@@ -467,7 +479,7 @@ export default{
     },
     components:{
         MainLayout,
-        BPagination, BModal, BDropdown, BDropdownItem,
+        BPagination, BModal, BDropdown, BDropdownItem, BFormGroup, BFormRadioGroup,
         // BPagination, BModal,
         // SidebarForm,
         UserPlusIcon, 
@@ -515,6 +527,7 @@ export default{
                 io_status: '',
                 fo_status: '',
                 cl_status: '',
+                issue_type: 'all',
             },
             listData: null,
             flag:{
@@ -553,6 +566,8 @@ export default{
             usersList:[],
             intake_id: ''
         };
+    },
+    watch: {
     },
     methods:{
         gotoAgentProfilePage: function (item) {
@@ -605,6 +620,7 @@ export default{
             this.search.io_status= '';
             this.search.fo_status= '';
             this.search.cl_status= '';
+            this.search.issue_type = 'all';
             this.getListData();
 
         },
@@ -788,16 +804,13 @@ export default{
                         ref.info.intake=server_res.data.intake;
                         ref.info.total_agents=server_res.data.total_agents;
                         ref.info.total_students=server_res.data.total_students;
-                        this.gen_download_url();
                     }catch(err){
                         ref.alert(ref.err_msg(err), 'error');
                     }
 
                     try{
-
-                        var counter_res = await jq.get(ref.url('api/v1/university/ajax/intake_wise_agent_student_list_count'), {
-                            intake_id: intake_id
-                        });
+                        const params = Object.assign(this.search, { intake_id: intake_id })
+                        var counter_res = await jq.get(ref.url('api/v1/university/ajax/intake_wise_agent_student_list_count'), params);
 
                         ref.total_list_data = counter_res.data.total_list_data
                         ref.total_io_status = counter_res.data.total_io_status
@@ -807,7 +820,6 @@ export default{
                         ref.total_ir_status = counter_res.data.total_ir_status
                         ref.total_ip_status = counter_res.data.total_ip_status
 
-                        this.gen_download_url();
                     }catch(err){
                         ref.alert(ref.err_msg(err), 'error');
                     }
@@ -845,10 +857,10 @@ export default{
                     status: status,
                 })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/gateway_intake_wise_agent_list'), params);
                 this.listData = res.data
                 this.paginationData(res)
-                this.gen_download_url();
+                this.gen_download_url(status);
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -880,13 +892,14 @@ export default{
             }
 
         },
-        gen_download_url: function () {
+        gen_download_url: function (status = '') {
             var ref=this;
             var jq=this.jq();
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/intake_wise_agent_list/'+hash_ids.encode(ref.info.intake.id, institute_id));
             this.search.auth_id = ref.store_auth_user.id
+            this.search.status = status
             var search_query = jq.param(this.search)
             ref.info.download_url += '?' + search_query
 

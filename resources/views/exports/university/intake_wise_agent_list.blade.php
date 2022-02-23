@@ -33,6 +33,21 @@
             <b>Search Criteria</b>
         </td>
     </tr>
+    @if($searchingData->issue_type)
+    <tr>
+        <td colspan="9" style="text-align: center">
+            <span>Issue Type: {{ $searchingData->issue_type }}</span>
+        </td>
+    </tr>
+    @endif
+    @if($searchingData->list_status)
+    <tr>
+        <td colspan="9" style="text-align: center">
+            <span>List Status: {{ $searchingData->list_status }}</span>
+        </td>
+    </tr>
+    @endif
+    
     @if($searchingData->agent_code)
     <tr>
         <td colspan="9" style="text-align: center">

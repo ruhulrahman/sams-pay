@@ -191,12 +191,14 @@
                                     </div>
                                 </td>
                                 <td class="px-1">
-                                    <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                    <!-- <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                         <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                    </span> -->
+                                    <span v-if="item.programme" class="text-truncate align-middle cursor-pointer d-block" style="font-size: 13px">
+                                        <span v-tooltip="item.programme.name" v-html="item.programme.name"></span>
                                     </span>
-                                    <br />
 
-                                    <!-- <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"></small> -->
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"></small>
                                 </td>
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
