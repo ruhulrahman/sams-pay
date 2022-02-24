@@ -589,7 +589,7 @@
                                     <input type="text" v-model="commission_calculate" disabled class="form-control" id="commission" placeholder="Enter commission">
                                 </div>
                             </div>
-                            <div v-if="editItem.recruitment_market_type" class="col-12 form-group">
+                            <!-- <div v-if="editItem.recruitment_market_type" class="col-12 form-group">
                                 <b-form-checkbox
                                     id="domicile"
                                     v-model="editItem.domicile"
@@ -597,7 +597,7 @@
                                     >
                                     <b>Domicile</b>
                                 </b-form-checkbox>
-                            </div>
+                            </div> -->
                             <div class="col-12">
                                 <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                             </div>
