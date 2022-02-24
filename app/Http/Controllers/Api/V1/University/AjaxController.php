@@ -7209,7 +7209,7 @@ class AjaxController extends Controller{
 				'last_name' => 'required',
 				'dob' => 'required',
 				'course_level_id' => 'required',
-				'subject' => 'required',
+				//'subject' => 'required',
 				'tuition_fee' => 'required',
 				// 'country_id' => 'required',
 
