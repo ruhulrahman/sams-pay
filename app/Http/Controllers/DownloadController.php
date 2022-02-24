@@ -584,6 +584,10 @@ class DownloadController extends Controller{
 			$searchingData->country = '';
 			$searchingData->funding_source = '';
 			$searchingData->tagged = '';
+			$searchingData->verification_status = '';
+			$searchingData->agent_status = '';
+			$searchingData->student_status = '';
+			$searchingData->io_status = '';
 			$searchingData->total_commission = 0;
 			$searchingData->intake_name = $list_code_info->intake ? $list_code_info->intake->name : '';
 			$searchingData->agent_name = $list_code_info->agent_company ? $list_code_info->agent_company->name : '';
@@ -609,6 +613,24 @@ class DownloadController extends Controller{
 				$qb->where('submission_status_id', $req->submission_status_id);
 			}
 
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+				$status = model('Status')::find($req->agent_tagged_status);
+				$searchingData->agent_status = $status ? $status->name : '';
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+				$status = model('Status')::find($req->student_enrollment_status);
+				$searchingData->student_status = $status ? $status->name : '';
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
+				$status = model('Status')::find($req->io_status);
+				$searchingData->io_status = $status ? $status->name : '';
+			}
+
 			if ($req->uni_ref_no) {
 				$qb->where('uni_ref_no', $req->uni_ref_no);
 			}
@@ -632,6 +654,15 @@ class DownloadController extends Controller{
 				$qb->where('last_name', 'like', "{$req->last_name}%");
 			}
 
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+				$searchingData->verification_status = 'Verified';
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+				$searchingData->verification_status = 'Unverified';
+			}
 			
 			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
@@ -691,6 +722,7 @@ class DownloadController extends Controller{
 				$student['related_tagged_status']=$row->related_tagged_status;
 				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
 				$student['related_io_status']=$row->related_io_status;
+				$student['programme_name']= $row->programme ? $row->programme->name : '';
 
 				$searchingData->total_commission += $row->commission;
 	            array_push($result, $student);
@@ -740,6 +772,9 @@ class DownloadController extends Controller{
 			$searchingData->course_level = '';
 			$searchingData->country = '';
 			$searchingData->funding_source = '';
+			$searchingData->verification_status = '';
+			$searchingData->payment_status = '';
+			$searchingData->fo_status = '';
 			$searchingData->total_commission = 0;
 			$searchingData->intake_name = $list_code_info->intake ? $list_code_info->intake->name : '';
 			$searchingData->agent_name = $list_code_info->agent_company ? $list_code_info->agent_company->name : '';
@@ -765,6 +800,18 @@ class DownloadController extends Controller{
 				$qb->where('submission_status_id', $req->submission_status_id);
 			}
 
+			if ($req->payment_status) {
+				$qb->where('payment_status', $req->payment_status);
+				$status = model('Status')::find($req->payment_status);
+				$searchingData->payment_status = $status ? $status->name : '';
+			}
+
+			if ($req->finance_office_status) {
+				$qb->where('finance_office_status', $req->finance_office_status);
+				$status = model('Status')::find($req->finance_office_status);
+				$searchingData->fo_status = $status ? $status->name : '';
+			}
+
 			if ($req->uni_ref_no) {
 				$qb->where('uni_ref_no', $req->uni_ref_no);
 			}
@@ -786,6 +833,16 @@ class DownloadController extends Controller{
 
 			if ($req->last_name) {
 				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+				$searchingData->verification_status = 'Verified';
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+				$searchingData->verification_status = 'Unverified';
 			}
 
 			
@@ -848,6 +905,7 @@ class DownloadController extends Controller{
 				$student['related_io_status']=$row->related_io_status;
 				$student['payment_status_data']=$row->payment_status_data;
 				$student['finance_office_status_data']=$row->finance_office_status_data;
+				$student['programme_name']= $row->programme ? $row->programme->name : '';
 
 				$searchingData->total_commission += $row->commission;
 	            array_push($result, $student);
@@ -899,6 +957,7 @@ class DownloadController extends Controller{
 			$searchingData->course_level = '';
 			$searchingData->country = '';
 			$searchingData->funding_source = '';
+			$searchingData->verification_status = '';
 			$searchingData->total_commission = 0;
 			$searchingData->intake_name = $list_code_info->intake ? $list_code_info->intake->name : '';
 			$searchingData->agent_name = $list_code_info->agent_company ? $list_code_info->agent_company->name : '';
@@ -945,6 +1004,16 @@ class DownloadController extends Controller{
 
 			if ($req->last_name) {
 				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+				$searchingData->verification_status = 'Verified';
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+				$searchingData->verification_status = 'Unverified';
 			}
 
 			
@@ -1005,6 +1074,7 @@ class DownloadController extends Controller{
 				$student['related_tagged_status']=$row->related_tagged_status;
 				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
 				$student['related_io_status']=$row->related_io_status;
+				$student['programme_name']= $row->programme ? $row->programme->name : '';
 
 				$searchingData->total_commission += $row->commission;
 	            array_push($result, $student);
@@ -1338,6 +1408,7 @@ class DownloadController extends Controller{
 				$student['related_tagged_status']=$row->related_tagged_status;
 				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
 				$student['related_io_status']=$row->related_io_status;
+				$student['programme_name']= $row->programme ? $row->programme->name : '';
 
 				$searchingData->total_commission += $row->commission;
 	            array_push($result, $student);

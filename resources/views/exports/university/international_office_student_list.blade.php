@@ -103,6 +103,38 @@
         </td>
     </tr>
     @endif
+    
+    @if($searchingData->verification_status)
+    <tr>
+        <td colspan="15" style="text-align: center">
+            <span>Verificaiton Status: {{ $searchingData->verification_status }}</span>
+        </td>
+    </tr>
+    @endif
+    
+    @if($searchingData->agent_status)
+    <tr>
+        <td colspan="15" style="text-align: center">
+            <span>Agent Status: {{ $searchingData->agent_status }}</span>
+        </td>
+    </tr>
+    @endif
+    
+    @if($searchingData->student_status)
+    <tr>
+        <td colspan="15" style="text-align: center">
+            <span>Student Status: {{ $searchingData->student_status }}</span>
+        </td>
+    </tr>
+    @endif
+    
+    @if($searchingData->io_status)
+    <tr>
+        <td colspan="15" style="text-align: center">
+            <span>IO Status: {{ $searchingData->io_status }}</span>
+        </td>
+    </tr>
+    @endif
 </table>
 
 <table>
@@ -135,7 +167,8 @@
             <td>{{ $row['student_name'] }}</td>
             <td>{{ $row['student_dob'] }}</td>
             <td>{{ $row['uni_ref_no'] }}</td>
-            <td>{{ $row['subject'] }}</td>
+            {{-- <td>{{ $row['subject'] }}</td> --}}
+            <td>{{ $row['programme_name'] }}</td>
             <td>
                 @if(!empty($row['course_level']))
                     {{ $row['course_level']->name }}

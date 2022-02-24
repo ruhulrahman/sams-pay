@@ -32,8 +32,12 @@
                     </div> -->
                 </div>
                 <div class="form-row mt-1">
-                    <div class="col-md-3"></div>
-                    <div class="col-md-3"></div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.payment_status" :options="paymentStatusesTreeselect" id="payment_status" placeholder="Payment Status" autocomplete="off"/>
+                    </div>
+                    <div class="col-md-3">
+                        <treeselect v-model="search.finance_office_status" :options="foStatusesTreeselect" id="finance_office_status" placeholder="FO Status" autocomplete="off"/>
+                    </div>
                     <div class="col-md-3"></div>
                     <div class="col-md-3">
                         <div class="form-row">
@@ -251,7 +255,7 @@
                                 <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
                                 <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
                             </th>
-                            <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>  
+                            <!-- <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>   -->
                             <th width="5%" class="text-right px-1">Fees</th>  
                             <th width="5%" class="text-right px-1">Commission</th>
                             <th class="px-1"  width="7%">Payment</th>  
@@ -644,6 +648,8 @@ export default{
                 intake_id: null,
                 list_id: null,
                 verification_status: null,
+                payment_status: null,
+                finance_office_status: null,
             },
         };
     },
@@ -666,6 +672,8 @@ export default{
             this.search.funding_source = null
             this.search.intake_id = null
             this.search.verification_status = null
+            this.search.payment_status = null
+            this.search.finance_office_status = null
             this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
@@ -1586,6 +1594,22 @@ export default{
             return statusGroup.statuses.map(item => {
                         return Object.assign({}, item, JSON.parse(item.data))
                     })
+        },
+        paymentStatusesTreeselect: function() {
+            return this.studentPaymentStatuses.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
+        },
+        foStatusesTreeselect: function() {
+            return this.studentfoStatuses.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
         },
     },
     created: function(){
