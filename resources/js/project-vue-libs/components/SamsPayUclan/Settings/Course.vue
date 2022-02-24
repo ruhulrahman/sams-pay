@@ -81,7 +81,8 @@
                                     <span v-html="item.faculty_name"></span>
                                 </td>
                                 <td>
-                                    <span v-html="item.name"></span>
+                                    <span class="d-block" v-html="item.name"></span>
+                                    <span v-if="item.course_type_name" class="badge badge-pill badge-light-info" v-html="item.course_type_name"></span>
                                 </td>
                                 <td>
                                     <span v-html="item.short_name"></span>
@@ -123,6 +124,7 @@
                 </div>
             </div>
         </div>
+
         <sidebar-form
             :show_sidebar="flag.show_right_sidebar_form"
             v-on:toggle-sidebar="toggle_right_sidebar_form()"
@@ -141,6 +143,12 @@
                         <label for="email"><b>Course Short Name</b> <span class="text-danger"></span></label>
                         <input type="email" v-model="form.course.short_name" class="form-control" id="email" placeholder="Enter course short name">
                     </div>
+
+                    <div class="form-group">
+                        <label for="course_type_id"><b>Course Type</b> <span class="text-danger">*</span></label>
+                        <treeselect v-model="form.course.course_type_id" :options="list.course_types" placeholder="Select Type" id="course_type_id" autocomplete="off"/>
+                    </div>
+
                     <div class="form-group">
                         <label for="faculty_id"><b>Faculty</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.course.faculty_id" :options="facultyList" placeholder="Select faculty" id="faculty_id" autocomplete="off"/>
@@ -198,6 +206,7 @@ export default{
                     id: '',
                     name: '',
                     short_name: '',
+                    course_type_id:'',
                     faculty_id: null,
                 }
             },
@@ -208,7 +217,10 @@ export default{
             },
             listData: null,
             facultyList:[],
-            CourseList:[]
+            CourseList:[],
+            list:{
+                course_types:[]
+            }
         };
     },
     computed: {
@@ -217,6 +229,24 @@ export default{
         this.setup_urls();
     },
     methods:{
+        init: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/uclan/ajax/uni_courses_init_data');
+
+            try{
+
+                var res = await jq.get(url);
+
+                this.facultyList = res.data.faculties;
+                this.list.course_types = res.data.course_types;
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
         },
@@ -354,27 +384,11 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
 
-        },
-        getFacultyList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_uni_active_faculty_list'));
-                this.facultyList = res.data.list.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name,
-                    }
-                });
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
+        }
     },
     mounted: function(){
         feather.replace();
-        this.getFacultyList();
+        this.init();
         this.getListData();
     }
 }

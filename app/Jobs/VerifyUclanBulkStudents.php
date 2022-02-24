@@ -258,7 +258,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
           $as->tuition_fee=$uni_course_tuition_fee->tuition_fees;
 
-          $uclan_comm=ProcessUclanCommission::init($uni, $agent);  
+          $uclan_comm=ProcessUclanCommission::init($uni, $agent);
+          $uclan_comm->setUniCourse($bas->programme_id);  
           $ulcan_commission=$uclan_comm->getPreIoStatusCommission();
 
           if($ulcan_commission->percentage > 0){
@@ -283,6 +284,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
     protected function set_unverified_as_not_tagged(){
 
       $as_not_tagged_status=get_status('agent_tagged_status_not_tagged');
+      $as_not_enrolled_status=get_status('student_enroll_status_not_enrolled');
 
       AgentStudent::where([
         'intake_id'=>$this->intake->id
@@ -291,7 +293,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
       )->whereNull(
         'agent_tagged_status'
       )->update([
-        'agent_tagged_status'=>$as_not_tagged_status->id
+        'agent_tagged_status'=>$as_not_tagged_status->id,
+        'student_enrollment_status'=>$as_not_enrolled_status->id
       ]);
 
     }

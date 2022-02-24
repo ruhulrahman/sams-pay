@@ -8,6 +8,8 @@ use App\Models\AgentCompany;
 use App\Models\UniCommissionConfig;
 use App\Models\User;
 use App\Models\AgentStudent;
+use App\Models\UniCourse;
+
 use DB;
 use Carbon\Carbon;
 
@@ -24,6 +26,7 @@ class ProcessUclanCommission{
     $uni_comm_config,
     $agent_stu=NULL,
     $return_result,
+    $uni_course,
     $cfg_map=[
       'title'=>NULL,
       'intake_from'=>NULL,
@@ -169,6 +172,8 @@ class ProcessUclanCommission{
       }
 
     }
+
+    $this->checkUniCourseCommission();
 
   }
 
@@ -337,6 +342,33 @@ class ProcessUclanCommission{
           throw new Exception("Intake duration overlapping with '{$prev_parsed_config->title}' commission configuration.");
         }
 
+      }
+
+    }
+
+  }
+
+  public function setUniCourse($uni_course){
+
+    if(is_int($uni_course) || is_string($uni_course)){
+      $this->uni_course=UniCourse::find($uni_course);
+    }elseif(is_object($uni_course) && $uni_course instanceof UniCourse){
+      $this->uni_course=$uni_course;
+    }
+
+    if(empty($this->uni_course)){
+      throw new Exception("Given university course is not found.");
+    }
+
+  }
+
+  protected function checkUniCourseCommission(){
+
+    if($this->uni_course){
+
+      $course_type_regular=get_status('uni_course_type_regular');
+      if($this->uni_course->course_type_id != $course_type_regular->id){
+        $this->setReturnResult(0.00);
       }
 
     }
