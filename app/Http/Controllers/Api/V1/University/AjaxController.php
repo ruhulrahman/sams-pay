@@ -1369,6 +1369,18 @@ class AjaxController extends Controller{
 				$qb->where('submission_status_id', $req->submission_status_id);
 			}
 
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
+			}
+
 			if ($req->uni_ref_no) {
 				$qb->where('uni_ref_no', $req->uni_ref_no);
 			}
@@ -1521,6 +1533,7 @@ class AjaxController extends Controller{
 					$student['uni_comm_percentage'] = $agent_commissoin->percentage;
 					$student['programme_name']= $row->programme ? $row->programme->name : '';
 					$student['programme_id']=$row->programme_id;
+					$student['batch_checked']=$row->batch_checked;
 
 					if ($agent_company->recruitment_market_type && in_array($agent_company->recruitment_market_type, [1,2]) && !$agent_company->domicile) {
 						if ($recruitment_country_ids->contains($row->country_id)) {
@@ -1606,6 +1619,14 @@ class AjaxController extends Controller{
 
 				if ($req->submission_status_id) {
 					$qb->where('submission_status_id', $req->submission_status_id);
+				}
+
+				if ($req->payment_status) {
+					$qb->where('payment_status', $req->payment_status);
+				}
+
+				if ($req->finance_office_status) {
+					$qb->where('finance_office_status', $req->finance_office_status);
 				}
 
 				if ($req->uni_ref_no) {
@@ -2017,13 +2038,13 @@ class AjaxController extends Controller{
 				$agentStudent->whereNull('verified_at');
 			}
 
-	        $total_students = $agentStudent->count();
+	        $total_students = (clone $agentStudent)->count();
 
-	        $total_student_tagged = $agentStudent->where([
+	        $total_student_tagged = (clone $agentStudent)->where([
 				'agent_tagged_status' => $agent_tagged_status->id,
 			])->count();
 
-	        $total_student_not_tagged = $agentStudent->where([
+	        $total_student_not_tagged = (clone $agentStudent)->where([
 				'agent_tagged_status' => $agent_not_tagged_status->id,
 			])->count();
 
@@ -3135,6 +3156,18 @@ class AjaxController extends Controller{
 				$qb->where('submission_status_id', $req->submission_status_id);
 			}
 
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
+			}
+
 			if ($req->uni_ref_no) {
 				$qb->where('uni_ref_no', $req->uni_ref_no);
 			}
@@ -3214,6 +3247,14 @@ class AjaxController extends Controller{
 
 			if ($req->submission_status_id) {
 				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->payment_status) {
+				$qb->where('payment_status', $req->payment_status);
+			}
+
+			if ($req->finance_office_status) {
+				$qb->where('finance_office_status', $req->finance_office_status);
 			}
 
 			if ($req->uni_ref_no) {

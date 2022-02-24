@@ -4150,6 +4150,228 @@ class AjaxController extends Controller{
 
 			return res_msg('Student Lists Successfully Uploaded!');
 
+		} else if($name=="update_student_batch_check_value"){
+
+			$agentStudent = model('AgentStudent')::find($req->id);
+			$agentStudent->batch_checked = $agentStudent->batch_checked == 1 ? 0 : 1;
+			$agentStudent->save();
+
+			return res_msg('Student batch checked value updated Successfully!');
+
+		} else if($name=="update_all_student_batch_check_value"){
+
+			if ($req->batch_all == 'true') {
+				$agentStudents=model('AgentStudent')::where([
+						'list_id' => $req->list_id,
+				])->whereNotNull('agent_tagged_status')
+				->whereNotNull('student_enrollment_status');
+	
+				if ($req->country_id) {
+					$agentStudents->where('country_id', $req->country_id);
+				}
+	
+				if ($req->intake_id) {
+					$agentStudents->where('intake_id', $req->intake_id);
+				}
+	
+				if ($req->course_level_id) {
+					$agentStudents->where('course_level_id', $req->course_level_id);
+				}
+	
+				if ($req->submission_status_id) {
+					$agentStudents->where('submission_status_id', $req->submission_status_id);
+				}
+	
+				if ($req->uni_ref_no) {
+					$agentStudents->where('uni_ref_no', $req->uni_ref_no);
+				}
+	
+				if ($req->funding_source) {
+					$agentStudents->where('funding_source', $req->funding_source);
+				}
+	
+				if ($req->first_name) {
+					$agentStudents->where('first_name', 'like', "{$req->first_name}%")
+						->orwhere('last_name', 'like', "{$req->first_name}%");
+				}
+	
+				if ($req->last_name) {
+					$agentStudents->where('last_name', 'like', "{$req->last_name}%");
+				}
+				
+				$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+				$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+	
+				if ($req->status == 'tagged') {
+					$agentStudents->where('agent_tagged_status', $agent_tagged_status->id);
+				}
+	
+				if ($req->status == 'not_tagged') {
+					$agentStudents->where('agent_tagged_status', $agent_not_tagged_status->id);
+				}
+	
+				if ($req->verification_status == 'verified') {
+					$agentStudents->whereNotNull('verified_at');
+				}
+	
+				if ($req->verification_status == 'unverified') {
+					$agentStudents->whereNull('verified_at');
+				}
+	
+				$agentStudents->update([
+					'batch_checked' => 1
+				]);
+
+			} else {
+				$agentStudents=model('AgentStudent')::where([
+					'list_id' => $req->list_id,
+				])->whereNotNull('agent_tagged_status')
+				->whereNotNull('student_enrollment_status');
+
+				if ($req->country_id) {
+					$agentStudents->where('country_id', $req->country_id);
+				}
+
+				if ($req->intake_id) {
+					$agentStudents->where('intake_id', $req->intake_id);
+				}
+
+				if ($req->course_level_id) {
+					$agentStudents->where('course_level_id', $req->course_level_id);
+				}
+
+				if ($req->submission_status_id) {
+					$agentStudents->where('submission_status_id', $req->submission_status_id);
+				}
+
+				if ($req->uni_ref_no) {
+					$agentStudents->where('uni_ref_no', $req->uni_ref_no);
+				}
+
+				if ($req->funding_source) {
+					$agentStudents->where('funding_source', $req->funding_source);
+				}
+
+				if ($req->first_name) {
+					$agentStudents->where('first_name', 'like', "{$req->first_name}%")
+						->orwhere('last_name', 'like', "{$req->first_name}%");
+				}
+
+				if ($req->last_name) {
+					$agentStudents->where('last_name', 'like', "{$req->last_name}%");
+				}
+
+				
+				$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+				$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+				if ($req->status == 'tagged') {
+					$agentStudents->where('agent_tagged_status', $agent_tagged_status->id);
+				}
+
+				if ($req->status == 'not_tagged') {
+					$agentStudents->where('agent_tagged_status', $agent_not_tagged_status->id);
+				}
+
+				if ($req->verification_status == 'verified') {
+					$agentStudents->whereNotNull('verified_at');
+				}
+
+				if ($req->verification_status == 'unverified') {
+					$agentStudents->whereNull('verified_at');
+				}
+
+				$agentStudents->update([
+					'batch_checked' => 0
+				]);
+			}
+
+			return res_msg('Student batch checked value updated Successfully!');
+
+		} else if($name=="check_students_agent_tagged_and_enrolled_status_approved"){
+
+			$agent_tagged_status_dispute = get_status('agent_tagged_status_dispute');
+			$agent_tagged_status_not_tagged = get_status('agent_tagged_status_not_tagged');
+
+			$student_enroll_status_enrolled = get_status('student_enroll_status_enrolled');
+			$student_enroll_status_started_online = get_status('student_enroll_status_started_online');
+
+
+			$agentStudent = model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+				'batch_checked' => 1
+			])->whereIn('agent_tagged_status', [$agent_tagged_status_dispute->id, $agent_tagged_status_not_tagged->id])
+			->exists();
+
+			if ($agentStudent) {
+				return res_msg('You make sure all student agent status and student status as green mark before approved io status!', 200, [
+					'data'=> TRUE,
+				]);
+			}
+
+			$agentStudent = model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+				'batch_checked' => 1
+			])->whereNotIn('student_enrollment_status', [$student_enroll_status_enrolled->id, $student_enroll_status_started_online->id])
+			->exists();
+
+			if ($agentStudent) {
+				return res_msg('You make sure all student agent status and student status as green mark before approved io status!', 200, [
+					'data'=> TRUE,
+				]);
+			}
+
+
+			return res_msg('Data Not found.', 200, [
+				'data'=> FALSE,
+			]);
+
+		} else if($name=="update_selected_student_io_status"){
+
+			$agentStudents = model('AgentStudent')::where([
+				'list_id' => $req->list_id,
+				'batch_checked' => 1
+			])->get();
+
+			foreach($agentStudents as $student) {
+
+				$data = model('AgentStudent')::find($student->id);
+				$data->io_status = $req->io_status;
+				$data->batch_checked = 0;
+				$data->update();
+
+				$subject = '';
+				$status = model('Status')::find($req->io_status);
+				if ($req->swal_input) {
+					$subject = "International Office updated on Uni Ref No: $req->uni_ref_no IO Status to $status->name with remarks: $req->swal_input";
+				} else {
+					$subject = "International Office updated on Uni Ref No: $req->uni_ref_no IO Status to $status->name";
+				}
+
+				act_log([
+					'code'=>'student_io_status_update',
+					'model'=>$data,
+					'action'=>'Update',
+					'value'=> $req->code,
+					'subject'=> $subject,
+					'user'=>$auth_user,
+				]);
+
+				model('StatusRemarks')::updateOrCreate([
+					'agent_student_id' => $student->id,
+					'remarks_type' => 'io_status',
+					'stages' => 'IO',
+				],[
+					'agent_student_list_id' => $req->list_id,
+					'status_id' => $req->io_status,
+					'remarks' => $req->swal_input,
+					'added_by' => $auth_user->id,
+					'added_at' => $carbon->now(),
+				]);
+			}
+
+			return res_msg('Selected Students IO status update Successfully!');
+
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
 

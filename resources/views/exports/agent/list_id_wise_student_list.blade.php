@@ -110,7 +110,7 @@
         <th>Student ID</th>
         <th>Course Name</th>
         <th>Course Level</th>
-        <th>Source of Fund</th>
+        {{-- <th>Source of Fund</th> --}}
         <th>Tuition Fees</th>
         <th>Scholarship</th>
         <th>Commissionable Amount</th>
@@ -130,7 +130,8 @@
             <td>{{ $row['student_name'] }}</td>
             <td>{{ $row['student_dob'] }}</td>
             <td>{{ $row['uni_ref_no'] }}</td>
-            <td>{{ $row['subject'] }}</td>
+            {{-- <td>{{ $row['subject'] }}</td> --}}
+            <td>{{ $row['programme_name'] }}</td>
             <td>
                 @if(!empty($row['course_level']))
                     {{ $row['course_level']->name }}
@@ -139,7 +140,7 @@
                 @endif
                 
             </td>
-            <td>{{ $row['funding_source'] }}</td>
+            {{-- <td>{{ $row['funding_source'] }}</td> --}}
             <td>{{ $row['tuition_fee'] }}</td>
             <td>{{ $row['scholarship'] }}</td>
             <td>{{ $row['commissionable_tuition_fee'] }}</td>
