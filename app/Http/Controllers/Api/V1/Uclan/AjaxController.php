@@ -1850,16 +1850,26 @@ class AjaxController extends Controller{
 				'list' => $list
 			]);
 
-		} else if($name=="get_uni_active_faculty_list"){
+		}elseif($name=="uni_courses_init_data"){
 
-			$list=model('UniFaculty')::where([
+			$faculties=model('UniFaculty')::where([
 				'uni_id' => $auth_uni->id,
 				'active' => 1,
-			])->orderBy('name', 'ASC')
-			->get();
+			])->select(
+				'id', 'name AS label'
+			)->orderBy('name', 'ASC')->get();
+
+			$course_types=model('Status')::where([
+				'active'=>1
+			])->whereHas('group', function($q){
+				$q->where('code', 'uni_course_statuses');
+			})->select(
+				'id', 'name AS label', 'serial'
+			)->orderBy('serial')->get();
 
 			return res_msg('Faculty data list', 200, [
-				'list' => $list
+				'faculties' => $faculties,
+				'course_types'=>$course_types
 			]);
 
 		} else if($name=="get_course_list"){
@@ -1868,10 +1878,16 @@ class AjaxController extends Controller{
 			// 	'uni_id'=>$auth_uni->id,
 			// ])->orderBy('name', 'ASC');
 
-			$query = DB::table('uni_courses') 
-						->join('uni_faculties', 'uni_courses.faculty_id', '=', 'uni_faculties.id')
-						->where('uni_courses.uni_id', $auth_uni->id)
-						->select('uni_courses.*', 'uni_faculties.name as faculty_name');
+			$query = DB::table('uni_courses')->leftJoin(
+				'statuses', 'uni_courses.course_type_id', '=', 'statuses.id'
+			)->join(
+				'uni_faculties', 'uni_courses.faculty_id', '=', 'uni_faculties.id'
+			)->where(
+				'uni_courses.uni_id', $auth_uni->id
+			)->select(
+				'uni_courses.*', 'uni_faculties.name as faculty_name',
+				'statuses.id AS course_type_id', 'statuses.name AS course_type_name'
+			);
 
 			if($req->name) {
 				$query->where('uni_courses.name', 'like', "%{$req->name}%");
@@ -3770,10 +3786,13 @@ class AjaxController extends Controller{
 
 		} else if ($name == "store_course_data") {
 			
-			$validator = Validator::make($req->all(),[
+			$validator = Validator::make($req->all(), [
 					'name' => 'required|unique:uni_courses,name',
 					// 'short_name' => 'required',
 					'faculty_id' => 'required',
+					'course_type_id'=>'required'
+				], [
+					'course_type_id.required'=>'Please select course type.'
 				]);
 
 			if ($validator->fails()) {
@@ -3784,6 +3803,7 @@ class AjaxController extends Controller{
 
 			model('UniCourse')::create([
 				'uni_id' => $auth_uni->id,
+				'course_type_id'=>$req->course_type_id,
 				'faculty_id' => $req->faculty_id,
 				'name' => $req->name,
 				'short_name' => $req->short_name,
@@ -3799,6 +3819,9 @@ class AjaxController extends Controller{
 					'name' => 'required|unique:uni_courses,name,'.$req->id,
 					// 'short_name' => 'required',
 					'faculty_id' => 'required',
+					'course_type_id'=>'required'
+				], [
+					'course_type_id.required'=>'Please select course type.'
 				]);
 
 			if ($validator->fails()) {
@@ -3810,9 +3833,10 @@ class AjaxController extends Controller{
 			$course = model('UniCourse')::find($req->id);
 
 			$course->update([
-				'uni_id' => $auth_uni->id,
-				'faculty_id' => $req->faculty_id,
-				'name' => $req->name,
+				'uni_id'=>$auth_uni->id,
+				'course_type_id'=>$req->course_type_id,
+				'faculty_id'=>$req->faculty_id,
+				'name'=>$req->name,
 				'short_name' => $req->short_name,
 				'updated_by' => $auth_user->id,
 				'updated_at' => $carbon->now()

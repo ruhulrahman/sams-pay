@@ -16,4 +16,8 @@ class UniCourse extends Model{
         return $this->belongsTo(UniFaculty::class, 'faculty_id');
     }
 
+    public function course_type(){
+        return $this->belongsTo(Status::class, 'course_type_id');
+    }
+
 }
