@@ -261,7 +261,7 @@
                                 </td> -->
                                 <td class="text-center px-1">
                                     <!-- <span v-html="dMonth(item.start_date)"></span> -->
-                                    <span v-html="dDate(item.intake_month)"></span>
+                                    <span v-html="dMonth(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center">
                                     <small v-if="item.submission_status.name == '-'" v-html="item.submission_status.name"></small>

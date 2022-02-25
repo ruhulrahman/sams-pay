@@ -213,7 +213,7 @@
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                                 </td> -->
                                 <td class="text-center px-1">
-                                    <span v-html="dDate(item.intake_month)"></span>
+                                    <span v-html="dMonth(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center py-1">
                                     <!-- <button type="button" class="btn btn-outline-primary btn-sm mr-25" v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
