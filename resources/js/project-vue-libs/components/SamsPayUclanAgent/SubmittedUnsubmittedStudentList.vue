@@ -224,7 +224,7 @@
 
 
                                 <td class="text-center px-1">
-                                    <span v-html="dDate(item.intake_month)"></span>
+                                    <span v-html="dMonth(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center px-1">
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small><br>
