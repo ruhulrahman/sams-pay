@@ -1241,6 +1241,7 @@ class DownloadController extends Controller{
 				$student['related_tagged_status']=$row->related_tagged_status;
 				$student['related_student_enrollment_status']=$row->related_student_enrollment_status;
 				$student['related_io_status']=$row->related_io_status;
+				$student['intake_month']=$row->intake_month;
 
 				$searchingData->total_commission += $row->commission;
 	            array_push($result, $student);
