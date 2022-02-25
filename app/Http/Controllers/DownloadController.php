@@ -577,6 +577,7 @@ class DownloadController extends Controller{
 			]);
 
 			$searchingData = new \stdClass;
+			$searchingData->col_number = 13;
 			$searchingData->uni_ref_no = $req->uni_ref_no;
 			$searchingData->first_name = $req->first_name;
 			$searchingData->last_name = $req->last_name;
@@ -766,6 +767,7 @@ class DownloadController extends Controller{
 			]);
 
 			$searchingData = new \stdClass;
+			$searchingData->col_number = 12;
 			$searchingData->uni_ref_no = $req->uni_ref_no;
 			$searchingData->first_name = $req->first_name;
 			$searchingData->last_name = $req->last_name;
@@ -951,6 +953,7 @@ class DownloadController extends Controller{
 			]);
 
 			$searchingData = new \stdClass;
+			$searchingData->col_number = 10;
 			$searchingData->uni_ref_no = $req->uni_ref_no;
 			$searchingData->first_name = $req->first_name;
 			$searchingData->last_name = $req->last_name;
