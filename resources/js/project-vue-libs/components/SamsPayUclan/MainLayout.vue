@@ -976,4 +976,7 @@ ul.mobile_menu li a:hover{
 ul.mobile_menu li a span{
     padding-left: 10px !important;
 }
+.horizontal-menu .header-navbar.navbar-horizontal ul#main-menu-navigation > li > a {
+    padding: 0.715rem 10px !important;
+}
 </style>
