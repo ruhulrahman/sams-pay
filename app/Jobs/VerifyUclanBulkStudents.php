@@ -224,7 +224,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
         ])->first();
 
         if($uni_course){
-          $bas->programme_id=$uni_course;
+          $bas->programme_id=$uni_course->id;
           $bas->update();
         }
 
