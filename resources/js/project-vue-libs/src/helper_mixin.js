@@ -75,7 +75,7 @@ export default {
 			issueStatusList: [
 				{ value: 'all', text: 'All' },
 				{ value: 'with_issue', text: 'With Issue' },
-				{ value: 'no_issue', text: 'No Issues' },
+				{ value: 'no_issue', text: 'No Issue' },
 			],
 			fundingSourceList: [
 				{ id: 'Sponsored', label: 'Sponsored' },

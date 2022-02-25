@@ -2778,6 +2778,27 @@ class AjaxController extends Controller{
 			$agents_submitted = (clone $asl_qb)->count();
 			// $agent_due_to_submit = (clone $asl_qb)->where('agent_submitted', 0)->count();
 
+			
+
+			$as_submitted_status=get_status('as_submission_submitted');
+			$agents_no_issue = 0;
+
+			foreach($as_list_ids as $list_id) {
+				$agentStudent=model('AgentStudent')::where([
+					'intake_id'=>$req->intake_id,
+					'submission_status_id'=>$as_submitted_status->id,
+					'list_id'=>$list_id,
+				]);
+	
+				$studentCount = (clone $agentStudent)->count();
+				$verifiedStudentCount = (clone $agentStudent)->whereNotNull('verified_at')->count();
+				
+				if($studentCount == $verifiedStudentCount) {
+					$agents_no_issue += 1;;
+				}
+
+			}
+
 			$agentStudentList = new \stdClass;
 			$agentStudentList->total_list_data = (clone $asl_qb)->count();
 	        $agentStudentList->total_io_status = (clone $asl_qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
@@ -2838,6 +2859,7 @@ class AjaxController extends Controller{
 				],
 				'submission_statistics'=>[
 					'agents_submitted'=>$agents_submitted,
+					'agents_no_issue'=>$agents_no_issue,
 					'agent_due_to_submit'=>$agent_due_to_submit,
 					'students_submitted'=>$students_submitted,
 					'projected_commission'=>rand(100, 250)
