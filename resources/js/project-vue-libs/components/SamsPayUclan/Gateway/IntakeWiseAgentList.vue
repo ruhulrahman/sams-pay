@@ -184,7 +184,7 @@
     
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table table-hover">
+                    <table class="table">
                         <thead>
                             <tr>
                                 <th class="px-1">#</th>
@@ -238,7 +238,7 @@
                                 </td>
                                 <td class="list-ref">
                                     <div class="d-flex">
-                                        <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
+                                        <span class="d-block text-uclan hand"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
                                         <!-- <span class="">12, 8, 1</span> -->
                                         <i v-if="item.total_dispute" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle mt-25 ml-50 text-warning" v-tooltip="'Dispute Case Exists'"></i>
                                     </div>
@@ -257,10 +257,7 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <div class="text-dark">
-                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_name">
-                                            </span>
-                                            </div>
+                                            <span class="font-weight-bold text-uclan font-size-12 hand" @click="gotoAgentWiseStudentListPage(item)" v-html="item.agent_name"></span>
                                             <small class="text-truncate align-middle cursor-pointer">
                                                 <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary" v-html="item.agent_code"></small>
                                             </small>
@@ -310,22 +307,22 @@
                                     <div v-else class="text-right">-</div>
                                 </td>
                                 <td class="text-center">
-                                    <div v-tooltip="'Working on International Office'" v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
+                                    <div v-tooltip="'Working on International Office'" v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'IO'"></b>
                                     </div>
-                                    <div v-tooltip="'Working on Finance Office'" v-on:click="gotoAgentWiseStudentListPageFoTab(item)" class="b-avatar badge badge-light-warning rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
+                                    <div v-tooltip="'Working on Finance Office'" v-on:click="gotoAgentWiseStudentListPageFoTab(item)" class="b-avatar badge badge-light-warning rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'FO'"></b>
                                     </div>
-                                    <div v-tooltip="'Preparing Confirmed List'" v-on:click="gotoAgentWiseStudentListPageClTab(item)" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
+                                    <div v-tooltip="'Preparing Confirmed List'" v-on:click="gotoAgentWiseStudentListPageClTab(item)" class="b-avatar badge badge-light-success rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'CL'"></b>
                                     </div>
-                                    <div v-tooltip="'Waiting for Invoice'" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
+                                    <div v-tooltip="'Waiting for Invoice'" class="b-avatar badge badge-light-success rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
                                         <b class="avatar-content" v-html="'WI'"></b>
                                     </div>
-                                    <div v-tooltip="'Waiting for Invoice Received'" class="b-avatar badge badge-light-danger rounded ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null">
+                                    <div v-tooltip="'Waiting for Invoice Received'" class="b-avatar badge badge-light-danger rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null">
                                         <b class="avatar-content" v-html="'IR'"></b>
                                     </div>
-                                    <div v-tooltip="'Invoice Paid'" class="b-avatar badge badge-light-blue rounded ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null && item.ir_status != null">
+                                    <div v-tooltip="'Invoice Paid'" class="b-avatar badge badge-light-blue rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null && item.ir_status != null">
                                         <b class="avatar-content" v-html="'IP'"></b>
                                     </div>
                                 </td>
@@ -675,39 +672,75 @@ export default{
         },
         gotoAgentWiseStudentListPage: function (item) {
             if(this.permission_check('agent_wise_students')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    // active_tab: 'one',
-                }})
+                if (item.cl_status) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        active_tab: 'three',
+                    }})
+                } else if (item.fo_status) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        active_tab: 'three',
+                    }})
+                } else if (item.io_status) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        active_tab: 'two',
+                    }})
+                } else {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        // active_tab: 'one',
+                    }})
+                }
             }
         },
         gotoAgentWiseStudentListPageIoTab: function (item) {
-            if(this.permission_check('international_office')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    active_tab: 'one',
-                }})
-            }
+            // if(this.permission_check('international_office')) {
+            //     this.$router.push({ name: 'AgentWiseStudentList', params: { 
+            //         id: this.hash_id(item.list_id),
+            //         intake_id: this.$route.params.id ,
+            //         active_tab: 'one',
+            //     }})
+            // }
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'one',
+            }})
         },
         gotoAgentWiseStudentListPageFoTab: function (item) {
-            if(this.permission_check('finance_office')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    active_tab: 'two',
-                }})
-            }
+            // if(this.permission_check('finance_office')) {
+            //     this.$router.push({ name: 'AgentWiseStudentList', params: { 
+            //         id: this.hash_id(item.list_id),
+            //         intake_id: this.$route.params.id ,
+            //         active_tab: 'two',
+            //     }})
+            // }
+            
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'two',
+            }})
         },
         gotoAgentWiseStudentListPageClTab: function (item) {
-            if(this.permission_check('confirmed_list')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    active_tab: 'three',
-                }})
-            }
+            // if(this.permission_check('confirmed_list')) {
+            //     this.$router.push({ name: 'AgentWiseStudentList', params: { 
+            //         id: this.hash_id(item.list_id),
+            //         intake_id: this.$route.params.id ,
+            //         active_tab: 'three',
+            //     }})
+            // }
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'three',
+            }})
         },
         gotoImportAgentMultipleStudentPage: function () {
             if(this.permission_check('import_agent_student')) {

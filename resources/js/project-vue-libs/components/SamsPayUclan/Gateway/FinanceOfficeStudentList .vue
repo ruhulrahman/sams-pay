@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div v-if="permission_check('finance_office')">
 
         <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
             <div class="card-body">
@@ -530,6 +530,15 @@
 
         <assign-task ref="assign_task_modal"/>
 
+    </div>
+    <div v-else>
+        <div class="card">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h4 class="text-danger p-5">You are not authorized on this page</h4>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
