@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div v-if="permission_check('international_office')">
         <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
             <div class="card-body">
                 <div class="row">
@@ -198,9 +198,9 @@
                         <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                     </div>
                     <div class="col-md-6 text-right">
-                        <b-dropdown v-if="agentStudentListData.find(data => data.batch_checked == true)" size="sm" id="dropdown_button" variant="outline-primary" class="mb-1">
+                        <b-dropdown v-if="agentStudentListData && agentStudentListData.find(data => data.batch_checked == true)" size="sm" id="dropdown_button" variant="outline-primary" class="mb-1">
                             <template #button-content>
-                                <small style="font-size: 14px; font-weight: 700" v-html="'Select Io Status For Selected Students'"></small>
+                                <small style="font-size: 14px; font-weight: 700" v-html="'Select IO.STATUS For Selected Students'"></small>
                             </template>
                             <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentIoStatuses" v-on:click="selectedStudentsIoStatusUpdate(dropdown, agentListInfo.id)" :key="dropdown.id">
                                 <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
@@ -252,6 +252,7 @@
                             <th class="px-1">#</th>
                             <th class="text-center px-1">
                                 <b-form-checkbox
+                                    v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.agent_tagged_status != null && item.student_enrollment_status != null)"
                                     id="io_status_all"
                                     class="ml-25"
                                     v-model="batch_all"
@@ -611,6 +612,15 @@
 
         <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
         <assign-task ref="assign_task_modal"/>
+    </div>
+    <div v-else>
+        <div class="card">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h4 class="text-danger p-5">You are not authorized on this page</h4>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -1191,9 +1201,7 @@ export default{
                     return Object.assign({}, item)
                 });
                 const batch_checked = this.agentStudentListData.find(item => item.batch_checked)
-                console.log('batch_checked', batch_checked)
                 if (batch_checked) {
-                    console.log('inside batch_checked')
                     this.batch_checked = true
                 } else {
                     this.batch_checked = false
@@ -1202,7 +1210,6 @@ export default{
                 if (res.total) {
                     this.totalAgentStudent = res.total
                 }
-                console.log('this.agentStudentListData', this.agentStudentListData)
                 // this.completeButtonShow = this.agentStudentListData.every(item => item.io_status_code == 'student_io_status_completed' || item.io_status_code == 'student_io_status_declined')
                 // console.log('this.agentStudentListData', this.agentStudentListData)
                 this.paginationData(res);
