@@ -30,7 +30,11 @@ class UclanAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, 
 
         $now = new Carbon;
 
-        $country = model('Country')::where('name', $row['country'])->first();
+        if(isset($row['country'])){
+            $country = model('Country')::where('name', $row['country'])->first();
+        }else{
+            $country=NULL;
+        }
         // $course_level = model('CourseLevel')::where('name', $row['course_level'])->first();
 
         /* $intake = model('UniversityIntake')::whereMonth(

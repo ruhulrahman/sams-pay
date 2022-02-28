@@ -59,7 +59,7 @@
                                 </div> -->
                             </div>
                                 <p class="text-center copyright">
-                                    <span>Copyright &copy; 2021 SAMS Pay. All rights reserved.</span>
+                                    <span>Copyright &copy; {{ dYear(new Date()) }} SAMS Pay. All rights reserved.</span>
                                 </p>
                         </div>
                         <!-- /Login-->

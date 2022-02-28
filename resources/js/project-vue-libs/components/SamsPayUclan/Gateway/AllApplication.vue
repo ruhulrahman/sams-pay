@@ -43,7 +43,7 @@
                   <th class="text-center">Student</th>
                   <!-- <th class="text-center">Auto Verified</th> -->
                   <!-- <th>Dispute Req</th> -->
-                  <th>Timeline</th>
+                  <th>Submission Deadline</th>
                   <th>Status</th>
                   <th class="text-center">Found</th>
                   <!-- <th>Matched</th> -->
@@ -119,11 +119,11 @@
                         <span
                           class="d-block"
                           v-html="dDate(item.start)"
-                          v-tooltip="'Intake Start Date'"
+                          v-tooltip="'Submission Start Date'"
                         ></span>
                       </div>
                       <div :class="withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''">
-                        <span class="d-block" v-html="dDate(item.deadline)" v-tooltip="'Intake End Date'"></span>
+                        <span class="d-block" v-html="dDate(item.deadline)" v-tooltip="'Submission End Date'"></span>
                         <!-- <small v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="badge badge-light-danger">Expired</small> -->
                       </div>
                     </div>

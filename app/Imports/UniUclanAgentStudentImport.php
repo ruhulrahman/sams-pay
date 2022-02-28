@@ -26,7 +26,13 @@ class UniUclanAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnErro
 
         $now = new Carbon;
 
-        if(isset($row['course_level']) && $row['course_level']){
+        // if(isset($row['course_level']) && $row['course_level']){
+        //     $country=model('Country')::where('name', $row['country'])->first();
+        // }else{
+        //     $country=NULL;
+        // }
+
+        if(isset($row['country'])){
             $country=model('Country')::where('name', $row['country'])->first();
         }else{
             $country=NULL;
@@ -83,7 +89,7 @@ class UniUclanAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnErro
             'duplicate_uni_ref_no' =>$agent_student_exists,
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
-            'dob' => $now->parse($row['dob'])->toDateTimeString(),
+            'dob' => empty($row['dob']) ? NULL : $now->parse($row['dob'])->toDateTimeString(),
             'funding_source'=>$funding_source,
             'country_id' => $country ? $country->id : NULL,
             'subject' => empty($row['subject'])?NULL:$row['subject'],

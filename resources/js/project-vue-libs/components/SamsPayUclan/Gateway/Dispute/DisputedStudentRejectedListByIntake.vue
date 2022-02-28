@@ -69,10 +69,10 @@
                                 <th class="px-1" width="20%">Agent</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
                                 <!-- <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>   -->
-                                <th style="width:12%;" class="text-center">Start Date</th>
-                                <th style="width:10%;" class="text-center" >Intake</th>
-                                <th style="width:2%;" class="text-center">Communication</th>
-                                <th style="width:10%;" class="text-center">Actions</th>
+                                <th style="width:12%;" class="text-center px-1">Start Date</th>
+                                <th style="width:10%;" class="text-center px-1" >Intake</th>
+                                <th style="width:2%;" class="text-center px-1">Communication</th>
+                                <th style="width:10%;" class="text-center px-1">Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
@@ -161,15 +161,14 @@
                                             </div>
                                         </td>
                                         <td class="px-1" :key="'item3' + index2">
-                                            <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                            <!-- <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                                 <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
+                                            </span> -->
+                                            <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
+                                                <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
                                             </span>
-                                            <br />
 
-                                            <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"> ★
-
-                                                <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
-                                            </small>
+                                            <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"></small>
                                         </td>
                                         <!-- <td class="px-1" :key="'item4' + index2"> 
                                             <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
@@ -177,7 +176,7 @@
                                             <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
                                         </td> -->
                                         <td class="text-center"  :key="'item5' + index2">
-                                            <span v-html="dDate(item.intake_month)"></span>
+                                            <span v-html="dMonth(item.intake_month)"></span>
                                         </td>
                                         <td class="text-center" :key="'item6' + index2">
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>

@@ -354,7 +354,7 @@
                                     <!-- <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                         <span v-tooltip="item.subject" v-html="item.subject"></span>
                                     </span> -->
-                                    <span v-if="item.programme_name" class="text-truncate align-middle cursor-pointer d-block" style="font-size: 13px">
+                                    <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
                                         <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
                                     </span>
 
