@@ -53,11 +53,20 @@ class UclanAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, 
             $domicile = $recruitmentMarket ? 1 : 0;
         }
 
+        if(empty($row['dob'])){
+            $dob=NULL;
+        }else{
+            $parsed_excel_dob=parse_excel_date($row['dob']);
+            if($parsed_excel_dob){
+                $dob=$parsed_excel_dob->toDateTimeString();
+            }else $dob=NULL;
+        }
+
         $insertArray = [
             'uni_ref_no' => $row['student_id'],
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
-            'dob' => empty($row['dob']) ? NULL : $now->parse($row['dob'])->toDateTimeString(),
+            'dob' => $dob,
             'country_id' => $country ? $country->id : NULL,
             'subject' => '',
             // 'course_level' => $row['course_level'],
