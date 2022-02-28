@@ -498,7 +498,7 @@ else{
 		$intake = model('UniversityIntake')::find($intake_id);
 		$intake_year_month = \Carbon\Carbon::parse($intake->month)->format('Ym');
 	
-		return strtolower($intake_year_month.$agent->agent_code);
+		return strtoupper($intake_year_month.$agent->agent_code);
 	}
 	
 	function act_log(Array $args, Bool $return_data=FALSE){
