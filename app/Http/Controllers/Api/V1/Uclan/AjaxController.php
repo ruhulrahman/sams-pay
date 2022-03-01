@@ -607,6 +607,8 @@ class AjaxController extends Controller{
 			$dispute_status=get_status('agent_tagged_status_dispute');
 			$fo_approved_status=get_status('student_fo_status_completed');
 
+			$total_projected_comm = 0;
+
 			foreach($qbd as $row){
 
 				$total_task_count = model('Task')::where('as_list_id', $row->id)->count();
@@ -634,7 +636,9 @@ class AjaxController extends Controller{
 				$studentCount=(clone $sqb)->count();
 				$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
 
-				$projected_comm=(clone $sqb)->sum('commission');
+				$io_status_completed = get_status('student_io_status_completed');
+				$projected_comm = (clone $sqb)->where('io_status', $io_status_completed->id)->sum('commission');
+				$total_projected_comm += $projected_comm;
 
 				$bulkVerifiedStudents = model('BulkAgentStudent')::where([
 					'agent_company_id' => $row->agent_company_id,
@@ -722,13 +726,19 @@ class AjaxController extends Controller{
 				array_push($result, $tmp);
 
 			}
+			
 
-			return laravel_paginate_array(
+			$list = laravel_paginate_array(
 					$total_row,
 					$per_page,
 					$current_page,
 					$result
 			);
+
+			return res_msg('Total Commission', 200, [
+				'list' => $list,
+				'total_projected_comm' => $total_projected_comm,
+			]);
 
 		}elseif($name == "get_agency_list"){
 

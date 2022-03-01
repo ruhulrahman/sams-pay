@@ -2294,7 +2294,8 @@ class AjaxController extends Controller{
 			$io_status_completed_data =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
-			])->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id, $io_status_tagged_for_future->id])
+			])->whereNotNull('io_status')
+			// ->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id, $io_status_tagged_for_future->id])
 			->count();
 
 			if ($total_io_status == $io_status_completed_data) {
@@ -3151,7 +3152,7 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
-			// $io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
+			$io_status_completed = get_status('student_io_status_completed');
 			// $agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
 
 			$total_commission = 0;
@@ -3159,6 +3160,7 @@ class AjaxController extends Controller{
 			$qb =model('AgentStudent')::where([
 				'agent_company_id' => $list_code_info->agent_company_id,
 				'list_id' => $list_code_info->id,
+				'io_status' => $io_status_completed->id,
 			]);
 
 			if ($req->country_id) {

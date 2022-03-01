@@ -864,8 +864,9 @@ export default{
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
+                this.listData = res.data.list.data
+                this.total_projected_comm = res.data.total_projected_comm
+                this.paginationData(res.data.list)
                 // console.log('listData', this.listData)
                 this.gen_download_url();
             } catch (err) {
@@ -1210,19 +1211,6 @@ export default{
                     label: row.name
                 }
             });
-
-        },
-        total_projected_comm: function(){
-
-            var comm=0;
-
-            if(this.listData && this.listData.length){
-                this.listData.forEach(row=>{
-                    comm+=row.projected_comm;
-                });
-            }
-
-            return comm;
 
         }
     },
