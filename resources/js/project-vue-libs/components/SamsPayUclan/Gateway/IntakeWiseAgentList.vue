@@ -327,12 +327,12 @@
                                     </div>
                                 </td>
                                 <td class="text-right">
-                                    <div v-if="permission_check('communications') && item.total_communication_count" @click="open_list_request_form(item)" class="position-relative d-inline-block mr-1">
+                                    <div v-if="permission_check('communications') && item.total_communication_count" @click="open_list_request_form(item)" class="position-relative d-inline-block hand mr-1">
                                         <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_communication_count"></span>
                                     </div>
 
-                                    <div v-if="permission_check('task_add') && item.total_task_count" @click="open_assign_task_modal(item)" class="position-relative d-inline-block mr-1">
+                                    <div v-if="permission_check('task_add') && item.total_task_count" @click="open_assign_task_modal(item)" class="position-relative d-inline-block hand mr-1">
                                         <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
                                     </div>
