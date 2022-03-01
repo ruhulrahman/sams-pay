@@ -573,7 +573,8 @@ export default{
         },
         goto_url: function(row){
             if (row.url) {
-                window.location.href = row.url;
+                // window.location.href = row.url;
+                window.open(row.url, '_blank')
             }
         },
     },
