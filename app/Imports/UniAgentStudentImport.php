@@ -65,6 +65,15 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
 
         $funding_source=empty($row['funding_source'])?'Self Funded':$row['funding_source'];
 
+        if(empty($row['dob'])){
+            $dob=NULL;
+        }else{
+            $parsed_excel_dob=parse_excel_date($row['dob']);
+            if($parsed_excel_dob){
+                $dob=$parsed_excel_dob->toDateTimeString();
+            }else $dob=NULL;
+        }
+
         $insertArray = [
             'agent_banner_code' => $row['agent_banner_code'],
             'agent_company_name' => $agentCompany ? $agentCompany->name : '',
@@ -73,7 +82,7 @@ class UniAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, Wi
             'duplicate_uni_ref_no' =>$agent_student_exists,
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
-            'dob' => $now->parse($row['dob'])->toDateTimeString(),
+            'dob'=>$dob,
             'funding_source'=>$funding_source,
             'country_id' => $country ? $country->id : NULL,
             'subject' => $row['subject'],

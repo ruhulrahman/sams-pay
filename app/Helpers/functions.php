@@ -54,7 +54,8 @@ $helpers=[
 	'laravel_paginate_array',
 	'phone_with_code',
 	'get_commission',
-	'has_permission'
+	'has_permission',
+	'parse_excel_date'
 ];
 
 $helper_exists=FALSE;
@@ -954,6 +955,29 @@ else{
 		} else {
 			return $hash_ids->decode($value);
 		}
+	}
+
+	function parse_excel_date($dt){
+
+		try{
+
+			if(empty($dt)){
+				return NULL;
+			}elseif(is_string($dt)){
+
+					return \Carbon\Carbon::parse($dt);
+	
+			}elseif(is_int($dt)){
+	
+				$excel_dt=\PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($dt);
+				return \Carbon\Carbon::parse($excel_dt);
+	
+			}else return NULL;
+
+		}catch(\Exception $ex){
+			return NULL;
+		}
+
 	}
 
 }

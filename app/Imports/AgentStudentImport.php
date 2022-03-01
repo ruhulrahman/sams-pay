@@ -49,11 +49,20 @@ class AgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, WithH
             $domicile = $recruitmentMarket ? 1 : 0;
         }
 
+        if(empty($row['dob'])){
+            $dob=NULL;
+        }else{
+            $parsed_excel_dob=parse_excel_date($row['dob']);
+            if($parsed_excel_dob){
+                $dob=$parsed_excel_dob->toDateTimeString();
+            }else $dob=NULL;
+        }
+
         $insertArray = [
             'uni_ref_no' => $row['uni_ref_no'],
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
-            'dob' => $now->parse($row['dob'])->toDateTimeString(),
+            'dob' =>$dob,
             'country_id' => $country ? $country->id : NULL,
             'subject' => $row['subject'],
             'course_level' => $row['course_level'],
