@@ -238,8 +238,8 @@
 
         <student-requirements ref="stu_reqs"/>
         <student-remarks :list_id="search.list_id"/>
-        <student-list-request ref="student_list_request"/>
-        <!-- <only-student-list-request ref="student_list_request"/> -->
+        <!-- <student-list-request ref="student_list_request"/> -->
+        <only-student-list-request ref="student_list_request"/>
 
     </div>
 </template>
@@ -260,8 +260,8 @@ import moment from 'moment';
 
 import StudentRequirements from './Partials/StudentRequirements.vue';
 import StudentRemarks from './Partials/StudentRemarks.vue';
-import StudentListRequest from './Partials/StudentListRequest';
-// import OnlyStudentListRequest from './Partials/OnlyStudentListRequest';
+// import StudentListRequest from './Partials/StudentListRequest';
+import OnlyStudentListRequest from './Partials/OnlyStudentListRequest';
 
 export default{
     name: 'SubmittedStudentList',
@@ -274,8 +274,8 @@ export default{
         flatPickr,
         StudentRequirements,
         StudentRemarks,
-        StudentListRequest,
-        // OnlyStudentListRequest,
+        // StudentListRequest,
+        OnlyStudentListRequest,
         // MoreVerticalIcon
         // EditIcon,
         // MinusSquareIcon
@@ -805,8 +805,8 @@ export default{
         open_stu_requirements: function(agent_student){
             this.$refs.stu_reqs.open_stu_reqs(agent_student);
         },
-        open_list_requests: function(as_list){
-            this.$refs.student_list_request.open_list_req_with_student(as_list);
+        open_list_requests: function(agent_student){
+            this.$refs.student_list_request.open_list_req_with_student(agent_student);
         },
         processQueryString: function () {
             const query = this.$route.query

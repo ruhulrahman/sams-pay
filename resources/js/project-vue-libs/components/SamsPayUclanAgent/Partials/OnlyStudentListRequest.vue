@@ -4,97 +4,18 @@
       :show_sidebar="flag.show_list_requests"
       v-on:toggle-sidebar="toggle_list_request_form()"
     >
-      <div class="list-requests-section" v-if="!flag.show_list_req_details">
+      <div class="list-requests-section">
         <div class="mb-1">
           <h5>
             <span class="align-middle">Communications with University</span>
-            <span class="badge badge-primary hand ml-50" v-on:click="form.list_request.show_form=true" v-show="!form.list_request.show_form">Add New</span>
+            <span class="badge badge-primary hand ml-50" v-on:click="form.list_request.show_form= !form.list_request.show_form">Add New</span>
           </h5>
         </div>
 
-      <div class="card">
+      <div class="card mb-1" v-show="form.list_request.show_form">
         <div class="card-body">
-          <div class="row" v-show="!form.list_request.show_form">
-            <div class="col">
-              <div class="table-responsive" v-if="list.student_list_requests.length">
-                <table class="table table-sm table-bordered">
-                  <thead>
-                    <tr>
-                      <th class="bg-light-primary">List Ref</th>
-                      <th class="bg-light-primary">Message</th>
-                      <th class="text-center bg-light-primary">Status</th>
-                      <th class="text-center bg-light-primary">Date Time</th>
-                      <th class="bg-light-primary"></th>
-                    </tr>
-                  </thead>
-                  <tbody v-for="row in list.student_list_requests" :key="row.id">
-                    <tr>
-                      <td>
-                        <small v-html="cn(row, 'agent_student_list.list_code', '-')"></small><br>
-                        <span class="badge badge-pill badge-light-info" v-if="cn(row, 'agent_student.uni_ref_no', null)" v-html="row.agent_student.uni_ref_no"></span>
-                      </td>
-                      <td>
-                        <small v-html="limit_str(row.message, 36)"></small>
-                      </td>
-                      <td class="text-center">
-                        <span v-show="row.status=='Open'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(row)">Open</span>
-                        <span v-show="row.status=='Closed'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(row)">Closed</span>
-                      </td>
-                      <td class="text-center">
-                        <div class="d-flex align-items-center">
-                          <div class="mr-50">
-                            <small class="text-muted" v-html="dDate(row.created_at)"></small><br>
-                            <small class="text-muted" v-html="dDate(row.created_at, 'LT')"></small>
-                          </div>
-                          <div class="avatar-wrapper" v-if="row.added_by">
-                              <div class="avatar bg-light-primary">
-                                  <small class="avatar-content avater_size_25" v-html="avatarText(row.added_by.name)"  v-tooltip="row.added_by.name"></small>
-                              </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="text-center">
-                        <i class="fa fa-search text-muted hand" v-on:click="show_list_req_details(row)"></i>
-                      </td>
-                    </tr>
-                    <tr v-show="row.change_status">
-                      <td colspan="5">
-                        <div class="d-flex justify-content-between align-items-center">
-                          <div>
-                            <div class="form-check form-check-inline">
-                              <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'open_'+row.id" value="Open" v-model="form.list_req_status.status">
-                              <label class="form-check-label text-warning" :for="'open_'+row.id">
-                                Open
-                              </label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                              <input class="form-check-input" type="radio" :name="'student_list_status_'+row.id" :id="'closed_'+row.id" value="Closed" v-model="form.list_req_status.status">
-                              <label class="form-check-label text-success" :for="'closed_'+row.id">
-                                Closed
-                              </label>
-                            </div>
-                          </div>
-                          <div class="flex-grow-1 mr-1">
-                            <textarea rows="2" type="text" class="form-control form-control-sm" v-model="form.list_req_status.status_remarks" placeholder="Enter status remarks (Optional)"></textarea>
-                          </div>
-                          <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_status()">
-                            Update
-                          </button>
-                          <i v-on:click="toggle_change_list_status(row)" class="fa fa-times-circle font-size-22 cursor-pointer text-danger ml-1" aria-hidden="true"></i>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div v-else class="alert alert-warning text-center p-50" role="alert">
-                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                You have no Communications here.
-              </div>
-            </div>
-          </div>
 
-          <div class="list-request-form-section" v-show="form.list_request.show_form">
+          <div class="list-request-form-section">
             <div class="row">
               <div class="col form-group">
                 <textarea
@@ -176,54 +97,20 @@
         
       </div>
 
-      <div class="list-req-details" v-else>
-        <div class="mb-1">
-          <h5>
-            <span class="align-middle">Communication Details</span>
-            <span class="badge badge-light-primary hand ml-50" v-on:click="close_list_req_details()">Go Back</span>
-          </h5>
-        </div>
+      <div class="list-req-details" v-if="list.student_list_requests && list.student_list_requests.length > 0">
 
-<div v-for="(active_list_req, index) in list.student_list_requests" :key="index">
+        <div v-for="(active_list_req, index) in list.student_list_requests" :key="index">
             <div class="card mb-1" v-if="active_list_req.agent_student_list">
                 <div class="card-body" v-if="index == 0">
                     <div class="form-row">
                         <div class="col-lg-12 text-right pb-50" v-if="cn(active_list_req, 'request_type', null)">
                             <span v-html="active_list_req.request_type.name" class="badge badge-pill mr-1" :class="'badge-light-'+cn(active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
 
-                            <!-- <span v-show="active_list_req.status=='Open'" v-tooltip="'Click to update status'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(active_list_req)">Open</span>
-                            <span v-show="active_list_req.status=='Closed'" v-tooltip="'Click to update status'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(active_list_req)">Closed</span> -->
                             <span v-show="active_list_req.status=='Open'" v-tooltip="'Click to update status'" class="badge badge-light-warning badge-pill">Open</span>
                             <span v-show="active_list_req.status=='Closed'" v-tooltip="'Click to update status'" class="badge badge-light-success badge-pill">Closed</span>
                         </div>
                     </div>
 
-                    <!-- Change communication status within details  -->
-                    <div class="card-body p-0" v-if="active_list_req.change_status">
-                        <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" :name="'student_list_status_'+active_list_req.id" :id="'open_'+active_list_req.id" value="Open" v-model="form.list_req_status.status">
-                            <label class="form-check-label text-warning" :for="'open_'+active_list_req.id">
-                                Open
-                            </label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" :name="'student_list_status_'+active_list_req.id" :id="'closed_'+active_list_req.id" value="Closed" v-model="form.list_req_status.status">
-                            <label class="form-check-label text-success" :for="'closed_'+active_list_req.id">
-                                Closed
-                            </label>
-                            </div>
-                        </div>
-                        <div class="flex-grow-1 mr-1">
-                            <textarea rows="1" type="text" class="form-control form-control-sm" v-model="form.list_req_status.status_remarks" placeholder="Enter status remarks (Optional)"></textarea>
-                        </div>
-                        <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_details_status()">
-                            Update
-                        </button>
-                        <i v-on:click="toggle_change_list_status(active_list_req)" class="fa fa-times-circle font-size-22 cursor-pointer text-danger ml-1" aria-hidden="true"></i>
-                        </div>
-                    </div>
                     <!-- /Change communication status within details -->
                     <div class="row mb-75">
                         <div class="col-md-12">
@@ -245,11 +132,6 @@
                     <div class="row pt-50 border-top" v-if="active_list_req.agent_student">
                         <div class="col-md-12">
                             <div class="d-flex justify-content-left align-items-center">
-                                <!-- <div class="avatar-wrapper" v-if="active_list_req.agent_student.country">
-                                    <div class="avatar  mr-1" v-tooltip="active_list_req.agent_student.country ? 'Student Country: ' + active_list_req.agent_student.country.name : ''">
-                                        <img :src="active_list_req.agent_student.country.flag_url" alt="Avatar" height="32" width="32">
-                                    </div>
-                                </div> -->
                                 <div>
                                     <small v-tooltip="'Student Name'" class="font-weight-bolder" v-html="active_list_req.agent_student.first_name + ' ' + active_list_req.agent_student.last_name"></small>
                                     (<small v-tooltip="'Student ID'" v-html="'Student ID: ' + active_list_req.agent_student.uni_ref_no"></small>), 
@@ -290,13 +172,8 @@
 
                 </div>
                 <div class="border-0">
-                    <!-- <span v-show="active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
-                    <span v-show="active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span> -->
-
                     <small>
-                        <!-- <span v-html="cn(active_list_req, 'added_by.name', 'N/A')"></span> -->
                         <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                        <!-- <span v-html="active_list_req.created_at_diff"></span> -->
                         <span v-html="dDateTime(active_list_req.created_at) + ' (' + dNow(active_list_req.created_at) + ')'"></span>
                     </small>
                 </div>
@@ -304,11 +181,11 @@
 
             <div class="row" v-show="active_list_req.status=='Open'">
                 <div class="col text-right mt-50">
-                    <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
+                    <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form(active_list_req)">Add a Reply</span>
                 </div>
             </div>
 
-            <div class="list-req-comment-form" v-if="form.list_req_comment.show_form">
+            <div class="list-req-comment-form" v-if="active_list_req.show_comment_form">
                 <div class="row mt-50">
                     <div class="col form-group">
                     <textarea class="form-control" rows="2" v-model="form.list_req_comment.comment" placeholder="Add reply here..."></textarea>
@@ -348,11 +225,11 @@
                 </div>
                 <div class="row">
                     <div class="col form-group">
-                        <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment()">
+                        <button class="btn btn-primary btn-sm waves-effect waves-float waves-light" v-on:click="save_list_req_comment(active_list_req)">
                             Save
                         </button>
                         <button class="btn btn-light btn-sm waves-effect waves-float waves-light ml-50"
-                            v-on:click="toggle_comment_form(false)"
+                            v-on:click="toggle_comment_form(active_list_req)"
                         >
                             Cancel
                         </button>
@@ -409,7 +286,19 @@
                     </div>
                 </div>
             </div>
-</div>
+        </div>
+      </div>
+      <div class="card mb-1" v-else>
+        <div class="card-body">
+            <div class="row text-center">
+                <div class="col">
+                  <span v-if="list.student_list_requests == null" >Processing...</span>
+                    <span v-else >
+                      <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i> Found no communication.
+                    </span>
+                </div>
+            </div>
+        </div>
       </div>
 
     </sidebar-form>
@@ -433,7 +322,7 @@ export default {
   data: () => {
     return {
       list: {
-        student_list_requests:[],
+        student_list_requests: null,
         list_req_comments:[],
         list_req_types:[],
         list_req_statuses:{
@@ -468,7 +357,8 @@ export default {
       },
       info:{
         active_list_req:{}
-      }
+      },
+      agentStudentProps: '',
     };
   },
   created: function () {
@@ -507,7 +397,6 @@ export default {
         ref.close_new_request_form();
         ref.close_list_req_details();
         ref.get_student_list_requests();
-        //ref.form.file_form_data=new FormData();
       }
     },
     open_list_request_form: function(agent_student_list){
@@ -524,6 +413,7 @@ export default {
         var form=ref.form.list_request;
         form.list_id=agent_student.list_id;
         form.student_id=agent_student.id;
+        this.agentStudentProps = agent_student
         this.toggle_list_request_form();
 
     },
@@ -540,25 +430,13 @@ export default {
           form_data.append('attachments['+index+'][remarks]', row.remarks);
         });
 
-        form_data.append(
-            'student_id',
-            ref.form.list_request.student_id
-        );
+        form_data.append('student_id', ref.form.list_request.student_id);
 
-        form_data.append(
-            'message',
-            ref.form.list_request.message
-        );
+        form_data.append('message', ref.form.list_request.message);
 
-        form_data.append(
-            'list_id',
-            ref.form.list_request.list_id
-        );
+        form_data.append('list_id', ref.form.list_request.list_id);
 
-        form_data.append(
-            'req_type_id',
-            ref.form.list_request.req_type_id
-        );
+        form_data.append('req_type_id', ref.form.list_request.req_type_id);
 
         ref.wait_me('.sidebar-form');
 
@@ -579,35 +457,22 @@ export default {
             err=>ref.alert(ref.err_msg(err), 'error')
         ).always(()=>ref.wait_me('.sidebar-form', 'hide'));
 
-        /* try{
-            ref.wait_me('.sidebar-form');
-            var res=await jq.post(url, ref.form.list_request);
-            //ref.toggle_list_comment_form();
-            ref.alert(res.msg);
-            ref.close_new_request_form();
-            ref.get_student_list_requests();
-        }catch(err){
-            ref.alert(ref.err_msg(err), 'error');
-        }finally{
-            ref.wait_me('.sidebar-form', 'hide');
-        } */
-
     },
     get_student_list_requests: async function(){
 
         var ref=this;
         var jq=ref.jq();
-        var form=ref.form.list_request;
+        // var form=ref.form.list_request;
 
         var qstr={
-            list_id: form.list_id,
-            student_id: form.student_id
+            list_id: this.agentStudentProps.list_id,
+            student_id: this.agentStudentProps.id
         }
 
         var url=ref.url('api/v1/agent/ajax/get_student_list_requests');
 
         try{
-            ref.list.student_list_requests=[];
+            ref.list.student_list_requests= null;
             ref.wait_me('.list-requests-section');
             var res=await jq.get(url, qstr);
             ref.list.student_list_requests=res.data.student_list_requests;
@@ -629,15 +494,6 @@ export default {
       this.form.attachments=[];
 
     },
-    show_list_req_details:function(list_req){
-
-      var ref=this;
-      ref.info.active_list_req=list_req;
-      ref.flag.show_list_req_details=true;
-      ref.toggle_comment_form(false);
-      ref.get_list_req_comments()
-
-    },
     close_list_req_details: function(){
 
       var ref=this;
@@ -646,31 +502,8 @@ export default {
       ref.list.list_req_comments=[];
 
     },
-    toggle_comment_form: function(overwrite=null){
-
-      var ref=this;
-      var form=ref.form.list_req_comment;
-
-      if(overwrite===null){        
-        form.show_form=!form.show_form;
-      }else if(overwrite){
-        form.show_form=true;
-      }else{
-        form.show_form=false;
-      }
-
-      if(form.show_form){
-        form.list_request_id=ref.info.active_list_req.id;
-        form.comment='';
-        //ref.form.file_form_data=new FormData();
-        //ref.$refs.comment_attachment.value='';
-      }else{
-        form.list_request_id='';
-        form.comment='';
-        ref.form.attachments=[];
-        //ref.form.file_form_data=null;
-      }
-
+    toggle_comment_form: function(active_list_req){
+      active_list_req.show_comment_form = !active_list_req.show_comment_form
     },
     get_list_req_comments: async function(){
 
@@ -695,7 +528,7 @@ export default {
         }
 
     },
-    save_list_req_comment: async function(){
+    save_list_req_comment: async function(active_list_req){
 
       var ref=this;
       var jq=ref.jq();
@@ -708,15 +541,9 @@ export default {
         form_data.append('attachments['+index+'][remarks]', row.remarks);
       });
 
-      form_data.append(
-          'list_request_id',
-          ref.form.list_req_comment.list_request_id
-      );
+      form_data.append('list_request_id', active_list_req.id);
 
-      form_data.append(
-          'comment',
-          ref.form.list_req_comment.comment
-      );
+      form_data.append('comment', ref.form.list_req_comment.comment);
 
       ref.wait_me('.sidebar-form');
 
@@ -727,73 +554,21 @@ export default {
           contentType: false,
           type: 'POST',
           success: res=>{
+            
+            var form = ref.form.list_request;
+            form.message = "";
+            form.list_id = "";
+            form.student_id = "";
+            form.req_type_id=null;
 
               ref.alert(res.msg);
-              ref.toggle_comment_form(false);
-              ref.get_list_req_comments();
-
+              ref.toggle_comment_form(active_list_req);
+              // ref.get_list_req_comments();
+              ref.get_student_list_requests();
           }
       }).fail(
           err=>ref.alert(ref.err_msg(err), 'error')
       ).always(()=>ref.wait_me('.sidebar-form', 'hide'));
-
-      /* try{
-        ref.wait_me('.sidebar-form');
-        var res=await jq.post(url, ref.form.list_req_comment);
-        //ref.toggle_list_comment_form();
-        ref.alert(res.msg);
-        ref.toggle_comment_form(false);
-        ref.get_list_req_comments();
-      }catch(err){
-        ref.alert(ref.err_msg(err), 'error');
-      }finally{
-        ref.wait_me('.sidebar-form', 'hide');
-      } */
-
-    },
-    toggle_change_list_status: function(row){
-
-      var ref=this;
-      var form=ref.form.list_req_status;
-      var change_status=row.change_status;
-      ref.list.student_list_requests.forEach(row=>row.change_status=false);
-
-      row.change_status=!change_status;
-
-      if(row.change_status){
-        form.id=row.id;
-        form.status=row.status;
-        form.status_remarks=row.status_note;
-      }else{
-        form.id='';
-        form.status='';
-        form.status_remarks='';
-      }
-
-    },
-    update_list_req_status: async function(){
-
-        var ref=this;
-        var jq=ref.jq();
-        var url=ref.url('api/v1/agent/ajax/update_list_req_status');
-
-        try{
-          ref.wait_me('.sidebar-form');
-          var res=await jq.post(url, ref.form.list_req_status);
-          ref.alert(res.msg);
-          ref.get_student_list_requests();
-
-          if(ref.info.active_list_req){
-            ref.info.active_list_req.status=ref.form.list_req_status.status;
-            ref.info.active_list_req.status_note=ref.form.list_req_status.status_remarks;
-            ref.info.active_list_req.change_status=false;
-          }
-
-        }catch(err){
-            ref.alert(ref.err_msg(err), 'error');
-        }finally{
-            ref.wait_me('.sidebar-form', 'hide');
-        }
 
     },
     add_attachment: function(e){

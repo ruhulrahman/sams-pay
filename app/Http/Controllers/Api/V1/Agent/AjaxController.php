@@ -869,6 +869,7 @@ class AjaxController extends Controller
 					$row['created_at']
 				)->diffForHumans();
 				$student_list_requests[$key]['change_status']=FALSE;
+				$student_list_requests[$key]['show_comment_form']=FALSE;
 			}
 
 			return res_msg('Student list requests', 200, [
