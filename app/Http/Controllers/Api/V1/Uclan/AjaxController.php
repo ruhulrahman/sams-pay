@@ -3239,11 +3239,14 @@ class AjaxController extends Controller{
 				}
 			}
 
-			$agent_users=model('User')::where([
+			$agent_users_model =model('User')::where([
 				'active'=>1,
 				'institute_id'=>cn($as_list, 'agent_company_id', NULL),
 				'user_type'=>'agent'
-			])->get();
+			]);
+
+			$agent_users = (clone $agent_users_model)->get();
+			$agent_users_ids = (clone $agent_users_model)->pluck('id');
 
 			// $url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
 			// $list_hash_id = hash_ids($as_list->id);
@@ -3316,6 +3319,36 @@ class AjaxController extends Controller{
 				'subject' => "'$req->message' Communication message added",
 				'user' => $auth_user,
 			]);
+
+			$agentCompany = model('AgentCompany')::find($as_list->agent_company_id);
+
+			$users = model('User')::whereIn('id', [$agent_users_ids, $agentCompany->account_manager_id, $as_list_req->creator_id])->get();
+
+			$mail_view=new \App\Mail\Uclan\AsListCommunicationEmail($as_list_req, $auth_uni, $agentCompany, $url);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject= "Student List request from {$auth_uni->name} ";
+
+			$html_body=$mail_view->with([
+				'time'=>now()->toDateTimeString()
+			])->render();
+
+			foreach($users as $user) {
+
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$user->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+			}
 
 			return res_msg('Communication message to agent submitted successfully.');
 
@@ -3522,13 +3555,37 @@ class AjaxController extends Controller{
 
 			}
 
-			$agent_users=model('User')::where([
+			$agent_users_model = model('User')::where([
 				'active'=>1,
 				'institute_id'=>cn($as_list_req, 'agent_student_list.agent_company_id', NULL),
 				'user_type'=>'agent'
-			])->get();
+			]);
 
-			$url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+			$agent_users = (clone $agent_users_model)->get();
+			$agent_users_ids = (clone $agent_users_model)->pluck('id');
+
+			$as_list=model('AgentStudentList')::find($as_list_req->list_id);
+			$list_hash_id = hash_ids($as_list->id);
+			$intake_hash_id = hash_ids($as_list->intake_id);
+
+			$query = "";
+			$url = "";
+
+			if ($as_list_req->student_id) {
+				$agent_student = model('AgentStudent')::find($as_list_req->student_id);
+				$query = "tab=one&uni_ref_no={$agent_student->uni_ref_no}&
+				id={$as_list_req->student_id}&
+				list_request_id={$as_list_req->id}&
+				list_id={$agent_student->list_id}&
+				action=communication_request";
+
+				$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
+			} else {
+				$query = "list_request_id={$as_list_req->id}&list_id={$req->list_id}&action=communication_request";
+				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+			}
+
+			// $url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
 
 			\Notification::send(
 				$agent_users,
@@ -3566,6 +3623,36 @@ class AjaxController extends Controller{
 				'subject' => "'$req->comment' Communication message replied",
 				'user' => $auth_user,
 			]);
+
+			$agentCompany = model('AgentCompany')::find($agentStudentList->agent_company_id);
+
+			$users = model('User')::whereIn('id', [$agent_users_ids, $agentCompany->account_manager_id, $as_list_req->creator_id])->get();
+
+			$mail_view=new \App\Mail\Uclan\AsListCommunicationReplyEmail($comment, $auth_uni, $agentCompany, $url);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject= "Student List request reply from {$auth_uni->name} ";
+
+			$html_body=$mail_view->with([
+				'time'=>now()->toDateTimeString()
+			])->render();
+
+			foreach($users as $user) {
+
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$user->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+			}
 
 			return res_msg('Communications reply submitted successfully!.');
 

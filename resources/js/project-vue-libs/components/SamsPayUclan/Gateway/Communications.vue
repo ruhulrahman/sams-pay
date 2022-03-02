@@ -808,7 +808,7 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/university/ajax/save_student_list_req_comment');
+            var url=ref.url('api/v1/uclan/ajax/save_student_list_req_comment');
 
             var form_data=new FormData();
 

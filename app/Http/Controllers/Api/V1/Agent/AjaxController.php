@@ -2977,6 +2977,42 @@ class AjaxController extends Controller
 				new \App\Notifications\StudentListRequest($as_list_req, $url)
 			);
 
+			$uni=$agent_company->agent_universities->first();
+
+			$users = model('User')::whereIn('id', [$agent_company->account_manager_id, $as_list_req->creator_id])->get();
+
+			if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+
+			$mail_view=new \App\Mail\UclanAgent\AsListCommunicationEmail($as_list_req, $uni, $agent_company, $url);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject= "Student List request of {$agent_company->name} ";
+
+			$html_body=$mail_view->with([
+				'time'=>now()->toDateTimeString()
+			])->render();
+
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			foreach($users as $user) {
+
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($uniAgentCompany->university, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$user->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+			}
+
 			return res_msg('Communication message to university submitted successfully.');
 
 		}elseif($name=="save_student_list_req_comment"){
@@ -3084,6 +3120,42 @@ class AjaxController extends Controller
 				'subject' => "'$req->comment' Communication message replied",
 				'user' => $auth_user,
 			]);
+			
+            $uni=$agent_company->agent_universities->first();
+
+			$users = model('User')::whereIn('id', [$agent_company->account_manager_id, $as_list_req->creator_id])->get();
+
+            if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+
+            $mail_view=new \App\Mail\UclanAgent\AsListCommunicationReplyEmail($comment, $uni, $agent_company, $url);
+    
+            $mail_from='newsletter@samsglobal.co.uk';
+            $subject= "{$agent_company->name} replied of student list request";
+
+            $html_body=$mail_view->with([
+                'time'=>now()->toDateTimeString()
+            ])->render();
+
+			$uniAgentCompany = model('UniAgentCompany')::with('university')->where('agent_company_id', $auth_user->institute_id)->first();
+
+			foreach($users as $user) {
+
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($uniAgentCompany->university, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$user->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+			}
 
 			return res_msg('Communications reply submitted successfully!.');
 
