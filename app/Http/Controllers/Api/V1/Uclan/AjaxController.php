@@ -4386,6 +4386,16 @@ class AjaxController extends Controller{
 
 			return res_msg('Selected Students IO status update Successfully!');
 
+		} else if($name=="update_agent_student_list_po_number"){
+
+			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+			$agentStudentList->po_number = $req->po_number;
+			$agentStudentList->po_added_by = $auth_user->id;
+			$agentStudentList->po_added_at = $carbon->now();
+			$agentStudentList->save();
+
+			return res_msg('PO number has been saved Successfully!');
+
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
 

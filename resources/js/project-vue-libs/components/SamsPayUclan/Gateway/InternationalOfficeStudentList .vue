@@ -1935,28 +1935,6 @@ export default{
                 return this.float2(item.tuition_fee)
             }
         },
-        permission_check:function(permit_code){
-			const permission_disable = this.$store.state.site.permission_disable
-			if (permission_disable) {
-				return true
-			} else {
-				if (permit_code) {
-					if (permit_code == 'permitted') {
-						return true
-					} else {
-						const permissions = this.$store.state.site.permissions
-						if (permissions && permissions.length) {
-							const userPermission = permissions.find(permission => permission == permit_code)
-							return userPermission == undefined ? false : true
-						} else {
-							return false
-						}
-					}
-				} else {
-					return false
-				}
-			}
-        },
     },
     computed: {
         store_countries: function(){
@@ -2065,7 +2043,6 @@ export default{
         this.get_fo_review_reason();
         // this.$refs.student_remarks_component.getStudentRemarksListData()
         // this.showAgentStudentActiviyLog()
-        console.log('this.$store.state.site.permissions', this.$store.state.site.permissions)
     }
 }
 </script>

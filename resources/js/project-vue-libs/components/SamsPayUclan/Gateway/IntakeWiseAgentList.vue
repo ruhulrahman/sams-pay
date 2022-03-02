@@ -498,6 +498,7 @@ export default{
                 slOffset: 1
             },
             loading: true,
+            total_projected_comm: 0,
             total_list_data: 0,
             total_io_status: 0,
             total_fo_status: 0,

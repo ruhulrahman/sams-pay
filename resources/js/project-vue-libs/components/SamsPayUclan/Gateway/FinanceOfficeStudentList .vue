@@ -130,6 +130,9 @@
 
                     </div>
                     <div class="col-md-6 text-right">
+                        <div class="row">
+                            <div class="col">
+                                
                         <!-- <div class="col-md-9"> -->
                             <span  v-if="disabled == true" class="badge badge-pill badge-light-success font-size-15 p-75 mr-50">
                                 Completed
@@ -152,6 +155,15 @@
                         <!-- <div class="col-md-3">
                             <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                         </div> -->
+                            </div>
+                        </div>
+                        <div class="row mt-1 justify-content-center">
+                            <div class="col-md-6 d-flex align-items-center">
+                                <span class="text-nowrap font-size-14 mr-25">PO Number</span>
+                                <input type="text" v-model="agentListInfo.po_number" :disabled="agentListInfo.fo_status ? true : false" class="form-control" id="po_number" placeholder="Enter PO number">
+                                <i v-if="!agentListInfo.fo_status" @click="updateAgentListPONumber()" class="fa fa-check font-size-26 ml-1 text-success hand" v-tooltip="'Click here to save PO number'"></i>
+                            </div>
+                        </div>
                     </div> 
                 </div>
             </div>
@@ -661,7 +673,9 @@ export default{
                 verification_status: null,
                 payment_status: null,
                 finance_office_status: null,
+                po_number: '',
             },
+            
         };
     },
     methods:{
@@ -831,6 +845,59 @@ export default{
             try{
                 const params = { list_id: this.list_id }
                 var res = await jq.post(ref.url('api/v1/uclan/ajax/agent_student_submit_to_confirm_list'), params);
+
+                this.getFinanceOfficeListData();
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
+        updateAgentListPONumber: function(){
+            if(!this.permission_check('fo_submit_and_back_button')) {
+                return;
+            }
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Save PO Number',
+                html: "Do you want to save PO number?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.updateAgentListPONumber_confirm()
+                }
+            })
+        },
+        updateAgentListPONumber_confirm: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                const params = { list_id: this.list_id, po_number: this.agentListInfo.po_number }
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_agent_student_list_po_number'), params);
 
                 this.getFinanceOfficeListData();
                 // ref.alert(res.msg);

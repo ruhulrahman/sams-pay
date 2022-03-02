@@ -311,6 +311,9 @@ export default {
 		dDateTime: function (value, format='D MMM  YYYY LT') {
 			return moment.utc(value).local().format(format)
 		},
+		dTime: function (value, format='LT') {
+			return moment.utc(value).local().format(format)
+		},
 		dMonth: function (value, format='MMM  YYYY') {
 			return moment(value).format(format)
 		},

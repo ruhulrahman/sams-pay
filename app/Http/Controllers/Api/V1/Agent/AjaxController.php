@@ -842,7 +842,13 @@ class AjaxController extends Controller
 			$qb=model('StudentListRequest')::with(
 				'agent_student_list.agent_company.country',
 				'agent_student.country',
-				'request_type', 'added_by', 'attachments', 'comments.attachments'
+				'request_type',
+				'added_by',
+				'attachments',
+				'comments.added_by',
+				'comments.student_list_request',
+				'comments.attachment',
+				'comments.attachments',
 			)->where([
 				'list_id'=>$req->list_id
 			]);

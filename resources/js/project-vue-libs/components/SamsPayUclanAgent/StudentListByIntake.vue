@@ -184,14 +184,15 @@
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
-                                <th class="px-1" width="2%">#</th>
-                                <th class="px-1" width="20%">Student Details</th>
-                                <!-- <th class="px-1" width="15%">COURSE Details</th>
-                                <th width="10%" class="text-right px-1">Tuition Fees</th>
-                                <th width="5%" class="text-right px-1">Commission</th> -->
-                                <th width="10%" class="text-center px-1">Start Date</th>
-                                <th class="text-center" style="width:7%;">Status</th>
-                                <th style="width:10%;">Actions</th>
+                                <th class="">#</th>
+                                <th>Student ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th class="text-right">DOB</th>
+                                <th class="text-center">Nationality</th>
+                                <th class="text-center px-1">Start Date</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
@@ -200,38 +201,17 @@
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
                                 </td>
                                 <td class="px-1">
-                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
+                                    <strong v-tooltip="'Student ID'" v-html="item.uni_ref_no"></strong>
+                                </td>
+                                 <td v-html="item.first_name"></td>
+                                <td v-html="item.last_name"></td>
+                                <td class="text-right"><span v-if="item.dob" v-html="dDate(item.dob)"></span></td>
+                                <td class="px-1">
+                                    <div class="d-flex justify-content-center align-items-center cursor-pointer">
                                         <div v-if="item.country" @click="editData(item)" class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
-                                        </div>
-                                        <div class="d-flex flex-column">
-                                            <div @click="editData(item)" class="text-dark">
-                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name + ' ' + item.last_name">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="14"
-                                                    height="14"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-check"
-                                                >
-                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                                            </div>
-                                            <small @click="editData(item)" class="emp_post text-muted" >
-                                                <span v-if="item.student_dob" v-html="dDate(item.student_dob)"></span>
-                                            </small>
-                                            <small class="text-truncate align-middle cursor-pointer">
-                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
-                                                    <strong v-tooltip="'Student ID'" v-html="item.uni_ref_no"></strong>
-                                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
-                                                </span>
-                                            </small>
                                         </div>
                                     </div>
                                 </td>
@@ -257,7 +237,7 @@
                                     <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small><br>
                                     <!-- <span v-if="cn(item, 'intake.intake_month', null)" class="text-secondary" v-html="dMonth(item.intake.intake_month)"></span> -->
                                 </td>
-                                <td>
+                                <td class="text-center">
 
                                     <!-- <b-dropdown class="edit_dropdown" variant="'outline-primary'" v-if="item.submission_status.code != 'as_submission_submitted'">
                                         <template #button-content class="hide-arrow">

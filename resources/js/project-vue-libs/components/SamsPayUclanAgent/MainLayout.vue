@@ -643,4 +643,7 @@ export default{
 .settings-dropdown {
     left: -140px !important
 }
+.comment-wrapper {
+  padding-left: 25px;
+}
 </style>
