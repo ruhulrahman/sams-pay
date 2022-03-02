@@ -126,20 +126,31 @@
 
                     </div>
                     <div class="col-md-6 text-right">
-                        <span  v-if="disabled == true" class="badge badge-pill badge-light-success font-size-15 p-75 mr-1">
-                            Completed
-                            <i class="fa fa-check mr-1 text-success"></i>
-                        </span>
-                        <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
-                        <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
-                        <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_agent(list_id)">
-                            <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                            <!-- <span> Send List to Agent</span> -->
-                            <span> Mark as Complete</span>
-                        </button>
-                        <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
-                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                    </div> 
+                        <div class="row">
+                            <div class="col">
+                                <span  v-if="disabled == true" class="badge badge-pill badge-light-success font-size-15 p-75 mr-1">
+                                    Completed
+                                    <i class="fa fa-check mr-1 text-success"></i>
+                                </span>
+                                <!-- <button type="button"  class="btn btn-outline-success waves-effect" style="margin-left: 3%;">Save </button>  -->
+                                <!-- <a href="#" class="btn btn-success float-right waves-effect" style="margin-right: -21px;"> Send confirmed list to Agent</a> -->
+                                <button v-if="agentStudentListData && agentStudentListData.length && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1'" v-on:click="submit_to_agent(list_id)">
+                                    <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                                    <!-- <span> Send List to Agent</span> -->
+                                    <span> Mark as Complete</span>
+                                </button>
+                                <a download :href="info.download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
+                                <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                            </div>
+                        </div>
+                        <div class="row mt-1 justify-content-center" v-if="agentListInfo.fo_status">
+                            <div class="col-md-6 d-flex align-items-center">
+                                <span class="text-nowrap font-size-14 mr-25">PO Number</span>
+                                <input type="text" v-model="agentListInfo.po_number" class="form-control" id="po_number" placeholder="Enter PO number">
+                                <i @click="updateAgentListPONumber()" class="fa fa-check font-size-26 ml-1 text-success hand" v-tooltip="'Click here to save PO number'"></i>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1217,7 +1228,60 @@ export default{
                 console.log(err);
             }
 
-        }
+        },
+        updateAgentListPONumber: function(){
+            if(!this.permission_check('fo_submit_and_back_button')) {
+                return;
+            }
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Save PO Number',
+                html: "Do you want to save PO number?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.updateAgentListPONumber_confirm()
+                }
+            })
+        },
+        updateAgentListPONumber_confirm: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                const params = { list_id: this.list_id, po_number: this.agentListInfo.po_number }
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_agent_student_list_po_number'), params);
+
+                this.getConfirmedListData();
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
     },
     computed: {
         store_auth_user:function(){

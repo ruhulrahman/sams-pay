@@ -3364,6 +3364,10 @@ class AjaxController extends Controller{
 			$AgentStudentList->io_review = 0;
 			$AgentStudentList->save();
 
+			model('AgentStudent')::where('list_id', $req->list_id)->update([
+				'batch_checked' => 0
+			]);
+
 			$agentStudentCountTotalByList = model('AgentStudent')::where('list_id', $AgentStudentList->id)->count();
 
 			$student_io_status_tagged_for_future = get_status('student_io_status_tagged_for_future');
@@ -4180,6 +4184,7 @@ class AjaxController extends Controller{
 
 				$duplicate_agent_students=model('AgentStudent')::where([
 					'uni_ref_no'=>$student_info->uni_ref_no,
+					// 'intake_id'=>$req->intake_id,
 					['agent_company_id', '!=', $agentCompany->id]
 				])->whereMonth(
 					'intake_month', $item['intake_month']

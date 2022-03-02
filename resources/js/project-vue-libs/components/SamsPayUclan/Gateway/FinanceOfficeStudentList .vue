@@ -157,11 +157,11 @@
                         </div> -->
                             </div>
                         </div>
-                        <div class="row mt-1 justify-content-center">
+                        <div class="row mt-1 justify-content-center" v-if="agentListInfo.fo_status">
                             <div class="col-md-6 d-flex align-items-center">
                                 <span class="text-nowrap font-size-14 mr-25">PO Number</span>
-                                <input type="text" v-model="agentListInfo.po_number" :disabled="agentListInfo.fo_status ? true : false" class="form-control" id="po_number" placeholder="Enter PO number">
-                                <i v-if="!agentListInfo.fo_status" @click="updateAgentListPONumber()" class="fa fa-check font-size-26 ml-1 text-success hand" v-tooltip="'Click here to save PO number'"></i>
+                                <input type="text" v-model="agentListInfo.po_number" class="form-control" id="po_number" placeholder="Enter PO number">
+                                <i @click="updateAgentListPONumber()" class="fa fa-check font-size-26 ml-1 text-success hand" v-tooltip="'Click here to save PO number'"></i>
                             </div>
                         </div>
                     </div> 

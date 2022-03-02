@@ -1982,7 +1982,9 @@ export default{
             return this.cn(this.$store.state, 'site.auth_user', null);
         },
         agentTaggedStatuses: function() {
+            console.log('agentTaggedStatusGroup', this.statusGroupList)
             const agentTaggedStatusGroup = this.statusGroupList.find(item => item.code == 'agent_tagged_statuses')
+            console.log('agentTaggedStatusGroup', agentTaggedStatusGroup)
             return agentTaggedStatusGroup.statuses.map(item => {
                         return Object.assign({}, item, JSON.parse(item.data))
                     })
