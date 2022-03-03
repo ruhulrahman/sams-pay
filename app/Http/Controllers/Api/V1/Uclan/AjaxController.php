@@ -4098,6 +4098,8 @@ class AjaxController extends Controller{
 
 			$as_list_ids = [];
 
+			$intake=model('UniversityIntake')::find($req->intake_id);
+
 			foreach($req->agent_students as $item){
 
 				$intake_month=\Carbon\Carbon::createFromFormat(
@@ -4228,9 +4230,71 @@ class AjaxController extends Controller{
 						'agent_tagged_status'=>$agent_tagged_status->id
 					]);
 
+					/* Code to send dispute related email */
+					$src_as_agent_acc_mgr_id=cn($student_info, 'agent_company.assigned_account_manager.id', NULL);
+
+					$duplicate_as_agent_acc_mgr_id=cn($agent_student, 'agent_company.assigned_account_manager.id', NULL);
+
+					if($src_as_agent_acc_mgr_id != $duplicate_as_agent_acc_mgr_id){
+						try{
+
+							$mail_view=new \App\Mail\Uclan\DisputeNotificationEmail(
+								$intake, $agent_student
+							);
+									
+							$html_body=$mail_view->render();
+
+							$mail=new \App\Helpers\SendMailViaDbConfig(
+								$auth_uni, 
+								'Dispute Related Notifications'
+							);
+
+							$mail->setBody(
+								$html_body
+							)->setRecipient(
+								$mail_view->acc_mgr->email
+							)->send();
+
+						}catch(\Exception $ex){					
+							info($ex->getMessage());					
+						}
+					}
+					/* End of code to send dispute related email */
+
 				}
 
+				/* Code to send dispute related email */
+				if($student_info->agent_tagged_status==$agent_tagged_status->id){
+
+					try{
+
+						$mail_view=new \App\Mail\Uclan\DisputeNotificationEmail(
+							$intake, $student_info
+						);
+
+						$html_body=$mail_view->render();
+
+						$mail=new \App\Helpers\SendMailViaDbConfig(
+							$auth_uni, 
+							'Dispute Related Notifications'
+						);
+	
+						$mail->setBody(
+							$html_body
+						)->setRecipient(
+							$mail_view->acc_mgr->email
+						)->send();
+	
+					}catch(\Exception $ex){					
+						info($ex->getMessage());					
+					}
+
+				}
+				/* End of code to send dispute related email */
+
 			}
+
+			//End of agent_students foreach
 
 			model('ActivityLog')::insert($act_logs);
 

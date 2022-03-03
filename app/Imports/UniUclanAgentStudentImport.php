@@ -61,7 +61,7 @@ class UniUclanAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnErro
 
             $agent_student_exists=model('AgentStudent')::where([
                 'uni_ref_no'=>$row['uni_ref_no'],
-                'agent_company_id'=>$agentCompany->id
+                //'agent_company_id'=>$agentCompany->id
             ])->whereMonth(
                 'intake_month', $row['intake_month']
             )->whereYear(
