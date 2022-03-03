@@ -195,6 +195,8 @@
                             <small @click="getStatusWiseListData('')" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + agentListStudentCount.total_students"></small>
                             <small @click="getStatusWiseListData('tagged')" v-tooltip="'Agent Properly Tagged'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Tagged - ' + agentListStudentCount.total_student_tagged"></small>
                             <small @click="getStatusWiseListData('not_tagged')" v-tooltip="'Agent Not Tagged'" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Not Tagged - ' + agentListStudentCount.total_student_not_tagged"></small>
+                            <small @click="getStatusWiseListData('verified')" v-tooltip="'Auto Verified'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Verified - ' + agentListStudentCount.total_student_verified"></small>
+                            <small @click="getStatusWiseListData('unverified')" v-tooltip="'Auto Unverified'" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Unverified - ' + agentListStudentCount.total_student_unverified"></small>
                             <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount == 0" v-html="'Total Commission: 0'"></b>
                             <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                         </div>
@@ -694,6 +696,8 @@ export default{
                 total_student_tagged: 0,
                 total_student_not_tagged: 0,
                 total_student_untagged: 0,
+                total_student_verified: 0,
+                total_student_unverified: 0,
             },
             agentStudentListItem: {},
             flag: {

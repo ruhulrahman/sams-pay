@@ -2038,6 +2038,18 @@ class AjaxController extends Controller{
 				$agentStudent->whereNull('verified_at');
 			}
 
+			if ($req->agent_tagged_status) {
+				$agentStudent->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$agentStudent->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$agentStudent->where('io_status', $req->io_status);
+			}
+
 	        $total_students = (clone $agentStudent)->count();
 
 	        $total_student_tagged = (clone $agentStudent)->where([
@@ -2048,7 +2060,10 @@ class AjaxController extends Controller{
 				'agent_tagged_status' => $agent_not_tagged_status->id,
 			])->count();
 
-	        $total_student_untagged = $agentStudent->whereNull('agent_tagged_status')->count();
+	        $total_student_untagged = (clone $agentStudent)->whereNull('agent_tagged_status')->count();			
+
+	        $total_student_verified = (clone $agentStudent)->whereNotNull('verified_at')->count();
+	        $total_student_unverified = (clone $agentStudent)->whereNull('verified_at')->count();
 
 			return res_msg('Student list comments history', 200, [
 				'data' => $agentStudentList,
@@ -2056,6 +2071,8 @@ class AjaxController extends Controller{
 				'total_student_tagged' => $total_student_tagged,
 				'total_student_not_tagged' => $total_student_not_tagged,
 				'total_student_untagged' => $total_student_untagged,
+				'total_student_verified' => $total_student_verified,
+				'total_student_unverified' => $total_student_unverified,
 			]);
 
 		}elseif($name=="get_bell_notifications"){

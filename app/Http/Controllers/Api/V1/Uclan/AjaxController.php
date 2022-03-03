@@ -4182,15 +4182,19 @@ class AjaxController extends Controller{
 					'created_at' => $now
 				]);
 
+				// $duplicate_agent_students=model('AgentStudent')::where([
+				// 	'uni_ref_no'=>$student_info->uni_ref_no,
+				// 	['agent_company_id', '!=', $agentCompany->id]
+				// ])->whereMonth(
+				// 	'intake_month', $item['intake_month']
+				// )->whereYear(
+				// 	'intake_month', $item['intake_year']
+				// )->get();
 				$duplicate_agent_students=model('AgentStudent')::where([
 					'uni_ref_no'=>$student_info->uni_ref_no,
-					// 'intake_id'=>$req->intake_id,
+					'intake_id'=>$req->intake_id,
 					['agent_company_id', '!=', $agentCompany->id]
-				])->whereMonth(
-					'intake_month', $item['intake_month']
-				)->whereYear(
-					'intake_month', $item['intake_year']
-				)->get();
+				])->get();
 
 				$agent_tagged_status=get_status('agent_tagged_status_dispute');
 
