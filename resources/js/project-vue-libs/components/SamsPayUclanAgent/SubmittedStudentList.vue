@@ -54,7 +54,7 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Submitted Student List</h3>
-                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span><br/>
+                        <span v-tooltip="'Submission List ID'" class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span><br/>
                         <span v-tooltip="'Submission Date'" v-html="dDate(list_info.submitted_at)"></span>
                     </div>
                     <div class="col-md-6 text-right">

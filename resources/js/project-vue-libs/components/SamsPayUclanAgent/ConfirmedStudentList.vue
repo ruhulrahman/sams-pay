@@ -53,7 +53,7 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Confirmed Student List</h3>
-                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
+                        <span v-tooltip="'Submission List ID'" class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
                     </div>
                     <div class="col-md-6 text-right">
 

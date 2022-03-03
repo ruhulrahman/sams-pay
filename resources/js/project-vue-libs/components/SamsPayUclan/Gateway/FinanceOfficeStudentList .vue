@@ -57,8 +57,8 @@
             <div class="card">
                 <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
                     <div class="col-md-6 d-flex">
-                        <div class="col-md-7 border-right mr-1 p-50 border-radius-10 box-shadow-inset">
-                            <div class="d-flex" v-if="agentListInfo.agent_company">
+                        <div class="col-md-7">
+                            <div class="d-flex p-50 border-radius-10 box-shadow-inset" v-if="agentListInfo.agent_company">
                                 <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
                                     <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
                                         <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
@@ -76,7 +76,8 @@
                                 <div>
                                     <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
                                     <p>
-                                        <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
+                                        <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span>
+                                        <span v-tooltip="'Primary Market For Commission'" class="badge badge-pill badge-light-info ml-50" v-if="agentListInfo.agent_company.territory" v-html="agentListInfo.agent_company.territory.name"></span>
                                     </p>
                                 </div>
                             </div>
@@ -100,10 +101,12 @@
                             
                         </div> -->
                         <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
-                        <div class="col-md-5 p-50 border-radius-10 box-shadow-inset">
-                            List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                            Submitted: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
-                            <span v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
+                        <div class="col-md-5 p-0">
+                            <div class="p-50 border-radius-10 box-shadow-inset">
+                                List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
+                                Submitted: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
+                                <span v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
+                            </div>
                         </div>
                         <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
                         <!-- <div class="col-md-6" style="margin-top: -24px;">
@@ -214,7 +217,7 @@
                     <div class="col-md-6 text-right">
                         <b-dropdown v-if="agentStudentListData && agentStudentListData.find(data => data.batch_checked == true)" size="sm" id="dropdown_button" variant="outline-primary" class="mb-1">
                             <template #button-content>
-                                <small style="font-size: 14px; font-weight: 700" v-html="'Select IO.STATUS For Selected Students'"></small>
+                                <small style="font-size: 14px; font-weight: 700" v-html="'Select FO.STATUS For Selected Students'"></small>
                             </template>
                             <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentfoStatuses" v-on:click="selectedStudentsFoStatusUpdate(dropdown, agentListInfo.id)" :key="dropdown.id">
                                 <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            

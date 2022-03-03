@@ -53,7 +53,7 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Disputed Student List</h3>
-                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
+                        <span v-tooltip="'Submission List ID'" class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
                     </div>
                     <div class="col-md-6 text-right">
 
@@ -184,7 +184,7 @@
                                             <small class="text-truncate align-middle cursor-pointer">
                                                 <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
                                                     <strong v-tooltip="'Student ID'" v-html="item.uni_ref_no"></strong>
-                                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11 && ss_counter.cl_status" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                                    <!-- <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11 && ss_counter.cl_status" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i> -->
                                                 </span>
                                             </small>
                                         </div>
@@ -560,8 +560,6 @@ export default{
                     }
 
                 }
-
-                console.log('this.studentList', this.studentList)
 
                 this.paginationData(res.data.studentList)
 

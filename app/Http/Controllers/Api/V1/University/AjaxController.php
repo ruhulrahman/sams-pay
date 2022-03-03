@@ -1983,6 +1983,7 @@ class AjaxController extends Controller{
 
 	        $agentStudentList = model('AgentStudentList')::with(
 				'agent_company.recruitment_markets.country',
+				'agent_company.territory.countries',
 				// 'agent_company.account_manager',
 				'agent_company.assigned_account_manager',
 				'agent_company.supervisor',
