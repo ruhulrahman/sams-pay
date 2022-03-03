@@ -492,8 +492,19 @@ class DownloadController extends Controller{
 
 				$studentCount = (clone $sqb)->count();
 
-				$projected_comm = (clone $sqb)->sum('commission');
+				$io_status_completed = get_status('student_io_status_completed');
+
+				$total_student_count_without_io_status = (clone $sqb)->count();
+				$total_student_count_io_status_null = (clone $sqb)->whereNull('io_status')->count();
+
+				if ($total_student_count_without_io_status == $total_student_count_io_status_null) {
+					$projected_comm = (clone $sqb)->sum('commission');
+				} else {
+					$projected_comm = (clone $sqb)->where('io_status', $io_status_completed->id)->sum('commission');
+				}
+				
 				$searchingData->total_projected_commission += $projected_comm;
+
 				$stage = '';
 
 				if ($row->io_status == NULL && $row->fo_status == NULL && $row->cl_status == NULL) {

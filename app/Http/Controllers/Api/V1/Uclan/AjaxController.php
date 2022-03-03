@@ -637,7 +637,16 @@ class AjaxController extends Controller{
 				$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
 
 				$io_status_completed = get_status('student_io_status_completed');
-				$projected_comm = (clone $sqb)->where('io_status', $io_status_completed->id)->sum('commission');
+
+				$total_student_count_without_io_status = (clone $sqb)->count();
+				$total_student_count_io_status_null = (clone $sqb)->whereNull('io_status')->count();
+
+				if ($total_student_count_without_io_status == $total_student_count_io_status_null) {
+					$projected_comm = (clone $sqb)->sum('commission');
+				} else {
+					$projected_comm = (clone $sqb)->where('io_status', $io_status_completed->id)->sum('commission');
+				}
+				// $projected_comm = (clone $sqb)->where('io_status', $io_status_completed->id)->sum('commission');
 				$total_projected_comm += $projected_comm;
 
 				$bulkVerifiedStudents = model('BulkAgentStudent')::where([

@@ -3263,7 +3263,6 @@ class AjaxController extends Controller{
 
 			$total_student_count_without_io_status = (clone $qb)->count();
 			$total_student_count_io_status_null = (clone $qb)->whereNull('io_status')->count();
-			// $total_student_count_io_status_null = $qb->whereNull('io_status')->count();
 
 			if ($total_student_count_without_io_status == $total_student_count_io_status_null) {
 				$total_commission = (clone $qb)->sum('commission');
