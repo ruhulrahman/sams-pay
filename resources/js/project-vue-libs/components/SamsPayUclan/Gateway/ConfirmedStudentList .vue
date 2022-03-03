@@ -1197,14 +1197,16 @@ export default{
             this.flag.show_modal_agent_student_activity_log = !this.flag.show_modal_agent_student_activity_log;
         },
         gen_download_url: function () {
-            var ref=this;
-            var jq=this.jq();
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
-            var institute_id = ref.store_auth_user.institute_id;
-            ref.info.download_url = ref.url('download/confirmed_student_list/'+hash_ids.encode(this.list_id, institute_id));
-            this.search.auth_id = ref.store_auth_user.id
-            var search_query = jq.param(this.search)
-            ref.info.download_url += '?' + search_query
+            // if (this.agentStudentListData && this.agentStudentListData.length) {
+                var ref=this;
+                var jq=this.jq();
+                var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+                var institute_id = ref.store_auth_user.institute_id;
+                ref.info.download_url = ref.url('download/confirmed_student_list/'+hash_ids.encode(this.list_id, institute_id));
+                this.search.auth_id = ref.store_auth_user.id
+                var search_query = jq.param(this.search)
+                ref.info.download_url += '?' + search_query
+            // }
         },
         fetch_student_uni_commission: async function(edit_data){
 

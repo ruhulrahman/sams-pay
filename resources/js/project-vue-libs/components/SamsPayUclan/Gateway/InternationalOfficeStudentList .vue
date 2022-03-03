@@ -253,7 +253,7 @@
                         <thead class="thead-light">
                             <tr>
                                 <th class="px-1">#</th>
-                                <th class="text-center px-1">
+                                <th class="text-center px-1" v-if="disabled != true">
                                     <b-form-checkbox
                                         v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.agent_tagged_status != null && item.student_enrollment_status != null)"
                                         id="io_status_all"
@@ -306,7 +306,7 @@
                                             <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
                                         </div>
                                     </td>
-                                    <td class="px-1">
+                                    <td class="px-1" v-if="disabled != true">
                                         <div class="d-flex align-items-center">
                                             <b-form-checkbox
                                                 v-if="item.agent_tagged_status != null && item.student_enrollment_status != null"
@@ -769,6 +769,7 @@ export default{
                 agent_tagged_status: null,
                 student_enrollment_status: null,
                 io_status: null,
+                status: '',
             },
             bodyContentCustomToolbar: [
                 ["bold", "italic", "underline", "link"],
@@ -850,7 +851,9 @@ export default{
             this.search.agent_tagged_status = null
             this.search.student_enrollment_status = null
             this.search.io_status = null
+            this.search.status = ''
             this.searchData()
+            // this.getStatusWiseListData()
         },
         checkNotInTerritory: function(item){
             if(item.recruitment_market_type) {
