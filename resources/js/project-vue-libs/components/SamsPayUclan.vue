@@ -402,6 +402,11 @@ export default {
 .bg-light-purple {
     background-color: #eceaff;
 }
+.avatar.bg-light-blue {
+    background-color: rgba(0, 4, 255, 0.103);
+    color: #002fff !important;
+}
+
 .border-radius-5 {
   border-radius: 5px;
 }
@@ -425,10 +430,6 @@ export default {
 }
 .border-radius-100 {
   border-radius: 100px;
-}
-.avatar.bg-light-blue {
-    background-color: rgba(0, 4, 255, 0.103);
-    color: #002fff !important;
 }
 .font-size-10{
   font-size: 10px !important;

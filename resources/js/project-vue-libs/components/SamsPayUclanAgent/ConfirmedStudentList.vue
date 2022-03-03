@@ -53,7 +53,22 @@
                 <div class="row p-2">
                     <div class="col-md-6">
                         <h3>Confirmed Student List</h3>
-                        <span v-tooltip="'Submission List ID'" class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="p-1 border-radius-10 box-shadow-inset">
+                                    <div class="d-flex">
+                                        <div>
+                                            <span v-tooltip="'Submission List ID'" class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span><br/>
+                                            <span v-tooltip="'Confirmed Date'" v-html="dDate(list_info.cl_accepted_at)"></span>
+                                        </div>
+                                        <div>
+                                            <span v-tooltip="'PO Number'" class="badge badge-pill badge-light-blue ml-50" v-html="list_info.po_number"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6 text-right">
 

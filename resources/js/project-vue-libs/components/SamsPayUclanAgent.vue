@@ -384,6 +384,31 @@ export default {
     background-color: rgba(0, 4, 255, 0.103);
     color: #002fff !important;
 }
+
+.border-radius-5 {
+  border-radius: 5px;
+}
+.border-radius-10 {
+  border-radius: 10px;
+}
+.border-radius-20 {
+  border-radius: 20px;
+}
+.border-radius-50 {
+  border-radius: 50px;
+}
+.border-radius-75 {
+  border-radius: 75px;
+}
+.box-shadow {
+  box-shadow: 0px 1px 5px 0px #6a6a6a9c;
+}
+.box-shadow-inset {
+  box-shadow: inset 0 0 5px #dadada, 0 0 5px white;
+}
+.border-radius-100 {
+  border-radius: 100px;
+}
 .font-size-10{
   font-size: 10px !important;
 }
