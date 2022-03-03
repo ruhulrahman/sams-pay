@@ -47,6 +47,15 @@ class HomeController extends Controller{
             $as_list=model('AgentStudentList')::find(10);
             $email=new \App\Mail\University\StudentListConfirmation($as_list);
 
+        }elseif($name=="disputed_notification_email"){
+
+            $intake=model('UniversityIntake')::find(1);
+            $as=model('AgentStudent')::find(22);
+            
+            $email=new \App\Mail\Uclan\DisputeNotificationEmail(
+                $intake, $as
+            );
+
         }
 
         if(empty($email)){
