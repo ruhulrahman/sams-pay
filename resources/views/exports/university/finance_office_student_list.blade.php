@@ -177,8 +177,8 @@
                 
             </td>
             <td>
-                @if(!empty($row['fo_status_data']))
-                    {{ $row['fo_status_data']->name }}
+                @if(!empty($row['finance_office_status_data']))
+                    {{ $row['finance_office_status_data']->name }}
                 @else
                     N/A
                 @endif

@@ -1410,6 +1410,14 @@ class AjaxController extends Controller{
 				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
 			}
 
+			if ($req->status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
 			if ($req->verification_status == 'verified') {
 				$qb->whereNotNull('verified_at');
 			}
@@ -1751,6 +1759,7 @@ class AjaxController extends Controller{
 					$student['dispute_status'] = $row->dispute_status;
 					$student['programme_name']= $row->programme ? $row->programme->name : '';
 					$student['programme_id']=$row->programme_id;
+					$student['batch_checked']=$row->batch_checked;
 					
 					array_push($result, $student);
 				}
@@ -1776,14 +1785,6 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_confirmed_student_list"){
 
-			$list_code_info=model('AgentStudentList')::where(
-				'id', $req->list_id
-			)->first();
-
-			if(empty($list_code_info)){
-				return res_msg('Send list id.', 403);
-			}
-
 	        /*Pagination insilization code*/
 	        $per_page=$default_per_page;
 	        $current_page=1;
@@ -1795,7 +1796,13 @@ class AjaxController extends Controller{
 	        /*End of Pagination insilization code*/
 
 			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
-			$agentStudentList = model('AgentStudentList')::where('fo_status', $fo_status_completed->id)->first();
+			$agentStudentList = model('AgentStudentList')::where([
+				'id' => $req->list_id,
+				'fo_status' => $fo_status_completed->id,
+			])->first();
+			// 
+
+			// return $agentStudentList;
 			
 			$qb = [];
 
@@ -1811,8 +1818,8 @@ class AjaxController extends Controller{
 					'fo_status_remarks',
 					'payment_remarks',
 					)->where([
-					'agent_company_id' => $list_code_info->agent_company_id,
-					'list_id' => $list_code_info->id,
+					'agent_company_id' => $agentStudentList->agent_company_id,
+					'list_id' => $agentStudentList->id,
 					'finance_office_status' => $fo_status_completed->id
 				]);
 
@@ -3177,7 +3184,7 @@ class AjaxController extends Controller{
 			$qb =model('AgentStudent')::where([
 				'agent_company_id' => $list_code_info->agent_company_id,
 				'list_id' => $list_code_info->id,
-				'io_status' => $io_status_completed->id,
+				// 'io_status' => $io_status_completed->id,
 			]);
 
 			if ($req->country_id) {
@@ -3246,8 +3253,25 @@ class AjaxController extends Controller{
 				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
 			}
 
+			if ($req->status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
+			$total_student_count_without_io_status = (clone $qb)->count();
+			$total_student_count_io_status_null = (clone $qb)->whereNull('io_status')->count();
+
+			if ($total_student_count_without_io_status == $total_student_count_io_status_null) {
+				$total_commission = (clone $qb)->sum('commission');
+			} else {
+				$total_commission = (clone $qb)->where('io_status', $io_status_completed->id)->sum('commission');
+			}
+
 			// $agentStudent = $qb->get();
-			$total_commission = (clone $qb)->sum('commission');
+			// $total_commission = (clone $qb)->sum('commission');
 
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
@@ -3271,7 +3295,7 @@ class AjaxController extends Controller{
 			$qb =model('AgentStudent')::where([
 				'agent_company_id' => $list_code_info->agent_company_id,
 				'list_id' => $list_code_info->id,
-				// 'io_status' => $io_status_completed->id
+				'io_status' => $io_status_completed->id
 			]);
 
 			if ($req->country_id) {

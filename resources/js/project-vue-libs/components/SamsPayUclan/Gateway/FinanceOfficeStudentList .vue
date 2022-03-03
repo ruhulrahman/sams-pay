@@ -212,6 +212,15 @@
                         <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                     </div>
                     <div class="col-md-6 text-right">
+                        <b-dropdown v-if="agentStudentListData && agentStudentListData.find(data => data.batch_checked == true)" size="sm" id="dropdown_button" variant="outline-primary" class="mb-1">
+                            <template #button-content>
+                                <small style="font-size: 14px; font-weight: 700" v-html="'Select IO.STATUS For Selected Students'"></small>
+                            </template>
+                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentfoStatuses" v-on:click="selectedStudentsFoStatusUpdate(dropdown, agentListInfo.id)" :key="dropdown.id">
+                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                            </b-dropdown-item>
+                        </b-dropdown>
+
                         <b-dropdown id="dropdown-dropleft" dropleft size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                             <template #button-content>
                                 <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
@@ -236,25 +245,21 @@
                     </div>
                 </div>
                 <div class="card-datatable table-responsive p-0">
-                    <!-- <table class="finance-ofice-list-table table">
-                        <thead class="thead-light">
-                            <tr>
-                                <th>#</th> 
-                                <th>Student Details</th>
-                                <th>COURSE Details</th>
-                                <th>Fund</th>
-                                <th> Paid/Fees  </th>
-                                <th>Payment</th>  
-                                <th>IO. Status</th>
-                                <th>Actions</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                    </table> -->
                     <table class="user-list-table table"> 
                         <thead class="thead-light">
                             <tr>
                                 <th class="px-1">#</th>
+                                <th class="text-center px-1" v-if="disabled != true">
+                                    <b-form-checkbox
+                                        v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.payment_status != null)"
+                                        id="io_status_all"
+                                        class="ml-25"
+                                        v-model="batch_all"
+                                        @change="studentItemPushForFOStatusAll()"
+                                        >
+                                        All
+                                    </b-form-checkbox>
+                                </th>
                                 <th class="px-1"  width="30%">
                                     Student Details
                                     <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
@@ -281,6 +286,18 @@
                                 <td class="px-1">
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
                                     <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
+                                </td>
+                                <td class="px-1" v-if="disabled != true">
+                                    <div class="d-flex align-items-center">
+                                        <b-form-checkbox
+                                            v-if="item.payment_status != null"
+                                            :id="'io_status'+index"
+                                            class="ml-25"
+                                            v-model="item.batch_checked"
+                                            @change="studentItemPushForFOStatus(item)"
+                                            >
+                                        </b-form-checkbox>
+                                    </div>
                                 </td>
                                 <td class="px-1">
                                     <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
@@ -383,7 +400,7 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-1 text-right">
+                                <td class="px-1 text-right">                                    
                                     <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                                         <template #button-content>
                                             <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
@@ -560,7 +577,7 @@
 
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem, BFormCheckbox } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
 import SidebarForm from '../../SidebarForm';
 import moment from 'moment';
@@ -584,6 +601,7 @@ export default{
         BPagination,
         BDropdown,
         BDropdownItem,
+        BFormCheckbox,
         SidebarForm,
         flatPickr,
         Treeselect,
@@ -675,10 +693,48 @@ export default{
                 finance_office_status: null,
                 po_number: '',
             },
-            
+            batch_checked: false,
+            batch_all: false,
         };
     },
     methods:{
+        studentItemPushForFOStatus: async function (item) {
+            console.log('item', item)
+            var ref=this;
+            var jq=ref.jq();
+            item.batch_checked != item.batch_checked
+            try {
+                const params = { id: item.id }
+                await jq.post(ref.url('api/v1/uclan/ajax/update_student_batch_check_value'), params);
+                // this.getInternationListData()
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        studentItemPushForFOStatusAll: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                this.batch_all != this.batch_all
+                const params = { list_id: this.agentListInfo.id, batch_all: this.batch_all }
+                await jq.post(ref.url('api/v1/uclan/ajax/update_all_student_batch_check_value_for_finance_office'), params);
+                if (this.agentStudentListData && this.agentStudentListData.length) {
+                    if (this.batch_all) {
+                        this.agentStudentListData.map(itemData => {
+                            itemData.batch_checked = true
+                            return Object.assign({}, itemData)
+                        });
+                    } else {
+                        this.agentStudentListData.map(itemData => {
+                            itemData.batch_checked = false
+                            return Object.assign({}, itemData)
+                        });
+                    }
+                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         gotoAgentProfilePage: function (item) {
             if(this.permission_check('agent_profile')) {
                 // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
@@ -1083,6 +1139,7 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
                 if (res.data) {
                     this.agentStudentListData = res.data.map(item => {
+                        item.batch_checked = item.batch_checked == 1 ? true : false
                         item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                         return Object.assign({}, item)
                     });
@@ -1411,6 +1468,121 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        selectedStudentsFoStatusUpdate: async function(dropdown, list_id){
+            if (dropdown.code == 'student_fo_status_completed') {
+                var ref=this;
+                var jq=ref.jq();
+                try {
+                    const params = { list_id: list_id, code: dropdown.code }
+                    const res = await jq.post(ref.url('api/v1/uclan/ajax/check_students_payment_status_approved'), params);
+                    if (res.data.data) {
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-danger',
+                            },
+                            buttonsStyling: false
+                            })
+
+                            swalWithBootstrapButtons.fire({
+                            title: 'Failed',
+                            text: res.msg,
+                            icon: 'warning',
+                            showCancelButton: false,
+                            confirmButtonText: 'Close',
+                            reverseButtons: true
+                            })
+                        return;
+                    } else {
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-success',
+                                cancelButton: 'btn btn-danger ml-2'
+                            },
+                            buttonsStyling: false
+                        })
+
+                        let level = 'Put Remarks';
+                        let placeholder = 'This is an optional field';
+                        let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+                        swalWithBootstrapButtons.fire({
+                            title: 'IO Status Update!',
+                            html: html_input,
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonText: 'Yes',
+                            cancelButtonText: 'No',
+                            preConfirm: () => {
+                                return [
+                                // document.getElementById('enrollment_date').value,
+                                document.getElementById('swal_input').value
+                                ]
+                            }
+                            // reverseButtons: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                
+                                this.selectedStudentFoStatusUpdateConfirm(list_id, dropdown, result.value[0])
+
+                            }
+                        })
+                    }
+                    
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            } else {
+
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger ml-2'
+                    },
+                    buttonsStyling: false
+                })
+
+                let level = 'Put Remarks';
+                let placeholder = 'This is an optional field';
+                let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+                swalWithBootstrapButtons.fire({
+                    title: 'IO Status Update!',
+                    html: html_input,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    preConfirm: () => {
+                        return [
+                        // document.getElementById('enrollment_date').value,
+                        document.getElementById('swal_input').value
+                        ]
+                    }
+                    // reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+        
+                        this.selectedStudentFoStatusUpdateConfirm(list_id, dropdown, result.value[0])
+
+                    }
+                })
+
+            }
+        },
+        selectedStudentFoStatusUpdateConfirm: async function(list_id, dropdown, swal_input){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({list_id: list_id}, { swal_input: swal_input, fo_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_selected_student_fo_status'), params);
+                this.getFinanceOfficeListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         paymentStatusUpdate: function(item, dropdown){
             if(!this.permission_check('fo_status_update')) {
                 return;
@@ -1620,7 +1792,7 @@ export default{
                 console.log(err);
             }
 
-        }
+        },
     },
     computed: {
         store_auth_user:function(){
