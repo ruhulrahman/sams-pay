@@ -164,7 +164,7 @@
                   
       <div
          style="font-family:Helvetica,Arial,sans-serif;;font-size:18px;font-weight:bold;line-height:1;text-align:center;color:#333E49;"
-      >Student List Request Communication Reply</div>
+      >You Received A New Message</div>
     
                 </td>
               </tr>

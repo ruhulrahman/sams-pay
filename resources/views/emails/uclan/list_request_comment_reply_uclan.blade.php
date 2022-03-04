@@ -164,7 +164,7 @@
                   
       <div
          style="font-family:Helvetica,Arial,sans-serif;;font-size:18px;font-weight:bold;line-height:1;text-align:center;color:#333E49;"
-      >Student List Request Communication Reply</div>
+      >You Received A New Message</div>
     
                 </td>
               </tr>
@@ -221,6 +221,7 @@
           <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
 
             List request reply from <b>{{ $uni->name }}</b> <br/><br/>
+            {{-- You Received A New Message <br/><br/> --}}
 
               <strong style="padding-left:1em;">{{ $comm->comment }}</strong>
           
