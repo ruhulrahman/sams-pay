@@ -56,6 +56,26 @@ class HomeController extends Controller{
                 $intake, $as
             );
 
+        }elseif($name=="as_list_request_communication_email"){
+
+            $comm=model('StudentListRequest')::first();
+            $uni=model('University')::first();
+            $agent_company=model('AgentCompany')::first();
+            
+            $email=new \App\Mail\Uclan\AsListCommunicationEmail(
+                $comm, $uni, $agent_company, '#'
+            );
+
+        }elseif($name=="as_list_request_communication_reply_email"){
+
+            $comm=model('StudentListRequestComment')::first();
+            $uni=model('University')::first();
+            $agent_company=model('AgentCompany')::first();
+            
+            $email=new \App\Mail\Uclan\AsListCommunicationReplyEmail(
+                $comm, $uni, $agent_company, '#'
+            );
+
         }
 
         if(empty($email)){
