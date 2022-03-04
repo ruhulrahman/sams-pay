@@ -593,7 +593,7 @@ export default{
 
             try {
                 const params = Object.assign({}, item, { group_students: group_students, swal_input: swal_input })
-                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_agent_tagged_from_dispute_list'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/agent_student_agent_tagged_from_dispute_list'), params);
                 this.getListData();
                 swal("Dispute Status Updated", res.msg, "success")
 
