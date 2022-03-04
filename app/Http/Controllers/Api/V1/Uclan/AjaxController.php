@@ -1872,6 +1872,17 @@ class AjaxController extends Controller{
 				'list' => $list
 			]);
 
+		} else if($name=="get_uni_active_faculty_list"){
+
+			$list=model('UniFaculty')::where([
+				'uni_id'=>$auth_uni->id,
+			])->orderBy('id', 'DESC')
+			->get();
+
+			return res_msg('Faculty data list', 200, [
+				'list' => $list
+			]);
+
 		}elseif($name=="uni_courses_init_data"){
 
 			$faculties=model('UniFaculty')::where([
