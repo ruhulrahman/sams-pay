@@ -3346,7 +3346,10 @@ class AjaxController extends Controller{
 
 			$agentCompany = model('AgentCompany')::find($as_list->agent_company_id);
 
-			// $agent_users_ids = $agent_users_ids->merge()
+			$agent_users_ids->push($agentCompany->account_manager_id);
+			$agent_users_ids->push($as_list_req->creator_id);
+
+			// info($agent_users_ids);
 
 			// $users = model('User')::whereIn('id', [$agent_users_ids, $agentCompany->account_manager_id, $as_list_req->creator_id])->get();
 			$users = model('User')::whereIn('id', $agent_users_ids)->get();
@@ -3657,7 +3660,10 @@ class AjaxController extends Controller{
 
 			$agentCompany = model('AgentCompany')::find($agentStudentList->agent_company_id);
 
-			$users = model('User')::whereIn('id', [$agent_users_ids, $agentCompany->account_manager_id, $as_list_req->creator_id])->get();
+			$agent_users_ids->push($agentCompany->account_manager_id);
+			$agent_users_ids->push($as_list_req->creator_id);
+
+			$users = model('User')::whereIn('id', $agent_users_ids)->get();
 
 			$mail_view=new \App\Mail\Uclan\AsListCommunicationReplyEmail($comment, $auth_uni, $agentCompany, $url);
 
