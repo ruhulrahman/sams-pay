@@ -604,7 +604,7 @@ export default {
     reload_to_all_lists: function(){
 
       Swal.fire({
-        title: 'Porcessing...',
+        title: 'Processing...',
         text: 'This process will take time. Meanwhile you can leave this page or visit other page.',
         showCancelButton: false,
         confirmButtonText: 'Ok',
