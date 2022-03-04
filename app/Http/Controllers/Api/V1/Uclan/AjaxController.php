@@ -3286,11 +3286,15 @@ class AjaxController extends Controller{
 				list_request_id={$as_list_req->id}&
 				list_id={$agent_student->list_id}&
 				action=communication_request";
+				
+				// $subject= "New Message Received for Student ID {$agent_student->uni_ref_no}";
 
 				$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
 			} else {
 				$query = "list_request_id={$as_list_req->id}&list_id={$req->list_id}&action=communication_request";
 				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+				
+				// $subject= "New Message Received for List ID {$agent_student->uni_ref_no}";
 			}
 
 

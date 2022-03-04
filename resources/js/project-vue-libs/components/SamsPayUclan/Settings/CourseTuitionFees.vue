@@ -432,8 +432,10 @@ export default{
                     return {
                         id: item.id,
                         label: item.name,
+                        faculty_id: item.faculty_id,
                     }
                 });
+                console.log('this.facultyList', this.facultyList)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
