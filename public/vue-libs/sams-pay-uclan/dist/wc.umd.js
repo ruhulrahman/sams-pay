@@ -87338,12 +87338,12 @@ var vue_select_default = /*#__PURE__*/__webpack_require__.n(vue_select);
 // EXTERNAL MODULE: ./node_modules/vue-select/dist/vue-select.css
 var dist_vue_select = __webpack_require__("6dfc");
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan.vue?vue&type=template&id=6d68156c&
-var SamsPayUclanvue_type_template_id_6d68156c_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"sams-pay-uclan"},[_c('router-view')],1)}
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan.vue?vue&type=template&id=262629e4&
+var SamsPayUclanvue_type_template_id_262629e4_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"sams-pay-uclan"},[_c('router-view')],1)}
 var staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUclan.vue?vue&type=template&id=6d68156c&
+// CONCATENATED MODULE: ./components/SamsPayUclan.vue?vue&type=template&id=262629e4&
 
 // CONCATENATED MODULE: ./node_modules/vue-router/dist/vue-router.esm.js
 /*!
@@ -154025,7 +154025,7 @@ var SamsPayUclanvue_type_style_index_0_lang_css_ = __webpack_require__("0866");
 
 var SamsPayUclan_component = normalizeComponent(
   components_SamsPayUclanvue_type_script_lang_js_,
-  SamsPayUclanvue_type_template_id_6d68156c_render,
+  SamsPayUclanvue_type_template_id_262629e4_render,
   staticRenderFns,
   false,
   null,

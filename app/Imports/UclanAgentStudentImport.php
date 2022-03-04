@@ -62,8 +62,16 @@ class UclanAgentStudentImport implements ToModel, SkipsEmptyRows, SkipsOnError, 
             }else $dob=NULL;
         }
 
+        if(isset($row['student_id'])){
+            $uni_ref_no=$row['student_id'];
+        }elseif(isset($row['uni_ref_no'])){
+            $uni_ref_no=$row['uni_ref_no'];
+        }else{
+            $uni_ref_no=NULL;
+        }
+
         $insertArray = [
-            'uni_ref_no' => $row['student_id'],
+            'uni_ref_no'=>$uni_ref_no,
             'first_name' => $row['first_name'],
             'last_name' => $row['last_name'],
             'dob' => $dob,
