@@ -366,10 +366,10 @@ class ProcessUclanCommission{
 
     if($this->uni_course){
 
-      $course_type_regular=get_status('uni_course_type_regular');
+     /*  $course_type_regular=get_status('uni_course_type_regular');
       if($this->uni_course->course_type_id != $course_type_regular->id){
         $this->setReturnResult(0.00);
-      }
+      } */
 
     }
 
