@@ -4652,6 +4652,113 @@ class AjaxController extends Controller{
 
 			return res_msg('PO number has been saved Successfully!');
 
+		} else if($name == "agent_student_agent_tagged_from_dispute_list"){
+
+			$agent_tagged_dr_status = get_status('student_io_status_tagged_dr');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+			$io_status_declined = get_status('student_io_status_declined');
+
+			foreach($req->group_students as $item) {
+				$notTaggedStudent = model('AgentStudent')::with('agent_company')->where('id', $item['id'])
+									->where('id', '!=', $req->id)
+									->update([
+										'agent_tagged_status' => $agent_not_tagged_status->id,
+										'io_status' => $io_status_declined->id
+									]);
+				
+				if ($item['id'] != $req->id) {
+					$rejctedAgentStudent = model('AgentStudent')::with('list_info', 'intake')->find($item['id']);
+
+					$subject = "To resolve dispute this student rejected from intake {$rejctedAgentStudent->intake->name} and list code {$rejctedAgentStudent->list_info->list_code}";
+					
+					act_log([
+						'code'=>'agent_student_status_update',
+						'model'=>$rejctedAgentStudent,
+						'action'=>'Dispute',
+						'subject'=> $subject,
+						'user'=>$auth_user,
+					]);
+				}
+			}
+
+			$agentStudent = model('AgentStudent')::with('agent_company')->find($req->id);
+			$agentStudent->duplicate_exists = 0;
+			$agentStudent->agent_tagged_status = $agent_tagged_dr_status->id;
+			$agentStudent->update();
+
+			model('AsDuplicateEntry')::where([
+				'uni_ref_no' => $agentStudent->uni_ref_no,
+				'intake_id' => $agentStudent->intake_id,
+				// 'duplicate_as_id' => $req->id,
+			])
+			->update([
+				'resolved_as_id' => $req->id,
+				'resolved_by_id' => $auth_user->id,
+				'dispute_resolved_at' => now(),
+				'updated_at' => now()
+			]);
+
+			act_log([
+				'code'=>'agent_student_status_update',
+				'model'=>$agentStudent,
+				'action'=>'Dispute',
+				'subject'=> 'Agent student tagged from dispute list',
+				'user'=>$auth_user,
+			]);
+
+			foreach($req->group_students as $item) {
+				model('StatusRemarks')::updateOrCreate([
+					'agent_student_id' => $item['id'],
+					'remarks_type' => 'agent',
+					'stages' => 'IO',
+				],[
+					'agent_student_list_id' => $req->list_id,
+					'status_id' => $agent_tagged_dr_status->id,
+					'remarks' => $req->swal_input,
+					'added_by' => $auth_user->id,
+					'added_at' => $carbon->now(),
+				]);
+			}
+
+
+			$agent_users_model =model('User')::where([
+				'active'=>1,
+				// 'institute_id'=>cn($as_list, 'agent_company_id', NULL),
+				'user_type'=>'agent'
+			])->whereIn('institute_id', [$agentStudent->agent_company->id, $notTaggedStudent->agent_company->id]);
+
+			$agent_users_ids = $agent_users_model->pluck('id');
+
+			$users = model('User')::whereIn('id', [$agent_users_ids, $agentStudent->agent_company->account_manager_id, $notTaggedStudent->agent_company->account_manager_id])->get();
+
+			$mail_view=new \App\Mail\Uclan\DisputeResolveEmail($auth_uni, $agentStudent, $notTaggedStudent);
+
+			// $mail_from='newsletter@samsglobal.co.uk';
+			$subject= "Dispute Resolve of student ID {$agentStudent->uni_ref_no}";
+
+			$html_body=$mail_view->with([
+				'time'=>now()->toDateTimeString()
+			])->render();
+
+			foreach($users as $user) {
+
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$user->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+			}
+
+			return res_msg('Student Tagged Successfully!');
+
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
 

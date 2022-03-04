@@ -7597,7 +7597,7 @@ class AjaxController extends Controller{
 			$io_status_declined = get_status('student_io_status_declined');
 
 			foreach($req->group_students as $item) {
-				model('AgentStudent')::where('id', $item['id'])
+				$student_not_tagged = model('AgentStudent')::where('id', $item['id'])
 									->where('id', '!=', $req->id)
 									->update([
 										'agent_tagged_status' => $agent_not_tagged_status->id,
@@ -7657,18 +7657,6 @@ class AjaxController extends Controller{
 					'added_at' => $carbon->now(),
 				]);
 			}
-
-			// model('StatusRemarks')::updateOrCreate([
-			// 	'agent_student_id' => $req->id,
-			// 	'remarks_type' => 'dispute_remarks',
-			// 	'stages' => 'IO',
-			// ],[
-			// 	'agent_student_list_id' => $req->list_id,
-			// 	'status_id' => $agent_tagged_dr_status->id,
-			// 	'remarks' => $req->swal_input,
-			// 	'added_by' => $auth_user->id,
-			// 	'added_at' => $carbon->now(),
-			// ]);
 
 			return res_msg('Student Tagged Successfully!');
 
