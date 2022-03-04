@@ -169,7 +169,7 @@
                   
       <div
          style="font-family:Helvetica,Arial,sans-serif;;font-size:20px;font-weight:bold;line-height:1;text-align:center;color:#333E49;"
-      >Dispute Related Notifications</div>
+      >Dispute Alert ({{ $uni_ref_no }})</div>
     
                 </td>
               </tr>
@@ -221,7 +221,7 @@
          style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#555555;"
       ><p style="line-height: 25px; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Dear <strong>{{ $acc_mgr->name }}</strong>,</p>
           
-          <p style="line-height: 25px; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">We have identified the following commission claim dispute (see below). It appears that there are {{ $disputed_students->pluck('agent_company_id')->unique()->count() }} agents claiming against this student. Please contact
+          <p style="line-height: 25px; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">We have identified the following commission claim dispute (see below). It appears that there are <strong>{{ $disputed_students->pluck('agent_company_id')->unique()->count() }} agents </strong> claiming against this student. Please contact
           @foreach($acc_mgrs as $index=>$am)
             @if($loop->last && $am->id != $acc_mgr->id)
             <strong>{{ $am->name }}</strong>
@@ -235,6 +235,18 @@
     
                 </td>
               </tr>
+
+              <tr>
+                <td
+                   align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;"
+      ><p style="line-height: 25px; margin: 0px;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Dispute list for <strong>{{ $intake->name }}</strong> intake</p></div>
+    
+                </td>
+              </tr>
             
               <tr>
                 <td
@@ -244,30 +256,28 @@
       <table
          cellpadding="0" cellspacing="0" width="100%" border="0" style="color:#000000;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:none;"
       >
-        <tr style="border-bottom:2px solid #ecedee;text-align:left;padding:15px 0;">
-            <th style="padding: 0 15px 0 0;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Student Id</th>
-            <th style="padding: 0 15px;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Agent</th>
-            <th style="padding: 0 0 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Account Mgr</th>
-            <th style="padding: 0 0 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Intake</th>
-            <th style="padding: 0 0 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Course Name</th>
+        <tr style="border-bottom:2px solid #ecedee;border-top:2px solid #ecedee;text-align:left;padding:15px 0;">
+            <th style="padding: 0 15px 0 0;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Student ID</th>
+            <th style="padding: 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Student</th>
+            <th style="padding: 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Agent</th>
+            <th style="padding: 0 0 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">AM</th>
           </tr>
 
           @foreach($disputed_students as $index=>$ds)          
           <tr style="border-bottom:2px solid #ecedee;text-align:left;padding:15px 0;">
             @if($index===0)
-            <td rowspan="{{ $disputed_students->count() }}" style="padding: 0 15px 0 0;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; border-right:2px solid #ecedee;">{{ $uni_ref_no }}</td>
+            <td rowspan="{{ $disputed_students->count() }}" style="padding: 0 15px 0 0;font-size: 12px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; border-right:2px solid #ecedee;">{{ $uni_ref_no }}</td>
             @endif
-            <td style="padding: 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">
-              {{ $ds->agent_company->name }}<br>
+            <td style="padding: 0 0 0 15px;font-size: 12px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">
+              {{ $ds->first_name }} {{ $ds->last_name }}
+            </td>
+            <td style="padding: 0 15px;font-size: 12px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">
+              {{ $ds->agent_company->name }}
               <strong>{{ $ds->agent_company->agent_code }}</strong>
             </td>
-            <td style="padding: 0 0 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">
+            <td style="padding: 0 0 0 15px;font-size: 12px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">
               {{ cn($ds, 'agent_company.assigned_account_manager.name', 'N/A') }}
             </td>
-            <td style="padding: 0 0 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">
-              {{ cn($ds, 'intake.name', 'N/A') }}
-            </td>
-            <td style="padding: 0 0 0 15px;font-size: 14px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">{{ cn($ds, 'programme.name', 'N/A') }}</td>
           </tr>
           @endforeach
           

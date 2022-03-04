@@ -4266,7 +4266,7 @@ class AjaxController extends Controller{
 
 							$mail=new \App\Helpers\SendMailViaDbConfig(
 								$auth_uni, 
-								'Dispute Related Notifications'
+								"Dispute Alert {$agent_student->uni_ref_no}"
 							);
 
 							$mail->setBody(
@@ -4296,7 +4296,7 @@ class AjaxController extends Controller{
 
 						$mail=new \App\Helpers\SendMailViaDbConfig(
 							$auth_uni, 
-							'Dispute Related Notifications'
+							"Dispute Alert {$student_info->uni_ref_no}"
 						);
 	
 						$mail->setBody(
