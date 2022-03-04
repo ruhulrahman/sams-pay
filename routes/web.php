@@ -19,7 +19,7 @@ Auth::routes();
 //Route::get('/agent', 'Agent\AgentController@index')->name('agent');
 
 Route::get(
-    '/', 'University\HomeController@uni_uclan@index'
+    '/', 'University\HomeController@uni_uclan'
 )->name('home');
 
 Route::get(
