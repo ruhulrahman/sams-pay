@@ -15,6 +15,17 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
+//Route::get('/', 'HomeController@index')->name('home');
+//Route::get('/agent', 'Agent\AgentController@index')->name('agent');
+
+Route::get(
+    '/', 'University\HomeController@uni_uclan'
+)->name('home');
+
+Route::get(
+    '/agent', 'Agent\AgentController@uclan_agent'
+)->name('agent');
+
 Route::group([
     'namespace'=>'University'
 ], function(){
@@ -22,12 +33,7 @@ Route::group([
     Route::get('/uclan', 'HomeController@uni_uclan');
 });
 
-
-Route::get('/', 'HomeController@index')->name('home');
-
-
 Route::get('/uni/agent', 'Agent\AgentController@index');
-Route::get('/agent', 'Agent\AgentController@index')->name('agent');
 
 Route::get(
     '/uclan/agent', 'Agent\AgentController@uclan_agent'
