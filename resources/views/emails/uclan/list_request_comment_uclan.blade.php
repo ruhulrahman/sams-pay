@@ -223,53 +223,54 @@
             List request from <b>{{ $uni->name }}</b> <br/><br/>
             {{-- You Received A New Message <br/><br/> --}}
 
-              <strong style="padding-left:1em;">{{ $comm->message }}</strong>
+              <strong style="padding-left:2em;">{{ $comm->message }}</strong>
           
           </p>
           </div>
-
-            <div style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;max-width:600px;">
-
-              <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;background-color:#FFFFFF;width:100%;">
-                  <tbody>
-                    <tr>
-                        <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
-                          <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
-
-                          <div class="mj-column-px-600 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-
-                              <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                                <tbody>
-
-                                    <tr>
-                                      <td align="center" vertical-align="middle" style="font-size:0px;padding:10px 25px;padding-bottom:10px;word-break:break-word;">
-
-                                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
-                                            <tr>
-                                                <td align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
-                                                  <a href="{{ $url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank">
-                                                      Open Communication
-                                                  </a>
-                                                </td>
-                                            </tr>
-                                          </table>
-
-                                      </td>
-                                    </tr>
-
-                                </tbody>
-                              </table>
-
-                          </div>
-
-                          <!--[if mso | IE]></td></tr></table><![endif]-->
-                        </td>
-                    </tr>
-                  </tbody>
-              </table>
-
-            </div>
     
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;max-width:600px;">
+
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;background-color:#FFFFFF;width:100%;">
+                        <tbody>
+                          <tr>
+                              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+
+                                <div class="mj-column-px-600 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+
+                                    <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+                                      <tbody>
+
+                                          <tr>
+                                            <td align="center" vertical-align="middle" style="font-size:0px;padding:10px 25px;padding-bottom:10px;word-break:break-word;">
+
+                                                <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
+                                                  <tr>
+                                                      <td align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
+                                                        <a href="{{ $url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank">
+                                                            Open Communication
+                                                        </a>
+                                                      </td>
+                                                  </tr>
+                                                </table>
+
+                                            </td>
+                                          </tr>
+
+                                      </tbody>
+                                    </table>
+
+                                </div>
+
+                              </td>
+                          </tr>
+                        </tbody>
+                    </table>
+
+                  </div>
                 </td>
               </tr>
             
