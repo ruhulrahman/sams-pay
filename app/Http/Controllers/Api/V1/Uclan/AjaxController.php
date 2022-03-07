@@ -3282,11 +3282,7 @@ class AjaxController extends Controller{
 
 			if ($req->student_id) {
 				$agent_student = model('AgentStudent')::find($req->student_id);
-				$query = "tab=one&uni_ref_no={$agent_student->uni_ref_no}&
-				id={$req->student_id}&
-				list_request_id={$as_list_req->id}&
-				list_id={$agent_student->list_id}&
-				action=communication_request";
+				$query = "tab=one&uni_ref_no={$agent_student->uni_ref_no}&id={$req->student_id}&list_request_id={$as_list_req->id}&list_id={$agent_student->list_id}&action=communication_request";
 				
 				$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
 				$subject= "New Message Received for Student ID - {$as_list_req->student_id}";
@@ -3608,11 +3604,7 @@ class AjaxController extends Controller{
 
 			if ($as_list_req->student_id) {
 				$agent_student = model('AgentStudent')::find($as_list_req->student_id);
-				$query = "tab=one&uni_ref_no={$agent_student->uni_ref_no}&
-				id={$as_list_req->student_id}&
-				list_request_id={$as_list_req->id}&
-				list_id={$agent_student->list_id}&
-				action=communication_request";
+				$query = "tab=one&uni_ref_no={$agent_student->uni_ref_no}&id={$as_list_req->student_id}&list_request_id={$as_list_req->id}&list_id={$agent_student->list_id}&action=communication_request";
 
 				$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
 				$subject= "New Message Received for Student ID - {$as_list_req->student_id}";
