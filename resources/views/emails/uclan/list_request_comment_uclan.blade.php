@@ -226,6 +226,7 @@
               <strong style="padding-left:1em;">{{ $comm->message }}</strong>
           
           </p>
+          </div>
 
             <div style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;max-width:600px;">
 
@@ -268,7 +269,6 @@
               </table>
 
             </div>
-          </div>
     
                 </td>
               </tr>
