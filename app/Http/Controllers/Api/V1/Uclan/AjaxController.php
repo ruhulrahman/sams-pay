@@ -3278,6 +3278,7 @@ class AjaxController extends Controller{
 
 			$query = "";
 			$url = "";
+			$subject = "";
 
 			if ($req->student_id) {
 				$agent_student = model('AgentStudent')::find($req->student_id);
@@ -3287,14 +3288,13 @@ class AjaxController extends Controller{
 				list_id={$agent_student->list_id}&
 				action=communication_request";
 				
-				// $subject= "New Message Received for Student ID {$agent_student->uni_ref_no}";
-
 				$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
+				$subject= "New Message Received for Student ID - {$as_list_req->student_id}";
 			} else {
 				$query = "list_request_id={$as_list_req->id}&list_id={$req->list_id}&action=communication_request";
 				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
 				
-				// $subject= "New Message Received for List ID {$agent_student->uni_ref_no}";
+				$subject= "New Message Received for List ID - {$as_list->list_code}";
 			}
 
 
@@ -3357,7 +3357,7 @@ class AjaxController extends Controller{
 			$mail_view=new \App\Mail\Uclan\AsListCommunicationEmail($as_list_req, $auth_uni, $agentCompany, $url);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject= "Student List request from {$auth_uni->name} ";
+			// $subject= "Student List request from {$auth_uni->name} ";
 
 			$html_body=$mail_view->with([
 				'time'=>now()->toDateTimeString()
@@ -3604,6 +3604,7 @@ class AjaxController extends Controller{
 
 			$query = "";
 			$url = "";
+			$subject = "";
 
 			if ($as_list_req->student_id) {
 				$agent_student = model('AgentStudent')::find($as_list_req->student_id);
@@ -3614,9 +3615,11 @@ class AjaxController extends Controller{
 				action=communication_request";
 
 				$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/query?".$query;
+				$subject= "New Message Received for Student ID - {$as_list_req->student_id}";
 			} else {
 				$query = "list_request_id={$as_list_req->id}&list_id={$req->list_id}&action=communication_request";
 				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+				$subject= "New Message Received for List ID - {$as_list->list_code}";
 			}
 
 			// $url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
@@ -3668,7 +3671,7 @@ class AjaxController extends Controller{
 			$mail_view=new \App\Mail\Uclan\AsListCommunicationReplyEmail($comment, $auth_uni, $agentCompany, $url);
 
 			$mail_from='newsletter@samsglobal.co.uk';
-			$subject= "Student List request reply from {$auth_uni->name} ";
+			// $subject= "Student List request reply from {$auth_uni->name} ";
 
 			$html_body=$mail_view->with([
 				'time'=>now()->toDateTimeString()
