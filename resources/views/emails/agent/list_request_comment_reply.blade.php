@@ -214,10 +214,7 @@
                   
       <div
          style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:center;color:#555555;"
-      ><p
-             style="
-                    line-height: 25px;text-align: left;
-                    margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Dear User</p>
+      >
           <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
 
             List request reply from agent <b>{{ $agent_company->name }}</b> <br/><br/>
