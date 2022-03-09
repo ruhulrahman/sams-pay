@@ -216,7 +216,7 @@ import Treeselect from '@riophae/vue-treeselect';
 export default {
   name: "BulkVerficationList",
   metaInfo: {
-      titleTemplate: '%s | Bulk Verfication List'
+      titleTemplate: 'UCLan | Bulk Verfication List'
   },
   components: {
     MainLayout,

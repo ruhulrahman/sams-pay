@@ -199,7 +199,7 @@ import Swal from 'sweetalert2'
 export default{
     name: 'CourseTuitionFees',
     metaInfo: {
-        titleTemplate: '%s | Course'
+        titleTemplate: 'UCLan | Course'
     },
     components:{
         MainLayout,

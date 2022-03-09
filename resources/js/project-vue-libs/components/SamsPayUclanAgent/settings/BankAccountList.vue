@@ -194,7 +194,7 @@ import Swal from 'sweetalert2'
 export default{
     name: 'BankAccountList',
     metaInfo: {
-        titleTemplate: '%s | Bank Account'
+        titleTemplate: 'UCLan | Bank Account'
     },
     components:{
         MainLayout,

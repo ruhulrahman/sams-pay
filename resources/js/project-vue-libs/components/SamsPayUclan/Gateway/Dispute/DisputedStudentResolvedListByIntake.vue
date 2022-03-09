@@ -294,7 +294,7 @@ import ActivityLog from '../../Partials/ActivityLog.vue';
 export default{
     name: 'DisputedAllStudentListByIntake',
     metaInfo: {
-        titleTemplate: '%s | Disputed All Student List By Intake'
+        titleTemplate: 'UCLan | Disputed All Student List By Intake'
     },
     props: ['intakeItem'],
     components:{

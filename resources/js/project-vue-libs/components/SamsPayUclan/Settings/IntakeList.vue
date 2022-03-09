@@ -204,7 +204,7 @@ import swal from 'bootstrap-sweetalert';
 export default{
     name: 'IntakeList',
     metaInfo: {
-        titleTemplate: '%s | Manage Intake'
+        titleTemplate: 'UCLan | Manage Intake'
     },
     components:{
         MainLayout,

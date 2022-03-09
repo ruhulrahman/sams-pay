@@ -71,7 +71,7 @@ import TerritoryWiseReport from './TerritoryWiseReport.vue';
 export default{
     name: 'ReportList',
     metaInfo: {
-        titleTemplate: '%s | Report List'
+        titleTemplate: 'UCLan | Report List'
     },
     components:{
         MainLayout,

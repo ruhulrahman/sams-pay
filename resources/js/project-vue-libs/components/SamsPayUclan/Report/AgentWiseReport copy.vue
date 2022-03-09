@@ -113,7 +113,7 @@ import Hashids from 'hashids';
 export default {
   name: "AgentWiseReport",
   metaInfo: {
-      titleTemplate: '%s | Agent Wise Report'
+      titleTemplate: 'UCLan | Agent Wise Report'
   },
   components: {
     Treeselect

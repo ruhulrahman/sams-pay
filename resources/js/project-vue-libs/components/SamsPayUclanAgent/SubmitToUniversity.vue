@@ -175,7 +175,7 @@ import StudentListRequest from './Partials/StudentListRequest';
 export default {
     name: 'SubmitToUniversity',
     metaInfo: {
-        titleTemplate: '%s | Intake Lists'
+        titleTemplate: 'UCLan | Intake Lists'
     },
     components:{
         MainLayout,

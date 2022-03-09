@@ -98,13 +98,13 @@ export default {
 	name: 'SamsPayAgent',
 	props: ['api_url', 'base_url', 'api_token'/*, 'api_key'*/],
   metaInfo: {
-    title: 'Sams Pay',
+    title: 'Agent Commission Management | University of Central Lancashire',
     htmlAttrs: {
       lang: 'en-US'
     },
     meta: [
       { charset: 'utf-8' },
-      { name: 'description', content: 'Sams pay Uclan Agent is a student submission manage solution.' },
+      { name: 'description', content: 'Agent Commission Management, University of Central Lancashire' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' }
     ]
   },

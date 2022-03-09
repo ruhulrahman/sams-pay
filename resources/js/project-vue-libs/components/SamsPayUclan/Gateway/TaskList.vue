@@ -353,7 +353,7 @@ import moment from 'moment';
 export default{
     name: 'TaskList',
     metaInfo: {
-        titleTemplate: '%s | Task List'
+        titleTemplate: 'UCLan | Task List'
     },
     components:{
         MainLayout, BPagination,

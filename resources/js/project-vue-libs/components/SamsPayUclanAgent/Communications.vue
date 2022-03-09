@@ -523,7 +523,7 @@ import Swal from 'sweetalert2';
 export default{
     name: 'AsListReq',
     metaInfo: {
-        titleTemplate: '%s | Communications'
+        titleTemplate: 'UCLan | Communications'
     },
     components:{
         MainLayout, BPagination, SidebarForm, Treeselect

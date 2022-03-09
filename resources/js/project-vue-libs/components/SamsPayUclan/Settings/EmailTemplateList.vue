@@ -237,7 +237,7 @@ import ActivityLog from '../Partials/ActivityLog.vue';
 export default{
     name: 'EmailTemplateList',
     metaInfo: {
-        titleTemplate: '%s | Email Template List'
+        titleTemplate: 'UCLan | Email Template List'
     },
     components:{
         MainLayout,

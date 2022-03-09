@@ -597,7 +597,7 @@ import Hashids from 'hashids';
 export default{
     name: 'FinanceOfficeStudentList',
     metaInfo: {
-        titleTemplate: '%s | Finance Office'
+        titleTemplate: 'UCLan | Finance Office'
     },
     props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList', 'programmeList'],
     components:{
