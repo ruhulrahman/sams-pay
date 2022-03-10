@@ -16,7 +16,7 @@ class BulkVerificationResultEmail extends Mailable{
 
     use Queueable, SerializesModels;
 
-    public $uni, $intake, $am, $as_verified, $as_unverified;
+    public $uni, $intake, $am, $as_verified, $as_unverified, $redirect_url;
 
     public function __construct(UniversityIntake $intake, User $am){
 
@@ -42,6 +42,14 @@ class BulkVerificationResultEmail extends Mailable{
         $this->as_unverified=(clone $as_qb)->whereNull(
             'verified_at'
         )->count();
+
+        $hash_token=hash_ids($intake->id);
+
+        if(empty($this->uni->samspay_url_for_university)){
+            $this->redirect_url=NULL;
+        }else{
+            $this->redirect_url="{$this->uni->samspay_url_for_university}/#/gateway/intake-wise-agent-list/{$hash_token}";
+        }
         
     }
 

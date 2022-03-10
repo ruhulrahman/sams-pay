@@ -163,7 +163,7 @@
               
   <div
      style="font-family:Helvetica,Arial,sans-serif;;font-size:18px;font-weight:bold;line-height:1;text-align:center;color:#333E49;"
-  >{{ $intake->name }} intake's bulk verification notification</div>
+  >{{ $intake->name }}'s Auto Verification Update</div>
 
             </td>
           </tr>
@@ -216,12 +216,20 @@
   ><p
          style="
                 line-height: 25px;text-align: left;
-                margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Dear {{ $am->name }}</p>
-      <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
+                margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Dear <strong>{{ $am->name }}</strong>,</p>
 
-        Bulk verification result for the intake <strong>{{ $intake->name }}</strong>. Total submitted students <strong>{{ $as_verified+$as_unverified }}</strong>, total verified students <strong>{{ $as_verified }}</strong>, total unverified students <strong>{{ $as_unverified }}</strong>
-      
+      <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
+        We have completed the auto verification process to map enrolled students data along with the data sent by the agents.      
       </p>
+
+      <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
+        Based on the result, for the intake <strong>{{ $intake->name }}</strong> under your region, total students submitted was <strong>{{ $as_verified+$as_unverified }}</strong>, total students verified was <strong>{{ $as_verified }}</strong>, total students unverified was <strong>{{ $as_unverified }}</strong>.      
+      </p>
+
+      <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">
+        Go to the system for a detailed report.   
+      </p>
+
       </div>
 
             </td>
@@ -239,6 +247,70 @@
     </table>
     
   </div>
+
+  @if($redirect_url)
+      <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    
+      
+        <div  style="background:#FFFFFF;background-color:#FFFFFF;margin:0px auto;max-width:600px;">
+        
+          <table
+             align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFFFFF;background-color:#FFFFFF;width:100%;"
+          >
+            <tbody>
+              <tr>
+                <td
+                   style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;"
+                >
+                  <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
+              
+        <div
+           class="mj-column-px-600 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;"
+        >
+          
+        <table
+           border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%"
+        >
+          <tbody>
+            
+                <tr>
+                  <td
+                     align="center" vertical-align="middle" style="font-size:0px;padding:10px 25px;padding-bottom:10px;word-break:break-word;"
+                  >
+                    
+        <table
+           border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;"
+        >
+          <tr>
+            <td
+               align="center" bgcolor="#ffffff" role="presentation" style="border:2px #047EAF solid;border-radius:25px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle"
+            >
+              <a
+                 href="{{ $redirect_url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank"
+              >
+                Get Report
+              </a>
+            </td>
+          </tr>
+        </table>
+      
+                  </td>
+                </tr>
+              
+          </tbody>
+        </table>
+      
+        </div>
+      
+            <!--[if mso | IE]></td></tr></table><![endif]-->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+        </div>
+
+@endif
 
   
   <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->

@@ -672,7 +672,7 @@ export default {
 
 			var {isConfirmed} = await swal_confirm.fire({
 				title: 'Confirmation!',
-				html: `All previous bulk student data for the intake <strong>${intake.intake_name}</strong> will be deleted. To confirm re-upload process press <strong>Yes</strong>`,
+				html: `All previous auto verified data for the intake <strong>${intake.intake_name}</strong> will be deleted. To confirm re-upload process press <strong>Yes</strong>`,
 				icon: 'warning',
 				showCancelButton: true,
 				confirmButtonText: 'Yes'

@@ -76,6 +76,15 @@ class HomeController extends Controller{
                 $comm, $uni, $agent_company, '#'
             );
 
+        }elseif($name=="bulk_verification_result_email"){
+
+            $intake=model('UniversityIntake')::find(2);
+            $am=model('User')::find(63);
+            
+            $email=new \App\Mail\Uclan\BulkVerificationResultEmail(
+                $intake, $am
+            );
+
         }
 
         if(empty($email)){
