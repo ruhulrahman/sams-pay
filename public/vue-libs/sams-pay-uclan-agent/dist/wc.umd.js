@@ -32417,17 +32417,6 @@ module.exports = baseTimes;
 
 /***/ }),
 
-/***/ "51b1":
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_style_index_0_id_d5349458_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("8a9c");
-/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_style_index_0_id_d5349458_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_style_index_0_id_d5349458_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* unused harmony reexport * */
-
-
-/***/ }),
-
 /***/ "523c":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -47483,13 +47472,6 @@ var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_
 
 /***/ }),
 
-/***/ "8a9c":
-/***/ (function(module, exports, __webpack_require__) {
-
-// extracted by mini-css-extract-plugin
-
-/***/ }),
-
 /***/ "8adb":
 /***/ (function(module, exports) {
 
@@ -51913,6 +51895,17 @@ module.exports = assignMergeValue;
 "use strict";
 /* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Communications_vue_vue_type_style_index_0_id_4a5fc367_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("4414");
 /* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Communications_vue_vue_type_style_index_0_id_4a5fc367_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Communications_vue_vue_type_style_index_0_id_4a5fc367_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* unused harmony reexport * */
+
+
+/***/ }),
+
+/***/ "b8ba":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_style_index_0_id_50f4379c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("d271");
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_style_index_0_id_50f4379c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Login_vue_vue_type_style_index_0_id_50f4379c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
 /* unused harmony reexport * */
 
 
@@ -62876,6 +62869,13 @@ module.exports = stackSet;
 
 })));
 
+
+/***/ }),
+
+/***/ "d271":
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
 
 /***/ }),
 
@@ -75071,12 +75071,12 @@ if (inBrowser && window.Vue) {
 // EXTERNAL MODULE: ./node_modules/vuex/dist/vuex.esm.js
 var vuex_esm = __webpack_require__("2f62");
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"44dc195e-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclanAgent/Login.vue?vue&type=template&id=d5349458&scoped=true&
-var Loginvue_type_template_id_d5349458_scoped_true_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"login"},[_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-header row"}),_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"auth-wrapper auth-v2"},[_c('div',{staticClass:"auth-inner row m-0"},[_c('a',{staticClass:"brand-logo",attrs:{"href":"javascript:void(0);"}},[_c('img',{attrs:{"src":_vm.url('static/agent/agent_uni_logo.png'),"width":"300"}})]),_c('div',{staticClass:"d-none d-lg-flex col-lg-8 align-items-center p-5 login_cover_image"},[_c('img',{staticClass:"img-fluid",attrs:{"src":_vm.url('static/agent/login.jpg'),"alt":"Agent Logo"}})]),_c('div',{staticClass:"d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5"},[_c('div',{staticClass:"col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto"},[_c('button',{staticClass:"btn btn-outline-primary toast-basic-toggler mt-2",staticStyle:{"display":"none"}},[_vm._v("Toast")]),_c('h2',{staticClass:"card-title font-weight-bold mb-1"},[_vm._v("Welcome !")]),_c('p',{staticClass:"card-text mb-2"},[_vm._v("Please sign-in to your commission management system")]),_c('div',{staticClass:"auth-login-form mt-2"},[_c('div',{staticClass:"form-group"},[_c('label',{staticClass:"form-label"},[_vm._v("Email")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.login.email),expression:"form.login.email"}],staticClass:"form-control",attrs:{"type":"text","placeholder":"Email Address","aria-describedby":"login-email","autofocus":"","tabindex":"1"},domProps:{"value":(_vm.form.login.email)},on:{"keyup":function($event){if(!$event.type.indexOf('key')&&_vm._k($event.keyCode,"enter",13,$event.key,"Enter")){ return null; }return _vm.login()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.login, "email", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Password")]),_c('router-link',{attrs:{"to":"/forgot-password"}},[_c('small',[_vm._v("Forgot Password?")])])],1),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.login.password),expression:"form.login.password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.login.password)},on:{"keyup":function($event){if(!$event.type.indexOf('key')&&_vm._k($event.keyCode,"enter",13,$event.key,"Enter")){ return null; }return _vm.login()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.login, "password", $event.target.value)}}})])]),_c('button',{staticClass:"btn btn-primary btn-block",attrs:{"type":"button","tabindex":"4"},on:{"click":function($event){return _vm.login()}}},[_vm._v("Sign in")])])])])])])])])]),_vm._m(0)])}
-var Loginvue_type_template_id_d5349458_scoped_true_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"toast toast-basic hide position-fixed",staticStyle:{"top":"1rem","right":"1rem"},attrs:{"role":"alert","aria-live":"assertive","aria-atomic":"true","data-delay":"5000"}},[_c('div',{staticClass:"toast-header"},[_c('i',{staticStyle:{"color":"#28c76f"},attrs:{"data-feather":"check-circle"}}),_c('strong',{staticClass:"mr-auto",staticStyle:{"color":"#28c76f","margin-left":"10px"}},[_vm._v("Thank you for signup")]),_c('small',{staticClass:"text-muted"},[_vm._v("just now")]),_c('button',{staticClass:"ml-1 close",attrs:{"type":"button","data-dismiss":"toast","aria-label":"Close"}},[_c('span',{attrs:{"aria-hidden":"true"}},[_vm._v("×")])])]),_c('div',{staticClass:"toast-body"},[_vm._v("Hello, DU! please wait for confirmation email. Hope you're doing well.. :)")])])}]
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"44dc195e-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclanAgent/Login.vue?vue&type=template&id=50f4379c&scoped=true&
+var Loginvue_type_template_id_50f4379c_scoped_true_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"login"},[_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-header row"}),_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"auth-wrapper auth-v2"},[_c('div',{staticClass:"auth-inner row m-0"},[_c('a',{staticClass:"brand-logo",attrs:{"href":"javascript:void(0);"}},[_c('img',{attrs:{"src":_vm.url('static/agent/agent_uni_logo.png'),"width":"300"}})]),_c('div',{staticClass:"d-none d-lg-flex col-lg-8 align-items-center p-5 login_cover_image"},[_c('img',{staticClass:"img-fluid",attrs:{"src":_vm.url('static/agent/login.jpg'),"alt":"Agent Logo"}})]),_c('div',{staticClass:"d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5"},[_c('div',{staticClass:"col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto"},[_c('button',{staticClass:"btn btn-outline-primary toast-basic-toggler mt-2",staticStyle:{"display":"none"}},[_vm._v("Toast")]),_c('h2',{staticClass:"card-title font-weight-bold mb-1"},[_vm._v("Welcome !")]),_c('p',{staticClass:"card-text mb-2"},[_vm._v("Please Sign-in to UCLan Commission Management System")]),_c('div',{staticClass:"auth-login-form mt-2"},[_c('div',{staticClass:"form-group"},[_c('label',{staticClass:"form-label"},[_vm._v("Email")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.login.email),expression:"form.login.email"}],staticClass:"form-control",attrs:{"type":"text","placeholder":"Email Address","aria-describedby":"login-email","autofocus":"","tabindex":"1"},domProps:{"value":(_vm.form.login.email)},on:{"keyup":function($event){if(!$event.type.indexOf('key')&&_vm._k($event.keyCode,"enter",13,$event.key,"Enter")){ return null; }return _vm.login()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.login, "email", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Password")]),_c('router-link',{attrs:{"to":"/forgot-password"}},[_c('small',[_vm._v("Forgot Password?")])])],1),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.login.password),expression:"form.login.password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.login.password)},on:{"keyup":function($event){if(!$event.type.indexOf('key')&&_vm._k($event.keyCode,"enter",13,$event.key,"Enter")){ return null; }return _vm.login()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.login, "password", $event.target.value)}}})])]),_c('button',{staticClass:"btn btn-primary btn-block",attrs:{"type":"button","tabindex":"4"},on:{"click":function($event){return _vm.login()}}},[_vm._v("Sign in")])])])])])])])])]),_vm._m(0)])}
+var Loginvue_type_template_id_50f4379c_scoped_true_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"toast toast-basic hide position-fixed",staticStyle:{"top":"1rem","right":"1rem"},attrs:{"role":"alert","aria-live":"assertive","aria-atomic":"true","data-delay":"5000"}},[_c('div',{staticClass:"toast-header"},[_c('i',{staticStyle:{"color":"#28c76f"},attrs:{"data-feather":"check-circle"}}),_c('strong',{staticClass:"mr-auto",staticStyle:{"color":"#28c76f","margin-left":"10px"}},[_vm._v("Thank you for signup")]),_c('small',{staticClass:"text-muted"},[_vm._v("just now")]),_c('button',{staticClass:"ml-1 close",attrs:{"type":"button","data-dismiss":"toast","aria-label":"Close"}},[_c('span',{attrs:{"aria-hidden":"true"}},[_vm._v("×")])])]),_c('div',{staticClass:"toast-body"},[_vm._v("Hello, DU! please wait for confirmation email. Hope you're doing well.. :)")])])}]
 
 
-// CONCATENATED MODULE: ./components/SamsPayUclanAgent/Login.vue?vue&type=template&id=d5349458&scoped=true&
+// CONCATENATED MODULE: ./components/SamsPayUclanAgent/Login.vue?vue&type=template&id=50f4379c&scoped=true&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclanAgent/Login.vue?vue&type=script&lang=js&
 //
@@ -75255,8 +75255,8 @@ var Loginvue_type_template_id_d5349458_scoped_true_staticRenderFns = [function (
 
 // CONCATENATED MODULE: ./components/SamsPayUclanAgent/Login.vue?vue&type=script&lang=js&
  /* harmony default export */ var SamsPayUclanAgent_Loginvue_type_script_lang_js_ = (Loginvue_type_script_lang_js_); 
-// EXTERNAL MODULE: ./components/SamsPayUclanAgent/Login.vue?vue&type=style&index=0&id=d5349458&scoped=true&lang=css&
-var Loginvue_type_style_index_0_id_d5349458_scoped_true_lang_css_ = __webpack_require__("51b1");
+// EXTERNAL MODULE: ./components/SamsPayUclanAgent/Login.vue?vue&type=style&index=0&id=50f4379c&scoped=true&lang=css&
+var Loginvue_type_style_index_0_id_50f4379c_scoped_true_lang_css_ = __webpack_require__("b8ba");
 
 // CONCATENATED MODULE: ./node_modules/vue-loader/lib/runtime/componentNormalizer.js
 /* globals __VUE_SSR_CONTEXT__ */
@@ -75369,11 +75369,11 @@ function normalizeComponent (
 
 var component = normalizeComponent(
   SamsPayUclanAgent_Loginvue_type_script_lang_js_,
-  Loginvue_type_template_id_d5349458_scoped_true_render,
-  Loginvue_type_template_id_d5349458_scoped_true_staticRenderFns,
+  Loginvue_type_template_id_50f4379c_scoped_true_render,
+  Loginvue_type_template_id_50f4379c_scoped_true_staticRenderFns,
   false,
   null,
-  "d5349458",
+  "50f4379c",
   null
   
 )
@@ -111612,7 +111612,7 @@ vue_runtime_esm["default"].component('v-select', vue_select_default.a)
 
 //import SamsPayUniversity from '../components/SamsPayUniversity.vue';
 
-//import SamsPayUclan from '../components/SamsPayUclan.vue';
+// import SamsPayUclan from '../components/SamsPayUclan.vue';
 
 
 
@@ -111641,7 +111641,7 @@ vue_runtime_esm["default"].mixin(helper_mixin);
 
 //Vue.customElement('sams-pay-university', SamsPayUniversity, {});
 
-//Vue.customElement('sams-pay-uclan', SamsPayUclan, {});
+// Vue.customElement('sams-pay-uclan', SamsPayUclan, {});
 
 vue_runtime_esm["default"].customElement('sams-pay-uclan-agent', SamsPayUclanAgent, {});
 // CONCATENATED MODULE: ./node_modules/@vue/cli-service/lib/commands/build/entry-lib-no-default.js
