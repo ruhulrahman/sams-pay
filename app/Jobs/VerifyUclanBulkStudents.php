@@ -13,11 +13,17 @@ use Carbon\Carbon;
 
 use App\Models\UniversityIntake;
 use App\Models\User;
+use App\Models\AgentCompany;
 use App\Models\AgentStudent;
+use App\Models\AgentStudentList;
 use App\Models\BulkAgentStudent;
 use App\Models\UniCourseTuitionFee;
 use App\Models\UniCourse;
+
 use App\Helpers\ProcessUclanCommission;
+use App\Helpers\SendMailViaDbConfig;
+
+use App\Mail\Uclan\BulkVerificationResultEmail;
 
 class VerifyUclanBulkStudents implements ShouldQueue{
 
@@ -61,6 +67,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
     public function handle(){
 
       $carbon=new Carbon;
+      $as_not_tagged_status=get_status('agent_tagged_status_not_tagged');
 
       $i=$this->intake;
 
@@ -119,16 +126,28 @@ class VerifyUclanBulkStudents implements ShouldQueue{
             ]);
 
             if(
-              !$as->agent_tagged_status &&
+              /* !$as->agent_tagged_status && */
               ((!$as->dispute_status && !$as->duplicate_exists) ||
               ($as->dispute_status && !$as->duplicate_exists))
             ){
 
-              $as->update([
+              $as->verified_at=$carbon->now();
+
+              /* $as->update([
                 'verified_at'=>$carbon->now(),
                 'agent_tagged_status'=>$this->agent_tagged->id,
                 'student_enrollment_status'=>$this->enroll_status->id
-              ]);
+              ]); */
+
+              if($bas->agent_company_id && $as->agent_company_id==$bas->agent_company_id){
+                $as->agent_tagged_status=$this->agent_tagged->id;
+                $as->student_enrollment_status=$this->enroll_status->id;
+              }else{
+                $as->agent_tagged_status=$as_not_tagged_status->id;
+                $as->student_enrollment_status=$this->enroll_status->id;
+              }
+
+              $as->update();
 
             }else{
 
@@ -207,6 +226,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 				'subject'=>"Intake bulk student verified",
 				'user'=>$this->user
 			]);
+
+      $this->send_verification_result_email();
         
     }
 
@@ -296,6 +317,45 @@ class VerifyUclanBulkStudents implements ShouldQueue{
         'agent_tagged_status'=>$as_not_tagged_status->id,
         'student_enrollment_status'=>$as_not_enrolled_status->id
       ]);
+
+    }
+
+    protected function send_verification_result_email(){
+
+      $agent_ids=AgentStudentList::where([
+        'intake_id'=>$this->intake->id
+      ])->pluck('agent_company_id');
+
+      $acc_mgrs=User::whereIn(
+        'id', AgentCompany::whereIn(
+          'id', $agent_ids
+        )->pluck('account_manager_id')
+      )->get();
+
+      foreach($acc_mgrs as $am){
+
+        $mail_view=new BulkVerificationResultEmail($this->intake, $am);
+
+        $html_body=$mail_view->render();
+  
+        try{
+  
+          $mail=new SendMailViaDbConfig(
+            $this->intake->university,
+            "Bulk Verification Notification"
+          );
+  
+          $mail->setBody(
+            $html_body
+          )->setRecipient(
+            $am->email
+          )->send();
+  
+        }catch(\Exception $ex){					
+          info($ex->getMessage());			
+        }
+
+      } //End of foreach
 
     }
 
