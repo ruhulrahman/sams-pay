@@ -75,7 +75,7 @@ import { BAlert } from 'bootstrap-vue'
 export default{
     name: 'Dashbaord',
     metaInfo: {
-        titleTemplate: '%s | Dashbaord'
+        titleTemplate: 'UCLan | Dashbaord'
     },
     components:{
         MainLayout,

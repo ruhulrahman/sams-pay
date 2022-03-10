@@ -122,7 +122,7 @@ import Hashids from 'hashids';
 export default {
   name: "CountryWiseReport",
   metaInfo: {
-      titleTemplate: '%s | Country Wise Report'
+      titleTemplate: 'UCLan | Country Wise Report'
   },
   components: {
     Treeselect

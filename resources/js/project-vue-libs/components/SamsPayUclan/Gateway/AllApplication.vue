@@ -296,7 +296,7 @@ import Swal from 'sweetalert2';
 export default {
   name: "AllApplication",
   metaInfo: {
-      titleTemplate: '%s | All List'
+      titleTemplate: 'UCLan | All List'
   },
   components: {
     MainLayout,

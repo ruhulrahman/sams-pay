@@ -155,7 +155,7 @@ import Swal from 'sweetalert2'
 export default{
     name: 'UserRole',
     metaInfo: {
-        titleTemplate: '%s | Users'
+        titleTemplate: 'UCLan | Users'
     },
     components:{
         MainLayout,

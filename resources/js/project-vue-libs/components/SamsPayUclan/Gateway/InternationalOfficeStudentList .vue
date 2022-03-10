@@ -652,7 +652,7 @@ import AssignTask from '../Partials/AssignTask.vue';
 export default{
     name: 'InternationalOfficeStudentList',
     metaInfo: {
-        titleTemplate: '%s | StudentList'
+        titleTemplate: 'UCLan | StudentList'
     },
     props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList', 'programmeList'],
     components:{

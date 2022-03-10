@@ -93,7 +93,7 @@ import DisputedStudentRejectedListByIntake from './DisputedStudentRejectedListBy
 export default{
     name: 'DisputedStudentListByIntake',
     metaInfo: {
-        titleTemplate: '%s | Disputed Student List By Intake'
+        titleTemplate: 'UCLan | Disputed Student List By Intake'
     },
     components:{
         MainLayout,

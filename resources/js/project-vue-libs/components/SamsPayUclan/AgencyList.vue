@@ -663,7 +663,7 @@ import Hashids from 'hashids';
 export default{
     name: 'AgencyList',
     metaInfo: {
-        titleTemplate: '%s | Manage Agent'
+        titleTemplate: 'UCLan | Manage Agent'
     },
     components:{
         MainLayout,

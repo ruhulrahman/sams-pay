@@ -303,7 +303,7 @@ import moment from 'moment';
 export default{
     name: 'ManageStudents',
     metaInfo: {
-        titleTemplate: '%s | Manage Students'
+        titleTemplate: 'UCLan | Manage Students'
     },
     components:{
         MainLayout,

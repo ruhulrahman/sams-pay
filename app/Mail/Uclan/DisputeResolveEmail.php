@@ -13,7 +13,7 @@ class DisputeResolveEmail extends Mailable{
 
     use Queueable, SerializesModels;
 
-    public $auth_uni, $resolvedStudent, $rejectedStudent;
+    public $uni, $resolvedStudent, $rejectedStudent;
     
     public function __construct($auth_uni, $resolvedStudent, $rejectedStudent)
     {

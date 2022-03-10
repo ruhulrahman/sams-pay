@@ -123,7 +123,7 @@ import { BFormCheckbox } from 'bootstrap-vue'
 export default{
     name: 'RolePermissions',
     metaInfo: {
-        titleTemplate: '%s | Role Permissions'
+        titleTemplate: 'UCLan | Role Permissions'
     },
     components:{
         MainLayout,

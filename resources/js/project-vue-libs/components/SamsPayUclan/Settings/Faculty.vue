@@ -133,7 +133,7 @@ import Swal from 'sweetalert2'
 export default{
     name: 'Faculty',
     metaInfo: {
-        titleTemplate: '%s | Faculty'
+        titleTemplate: 'UCLan | Faculty'
     },
     components:{
         MainLayout,

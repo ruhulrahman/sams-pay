@@ -117,7 +117,7 @@ import DisputedStudentList from './DisputedStudentList.vue';
 export default{
     name: 'IntakeWiseStudentList',
     metaInfo: {
-        titleTemplate: '%s | Intake wise students'
+        titleTemplate: 'UCLan | Intake wise students'
     },
     components:{
         MainLayout,

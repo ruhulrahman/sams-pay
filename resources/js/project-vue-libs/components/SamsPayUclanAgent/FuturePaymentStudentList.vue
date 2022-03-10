@@ -285,7 +285,7 @@ import moment from 'moment';
 export default{
     name: 'FuturePaymentStudentList',
     metaInfo: {
-        titleTemplate: '%s | For Future Payment'
+        titleTemplate: 'UCLan | For Future Payment'
     },
     components:{
         MainLayout,

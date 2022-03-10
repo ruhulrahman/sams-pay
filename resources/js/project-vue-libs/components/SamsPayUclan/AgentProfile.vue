@@ -1046,11 +1046,11 @@ import moment from 'moment';
 export default {
   name: "AgentProfile",
   // metaInfo: {
-  //   titleTemplate: '%s | Agent Profile'
+  //   titleTemplate: 'UCLan | Agent Profile'
   // },
   metaInfo () {
     return {
-      titleTemplate: '%s | ' + this.cn(this.agentCompany, 'name', 'Agent Profile')
+      titleTemplate: 'UCLan | ' + this.cn(this.agentCompany, 'name', 'Agent Profile')
     }
   },
   components: {

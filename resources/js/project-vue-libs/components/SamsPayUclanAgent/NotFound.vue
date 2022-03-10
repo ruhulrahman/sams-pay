@@ -24,7 +24,7 @@ import MainLayout from './MainLayout.vue';
 export default{
 	name: 'Dashbaord',
     metaInfo: {
-        titleTemplate: '%s | Dashbaord'
+        titleTemplate: 'UCLan | Dashbaord'
     },
 	components:{
 		MainLayout,

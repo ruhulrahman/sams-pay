@@ -163,7 +163,7 @@ import { BPagination } from "bootstrap-vue";
 export default {
   name: "AllApplication",
   metaInfo: {
-      titleTemplate: '%s | Dispute Intake List'
+      titleTemplate: 'UCLan | Dispute Intake List'
   },
   components: {
     MainLayout,

@@ -452,7 +452,7 @@ import feather from "feather-icons";
 export default {
   name: "GeneralSettings",
     metaInfo: {
-        titleTemplate: '%s | General Setting'
+        titleTemplate: 'UCLan | General Setting'
     },
   components: {
     MainLayout,

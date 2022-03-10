@@ -92,7 +92,7 @@ import { CheckIcon, XIcon } from 'vue-feather-icons'
 export default{
     name: 'ResetPassword',
     metaInfo: {
-        titleTemplate: '%s | Change Password'
+        titleTemplate: 'UCLan | Change Password'
     },
     components:{
         MainLayout,
