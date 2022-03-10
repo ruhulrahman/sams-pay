@@ -220,16 +220,23 @@
                     </div>
 
                     <div v-show="row_vstatus_check(item, 'bulk_student_verified')">
+                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
                       <span v-if="item.verified_at" class="badge badge-pill badge-light-success" v-tooltip="dDate(item.verified_at.created_at)">
                         <i class="fa fa-check mr-25 text-success"></i>
                         Verified
                       </span>
-                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
+                      </router-link>
+                      <!-- <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
                         <span v-if="item.verified_at" class="badge badge-pill badge-light-success ml-50" v-tooltip="'Bulk Verification List'">
                           <i class="fa fa-list text-success"></i>
                         </span>
-                      </router-link>
+                      </router-link> -->
+
+                      <span v-if="item.verified_at" class="badge badge-pill badge-light-warning ml-50" v-tooltip="'Re-Upload'" v-on:click="remove_and_reupload_bulk_v_data(item)">
+                        <i class="fa fa-upload"></i>
+                      </span>
                       <div>
+
                         <small class="d-block" v-if="item.bulk_v_students">Total Verified: {{ item.bulk_v_students }}</small>
                         <small class="d-block" v-if="item.bulk_v_agent_not_matched">Agent Not Matched: {{ item.bulk_v_agent_not_matched }}</small>
                         <small class="d-block" v-if="item.bulk_v_student_not_matched">Student Not Matched: {{ item.bulk_v_student_not_matched }}</small>
@@ -651,6 +658,53 @@ export default {
           ref.wait_me(".wait_me_list_data", "hide");
         }
     },
+    remove_and_reupload_bulk_v_data: async function(intake){
+
+      console.log(intake);
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-warning mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Confirmation!',
+				html: `All previous bulk student data for the intake <strong>${intake.intake_name}</strong> will be deleted. To confirm re-upload process press <strong>Yes</strong>`,
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes'
+			});
+
+			if(isConfirmed){
+
+				var ref=this;
+				var jq=ref.jq();
+				var url=ref.url('api/v1/uclan/ajax/remove_and_reupload_bulk_v_data');
+
+				var form_data={
+          intake_id: intake.id
+				};
+
+				try{
+
+					ref.wait_me('.uni-comm-configs');
+					var res=await jq.post(url, form_data);
+					ref.alert(res.msg);
+
+          ref.goto_bulk_import(intake);
+
+				}catch(err){
+					ref.alert(ref.err_msg(err), 'error');
+				}finally{
+					ref.wait_me('.uni-comm-configs', 'hide');
+				}
+
+			}
+
+		}
   },
   computed: {
     store_countries: function () {

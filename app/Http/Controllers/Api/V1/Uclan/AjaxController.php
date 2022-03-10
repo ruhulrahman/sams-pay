@@ -312,21 +312,25 @@ class AjaxController extends Controller{
 						'agent_company_id', $territory_related_agent_ids
 					)->count();
 
-					$related_students = model('AgentStudent')::where([
+					$as_qb=model('AgentStudent')::where([
 						'intake_id' => $row->id,
 						'submission_status_id'=>$as_submitted_status->id
 					])->whereIn(
 						'agent_company_id', $territory_related_agent_ids
-					)->count();
+					);
+
+					$related_students = (clone $as_qb)->count();
 
 				}else{
 
 					$related_agents = model('AgentStudentList')::where(['intake_id' => $row->id])->count();
 
-					$related_students = model('AgentStudent')::where([
+					$as_qb=model('AgentStudent')::where([
 						'intake_id' => $row->id,
 						'submission_status_id'=>$as_submitted_status->id
-					])->count();
+					]);
+
+					$related_students = (clone $as_qb)->count();
 
 				}
 
@@ -334,9 +338,13 @@ class AjaxController extends Controller{
 					'bulk_intake_id'=>$row->id
 				]);
 
-				$bulk_v_students=(clone $bs_qb)->where([
+				/* $bulk_v_students=(clone $bs_qb)->where([
 					'bulk_verification_status_id'=>$bulk_v_status->id
-				])->count();
+				])->count(); */
+
+				$bulk_v_students=(clone $as_qb)->whereNotNull(
+					'verified_at'
+				)->count();
 
 				$bulk_v_agent_not_matched=(clone $bs_qb)->where([
 					'bulk_verification_status_id'=>$bulk_v_agent_not_matched_status->id
@@ -4791,7 +4799,50 @@ class AjaxController extends Controller{
 			}
 			
 			return res_msg('Student Tagged Successfully!');
+
+		}elseif($name=="remove_and_reupload_bulk_v_data"){
+
+			$v=validate_ajax([
+				'bi_log_id'=>'nullable|exists:batch_import_logs,id',
+				'intake_id'=>'required'
+			]);
+
+			if($v->error) return $v->msg;
+
+			$intake=model('UniversityIntake')::where([
+				'id'=>$req->intake_id,
+				'uni_id'=>$auth_uni->id
+			])->first();
+
+			$bi_log=model('BatchImportLog')::find($req->bi_log_id);
+
+			if(empty($intake)){
+				return res_msg('Invalid intake argument', 403);
+			}
+
+			$upload_bulk_student=get_status('upload_bulk_student');
+			$bulk_student_verified=get_status('bulk_student_verified');
+
+			/* if($intake->bulk_verification_status_id==$bulk_student_verified->id){
+				return res_msg('Sorry verified bulk student data can\'t be delete.', 403);
+			} */
+
+			$qb=model('BulkAgentStudent')::where([
+				'bulk_intake_id'=>$intake->id
+			]);
+
+			if($bi_log){
+				$qb->where('import_log_id', $bi_log->id);
+				$bi_log->delete();
+			}
+
+			$qb->delete();
 			
+			$intake->bulk_verification_status_id=$upload_bulk_student->id;
+			$intake->save();
+
+			return res_msg('Recent imported bulk student data removed successfully!.');
+
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
 
