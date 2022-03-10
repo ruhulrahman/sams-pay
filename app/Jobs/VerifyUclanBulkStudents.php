@@ -359,4 +359,53 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
     }
 
+    protected function send_verification_result_email_v2(){
+
+      $agent_ids=AgentStudentList::where([
+        'intake_id'=>$this->intake->id
+      ])->pluck('agent_company_id');
+
+      $acc_mgrs=User::whereIn(
+        'id', AgentCompany::whereIn(
+          'id', $agent_ids
+        )->pluck('account_manager_id')
+      )->get();
+
+      $recepients = [];
+      
+      model('EmailsCronJob')::create([
+        'uni_id' => $this->intake->uni_id,
+        'email_class' => $this->intake->uni_id,
+        'email_arguments' => $this->intake->uni_id,
+        'due_date' => $this->intake->uni_id,
+        'created_at' => now(),
+      ]);
+
+      foreach($acc_mgrs as $am){
+
+        $mail_view=new BulkVerificationResultEmail($this->intake, $am);
+
+        $html_body=$mail_view->render();
+  
+        try{
+  
+          $mail=new SendMailViaDbConfig(
+            $this->intake->university,
+            "Bulk Verification Notification"
+          );
+  
+          $mail->setBody(
+            $html_body
+          )->setRecipient(
+            $am->email
+          )->send();
+  
+        }catch(\Exception $ex){					
+          info($ex->getMessage());			
+        }
+
+      } //End of foreach
+
+    }
+
 }
