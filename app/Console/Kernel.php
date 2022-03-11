@@ -29,6 +29,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('command:submit_intake_student')->everyMinute();
         $schedule->command('command:submit_intake_student_reminder')->daily();
         $schedule->command('command:make_intake_close')->daily();
+        $schedule->command('emails:cron_job')->daily();
     }
 
     /**

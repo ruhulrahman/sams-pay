@@ -24,6 +24,9 @@ use App\Helpers\ProcessUclanCommission;
 use App\Helpers\SendMailViaDbConfig;
 
 use App\Mail\Uclan\BulkVerificationResultEmail;
+use App\Mail\Uclan\BulkVerificationFirstNotification;
+use App\Mail\Uclan\BulkVerificationSecondNotification;
+use App\Mail\Uclan\BulkVerificationThirdNotification;
 
 class VerifyUclanBulkStudents implements ShouldQueue{
 
@@ -227,7 +230,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 				'user'=>$this->user
 			]);
 
-      $this->send_verification_result_email();
+      $this->send_verification_result_email_v2();
         
     }
 
@@ -371,19 +374,11 @@ class VerifyUclanBulkStudents implements ShouldQueue{
         )->pluck('account_manager_id')
       )->get();
 
-      $recepients = [];
-      
-      model('EmailsCronJob')::create([
-        'uni_id' => $this->intake->uni_id,
-        'email_class' => $this->intake->uni_id,
-        'email_arguments' => $this->intake->uni_id,
-        'due_date' => $this->intake->uni_id,
-        'created_at' => now(),
-      ]);
+      $deadline=now()->addDays(14);
 
       foreach($acc_mgrs as $am){
-
-        $mail_view=new BulkVerificationResultEmail($this->intake, $am);
+        
+        $mail_view=new BulkVerificationFirstNotification($this->intake, $am, $deadline);
 
         $html_body=$mail_view->render();
   
@@ -391,7 +386,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
   
           $mail=new SendMailViaDbConfig(
             $this->intake->university,
-            "Bulk Verification Notification"
+            "Check your agent commission status"
           );
   
           $mail->setBody(
@@ -405,6 +400,57 @@ class VerifyUclanBulkStudents implements ShouldQueue{
         }
 
       } //End of foreach
+
+      $this->setup_reminder_cronjob($acc_mgrs, $deadline);
+
+    }
+
+    protected function setup_reminder_cronjob($acc_mgrs, $deadline){
+
+      /* Code to set seconf and third reminder cronjob */
+
+      $second_email_args=[];
+      $third_email_args=[];
+
+      foreach($acc_mgrs as $am){
+
+        $second_mail=new BulkVerificationSecondNotification($this->intake, $am, $deadline);
+        $third_mail=new BulkVerificationThirdNotification($this->intake, $am, $deadline);
+
+        $second_email_arg=[
+          'email_data'=>serialize($second_mail),
+          'recipient'=>$am->email,
+          'subject'=>"Reminder - Check your agent commission status"
+        ];
+
+        $third_email_arg=[
+          'email_data'=>serialize($third_mail),
+          'recipient'=>$am->email,
+          'subject'=>"Final Reminder - Check your agent commission status"
+        ];
+
+        array_push($second_email_args, $second_email_arg);
+        array_push($third_email_args, $third_email_arg);
+
+      } //End of foreach
+
+      model('EmailsCronJob')::create([
+        'uni_id' => $this->intake->uni_id,
+        'email_class' =>'App\Mail\BulkVerificationSecondNotification',
+        'email_arguments' =>json_encode($second_email_args),
+        'due_date'=>now()->addDays(5),
+        'created_at'=>now(),
+      ]);
+
+      model('EmailsCronJob')::create([
+        'uni_id' => $this->intake->uni_id,
+        'email_class' =>'App\Mail\BulkVerificationThirdNotification',
+        'email_arguments' =>json_encode($third_email_args),
+        'due_date'=>now()->addDays(10),
+        'created_at'=>now(),
+      ]);
+
+      /* End of Code to set seconf and third reminder cronjob */
 
     }
 
