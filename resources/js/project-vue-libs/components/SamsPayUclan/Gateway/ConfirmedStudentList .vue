@@ -146,7 +146,7 @@
                                 <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                             </div>
                         </div>
-                        <div class="row mt-1 justify-content-center" v-if="agentListInfo.fo_status">
+                        <div class="row mt-1 justify-content-end" v-if="agentListInfo.fo_status">
                             <div class="col-md-6 d-flex align-items-center">
                                 <span class="text-nowrap font-size-14 mr-25">PO Number</span>
                                 <input type="text" v-model="agentListInfo.po_number" class="form-control" id="po_number" placeholder="Enter PO number">
