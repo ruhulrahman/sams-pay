@@ -15,6 +15,15 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
+Route::domain(
+    'uclan.samspay.co.uk'
+)->group(function(){
+
+    Route::get('/', 'University\HomeController@uni_uclan');
+    Route::get('/agent', 'Agent\AgentController@uclan_agent');
+
+});
+
 Route::get('/', 'HomeController@index')->name('home');
 
 Route::get('/uclan', function(){
@@ -68,12 +77,3 @@ Route::get(
 
 
 Route::get('/download/{name}/{hash_args}', 'DownloadController@index');
-
-Route::domain(
-    'uclan.samspay.co.uk'
-)->group(function(){
-
-    Route::get('/', 'University\HomeController@uni_uclan');
-    Route::get('/agent', 'Agent\AgentController@uclan_agent');
-
-});
