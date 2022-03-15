@@ -15,7 +15,7 @@
 <div class="container">
     <div class="row">
         <div class="col">
-            <h1 id="wellcome-text" class="text-center">Wellcome To</h1>
+            <h1 id="wellcome-text" class="text-center">Welcome To</h1>
         </div>
     </div>
     <div class="row">
