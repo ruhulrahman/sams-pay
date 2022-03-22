@@ -235,7 +235,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_role_list'));
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_active_role_list'));
                 this.roleList = res.data.list.map(item => {
                     return {
                         id: item.id,

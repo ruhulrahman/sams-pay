@@ -1023,6 +1023,17 @@ class AjaxController extends Controller{
 				'list' => $role
 			]);
 
+		} elseif($name=="get_university_active_role_list"){
+
+			$role = model('Role')::where([
+				'uni_id' => $auth_uni->id,
+				'active' => 1,
+			])->get();
+
+	        return res_msg('User role list', 200, [
+				'list' => $role
+			]);
+
 		} elseif($name=="delete_user_role"){
 
 			$userRole = model('UserRole')::find($req->id);
