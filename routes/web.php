@@ -15,8 +15,41 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
-//Route::get('/', 'HomeController@index')->name('home');
-//Route::get('/agent', 'Agent\AgentController@index')->name('agent');
+Route::domain(
+    'uclan.samspay.co.uk'
+)->group(function(){
+
+    Route::get('/', 'University\HomeController@uni_uclan');
+    Route::get('/agent', 'Agent\AgentController@uclan_agent');
+
+});
+
+Route::get('/', 'HomeController@index')->name('home');
+
+Route::get('/uclan', function(){
+    return Redirect::away('https://uclan.samspay.co.uk');
+});
+
+Route::get('/uclan/agent', function(){
+    return Redirect::away('https://uclan.samspay.co.uk/agent');
+});
+
+/* 
+Route::group([
+    'namespace'=>'University'
+], function(){
+    Route::get('/uclan', 'HomeController@uni_uclan');
+});
+
+
+Route::get(
+    '/uclan/agent', 'Agent\AgentController@uclan_agent'
+)->name('uclan.agent');
+
+ */
+
+/*
+Route::get('/agent', 'Agent\AgentController@index')->name('agent');
 
 Route::get(
     '/', 'University\HomeController@uni_uclan'
@@ -35,15 +68,12 @@ Route::group([
 
 Route::get('/uni/agent', 'Agent\AgentController@index');
 
-Route::get(
-    '/uclan/agent', 'Agent\AgentController@uclan_agent'
-)->name('uclan.agent');
-
 Route::get('/test', 'HomeController@test');
 
 Route::get(
     '/test-emails/{name}', 'HomeController@test_emails'
 )->name('test-emails');
+ */
 
 
 Route::get('/download/{name}/{hash_args}', 'DownloadController@index');
