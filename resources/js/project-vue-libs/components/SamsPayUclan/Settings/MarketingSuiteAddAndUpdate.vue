@@ -94,17 +94,23 @@
                                                     </div>
                                                     <div class="col-3">
                                                         <div class="form-group">
+                                                            <label for="type"><b>Type</b> <span class="text-danger">*</span></label>
+                                                            <treeselect v-model="form.suite_email.type" :options="emailSuiteTypes" placeholder="Select Type" id="type" autocomplete="off"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-3" v-if="form.suite_email.type == 'agent'">
+                                                        <div class="form-group">
                                                             <label for="region_ids"><b>Region</b> <span class="text-danger"></span></label>
                                                             <treeselect multiple v-model="form.suite_email.region_ids" :options="regionTreeSelectList" placeholder="Select Region" id="region_ids" autocomplete="off"/>
                                                         </div>
                                                     </div>
-                                                    <div class="col-3">
+                                                    <div class="col-3" v-if="form.suite_email.type == 'agent'">
                                                         <div class="form-group">
                                                             <label for="country_ids"><b>Country</b> <span class="text-danger"></span></label>
                                                             <treeselect multiple v-model="form.suite_email.country_ids" :options="countryTreeSelectList" placeholder="Select country" id="country_ids" autocomplete="off"/>
                                                         </div>
                                                     </div>
-                                                    <div class="col-3">
+                                                    <div class="col-3" v-if="form.suite_email.type == 'agent'">
                                                         <div class="form-group">
                                                             <label for="recipients_status"><b>Recipients Status</b> <span class="text-danger"></span></label>
                                                             <treeselect v-model="form.suite_email.recipients_status" :options="treeselectStatusList" placeholder="Select Recipients Status" id="recipients_status" autocomplete="off"/>
@@ -117,7 +123,7 @@
                                                         <div class="form-group">
                                                             <label for="agent_company_ids"><b>Recipients</b> <span class="text-danger">*</span></label>
                                                             <div class="d-flex">
-                                                                <treeselect v-if="!form.suite_email.agent_company_select_all" multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
+                                                                <treeselect v-if="!form.suite_email.agent_company_select_all || form.suite_email.agent_company_select_all == 'false'" multiple v-model="form.suite_email.agent_company_ids" :options="agentCompanyTreeSelectList" placeholder="Select Recipients" id="agent_company_ids" autocomplete="off"/>
                                                                 <b-form-checkbox
                                                                     v-if="agentCompanyList.length"
                                                                     class="ml-1"
@@ -385,6 +391,7 @@ export default{
                 suite_email: {
                     campaign_name: '',
                     subject: '',
+                    type: null,
                     header: '',
                     intake_id: null,
                     region_ids: null,
@@ -435,7 +442,18 @@ export default{
             agentCompanyList: [],
             statusList: [],
             treeselectStatusList: [],
-            activeMsg: ''
+            activeMsg: '',
+            emailSuiteTypes:[
+                {
+                    id: 'agent',
+                    label: 'Agent',
+                },
+                {
+                    id: 'university',
+                    label: 'University',
+                }
+            ],
+            uniUserList: []
         };
     },
     computed: {
@@ -462,64 +480,67 @@ export default{
         },
         agentCompanyTreeSelectList: function () {
             const suite_email = this.form.suite_email;
-
-                // console.log('suite_email', suite_email)
-            if (suite_email.country_ids && suite_email.country_ids.length != 0 && suite_email.recipients_status) {
-                const agentListFilterByCountry = this.agentCompanyList.filter(item => {
-                    return suite_email.country_ids.includes(item.country_id)
-                })
-                
-                const agentListFilterByStatus = agentListFilterByCountry.filter(item => item.uni_status_id == suite_email.recipients_status)
-                if (suite_email.agent_company_select_all) {
-                    suite_email.agent_company_ids = []
-                    agentListFilterByStatus.forEach(item => {
-                        suite_email.agent_company_ids.push(item.id)
-                    })
-                }
-
-                return agentListFilterByStatus
-                
-            } else if (suite_email.recipients_status) {
-                // console.log('suite_email.recipients_status', suite_email.recipients_status)
-                const agentListFilterByStatus = this.agentCompanyList.filter(item => item.uni_status_id == suite_email.recipients_status)
-                if (suite_email.agent_company_select_all) {
-                    // console.log('agent_company_select_all true')
-                    suite_email.agent_company_ids = []
-                    agentListFilterByStatus.map(item => {
-                        suite_email.agent_company_ids.push(item.id)
-                    })
-                }
-                if (!suite_email.agent_company_select_all) {
-                    // console.log('agent_company_select_all')
-                    suite_email.agent_company_ids = []
-                }
-                return agentListFilterByStatus
-            } else if (suite_email.country_ids && suite_email.country_ids.length != 0) {
-                const agentListFilterByCountry = this.agentCompanyList.filter(item => {
-                    return suite_email.country_ids.includes(item.country_id)
-                })
-
-                if (suite_email.agent_company_select_all) {
-                    suite_email.agent_company_ids = []
-                    agentListFilterByCountry.map(item => {
-                        suite_email.agent_company_ids.push(item.id)
-                    })
-                }
-
-                return agentListFilterByCountry
-            }else if (suite_email.agent_company_select_all) {
-                const agentCompanyList = this.agentCompanyList
-                console.log('all')
-                // if (suite_email.agent_company_select_all) {
-                //     suite_email.agent_company_ids = []
-                // }
-                suite_email.agent_company_ids = []
-                agentCompanyList.map(item => {
-                    suite_email.agent_company_ids.push(item.id)
-                })
-                return agentCompanyList
+            if (suite_email.type == 'university') {
+                return this.uniUserList
             } else {
-                return this.agentCompanyList
+
+                    // console.log('suite_email', suite_email)
+                if (suite_email.country_ids && suite_email.country_ids.length != 0 && suite_email.recipients_status) {
+                    const agentListFilterByCountry = this.agentCompanyList.filter(item => {
+                        return suite_email.country_ids.includes(item.country_id)
+                    })
+                    
+                    const agentListFilterByStatus = agentListFilterByCountry.filter(item => item.uni_status_id == suite_email.recipients_status)
+                    if (suite_email.agent_company_select_all) {
+                        suite_email.agent_company_ids = []
+                        agentListFilterByStatus.forEach(item => {
+                            suite_email.agent_company_ids.push(item.id)
+                        })
+                    }
+
+                    return agentListFilterByStatus
+                    
+                } else if (suite_email.recipients_status) {
+                    // console.log('suite_email.recipients_status', suite_email.recipients_status)
+                    const agentListFilterByStatus = this.agentCompanyList.filter(item => item.uni_status_id == suite_email.recipients_status)
+                    if (suite_email.agent_company_select_all) {
+                        // console.log('agent_company_select_all true')
+                        suite_email.agent_company_ids = []
+                        agentListFilterByStatus.map(item => {
+                            suite_email.agent_company_ids.push(item.id)
+                        })
+                    }
+                    if (!suite_email.agent_company_select_all) {
+                        // console.log('agent_company_select_all')
+                        suite_email.agent_company_ids = []
+                    }
+                    return agentListFilterByStatus
+                } else if (suite_email.country_ids && suite_email.country_ids.length != 0) {
+                    const agentListFilterByCountry = this.agentCompanyList.filter(item => {
+                        return suite_email.country_ids.includes(item.country_id)
+                    })
+
+                    if (suite_email.agent_company_select_all) {
+                        suite_email.agent_company_ids = []
+                        agentListFilterByCountry.map(item => {
+                            suite_email.agent_company_ids.push(item.id)
+                        })
+                    }
+
+                    return agentListFilterByCountry
+                }else if (suite_email.agent_company_select_all) {
+                    const agentCompanyList = this.agentCompanyList
+                    // if (suite_email.agent_company_select_all) {
+                    //     suite_email.agent_company_ids = []
+                    // }
+                    suite_email.agent_company_ids = []
+                    agentCompanyList.map(item => {
+                        suite_email.agent_company_ids.push(item.id)
+                    })
+                    return agentCompanyList
+                } else {
+                    return this.agentCompanyList
+                }
             }
         },
         auth_user:function(){
@@ -718,16 +739,30 @@ export default{
             var jq=ref.jq();
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_company_list_by_auth_university'));
-                this.agentCompanyList = res.data.list.map(item => {
-                    return {
-                        id: item.agent_company ? item.agent_company.id : null,
-                        label: item.agent_company ? item.agent_company.name : null,
-                        country_id: item.agent_company ? item.agent_company.country_id : null,
-                        uni_status_id: item.agent_company ? item.agent_company.uni_status_id : null,
-                        region_id: item.agent_company ? item.agent_company.region_id : null,
-                    }
-                })
-                console.log('this.agentCompanyList', this.agentCompanyList)
+
+                if (res.data.agentCompnayList && res.data.agentCompnayList.length) {
+                    res.data.agentCompnayList.map(item => {
+                        if (item.agent_company != null) {
+                            const itemData = {
+                                id: item.agent_company.id,
+                                label: item.agent_company.name,
+                                country_id: item.agent_company.country_id,
+                                uni_status_id: item.agent_company.uni_status_id,
+                                region_id: item.agent_company.region_id,
+                            }
+                            this.agentCompanyList.push(itemData)
+                        }
+                    })
+                }
+
+                if (res.data.uniUserList && res.data.uniUserList.length) {
+                    this.uniUserList = res.data.uniUserList.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.name,
+                        }
+                    })
+                }
                  
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -757,6 +792,7 @@ export default{
                 res.data.msEmail.receivers.map(item => {
                     ref.form.suite_email.agent_company_ids.push(item.model_id)
                 })
+                console.log('ref.form.suite_email.agent_company_ids', ref.form.suite_email.agent_company_ids)
                 this.form.suite_email_sections = res.data.msEmail.email_sections
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -871,6 +907,7 @@ export default{
                     campaign_name: this.form.suite_email.campaign_name,
                     recipients_status: this.form.suite_email.recipients_status,
                     subject: this.form.suite_email.subject,
+                    type: this.form.suite_email.type,
                     header: this.form.suite_email.header,
                     region_ids: this.form.suite_email.region_ids,
                     country_ids: this.form.suite_email.country_ids,
