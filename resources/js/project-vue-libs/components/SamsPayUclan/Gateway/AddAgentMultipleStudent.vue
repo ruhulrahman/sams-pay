@@ -491,7 +491,7 @@ export default{
             
             try{
                 ref.wait_me('.wait_me_to_process');
-                var res = await jq.get(ref.url('api/v1/university/ajax/agent_student_duplicate_check'), this.editItem);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/agent_student_duplicate_check'), this.editItem);
 
                 const importedListCopy = this.importedList.map(item => item.index === this.editItem.index ? {...this.importedList, ...this.editItem} : item );
                 this.importedList = importedListCopy

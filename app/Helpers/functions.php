@@ -965,7 +965,7 @@ else{
 				return NULL;
 			}elseif(is_string($dt)){
 
-					return \Carbon\Carbon::parse($dt);
+					return \Carbon\Carbon::createFromFormat('d/m/Y', $dt);
 	
 			}elseif(is_int($dt)){
 	

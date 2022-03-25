@@ -2004,6 +2004,65 @@ class AjaxController extends Controller{
 			// 	'list' => $list
 			// ]);
 
+		} else if ($name == "agent_student_duplicate_check") {
+
+			$country = model('Country')::where(
+				'id', $req->country_id
+			)->first();
+
+			$level = model('CourseLevel')::where(
+				'id', $req->course_level_id
+			)->first();
+
+			$agentCompany = model('AgentCompany')::where(
+				'agent_code', $req->agent_banner_code
+			)->first();
+
+			$agent_student_exists=FALSE;
+
+			if($agentCompany){
+
+				$agent_student_exists = model('AgentStudent')::where([
+					'uni_ref_no' => $req->uni_ref_no,
+					'agent_company_id' => $agentCompany->id
+				])->whereMonth(
+					'intake_month', $req->intake_month
+				)->whereYear(
+					'intake_month', $req->intake_year
+				)->exists();
+
+			}
+			
+			$match_banner_code = NULL;
+			$agent_company_name = NULL;
+			$domicile = 0;
+
+			if ($agentCompany) {
+				$match_banner_code = 1;
+				$agent_company_name = $agentCompany->name;
+
+				if ($country) {
+					$recruitmentMarket = model('RecruitmentMarket')::where([
+						'agent_company_id' => $agentCompany->id,
+						'country_id' => $country->id,
+					])->first();
+		
+					$domicile = $recruitmentMarket ? 1 : 0;
+				}
+			} else {
+				$match_banner_code = 0;
+			}
+
+			return res_msg('Agent student duplicate check!', 201, [
+				'success' => true,
+				'duplicate_uni_ref_no' => $agent_student_exists?1:0,
+				'match_agent_banner_code' => $match_banner_code,
+				'agent_company_name' => $agent_company_name,
+				'nationality' => $country->citizenship,
+				'course_level' => empty($level->name)?'':$level->name,
+				'domicile' => $domicile,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -4842,6 +4901,154 @@ class AjaxController extends Controller{
 			$intake->save();
 
 			return res_msg('Recent imported bulk student data removed successfully!.');
+
+		}elseif($name=="mulitiple_agent_file_upload"){
+
+			$validator = Validator::make($req->all(), [
+				'file' => 'required|mimes:xlsx',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$file = $req->file('file');
+
+			// Excel::import(new AgentCompaniesImport, $file);
+			$agentCompanies = new \App\Imports\AgentCompaniesImport;
+
+			$agentCompanies->import($file);
+
+			// info($agentCompanies->getImportedRows());
+
+			return res_msg('Excel file imported successfully!', 201, [
+				'imported_list' => $agentCompanies->getImportedRows(),
+			]);
+
+		}elseif($name=="add_agency"){
+
+			$validator = Validator::make($req->all(), [
+				'agents' => 'required|array',
+				//'agents.*.country_id' => 'required',
+				'agents.*.agent_code' => 'required',
+				//'agents.*.name' => 'required',
+				//'agents.*.email' => 'required|email|unique:users,email',
+				//'agents.*.email' => 'required|email|unique:agent_companies,email',
+				//'agents.*.contact_person' => 'required',
+				//'agents.*.contact_number' => 'required|numeric',
+				//'agents.*.contact_email' => 'required|email',
+			], [
+				'agents.*.country_id.required' => 'Please select country from dropdown.',
+				// 'agents.*.territory_id.required' => 'Please select territory from dropdown.',
+				'agents.*.agent_code.required' => 'Please fill the agent banner field.',
+				'agents.*.name.required' => 'Please fill the name field.',
+				'agents.*.email.required' => 'Please fill the email field.',
+				// 'agents.*.agreement_expiry.required' => 'Please fill the agreement expiry date.',
+				//'agents.*.agent_mobile.required' => 'Please fill the agent mobile field.',
+				'agents.*.contact_person.required' => 'Please fill the contact person field.',
+				'agents.*.contact_number.required' => 'Please fill the contact number field.',
+				//'agents.*.agent_mobile.numeric' => 'Please enter valid phone number.',
+				'agents.*.contact_number.numeric' => 'Please enter valid phone number.',
+				'agents.*.contact_email.required' => 'Please enter key contact email address.',
+				'agents.*.contact_email.email' => 'Please enter key a valid contact email address.',
+				'agents.*.email.unique'=>'Found duplicate email address in submitted form.'
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$agent_company_ids = [];
+
+			$total_rows_save = 0;
+			foreach ($req->agents as $agent) {
+
+				/* $agent_email_match = model('AgentCompany')::where('email', $agent['email'])->first(); */
+					
+				//if(empty($agent_email_match)){
+					++$total_rows_save;
+					// $country = model('Country')::find($agent['country_id']);
+					$regionalCountry = model('RegionsCountry')::where([
+						'country_id' => $agent['country_id'],
+						'uni_id' => $auth_uni->id,
+					])->first();
+
+					$supervisor ='';
+					if($regionalCountry){
+						$supervisor = model('RegionalSupervisorSetting')::where('region_id', $regionalCountry->region_id)->first();
+					}
+
+					$status = model('Status')::where('code', 'uni_agent_status_pending')->first();
+
+					$agentAccountManager = model('AgentAccountManager')::where('uni_id', $auth_uni->id)->first();
+
+					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
+
+					if(empty($agent['agreement_expiry'])){
+						$agreement_expiry=NULL;
+					}else{
+						$agreement_expiry=parse_excel_date($agent['agreement_expiry']);
+					}
+
+					$agent_company = model('AgentCompany')::create([
+						'country_id' => $agent['country_id'],
+						'territory_id' => $agent['territory_id'],
+						'region_id' => !empty($regionalCountry) ? $regionalCountry->region_id : NULL,
+						'supervisor_id' => $supervisor ? $supervisor->id : NULL,
+						'account_manager_id' => $agentAccountManager ? $agentAccountManager->id : NULL,
+						'name' => empty($agent['name'])?NULL:$agent['name'],
+						'email' => empty($agent['email'])?NULL:$agent['email'],
+						// 'agent_mobile_country_id' => $country->calling_code,
+						'agreement_expiry'=>$agreement_expiry,
+						'agent_mobile_country_id'=>empty($agent['country_id'])?NULL:$agent['country_id'],
+						//'agent_mobile' => $agent['agent_mobile'],
+						'contact_person' => empty($agent['contact_person'])?NULL:$agent['contact_person'],
+						'contact_number_country_id' =>empty($agent['country_id'])?NULL:$agent['country_id'],
+						'contact_email' => empty($agent['contact_email'])?NULL:$agent['contact_email'],
+						'contact_number' =>empty($agent['contact_number'])?NULL:$agent['contact_number'],
+						'uni_status_id' => $status->id,
+						'created_at' => $carbon->now()
+					]);
+
+					model('AgentOffice')::create([
+						'agent_company_id' => $agent_company->id,
+						'country_id' => empty($agent['country_id'])?NULL:$agent['country_id'],
+						'added_by' => $auth_user->id,
+						'created_at' => $carbon->now()
+					]);
+
+					if(empty($agent['agent_code'])){
+						$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+					}else{
+
+						$agent_code_exists=model('AgentCompany')::where('agent_code', $agent['agent_code'])->exists();
+
+						if($agent_code_exists){
+							$agent_company->agent_code = gen_agent_code($auth_uni->id, $agent_company->id);
+						}else $agent_company->agent_code=$agent['agent_code'];
+
+					}
+					
+					$agent_company->save();
+					array_push($agent_company_ids, $agent_company->id);
+				//}
+			}
+			
+			$auth_uni->agent_companies()->attach($agent_company_ids);
+
+			/* act_log([
+				'code'=>'agent_added',
+				'model'=>$agent_company,
+				'action'=>'Add',
+				'subject'=> $total_rows_save.' Agents added successfully!.',
+				'user'=>$auth_user,
+			]); */
+
+			return res_msg($total_rows_save.' Agents added successfully!');
 
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
