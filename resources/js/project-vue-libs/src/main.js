@@ -50,6 +50,6 @@ Vue.mixin(helperMixin);
 
 //Vue.customElement('sams-pay-university', SamsPayUniversity, {});
 
-//Vue.customElement('sams-pay-uclan', SamsPayUclan, {});
+Vue.customElement('sams-pay-uclan', SamsPayUclan, {});
 
-Vue.customElement('sams-pay-uclan-agent', SamsPayUclanAgent, {});
+//Vue.customElement('sams-pay-uclan-agent', SamsPayUclanAgent, {});

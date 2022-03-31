@@ -245,7 +245,9 @@
                                                         <span v-html="item.email"></span>
                                                         <i v-if="item.duplicate_item == 1" title="This email already exist!" class="fa fa-clone text-danger ml-1" aria-hidden="true"></i>
                                                     </td> -->
-                                                    <td v-html="dDate(item.dob)"></td>
+                                                    <td>
+                                                        <span v-if="item.dob" v-html="dDate(item.dob)"></span>
+                                                    </td>
                                                     <td v-html="item.nationality"></td>
                                                     <!-- <td v-html="item.subject"></td> -->
                                                     <!-- <td v-html="item.course_level"></td> -->
