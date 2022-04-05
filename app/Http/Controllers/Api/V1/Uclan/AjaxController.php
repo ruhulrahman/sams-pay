@@ -5056,6 +5056,54 @@ class AjaxController extends Controller{
 
 			return res_msg($total_rows_save.' Agents added successfully!');
 
+		}elseif($name == "io_student_status_update"){
+			$validator = Validator::make($req->all(), [
+				'id' => 'required',
+				'io_status' => 'required',
+				'code' => 'required',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$data = model('AgentStudent')::find($req->id);
+			$data->io_status=$req->io_status;
+			$data->update();
+
+			$subject = '';
+			$status = model('Status')::find($req->io_status);
+			if ($req->swal_input) {
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no IO Status to $status->name with remarks: $req->swal_input";
+			} else {
+				$subject = "International Office updated on Uni Ref No: $req->uni_ref_no IO Status to $status->name";
+			}
+
+			act_log([
+				'code'=>'student_io_status_update',
+				'model'=>$data,
+				'action'=>'Update',
+				'value'=> $req->code,
+				'subject'=> $subject,
+				'user'=>$auth_user,
+			]);
+
+			model('StatusRemarks')::updateOrCreate([
+				'agent_student_id' => $req->id,
+				'remarks_type' => 'io_status',
+				'stages' => 'IO',
+			],[
+				'agent_student_list_id' => $req->list_id,
+				'status_id' => $req->io_status,
+				'remarks' => $req->swal_input,
+				'added_by' => $auth_user->id,
+				'added_at' => $carbon->now(),
+			]);
+
+			return res_msg('Agent status update Successfully!');
+
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
 
