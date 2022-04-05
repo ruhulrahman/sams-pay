@@ -1205,7 +1205,7 @@ export default{
                 // console.log('list_id', list_id)
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_international_office_agent_student_list'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_international_office_agent_student_list'), params);
                 this.agentStudentListData = res.data.map(item => {
                     item.domicile = item.domicile == 1 ? true : false
                     item.batch_checked = item.batch_checked == 1 ? true : false

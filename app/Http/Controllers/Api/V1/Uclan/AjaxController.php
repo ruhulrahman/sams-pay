@@ -2063,6 +2063,273 @@ class AjaxController extends Controller{
 				'domicile' => $domicile,
 			]);
 
+		} else if($name=="get_international_office_agent_student_list"){
+
+			$list_code_info=model('AgentStudentList')::where(
+				'id', $req->list_id
+			)->with('agent_company.recruitment_markets')->first();
+
+			if(empty($list_code_info)){
+				return res_msg('Send list id.', 403);
+			}
+
+
+			$agent=model('AgentCompany')::find($list_code_info->agent_company_id);
+			//$stu=model('AgentStudent')::find($req->student_id);
+
+			
+
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('AgentStudent')::with(
+				'approval_status', 
+				'course_level_data', 
+				'programme',
+				'country', 
+				'agent_remarks', 
+				'student_remarks',
+				'io_status_remarks',
+				'fo_status_remarks',
+				'finance_office_status_data',
+				'payment_remarks',
+				)->where([
+					'agent_company_id' => $list_code_info->agent_company_id,
+					'list_id' => $req->list_id,
+				]);
+
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
+			if ($req->status == 'student_name') {
+				$qb->orderBy(
+					'first_name', 'ASC'
+				);
+			}
+
+			if ($req->status == 'course_name') {
+				$qb->orderBy(
+					'subject', 'ASC'
+				);
+			}
+
+			if ($req->status == 'student_name_desc') {
+				$qb->orderBy(
+					'first_name', 'DESC'
+				);
+			}
+
+			if ($req->status == 'course_name_desc') {
+				$qb->orderBy(
+					'subject', 'DESC'
+				);
+			}
+
+			$qb->orderBy(
+				'id', 'DESC'
+			);
+
+	        $total_row=(clone $qb)->count();
+	        $qbd=$qb->skip($skip)->take($per_page)->get();
+
+			$agent_company = $list_code_info->agent_company;
+			if ($agent_company) {
+				$recruitment_country_ids = $agent_company->recruitment_markets->pluck('country_id');
+			} else {
+				$recruitment_country_ids = collect([]);
+			}
+
+
+	        $result=[];
+
+			
+	        foreach($qbd as $row){
+
+				$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+					$auth_uni, $agent
+				);
+
+				$uclan_comm->setAgentStudent($row);
+	
+				$agent_commissoin = $uclan_comm->getCommission();
+
+
+				$country_code = NULL;
+				
+				if(cn($row, 'country.iso_3166_2', NULL)){
+					$country_code = $row->country->iso_3166_2;
+				}
+
+				$universityIntake = model('UniversityIntake')::find($row->intake_id);
+
+				$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
+					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
+					$io_status = model('Status')::find($row->io_status);
+					$fo_status = model('Status')::find($row->finance_office_status);
+					$payment_status = model('Status')::find($row->payment_status);
+
+					$student=[];
+					$student['id']= $row->id;
+					$student['student_name']= $row->first_name.' '.$row->last_name;
+					$student['first_name']= $row->first_name;
+					$student['last_name']= $row->last_name;
+					$student['student_dob'] = empty($row->dob)?NULL:now()->parse($row->dob)->format('d M Y');
+					$student['dob'] = $row->dob;
+					$student['country_id']=$row->country_id;
+					$student['student_code'] = $row->student_no;
+					$student['student_funding_source']=$row->funding_source;
+					$student['subject']=$row->subject;
+					$student['tuition_fee']=$row->tuition_fee;
+					$student['scholarship']=$row->scholarship;
+					$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
+					// $student['commission_percentage']= $row->commission_percentage ? $row->commission_percentage : get_commission($universityIntake, $row->agent_company);
+					$student['commission_percentage']= $row->commission_percentage;
+					$student['commission']=$row->commission;
+					$student['approval_status']=$row->approval_status;
+					$student['course_level']=$row->course_level_data;
+					$student['course_level_id']=$row->course_level_id;
+					$student['agent_company']=$row->agent_company;
+					$student['tuition_fee']=$row->tuition_fee;
+					$student['progression']=$row->progression;
+					$student['commission_type_id']=$row->commission_type_id;
+					$student['submission_status_id']=$row->submission_status_id;
+					$student['uni_approval_status_id']=$row->uni_approval_status_id;
+					$student['agent_tagged_status']=$row->agent_tagged_status;
+					$student['student_enrollment_status']=$row->student_enrollment_status;
+					$student['io_status']=$row->io_status;
+					$student['payment_status']=$row->payment_status;
+					$student['finance_office_status']=$row->finance_office_status;
+					$student['verified_at']=$row->verified_at;
+					$student['student_date']=$row->student_date;
+					$student['student_reason']=$row->student_reason;
+					$student['uni_ref_no']=$row->uni_ref_no;
+					$student['intake_id']=$row->intake_id;
+					$student['list_id']=$row->list_id;
+					$student['country']=$row->country;
+					$student['flag_url'] = flag_url($country_code);
+					$student['agent_tagged_status_code'] = $agent_tagged_status ? $agent_tagged_status->code : '';
+					$student['student_enrollment_status_code'] = $student_enrollment_status ? $student_enrollment_status->code : '';
+					$student['io_status_code'] = $io_status ? $io_status->code : '';
+					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
+					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
+					$student['funding_source'] = $row->funding_source;
+					$student['agent_remarks'] = $row->agent_remarks;
+					$student['student_remarks'] = $row->student_remarks;
+					$student['io_status_remarks'] = $row->io_status_remarks;
+					$student['fo_status_remarks'] = $row->fo_status_remarks;
+					$student['finance_office_status_data'] = $row->finance_office_status_data;
+					$student['payment_remarks'] = $row->payment_remarks;
+					$student['duplicate_exists'] = $row->duplicate_exists;
+					$student['dispute_status']=$row->dispute_status;
+					$student['domicile']=$row->domicile;
+					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+					$student['uni_comm_percentage'] = $agent_commissoin->percentage;
+					$student['programme_name']= $row->programme ? $row->programme->name : '';
+					$student['programme_id']=$row->programme_id;
+					$student['batch_checked']=$row->batch_checked;
+
+					if ($agent_company->recruitment_market_type && in_array($agent_company->recruitment_market_type, [1,2]) && !$agent_company->domicile) {
+						if ($recruitment_country_ids->contains($row->country_id)) {
+							$student['recruitment_market_type'] = false;
+						} else {
+							$student['recruitment_market_type'] = true;
+						}
+					} else if(is_null($agent_company->recruitment_market_type)) {
+						$student['recruitment_market_type'] = true;
+					} else {
+						$student['recruitment_market_type'] = false;
+					}
+					
+					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+
+	            array_push($result, $student);
+
+	        }
+
+	        return laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $result,
+	        );
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
