@@ -152,18 +152,21 @@ class ProcessUclanCommission{
               if($submitted_students >= $pd->stu_range_from && $submitted_students <= $pd->stu_range_to){
 
                 $this->setReturnResult((Int) $pd->percentage);
+                $this->processIndividualStudentCommission();
 
               }
 
             }elseif($submitted_students >= $pd->stu_range_from){
 
               $this->setReturnResult((Int) $pd->percentage);
+              $this->processIndividualStudentCommission();
 
             }
 
           }elseif($submitted_students >= $pd->stu_range_from && $submitted_students <= $pd->stu_range_to){
 
             $this->setReturnResult((Int) $pd->percentage);
+            $this->processIndividualStudentCommission();
 
           }
 
@@ -173,7 +176,8 @@ class ProcessUclanCommission{
 
     }
 
-    $this->checkUniCourseCommission();
+    //$this->checkUniCourseCommission();
+    
 
   }
 
@@ -199,16 +203,6 @@ class ProcessUclanCommission{
     return $this->return_result;
 
   }
-
-  /* public function setAgentStudent(AgentStudent $agent_stu){
-
-    if($agent_stu->intake_id!=$this->intake->id){
-      throw new Exception("Selected student doesn't belongs to this intake.");
-    }elseif($agent_stu->agent_company_id!=$this->agent->id){
-      throw new Exception("Selected student doesn't belongs to this agent.");
-    }else $this->agent_stu=$agent_stu;
-
-  } */
 
   public function setCommConfigs($req){
 
@@ -370,6 +364,30 @@ class ProcessUclanCommission{
       if($this->uni_course->course_type_id != $course_type_regular->id){
         $this->setReturnResult(0.00);
       } */
+
+    }
+
+  }
+
+  public function setAgentStudent(AgentStudent $agent_stu){
+
+    /* if($agent_stu->intake_id!=$this->intake->id){
+      throw new Exception("Selected student doesn't belongs to this intake.");
+    }else */if($agent_stu->agent_company_id!=$this->agent->id){
+      throw new Exception("Selected student doesn't belongs to this agent.");
+    }else $this->agent_stu=$agent_stu;
+
+  }
+
+  protected function processIndividualStudentCommission(){
+
+    if($this->agent_stu){
+
+      $tagged_visa_only=get_status('agent_tagged_status_visa_only');
+
+      if($this->agent_stu->agent_tagged_status==$tagged_visa_only->id){
+        $this->setReturnResult(5.00);
+      }
 
     }
 

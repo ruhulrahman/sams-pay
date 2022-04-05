@@ -309,8 +309,8 @@
                                                 <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
                                             </div>
                                         </div> -->
-                                        <div class="avatar-wrapper">
-                                            <div class="avatar  mr-1" v-tooltip="item.country.name">
+                                        <div v-if="item.country" class="avatar-wrapper">
+                                            <div class="avatar  mr-1" v-tooltip="cn(item, 'country.name')">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>

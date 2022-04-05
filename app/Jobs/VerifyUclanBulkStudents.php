@@ -283,6 +283,9 @@ class VerifyUclanBulkStudents implements ShouldQueue{
           $as->tuition_fee=$uni_course_tuition_fee->tuition_fees;
 
           $uclan_comm=ProcessUclanCommission::init($uni, $agent);
+
+          $uclan_comm->setAgentStudent($as);
+          
           $uclan_comm->setUniCourse($bas->programme_id);  
           $ulcan_commission=$uclan_comm->getPreIoStatusCommission();
 

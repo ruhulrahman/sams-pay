@@ -1625,7 +1625,7 @@ export default{
 
             try {
                 const params = Object.assign({}, item, { swal_input: swal_input, io_status: dropdown.id, code: dropdown.code})
-                var res = await jq.post(ref.url('api/v1/university/ajax/io_student_status_update'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/io_student_status_update'), params);
                 this.getInternationListData();
                 ref.$store.commit('siteInfo', {
                     key: 'io_status',

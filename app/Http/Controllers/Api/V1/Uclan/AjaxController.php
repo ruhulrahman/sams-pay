@@ -3476,6 +3476,8 @@ class AjaxController extends Controller{
 					$auth_uni, $AgentStudentList->agent_company
 				);
 
+				$uclan_comm->setAgentStudent($student);
+
 				$ulcan_commission=$uclan_comm->getCommission();
 				if ($ulcan_commission->percentage > 0) {
 					$commission = ($student->tuition_fee * ($ulcan_commission->percentage / 100));
@@ -3770,6 +3772,8 @@ class AjaxController extends Controller{
 				$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
 					$auth_uni, $as_list->agent_company
 				);
+
+				$uclan_comm->setAgentStudent($student);
 
 				$ulcan_commission=$uclan_comm->getCommission();
 				if ($ulcan_commission->percentage > 0) {
@@ -4401,6 +4405,8 @@ class AjaxController extends Controller{
 					$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
 						$auth_uni, $as_list->agent_company
 					);
+
+					$uclan_comm->setAgentStudent($student);
 
 					$ulcan_commission=$uclan_comm->getPreIoStatusCommission();
 					if ($ulcan_commission->percentage > 0) {
