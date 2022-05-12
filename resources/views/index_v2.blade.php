@@ -226,7 +226,7 @@
 
 <nav class="navbar navbar-expand-sm navbar-light">
     <div class="container" style="padding: 0px;">
-        <a class="navbar-brand" href="index.html">
+        <a class="navbar-brand" href="{{ url('/') }}">
             <img class="w-56" src="{{ asset('static/akaunting/sams_pay_logo.png') }}" width="150">
         </a>
         <button class="navbar-toggler" type="button" 
