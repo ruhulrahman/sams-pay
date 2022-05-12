@@ -8,13 +8,19 @@ class HomeController extends Controller{
 
     public function __construct(){
 
-        $this->middleware('auth', ['except'=>['test_emails','index', 'test']]);
+        $this->middleware('auth', ['except'=>['test_emails','index', 'test', 'index_v2']]);
 
     }
 
     public function index(){
 
         return view('home');
+
+    }
+
+    public function index_v2(){
+
+        return view('index_v2');
 
     }
 
