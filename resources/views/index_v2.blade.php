@@ -6,10 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link rel="stylesheet" href="{{ asset('js/waitMe/waitMe.min.css') }}">
 
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.slim.min.js"></script>
+    @css('noty/lib/noty.css')
+    @css('noty/lib/themes/sunset.css')
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+    @js('noty/lib/noty.min.js')
+    @js('jquery-form/dist/jquery.form.min.js')
+    <script src="{{ asset('js/waitMe/waitMe.min.js')}}"></script>
+
+
 
     <style>
         /* small test font-family: Montserrat,Helvetica,Arial,serif;*/
@@ -636,29 +645,30 @@ communications, commissions, etc. in one place.</h6>
 
         </div>
         <div id="book-a-demo" class="row" style="margin-top: -300px;">
-            <div class="offset-md-3 col-md-6" style="background: #e1e7f3!important;padding: 40px 30px;border-radius: 10px;">
-                <div class="col-md-12">
-                    <form>
+            <div class="offset-md-3 col-md-6" style="background: #e1e7f3!important;padding: 0px;border-radius: 10px;">
+                <div class="col-md-12 p-0">
+                    <form  method="POST" action="{{url('contact-us')}}" class="contact_our_sales_team_email_send_form" style="padding: 30px;">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                         <h4 class="ff">Contact our sales team</h4>
                         <!-- <samp class="ff">Tell us your challenges and goals and we will do our best to help. We have plenty of experience with agency and commission management and we can help to automate your agent commission journey.</samp> -->
                         <div class="row" style="margin-top: 20px;">
                           <div class="col">
                             <label for="email">First name <span style="color: red;">*</span></label>
-                            <input type="text" class="form-control" placeholder="First name">
+                            <input type="text" class="form-control" name="first_name" placeholder="First name">
                           </div>
                           <div class="col">
                             <label for="email">Last name <span style="color: red;">*</span></label>
-                            <input type="text" class="form-control" placeholder="Last name">
+                            <input type="text" class="form-control" name="last_name" placeholder="Last name">
                           </div>
                         </div>
                         <div class="row" style="margin-top: 20px;">
                           <div class="col">
                             <label for="email">Your email <span style="color: red;">*</span></label>
-                            <input type="text" class="form-control" placeholder="Your email">
+                            <input type="text" class="form-control" name="email" placeholder="Your email">
                           </div>
                           <div class="col">
                             <label for="email">Your phone <span style="color: red;">*</span></label>
-                            <input type="text" class="form-control" placeholder="Your phone">
+                            <input type="text" class="form-control" name="phone" placeholder="Your phone">
                           </div>
                         </div>
                         <!-- <div class="row" style="margin-top: 20px;">
@@ -674,7 +684,7 @@ communications, commissions, etc. in one place.</h6>
                         <div class="row" style="margin-top: 20px;">
                           <div class="col">
                             <label for="email">How can we help you? <span style="color: red;">*</span></label>
-                            <textarea type="text" class="form-control" placeholder="How can we help you?"></textarea>
+                            <textarea type="text" class="form-control" name="message" placeholder="How can we help you?"></textarea>
                           </div>
                         </div>
                         <div class="row" style="margin-top: 20px;">
@@ -684,7 +694,7 @@ communications, commissions, etc. in one place.</h6>
                         </div>
                         <div class="row" style="margin-top: 20px;">
                             <div class="col">
-                                <button class="btn btn-success btn-block" style="background-color: #0B0146; border: unset;">GET IN TOUCH</button>
+                                <button type="submit" class="btn btn-success btn-block" style="background-color: #0B0146; border: unset;">GET IN TOUCH</button>
                             </div>
                         </div>
                         <!-- <div class="row" style="margin-top: 20px; text-align: center;">
@@ -698,6 +708,10 @@ communications, commissions, etc. in one place.</h6>
                             </div>
                         </div> -->
                       </form>
+
+                      <h2 class="text-center success-msg d-none p-5 my-5">
+                          Thanks for contacting us! Our team will get in touch with you soon.
+                      </h2>
                 </div>
             </div>
         </div>
@@ -852,11 +866,123 @@ communications, commissions, etc. in one place.</h6>
       </footer>
 </section>
 
-<script>
-    // Handle Bootstrap carousel slide event
-    $('.carousel').carousel({
-        interval: 3000
+ 
+
+<script type="text/javascript">
+
+    function wait_me(selector, config=null){
+
+      if(config){
+
+        selector.waitMe(config);
+
+      }else{
+
+        selector.waitMe({
+          effect: 'facebook',
+          //color: '#000',
+          text: 'Please! Wait ...'
+        });
+
+      }
+
+    }
+
+
+    function pop_up_msg(msg='No message specified', type='success', callback=null){
+
+      new Noty({
+        theme:'sunset',
+        text: msg,
+        type: type,
+        timeout:1500,
+        callbacks:{
+          afterClose: callback
+        }
+      }).show();
+
+    }
+
+
+    function ajax_form(form, cllback=null, config={spinner: true}){
+
+      $('.btn-submit').prop('disabled', true);
+      var redirect=$(form).data('redirect');
+
+      if(typeof config=='object'){
+
+        if(config.spinner) wait_me($(form));
+
+      }
+        
+      $(form).ajaxSubmit({
+        success:function(res){
+
+          wait_me($(form), 'hide');
+
+          if(res.msg){
+
+            pop_up_msg(res.msg, 'success', function(){
+
+              $('.btn-submit').prop('disabled', false);
+
+              if(redirect) window.location.replace(redirect);
+              else if(typeof cllback=='function'){
+                cllback(form, res);
+              }
+
+            });
+
+          }
+
+            //$.notify(res.msg, 'success');
+        },
+        error:function(res){
+
+          wait_me($(form), 'hide');
+
+          var msg="Request failed to process, try again later.";
+
+          if(res.responseJSON && res.responseJSON.msg){
+            msg=res.responseJSON.msg;
+          }
+
+          pop_up_msg(msg, 'error');
+          $('.btn-submit').prop('disabled', false);
+
+        }
+
+      });
+
+    } //End of ajax form definition
+
+
+    $(function(){ 
+
+        $('.carousel').carousel({
+           interval: 3000
+        });
+
+        $('.contact_our_sales_team_email_send_form').on('submit', function(event){
+
+        
+            event.preventDefault();
+
+            var self = $(this);
+            // ajax_form(self);
+            ajax_form(self, function(){
+               
+                $('.contact_our_sales_team_email_send_form').hide(); 
+
+                $('.success-msg').removeClass('d-none');
+               
+           });
+
+        }); 
     });
+
+
+
 </script>
 </body>
 </html>
