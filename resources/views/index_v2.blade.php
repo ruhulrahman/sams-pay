@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
     <link rel="stylesheet" href="{{ asset('js/waitMe/waitMe.min.css') }}">
-    <link rel="shortcut icon" href="{{ asset('static/akaunting/fevicon.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('static/webfront/fevicon.png') }}" type="image/x-icon">
 
     @css('noty/lib/noty.css')
     @css('noty/lib/themes/sunset.css')
@@ -237,7 +237,7 @@
 <nav class="navbar navbar-expand-sm navbar-light">
     <div class="container" style="padding: 0px;">
         <a class="navbar-brand" href="{{ url('/') }}">
-            <img class="w-56" src="{{ asset('static/akaunting/sams_pay_logo.png') }}" width="150">
+            <img class="w-56" src="{{ asset('static/webfront/sams_pay_logo.png') }}" width="150">
         </a>
         <button class="navbar-toggler" type="button" 
                 data-toggle="collapse"
@@ -326,13 +326,13 @@
                     <!-- The slideshow -->
                     <div class="carousel-inner">
                         <div class="carousel-item active">
-                            <img src="{{ asset('static/akaunting/1.jpg') }}" alt="Los Angeles" width="1100" height="500">
+                            <img src="{{ asset('static/webfront/1.jpg') }}" alt="Los Angeles" width="1100" height="500">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('static/akaunting/2.jpg') }}" alt="Chicago" width="1100" height="500">
+                            <img src="{{ asset('static/webfront/2.jpg') }}" alt="Chicago" width="1100" height="500">
                         </div>
                         <div class="carousel-item">
-                            <img src="{{ asset('static/akaunting/3.jpg') }}" alt="New York" width="1100" height="500">
+                            <img src="{{ asset('static/webfront/3.jpg') }}" alt="New York" width="1100" height="500">
                         </div>
                     </div>
                     
@@ -361,7 +361,7 @@
         </div>
         <div class="row">
             <div class="col-md-12 bookkeeping">
-                <img src="{{ asset('static/akaunting/agent_onboard.png') }}">
+                <img src="{{ asset('static/webfront/agent_onboard.png') }}">
             </div>
         </div>
 
@@ -771,7 +771,7 @@ communications, commissions, etc. in one place.</h6>
               <div class="col-md-4 col-sm-12">
                 <div class="footer-widget">
                   <div class="widget-about">
-                    <img src="{{ asset('static/akaunting/sams_pay_logo.png') }}" width="200" alt="" class="img-fluid">
+                    <img src="{{ asset('static/webfront/sams_pay_logo.png') }}" width="200" alt="" class="img-fluid">
                     <p class="ff" style="color: #2e1153;font-weight: 400;">SAMS Pay is the trading name of SAMS Global Commission Payment Service.</p>
                     <!-- <ul class="contact-details">
                       <li>
