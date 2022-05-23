@@ -80,3 +80,12 @@ Route::get(
 
 
 Route::get('/download/{name}/{hash_args}', 'DownloadController@index');
+
+Route::domain(
+    'demo.samspay.co.uk'
+)->group(function(){
+
+    Route::get('/', 'University\HomeController@uni_uclan');
+    Route::get('/agent', 'Agent\AgentController@uclan_agent');
+
+});
