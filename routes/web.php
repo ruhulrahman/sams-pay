@@ -24,7 +24,19 @@ Route::domain(
 
 });
 
-Route::get('/', 'HomeController@index')->name('home');
+Route::domain(
+    'demo.samspay.co.uk'
+)->group(function(){
+
+    Route::get('/', 'University\HomeController@uni_uclan');
+    Route::get('/agent', 'Agent\AgentController@uclan_agent');
+
+});
+
+//Route::get('/', 'HomeController@index')->name('home');
+Route::get('/', 'HomeController@index_v2')->name('home');
+
+Route::post('contact-us', 'HomeController@post_contact_us');
 
 Route::get('/uclan', function(){
     return Redirect::away('https://uclan.samspay.co.uk');

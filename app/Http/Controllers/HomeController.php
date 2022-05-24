@@ -3,18 +3,25 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Mail;
 
 class HomeController extends Controller{
 
     public function __construct(){
 
-        $this->middleware('auth', ['except'=>['test_emails','index', 'test']]);
+        $this->middleware('auth', ['except'=>['test_emails','index', 'test', 'index_v2', 'post_contact_us']]);
 
     }
 
     public function index(){
 
         return view('home');
+
+    }
+
+    public function index_v2(){
+
+        return view('index_v2');
 
     }
 
@@ -90,6 +97,39 @@ class HomeController extends Controller{
         if(empty($email)){
             die('Email test name not specified');
         }else return $email;
+
+    }
+
+
+    public function post_contact_us(Request $req){ 
+
+        $validator=\Validator::make($req->all(), [ 
+                'first_name'=>'required', 
+                'last_name'=>'required', 
+                'email'=>'required', 
+                'phone'=>'required', 
+                'message'=>'required'
+            
+            ]);
+
+        if($validator->fails()){
+            $errors=$validator->errors()->all();
+            return response(['msg'=>$errors[0]], 422);
+        }
+
+        $data['first_name'] =$req->first_name;
+        $data['last_name'] =$req->last_name;
+        $data['email'] =$req->email;
+        $data['phone'] =$req->phone;
+        $data['message_content'] =$req->message;
+
+
+        Mail::send('emails.home.contact_our_sales_team',$data, function ($message) use($req) {
+            $message->from('sales@samspay.co.uk');
+            $message->to('sales@samspay.co.uk')->subject("Contact Form Submission by {$req->email}");
+        });
+ 
+        return ['msg'=>'Thanks for contacting us! Our team will get in touch with you soon.']; 
 
     }
 
