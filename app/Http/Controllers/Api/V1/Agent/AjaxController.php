@@ -154,6 +154,7 @@ class AjaxController extends Controller
 				}
 			}
 
+			$studentsCount = $query->count();
 			$studentList = $query->paginate($default_per_page);
 
 			foreach($studentList as $student){
@@ -169,7 +170,8 @@ class AjaxController extends Controller
 			}
 
 			return res_msg('Agent student data list', 200, [
-				'studentList' => $studentList
+				'studentList' => $studentList,
+				'studentsCount' => $studentsCount,
 			]);
 
 		} else if ($name == "get_future_payment_student_list") {

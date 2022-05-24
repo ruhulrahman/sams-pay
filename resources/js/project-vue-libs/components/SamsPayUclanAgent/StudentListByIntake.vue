@@ -95,7 +95,7 @@
                         </router-link> -->
                             <router-link class="btn btn-primary waves-effect waves-float waves-light mr-1" :to="'/unassigned-students/'+$route.params.id">Add Students</router-link>
                             
-                            <button @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            <button v-if="studentsCount" @click="submitAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
                                 Submit List
                             </button>
 
@@ -321,6 +321,7 @@ export default{
     data:()=>{
         return {
             studentList: null,
+            studentsCount: 0,
             regionList: [],
             regionCountryList: [],
             statusTreeSlectList: [],
@@ -502,6 +503,7 @@ export default{
                     const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
                     return Object.assign({}, item, { submission_status: StatusData })
                 });
+                this.studentsCount = res.data.studentsCount
                 this.paginationData(res.data.studentList)
 
             } catch (err) {
@@ -521,10 +523,17 @@ export default{
                 buttonsStyling: false
             })
 
+            let desc = ''
+            if (this.studentsCount == 1) {
+                desc = `Do you want to submit ${this.studentsCount} student to this list?`
+            } else {
+                desc = `Do you want to submit ${this.studentsCount} students to this list?`
+            }
+
             swalWithBootstrapButtons.fire({
                 // title: 'Agent Student Submission',
                 title: 'Student Submission To ' + this.intakeItem.name + ' List',
-                html: "Do you want to submit the students to this list?",
+                html: desc,
                 icon: 'info',
                 showCancelButton: true,
                 confirmButtonText: 'Yes',
