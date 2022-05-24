@@ -116,7 +116,7 @@
                                                     >
                                                         <polyline points="20 6 9 17 4 12"></polyline></svg></span>
                                                     </div>
-                                                    <small class="emp_post text-muted" >
+                                                    <small v-if="item.dob" class="emp_post text-muted" >
                                                         <span v-html="dDate(item.dob)"></span>
                                                     </small>
                                                     <small>
