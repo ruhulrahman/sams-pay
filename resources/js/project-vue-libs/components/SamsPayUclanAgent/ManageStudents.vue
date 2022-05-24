@@ -157,7 +157,7 @@
                                                     placeholder="Select end date"/>
                                         </div>
                                     </div>
-                                    <div class="col-12">
+                                    <!-- <div class="col-12">
                                         <div class="form-group">
                                             <label for="course_level_id"><b>Course Level</b></label>
                                             <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
@@ -168,7 +168,7 @@
                                             <label for="course_title"><b>Course Title</b></label>
                                             <input type="text" v-model="editItem.subject" class="form-control" id="course_title" placeholder="Enter course title">
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label for="country_id"><b>Country</b></label>
