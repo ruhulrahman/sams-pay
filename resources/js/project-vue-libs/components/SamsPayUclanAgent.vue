@@ -526,4 +526,10 @@ export default {
   margin-top: 8px;
   border-radius: 25px;
 }
+#header_backgroud {
+    background: #fbf581 !important;
+    z-index: 999 !important;
+    line-height: 1;
+    min-height: auto;
+}
 </style>
