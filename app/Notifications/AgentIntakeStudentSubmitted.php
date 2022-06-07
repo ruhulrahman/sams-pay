@@ -47,8 +47,8 @@ class AgentIntakeStudentSubmitted extends Notification{
             'model'=>get_class($this->as_list),
             'model_id'=>$this->as_list->id,
             'url'=> $url,
-            'msg'=>$msg,
-            'creator'=>$this->creator,
+            'msg'=> $msg,
+            'creator'=> $this->creator,
             'created_at'=>now()->toDateTimeString()
         ];
 
