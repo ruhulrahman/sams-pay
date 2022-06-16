@@ -97,10 +97,10 @@
                             <i data-feather="send"></i>
                             Send Invitation Email
                         </button> -->
-                        <button v-if="!send_email_action_checkbox" class="btn btn-success waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
+                        <!-- <button v-if="!send_email_action_checkbox" class="btn btn-success waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
                             <i data-feather="send"></i>
                             Send Invitation Email
-                        </button>
+                        </button> -->
                         
                         <!-- <b-dropdown class="ml-2" text="Download" variant="outline-primary">
                             <b-dropdown-item  download :href="download_url">
@@ -109,7 +109,7 @@
                         </b-dropdown> -->
                         <a :href="download_url" download v-tooltip="'Download to excel'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
                         <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i> -->
-                        <i class="fa fa-envelope-o custom-class text-uclan cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation()" v-tooltip="'Send Invitation email to all pending agents'"></i>
+                        <i class="fa fa-envelope-o custom-class text-uclan cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation(true)" v-tooltip="'Send Invitation email to all pending agents'"></i>
                     </div>
                 </div>
             </div>
@@ -1125,7 +1125,7 @@ export default{
             var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'), params);
             this.agentAgreementHisotryList = res.data.list
         },
-        invitation_confirmation: function(){
+        invitation_confirmation: function(checked_all){
             if(!this.permission_check('agent_send_mail')) {
                 return;
             }
@@ -1148,12 +1148,14 @@ export default{
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.send_invitation_email()
+                    this.send_invitation_email(checked_all)
                 }
             })
         },
-        send_invitation_email: async function(){
+        send_invitation_email: async function(checked_all = false){
 
+            
+                    console.log('checked_all', checked_all)
             // this.$refs.invitation_confirmation.hide();
 
             var ref=this;
@@ -1161,11 +1163,9 @@ export default{
             var url=ref.url('api/v1/uclan/ajax/send_invitation_emails');
 
             try{
-
+                ref.form.send_invitation.checked_all=checked_all;
                 ref.wait_me('.agency-list-card');
                 var res=await jq.post(url, ref.form.send_invitation);
-
-                ref.form.send_invitation.checked_all=false;
                 ref.form.send_invitation.agent_ids=[];
                 this.getListData();
                 // ref.alert(res.msg);

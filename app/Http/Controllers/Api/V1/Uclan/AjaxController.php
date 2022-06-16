@@ -2412,19 +2412,19 @@ class AjaxController extends Controller{
 
 		}elseif($name=="send_invitation_emails"){
 
-			$validator= \Validator::make($req->all(), [
-				'checked_all'=>'required',
-				'agent_ids'=>'required|array'
-			],[
-				'agent_ids.required'=>'Please select at least one agency.'
-			]);
+			// $validator= \Validator::make($req->all(), [
+			// 	'checked_all'=>'required',
+			// 	'agent_ids'=>'required|array'
+			// ],[
+			// 	'agent_ids.required'=>'Please select at least one agency.'
+			// ]);
 	  
-			if($validator->fails()){
+			// if($validator->fails()){
 				
-				$errors=$validator->errors()->all();
-				return response(['msg'=>$errors[0]], 422);
+			// 	$errors=$validator->errors()->all();
+			// 	return response(['msg'=>$errors[0]], 422);
 	  
-			}
+			// }
 
 			$uni=$auth_user->university;
 
@@ -2434,10 +2434,99 @@ class AjaxController extends Controller{
 			$date_time=now()->toDateTimeString();
 
 			if($req->checked_all=='true'){
-				$qb=new \App\Models\AgentCompany;
+				// $qb=new \App\Models\AgentCompany;
+				
+				$agent_status_pending = get_status('uni_agent_status_pending');
+				$qb=$auth_uni->agent_companies()->where('uni_status_id', $agent_status_pending->id);
 			}else{
 				$qb=model('AgentCompany')::whereIn('id', $req->agent_ids);
 			}
+
+			$expire_at=now()->addDays(30)->toDateTimeString();
+			$added_by=$auth_user->id;
+
+			$data_array=[];
+			$mail_array=[];
+
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::where([
+				'uni_id' => $auth_uni->id,
+				'email_code' => 'agent_invitation',
+				'type' => 'university',
+				'email_type' => 'template',
+			])->first();
+
+			foreach($qb->cursor() as $key=>$row){
+
+				if(empty($row->email)){
+					continue;
+				}
+
+				$signup_token=(string) \Str::uuid();
+
+				array_push($data_array, [
+				  'university_id'=>$uni->id,
+				  'agent_company_id'=>$row->id,
+				  'signup_token'=>$signup_token,
+				  'expire_at'=>$expire_at,
+				  'status'=>'sent',
+				  'added_by'=>$added_by,
+				  'created_at'=>$date_time
+				]);
+	  
+				$html_body=$mail_view->with([
+				  'to_name'=>$row->name,
+				  'signup_token'=>$signup_token,
+				  'to_email'=>$row->email
+				])->render();
+
+				try{
+
+					$mail=new \App\Helpers\SendMailViaDbConfig($auth_uni, $subject);
+
+					$mail->setBody(
+						$html_body
+					)->setRecipient(
+						$row->email
+					)->send();
+
+				}catch(\Exception $ex){					
+					return res_msg($ex->getMessage(), 403);					
+				}
+
+				act_log([
+					'code'=>'agent_invitation_batch_email',
+					'model'=>$row,
+					'action'=>'Add',
+					'subject'=> "Invitation email sent to {$row->name} agent",
+					'user'=>$auth_user,
+				]);
+				
+			
+				$marketingSuiteEmail->update([
+					'total_mail_sent' => $marketingSuiteEmail->total_mail_sent + 1
+				]);
+	  
+			}
+			
+			$marketingSuiteEmail->update([
+				'sent_at' => now()
+			]);
+
+			model('AgentInvitation')::insert($data_array);
+
+			return res_msg('Invitation email sent to selected agents.');
+
+		}elseif($name=="send_invitation_emails_for_all_agents"){
+
+			$uni=$auth_user->university;
+
+			$mail_view=new \App\Mail\University\AgentInvitationEmailTemplate($uni, $auth_user);
+
+			$subject= $mail_view->subject;
+			$date_time=now()->toDateTimeString();
+
+			$agent_status_pending = get_status('uni_agent_status_pending');
+			$qb=$auth_uni->agent_companies()->where('uni_status_id', $agent_status_pending->id);
 
 			$expire_at=now()->addDays(30)->toDateTimeString();
 			$added_by=$auth_user->id;
