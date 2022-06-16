@@ -1153,9 +1153,7 @@ export default{
             })
         },
         send_invitation_email: async function(checked_all = false){
-
             
-                    console.log('checked_all', checked_all)
             // this.$refs.invitation_confirmation.hide();
 
             var ref=this;
