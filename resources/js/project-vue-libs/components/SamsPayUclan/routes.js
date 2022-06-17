@@ -56,7 +56,9 @@ import Communications from './Gateway/Communications.vue';
 import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
 import Logout from './Logout.vue';
-import Invoices from './Invoice/Invoices-old';
+import InvoiceIntakeList from './Invoice/InvoiceIntakeList';
+import Invoices from './Invoice/Invoices';
+import InvoiceDetails from './Invoice/InvoiceDetails';
 import UserSignUp from './UserSignUp.vue';
 
 import ChangePassword from './User/ChangePassword.vue';
@@ -274,11 +276,23 @@ export default [
     path: '/logout',
     component: Logout,
     name: 'Logout'
-  }, {
+  },
+  {
+    path: '/gateway/invoice-intake-list',
+    component: InvoiceIntakeList,
+    name: 'InvoiceIntakeList'
+  },
+  {
     path: '/invoices',
     component: Invoices,
     name: 'Invoices'
-  }, {
+  },
+  {
+    path: '/invoices-details',
+    component: InvoiceDetails,
+    name: 'InvoiceDetails'
+  },
+  {
     path: '/user-signup/:token',
     component: UserSignUp,
     name: 'UserSignUp'

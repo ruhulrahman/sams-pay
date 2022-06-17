@@ -491,6 +491,13 @@ export default{
                                 icon:'file-text',
                                 permission: 'dispute_list',
                             },
+                            {
+                                id:'invoice_list',
+                                label:'invoices List',
+                                url:'/gateway/invoice-intake-list',
+                                icon:'file-text',
+                                permission: 'invoices',
+                            },
                         ]
                     },{
                         id:'invoices',

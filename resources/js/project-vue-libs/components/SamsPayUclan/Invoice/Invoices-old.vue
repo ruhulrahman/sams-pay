@@ -44,7 +44,7 @@ import feather from 'feather-icons';
 export default{
 	name: 'Invoices',
     metaInfo: {
-        titleTemplate: 'UCLan | Invoices'
+        titleTemplate: '%s | Invoices'
     },
 	components:{
 		MainLayout
