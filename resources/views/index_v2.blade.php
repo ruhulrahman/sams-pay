@@ -688,6 +688,26 @@ communications, commissions, etc. in one place.</h6>
                             <textarea type="text" class="form-control" name="message" placeholder="How can we help you?"></textarea>
                           </div>
                         </div>
+
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-6 text-right">
+                                <input type="hidden" name="key" value="{{ $captcha['key'] }}"/>
+                                <img id="captcha-img" src="{{ $captcha['img'] }}"/>
+                            </div>
+                            <div class="col-6">                               
+
+                                <div class="input-group mb-3">
+                                    <input type="text" name="captcha" class="form-control" placeholder="Fill up valid captcha value"/>
+                                    <div class="input-group-append">
+                                      <button class="btn btn-outline-secondary tooltips" type="button" id="refresh-captcha" title="Refresh Captcha">
+                                        <i id="refresh-captcha-icon" class="fa fa-refresh"></i>
+                                      </button>
+                                    </div>
+                                  </div>
+
+                            </div>
+                        </div>
+
                         <div class="row" style="margin-top: 20px;">
                           <div class="col">
                             <span class="ff">SAMS Global Solutions needs the contact information you provide to us to contact you about our products and services. You may unsubscribe from these communications at any time. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, please review our <a href="https://samsglobal.co.uk/privacy-policy">Privacy Policy</a>.</span>
@@ -958,7 +978,23 @@ communications, commissions, etc. in one place.</h6>
     } //End of ajax form definition
 
 
-    $(function(){ 
+    $(function(){
+
+        $('.tooltips').tooltip();
+
+        $('#refresh-captcha').on('click', function(){
+
+            $('#refresh-captcha-icon').addClass('fa-spin');
+
+            $.get("{{ url('captcha/api/math') }}", function(res){
+                $('#captcha-img').attr('src', res.img);
+                $("input[name='key']").val(res.key);
+                $("input[name='captcha']").val('');
+            }).always(function(){
+                $('#refresh-captcha-icon').removeClass('fa-spin');
+            });
+
+        });
 
         $('.carousel').carousel({
            interval: 3000

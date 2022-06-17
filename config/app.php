@@ -177,7 +177,7 @@ return [
 
         // Excel Import Export Library
         Maatwebsite\Excel\ExcelServiceProvider::class,
-
+        Mews\Captcha\CaptchaServiceProvider::class,
     ],
 
     /*
@@ -231,7 +231,7 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
         // Excel Import Export Library
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
-
+        'Captcha' => Mews\Captcha\Facades\Captcha::class,
     ],
 
 ];

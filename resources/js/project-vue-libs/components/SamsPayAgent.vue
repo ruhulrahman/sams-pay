@@ -358,4 +358,72 @@ export default {
 .badge-purple {
     background-color: #7367F0;
 }
+.box-shadow {
+  box-shadow: 0px 1px 3px #c2c2c2 !important
+}
+.zoom {
+  transition: 400ms;
+}
+.zoom:hover {
+  transform: scale(1.5);
+}
+.card {
+    box-shadow: none !important;
+}
+.btn {
+      border-radius: 50px !important;
+}
+
+.modal .modal-header {
+    background-color: #047eaf !important;
+}
+.modal-title {
+    color: #FFF !important;
+}
+.modal-title > span {
+    color: #FFF !important;
+}
+.guideline_div {
+    /* border: 2px dashed rgb(115 103 240) !important; */
+    border: 2px dashed rgb(4, 126, 175) !important;
+    /* width: 100% !important;
+    height: 100% !important; */
+}
+
+.text_by_other {
+    background: #e4e6eb;
+    color: #000;
+    margin: 0px;
+    padding: 10px 10px 10px 10px;
+    border-radius: 20px 15px 15px 0px;
+}
+.text_by_me {
+    background: rgb(4, 126, 175);
+    color: #FFF;
+    padding: 10px 10px 10px 10px;
+    border-radius: 15px 20px 0px 15px;
+}
+.text_by_me a{
+    color: rgb(200, 255, 0);
+}
+.text_by_me a:hover{
+    color: rgba(200, 255, 0, 0.651);
+}
+.comment_block_white{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
+}
+.comment_block_gray{
+  padding: 5px;
+  background-color: #e4e6eb;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
+}
+.border-right-light-gray{
+  border-right: 2px solid #b8b8b8;
+}
 </style>
