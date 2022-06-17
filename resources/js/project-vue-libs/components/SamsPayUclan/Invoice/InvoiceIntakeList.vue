@@ -57,52 +57,17 @@
                     <!-- <div v-if="cn(item, 'intake_status.code', null) &&item.intake_status.code == 'intake_status_published'"> -->
                     <div v-if="item.related_agents">
                       <div>
-                        <span v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="d-block"
-                          v-show="item.related_agents"
-                          v-html="item.related_agents"
-                          v-tooltip="item.related_agents > 1 ? item.related_agents + ' Lists Submitted' : item.related_agents + ' List Submitted'"></span>
-                        <strong
-                          v-else
-                          class="d-block"
-                          v-show="item.related_agents"
-                          v-html="item.related_agents"
-                          v-tooltip="item.related_agents > 1 ? item.related_agents + ' Lists Submitted' : item.related_agents + ' List Submitted'"
-                        ></strong>
-                        <!-- <span class="text-danger" v-html="random_number()" v-tooltip="random_number() + ' Agents Have Invoice'"></span> -->
+                        <span class="d-block" v-html="'10'"></span>
                       </div>
-                      <!-- <div v-else>
-                                            <strong class="d-block">10</strong>  
-                                            <span class="text-danger">2</span>
-                                        </div> -->
                     </div>
                     <span v-else>-</span>
                   </td>
 
                   <td class="text-center students">
-                    <!-- <div v-if="cn(item, 'intake_status.code', null) && item.intake_status.code == 'intake_status_published'"> -->
-                    <div v-if="item.related_students">
-                      <div>
-                        <span v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="d-block"
-                          v-show="item.related_students"
-                          v-html="item.related_students"
-                          v-tooltip="item.related_students > 1 ? item.related_students + ' Students Submitted' :  item.related_students + ' Student Submitted'"></span>
-                        <strong
-                          v-else
-                          class="d-block"
-                          v-show="item.related_students"
-                          v-html="item.related_students"
-                          v-tooltip="item.related_students > 1 ? item.related_students + ' Students Submitted' :  item.related_students + ' Student Submitted'"></strong>
-                        <!-- <span class="text-danger" v-html="random_number()"  v-tooltip="random_number() + ' Students Have Invoice'"></span> -->
-                      </div>
-                      <!-- <div v-else>
-                                            <strong class="d-block">50</strong>  
-                                            <span class="text-danger">10</span>
-                                        </div> -->
-                    </div>
-                    <span v-else>-</span>
+                    <span class="d-block" v-html="'6'"></span>
                   </td>
                   <td class="text-center">
-                    <span class="font-weight-bolder" v-html="item.total_case"></span>
+                    <span class="d-block" v-html="'4'"></span>
                   </td>
                 </tr>
               </tbody>

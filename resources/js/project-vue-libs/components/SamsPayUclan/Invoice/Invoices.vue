@@ -29,7 +29,7 @@
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Submitted
-                                            <span class="badge badge-primary badge-pill" v-html="'20'"></span>
+                                            <span class="badge badge-primary badge-pill" v-html="'10'"></span>
                                         </span>
                                     </span>
                                 </button>
@@ -42,7 +42,7 @@
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Confirmed 
-                                            <span class="badge badge-primary badge-pill" v-html="'12'"></span>
+                                            <span class="badge badge-primary badge-pill" v-html="'6'"></span>
                                         </span> 
                                     </span>
                                 </button>
@@ -55,7 +55,7 @@
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title"> Paid 
-                                            <span class="badge badge-primary badge-pill" v-html="'8'"></span>
+                                            <span class="badge badge-primary badge-pill" v-html="'4'"></span>
                                         </span> 
                                     </span>
                                 </button>
@@ -68,11 +68,11 @@
                             </div>
 
                             <div id="confirmed" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                <submitted ref="submitted_list"/>
+                                <confirmed ref="confirmed_list"/>
                             </div>
 
                             <div id="paid" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                <submitted ref="submitted_list"/>
+                                <paid ref="paid_list"/>
                             </div>
 
                         </div>
@@ -91,12 +91,16 @@
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import Submitted from './Submitted.vue';
+import Confirmed from './Confirmed.vue';
+import Paid from './Paid.vue';
 
 export default{
     name: 'AgentWiseStudentList',
     components:{
         MainLayout,
         Submitted,
+        Confirmed,
+        Paid
     },
     data:()=>{
         return {
@@ -124,9 +128,9 @@ export default{
             if (menuItem == 'one') {
                 this.$refs.submitted_list;
             } else if (menuItem == 'two') {
-                this.$refs.submitted_list
+                this.$refs.confirmed_list
             } else if (menuItem == 'three') {
-                this.$refs.submitted_list
+                this.$refs.paid_list
             }
             // this.gateway_count_student_by_statuses();
         },
