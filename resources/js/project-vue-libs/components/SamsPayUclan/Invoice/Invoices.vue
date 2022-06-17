@@ -11,7 +11,7 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Invoices</li>
+                                <li class="breadcrumb-item active">Intake wise invoices</li>
                             </ol>
                         </div>
                     </div>
@@ -24,38 +24,38 @@
                 <section class="modern-horizontal-wizard">
                     <div class="bs-stepper wizard-modern modern-wizard-example">
                         <div class="bs-stepper-header">
-                            <div v-if="permission_check('international_office')" class="step" :class="{ active: isActive('one') }">
+                            <div class="step" :class="{ active: isActive('one') }">
                                 <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Submitted
-                                            <span class="badge badge-primary badge-pill" v-html="'4'"></span>
+                                            <span class="badge badge-primary badge-pill" v-html="'20'"></span>
                                         </span>
                                     </span>
                                 </button>
                             </div>
-                            <div v-if="permission_check('finance_office')" class="line">
+                            <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div v-if="permission_check('finance_office')" class="step" :class="{ active: isActive('two') }">
+                            <div class="step" :class="{ active: isActive('two') }">
                                 <button  @click="setActive('two')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title">Confirmed 
-                                            <span class="badge badge-primary badge-pill" v-html="'4'"></span>
+                                            <span class="badge badge-primary badge-pill" v-html="'12'"></span>
                                         </span> 
                                     </span>
                                 </button>
                             </div>
-                            <div v-if="permission_check('confirmed_list')" class="line">
+                            <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div v-if="permission_check('confirmed_list')" class="step" :class="{ active: isActive('three') }">
+                            <div class="step" :class="{ active: isActive('three') }">
                                 <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
                                         <span class="bs-stepper-title"> Paid 
-                                            <span class="badge badge-primary badge-pill" v-html="'4'"></span>
+                                            <span class="badge badge-primary badge-pill" v-html="'8'"></span>
                                         </span> 
                                     </span>
                                 </button>
@@ -68,11 +68,11 @@
                             </div>
 
                             <div id="confirmed" class="content wait_me_list_data" :class="{ active: isActive('two') }"> 
-                                
+                                <submitted ref="submitted_list"/>
                             </div>
 
                             <div id="paid" class="content wait_me_list_data" :class="{ active: isActive('three') }"> 
-                                
+                                <submitted ref="submitted_list"/>
                             </div>
 
                         </div>
@@ -121,14 +121,13 @@ export default{
     methods:{
         setActive: function (menuItem) {
             this.activeItem = menuItem // no need for Vue.set()
-            console.log('menuItem', menuItem)
-            // if (menuItem == 'one') {
-            //     this.$refs.submitted_list;
-            // } else if (menuItem == 'two') {
-            //     this.$refs.fo_student_list.getFinanceOfficeListData();
-            // } else if (menuItem == 'three') {
-            //     this.$refs.confirm_student_list.getConfirmedListData();
-            // }
+            if (menuItem == 'one') {
+                this.$refs.submitted_list;
+            } else if (menuItem == 'two') {
+                this.$refs.submitted_list
+            } else if (menuItem == 'three') {
+                this.$refs.submitted_list
+            }
             // this.gateway_count_student_by_statuses();
         },
         isActive: function (menuItem) {
@@ -250,8 +249,6 @@ export default{
                         label: item.course_level.name
                     }
                 });
-                console.log('this.courseLevelList', this.courseLevelList)
-
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
