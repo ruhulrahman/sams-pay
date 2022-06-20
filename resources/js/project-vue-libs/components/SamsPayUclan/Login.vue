@@ -136,7 +136,8 @@ export default {
                 if (res.data.user.reset_password == 1) {
                     ref.$router.push('/reset-password');
                 } else {
-                    ref.$router.push('/dashboard');
+                    this.$router.replace(sessionStorage.getItem('redirectPath') || '/dashboard');
+                    sessionStorage.removeItem('redirectPath');
                 }
 
 

@@ -86,8 +86,10 @@ router.beforeEach((to, from, next)=>{
 
   if(to.name == 'UniversitySignup' || to.name == 'ForgotPassword' || to.name == 'UserSignUp' || to.name=='') next();
 
-  else if(to.name!=='Login' && !api_token) next({ name: 'Login' });
-  else if(to.name=='Login' && api_token) next('/dashboard');
+  else if(to.name!=='Login' && !api_token) {
+    sessionStorage.setItem('redirectPath', to.path)
+     next({ name: 'Login' });
+  } else if(to.name=='Login' && api_token) next('/dashboard');
   else next();
   
 });
