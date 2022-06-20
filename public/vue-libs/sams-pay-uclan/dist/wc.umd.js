@@ -13544,6 +13544,17 @@ module.exports = isObject;
 
 /***/ }),
 
+/***/ "1b21":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Invoices_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("ebaa");
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Invoices_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Invoices_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* unused harmony reexport * */
+
+
+/***/ }),
+
 /***/ "1b45":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -14613,6 +14624,13 @@ module.exports = overRest;
 
 })));
 
+
+/***/ }),
+
+/***/ "231b":
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
 
 /***/ }),
 
@@ -73456,6 +73474,17 @@ module.exports = cloneTypedArray;
 
 /***/ }),
 
+/***/ "c910":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_InvoiceDetails_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("231b");
+/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_InvoiceDetails_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_InvoiceDetails_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* unused harmony reexport * */
+
+
+/***/ }),
+
 /***/ "c945":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -82100,6 +82129,13 @@ module.exports = isPrototype;
 
 /***/ }),
 
+/***/ "ebaa":
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+
+/***/ }),
+
 /***/ "ebe4":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -90672,12 +90708,12 @@ var NotFoundvue_type_template_id_a884619e_staticRenderFns = []
 
 // CONCATENATED MODULE: ./components/SamsPayUclan/NotFound.vue?vue&type=template&id=a884619e&
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=83da1c02&
-var MainLayoutvue_type_template_id_83da1c02_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"main-header"},[_c('nav',{staticClass:"header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center",attrs:{"data-nav":"brand-center"}},[_c('div',{staticClass:"navbar-container d-flex content"},[_c('div',{staticClass:"d-flex align-items-center"},[_c('ul',{staticClass:"nav navbar-nav d-xl-none mr-50"},[_c('li',{staticClass:"nav-item"},[_c('i',{staticClass:"fa fa-bars font-size-20 hand text-uclan",on:{"click":function($event){return _vm.toggle_modal_form()}}})])]),_c('ul',{staticClass:"nav navbar-nav mr-auto"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[_c('img',{attrs:{"src":_vm.cn(_vm.store_uni, 'logo_url', '-'),"height":"50"},on:{"error":_vm.img_on_error}})])])])]),_c('ul',{staticClass:"nav navbar-nav align-items-center ml-auto"},[_c('li',{directives:[{name:"click-outside",rawName:"v-click-outside",value:(_vm.close_bell_notifications),expression:"close_bell_notifications"}],staticClass:"nav-item dropdown dropdown-notification mr-25",class:_vm.flag.show_bell_notifications?'show':''},[_c('a',{staticClass:"nav-link",attrs:{"href":"javascript:void(0);","data-toggle":"dropdown"},on:{"click":function($event){return _vm.toggle_bell_notifications()}}},[_c('i',{staticClass:"ficon",attrs:{"data-feather":"bell"}}),(_vm.list.bell_notifications.length)?_c('span',{staticClass:"badge badge-pill badge-danger badge-up",domProps:{"innerHTML":_vm._s(_vm.list.bell_notifications.length)}}):_vm._e()]),_c('ul',{staticClass:"dropdown-menu dropdown-menu-media dropdown-menu-right bell-n-dropdown-ul",class:_vm.flag.show_bell_notifications?'show':''},[_c('li',{staticClass:"dropdown-menu-header"},[_c('div',{staticClass:"dropdown-header d-flex"},[_c('h4',{staticClass:"notification-title mb-0 mr-auto"},[_vm._v("Notifications")]),(_vm.list.bell_notifications.length)?_c('div',{staticClass:"badge badge-pill badge-light-primary"},[_c('span',{domProps:{"innerHTML":_vm._s(_vm.list.bell_notifications.length)}}),_vm._v(" New ")]):_vm._e()])]),(_vm.list.bell_notifications.length)?_c('li',{staticClass:"scrollable-container media-list"},_vm._l((_vm.list.bell_notifications),function(row,index){return _c('a',{key:index,staticClass:"d-flex"},[_c('div',{staticClass:"media d-flex align-items-start"},[_c('div',{staticClass:"media-left"},[_c('div',{staticClass:"avatar bg-light-primary"},[_c('div',{staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(row.creator))}})])]),_c('div',{staticClass:"media-body"},[_c('p',{staticClass:"media-heading"},[(row.url)?_c('span',{staticClass:"font-weight-bolder text-uclan",domProps:{"innerHTML":_vm._s(row.subject+': ')},on:{"click":function($event){return _vm.goto_url(row)}}}):_c('span',{staticClass:"font-weight-bolder",domProps:{"innerHTML":_vm._s(row.subject+': ')}}),_c('span',{domProps:{"innerHTML":_vm._s(row.msg)}})]),_c('small',{staticClass:"notification-text"},[_c('i',{staticClass:"fa fa-user-o mr-25",attrs:{"aria-hidden":"true"}}),_c('span',{domProps:{"innerHTML":_vm._s(row.creator)}}),_c('i',{staticClass:"fa fa-clock-o mx-25",attrs:{"aria-hidden":"true"}}),_c('span',{domProps:{"innerHTML":_vm._s(_vm.dNow(row.created_at))}})])]),_c('div',{staticClass:"my-auto"},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Close'),expression:"'Close'"}],staticClass:"fa fa-times-circle text-secondary font-size-18",attrs:{"aria-hidden":"true"},on:{"click":function($event){return _vm.bell_notification_mark_as_read(row.id, index)}}})])])])}),0):_vm._e(),_c('li',{directives:[{name:"show",rawName:"v-show",value:(!_vm.list.bell_notifications.length),expression:"!list.bell_notifications.length"}],staticClass:"dropdown-menu-footer text-center"},[_vm._m(0)])])]),_c('li',{staticClass:"nav-item dropdown dropdown-user",class:_vm.flag.acc_dropdown?'show':''},[_c('a',{directives:[{name:"click-outside",rawName:"v-click-outside",value:(_vm.close_acc_dropdown),expression:"close_acc_dropdown"}],staticClass:"nav-link dropdown-toggle dropdown-user-link",attrs:{"id":"dropdown-user","href":"javascript:void(0);","data-toggle":"dropdown","aria-haspopup":"true","aria-expanded":"true"},on:{"click":function($event){return _vm.acc_dropdown()}}},[_c('div',{staticClass:"user-nav d-sm-flex d-none"},[_c('span',{staticClass:"user-name font-weight-bolder",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.store_auth_user, 'name', 'User'))}}),_c('span',{staticClass:"user-status"},[_vm._v("Admin")])]),_c('span',{staticClass:"avatar"},[_c('img',{staticClass:"round",attrs:{"src":_vm.url('static/vuexy/images/no_avatar.png'),"alt":"avatar","height":"40","width":"40"}}),_c('span',{staticClass:"avatar-status-online"})])]),_c('div',{staticClass:"dropdown-menu dropdown-menu-right",class:_vm.flag.acc_dropdown?'show':'',attrs:{"aria-labelledby":"dropdown-user"}},[_c('router-link',{staticClass:"dropdown-item",attrs:{"to":"/user/change-password"}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"key"}}),_vm._v(" Change Password ")]),_c('router-link',{staticClass:"dropdown-item",attrs:{"to":"/logout"}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"power"}}),_vm._v(" Logout ")])],1)])])])]),_vm._m(1),_c('div',{staticClass:"horizontal-menu-wrapper"},[_c('div',{staticClass:"header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border",attrs:{"role":"navigation"}},[_vm._m(2),_c('div',{staticClass:"shadow-bottom"}),_c('div',{staticClass:"navbar-container main-menu-content",attrs:{"data-menu":"menu-container"}},[_c('ul',{staticClass:"nav navbar-nav navbar-right",attrs:{"id":"main-menu-navigation","data-menu":"menu-navigation"}},[_vm._l((_vm.list.nav_menu),function(row){return [(_vm.permission_check(row.permission))?_c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),attrs:{"data-menu":"dropdown"},on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"to":row.url}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"href":"javascript:void(0)"}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu",class:row.class ? 'settings-dropdown' : ''},[_vm._l((row.children),function(inner_row){return [( _vm.permission_check(inner_row.permission))?_c('li',{key:inner_row.id},[_c('div',[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[(!inner_row.icon_type)?_c('i',{attrs:{"data-feather":inner_row.icon}}):_vm._e(),(inner_row.icon_type=='fontawesome')?_c('i',{class:inner_row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)]):_vm._e()]})],2):_vm._e()],1):_vm._e()]})],2)])])]),_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-body",staticStyle:{"min-height":"70vh"}},[_vm._t("default")],2)])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"}),_c('footer',{staticClass:"footer footer-static footer-light"},[_c('p',{staticClass:"clearfix mb-0"},[_c('span',{staticClass:"float-md-left d-block d-md-inline-block mt-25"},[_vm._v("COPYRIGHT © University of Central Lancashire "+_vm._s(_vm.dYear(new Date())))])])]),_vm._m(3),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-left',{attrs:{"show_sidebar":_vm.flag.show_modal_form,"title":"Mobile Menu"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('h4',[_c('span',{staticClass:"align-middle"},[_vm._v("Menu")])]),_c('ul',{staticClass:"nav navbar-nav mobile_menu"},[_vm._l((_vm.list.nav_menu),function(row){return [(_vm.permission_check(row.permission))?_c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",attrs:{"to":row.url}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu"},[_vm._l((row.children),function(inner_row){return [( _vm.permission_check(inner_row.permission))?_c('li',{key:inner_row.id},[_c('div',[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[(!inner_row.icon_type)?_c('i',{attrs:{"data-feather":inner_row.icon}}):_vm._e(),(inner_row.icon_type=='fontawesome')?_c('i',{class:inner_row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)]):_vm._e()]})],2):_vm._e()],1):_vm._e()]})],2)])],1)])])}
-var MainLayoutvue_type_template_id_83da1c02_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('strong',[_c('i',{staticClass:"fa fa-exclamation-triangle text-warning",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no notification. ")])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist-other-list d-none"},[_c('li',{staticClass:"auto-suggestion justify-content-between"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100 py-50"},[_c('div',{staticClass:"d-flex justify-content-start"},[_c('span',{staticClass:"mr-75",attrs:{"data-feather":"alert-circle"}}),_c('span',[_vm._v("No results found.")])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header"},[_c('ul',{staticClass:"nav navbar-nav flex-row"},[_c('li',{staticClass:"nav-item mr-auto"}),_c('li',{staticClass:"nav-item nav-toggle"},[_c('a',{staticClass:"nav-link modern-nav-toggle pr-0",attrs:{"data-toggle":"collapse"}},[_c('i',{staticClass:"d-block d-xl-none text-primary toggle-icon font-medium-4",attrs:{"data-feather":"x"}})])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"btn btn-primary btn-icon scroll-top",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"arrow-up"}})])}]
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=25fe5174&
+var MainLayoutvue_type_template_id_25fe5174_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"main-header"},[_c('nav',{staticClass:"header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center",attrs:{"data-nav":"brand-center"}},[_c('div',{staticClass:"navbar-container d-flex content"},[_c('div',{staticClass:"d-flex align-items-center"},[_c('ul',{staticClass:"nav navbar-nav d-xl-none mr-50"},[_c('li',{staticClass:"nav-item"},[_c('i',{staticClass:"fa fa-bars font-size-20 hand text-uclan",on:{"click":function($event){return _vm.toggle_modal_form()}}})])]),_c('ul',{staticClass:"nav navbar-nav mr-auto"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[_c('img',{attrs:{"src":_vm.cn(_vm.store_uni, 'logo_url', '-'),"height":"50"},on:{"error":_vm.img_on_error}})])])])]),_c('ul',{staticClass:"nav navbar-nav align-items-center ml-auto"},[_c('li',{directives:[{name:"click-outside",rawName:"v-click-outside",value:(_vm.close_bell_notifications),expression:"close_bell_notifications"}],staticClass:"nav-item dropdown dropdown-notification mr-25",class:_vm.flag.show_bell_notifications?'show':''},[_c('a',{staticClass:"nav-link",attrs:{"href":"javascript:void(0);","data-toggle":"dropdown"},on:{"click":function($event){return _vm.toggle_bell_notifications()}}},[_c('i',{staticClass:"ficon",attrs:{"data-feather":"bell"}}),(_vm.list.bell_notifications.length)?_c('span',{staticClass:"badge badge-pill badge-danger badge-up",domProps:{"innerHTML":_vm._s(_vm.list.bell_notifications.length)}}):_vm._e()]),_c('ul',{staticClass:"dropdown-menu dropdown-menu-media dropdown-menu-right bell-n-dropdown-ul",class:_vm.flag.show_bell_notifications?'show':''},[_c('li',{staticClass:"dropdown-menu-header"},[_c('div',{staticClass:"dropdown-header d-flex"},[_c('h4',{staticClass:"notification-title mb-0 mr-auto"},[_vm._v("Notifications")]),(_vm.list.bell_notifications.length)?_c('div',{staticClass:"badge badge-pill badge-light-primary"},[_c('span',{domProps:{"innerHTML":_vm._s(_vm.list.bell_notifications.length)}}),_vm._v(" New ")]):_vm._e()])]),(_vm.list.bell_notifications.length)?_c('li',{staticClass:"scrollable-container media-list"},_vm._l((_vm.list.bell_notifications),function(row,index){return _c('a',{key:index,staticClass:"d-flex"},[_c('div',{staticClass:"media d-flex align-items-start"},[_c('div',{staticClass:"media-left"},[_c('div',{staticClass:"avatar bg-light-primary"},[_c('div',{staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(row.creator))}})])]),_c('div',{staticClass:"media-body"},[_c('p',{staticClass:"media-heading"},[(row.url)?_c('span',{staticClass:"font-weight-bolder text-uclan",domProps:{"innerHTML":_vm._s(row.subject+': ')},on:{"click":function($event){return _vm.goto_url(row)}}}):_c('span',{staticClass:"font-weight-bolder",domProps:{"innerHTML":_vm._s(row.subject+': ')}}),_c('span',{domProps:{"innerHTML":_vm._s(row.msg)}})]),_c('small',{staticClass:"notification-text"},[_c('i',{staticClass:"fa fa-user-o mr-25",attrs:{"aria-hidden":"true"}}),_c('span',{domProps:{"innerHTML":_vm._s(row.creator)}}),_c('i',{staticClass:"fa fa-clock-o mx-25",attrs:{"aria-hidden":"true"}}),_c('span',{domProps:{"innerHTML":_vm._s(_vm.dNow(row.created_at))}})])]),_c('div',{staticClass:"my-auto"},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Close'),expression:"'Close'"}],staticClass:"fa fa-times-circle text-secondary font-size-18",attrs:{"aria-hidden":"true"},on:{"click":function($event){return _vm.bell_notification_mark_as_read(row.id, index)}}})])])])}),0):_vm._e(),_c('li',{directives:[{name:"show",rawName:"v-show",value:(!_vm.list.bell_notifications.length),expression:"!list.bell_notifications.length"}],staticClass:"dropdown-menu-footer text-center"},[_vm._m(0)])])]),_c('li',{staticClass:"nav-item dropdown dropdown-user",class:_vm.flag.acc_dropdown?'show':''},[_c('a',{directives:[{name:"click-outside",rawName:"v-click-outside",value:(_vm.close_acc_dropdown),expression:"close_acc_dropdown"}],staticClass:"nav-link dropdown-toggle dropdown-user-link",attrs:{"id":"dropdown-user","href":"javascript:void(0);","data-toggle":"dropdown","aria-haspopup":"true","aria-expanded":"true"},on:{"click":function($event){return _vm.acc_dropdown()}}},[_c('div',{staticClass:"user-nav d-sm-flex d-none"},[_c('span',{staticClass:"user-name font-weight-bolder",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.store_auth_user, 'name', 'User'))}}),_c('span',{staticClass:"user-status"},[_vm._v("Admin")])]),_c('span',{staticClass:"avatar"},[_c('img',{staticClass:"round",attrs:{"src":_vm.url('static/vuexy/images/no_avatar.png'),"alt":"avatar","height":"40","width":"40"}}),_c('span',{staticClass:"avatar-status-online"})])]),_c('div',{staticClass:"dropdown-menu dropdown-menu-right",class:_vm.flag.acc_dropdown?'show':'',attrs:{"aria-labelledby":"dropdown-user"}},[_c('router-link',{staticClass:"dropdown-item",attrs:{"to":"/user/change-password"}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"key"}}),_vm._v(" Change Password ")]),_c('router-link',{staticClass:"dropdown-item",attrs:{"to":"/logout"}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"power"}}),_vm._v(" Logout ")])],1)])])])]),_vm._m(1),_c('div',{staticClass:"horizontal-menu-wrapper"},[_c('div',{staticClass:"header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border",attrs:{"role":"navigation"}},[_vm._m(2),_c('div',{staticClass:"shadow-bottom"}),_c('div',{staticClass:"navbar-container main-menu-content",attrs:{"data-menu":"menu-container"}},[_c('ul',{staticClass:"nav navbar-nav navbar-right",attrs:{"id":"main-menu-navigation","data-menu":"menu-navigation"}},[_vm._l((_vm.list.nav_menu),function(row){return [(_vm.permission_check(row.permission))?_c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),attrs:{"data-menu":"dropdown"},on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"to":row.url}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"href":"javascript:void(0)"}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu",class:row.class ? 'settings-dropdown' : ''},[_vm._l((row.children),function(inner_row){return [( _vm.permission_check(inner_row.permission))?_c('li',{key:inner_row.id},[_c('div',[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[(!inner_row.icon_type)?_c('i',{attrs:{"data-feather":inner_row.icon}}):_vm._e(),(inner_row.icon_type=='fontawesome')?_c('i',{class:inner_row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)]):_vm._e()]})],2):_vm._e()],1):_vm._e()]})],2)])])]),_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-body",staticStyle:{"min-height":"70vh"}},[_vm._t("default")],2)])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"}),_c('footer',{staticClass:"footer footer-static footer-light"},[_c('p',{staticClass:"clearfix mb-0"},[_c('span',{staticClass:"float-md-left d-block d-md-inline-block mt-25"},[_vm._v("COPYRIGHT © University of Central Lancashire "+_vm._s(_vm.dYear(new Date())))])])]),_vm._m(3),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-left',{attrs:{"show_sidebar":_vm.flag.show_modal_form,"title":"Mobile Menu"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('h4',[_c('span',{staticClass:"align-middle"},[_vm._v("Menu")])]),_c('ul',{staticClass:"nav navbar-nav mobile_menu"},[_vm._l((_vm.list.nav_menu),function(row){return [(_vm.permission_check(row.permission))?_c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",attrs:{"to":row.url}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu"},[_vm._l((row.children),function(inner_row){return [( _vm.permission_check(inner_row.permission))?_c('li',{key:inner_row.id},[_c('div',[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[(!inner_row.icon_type)?_c('i',{attrs:{"data-feather":inner_row.icon}}):_vm._e(),(inner_row.icon_type=='fontawesome')?_c('i',{class:inner_row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)]):_vm._e()]})],2):_vm._e()],1):_vm._e()]})],2)])],1)])])}
+var MainLayoutvue_type_template_id_25fe5174_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('strong',[_c('i',{staticClass:"fa fa-exclamation-triangle text-warning",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no notification. ")])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist-other-list d-none"},[_c('li',{staticClass:"auto-suggestion justify-content-between"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100 py-50"},[_c('div',{staticClass:"d-flex justify-content-start"},[_c('span',{staticClass:"mr-75",attrs:{"data-feather":"alert-circle"}}),_c('span',[_vm._v("No results found.")])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header"},[_c('ul',{staticClass:"nav navbar-nav flex-row"},[_c('li',{staticClass:"nav-item mr-auto"}),_c('li',{staticClass:"nav-item nav-toggle"},[_c('a',{staticClass:"nav-link modern-nav-toggle pr-0",attrs:{"data-toggle":"collapse"}},[_c('i',{staticClass:"d-block d-xl-none text-primary toggle-icon font-medium-4",attrs:{"data-feather":"x"}})])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"btn btn-primary btn-icon scroll-top",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"arrow-up"}})])}]
 
 
-// CONCATENATED MODULE: ./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=83da1c02&
+// CONCATENATED MODULE: ./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=25fe5174&
 
 // EXTERNAL MODULE: ./node_modules/feather-icons/dist/feather.js
 var feather = __webpack_require__("77c6");
@@ -91248,6 +91284,13 @@ var SidebarLeft_component = normalizeComponent(
                                 icon:'file-text',
                                 permission: 'dispute_list',
                             },
+                            {
+                                id:'invoice_list',
+                                label:'invoices List',
+                                url:'/gateway/invoice-intake-list',
+                                icon:'file-text',
+                                permission: 'invoices',
+                            },
                         ]
                     },{
                         id:'invoices',
@@ -91712,8 +91755,8 @@ var MainLayoutvue_type_style_index_0_lang_css_ = __webpack_require__("6a31");
 
 var MainLayout_component = normalizeComponent(
   SamsPayUclan_MainLayoutvue_type_script_lang_js_,
-  MainLayoutvue_type_template_id_83da1c02_render,
-  MainLayoutvue_type_template_id_83da1c02_staticRenderFns,
+  MainLayoutvue_type_template_id_25fe5174_render,
+  MainLayoutvue_type_template_id_25fe5174_staticRenderFns,
   false,
   null,
   null,
@@ -150610,14 +150653,80 @@ var Logout_component = normalizeComponent(
 )
 
 /* harmony default export */ var Logout = (Logout_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Invoices-old.vue?vue&type=template&id=496db906&
-var Invoices_oldvue_type_template_id_496db906_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"logout"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h5',{staticClass:"content-header-title float-left mt-50"},[_vm._v("Invoices")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Invoices")])])])])])])]),_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-body my-5"},[_c('h3',{staticClass:"text-center text-primary"},[_vm._v(" Coming Soon... ")])])])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"})])],1)}
-var Invoices_oldvue_type_template_id_496db906_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/InvoiceIntakeList.vue?vue&type=template&id=d7984452&
+var InvoiceIntakeListvue_type_template_id_d7984452_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h5',{staticClass:"content-header-title float-left mt-50"},[_vm._v("Gateway")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Invoice Intake List")])])])])])])]),_c('div',{staticClass:"card wait_me_list_data"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Invoice Intake List")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("Intake Name")]),_c('th',{staticClass:"text-center"},[_vm._v("Submitted")]),_c('th',{staticClass:"text-center"},[_vm._v("Confirmed")]),_c('th',{staticClass:"text-center"},[_vm._v("Paid")])])]),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',{staticClass:"intake",on:{"click":function($event){return _vm.gotoInvoiceStudentListPage(item)}}},[_c('h5',[_c('span',{staticClass:"badge badge-pill badge-light-primary",domProps:{"innerHTML":_vm._s(item.name)}})])]),_c('td',{staticClass:"text-center agent"},[(item.related_agents)?_c('div',[_c('div',[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('10')}})])]):_c('span',[_vm._v("-")])]),_c('td',{staticClass:"text-center students"},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('6')}})]),_c('td',{staticClass:"text-center"},[_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('4')}})])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no agent data. ")])])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])])])],1)}
+var InvoiceIntakeListvue_type_template_id_d7984452_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Invoices-old.vue?vue&type=template&id=496db906&
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/InvoiceIntakeList.vue?vue&type=template&id=d7984452&
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Invoices-old.vue?vue&type=script&lang=js&
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/InvoiceIntakeList.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -150660,27 +150769,138 @@ var Invoices_oldvue_type_template_id_496db906_staticRenderFns = []
 
 
 
+// import { BFormCheckbox } from 'bootstrap-vue'
+//import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
 
-/* harmony default export */ var Invoices_oldvue_type_script_lang_js_ = ({
-	name: 'Invoices',
-    metaInfo: {
-        titleTemplate: 'UCLan | Invoices'
+// import { BPagination } from 'bootstrap-vue'
+// import swal from "bootstrap-sweetalert";
+// import { UserCheckIcon } from "vue-feather-icons";
+
+// import { BModal } from 'bootstrap-vue';
+
+// import Swal from 'sweetalert2';
+
+/* harmony default export */ var InvoiceIntakeListvue_type_script_lang_js_ = ({
+  name: "AllApplication",
+  metaInfo: {
+      titleTemplate: '%s | Invoice Intake List'
+  },
+  components: {
+    MainLayout: MainLayout,
+    BPagination: BPagination,
+    //BDropdown,
+    //BDropdownItem,
+    // UserCheckIcon,
+  },
+  data: () => {
+    return {
+      filterCountData: {},
+      agencyList: [],
+      listData: null,
+      bv_status: [],
+      flag: {
+        show_agent_form: false,
+      },
+      form: {
+        uni_course_level: {
+          checked_all: false,
+          agent_ids: [],
+        },
+      },
+      search: {
+        intake_id: null
+      }
+    };
+  },
+  methods: {
+    async searchData() {
+      this.getListData();
     },
-	components:{
-		MainLayout: MainLayout
-	},
-	data:()=>{
-		return {};
-	},
-	methods:{},
-	mounted: function(){
-		feather_default.a.replace();
-	}
+    gotoInvoiceStudentListPage: function (item) {
+      console.log('item', item)
+        this.$router.push({
+          name: "Invoices"
+          // query: { intake_id: this.hash_id(item.id) },
+        });
+    },
+    getListData: async function () {
+      var ref = this;
+      var jq = ref.jq();
+      try {
+        const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage });
+        ref.wait_me(".wait_me_list_data");
+        var res = await jq.get(ref.url("api/v1/uclan/ajax/get_dispute_intake_list"), params);
+        console.log('res.data.dispute_intakes', res.data.dispute_intakes)
+        this.listData = res.data.dispute_intakes.data
+        this.paginationData(res.data.dispute_intakes);
+        // console.log('this.listData', this.listData)
+      } catch (err) {
+        ref.alert(ref.err_msg(err), "error");
+      } finally {
+        ref.wait_me(".wait_me_list_data", "hide");
+      }
+    },
+    getIntakeStatusCount: async function () {
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            ref.wait_me('.intake-list-table');
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'), this.search);
+            this.filterCountData = res.data
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.intake-list-table', 'hide');
+        }
+    },
+    getStatusWiseIntakeListData: async function(status){
+
+        var ref=this;
+        var jq=ref.jq();
+
+        try {
+          const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status });
+          ref.wait_me(".wait_me_list_data");
+          var res = await jq.get(ref.url("api/v1/uclan/ajax/gateway_all_applications"), params);
+          this.listData = res.data.map((item) => {
+            const instakeStatus = Object.assign({}, item.intake_status, JSON.parse(item.intake_status.data));
+            return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus });
+          });
+          this.paginationData(res);
+        } catch (err) {
+          ref.alert(ref.err_msg(err), "error");
+        } finally {
+          ref.wait_me(".wait_me_list_data", "hide");
+        }
+    },
+  },
+  computed: {
+    store_countries: function () {
+      return this.$store.state.site.countries;
+    },
+    treeselect_countries: function () {
+      return this.store_countries.map((each) => {
+        return {
+          id: each.id,
+          label: each.name,
+        };
+      });
+    },
+  },
+  created: function () {
+    this.setup_urls();
+  },
+  mounted: function () {
+    feather_default.a.replace();
+    this.getListData();
+    this.getIntakeStatusCount()
+  },
 });
 
-// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Invoices-old.vue?vue&type=script&lang=js&
- /* harmony default export */ var Invoice_Invoices_oldvue_type_script_lang_js_ = (Invoices_oldvue_type_script_lang_js_); 
-// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Invoices-old.vue
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/InvoiceIntakeList.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Invoice_InvoiceIntakeListvue_type_script_lang_js_ = (InvoiceIntakeListvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/InvoiceIntakeList.vue
 
 
 
@@ -150688,10 +150908,10 @@ var Invoices_oldvue_type_template_id_496db906_staticRenderFns = []
 
 /* normalize component */
 
-var Invoices_old_component = normalizeComponent(
-  Invoice_Invoices_oldvue_type_script_lang_js_,
-  Invoices_oldvue_type_template_id_496db906_render,
-  Invoices_oldvue_type_template_id_496db906_staticRenderFns,
+var InvoiceIntakeList_component = normalizeComponent(
+  Invoice_InvoiceIntakeListvue_type_script_lang_js_,
+  InvoiceIntakeListvue_type_template_id_d7984452_render,
+  InvoiceIntakeListvue_type_template_id_d7984452_staticRenderFns,
   false,
   null,
   null,
@@ -150699,7 +150919,1944 @@ var Invoices_old_component = normalizeComponent(
   
 )
 
-/* harmony default export */ var Invoices_old = (Invoices_old_component.exports);
+/* harmony default export */ var InvoiceIntakeList = (InvoiceIntakeList_component.exports);
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Invoices.vue?vue&type=template&id=154f9fb9&
+var Invoicesvue_type_template_id_154f9fb9_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h5',{staticClass:"content-header-title float-left mt-50"},[_vm._v("Invoices")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Intake wise invoices")])])])])])])]),_c('div',{staticClass:"content-body"},[_c('section',{staticClass:"app-user-list"},[_c('section',{staticClass:"modern-horizontal-wizard"},[_c('div',{staticClass:"bs-stepper wizard-modern modern-wizard-example"},[_c('div',{staticClass:"bs-stepper-header"},[_c('div',{staticClass:"step",class:{ active: _vm.isActive('one') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"true"},on:{"click":function($event){return _vm.setActive('one')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("1")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("Submitted "),_c('span',{staticClass:"badge badge-primary badge-pill",domProps:{"innerHTML":_vm._s('10')}})])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('two') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"false"},on:{"click":function($event){return _vm.setActive('two')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("2")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v("Confirmed "),_c('span',{staticClass:"badge badge-primary badge-pill",domProps:{"innerHTML":_vm._s('6')}})])])])]),_c('div',{staticClass:"line"},[_c('svg',{staticClass:"feather feather-chevron-right font-medium-2",attrs:{"xmlns":"http://www.w3.org/2000/svg","width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round"}},[_c('polyline',{attrs:{"points":"9 18 15 12 9 6"}})])]),_c('div',{staticClass:"step",class:{ active: _vm.isActive('three') }},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button","aria-selected":"false"},on:{"click":function($event){return _vm.setActive('three')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("3")]),_c('span',{staticClass:"bs-stepper-label"},[_c('span',{staticClass:"bs-stepper-title"},[_vm._v(" Paid "),_c('span',{staticClass:"badge badge-primary badge-pill",domProps:{"innerHTML":_vm._s('4')}})])])])])]),_c('div',{},[_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('one') },attrs:{"id":"submitted"}},[_c('submitted',{ref:"submitted_list"})],1),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('two') },attrs:{"id":"confirmed"}},[_c('confirmed',{ref:"confirmed_list"})],1),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('three') },attrs:{"id":"paid"}},[_c('paid',{ref:"paid_list"})],1)])])])])])])],1)}
+var Invoicesvue_type_template_id_154f9fb9_staticRenderFns = []
+
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Invoices.vue?vue&type=template&id=154f9fb9&
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Submitted.vue?vue&type=template&id=9337fd64&
+var Submittedvue_type_template_id_9337fd64_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',[_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"dataTables_wrapper dt-bootstrap4 no-footer",attrs:{"id":"DataTables_Table_0_wrapper"}},[_vm._m(0),_c('table',{staticClass:"invoice-list table dataTable no-footer dtr-column",staticStyle:{"width":"1404px"},attrs:{"id":"DataTables_Table_0","role":"grid","aria-describedby":"DataTables_Table_0_info"}},[_vm._m(1),_c('tbody',[_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(2),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("1590001")])])]),_vm._m(3),_vm._m(4),_vm._m(5),_vm._m(6),_vm._m(7),_vm._m(8),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(9),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156002")])])]),_vm._m(10),_vm._m(11),_vm._m(12),_vm._m(13),_vm._m(14),_vm._m(15),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(16),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156003")])])]),_vm._m(17),_vm._m(18),_vm._m(19),_vm._m(20),_vm._m(21),_vm._m(22),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(23),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156004")])])]),_vm._m(24),_vm._m(25),_vm._m(26),_vm._m(27),_vm._m(28),_vm._m(29),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(30),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156005")])])]),_vm._m(31),_vm._m(32),_vm._m(33),_vm._m(34),_vm._m(35),_vm._m(36),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(37),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156006")])])]),_vm._m(38),_vm._m(39),_vm._m(40),_vm._m(41),_vm._m(42),_vm._m(43),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(44),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156007")])])]),_vm._m(45),_vm._m(46),_vm._m(47),_vm._m(48),_vm._m(49),_vm._m(50),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(51),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156008")])])]),_vm._m(52),_vm._m(53),_vm._m(54),_vm._m(55),_vm._m(56),_vm._m(57),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(58),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156009")])])]),_vm._m(59),_vm._m(60),_vm._m(61),_vm._m(62),_vm._m(63),_vm._m(64),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(65),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("15900010")])])]),_vm._m(66),_vm._m(67),_vm._m(68),_vm._m(69),_vm._m(70),_vm._m(71),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)])])]),_vm._m(72)])])])])])}
+var Submittedvue_type_template_id_9337fd64_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between align-items-center header-actions mx-1 row mt-75"},[_c('div',{staticClass:"col-lg-12 col-xl-6"},[_c('div',{staticClass:"dataTables_length",attrs:{"id":"DataTables_Table_0_length"}},[_c('label',[_vm._v(" Show "),_c('select',{staticClass:"custom-select form-control",attrs:{"name":"DataTables_Table_0_length","aria-controls":"DataTables_Table_0"}},[_c('option',{attrs:{"value":"10"}},[_vm._v("10")]),_c('option',{attrs:{"value":"25"}},[_vm._v("25")]),_c('option',{attrs:{"value":"50"}},[_vm._v("50")]),_c('option',{attrs:{"value":"100"}},[_vm._v("100")])]),_vm._v(" entries ")])])]),_c('div',{staticClass:"col-lg-12 col-xl-6 pl-xl-75 pl-0"},[_c('div',{staticClass:"dt-action-buttons text-xl-right text-lg-left text-md-right text-left d-flex align-items-center justify-content-lg-end align-items-center flex-sm-nowrap flex-wrap mr-1"},[_c('div',{staticClass:"mr-1"},[_c('div',{staticClass:"dataTables_filter",attrs:{"id":"DataTables_Table_0_filter"}},[_c('label',[_vm._v("Search:"),_c('input',{staticClass:"form-control",attrs:{"type":"search","placeholder":"","aria-controls":"DataTables_Table_0"}})])])]),_c('div',{staticClass:"dt-buttons btn-group flex-wrap"})])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('thead',{staticClass:"thead-light"},[_c('tr',{attrs:{"role":"row"}},[_c('th',{staticClass:"control sorting_disabled",staticStyle:{"width":"0px","display":"none"},attrs:{"rowspan":"1","colspan":"1","aria-label":""}}),_c('th',{staticClass:"sorting sorting_asc",staticStyle:{"width":"30px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"No: activate to sort column descending","aria-sort":"ascending"}},[_vm._v("No")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"96px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Invoice No: activate to sort column ascending"}},[_vm._v("Invoice No")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"104px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Agent: activate to sort column ascending"}},[_vm._v("Agent")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"120px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Created date: activate to sort column ascending"}},[_vm._v("Created date")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"94px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Submitted: activate to sort column ascending"}},[_vm._v("Submitted")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"110px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Submitted: activate to sort column ascending"}},[_vm._v("Num. of Student")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"73px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Amount: activate to sort column ascending"}},[_vm._v("Amount")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"105px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Status: activate to sort column ascending"}},[_vm._v("Status")]),_c('th',{staticClass:"sorting_disabled",staticStyle:{"width":"72px"},attrs:{"rowspan":"1","colspan":"1","aria-label":"Actions"}},[_vm._v("Actions")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("5")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#b3ffb3","color":"green","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Paid")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("3")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("01 Jan 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("10")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#ffdeb3","color":"#FFAC40","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("01 Jan 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#b3ffb3","color":"green","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Paid")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("5")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("20 Feb 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("14")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("13")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#ffdeb3","color":"#FFAC40","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("7")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("20 Feb 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("15")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("8")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("16")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("9")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("20 Feb 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("17")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("10")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("01 Jan 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("9")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#b3ffb3","color":"green","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Paid")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between mx-2 row mb-1"},[_c('div',{staticClass:"col-sm-12 col-md-6"},[_c('div',{staticClass:"dataTables_info",attrs:{"id":"DataTables_Table_0_info","role":"status","aria-live":"polite"}},[_vm._v("Showing 1 to 10 of 10 entries")])]),_c('div',{staticClass:"col-sm-12 col-md-6"},[_c('div',{staticClass:"dataTables_paginate paging_simple_numbers",attrs:{"id":"DataTables_Table_0_paginate pull-right"}},[_c('ul',{staticClass:"pagination"},[_c('li',{staticClass:"paginate_button page-item previous disabled",attrs:{"id":"DataTables_Table_0_previous"}},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"0","tabindex":"0"}},[_vm._v(" ")])]),_c('li',{staticClass:"paginate_button page-item active"},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"1","tabindex":"0"}},[_vm._v("1")])]),_c('li',{staticClass:"paginate_button page-item next",attrs:{"id":"DataTables_Table_0_next"}},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"3","tabindex":"0"}},[_vm._v(" ")])])])])])])}]
+
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Submitted.vue?vue&type=template&id=9337fd64&
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Submitted.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+/* harmony default export */ var Submittedvue_type_script_lang_js_ = ({
+    name: "Submitted",
+    metaInfo: {
+        titleTemplate: "%s | Submitted"
+    },
+    components: {
+        BDropdown: BDropdown, BDropdownItem: BDropdownItem
+    },
+    data: () => {
+        return {};
+    },
+    methods: {
+        gotoInvoiceDetailsPage: function () {
+            this.$router.push('/invoices-details')
+        }
+    },
+    mounted: function() {
+        feather_default.a.replace();
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Submitted.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Invoice_Submittedvue_type_script_lang_js_ = (Submittedvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Submitted.vue
+
+
+
+
+
+/* normalize component */
+
+var Submitted_component = normalizeComponent(
+  Invoice_Submittedvue_type_script_lang_js_,
+  Submittedvue_type_template_id_9337fd64_render,
+  Submittedvue_type_template_id_9337fd64_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var Submitted = (Submitted_component.exports);
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Confirmed.vue?vue&type=template&id=736eb47e&
+var Confirmedvue_type_template_id_736eb47e_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',[_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"dataTables_wrapper dt-bootstrap4 no-footer",attrs:{"id":"DataTables_Table_0_wrapper"}},[_vm._m(0),_c('table',{staticClass:"invoice-list table dataTable no-footer dtr-column",staticStyle:{"width":"1404px"},attrs:{"id":"DataTables_Table_0","role":"grid","aria-describedby":"DataTables_Table_0_info"}},[_vm._m(1),_c('tbody',[_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(2),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("1590001")])])]),_vm._m(3),_vm._m(4),_vm._m(5),_vm._m(6),_vm._m(7),_vm._m(8),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(9),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156002")])])]),_vm._m(10),_vm._m(11),_vm._m(12),_vm._m(13),_vm._m(14),_vm._m(15),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(16),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156003")])])]),_vm._m(17),_vm._m(18),_vm._m(19),_vm._m(20),_vm._m(21),_vm._m(22),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(23),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156004")])])]),_vm._m(24),_vm._m(25),_vm._m(26),_vm._m(27),_vm._m(28),_vm._m(29),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(30),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156005")])])]),_vm._m(31),_vm._m(32),_vm._m(33),_vm._m(34),_vm._m(35),_vm._m(36),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(37),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156006")])])]),_vm._m(38),_vm._m(39),_vm._m(40),_vm._m(41),_vm._m(42),_vm._m(43),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)])])]),_vm._m(44)])])])])])}
+var Confirmedvue_type_template_id_736eb47e_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between align-items-center header-actions mx-1 row mt-75"},[_c('div',{staticClass:"col-lg-12 col-xl-6"},[_c('div',{staticClass:"dataTables_length",attrs:{"id":"DataTables_Table_0_length"}},[_c('label',[_vm._v(" Show "),_c('select',{staticClass:"custom-select form-control",attrs:{"name":"DataTables_Table_0_length","aria-controls":"DataTables_Table_0"}},[_c('option',{attrs:{"value":"10"}},[_vm._v("10")]),_c('option',{attrs:{"value":"25"}},[_vm._v("25")]),_c('option',{attrs:{"value":"50"}},[_vm._v("50")]),_c('option',{attrs:{"value":"100"}},[_vm._v("100")])]),_vm._v(" entries ")])])]),_c('div',{staticClass:"col-lg-12 col-xl-6 pl-xl-75 pl-0"},[_c('div',{staticClass:"dt-action-buttons text-xl-right text-lg-left text-md-right text-left d-flex align-items-center justify-content-lg-end align-items-center flex-sm-nowrap flex-wrap mr-1"},[_c('div',{staticClass:"mr-1"},[_c('div',{staticClass:"dataTables_filter",attrs:{"id":"DataTables_Table_0_filter"}},[_c('label',[_vm._v("Search:"),_c('input',{staticClass:"form-control",attrs:{"type":"search","placeholder":"","aria-controls":"DataTables_Table_0"}})])])]),_c('div',{staticClass:"dt-buttons btn-group flex-wrap"})])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('thead',{staticClass:"thead-light"},[_c('tr',{attrs:{"role":"row"}},[_c('th',{staticClass:"control sorting_disabled",staticStyle:{"width":"0px","display":"none"},attrs:{"rowspan":"1","colspan":"1","aria-label":""}}),_c('th',{staticClass:"sorting sorting_asc",staticStyle:{"width":"30px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"No: activate to sort column descending","aria-sort":"ascending"}},[_vm._v("No")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"96px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Invoice No: activate to sort column ascending"}},[_vm._v("Invoice No")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"104px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Agent: activate to sort column ascending"}},[_vm._v("Agent")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"120px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Created date: activate to sort column ascending"}},[_vm._v("Created date")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"94px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Submitted: activate to sort column ascending"}},[_vm._v("Submitted")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"110px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Submitted: activate to sort column ascending"}},[_vm._v("Num. of Student")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"73px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Amount: activate to sort column ascending"}},[_vm._v("Amount")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"105px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Status: activate to sort column ascending"}},[_vm._v("Status")]),_c('th',{staticClass:"sorting_disabled",staticStyle:{"width":"72px"},attrs:{"rowspan":"1","colspan":"1","aria-label":"Actions"}},[_vm._v("Actions")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("5")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#b3ffb3","color":"green","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Paid")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("3")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("01 Jan 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("10")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#ffdeb3","color":"#FFAC40","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("01 Jan 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#b3ffb3","color":"green","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Paid")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("5")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("20 Feb 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("14")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("13")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#ffdeb3","color":"#FFAC40","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between mx-2 row mb-1"},[_c('div',{staticClass:"col-sm-12 col-md-6"},[_c('div',{staticClass:"dataTables_info",attrs:{"id":"DataTables_Table_0_info","role":"status","aria-live":"polite"}},[_vm._v("Showing 1 to 6 of 10 entries")])]),_c('div',{staticClass:"col-sm-12 col-md-6"},[_c('div',{staticClass:"dataTables_paginate paging_simple_numbers",attrs:{"id":"DataTables_Table_0_paginate pull-right"}},[_c('ul',{staticClass:"pagination"},[_c('li',{staticClass:"paginate_button page-item previous disabled",attrs:{"id":"DataTables_Table_0_previous"}},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"0","tabindex":"0"}},[_vm._v(" ")])]),_c('li',{staticClass:"paginate_button page-item active"},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"1","tabindex":"0"}},[_vm._v("1")])]),_c('li',{staticClass:"paginate_button page-item next",attrs:{"id":"DataTables_Table_0_next"}},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"3","tabindex":"0"}},[_vm._v(" ")])])])])])])}]
+
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Confirmed.vue?vue&type=template&id=736eb47e&
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Confirmed.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+/* harmony default export */ var Confirmedvue_type_script_lang_js_ = ({
+    name: "Confirmed",
+    metaInfo: {
+        titleTemplate: "%s | Confirmed"
+    },
+    components: {
+        BDropdown: BDropdown, BDropdownItem: BDropdownItem
+    },
+    data: () => {
+        return {};
+    },
+    methods: {
+        gotoInvoiceDetailsPage: function () {
+            this.$router.push('/invoices-details')
+        }
+    },
+    mounted: function() {
+        feather_default.a.replace();
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Confirmed.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Invoice_Confirmedvue_type_script_lang_js_ = (Confirmedvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Confirmed.vue
+
+
+
+
+
+/* normalize component */
+
+var Confirmed_component = normalizeComponent(
+  Invoice_Confirmedvue_type_script_lang_js_,
+  Confirmedvue_type_template_id_736eb47e_render,
+  Confirmedvue_type_template_id_736eb47e_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var Confirmed = (Confirmed_component.exports);
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Paid.vue?vue&type=template&id=d4f4cb62&
+var Paidvue_type_template_id_d4f4cb62_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',[_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-datatable table-responsive pt-0"},[_c('div',{staticClass:"dataTables_wrapper dt-bootstrap4 no-footer",attrs:{"id":"DataTables_Table_0_wrapper"}},[_vm._m(0),_c('table',{staticClass:"invoice-list table dataTable no-footer dtr-column",staticStyle:{"width":"1404px"},attrs:{"id":"DataTables_Table_0","role":"grid","aria-describedby":"DataTables_Table_0_info"}},[_vm._m(1),_c('tbody',[_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(2),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("1590001")])])]),_vm._m(3),_vm._m(4),_vm._m(5),_vm._m(6),_vm._m(7),_vm._m(8),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(9),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156002")])])]),_vm._m(10),_vm._m(11),_vm._m(12),_vm._m(13),_vm._m(14),_vm._m(15),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"odd"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(16),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156003")])])]),_vm._m(17),_vm._m(18),_vm._m(19),_vm._m(20),_vm._m(21),_vm._m(22),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)]),_c('tr',{staticClass:"even"},[_c('td',{staticClass:"control",staticStyle:{"display":"none"},attrs:{"tabindex":"0"}}),_vm._m(23),_c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_c('a',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_vm._v("2156004")])])]),_vm._m(24),_vm._m(25),_vm._m(26),_vm._m(27),_vm._m(28),_vm._m(29),_c('td',[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}])},[(_vm.permission_check('aggen_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Agent Details'),expression:"'Edit Agent Details'"}],staticClass:"fa fa-pencil mr-50"}),_vm._v(" Edit ")]):_vm._e(),(_vm.permission_check('agent_delete'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.deleteData()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Agent'),expression:"'Delete Agent'"}],staticClass:"fa fa-trash-o text-danger mr-50"}),_vm._v(" Delete ")]):_vm._e(),(_vm.permission_check('agent_profile'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.gotoInvoiceDetailsPage()}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Profile'),expression:"'Agent Profile'"}],staticClass:"fa fa-eye text-primary mr-50"}),_vm._v(" Details ")]):_vm._e()],1)],1)])])]),_vm._m(30)])])])])])}
+var Paidvue_type_template_id_d4f4cb62_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between align-items-center header-actions mx-1 row mt-75"},[_c('div',{staticClass:"col-lg-12 col-xl-6"},[_c('div',{staticClass:"dataTables_length",attrs:{"id":"DataTables_Table_0_length"}},[_c('label',[_vm._v(" Show "),_c('select',{staticClass:"custom-select form-control",attrs:{"name":"DataTables_Table_0_length","aria-controls":"DataTables_Table_0"}},[_c('option',{attrs:{"value":"10"}},[_vm._v("10")]),_c('option',{attrs:{"value":"25"}},[_vm._v("25")]),_c('option',{attrs:{"value":"50"}},[_vm._v("50")]),_c('option',{attrs:{"value":"100"}},[_vm._v("100")])]),_vm._v(" entries ")])])]),_c('div',{staticClass:"col-lg-12 col-xl-6 pl-xl-75 pl-0"},[_c('div',{staticClass:"dt-action-buttons text-xl-right text-lg-left text-md-right text-left d-flex align-items-center justify-content-lg-end align-items-center flex-sm-nowrap flex-wrap mr-1"},[_c('div',{staticClass:"mr-1"},[_c('div',{staticClass:"dataTables_filter",attrs:{"id":"DataTables_Table_0_filter"}},[_c('label',[_vm._v("Search:"),_c('input',{staticClass:"form-control",attrs:{"type":"search","placeholder":"","aria-controls":"DataTables_Table_0"}})])])]),_c('div',{staticClass:"dt-buttons btn-group flex-wrap"})])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('thead',{staticClass:"thead-light"},[_c('tr',{attrs:{"role":"row"}},[_c('th',{staticClass:"control sorting_disabled",staticStyle:{"width":"0px","display":"none"},attrs:{"rowspan":"1","colspan":"1","aria-label":""}}),_c('th',{staticClass:"sorting sorting_asc",staticStyle:{"width":"30px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"No: activate to sort column descending","aria-sort":"ascending"}},[_vm._v("No")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"96px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Invoice No: activate to sort column ascending"}},[_vm._v("Invoice No")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"104px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Agent: activate to sort column ascending"}},[_vm._v("Agent")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"120px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Created date: activate to sort column ascending"}},[_vm._v("Created date")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"94px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Submitted: activate to sort column ascending"}},[_vm._v("Submitted")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"110px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Submitted: activate to sort column ascending"}},[_vm._v("Num. of Student")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"73px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Amount: activate to sort column ascending"}},[_vm._v("Amount")]),_c('th',{staticClass:"sorting",staticStyle:{"width":"105px"},attrs:{"tabindex":"0","aria-controls":"DataTables_Table_0","rowspan":"1","colspan":"1","aria-label":"Status: activate to sort column ascending"}},[_vm._v("Status")]),_c('th',{staticClass:"sorting_disabled",staticStyle:{"width":"72px"},attrs:{"rowspan":"1","colspan":"1","aria-label":"Actions"}},[_vm._v("Actions")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("5")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#b3ffb3","color":"green","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Paid")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("21 Mar 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("1 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#d6d9db","color":"#6D757A","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("3")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("01 Jan 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("2 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("10")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#ffdeb3","color":"#FFAC40","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"sorting_1"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("Shah Rakibur")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("01 Jan 2021")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("4 week ago")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',{staticClass:"text-center"},[_c('span',{staticClass:"text-truncate align-middle"},[_vm._v("6")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('span',{staticClass:"text-truncate align-middle float-right"},[_vm._v("£ 3,200")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('td',[_c('select',{staticClass:"btn btn-sm",staticStyle:{"border":"1px solid #dddddd","border-radius":"20px","padding":"2px","background":"#b3ffb3","color":"green","font-weight":"600"}},[_c('option',{attrs:{"hidden":""}},[_vm._v("Paid")]),_c('option',{staticStyle:{"background":"#d6d9db","color":"#6D757A","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Submitted")]),_c('option',{staticStyle:{"background":"#ffdeb3","color":"#FFAC40","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Pending")]),_c('option',{staticStyle:{"background":"#b3b3ff","color":"blue","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Ready")]),_c('option',{staticStyle:{"background":"#b3ffb3","color":"green","font-weight":"600"},attrs:{"value":"a"}},[_vm._v("Paid ")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between mx-2 row mb-1"},[_c('div',{staticClass:"col-sm-12 col-md-6"},[_c('div',{staticClass:"dataTables_info",attrs:{"id":"DataTables_Table_0_info","role":"status","aria-live":"polite"}},[_vm._v("Showing 1 to 4 of 10 entries")])]),_c('div',{staticClass:"col-sm-12 col-md-6"},[_c('div',{staticClass:"dataTables_paginate paging_simple_numbers",attrs:{"id":"DataTables_Table_0_paginate pull-right"}},[_c('ul',{staticClass:"pagination"},[_c('li',{staticClass:"paginate_button page-item previous disabled",attrs:{"id":"DataTables_Table_0_previous"}},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"0","tabindex":"0"}},[_vm._v(" ")])]),_c('li',{staticClass:"paginate_button page-item active"},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"1","tabindex":"0"}},[_vm._v("1")])]),_c('li',{staticClass:"paginate_button page-item next",attrs:{"id":"DataTables_Table_0_next"}},[_c('a',{staticClass:"page-link",attrs:{"href":"#","aria-controls":"DataTables_Table_0","data-dt-idx":"3","tabindex":"0"}},[_vm._v(" ")])])])])])])}]
+
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Paid.vue?vue&type=template&id=d4f4cb62&
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Paid.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+/* harmony default export */ var Paidvue_type_script_lang_js_ = ({
+    name: "Paid",
+    metaInfo: {
+        titleTemplate: "%s | Paid"
+    },
+    components: {
+        BDropdown: BDropdown, BDropdownItem: BDropdownItem
+    },
+    data: () => {
+        return {};
+    },
+    methods: {
+        gotoInvoiceDetailsPage: function () {
+            this.$router.push('/invoices-details')
+        }
+    },
+    mounted: function() {
+        feather_default.a.replace();
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Paid.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Invoice_Paidvue_type_script_lang_js_ = (Paidvue_type_script_lang_js_); 
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Paid.vue
+
+
+
+
+
+/* normalize component */
+
+var Paid_component = normalizeComponent(
+  Invoice_Paidvue_type_script_lang_js_,
+  Paidvue_type_template_id_d4f4cb62_render,
+  Paidvue_type_template_id_d4f4cb62_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var Paid = (Paid_component.exports);
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/Invoices.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+
+
+
+
+
+/* harmony default export */ var Invoicesvue_type_script_lang_js_ = ({
+    name: 'AgentWiseStudentList',
+    components:{
+        MainLayout: MainLayout,
+        Submitted: Submitted,
+        Confirmed: Confirmed,
+        Paid: Paid
+    },
+    data:()=>{
+        return {
+            list_id: null,
+            intake_id: null,
+            activeItem: 'one',
+            statusGroupList: [],
+            courseLevelList: [],
+            userTreeselectList: [],
+            asVisitorListInfo: [],
+            agentStudentListItem: {},
+            agentListInfo: {},
+            ss_counter:{
+                io_total:0,
+                io_completed:0,
+                fo_total:0,
+                fo_completed:0,
+                confirmed_total:0
+            }
+        };
+    },
+    methods:{
+        setActive: function (menuItem) {
+            this.activeItem = menuItem // no need for Vue.set()
+            if (menuItem == 'one') {
+                this.$refs.submitted_list;
+            } else if (menuItem == 'two') {
+                this.$refs.confirmed_list
+            } else if (menuItem == 'three') {
+                this.$refs.paid_list
+            }
+            // this.gateway_count_student_by_statuses();
+        },
+        isActive: function (menuItem) {
+            return this.activeItem === menuItem
+        },
+        gotoBulkVerficationUploadPage: function () {
+            this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.$route.params.intake_id } })
+        },
+        goto_agent_wise_bulk_students: function () {
+            this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
+        },
+        getAgentStudentListCodeByListId: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            if (!ref.$route.params.id) {
+               this.$router.push({ name: 'IntakeWiseAgentList' })
+            } else {
+                this.list_id = this.hash_id(this.$route.params.id, false)[0]
+                if (!this.list_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }
+                this.intake_id = this.hash_id(this.$route.params.intake_id, false)[0]
+                if (!this.intake_id) {
+                    this.$router.push({ name: 'IntakeWiseAgentList', params: { id: this.list_id } })
+                }
+                console.log('this.list_id', this.list_id)
+            }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_wise_student_list_code'), params);
+                this.agentStudentListItem = res.data.item
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                await jq.post(ref.url('api/v1/university/ajax/store_agent_student_list_visitor_information'), params);
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getAgentListInfoByListId: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_info_by_list_id'), params);
+                this.agentListInfo = res.data.data
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getAgentStudentListVisitorList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, { list_id: this.list_id })
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_student_list_visitor_information'), params);
+                this.asVisitorListInfo = res.data.list
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        gateway_count_student_by_statuses: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/university/ajax/gateway_count_student_by_statuses');
+
+            try {
+
+                var res=await jq.get(url, { list_id: ref.list_id });
+                ref.ss_counter=res.data.ss_counter;
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        getUniversityUsers: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_users_by_institute'));
+                
+                this.userTreeselectList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name,
+                    }
+                })
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getCourseLevelList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_course_level_list'));
+                this.courseLevelList = res.data.list.map(item => {
+                    return {
+                        id: item.course_level.id,
+                        label: item.course_level.name
+                    }
+                });
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getStatusesByGroup: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/university/ajax/get_status_groups_with_statuses'));
+                this.statusGroupList = res.data.status_groups
+                // console.log('this.statusGroupList', this.statusGroupList)
+                // this.ioStatuses = res.data
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+    },
+    computed: {
+    },
+    created: function(){
+        this.setup_urls();
+        this.list_id = this.hash_id(this.$route.params.id, false)[0]
+        if (this.$route.params.active_tab) {
+            this.activeItem = this.$route.params.active_tab
+        }
+        this.getStatusesByGroup()
+    },
+    mounted: function(){
+        feather_default.a.replace();
+        // this.getAgentStudentListCodeByListId()
+        // this.gateway_count_student_by_statuses();
+        this.getUniversityUsers();
+        // this.getAgentStudentListVisitorList();
+        this.getCourseLevelList()
+        // this.getAgentListInfoByListId()
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Invoices.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Invoice_Invoicesvue_type_script_lang_js_ = (Invoicesvue_type_script_lang_js_); 
+// EXTERNAL MODULE: ./components/SamsPayUclan/Invoice/Invoices.vue?vue&type=style&index=0&lang=css&
+var Invoicesvue_type_style_index_0_lang_css_ = __webpack_require__("1b21");
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/Invoices.vue
+
+
+
+
+
+
+/* normalize component */
+
+var Invoices_component = normalizeComponent(
+  Invoice_Invoicesvue_type_script_lang_js_,
+  Invoicesvue_type_template_id_154f9fb9_render,
+  Invoicesvue_type_template_id_154f9fb9_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var Invoices = (Invoices_component.exports);
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/InvoiceDetails.vue?vue&type=template&id=62eb93c2&
+var InvoiceDetailsvue_type_template_id_62eb93c2_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"agency-list"},[_c('main-layout',[_c('div',{staticClass:"card mt-2"},[_c('div',{staticClass:"card-body"},[_c('div',{staticClass:"row",attrs:{"id":"print_area"}},[_c('div',{staticClass:"col-md-12"},[_c('div',{staticClass:"invoice_header"},[_c('img',{staticClass:"img-responsive",attrs:{"src":_vm.cn(_vm.store_uni, 'logo_url', '-')},on:{"error":_vm.img_on_error}}),_c('h3',[_vm._v("International Education Counselling Centre (IECC)")]),_c('p',[_vm._v("House 39, Road 17/A, Block-E, Banani, Dhaka, Bangladesh")]),_c('p',[_vm._v("Dhaka Office, House 39, Road 17/A, Block-E, Banani, Dhaka Bangladesh.")]),_c('p',[_vm._v(" Phone: +880 2 222 286 429 , Mobile: +880 1885 990990 , "),_c('br'),_vm._v(" Email: finance@iecc.co.uk ")])]),_c('hr',{staticStyle:{"border-top-color":"#777676","border-width":"4px"}})]),_c('div',{staticClass:"col-md-12"},[_c('div',{staticClass:"invoice_body"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col"},[_c('table',{staticClass:"table info_table"},[_c('thead',[_c('tr',[_c('td',{staticClass:"td_one"},[_vm._v("Invoice")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("20220490")])]),_c('tr',[_c('td',{staticClass:"td_one"},[_vm._v("Supplier")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("International Education Counselling Centre Ltd")])]),_c('tr',[_c('td',{staticClass:"td_one"},[_vm._v("Date")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("03 Apr 2022")])]),_c('tr',[_c('td',{staticClass:"td_one"},[_vm._v("To")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v(" University of Portsmouth ")])]),_c('tr',[_c('td',{staticClass:"td_one"},[_vm._v("PO No.")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"})]),_c('tr',[_c('td',{staticClass:"td_one"},[_vm._v("Invoice Type")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v(" Commission ")])])])])]),_c('div',{staticClass:"col"},[_c('table',{staticClass:"table info_table"},[_c('thead',[_c('tr',[_c('td',{staticClass:"td_one1"},[_vm._v("A/C Name")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("INTERNATIONAL EDUCATION COUNSELLING CENTRE LTD")])]),_c('tr',[_c('td',{staticClass:"td_one1"},[_vm._v("Bank Name")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("Dubai Islamic Bank")])]),_c('tr',[_c('td',{staticClass:"td_one1"},[_vm._v("Account Number")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("097521207039602")])]),_c('tr',[_c('td',{staticClass:"td_one1"},[_vm._v("IBAN Number")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("AE800240097521207039602")])]),_c('tr',[_c('td',{staticClass:"td_one1"},[_vm._v("Swift Code")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("DUIBAEAD")])]),_c('tr',[_c('td',{staticClass:"td_one1"},[_vm._v("Bank Address")]),_c('td',{staticClass:"td_two"},[_vm._v(":")]),_c('td',{staticClass:"td_three"},[_vm._v("Al Islami Plus SZR BRANCH, Dubai, United Arab Emirates")])])])])]),_c('div',{staticClass:"col-md-12"},[_c('strong',{staticClass:"university_name"},[_c('i',{staticClass:"fa fa-university mr-1",attrs:{"aria-hidden":"true"}}),_vm._v(" University of Portsmouth ")]),_c('table',{staticClass:"table color_table",attrs:{"id":"export_csv"}},[_c('thead',[_c('tr',[_c('th',[_vm._v("Sl.")]),_c('th',[_vm._v("Name")]),_c('th',[_vm._v("DOB")]),_c('th',[_vm._v("Uni Name")]),_c('th',[_vm._v("Uni Ref")]),_c('th',[_vm._v("Start")]),_c('th',[_vm._v("Level")]),_c('th',[_vm._v("Subject")]),_c('th',[_vm._v("Tuition Fee")]),_c('th',[_vm._v("%")]),_c('th',[_vm._v("Commission(GBP)")]),_c('th',[_vm._v("Bonus")]),_c('th',[_vm._v("Previously Paid")]),_c('th',[_vm._v("Payable Now")])])]),_c('tbody',[_c('tr',[_c('td',[_vm._v("1")]),_c('td',[_vm._v(" Shompa Rani Das ")]),_c('td',[_vm._v(" 01 Jan 1996 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2095724 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" Msc Clinical Exercise Science ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 13900 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2085")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,085.00")])]),_c('tr',[_c('td',[_vm._v("2")]),_c('td',[_vm._v(" Sayada Tanzina Akter ")]),_c('td',[_vm._v(" 08 Sep 1997 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2098057 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" CLINICAL EXERCISE SCIENCE MSc ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 13900 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2085")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,085.00")])]),_c('tr',[_c('td',[_vm._v("3")]),_c('td',[_vm._v(" Abdullah Ahmed Imtiaz ")]),_c('td',[_vm._v(" 02 Aug 1997 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2096339 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" MSc Logistics and Supply Chain Management ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 16000 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2400")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,400.00")])]),_c('tr',[_c('td',[_vm._v("4")]),_c('td',[_vm._v(" Areful Haque Opu ")]),_c('td',[_vm._v(" 20 Jan 1996 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2093933 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" MSc International Business and Management ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 14700 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2205")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,205.00")])]),_c('tr',[_c('td',[_vm._v("5")]),_c('td',[_vm._v(" Md. Junad Ahmed Tapadar ")]),_c('td',[_vm._v(" 25 Oct 1993 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2098945 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" MSc Logistics and Supply Chain Management ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 16000 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2400")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,400.00")])]),_c('tr',[_c('td',[_vm._v("6")]),_c('td',[_vm._v(" Bushratul Jannath ")]),_c('td',[_vm._v(" 22 Sep 1995 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2095346 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" MA Business Communication for International Leadership ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 13900 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2085")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,085.00")])]),_c('tr',[_c('td',[_vm._v("7")]),_c('td',[_vm._v(" Rakibul Islam ")]),_c('td',[_vm._v(" 14 Oct 1997 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2097622 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" MSc International Business and Management ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 14700 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2205")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,205.00")])]),_c('tr',[_c('td',[_vm._v("8")]),_c('td',[_vm._v(" Farzana Kabir Zuti ")]),_c('td',[_vm._v(" 10 Nov 1994 ")]),_c('td',[_vm._v(" University of Portsmouth ")]),_c('td',[_vm._v(" 2095968 ")]),_c('td',[_vm._v(" Jan 2022 ")]),_c('td',[_vm._v(" Masters ")]),_c('td',[_vm._v(" MSc Clinical Exercise Science ")]),_c('td',{staticClass:"text-right"},[_vm._v(" 13900 ")]),_c('td',[_vm._v(" 15% ")]),_c('td',{staticClass:"text-right"},[_vm._v("2085")]),_c('td',{staticClass:"text-right"},[_vm._v("0")]),_c('td'),_c('td',{staticClass:"text-right"},[_vm._v("2,085.00")])]),_c('tr',[_c('th',{staticClass:"text-right text-bold total_text",attrs:{"colspan":"13"}},[_vm._v("GRAND TOTAL (GBP)")]),_c('th',{staticClass:"text-right text-bold total_text"},[_vm._v("17,550.00")])])])])])])])])])])])])],1)}
+var InvoiceDetailsvue_type_template_id_62eb93c2_staticRenderFns = []
+
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/InvoiceDetails.vue?vue&type=template&id=62eb93c2&
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Invoice/InvoiceDetails.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+// import { BDropdown, BDropdownItem } from 'bootstrap-vue';
+/* harmony default export */ var InvoiceDetailsvue_type_script_lang_js_ = ({
+    name: "InvoiceDetails",
+    metaInfo: {
+        titleTemplate: "%s | InvoiceDetails"
+    },
+    components: {
+		MainLayout: MainLayout
+        // BDropdown, BDropdownItem
+    },
+    data: () => {
+        return {};
+    },
+    computed:{
+        store_auth_user:function(){
+            return this.$store.state.site.auth_user;
+        },
+        store_uni: function(){
+            return this.$store.state.site.university;
+        },
+        store_permissions: function () {
+            return this.$store.state.site.auth_user.user_permissions
+        }
+    },
+    methods: {
+        gotoInvoiceDetailsPage: function () {
+            this.$router.push('/settings/invoice-status')
+        }
+    },
+    mounted: function() {
+        feather_default.a.replace();
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/InvoiceDetails.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Invoice_InvoiceDetailsvue_type_script_lang_js_ = (InvoiceDetailsvue_type_script_lang_js_); 
+// EXTERNAL MODULE: ./components/SamsPayUclan/Invoice/InvoiceDetails.vue?vue&type=style&index=0&lang=css&
+var InvoiceDetailsvue_type_style_index_0_lang_css_ = __webpack_require__("c910");
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Invoice/InvoiceDetails.vue
+
+
+
+
+
+
+/* normalize component */
+
+var InvoiceDetails_component = normalizeComponent(
+  Invoice_InvoiceDetailsvue_type_script_lang_js_,
+  InvoiceDetailsvue_type_template_id_62eb93c2_render,
+  InvoiceDetailsvue_type_template_id_62eb93c2_staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var InvoiceDetails = (InvoiceDetails_component.exports);
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/UserSignUp.vue?vue&type=template&id=193710ae&
 var UserSignUpvue_type_template_id_193710ae_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"login"},[_c('div',{staticClass:"app-content content wait_me"},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-header row"}),_c('div',{staticClass:"content-body"},[_c('div',{staticClass:"auth-wrapper auth-v2"},[_c('div',{staticClass:"auth-inner row m-0"},[_c('a',{staticClass:"brand-logo",attrs:{"href":"javascript:void(0);"}},[_c('img',{attrs:{"src":_vm.url('static/vuexy/images/UCLan_logo_reverse_rgb-1.png'),"width":"300"}})]),_c('div',{staticClass:"d-none d-lg-flex col-lg-8 align-items-center p-5 signup_cover_image"},[_c('img',{attrs:{"src":_vm.url('static/vuexy/app-assets/images/pages/login-page.jpg'),"alt":"Login V2"}})]),_c('div',{staticClass:"d-flex col-lg-4 align-items-center auth-bg px-2 p-lg-5"},[_c('div',{staticClass:"col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto"},[_c('button',{staticClass:"btn btn-outline-primary toast-basic-toggler mt-2",staticStyle:{"display":"none"}},[_vm._v("Toast")]),_c('h2',{staticClass:"card-title font-weight-bold p-0"},[_vm._v("UCLan Commission Management System")]),_c('p',{staticClass:"card-text mb-2"},[_vm._v("Please activate your account to get start.")]),_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.invalid_token),expression:"invalid_token"}],staticClass:"alert alert-danger",attrs:{"role":"alert"}},[_c('div',{staticClass:"alert-body text-center",domProps:{"innerHTML":_vm._s(_vm.invalid_token)}})]),_c('div',{staticClass:"add_region_form mt-2"},[_c('div',{staticClass:"form-group"},[_vm._m(0),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.user.email),expression:"form.user.email"}],staticClass:"form-control",attrs:{"readonly":"","type":"text","placeholder":"Email Address","aria-describedby":"login-email","autofocus":"","tabindex":"1"},domProps:{"value":(_vm.form.user.email)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.user, "email", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_vm._m(1),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.user.password),expression:"form.user.password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.user.password)},on:{"keyup":function($event){return _vm.password_validation_check()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.user, "password", $event.target.value)}}})])]),_c('div',{staticClass:"form-group"},[_vm._m(2),_c('div',{staticClass:"input-group input-group-merge form-password-toggle"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.user.confirm_password),expression:"form.user.confirm_password"}],staticClass:"form-control form-control-merge",attrs:{"type":"password","placeholder":"Password","aria-describedby":"login-password","tabindex":"2"},domProps:{"value":(_vm.form.user.confirm_password)},on:{"keyup":function($event){return _vm.password_validation_check()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.user, "confirm_password", $event.target.value)}}})]),_c('div',{staticClass:"mt-1"},[_c('span',[(_vm.errorMessages.character)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.character)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" At least 8 character long. ")],1),_c('br'),_c('span',[(_vm.errorMessages.lowercase)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.lowercase)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One lowercase character ")],1),_c('br'),_c('span',[(_vm.errorMessages.uppercase)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.uppercase)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One uppercase character ")],1),_c('br'),_c('span',[(_vm.errorMessages.number)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.number)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One Number ")],1),_c('br'),_c('span',[(_vm.errorMessages.symbol)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.symbol)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" One special character ")],1),_c('br'),_c('span',[(_vm.errorMessages.confirm_password)?_c('check-icon',{staticClass:"custom-class text-success",attrs:{"size":"1.5x"}}):_vm._e(),(!_vm.errorMessages.confirm_password)?_c('x-icon',{staticClass:"custom-class text-warning",attrs:{"size":"1.5x"}}):_vm._e(),_vm._v(" Confirm password not match. ")],1),_c('br')])]),_c('div',{staticClass:"form-group"},[_c('div',{staticClass:"custom-control custom-checkbox"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.user.agree_check),expression:"form.user.agree_check"}],staticClass:"custom-control-input",attrs:{"id":"register-privacy-policy","type":"checkbox","tabindex":"4"},domProps:{"checked":Array.isArray(_vm.form.user.agree_check)?_vm._i(_vm.form.user.agree_check,null)>-1:(_vm.form.user.agree_check)},on:{"change":function($event){var $$a=_vm.form.user.agree_check,$$el=$event.target,$$c=$$el.checked?(true):(false);if(Array.isArray($$a)){var $$v=null,$$i=_vm._i($$a,$$v);if($$el.checked){$$i<0&&(_vm.$set(_vm.form.user, "agree_check", $$a.concat([$$v])))}else{$$i>-1&&(_vm.$set(_vm.form.user, "agree_check", $$a.slice(0,$$i).concat($$a.slice($$i+1))))}}else{_vm.$set(_vm.form.user, "agree_check", $$c)}}}}),_vm._m(3)])]),_c('div',{staticClass:"col-md-12"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12 text-right"},[_c('button',{staticClass:"btn btn-primary",attrs:{"type":"button","tabindex":"4"},on:{"click":function($event){return _vm.user_signup()}}},[_vm._v("Sign up")])])])])])])])])])])])])])}
 var UserSignUpvue_type_template_id_193710ae_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('label',{staticClass:"form-label"},[_vm._v("Email "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Password "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"d-flex justify-content-between"},[_c('label',[_vm._v("Confirm Password "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('label',{staticClass:"custom-control-label",attrs:{"for":"register-privacy-policy"}},[_vm._v("I agree to"),_c('a',{attrs:{"href":"https://www.uclan.ac.uk/legal/privacy-notices","target":"_blank"}},[_vm._v(" privacy policy & terms")])])}]
@@ -153675,6 +155832,8 @@ var CourseTuitionFees_component = normalizeComponent(
 
 
 
+
+
 /* harmony default export */ var routes = ([
   { 
     path: '/',
@@ -153884,11 +156043,23 @@ var CourseTuitionFees_component = normalizeComponent(
     path: '/logout',
     component: Logout,
     name: 'Logout'
-  }, {
+  },
+  {
+    path: '/gateway/invoice-intake-list',
+    component: InvoiceIntakeList,
+    name: 'InvoiceIntakeList'
+  },
+  {
     path: '/invoices',
-    component: Invoices_old,
+    component: Invoices,
     name: 'Invoices'
-  }, {
+  },
+  {
+    path: '/invoices-details',
+    component: InvoiceDetails,
+    name: 'InvoiceDetails'
+  },
+  {
     path: '/user-signup/:token',
     component: UserSignUp,
     name: 'UserSignUp'

@@ -21,7 +21,15 @@ class HomeController extends Controller{
 
     public function index_v2(){
 
-        return view('index_v2');
+        $response = \Http::get(url('captcha/api/math'));
+
+        $data=[
+            'captcha'=>$response->json()
+        ];
+
+        //dd($data);
+
+        return view('index_v2', $data);
 
     }
 
@@ -101,16 +109,18 @@ class HomeController extends Controller{
     }
 
 
-    public function post_contact_us(Request $req){ 
+    public function post_contact_us(Request $req){
 
         $validator=\Validator::make($req->all(), [ 
-                'first_name'=>'required', 
-                'last_name'=>'required', 
-                'email'=>'required', 
-                'phone'=>'required', 
-                'message'=>'required'
-            
-            ]);
+            'first_name'=>'required', 
+            'last_name'=>'required', 
+            'email'=>'required', 
+            'phone'=>'required', 
+            'message'=>'required',
+            'captcha' => "required|captcha_api:{$req->key},math"
+        ], [
+            'captcha.captcha_api'=>'Please insert valid captcha value.'
+        ]);
 
         if($validator->fails()){
             $errors=$validator->errors()->all();
