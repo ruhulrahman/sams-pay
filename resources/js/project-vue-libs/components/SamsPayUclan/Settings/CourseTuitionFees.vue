@@ -139,35 +139,73 @@
                 <h5 class="card-title text-primary" v-if="form.course_tuition_fees.id">Edit Course Tuition Fees</h5>
                 <div class="add_user_form">
                     <div class="form-group">
+                        <label for="name"><b>Course Name</b> <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.course.name" class="form-control" id="name" placeholder="Enter course name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><b>Course Short Name</b> <span class="text-danger"></span></label>
+                        <input type="email" v-model="form.course.short_name" class="form-control" id="email" placeholder="Enter course short name">
+                    </div>
+                    <div class="form-group">
+                        <label for="course_type_id"><b>Course Type</b> <span class="text-danger">*</span></label>
+                        <treeselect v-model="form.course.course_type_id" :options="list.course_types" placeholder="Select Type" id="course_type_id" autocomplete="off"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="faculty_id"><b>Faculty</b> <span class="text-danger">*</span></label>
+                        <treeselect v-model="form.course.faculty_id" :options="facultyList" placeholder="Select faculty" id="faculty_id" autocomplete="off"/>
+                    </div>
+                    <!-- <div class="form-group">
                         <label for="faculty_id"><b>Faculty</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.course_tuition_fees.faculty_id" :options="facultyList" placeholder="Select faculty" id="faculty_id" autocomplete="off"/>
                     </div>
+
+
                     <div class="form-group">
                         <label for="course_id"><b>Course</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.course_tuition_fees.course_id" :options="courseList" placeholder="Select course" id="course_id" autocomplete="off"/>
-                    </div>
-                    <div class="form-group">
-                        <label for="tuition_fees"><b>Tution Fees</b> <span class="text-danger">*</span></label>
-                        <input type="text" v-model="form.course_tuition_fees.tuition_fees" class="form-control" id="tuition_fees" placeholder="Enter tuition fees">
-                    </div>
-                    <div class="form-group">
-                        <label for="session_start_date"><b>Session Start Date</b> <span class="text-danger">*</span></label>
-                        <flat-pickr
-                            id="session_start_date"
-                            v-model="form.course_tuition_fees.session_start_date"
-                            :config="configs.flatpickr_start"
-                            class="form-control"
-                            @input="set_intake_end_date"
-                            placeholder="Select start date"/>
-                    </div>
-                    <div class="form-group">
-                        <label for="session_end_date"><b>Session End Date</b> <span class="text-danger">*</span></label>
-                        <flat-pickr
-                            id="session_end_date"
-                            v-model="form.course_tuition_fees.session_end_date"
-                            :config="configs.flatpickr_end"
-                            class="form-control"
-                            placeholder="Select end date"/>
+                    </div> -->
+                    <hr class="mt-2">
+                    <h5 class="mt-2"><strong>Tuition Fees</strong></h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="tuition_fees"><b>Tution Fees</b> <span class="text-danger">*</span></label>
+                                <input type="text" v-model="form.course_tuition_fees.tuition_fees" class="form-control" id="tuition_fees" placeholder="Enter tuition fees">
+                            </div>
+                        </div>
+                        <div class="col-md-4 pl-0">
+                            <div class="form-group">
+                                <label for="session_start_date"><b>Session Start Date</b> <span class="text-danger">*</span></label>
+                                <flat-pickr
+                                    id="session_start_date"
+                                    v-model="form.course_tuition_fees.session_start_date"
+                                    :config="configs.flatpickr_start"
+                                    class="form-control"
+                                    @input="set_intake_end_date"
+                                    placeholder="Select start date"/>
+                            </div>
+                        </div>
+                        <div class="col-md-4 pl-0">
+                            <div class="form-group">
+                                <label for="session_end_date"><b>Session End Date</b> <span class="text-danger">*</span></label>
+                                <flat-pickr
+                                    id="session_end_date"
+                                    v-model="form.course_tuition_fees.session_end_date"
+                                    :config="configs.flatpickr_end"
+                                    class="form-control"
+                                    placeholder="Select end date"/>
+                            </div>
+                        </div>
+                        <div class="col-md-1 p-0">
+                            <div class="d-flex mt-2">
+                                <span class="badge badge-light-primary hand mr-50">
+                                    <i aria-hidden="true" class="fa fa-plus"></i>
+                                </span>
+                                <span class="badge badge-light-danger hand">
+                                    <i aria-hidden="true" class="fa fa-times"></i>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                     
                     <button type="submit" class="btn btn-success pull-right" v-if="!form.course_tuition_fees.id" @click.prevent="insertFormData()">Save</button>
@@ -219,6 +257,23 @@ export default{
                 show_filter:false
             },
             form: {
+                course: {
+                    id: '',
+                    name: '',
+                    short_name: '',
+                    course_type_id: null,
+                    faculty_id: null,
+                    course_tuition_fees: [
+                        {
+                            id: '',
+                            faculty_id: null,
+                            course_id: null,
+                            session_start_date: '',
+                            session_end_date: '',
+                            tuition_fees: '',
+                        }
+                    ]
+                },
                 course_tuition_fees: {
                     id: '',
                     faculty_id: null,
@@ -246,6 +301,9 @@ export default{
             facultyList:[],
             courseAllDataList:[],
             courseList:[],
+            list:{
+                course_types:[]
+            }
         };
     },
     computed: {
@@ -262,6 +320,24 @@ export default{
         }
     },
     methods:{
+        initData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/uclan/ajax/uni_courses_init_data');
+
+            try{
+
+                var res = await jq.get(url);
+
+                // this.facultyList = res.data.faculties;
+                this.list.course_types = res.data.course_types;
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
         },
@@ -458,6 +534,7 @@ export default{
     },
     mounted: function(){
         feather.replace();
+        this.initData();
         this.getCourseList();
         this.getFacultyList();
         this.getListData();

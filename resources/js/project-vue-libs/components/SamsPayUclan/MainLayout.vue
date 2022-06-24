@@ -725,7 +725,7 @@ export default{
                             },
                             {
                                 id: 'faculty_list',
-                                label: 'Faculty',
+                                label: 'School and Courses',
                                 icon_type: 'fontawesome',
                                 icon: 'fa fa-bookmark',
                                 url:'/settings/faculty_list',
