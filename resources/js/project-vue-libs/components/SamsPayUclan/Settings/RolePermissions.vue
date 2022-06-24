@@ -70,6 +70,7 @@
                                 </td> -->
                                 <td>
                                     <b-form-checkbox
+                                        v-if="item.role_type=='general'"
                                         v-model="item.active"
                                         v-on:change="updateActiveStatus(item)"
                                         :id="'active'+item.id"
@@ -80,13 +81,18 @@
                                 </td>
                                 <td class="text-center">
 
-                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
-                                        <edit-icon size="1.5x" class="custom-class"></edit-icon>
-                                    </button>                                                
+                                    <div v-if="item.role_type=='general'">               
 
-                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
-                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
-                                    </button>
+                                        <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                            <edit-icon size="1.5x" class="custom-class"></edit-icon>
+                                        </button>                                                
+
+                                        <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                            <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
+                                        </button>
+
+                                    </div>
+
                                 </td>
                             </tr>
                         </tbody>
@@ -186,7 +192,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.role-permit-table');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_role_permit_list'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_role_permit_list'));
                 this.listData = res.data.list.map(item => {
                     const objData = { active : item.active == 1 ? true : false }
                     return Object.assign({}, item, objData)
@@ -242,7 +248,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.wait_me_insert_form');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_role_permit'), ref.form.role_permit);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/add_role_permit'), ref.form.role_permit);
                 this.getListData()
                 ref.alert(res.msg);
                 this.update_reset()

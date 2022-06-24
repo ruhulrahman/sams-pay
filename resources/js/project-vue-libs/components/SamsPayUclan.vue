@@ -129,7 +129,7 @@ export default {
 
         //ref.check_uni_auth();
 
-        var res=await jq.get(ref.url('api/v1/university/ajax/auth_user_info'));
+        var res=await jq.get(ref.url('api/v1/uclan/ajax/auth_user_info'));
 
         if(res.data.auth_user.user_type!='university'){
           localStorage.removeItem('uni_api_token');
