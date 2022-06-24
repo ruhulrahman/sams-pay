@@ -19,7 +19,47 @@ class AjaxController extends Controller{
 		$carbon = new Carbon;
 		$default_per_page = 50;
 
-		if($name=="get_email_config"){
+		if($name == "auth_user_info"){
+
+			$user = model('User')::with('user_permissions.permission', 'university')->find($auth_user->id);
+
+			/* Code Check User is super admin or system admin  */
+			$user_is_super_or_system_admin=\DB::table('user_roles')->join(
+				'roles', 'user_roles.role_id', '=', 'roles.id'
+			)->where([
+				'user_roles.user_id'=>$user->id
+			])->whereIn(
+				'roles.role_code', ['super_admin', 'system_admin']
+			)->exists();
+			/* End of code to Check User is super admin or system admin  */
+
+			if($user_is_super_or_system_admin){
+
+				$permissions = \DB::table('permits')->where([
+					'active'=>1
+				])->pluck('permit_code');
+
+			}else{
+
+				$permissions = \DB::table('user_roles')->join(
+					'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
+				)->join(
+					'permits', 'role_permits.permit_id', '=', 'permits.id'
+				)->where([
+					'user_roles.id'=>$user->id,
+					'permits.active' => 1,
+				])->select('permits.permit_code as permit_code')->pluck('permit_code');
+
+			}
+
+			return res_msg('Authenticated user information', 200, [
+				'auth_user' => $user,
+				'permission_disable' => config('permission.disable_role_permission'),
+				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get(),
+				'permissions' => $permissions,
+			]);
+
+		}elseif($name=="get_email_config"){
 
 			return res_msg('University email configurations', 200, [
 				'mail_config'=>model('EmailDriverConfig')::where([
@@ -2330,6 +2370,66 @@ class AjaxController extends Controller{
 	            $result,
 	        );
 
+		}elseif($name == "get_uni_user_role_list") {
+
+			$system_admin_role=model('Role')::where([
+				'role_code'=>'system_admin'
+			])->first();
+
+			$user_qb=model('User')::with('user_role.role', 'user_permissions')->where([
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
+			]);
+
+			if($system_admin_role){
+				$user_qb->wherehas(
+					'user_role',
+					function($q)use($system_admin_role)
+				{
+					$q->where('role_id', '!=', $system_admin_role->id);
+				});
+			}
+
+			return res_msg('University users data list', 200, [
+				'list' =>$user_qb->orderBy('name', 'asc')->latest()->get()
+			]);
+
+		}elseif($name=="get_role_permit_list"){
+
+			$roles = model('Role')::with(
+				'permits.permit'
+			)->where([
+				'uni_id'=>$auth_uni->id,
+				'role_type'=>'general'
+			])->latest()->get();
+
+			$global_roles=model('Role')::with(
+				'permits.permit'
+			)->where([
+				'role_type'=>'global'
+			])->latest()->get();
+			
+
+	    return res_msg('Permit list', 200, [
+				'list' => $roles->merge($global_roles)
+			]);
+
+		} elseif($name=="get_university_active_role_list"){
+
+			$role = model('Role')::where([
+				'uni_id' => $auth_uni->id,
+				'active' => 1,
+			])->get();
+
+			$global_roles=model('Role')::where([
+				'role_type' =>'global',
+				'active' => 1,
+			])->get();
+
+	    return res_msg('User role list', 200, [
+				'list' => $role->merge($global_roles)
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -3305,6 +3405,33 @@ class AjaxController extends Controller{
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
+
+			/* Check single super admin */
+			$is_role_super_admin=model('Role')::where([
+				'role_code'=>'super_admin',
+				'role_type'=>'global',
+				'id'=>$req->role_id
+			])->first();
+
+			if($is_role_super_admin){
+
+				$uni_user_ids=model('User')::where([
+					'user_type'=>'university',
+					'institute_id'=>$auth_uni->id
+				])->pluck('id');
+
+				$super_admin_exists=model('UserRole')::where([
+					'role_id'=>$req->role_id
+				])->whereIn(
+					'user_id', $uni_user_ids
+				)->exists();
+
+				if($super_admin_exists){
+					return res_msg('There can only have one super admin user.', 403);
+				}
+
+			}
+			/* End of code Check single super admin */
 
 			$user = model('User')::create([
 				'name' => $req->name,
@@ -5459,6 +5586,138 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Agent status update Successfully!');
+
+		} else if ($name == "add_role_permit") {
+
+			$validator = Validator::make($req->all(), [
+				// 'permit_id' => 'required',
+				// 'role_id' => 'required',
+				'role_name' => 'required',
+				'role_code' => 'required',
+				'user_type_id' => 'required',
+				'permit_ids' => 'required|array',
+			], [
+				'role_name.required' => 'Please fill the role name field',
+				'role_code.required' => 'Please fill the role code field',
+				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'permit_ids.required' => 'Please select permit from permit dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			DB::beginTransaction();
+
+			$role_code=\Illuminate\Support\Str::snake($req->role_name);
+
+			$role_code_exists=model('Role')::where([
+				'role_type'=>'global',
+				'role_code'=>$role_code
+			])->exists();
+
+			if($role_code_exists){
+				return res_msg('This role already exists', 403);
+			}
+
+			try {
+				$role = model('Role')::create([
+					'user_type_id'=>$req->user_type_id,
+					'role_name'=>$req->role_name,
+					'role_code'=>$role_code,
+					// 'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+	
+				foreach ($req->permit_ids as $permit_id) {
+					model('RolePermit')::create([
+						'permit_id' => $permit_id,
+						'role_id' => $role->id,
+						// 'added_by' => $auth_user->id,
+						'created_at' => $carbon->now()
+					]);
+				}
+
+				DB::commit();
+
+			} catch (\Throwable $th) {
+				DB::rollback();
+				throw $th;
+			}
+			
+
+			return res_msg('Role permit created successfully!');
+
+		}elseif($name=="add_edit_role"){
+
+			$validator = Validator::make($req->all(), [
+				'role_name' => 'required',
+				'permit_ids' => 'required|array',
+			], [
+				'role_name.required' => 'Please fill the role name field',
+				'permit_ids.required' => 'Please select permit from permit dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$global_role_exists=model('Role')::where([
+				'role_type'=>'global',
+				'role_name'=>$req->role_name
+			])->exists();
+
+			if($global_role_exists){
+				return res_msg('This role already exists', 403);
+			}
+
+			if($req->id){
+				$role=model('Role')::find($req->id);
+				$role->created_at=$carbon->now();
+				model('RolePermit')::where('role_id', $req->id)->delete();
+				$msg="Access role updated successfully!.";
+			}else{
+
+				$role=new \App\Models\Role;
+				//$role->added_by=$auth_user->id;
+				$role->updated_at=$carbon->now();
+				$msg="Access role created successfully!.";
+
+			}
+			
+			$role->fill($req->only(
+				'role_name'
+			));
+
+			$role->user_type_id = get_status('user_type_university')->id;
+			$role->uni_id = $auth_uni->id;
+			$role->role_code = $req->role_code;
+			$role->save();
+
+			if (empty($req->role_code)) {
+				$role->role_code = 'uni_role_'.$role->id;
+				$role->save();
+			}
+
+			$role_permit_data=[];
+
+			foreach($req->permit_ids as $permit_id){
+
+				array_push($role_permit_data, [
+					'permit_id' => $permit_id,
+					'role_id' => $role->id,
+					'created_at' => $carbon->now()
+				]);
+
+			}
+
+			model('RolePermit')::insert($role_permit_data);
+
+			return res_msg($msg);
 
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {

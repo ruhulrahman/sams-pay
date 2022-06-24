@@ -40,10 +40,10 @@ import ResetPassword from './ResetPassword.vue';
 
 import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
 import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
-import Users from './Settings/Users.vue';
+//import Users from './Settings/Users.vue';
 import Permits from './Settings/Permits.vue';
-import AddEditRole from './Settings/AddEditRole.vue';
-import RolePermissions from './Settings/RolePermissions.vue';
+//import AddEditRole from './Settings/AddEditRole.vue';
+//import RolePermissions from './Settings/RolePermissions.vue';
 import MarketingSuiteAddAndUpdate from './Settings/MarketingSuiteAddAndUpdate.vue';
 import MarketingSuiteList from './Settings/MarketingSuiteList.vue';
 import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue';
@@ -203,7 +203,7 @@ export default [
     name: 'PasswordResetAfterLogin'
   }, {
     path: '/settings/users',
-    component: Users,
+    component:()=>import('./Settings/Users.vue'),
     name: 'Users'
   }, {
     path: '/settings/permits',
@@ -211,11 +211,11 @@ export default [
     name: 'Permits'
   }, {
     path: '/settings/add-edit-role/:id?',
-    component: AddEditRole,
+    component: ()=>import('./Settings/AddEditRole.vue'),
     name: 'AddEditRole'
   }, {
     path: '/settings/role-permissions',
-    component: RolePermissions,
+    component: ()=>import('./Settings/RolePermissions.vue'),
     name: 'RolePermissions'
   }, {
     path: '/gateway/import-agent-multiple-student/:intake_id',
