@@ -20,4 +20,8 @@ class UniCourse extends Model{
         return $this->belongsTo(Status::class, 'course_type_id');
     }
 
+    public function course_tuition_fees(){
+        return $this->hasMany(UniCourseTuitionFee::class, 'course_id');
+    }
+
 }

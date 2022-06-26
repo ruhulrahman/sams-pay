@@ -71,6 +71,7 @@
                                 <th>Faculty</th>
                                 <th>Course Name</th>
                                 <th>Course Short Name</th>
+                                <th>Course Type</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
                         </thead>
@@ -86,6 +87,9 @@
                                 </td>
                                 <td>
                                     <span v-html="item.short_name"></span>
+                                </td>
+                                <td>
+                                    <span v-html="item.course_type_name"></span>
                                 </td>
                                 <td class="text-center">
 

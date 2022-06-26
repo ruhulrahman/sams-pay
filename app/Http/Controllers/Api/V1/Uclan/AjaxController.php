@@ -2044,6 +2044,48 @@ class AjaxController extends Controller{
 			// 	'list' => $list
 			// ]);
 
+		} else if($name=="get_course_tuition_fees_list_v2"){
+
+			$faculty_ids = model('UniFaculty')::orderBy('name', 'ASC')->pluck('id')->implode(',');
+
+			$query = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')
+			->where('uni_courses.uni_id', $auth_uni->id);
+
+			if($req->faculty_id) {
+				$query->where('uni_courses.faculty_id', $req->faculty_id);
+			}
+
+			if($req->name) {
+				$query->where('name', 'like', "%$req->name%");
+			}
+
+			if($req->short_name) {
+				$query->where('short_name', $req->short_name);
+			}
+
+			if($req->course_type_id) {
+				$query->where('course_type_id', $req->faculty_id);
+			}
+
+			// if($req->tuition_fees) {
+			// 	$query->where('uni_course_tuition_fees.tuition_fees', $req->tuition_fees);
+			// }
+
+			$query->orderByRaw("FIELD(faculty_id, $faculty_ids)");
+			$query->orderBy('name', 'ASC');
+
+			$total_row_count = (clone $query)->count();
+			$list = $query->paginate($default_per_page);
+
+			return res_msg('Course data list', 200, [
+				'list' => $list,
+				'total_row_count' => $total_row_count,
+			]);
+
+			// return res_msg('Course tuition fees data list', 200, [
+			// 	'list' => $list
+			// ]);
+
 		} else if ($name == "agent_student_duplicate_check") {
 
 			$country = model('Country')::where(
@@ -4565,6 +4607,56 @@ class AjaxController extends Controller{
 
 			return res_msg('Course Tuition Fee created successfully!');
 
+		} else if ($name == "store_course_tuition_fee_data_v2") {
+
+			$validator = Validator::make($req->all(),[
+					'name' => 'required',
+					'course_type_id' => 'required',
+					'faculty_id' => 'required',
+					'course_tuition_fees' => 'required|array',
+					'course_tuition_fees.*.session_start_date' => 'required',
+					'course_tuition_fees.*.session_end_date' => 'required',
+					'course_tuition_fees.*.tuition_fees' => 'required',
+				],
+				[
+					'name.required' => 'Course name cannot be empty',
+					'course_type_id.required' => 'Course type cannot be empty',
+					'faculty_id.required' => 'Faculty cannot be empty',
+				]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			
+
+			$course = model('UniCourse')::create([
+				'uni_id' => $auth_uni->id,
+				'course_type_id'=>$req->course_type_id,
+				'faculty_id' => $req->faculty_id,
+				'name' => $req->name,
+				'short_name' => $req->short_name,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			foreach($req->course_tuition_fees as $item) {
+
+				model('UniCourseTuitionFee')::create([
+					'uni_id' => $auth_uni->id,
+					'course_id' => $course->id,
+					'session_start_date' => new Carbon($item['session_start_date']),
+					'session_end_date' => new Carbon($item['session_end_date']),
+					'tuition_fees' => $item['tuition_fees'],
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Course Tuition Fee created successfully!');
+
 		} else if ($name == "update_course_tuition_fee_data") {
 			
 			$validator = Validator::make($req->all(),[
@@ -4594,10 +4686,74 @@ class AjaxController extends Controller{
 
 			return res_msg('Course Tuition Fee updated successfully!');
 
+		} else if ($name == "update_course_tuition_fee_data_v2") {
+			
+			$validator = Validator::make($req->all(),[
+				'name' => 'required',
+				'course_type_id' => 'required',
+				'faculty_id' => 'required',
+				'course_tuition_fees' => 'required|array',
+				'course_tuition_fees.*.session_start_date' => 'required',
+				'course_tuition_fees.*.session_end_date' => 'required',
+				'course_tuition_fees.*.tuition_fees' => 'required',
+			],
+			[
+				'name.required' => 'Course name cannot be empty',
+				'course_type_id.required' => 'Course type cannot be empty',
+				'faculty_id.required' => 'Faculty cannot be empty',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+		
+
+			$course = model('UniCourse')::find($req->id);
+			if ($course) {
+
+				$course->update([
+					'uni_id' => $auth_uni->id,
+					'course_type_id'=>$req->course_type_id,
+					'faculty_id' => $req->faculty_id,
+					'name' => $req->name,
+					'short_name' => $req->short_name,
+					'updated_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+
+				model('UniCourseTuitionFee')::where([
+					'uni_id' => $auth_uni->id,
+					'course_id' => $course->id,
+				])->delete();
+
+				foreach($req->course_tuition_fees as $item) {
+
+					model('UniCourseTuitionFee')::create([
+						'uni_id' => $auth_uni->id,
+						'course_id' => $course->id,
+						'session_start_date' => new Carbon($item['session_start_date']),
+						'session_end_date' => new Carbon($item['session_end_date']),
+						'tuition_fees' => $item['tuition_fees'],
+						'updated_by' => $auth_user->id,
+						'updated_at' => $carbon->now()
+					]);
+				}
+
+				return res_msg('Course Tuition Fee updated successfully!');
+			}
+
 		} else if ($name == "delete_course_tuition_fee_data") {
 
-			$UniCourseTuitionFee = model('UniCourseTuitionFee')::find($req->id);
-			$UniCourseTuitionFee->delete();
+			$uniCourse = model('UniCourse')::find($req->id);
+			$uniCourse->delete();
+
+			model('UniCourseTuitionFee')::where([
+				'uni_id' => $auth_uni->id,
+				'course_id' => $uniCourse->id,
+			])->delete();
 
 			return res_msg('Course Tuition Fee deleted successfully!');
 
