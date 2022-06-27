@@ -76,6 +76,7 @@
                                 <th>Faculty</th>
                                 <th>Course Title</th>
                                 <th>Course Code</th>
+                                <th>Course Type</th>
                                 <th class="text-center">Academic Year</th>
                                 <th class="text-right">Tuition Fees</th>
                                 <th class="text-center" width="205">Action</th>
@@ -92,6 +93,9 @@
                                 </td>
                                 <td>
                                     <span v-html="item.short_name"></span>
+                                </td>
+                                <td>
+                                    <span v-html="item.course_type.name"></span>
                                 </td>
                                 <td class="text-center">
                                     <span v-html="getSessionStartDate(item.course_tuition_fees)"></span> / 
