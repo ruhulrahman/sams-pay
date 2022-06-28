@@ -4663,13 +4663,17 @@ class AjaxController extends Controller{
 		} else if ($name == "store_course_data") {
 			
 			$validator = Validator::make($req->all(), [
-					'name' => 'required|unique:uni_courses,name',
-					// 'short_name' => 'required',
-					'faculty_id' => 'required',
-					'course_type_id'=>'required'
-				], [
-					'course_type_id.required'=>'Please select course type.'
-				]);
+				'faculty_id' => 'required',
+				'name' => 'required|unique:uni_courses,name',
+				'short_name' => 'required|unique:uni_courses,short_name',
+				'course_type_id'=>'required'
+			], [
+				'faculty_id.required'=>'Please select school name.',
+				'name.required'=>'Course name cannot be empty.',
+				'short_name.required'=>'Course code cannot be empty.',
+				'short_name.unique'=>'Course code must be unique.',
+				'course_type_id.required'=>'Please select course type.'
+			]);
 
 			if ($validator->fails()) {
 
@@ -4677,7 +4681,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('UniCourse')::create([
+			$uniCourse = model('UniCourse')::create([
 				'uni_id' => $auth_uni->id,
 				'course_type_id'=>$req->course_type_id,
 				'faculty_id' => $req->faculty_id,
@@ -4687,18 +4691,26 @@ class AjaxController extends Controller{
 				'created_at' => $carbon->now()
 			]);
 
-			return res_msg('Course created successfully!');
+			$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($uniCourse->id);
+
+			return res_msg('Course created successfully!', 201, [
+				'course' => $course
+			]);
 
 		} else if ($name == "update_course_data") {
 			
-			$validator = Validator::make($req->all(),[
-					'name' => 'required|unique:uni_courses,name,'.$req->id,
-					// 'short_name' => 'required',
-					'faculty_id' => 'required',
-					'course_type_id'=>'required'
-				], [
-					'course_type_id.required'=>'Please select course type.'
-				]);
+			$validator = Validator::make($req->all(), [
+				'faculty_id' => 'required',
+				'name' => 'required|unique:uni_courses,name,'.$req->id,
+				'short_name' => 'required|unique:uni_courses,short_name,'.$req->id,
+				'course_type_id'=>'required'
+			], [
+				'faculty_id.required'=>'Please select school name.',
+				'name.required'=>'Course name cannot be empty.',
+				'short_name.required'=>'Course code cannot be empty.',
+				'short_name.unique'=>'Course code must be unique.',
+				'course_type_id.required'=>'Please select course type.'
+			]);
 
 			if ($validator->fails()) {
 
@@ -4706,7 +4718,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$course = model('UniCourse')::find($req->id);
+			$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($req->id);
 
 			$course->update([
 				'uni_id'=>$auth_uni->id,
@@ -4718,7 +4730,9 @@ class AjaxController extends Controller{
 				'updated_at' => $carbon->now()
 			]);
 
-			return res_msg('Course updated successfully!');
+			return res_msg('Course updated successfully!', 201, [
+				'course' => $course
+			]);
 
 		} else if ($name == "delete_course_data") {
 
@@ -4757,26 +4771,26 @@ class AjaxController extends Controller{
 		} else if ($name == "store_course_tuition_fee_data_v2") {
 
 			$validator = Validator::make($req->all(),[
-					'name' => 'required',
-					'course_type_id' => 'required',
-					'short_name' => 'required',
-					'faculty_id' => 'required',
-					'course_tuition_fees' => 'required|array',
-					'course_tuition_fees.*.session_start_date' => 'required',
-					'course_tuition_fees.*.session_end_date' => 'required',
-					'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
-				],
-				[
-					'name.required' => 'Course name cannot be empty',
-					'course_type_id.required' => 'Course type cannot be empty',
-					'short_name.required' => 'Course code cannot be empty',
-					'faculty_id.required' => 'Faculty cannot be empty',
-					'course_tuition_fees.*.session_start_date.required' => 'Session start date cannot be empty',
-					'course_tuition_fees.*.session_end_date.required' => 'Session end date cannot be empty',
-					'course_tuition_fees.*.tuition_fees.required' => 'Tuition fees cannot be empty',
-					'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
-					'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
-				]);
+				'faculty_id' => 'required',
+				'name' => 'required',
+				'short_name' => 'required',
+				'course_type_id' => 'required',
+				'course_tuition_fees' => 'required|array',
+				'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
+				'course_tuition_fees.*.session_start_date' => 'required',
+				'course_tuition_fees.*.session_end_date' => 'required',
+			],
+			[
+				'faculty_id.required' => 'Faculty cannot be empty',
+				'name.required' => 'Course name cannot be empty',
+				'short_name.required' => 'Course code cannot be empty',
+				'course_type_id.required' => 'Course type cannot be empty',
+				'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
+				'course_tuition_fees.*.session_start_date.required' => 'Session start date cannot be empty',
+				'course_tuition_fees.*.session_end_date.required' => 'Session end date cannot be empty',
+				'course_tuition_fees.*.tuition_fees.required' => 'Tuition fees cannot be empty',
+			]);
 
 			if ($validator->fails()) {
 
@@ -4810,6 +4824,46 @@ class AjaxController extends Controller{
 			}
 
 			return res_msg('Course Tuition Fee created successfully!');
+
+		} else if ($name == "store_course_tuition_fee_data_v3") {
+
+			$validator = Validator::make($req->all(),[
+				'course_id' => 'required',
+				'tuition_fees' => 'required|numeric|gt:0',
+				'session_start_date' => 'required',
+				'session_end_date' => 'required',
+			],
+			[
+				'course_id.required' => 'Course cannot be empty',
+				'tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'tuition_fees.gt' => 'Tuition fees must be greater than 0',
+				'session_start_date.required' => 'Session start date cannot be empty',
+				'session_end_date.required' => 'Session end date cannot be empty',
+				'tuition_fees.required' => 'Tuition fees cannot be empty',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+
+			model('UniCourseTuitionFee')::create([
+				'uni_id' => $auth_uni->id,
+				'course_id' => $req->course_id,
+				'session_start_date' => new Carbon($req->session_start_date),
+				'session_end_date' => new Carbon($req->session_end_date),
+				'tuition_fees' => $req->tuition_fees,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($req->course_id);
+
+			return res_msg('Course tuition fee created successfully!', 201, [
+				'course' => $course
+			]);
 
 		} else if ($name == "update_course_tuition_fee_data") {
 			
@@ -4845,23 +4899,23 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(),[
 				'faculty_id' => 'required',
 				'name' => 'required',
-				'course_type_id' => 'required',
 				'short_name' => 'required',
+				'course_type_id' => 'required',
 				'course_tuition_fees' => 'required|array',
+				'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
 				'course_tuition_fees.*.session_start_date' => 'required',
 				'course_tuition_fees.*.session_end_date' => 'required',
-				'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
 			],
 			[
-				'faculty_id.required' => 'School name cannot be empty',
+				'faculty_id.required' => 'Faculty cannot be empty',
 				'name.required' => 'Course name cannot be empty',
-				'course_type_id.required' => 'Course type cannot be empty',
 				'short_name.required' => 'Course code cannot be empty',
+				'course_type_id.required' => 'Course type cannot be empty',
+				'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
 				'course_tuition_fees.*.session_start_date.required' => 'Session start date cannot be empty',
 				'course_tuition_fees.*.session_end_date.required' => 'Session end date cannot be empty',
 				'course_tuition_fees.*.tuition_fees.required' => 'Tuition fees cannot be empty',
-				'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
-				'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
 			]);
 
 			if ($validator->fails()) {
@@ -4906,6 +4960,52 @@ class AjaxController extends Controller{
 				return res_msg('Course Tuition Fee updated successfully!');
 			}
 
+		} else if ($name == "update_course_tuition_fee_data_v3") {
+			
+
+
+			$validator = Validator::make($req->all(),[
+				'course_id' => 'required',
+				'tuition_fees' => 'required|numeric|gt:0',
+				'session_start_date' => 'required',
+				'session_end_date' => 'required',
+			],
+			[
+				'course_id.required' => 'Course cannot be empty',
+				'tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'tuition_fees.gt' => 'Tuition fees must be greater than 0',
+				'session_start_date.required' => 'Session start date cannot be empty',
+				'session_end_date.required' => 'Session end date cannot be empty',
+				'tuition_fees.required' => 'Tuition fees cannot be empty',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$uniCourseTuitionFee = model('UniCourseTuitionFee')::find($req->id);
+			if ($uniCourseTuitionFee) {
+
+				$uniCourseTuitionFee->update([
+					'session_start_date' => new Carbon($req->session_start_date),
+					'session_end_date' => new Carbon($req->session_end_date),
+					'tuition_fees' => $req->tuition_fees,
+					'updated_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+
+				$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($req->course_id);
+
+				return res_msg('Course tuition fee updated successfully!', 201, [
+					'course' => $course
+				]);
+			} else {
+				
+				return res_msg('Course tuition fee not found!');
+			}
+
 		} else if ($name == "delete_course_tuition_fee_data") {
 
 			$uniCourse = model('UniCourse')::find($req->id);
@@ -4918,7 +5018,14 @@ class AjaxController extends Controller{
 
 			return res_msg('Course Tuition Fee deleted successfully!');
 
-		}elseif($name=="multiple_uni_agent_student_excel_file_import"){
+		} else if ($name == "delete_tuition_fee_data") {
+
+			$UniCourseTuitionFee = model('UniCourseTuitionFee')::find($req->id);
+			$UniCourseTuitionFee->delete();
+
+			return res_msg('Course tuition fee deleted successfully!');
+
+		} elseif($name=="multiple_uni_agent_student_excel_file_import"){
 
 			$validator = Validator::make($req->all(), [
 				'file' => 'required|mimes:xlsx'
