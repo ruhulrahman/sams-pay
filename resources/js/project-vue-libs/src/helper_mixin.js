@@ -144,7 +144,7 @@ export default {
 				theme:'sunset',
 				text: msg,
 				type: type,
-				timeout:2000,
+				timeout:3000,
 				callbacks:{
 					afterClose: callback
 				}
