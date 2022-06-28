@@ -1,7 +1,7 @@
 
 import Login from './Login.vue';
 import NotFound from './NotFound.vue';
-import Dashboard from './Dashboard.vue';
+//import Dashboard from './Dashboard.vue';
 import AgencyList from './AgencyList.vue';
 import AddNewAgent from './AddNewAgent.vue';
 import Intake from './Settings/IntakeList.vue';
@@ -55,7 +55,7 @@ import EmailConfiguration from './Settings/EmailConfiguration.vue';
 import Communications from './Gateway/Communications.vue';
 import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
-import Logout from './Logout.vue';
+//import Logout from './Logout.vue';
 import InvoiceIntakeList from './Invoice/InvoiceIntakeList';
 import Invoices from './Invoice/Invoices';
 import InvoiceDetails from './Invoice/InvoiceDetails';
@@ -84,7 +84,7 @@ export default [
   },
   {
     path: '/dashboard',
-    component: Dashboard
+    component: ()=>import('./Dashboard.vue')
   },
   {
     path: '/agency-list',
@@ -275,7 +275,7 @@ export default [
     name: 'EmailConfiguration'
   }, {
     path: '/logout',
-    component: Logout,
+    component: ()=>import('./Logout.vue'),
     name: 'Logout'
   },
   {
