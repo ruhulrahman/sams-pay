@@ -5018,7 +5018,14 @@ class AjaxController extends Controller{
 
 			return res_msg('Course Tuition Fee deleted successfully!');
 
-		}elseif($name=="multiple_uni_agent_student_excel_file_import"){
+		} else if ($name == "delete_tuition_fee_data") {
+
+			$UniCourseTuitionFee = model('UniCourseTuitionFee')::find($req->id);
+			$UniCourseTuitionFee->delete();
+
+			return res_msg('Course tuition fee deleted successfully!');
+
+		} elseif($name=="multiple_uni_agent_student_excel_file_import"){
 
 			$validator = Validator::make($req->all(), [
 				'file' => 'required|mimes:xlsx'

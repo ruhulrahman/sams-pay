@@ -856,7 +856,7 @@ export default{
 
 			customSwal.fire({
 				title: 'Are you sure?',
-				text: "All data will be removed and this action can\'t be undo.",
+				text: "All data will be removed and this action can't be undo.",
 				icon: 'warning',
 				showCancelButton: true,
 				confirmButtonText: 'Yes, Clear Data',
@@ -936,7 +936,7 @@ export default{
 
 			customSwal.fire({
 				title: 'Are you sure?',
-				text: "All data will be reset to default and this action can\'t be undo.",
+				text: "All data will be reset to default and this action can't be undo.",
 				icon: 'warning',
 				showCancelButton: true,
 				confirmButtonText: 'Yes, Clear Data',

@@ -196,7 +196,7 @@
                                             <edit-icon size="1.5x" class="custom-class"></edit-icon>
                                         </button>                                                
 
-                                        <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                        <button @click="deleteTuitionFeeData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
                                             <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
                                         </button>
                                     </td>
@@ -330,6 +330,7 @@ export default{
             configs: {
                 flatpickr_start: {
                     dateFormat: 'd M Y',
+                    minDate: 'today'
                 },
                 flatpickr_end: {
                     dateFormat: 'd M Y',
@@ -700,6 +701,54 @@ export default{
                 );
 
                 this.listData.splice(index, 1);
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        deleteTuitionFeeData: async function (item, index) {
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Delete!',
+                html: "Are you sure to delete?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteTuitionFeeDataConfirm(item, index)
+                }
+            })
+        },
+        deleteTuitionFeeDataConfirm: async function(item, index){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            var form_data={
+                id: item.id
+            }
+
+            try{
+
+                var res = await jq.post(
+                    ref.url('api/v1/uclan/ajax/delete_tuition_fee_data'), form_data
+                );
+
+                this.form.course.course_tuition_fees.splice(index, 1);
+                this.getListData()
                 ref.alert(res.msg);
 
             }catch(err){
