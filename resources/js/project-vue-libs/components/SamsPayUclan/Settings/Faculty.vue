@@ -45,7 +45,7 @@
                         <thead>
                             <tr>
                                 <th>SL</th>
-                                <th>Faculty Name</th>
+                                <th>School Name</th>
                                 <th>Active</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
@@ -104,8 +104,8 @@
                 <h5 class="card-title text-primary" v-if="form.faculty.id">Edit School and Courses</h5>
                 <div class="add_user_form">
                     <div class="form-group">
-                        <label for="name"><b>Faculty Name</b> <span class="text-danger">*</span></label>
-                        <input type="text" v-model="form.faculty.name" class="form-control" id="name" placeholder="Enter faculty name">
+                        <label for="name"><b>School Name</b> <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.faculty.name" class="form-control" id="name" placeholder="Enter school name">
                     </div>
                     <button type="submit" class="btn btn-success pull-right" v-if="!form.faculty.id" @click.prevent="insertFormData()">Save</button>
 

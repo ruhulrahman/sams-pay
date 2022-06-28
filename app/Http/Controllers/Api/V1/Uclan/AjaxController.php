@@ -1911,10 +1911,20 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_faculty_list"){
 
-			$list=model('UniFaculty')::where([
+			$query=model('UniFaculty')::where([
 				'uni_id'=>$auth_uni->id,
-			])->orderBy('id', 'DESC')
-			->get();
+			]);
+
+			if($req->name) {
+				$query->where('name', 'like', "%$req->name%");
+			}
+
+			if($req->active) {
+				$active = $req->active == 1 ? 1 : 0;
+				$query->where('active', $active);
+			}
+
+			$list = $query->orderBy('id', 'DESC')->get();
 
 			return res_msg('Faculty data list', 200, [
 				'list' => $list
@@ -2052,7 +2062,7 @@ class AjaxController extends Controller{
 			->where('uni_courses.uni_id', $auth_uni->id);
 
 			if($req->faculty_id) {
-				$query->where('uni_courses.faculty_id', $req->faculty_id);
+				$query->where('faculty_id', $req->faculty_id);
 			}
 
 			if($req->name) {
@@ -2064,7 +2074,7 @@ class AjaxController extends Controller{
 			}
 
 			if($req->course_type_id) {
-				$query->where('course_type_id', $req->faculty_id);
+				$query->where('course_type_id', $req->course_type_id);
 			}
 
 			// if($req->tuition_fees) {
@@ -4612,16 +4622,23 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(),[
 					'name' => 'required',
 					'course_type_id' => 'required',
+					'short_name' => 'required',
 					'faculty_id' => 'required',
 					'course_tuition_fees' => 'required|array',
 					'course_tuition_fees.*.session_start_date' => 'required',
 					'course_tuition_fees.*.session_end_date' => 'required',
-					'course_tuition_fees.*.tuition_fees' => 'required',
+					'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
 				],
 				[
 					'name.required' => 'Course name cannot be empty',
 					'course_type_id.required' => 'Course type cannot be empty',
+					'short_name.required' => 'Course code cannot be empty',
 					'faculty_id.required' => 'Faculty cannot be empty',
+					'course_tuition_fees.*.session_start_date.required' => 'Session start date cannot be empty',
+					'course_tuition_fees.*.session_end_date.required' => 'Session end date cannot be empty',
+					'course_tuition_fees.*.tuition_fees.required' => 'Tuition fees cannot be empty',
+					'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
+					'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
 				]);
 
 			if ($validator->fails()) {
@@ -4689,18 +4706,25 @@ class AjaxController extends Controller{
 		} else if ($name == "update_course_tuition_fee_data_v2") {
 			
 			$validator = Validator::make($req->all(),[
+				'faculty_id' => 'required',
 				'name' => 'required',
 				'course_type_id' => 'required',
-				'faculty_id' => 'required',
+				'short_name' => 'required',
 				'course_tuition_fees' => 'required|array',
 				'course_tuition_fees.*.session_start_date' => 'required',
 				'course_tuition_fees.*.session_end_date' => 'required',
-				'course_tuition_fees.*.tuition_fees' => 'required',
+				'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
 			],
 			[
+				'faculty_id.required' => 'School name cannot be empty',
 				'name.required' => 'Course name cannot be empty',
 				'course_type_id.required' => 'Course type cannot be empty',
-				'faculty_id.required' => 'Faculty cannot be empty',
+				'short_name.required' => 'Course code cannot be empty',
+				'course_tuition_fees.*.session_start_date.required' => 'Session start date cannot be empty',
+				'course_tuition_fees.*.session_end_date.required' => 'Session end date cannot be empty',
+				'course_tuition_fees.*.tuition_fees.required' => 'Tuition fees cannot be empty',
+				'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
 			]);
 
 			if ($validator->fails()) {

@@ -1,24 +1,5 @@
 <template>
-<section class="user-role">
-    <main-layout>
-
-        <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
-                <div class="row breadcrumbs-top">
-                    <div class="col-12">
-                        <!-- <h2 class="content-header-title float-left mb-0">Settings</h2> -->
-                        <h5 class="content-header-title float-left mt-50">Settings</h5>
-                        <div class="breadcrumb-wrapper">
-                            <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item">Settings</li>
-                                <li class="breadcrumb-item active">Course Tuition Fees</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="courses_and_tuition_fess">
 
         <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
             <div class="card-body">
@@ -38,12 +19,16 @@
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="Course name">
                     </div>
                     <div class="col-md-3">
-                        <input type="text" v-model="search.short_name" class="form-control" id="short_name" placeholder="Course short name">
+                        <input type="text" v-model="search.short_name" class="form-control" id="short_name" placeholder="Course code">
+                    </div>
+                    <div class="col-md-3">
+                        
+                        <treeselect v-model="search.course_type_id" :options="list.course_types" placeholder="Select course type" id="course_type_id" autocomplete="off"/>
                     </div>
                     <!-- <div class="col-md-3">
                         <input type="text" v-model="search.tuition_fees" class="form-control" id="tuition_fees" placeholder="Tuition fees">
                     </div> -->
-                    <div class="col text-right">
+                    <div class="col text-right mt-1">
                         <button class="btn btn-primary mr-50" @click="searchData()"><i data-feather='search'></i> Search</button>
                         <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
                     </div>
@@ -73,8 +58,8 @@
                         <thead>
                             <tr>
                                 <th>SL</th>
-                                <th>Faculty</th>
-                                <th>Course Title</th>
+                                <th>School</th>
+                                <th>Course Name</th>
                                 <th>Course Code</th>
                                 <th>Course Type</th>
                                 <th class="text-center">Academic Year</th>
@@ -102,7 +87,7 @@
                                     <span v-html="getSessionEndDate(item.course_tuition_fees)"></span>
                                 </td>
                                 <td class="text-right">
-                                    <span v-html="'£ ' + float(item.tuition_fees)"></span>
+                                    <span v-html="'£ ' + getLastItemTutionFees(item.course_tuition_fees)"></span>
                                 </td>
                                 <td class="text-center">
 
@@ -142,6 +127,7 @@
                 </div>
             </div>
         </div>
+
         <sidebar-form
             :show_sidebar="flag.show_right_sidebar_form"
             v-on:toggle-sidebar="toggle_right_sidebar_form()"
@@ -153,20 +139,20 @@
                 <h5 class="card-title text-primary" v-if="form.course.id">Edit Course Tuition Fees</h5>
                 <div class="add_user_form">
                     <div class="form-group">
+                        <label for="faculty_id"><b>School Name</b> <span class="text-danger">*</span></label>
+                        <treeselect v-model="form.course.faculty_id" :options="facultyList" placeholder="Select school name" id="faculty_id" autocomplete="off"/>
+                    </div>
+                    <div class="form-group">
                         <label for="name"><b>Course Name</b> <span class="text-danger">*</span></label>
                         <input type="text" v-model="form.course.name" class="form-control" id="name" placeholder="Enter course name">
                     </div>
                     <div class="form-group">
-                        <label for="email"><b>Course Short Name</b> <span class="text-danger"></span></label>
-                        <input type="email" v-model="form.course.short_name" class="form-control" id="email" placeholder="Enter course short name">
+                        <label for="email"><b>Course Code</b> <span class="text-danger">*</span></label>
+                        <input type="email" v-model="form.course.short_name" class="form-control" id="email" placeholder="Enter course code">
                     </div>
                     <div class="form-group">
                         <label for="course_type_id"><b>Course Type</b> <span class="text-danger">*</span></label>
-                        <treeselect v-model="form.course.course_type_id" :options="list.course_types" placeholder="Select Type" id="course_type_id" autocomplete="off"/>
-                    </div>
-                    <div class="form-group">
-                        <label for="faculty_id"><b>Faculty</b> <span class="text-danger">*</span></label>
-                        <treeselect v-model="form.course.faculty_id" :options="facultyList" placeholder="Select faculty" id="faculty_id" autocomplete="off"/>
+                        <treeselect v-model="form.course.course_type_id" :options="list.course_types" placeholder="Select course type" id="course_type_id" autocomplete="off"/>
                     </div>
                     <!-- <div class="form-group">
                         <label for="faculty_id"><b>Faculty</b> <span class="text-danger">*</span></label>
@@ -193,7 +179,7 @@
                                 <flat-pickr
                                     id="session_start_date"
                                     v-model="row.session_start_date"
-                                    :config="configs.flatpickr_start"
+                                    :config="sessionStartDateConfiguration(index)"
                                     class="form-control"
                                     @input="set_intake_end_date"
                                     placeholder="Select start date"/>
@@ -205,7 +191,7 @@
                                 <flat-pickr
                                     id="session_end_date"
                                     v-model="row.session_end_date"
-                                    :config="configs.flatpickr_end"
+                                    :config="sessionEndDateConfiguration(index)"
                                     class="form-control"
                                     placeholder="Select end date"/>
                             </div>
@@ -231,13 +217,11 @@
                 </div>
             </div>
         </sidebar-form>
-    </main-layout>
 </section>
 </template>
 
 <script>
 
-import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
@@ -251,10 +235,9 @@ import Swal from 'sweetalert2'
 export default{
     name: 'CourseTuitionFees',
     metaInfo: {
-        titleTemplate: 'UCLan | Course'
+        titleTemplate: 'UCLan | Courses tuition fees'
     },
     components:{
-        MainLayout,
         Treeselect,
         SidebarForm,
         EditIcon,
@@ -285,14 +268,6 @@ export default{
                             tuition_fees: '',
                         }
                     ]
-                },
-                course_tuition_fees: {
-                    id: '',
-                    faculty_id: null,
-                    course_id: null,
-                    session_start_date: '',
-                    session_end_date: '',
-                    tuition_fees: '',
                 }
             },
             configs: {
@@ -302,10 +277,11 @@ export default{
                 flatpickr_end: {
                     dateFormat: 'd M Y',
                     minDate: ''
-                }        
+                }
             },
             search: {
                 faculty_id: null,
+                course_type_id: null,
                 name: '',
                 short_name: '',
                 tuition_fees: '',
@@ -316,10 +292,31 @@ export default{
             courseList:[],
             list:{
                 course_types:[]
-            }
+            },
         };
     },
     computed: {
+        sessionEndDateConfig: function () {
+            const length = this.form.course.course_tuition_fees.length
+            if (length) {
+                if (this.form.course.course_tuition_fees[length-1].session_start_date) {
+                    return {
+                        dateFormat: 'd M Y',
+                        minDate: this.form.course.course_tuition_fees[length-1].session_start_date
+                    }
+                } else {
+                    return {
+                        dateFormat: 'd M Y',
+                        minDate: 'today'
+                    }
+                }
+            } else {
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: this.form.course.course_tuition_fees[0].session_start_date
+                }
+            }
+        }
     },
     created: async function(){
         this.setup_urls();
@@ -333,6 +330,41 @@ export default{
         }
     },
     methods:{
+        sessionStartDateConfiguration: function (index) {
+            if (index) {
+                if (this.form.course.course_tuition_fees[index-1].session_end_date) {
+                    const minStartDate = moment(this.form.course.course_tuition_fees[index-1].session_end_date).add(1, 'days').format("DD MMM YYYY")
+                    return {
+                        dateFormat: 'd M Y',
+                        minDate: minStartDate
+                    }
+                } else {
+                    return {
+                        dateFormat: 'd M Y',
+                        minDate: 'today'
+                    }
+                }
+            } else {
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: 'today'
+                }
+            }
+        },
+        sessionEndDateConfiguration: function (index) {
+            if (this.form.course.course_tuition_fees[index].session_start_date) {
+                const minStartDate = moment(this.form.course.course_tuition_fees[index].session_start_date).add(1, 'days').format("DD MMM YYYY")
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: minStartDate
+                }
+            } else {
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: 'today'
+                }
+            }
+        },
         getSessionStartDate: function (course_tuition_fees){
             if (course_tuition_fees.length) {
                 const lastItem = course_tuition_fees[course_tuition_fees.length-1]
@@ -345,6 +377,14 @@ export default{
             if (course_tuition_fees.length) {
                 const lastItem = course_tuition_fees[course_tuition_fees.length-1]
                 return this.dYear(lastItem.session_end_date)
+            } else {
+                return ''
+            }
+        },
+        getLastItemTutionFees: function (course_tuition_fees){
+            if (course_tuition_fees.length) {
+                const lastItem = course_tuition_fees[course_tuition_fees.length-1]
+                return this.float2(lastItem.tuition_fees)
             } else {
                 return ''
             }
@@ -376,6 +416,7 @@ export default{
         ClearSearchData () {
             this.search = {
                 faculty_id: null,
+                course_type_id: null,
                 name: '',
                 short_name: '',
                 tuition_fees: '',
@@ -389,12 +430,29 @@ export default{
                 return '0'
             }
         },
+        clearForm: function () {
+            this.form.course = {
+                    id: '',
+                    name: '',
+                    short_name: '',
+                    course_type_id: null,
+                    faculty_id: null,
+                    course_tuition_fees: [
+                        {
+                            id: '',
+                            session_start_date: '',
+                            session_end_date: '',
+                            tuition_fees: '',
+                        }
+                    ]
+                }
+        },
         toggle_right_sidebar_form: function(){
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
-            this.form.course_tuition_fees = {}
+            this.clearForm()
         },
         update_reset: function () {
-            this.form.course_tuition_fees = {};
+            this.clearForm()
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
         },
         formClose: function() {
@@ -615,3 +673,15 @@ export default{
     }
 }
 </script>
+
+<style>
+    .v-enter-active,
+    .v-leave-active {
+    transition: opacity 0.5s ease;
+    }
+
+    .v-enter-from,
+    .v-leave-to {
+    opacity: 0;
+    }
+</style>
