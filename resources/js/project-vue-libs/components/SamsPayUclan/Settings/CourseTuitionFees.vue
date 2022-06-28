@@ -83,11 +83,13 @@
                                     <span v-html="item.course_type.name"></span>
                                 </td>
                                 <td class="text-center">
-                                    <span v-html="getSessionStartDate(item.course_tuition_fees)"></span> / 
-                                    <span v-html="getSessionEndDate(item.course_tuition_fees)"></span>
+                                    <div v-if="item.course_tuition_fees.length">
+                                        <span v-html="getSessionStartDate(item.course_tuition_fees)"></span> / 
+                                        <span v-html="getSessionEndDate(item.course_tuition_fees)"></span>
+                                    </div>
                                 </td>
                                 <td class="text-right">
-                                    <span v-html="'£ ' + getLastItemTutionFees(item.course_tuition_fees)"></span>
+                                    <span v-if="item.course_tuition_fees.length" v-html="'£ ' + getLastItemTutionFees(item.course_tuition_fees)"></span>
                                 </td>
                                 <td class="text-center">
 
@@ -152,65 +154,113 @@
                     </div>
                     <div class="form-group">
                         <label for="course_type_id"><b>Course Type</b> <span class="text-danger">*</span></label>
-                        <treeselect v-model="form.course.course_type_id" :options="list.course_types" placeholder="Select course type" id="course_type_id" autocomplete="off"/>
+                        <treeselect v-model="form.course.course_type_id" :defaultOptions="defulatCourseType" :options="list.course_types" placeholder="Select course type" id="course_type_id" autocomplete="off"/>
                     </div>
-                    <!-- <div class="form-group">
-                        <label for="faculty_id"><b>Faculty</b> <span class="text-danger">*</span></label>
-                        <treeselect v-model="form.course_tuition_fees.faculty_id" :options="facultyList" placeholder="Select faculty" id="faculty_id" autocomplete="off"/>
-                    </div>
-
-
                     <div class="form-group">
-                        <label for="course_id"><b>Course</b> <span class="text-danger">*</span></label>
-                        <treeselect v-model="form.course_tuition_fees.course_id" :options="courseList" placeholder="Select course" id="course_id" autocomplete="off"/>
-                    </div> -->
-                    <hr class="mt-2">
-                    <h5 class="mt-2"><strong>Tuition Fees</strong></h5>
-                    <div class="row" v-for="(row, index) in form.course.course_tuition_fees" :key="index">
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="tuition_fees"><b>Tution Fees</b> <span class="text-danger">*</span></label>
-                                <input type="text" v-model="row.tuition_fees" class="form-control" id="tuition_fees" placeholder="Enter tuition fees">
+                        <button type="submit" class="btn btn-success pull-right" v-if="!form.course.id" @click.prevent="insertFormData()">Save</button>
+                        <button type="submit" class="btn btn-success pull-right" v-if="form.course.id" @click.prevent="updateFormData()">Update</button>
+                    </div>
+                    <!-- <hr class="mt-2"> -->
+                    <!-- <h5 class="mt-2"><strong>Tuition Fees</strong></h5> -->
+                    <h5 class="card-title text-primary mt-5 mb-0">Tuition Fees</h5>
+                    <div v-if="!flag.show_tuition_fees_form">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button class="btn btn-primary btn-sm pull-right mb-1" v-on:click="open_tuition_fees_form()">
+                                    <!-- <i data-feather="plus-square"></i> -->
+                                    <i class="fa fa-plus-square-o" aria-hidden="true"></i>
+                                    Add New Tuition Fees
+                                </button>
                             </div>
                         </div>
-                        <div class="col-md-4 pl-0">
-                            <div class="form-group">
-                                <label for="session_start_date"><b>Session Start Date</b> <span class="text-danger">*</span></label>
-                                <flat-pickr
-                                    id="session_start_date"
-                                    v-model="row.session_start_date"
-                                    :config="sessionStartDateConfiguration(index)"
-                                    class="form-control"
-                                    @input="set_intake_end_date"
-                                    placeholder="Select start date"/>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Academic Year</th>
+                                    <th class="text-right">Tuition Fees</th>
+                                    <th class="text-center" width="205">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody v-if="form.course.course_tuition_fees && form.course.course_tuition_fees.length > 0 && form.course.id">
+                                <tr v-for="(item, index) in form.course.course_tuition_fees" :key="index">
+                                    <td class="text-center">
+                                        <span v-html="dYear(item.session_start_date)"></span> / 
+                                        <span v-html="dYear(item.session_end_date)"></span>
+                                    </td>
+                                    <td class="text-right">
+                                        <span v-html="'£ ' + float2(item.tuition_fees)"></span>
+                                    </td>
+                                    <td class="text-center">
+
+                                        <button @click="editTuitionFee(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                            <edit-icon size="1.5x" class="custom-class"></edit-icon>
+                                        </button>                                                
+
+                                        <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                            <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody v-else>
+                                <tr>
+                                    <th colspan="7" class="text-center">
+                                        <span v-if="listData === null" >Processing...</span>
+                                        <span v-else >
+                                            <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                            Found no tuition fees.
+                                        </span>
+                                    </th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div v-if="flag.show_tuition_fees_form">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button class="btn btn-primary btn-sm pull-right mb-1" v-on:click="toggle_tuition_fees_form()">
+                                    Back To Tuition Fees List
+                                </button>
                             </div>
                         </div>
-                        <div class="col-md-4 pl-0">
-                            <div class="form-group">
-                                <label for="session_end_date"><b>Session End Date</b> <span class="text-danger">*</span></label>
-                                <flat-pickr
-                                    id="session_end_date"
-                                    v-model="row.session_end_date"
-                                    :config="sessionEndDateConfiguration(index)"
-                                    class="form-control"
-                                    placeholder="Select end date"/>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="tuition_fees"><b>Tution Fees</b> <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="form.course_tuition_fee.tuition_fees" class="form-control" id="tuition_fees" placeholder="Enter tuition fees">
+                                </div>
+                            </div>
+                            <div class="col-md-4 pl-0">
+                                <div class="form-group">
+                                    <label for="session_start_date"><b>Session Start Date</b> <span class="text-danger">*</span></label>
+                                    <flat-pickr
+                                        id="session_start_date"
+                                        v-model="form.course_tuition_fee.session_start_date"
+                                        :config="configs.flatpickr_start"
+                                        class="form-control"
+                                        placeholder="Select start date"/>
+                                </div>
+                            </div>
+                            <div class="col-md-4 pl-0">
+                                <div class="form-group">
+                                    <label for="session_end_date"><b>Session End Date</b> <span class="text-danger">*</span></label>
+                                    <flat-pickr
+                                        id="session_end_date"
+                                        v-model="form.course_tuition_fee.session_end_date"
+                                        :config="sessionEndDateConfig"
+                                        class="form-control"
+                                        placeholder="Select end date"/>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-1 p-0">
-                            <div class="d-flex mt-2">
-                                <span class="badge badge-light-primary hand mr-50">
-                                    <i aria-hidden="true" class="fa fa-plus" @click="add_new_course_tuition_fees()"></i>
-                                </span>
-                                <span class="badge badge-light-danger hand">
-                                    <i aria-hidden="true" class="fa fa-times" v-if="form.course.course_tuition_fees.length > 1" @click="remove_course_tuition_fees()"></i>
-                                </span>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button class="btn btn-success btn-sm pull-right" v-if="!form.course_tuition_fee.id" @click.prevent="insertTuitionFeeData()">Save Tuition Fees</button>
+                                <button class="btn btn-success btn-sm pull-right" v-if="form.course_tuition_fee.id" @click.prevent="updateTuitionFeeData()">Update Tuition Fees</button>
                             </div>
                         </div>
                     </div>
-                    
-                    <button type="submit" class="btn btn-success pull-right" v-if="!form.course.id" @click.prevent="insertFormData()">Save</button>
-
-                    <button type="submit" class="btn btn-success pull-right" v-if="form.course.id" @click.prevent="updateFormData()">Update</button>
 
                     <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
                     
@@ -251,6 +301,7 @@ export default{
             totalRowCount: 0,
             flag:{
                 show_right_sidebar_form:false,
+                show_tuition_fees_form:false,
                 show_filter:false
             },
             form: {
@@ -258,7 +309,7 @@ export default{
                     id: '',
                     name: '',
                     short_name: '',
-                    course_type_id: null,
+                    course_type_id: '103',
                     faculty_id: null,
                     course_tuition_fees: [
                         {
@@ -268,6 +319,12 @@ export default{
                             tuition_fees: '',
                         }
                     ]
+                },
+                course_tuition_fee: {
+                    id: '',
+                    session_start_date: '',
+                    session_end_date: '',
+                    tuition_fees: '',
                 }
             },
             configs: {
@@ -293,28 +350,33 @@ export default{
             list:{
                 course_types:[]
             },
+            tuitionFeesTableShow: true
         };
     },
     computed: {
         sessionEndDateConfig: function () {
-            const length = this.form.course.course_tuition_fees.length
-            if (length) {
-                if (this.form.course.course_tuition_fees[length-1].session_start_date) {
-                    return {
-                        dateFormat: 'd M Y',
-                        minDate: this.form.course.course_tuition_fees[length-1].session_start_date
-                    }
-                } else {
-                    return {
-                        dateFormat: 'd M Y',
-                        minDate: 'today'
-                    }
+            if (this.form.course_tuition_fee.session_start_date) {
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: this.form.course_tuition_fee.session_start_date
                 }
             } else {
                 return {
                     dateFormat: 'd M Y',
-                    minDate: this.form.course.course_tuition_fees[0].session_start_date
+                    minDate: 'today'
                 }
+            }
+        },
+        defulatCourseType: function () {
+            const defaultCourse = this.list.course_types.find(item => item.label == 'Regular')
+            console.log('defaultCourse', defaultCourse)
+            if (defaultCourse) {
+                return {
+                    id: defaultCourse.id,
+                    label: defaultCourse.label
+                }
+            } else {
+                return []
             }
         }
     },
@@ -330,27 +392,6 @@ export default{
         }
     },
     methods:{
-        sessionStartDateConfiguration: function (index) {
-            if (index) {
-                if (this.form.course.course_tuition_fees[index-1].session_end_date) {
-                    const minStartDate = moment(this.form.course.course_tuition_fees[index-1].session_end_date).add(1, 'days').format("DD MMM YYYY")
-                    return {
-                        dateFormat: 'd M Y',
-                        minDate: minStartDate
-                    }
-                } else {
-                    return {
-                        dateFormat: 'd M Y',
-                        minDate: 'today'
-                    }
-                }
-            } else {
-                return {
-                    dateFormat: 'd M Y',
-                    minDate: 'today'
-                }
-            }
-        },
         sessionEndDateConfiguration: function (index) {
             if (this.form.course.course_tuition_fees[index].session_start_date) {
                 const minStartDate = moment(this.form.course.course_tuition_fees[index].session_start_date).add(1, 'days').format("DD MMM YYYY")
@@ -435,7 +476,7 @@ export default{
                     id: '',
                     name: '',
                     short_name: '',
-                    course_type_id: null,
+                    course_type_id: '103',
                     faculty_id: null,
                     course_tuition_fees: [
                         {
@@ -447,9 +488,30 @@ export default{
                     ]
                 }
         },
+        clearTuitionFeeForm: function () {
+            this.form.course_tuition_fee = {
+                id: '',
+                session_start_date: '',
+                session_end_date: '',
+                tuition_fees: '',
+            }
+        },
         toggle_right_sidebar_form: function(){
             this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
             this.clearForm()
+            this.flag.show_tuition_fees_form = false
+            this.clearTuitionFeeForm()
+        },
+        open_tuition_fees_form: function(){
+            if (this.form.course.id) {
+                this.flag.show_tuition_fees_form = !this.flag.show_tuition_fees_form;
+            } else {
+                this.alert('Please add course first before adding tuition fees', 'error')
+            }
+        },
+        toggle_tuition_fees_form: function(){
+            this.flag.show_tuition_fees_form = !this.flag.show_tuition_fees_form;
+            this.clearTuitionFeeForm()
         },
         update_reset: function () {
             this.clearForm()
@@ -481,10 +543,12 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.add-edit-form');
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v2'), ref.form.course);
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v2'), ref.form.course);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_data'), ref.form.course);
                 this.getListData()
                 ref.alert(res.msg);
-                this.update_reset()
+                // this.update_reset()
+                this.form.course = res.data.course
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -499,10 +563,12 @@ export default{
             var jq=ref.jq();
             try{
                 ref.wait_me('.add-edit-form');
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v2'), ref.form.course);
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v2'), ref.form.course);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_data'), ref.form.course);
                 this.getListData()
                 ref.alert(res.msg);
-                this.update_reset()
+                // this.update_reset()
+                this.form.course = res.data.course
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -511,20 +577,60 @@ export default{
                 ref.wait_me('.add-edit-form', 'hide');
             }
         },
-        editData2: function (item) {
-            this.toggle_right_sidebar_form()
-            this.saveData = false
+        insertTuitionFeeData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.add-edit-form');
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v2'), ref.form.course);
+                const params = Object.assign({course_id: ref.form.course.id }, ref.form.course_tuition_fee)
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v3'), params);
+                this.getListData()
+                ref.alert(res.msg);
+                this.toggle_tuition_fees_form()
+                this.form.course = res.data.course
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.add-edit-form', 'hide');
+            }
+        },
+        updateTuitionFeeData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.add-edit-form');
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v2'), ref.form.course);
+                const params = Object.assign({course_id: ref.form.course.id }, ref.form.course_tuition_fee)
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v3'), params);
+                this.getListData()
+                ref.alert(res.msg);
+                this.toggle_tuition_fees_form()
+                this.form.course = res.data.course
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.add-edit-form', 'hide');
+            }
+        },
+        editTuitionFee: function (item) {
+            this.toggle_tuition_fees_form()
 
             const editItem = {
                 id: item.id,
-                faculty_id: item.faculty_id,
                 course_id: item.course_id,
                 session_start_date: moment(item.session_start_date).format("DD MMM YYYY"),
                 session_end_date: moment(item.session_end_date).format("DD MMM YYYY"),
                 tuition_fees: item.tuition_fees,
             }
 
-            this.form.course_tuition_fees = JSON.parse(JSON.stringify(editItem))
+            this.form.course_tuition_fee = JSON.parse(JSON.stringify(editItem))
         },
         editData: function (item) {
             this.toggle_right_sidebar_form()
@@ -540,17 +646,17 @@ export default{
             }
 
             if (item.course_tuition_fees.length) {
-                item.course_tuition_fees.map(data => {
-                    
-                   editItem.course_tuition_fees.push(
-                        {
-                            id: data.id,
-                            session_start_date: moment(data.session_start_date).format("DD MMM YYYY"),
-                            session_end_date: moment(data.session_end_date).format("DD MMM YYYY"),
-                            tuition_fees: data.tuition_fees,
-                        })
+                item.course_tuition_fees.forEach(data => {
+
+                   editItem.course_tuition_fees.push({
+                        id: data.id,
+                        session_start_date: moment(data.session_start_date).format("DD MMM YYYY"),
+                        session_end_date: moment(data.session_end_date).format("DD MMM YYYY"),
+                        tuition_fees: data.tuition_fees,
+                    })
                 })
             }
+            console.log('editItem', editItem)
 
             this.form.course = JSON.parse(JSON.stringify(editItem))
         },
@@ -627,7 +733,6 @@ export default{
                         faculty_id: item.faculty_id,
                     }
                 });
-                console.log('this.facultyList', this.facultyList)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
