@@ -168,8 +168,9 @@
                             <div class="col-lg-12">
                                 <button class="btn btn-primary btn-sm pull-right mb-1" v-on:click="open_tuition_fees_form()">
                                     <!-- <i data-feather="plus-square"></i> -->
-                                    <i class="fa fa-plus-square-o" aria-hidden="true"></i>
-                                    Add New Tuition Fees
+                                    <i class="fa fa-plus-square-o mr-25" aria-hidden="true"></i>
+                                    <span v-if="form.course.course_tuition_fees.length">Add More Tuition Fees</span>
+                                    <span v-else>Add New Tuition Fees</span>
                                 </button>
                             </div>
                         </div>
@@ -311,14 +312,7 @@ export default{
                     short_name: '',
                     course_type_id: '103',
                     faculty_id: null,
-                    course_tuition_fees: [
-                        {
-                            id: '',
-                            session_start_date: '',
-                            session_end_date: '',
-                            tuition_fees: '',
-                        }
-                    ]
+                    course_tuition_fees: []
                 },
                 course_tuition_fee: {
                     id: '',
@@ -479,14 +473,7 @@ export default{
                     short_name: '',
                     course_type_id: '103',
                     faculty_id: null,
-                    course_tuition_fees: [
-                        {
-                            id: '',
-                            session_start_date: '',
-                            session_end_date: '',
-                            tuition_fees: '',
-                        }
-                    ]
+                    course_tuition_fees: []
                 }
         },
         clearTuitionFeeForm: function () {
