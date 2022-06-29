@@ -21,7 +21,7 @@ import UniversityProfile from './Settings/UniversityProfile.vue';
 import UniversitySignup from './UniversitySignup.vue';
 
 //Gateway
-import AllApplication from './Gateway/AllApplication.vue';
+//import AllApplication from './Gateway/AllApplication.vue';
 import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 
@@ -132,7 +132,7 @@ export default [
     name: 'AgentStatus'
   },{
     path: '/gateway/all-application',
-    component: AllApplication,
+    component: ()=>import('./Gateway/AllApplication.vue'),
     name: 'AllApplication'
   },{
     path: '/gateway/intake-wise-agent-list/:id',
