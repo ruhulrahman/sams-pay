@@ -1264,6 +1264,7 @@ class AjaxController extends Controller{
 				'student_remarks',
 				'dispute_remarks',
 				'programme',
+				'related_io_status',
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])
@@ -1418,6 +1419,7 @@ class AjaxController extends Controller{
 				'student_remarks',
 				'dispute_remarks',
 				'programme',
+				'related_io_status',
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])->whereIn('id', $resolved_as_ids)
@@ -1570,6 +1572,7 @@ class AjaxController extends Controller{
 				'student_remarks',
 				'dispute_remarks',
 				'programme',
+				'related_io_status',
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])

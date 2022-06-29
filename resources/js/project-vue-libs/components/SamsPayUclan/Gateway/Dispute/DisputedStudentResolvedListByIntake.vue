@@ -69,8 +69,9 @@
                                 <th class="px-1" width="20%">Agent</th>
                                 <th class="px-1" width="15%">COURSE Details</th>
                                 <!-- <th width="10%" class="text-right px-1">Fees/ Commissionable amount</th>   -->
-                                <th style="width:10%;" class="text-center px-1">Start Date</th>
+                                <!-- <th style="width:10%;" class="text-center px-1">Start Date</th> -->
                                 <th style="width:10%;" class="text-center px-1" >Intake</th>
+                                <th style="width:10%;" class="text-center px-1">I.O Status</th>
                                 <th style="width:2%;" class="text-center px-1">Communication</th>
                                 <th style="width:10%;" class="text-center px-1">Actions</th>
                             </tr>
@@ -101,20 +102,7 @@
                                                 </div>
                                                 <div class="d-flex flex-column">
                                                     <div class="text-dark">
-                                                    <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name+' '+item.last_name">
-                                                    <svg
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        width="14"
-                                                        height="14"
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        stroke-width="2"
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        class="feather feather-check"
-                                                    >
-                                                        <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                    <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name+' '+item.last_name"></span>
                                                     </div>
                                                     <small v-if="item.dob" class="emp_post text-muted" >
                                                         <span v-html="dDate(item.dob)"></span>
@@ -139,20 +127,7 @@
                                                 </div>
                                                 <div class="d-flex flex-column">
                                                     <div class="text-dark">
-                                                    <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_company.name">
-                                                    <svg
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        width="14"
-                                                        height="14"
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        stroke-width="2"
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        class="feather feather-check"
-                                                    >
-                                                        <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                    <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_company.name"></span>
                                                     </div>
                                                     <small @click="gotoAgentProfilePage(item)" class="text-truncate align-middle cursor-pointer">
                                                         <small class="badge badge-pill badge-light-primary" v-html="item.agent_company.agent_code"></small>
@@ -164,8 +139,8 @@
                                             <!-- <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                                 <span v-tooltip="item.subject" v-html="limit_str(item.subject, 15)"></span>
                                             </span> -->
-                                            <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
-                                                <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
+                                            <span v-if="item.programme" class="align-middle cursor-pointer d-block" style="font-size: 13px">
+                                                <span v-tooltip="item.programme.name" v-html="limit_str(item.programme.name, 30)"></span>
                                             </span>
 
                                             <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"></small>
@@ -175,11 +150,14 @@
                                             <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
                                             <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
                                         </td> -->
-                                        <td class="text-center"  :key="'item5' + index2">
+                                        <!-- <td class="text-center"  :key="'item5' + index2">
                                             <span v-html="dMonth(item.intake_month)"></span>
-                                        </td>
+                                        </td> -->
                                         <td class="text-center" :key="'item6' + index2">
                                             <small class="badge badge-light-secondary" v-if="item.intake" v-html="item.intake.name"></small>
+                                        </td>
+                                        <td class="text-center"  :key="'item5' + index2">
+                                            <span v-if="item.related_io_status" v-html="item.related_io_status.name" :class="'badge badge-light-' + item.related_io_status.parsed_data.color"></span>
                                         </td>
                                         <td class="text-center" :key="'item7' + index2">
 
