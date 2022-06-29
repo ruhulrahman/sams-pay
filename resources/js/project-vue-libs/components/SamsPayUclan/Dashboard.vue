@@ -939,7 +939,7 @@ export default{
 				text: "All data will be reset to default and this action can't be undo.",
 				icon: 'warning',
 				showCancelButton: true,
-				confirmButtonText: 'Yes, Clear Data',
+				confirmButtonText: 'Yes, Restore Data',
 				reverseButtons: true
 			}).then((result)=>{
 				if (result.isConfirmed){
