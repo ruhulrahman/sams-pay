@@ -57,14 +57,14 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>SL</th>
-                                <th>School</th>
-                                <th>Course Name</th>
-                                <th>Course Code</th>
-                                <th>Course Type</th>
-                                <th class="text-center">Academic Year</th>
-                                <th class="text-right">Tuition Fees</th>
-                                <th class="text-center" width="205">Action</th>
+                                <th width="2%">SL</th>
+                                <th width="13%">School</th>
+                                <th width="30%">Course Name</th>
+                                <th width="10%">Course Code</th>
+                                <th width="10%">Course Type</th>
+                                <!-- <th class="text-center">Academic Year</th> -->
+                                <th class="text-right"  width="18%">Tuition Fees</th>
+                                <th class="text-center" width="15%">Action</th>
                             </tr>
                         </thead>
                         <tbody v-if="listData && listData.length > 0">
@@ -82,14 +82,18 @@
                                 <td>
                                     <span v-html="item.course_type.name"></span>
                                 </td>
-                                <td class="text-center">
+                                <!-- <td class="text-center">
                                     <div v-if="item.course_tuition_fees.length">
                                         <span v-html="getSessionStartDate(item.course_tuition_fees)"></span> / 
                                         <span v-html="getSessionEndDate(item.course_tuition_fees)"></span>
                                     </div>
-                                </td>
+                                </td> -->
                                 <td class="text-right">
-                                    <span v-if="item.course_tuition_fees.length" v-html="'£ ' + getLastItemTutionFees(item.course_tuition_fees)"></span>
+                                    <span class="d-block" v-if="item.course_tuition_fees.length" v-html="'£ ' + getFirstItemTutionFees(item.course_tuition_fees)"></span>
+                                    <div v-if="item.course_tuition_fees.length">
+                                        <span v-html="getSessionStartDate(item.course_tuition_fees)"></span> / 
+                                        <span v-html="getSessionEndDate(item.course_tuition_fees)"></span>
+                                    </div>
                                 </td>
                                 <td class="text-center">
 
@@ -162,18 +166,8 @@
                     </div>
                     <!-- <hr class="mt-2"> -->
                     <!-- <h5 class="mt-2"><strong>Tuition Fees</strong></h5> -->
-                    <h5 class="card-title text-primary mt-5 mb-0">Tuition Fees</h5>
-                    <div v-if="!flag.show_tuition_fees_form">
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <button class="btn btn-primary btn-sm pull-right mb-1" v-on:click="open_tuition_fees_form()">
-                                    <!-- <i data-feather="plus-square"></i> -->
-                                    <i class="fa fa-plus-square-o mr-25" aria-hidden="true"></i>
-                                    <span v-if="form.course.course_tuition_fees.length">Add More Tuition Fees</span>
-                                    <span v-else>Add New Tuition Fees</span>
-                                </button>
-                            </div>
-                        </div>
+                    <h5 v-if="form.course.id" class="card-title text-primary mt-5">Tuition Fees</h5>
+                    <div v-if="!flag.show_tuition_fees_form && form.course.id">
                         <table class="table">
                             <thead>
                                 <tr>
@@ -215,13 +209,22 @@
                                 </tr>
                             </tbody>
                         </table>
-                    </div>
-
-                    <div v-if="flag.show_tuition_fees_form">
                         <div class="row">
                             <div class="col-lg-12">
-                                <button class="btn btn-primary btn-sm pull-right mb-1" v-on:click="toggle_tuition_fees_form()">
-                                    Back To Tuition Fees List
+                                <button class="btn btn-primary btn-sm pull-right mb-1" v-on:click="open_tuition_fees_form()">
+                                    <i class="fa fa-plus-square-o mr-25" aria-hidden="true"></i>
+                                    <span v-if="form.course.course_tuition_fees.length">Add More Tuition Fees</span>
+                                    <span v-else>Add New Tuition Fees</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div v-if="flag.show_tuition_fees_form && form.course.id">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <button class="btn btn-danger btn-sm pull-right mb-1" v-on:click="toggle_tuition_fees_form()">
+                                    Cancel
                                 </button>
                             </div>
                         </div>
@@ -229,7 +232,10 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="tuition_fees"><b>Tution Fees</b> <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="form.course_tuition_fee.tuition_fees" class="form-control" id="tuition_fees" placeholder="Enter tuition fees">
+                                    <div class="d-flex align-items-center">
+                                        <span class="mr-25">£</span>
+                                        <input type="text" v-model="form.course_tuition_fee.tuition_fees" class="form-control" id="tuition_fees" placeholder="Enter tuition fees">
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-md-4 pl-0">
@@ -263,7 +269,7 @@
                         </div>
                     </div>
 
-                    <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
+                    <!-- <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button> -->
                     
                 </div>
             </div>
@@ -276,7 +282,8 @@
 import feather from 'feather-icons';
 import Treeselect from '@riophae/vue-treeselect';
 import SidebarForm from '../../SidebarForm.vue';
-import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+// import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+import { EditIcon, Trash2Icon } from 'vue-feather-icons'
 import moment from 'moment';
 import { BPagination } from 'bootstrap-vue';
 
@@ -293,7 +300,7 @@ export default{
         SidebarForm,
         EditIcon,
         Trash2Icon,
-        XIcon,
+        // XIcon,
         BPagination
     },
     data:()=>{
@@ -413,6 +420,14 @@ export default{
             if (course_tuition_fees.length) {
                 const lastItem = course_tuition_fees[course_tuition_fees.length-1]
                 return this.dYear(lastItem.session_end_date)
+            } else {
+                return ''
+            }
+        },
+        getFirstItemTutionFees: function (course_tuition_fees){
+            if (course_tuition_fees.length) {
+                const lastItem = course_tuition_fees[0]
+                return this.float2(lastItem.tuition_fees)
             } else {
                 return ''
             }
