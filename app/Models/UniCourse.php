@@ -21,7 +21,7 @@ class UniCourse extends Model{
     }
 
     public function course_tuition_fees(){
-        return $this->hasMany(UniCourseTuitionFee::class, 'course_id');
+        return $this->hasMany(UniCourseTuitionFee::class, 'course_id')->orderBy('id', 'desc');
     }
 
 }
