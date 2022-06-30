@@ -66,7 +66,6 @@ import ReportList from './Report/ReportList.vue';
 import Faculty from './Settings/Faculty.vue';
 import Course from './Settings/Course.vue';
 import CourseTuitionFees from './Settings/CourseTuitionFees.vue';
-import SchoolAndCourses from './Settings/SchoolAndCourses.vue';
 
 export default [
   { 
@@ -325,7 +324,12 @@ export default [
   },
   {
     path: '/settings/school-and-course-list',
-    component: SchoolAndCourses,
+    component: ()=>import('./Settings/SchoolAndCourses.vue'),
     name: 'SchoolAndCourses'
-  }, 
+  },
+  {
+    path: '/gateway/advance-student-search',
+    component: ()=>import('./Gateway/AdvanceSearchStudentList.vue'),
+    name: 'AdvanceSearchStudentList'
+  },
 ]

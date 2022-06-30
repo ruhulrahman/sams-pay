@@ -498,6 +498,13 @@ export default{
                                 icon:'file-text',
                                 permission: 'invoices',
                             },
+                            {
+                                id:'advance_student_search',
+                                label:'Advance Search',
+                                url:'/gateway/advance-student-search',
+                                icon:'file-text',
+                                permission: 'invoices',
+                            },
                         ]
                     },{
                         id:'invoices',
