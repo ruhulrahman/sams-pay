@@ -2781,8 +2781,6 @@ class AjaxController extends Controller{
 
 	        $total_row=(clone $qb)->count();
 
-			$total_row=(clone $qb)->count();
-	        // $invoice_list= $qb->paginate($default_per_page);
 			$result=$qb->skip($skip)->take($per_page)->get();
 
 	        foreach($result as $row){

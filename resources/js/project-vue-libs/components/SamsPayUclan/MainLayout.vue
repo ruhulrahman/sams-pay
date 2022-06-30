@@ -503,7 +503,7 @@ export default{
                                 label:'Advanced Search',
                                 url:'/gateway/advanced-student-search',
                                 icon:'file-text',
-                                permission: 'advance_student_search',
+                                permission: 'advanced_student_search',
                             },
                         ]
                     },{
