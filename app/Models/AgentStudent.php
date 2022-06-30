@@ -50,10 +50,17 @@ class AgentStudent extends Model{
     {
         return $this->belongsTo(Status::class, 'uni_approval_status_id');
     }
+    
     public function related_tagged_status()
     {
         return $this->belongsTo(Status::class, 'agent_tagged_status');
     }
+
+    public function related_agent_tagged_status()
+    {
+        return $this->belongsTo(Status::class, 'agent_tagged_status');
+    }
+
     public function related_student_enrollment_status()
     {
         return $this->belongsTo(Status::class, 'student_enrollment_status');

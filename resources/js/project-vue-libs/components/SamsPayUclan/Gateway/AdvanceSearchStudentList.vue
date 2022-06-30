@@ -30,7 +30,10 @@
                         </div>
                     </div>
                     <div class="form-row mt-1">
-                        <div class="col-md-2">
+                        <div class="col-md-1">
+                            <input type="text" v-model="search.list_code" class="form-control" id="list_code" placeholder="List ID">
+                        </div>
+                        <div class="col-md-1">
                             <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
                         </div>
                         <div class="col-md-2">
@@ -40,29 +43,32 @@
                             <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
                         </div>
                         <div class="col-md-2">
+                            <input type="text" v-model="search.agency_name" class="form-control" id="agency_name" placeholder="Agency Name or Code">
+                        </div>
+                        <div class="col-md-2">
+                            <treeselect v-model="search.intake_id" :options="intakeList" id="course_level_id" placeholder="Select Intake" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-2">
                             <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                         </div>
+                    </div>
+                    <div class="form-row mt-1">
                         <div class="col-md-2">
                             <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                         </div>
                         <div class="col-md-2">
                             <treeselect v-model="search.verification_status" :options="verificationStatusList" id="verify" placeholder="Verification Status" autocomplete="off"/>
                         </div>
-                        <!-- <div class="col-md-2">
-                            <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
-                        </div> -->
-                    </div>
-                    <div class="form-row mt-1">
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             <treeselect v-model="search.agent_tagged_status" :options="agent_tagged_statuses_treeselect" id="agent_tagged_status" placeholder="Agent Status" autocomplete="off"/>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             <treeselect v-model="search.student_enrollment_status" :options="student_enrollment_statuses_treeselect" id="student_enrollment_status" placeholder="Student Status" autocomplete="off"/>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             <treeselect v-model="search.io_status" :options="io_statuses_treeselect" id="io_status" placeholder="IO Status" autocomplete="off"/>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             <div class="form-row">
                                 <div class="col-md-6">
                                     <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
@@ -120,6 +126,8 @@
                                 <!-- <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>   -->
                                 <th width="5%" class="text-right px-1">Fees</th>  
                                 <th width="5%" class="text-center px-1">Intake</th>
+                                <th width="8%" class="text-center px-1">List ID</th>
+                                <th class="px-1" width="7%">Agent Company</th>
                                 <th class="px-1" width="7%">Agent</th>
                                 <th class="px-1" width="7%">Student</th> 
                                 <!-- <th>V.Status</th>  -->
@@ -176,8 +184,8 @@
                                             </div>
                                             <small @click="editData(item)" class="emp_post text-muted" >
 
-                                            <template v-if="item.student_dob">
-                                                <span v-html="dDate(item.student_dob)"></span> ★
+                                            <template v-if="item.dob">
+                                                <span v-html="dDate(item.dob)"></span> ★
                                             </template>
                                                 
                                             <span v-html="item.funding_source"></span>
@@ -192,30 +200,42 @@
                                     </div>
                                 </td>
                                 <td class="px-1">
-                                    <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
-                                        <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
+                                    <span v-if="item.programme" class="align-middle cursor-pointer d-block" style="font-size: 13px">
+                                        <span v-tooltip="item.programme.name" v-html="limit_str(item.programme.name, 30)"></span>
                                     </span>
 
-                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"></small>
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"></small>
                                 </td>
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                                    <!-- <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + getComTuition(item)"></small> -->
                                 </td>
                                 <td class="px-1">
-                                    <small class="text-truncate align-middle float-right" v-if="item.intake" v-html="item.intake.name"></small>
+                                    <small class="badge badge-pill badge-light-primary hand" @click="gotoIntakeWiseAgentListPage(item)" v-if="item.intake" v-html="item.intake.name"></small>
+                                </td>
+                                <td class="px-1">
+                                    <!-- <small class="text-truncate align-middle float-right" v-if="item.list_info" v-html="item.list_info.list_code"></small> -->
+                                    <small v-on:click="gotoAgentWiseStudentListPage(item)" v-if="item.list_info" class="badge badge-pill badge-light-success hand" v-html="item.list_info.list_code"></small>
+                                </td>
+                                <td class="px-1">
+                                    <div v-if="item.agent_company" class="d-flex justify-content-left align-items-center cursor-pointer">
+                                        <div v-if="item.agent_company.country" class="avatar-wrapper">
+                                            <div class="avatar  mr-1" v-tooltip="item.agent_company.country.name">
+                                                <img :src="item.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <div class="text-dark">
+                                            <span class="font-weight-bold" style="font-size: 12px" v-tooltip="item.agent_company.name" v-html="limit_str(item.agent_company.name, 30)"></span>
+                                            </div>
+                                            <small @click="gotoAgentProfilePage(item)" class="text-truncate align-middle cursor-pointer">
+                                                <small class="badge badge-pill badge-light-primary" v-html="item.agent_company.agent_code"></small>
+                                            </small>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td class="px-1">
                                     <div class="d-flex">
-                                        <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + agent_status_color(item)" :disabled="disabled">
-                                            <template #button-content>
-                                                <small style="font-size: 10px; font-weight: 700" v-html="agent_status_name(item)"></small>
-                                            </template>
-                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in agentTaggedStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                                    <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
-                                            </b-dropdown-item>
-                                        </b-dropdown>
+                                        <span v-if="item.related_agent_tagged_status" v-html="item.related_agent_tagged_status.name" :class="'badge badge-light-' + item.related_agent_tagged_status.parsed_data.color"></span>
                                         <div v-if="item.agent_remarks">
                                             <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
                                             <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
@@ -224,26 +244,21 @@
                                 </td>
                                 <td class="px-1">
                                     <div class="d-flex">
-                                        <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + enroll_status_color(item)" :disabled="disabled">
-                                            <template #button-content>
-                                                <small style="font-size: 10px; font-weight: 700" v-html="enroll_name(item)"></small>
-                                            </template>
-                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentEnrollStatuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                                    <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
-                                                </b-dropdown-item>
-                                        </b-dropdown>
+                                        <span v-if="item.related_student_enrollment_status" v-html="item.related_student_enrollment_status.name" :class="'badge badge-light-' + item.related_student_enrollment_status.parsed_data.color"></span>
                                         <div v-if="item.student_remarks">
                                             <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
                                             <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
                                         </div>
                                     </div>
                                 </td>
-                                <!-- <td>
-                                    <span class="badge badge-pill badge-light-success" v-if="item.verified_at !== null" v-html="'Verified'"></span>
-                                    <span class="badge badge-pill badge-light-warning" v-else v-html="'Unverified'"></span>
-                                </td> -->
                                 <td class="px-1">
-                                    <span v-if="item.related_io_status" v-html="item.related_io_status.name" :class="'badge badge-light-' + item.related_io_status.parsed_data.color"></span>
+                                    <div class="d-flex">
+                                        <span v-if="item.related_io_status" v-html="item.related_io_status.name" :class="'badge badge-light-' + item.related_io_status.parsed_data.color"></span>
+                                        <div v-if="item.io_status_remarks">
+                                            <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td class="text-right px-1">
                                     <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
@@ -299,7 +314,7 @@ import feather from 'feather-icons';
 // import { BPagination, BDropdown, BDropdownItem, BFormCheckbox } from 'bootstrap-vue'
 import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
-import moment from 'moment';
+// import moment from 'moment';
 import Swal from 'sweetalert2'
 // import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
@@ -314,7 +329,7 @@ export default{
     metaInfo: {
         titleTemplate: 'UCLan | Advance Search StudentList'
     },
-    props: ['userTreeselect', 'asVisitorListInfo', 'courseLevelList', 'programmeList'],
+    props: ['userTreeselect', 'asVisitorListInfo', 'programmeList'],
     components:{
         MainLayout,
         BPagination,
@@ -348,7 +363,6 @@ export default{
             agentStudentActivitylog: [],
             agentStudentListData: null,
             totalAgentStudent: 0,
-            totalCommissionAmount: 0,
             agentListStudentCount: {
                 total_students: 0,
                 total_student_tagged: 0,
@@ -358,55 +372,16 @@ export default{
                 total_student_unverified: 0,
             },
             statusGroupList: [],
+            courseLevelList: [],
+            intakeList: [],
+            countryList: [],
             flag: {
-                show_agent_form:false,
-                show_list_comment_form: false,
                 show_edit_modal_form: false,
                 show_modal_agent_student_activity_log: false,
                 show_filter: false,
             },
-            form: {
-                student_approval_status: {
-                    checked_all: false,
-                    agent_student_ids: []
-                },
-                list_comment:{
-                    visible_type_id:'',
-                    message:'',
-                    list_id:'',
-                    student_id:''
-                },
-                student_remarks: {
-                    agent_compnay_id: '',
-                    as_list_id: '',
-                    as_id: '',
-                    remarks: '',
-                    remarks_type: 'university',
-                }
-            },
             selected: [],
             editItem: {},
-            info:{
-                intake:{
-                    name: ''
-                },
-                download_url:'#',
-                review_reason:''
-            },
-            ioStatuses:[],
-            enroll_statuses:[],
-            student_io_statuses:[],
-            configs: {
-                flatpickr: {
-                    dateFormat: 'd M Y',
-                    maxDate: new Date()
-                },        
-                flatpickr2: {
-                    dateFormat: 'd M Y',
-                    mode: "range"
-                }        
-            },
-            countryList: [],
             search: {
                 course_level_id: null,
                 country_id: null,
@@ -417,58 +392,41 @@ export default{
                 submission_status_id: null,
                 funding_source: null,
                 intake_id: null,
-                list_id: null,
                 verification_status: null,
                 agent_tagged_status: null,
                 student_enrollment_status: null,
                 io_status: null,
                 status: '',
+                agency_name: '',
+                list_code: '',
             },
-            bodyContentCustomToolbar: [
-                ["bold", "italic", "underline", "link"],
-                [{ list: "ordered" }, { list: "bullet" }],
-            ],
             io_select_student: [],
             batch_checked: false,
             batch_all: false,
         };
     },
     methods:{
-        studentItemPushForIOStatus: async function (item) {
-            console.log('item', item)
-            var ref=this;
-            var jq=ref.jq();
-            item.batch_checked != item.batch_checked
-            try {
-                const params = { id: item.id }
-                await jq.post(ref.url('api/v1/uclan/ajax/update_student_batch_check_value'), params);
-                // this.getInternationListData()
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
+        gotoIntakeWiseAgentListPage: function (item) {
+            if (this.permission_check("intake_wise_agents")) {
+                let routeData = this.$router.resolve({ name: 'IntakeWiseAgentList', params: { 
+                    id: this.hash_id(item.intake_id)
+                }})
+
+                window.open(routeData.href, '_blank');
             }
         },
-        studentItemPushForIOStatusAll: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                this.batch_all != this.batch_all
-                const params = { list_id: this.agentListInfo.id, batch_all: this.batch_all }
-                await jq.post(ref.url('api/v1/uclan/ajax/update_all_student_batch_check_value'), params);
-                if (this.agentStudentListData && this.agentStudentListData.length) {
-                    if (this.batch_all) {
-                        this.agentStudentListData.map(itemData => {
-                            itemData.batch_checked = true
-                            return Object.assign({}, itemData)
-                        });
-                    } else {
-                        this.agentStudentListData.map(itemData => {
-                            itemData.batch_checked = false
-                            return Object.assign({}, itemData)
-                        });
-                    }
+        gotoAgentWiseStudentListPage: function (item) {
+            if(this.permission_check('agent_wise_students')) {
+                if (item.list_info) {
+                    
+                    let routeData = this.$router.resolve({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_info.id),
+                        intake_id: this.hash_id(item.list_info.intake_id),
+                        // active_tab: 'one',
+                    }})
+
+                    window.open(routeData.href, '_blank');
                 }
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
             }
         },
         gotoAgentProfilePage: function (item) {
@@ -479,22 +437,25 @@ export default{
             }
         },
         ClearSearchData () {
-            this.search.course_level_id = null
-            this.search.country_id = null
-            this.search.uni_ref_no = ''
-            this.search.first_name = ''
-            this.search.last_name = ''
-            this.search.start_date = ''
-            this.search.submission_status_id = null
-            this.search.funding_source = null
-            this.search.intake_id = null
-            this.search.verification_status = null
-            this.search.agent_tagged_status = null
-            this.search.student_enrollment_status = null
-            this.search.io_status = null
-            this.search.status = ''
+            this.search = {
+                course_level_id: null,
+                country_id: null,
+                uni_ref_no: '',
+                first_name: '',
+                last_name: '',
+                start_date: '',
+                submission_status_id: null,
+                funding_source: null,
+                intake_id: null,
+                verification_status: null,
+                agent_tagged_status: null,
+                student_enrollment_status: null,
+                io_status: null,
+                status: '',
+                agency_name: '',
+                list_code: '',
+            }
             this.searchData()
-            // this.getStatusWiseListData()
         },
         checkNotInTerritory: function(item){
             if(item.recruitment_market_type) {
@@ -506,12 +467,6 @@ export default{
             } else {
                 return ''
             }
-        },
-        open_assign_task_modal: function(agent_student_list){
-            if(!this.permission_check('task_add')) {
-                return;
-            }
-            this.$refs.assign_task_modal.getListData(agent_student_list);
         },
         toggle_filter : function(){
             this.flag.show_filter=!this.flag.show_filter;
@@ -553,7 +508,7 @@ export default{
             this.$refs.agent_student_activity_log_modal.show_modal()
 
             try {
-                const params = Object.assign({}, item)
+                const params = Object.assign({id: item.id})
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_student_activity_log_by_model_id'), params);
                  if (res.data.data.length) {
                     this.agentStudentActivitylog = res.data.data
@@ -565,229 +520,10 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        editData: async function (item) {
-            if(!this.permission_check('student_edit')) {
-                return;
-            }
-            // if (!this.disabled) {
-                // console.log(item);
-                this.editItem = JSON.parse(JSON.stringify(item))
-                this.editItem.dob = moment(this.editItem.dob).format("DD MMM YYYY");
-                this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
-
-                if(this.editItem.commission_percentage < 1){
-                    await this.fetch_student_uni_commission(this.editItem);
-                }
-            // }
-        },
-        toggle_modal_form: function(){
-            this.flag.show_edit_modal_form = !this.flag.show_edit_modal_form;
-        },
         async searchData () {
-            this.getInternationListData()
+            this.getAdvanceSearchListData()
         },
-        setActive: function (menuItem) {
-            this.activeItem = menuItem // no need for Vue.set()
-        },
-        isActive: function (menuItem) {
-            return this.activeItem === menuItem
-        },
-        check_all_student_approval_status: function(check_all=false) {
-
-            var ref=this;
-            var send_form = ref.form.student_approval_status;
-
-            // ref.sendStudentButtonShow = !ref.sendStudentButtonShow
-            // console.log('check_all', check_all)
-
-            if (check_all) {
-                if (send_form.checked_all) {
-                   ref.agentStudentListData.forEach(row => {
-                        if (row.verified_at != null) {
-                            send_form.agent_student_ids.push(row.id);
-                        }
-                   });
-                } else send_form.agent_student_ids = [];
-
-                send_form.agent_student_ids.length == this.agentStudentListData
-
-            } else {
-                var data = ref.agentStudentListData.filter(item => { item.verified_at != null })
-
-                if (send_form.agent_student_ids.length == data.length) {
-                    send_form.checked_all = true;
-                } else send_form.checked_all = false;
-            }
-            
-            if (send_form.agent_student_ids.length) {
-                ref.sendStudentButtonShow = true
-            } else {
-                ref.sendStudentButtonShow = false
-                send_form.checked_all = false
-            }
-            // console.log('send_form.agent_student_ids', send_form.agent_student_ids)
-        },
-        submit_to_finance_office: function(){
-            if(this.permission_check('io_submit_button')) {
-                const swalWithBootstrapButtons = Swal.mixin({
-                    customClass: {
-                        confirmButton: 'btn btn-success',
-                        cancelButton: 'btn btn-danger ml-2'
-                    },
-                    buttonsStyling: false
-                })
-
-                swalWithBootstrapButtons.fire({
-                    title: 'Send List to Finance Office?',
-                    html: "Do you want to submit this list to Finance Office?<br/><br/><p style='text-align:left'>Remember, once you submit the list to the Finance Office, International Office will not be able to do further changes on this list.</p>",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes',
-                    cancelButtonText: 'No',
-                    // reverseButtons: true
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        this.submit_to_finance_office_confirm()
-                    }
-                })
-            }
-            
-        },
-        submit_to_finance_office_confirm: async function(){
-
-            var ref=this;
-            var jq=this.jq();
-
-            try{
-                // console.log('ref.form.student_approval_status', ref.form.student_approval_status)
-                const params = { list_id: this.list_id }
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/agent_student_submit_to_finance_office'), params);
-                // this.getAgentInfoData();
-                this.getInternationListData();
-                // ref.alert(res.msg);
-                Swal.fire({
-                    position: 'top-center',
-                    icon: 'success',
-                    title: res.msg,
-                    showConfirmButton: false,
-                    timer: 1500
-                })
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error')
-            }finally{
-                ref.wait_me('.agency-list-card', 'hide');
-            }
-
-        },
-        agent_status: function(row){
-
-            var ref=this;
-            return ref.dropdownList.agent_statuses.find(each=>{
-                return each.id==row.status;
-            });
-
-        },
-        agent_status_update_confirmation: function(agent_id, new_status){
-            this.form.agent_status_update.agent_id=agent_id;
-            this.form.agent_status_update.new_status=new_status;
-            this.$refs.agent_status_confirmation.show();
-        },
-        update_agent_status: async function(){
-
-            this.$refs.agent_status_confirmation.hide();
-
-            var ref=this;
-            var jq=this.jq();
-            var url=ref.url('api/v1/university/ajax/update_agent_status');
-
-            try{
-
-                ref.wait_me('.agency-list-card');
-                var res=await jq.post(url, ref.form.agent_status_update);
-
-                ref.form.agent_status_update.agent_id='';
-                ref.form.agent_status_update.new_status='';
-                ref.alert(res.msg);
-                ref.getListData();
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error')
-            }finally{
-                ref.wait_me('.agency-list-card', 'hide');
-            }
-
-        },
-        check_all_invitaion: function(check_all=false){
-            this.$swal.fire({
-                title: 'Are you sure?',
-                text: "Do you want to accept this list from International Education Counseling Center?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                reverseButtons: true,
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger'
-                    },
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        this.$swal.fire(
-                        'Approved!',
-                        'You have been accepted.',
-                        'success'
-                        )
-
-                        var ref=this;
-                        var invitation_from=ref.form.student_approval_status;
-
-                        if(check_all){
-
-                            if(invitation_from.checked_all){
-                            ref.listData.forEach(row=>{
-                                invitation_from.agent_ids.push(row.id);
-                            });
-                            }else  invitation_from.agent_ids=[];
-
-                        }else{
-                            
-                            if(invitation_from.agent_ids.length==ref.listData.length){
-                                invitation_from.checked_all=true;
-                            }else invitation_from.checked_all=false;
-                        }
-                    } else if (
-                        /* Read more about handling dismissals below */
-                        result.dismiss === this.$swal.DismissReason.cancel
-                    ) {
-                        this.$swal.fire(
-                        'Cancelled',
-                        'Your imaginary file is safe :)',
-                        'error'
-                        )
-                    }
-                })
-        },
-        uni_course_level_insert_or_delete: async function(item){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.post(ref.url('api/v1/university/ajax/uni_course_level_insert_or_delete'));
-                ref.alert(res.msg)
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-                item.mapped_with_uni = !item.mapped_with_uni
-            }
-        },
-        gotoBulkVerficationUploadPage: function () {
-            this.$router.push({ name: 'BulkVerficationUpload', params: { id: this.$route.params.intake_id } })
-        },
-        goto_agent_wise_bulk_students: function () {
-            this.$router.push({ name: 'AgencyWiseBulkStudent', params: { hash: this.hash_id(this.list_id) } })
-        },
-        getInternationListData: async function(){
+        getAdvanceSearchListData: async function(){
 
             var ref=this;
             var jq=ref.jq();
@@ -796,24 +532,26 @@ export default{
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/get_advance_search_agent_student_list'), params);
-                this.agentStudentListData = res.data.map(item => {
-                    item.domicile = item.domicile == 1 ? true : false
-                    item.batch_checked = item.batch_checked == 1 ? true : false
-                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
-                    return Object.assign({}, item)
-                });
-                const batch_checked = this.agentStudentListData.find(item => item.batch_checked)
-                if (batch_checked) {
-                    this.batch_checked = true
-                } else {
-                    this.batch_checked = false
+                if (res.data.list.data) {
+                    this.agentStudentListData = res.data.list.data.map(item => {
+                        item.domicile = item.domicile == 1 ? true : false
+                        item.batch_checked = item.batch_checked == 1 ? true : false
+                        item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                        return Object.assign({}, item)
+                    });
+                    const batch_checked = this.agentStudentListData.find(item => item.batch_checked)
+                    if (batch_checked) {
+                        this.batch_checked = true
+                    } else {
+                        this.batch_checked = false
+                    }
+
+                    if (res.total) {
+                        this.totalAgentStudent = res.total
+                    }
                 }
 
-                if (res.total) {
-                    this.totalAgentStudent = res.total
-                }
-
-                this.paginationData(res);
+                this.paginationData(res.data.list);
                 // console.log('listData', this.listData)
 
             } catch (err) {
@@ -1016,7 +754,7 @@ export default{
             try {
                 const params = Object.assign({}, item, { swal_input: swal_input, agent_tagged_status: dropdown.id, code: dropdown.code, list_id: this.list_id})
                 var res = await jq.post(ref.url('api/v1/university/ajax/io_student_agent_tagged_status_update'), params);
-                this.getInternationListData();
+                this.getAdvanceSearchListData();
                 swal("Status Update", res.msg, "success")
 
             } catch (err) {
@@ -1092,7 +830,7 @@ export default{
                 
                 const params = Object.assign({}, item, {student_enrollment_status: dropdown.id, code: dropdown.code, swal_input: swal_input})
                 var res = await jq.post(ref.url('api/v1/university/ajax/enroll_student_status_update'), params);
-                this.getInternationListData();
+                this.getAdvanceSearchListData();
                 swal("Status Update", res.msg, "success")
 
             } catch (err) {
@@ -1192,7 +930,7 @@ export default{
             try {
                 const params = Object.assign({}, item, { swal_input: swal_input, io_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/uclan/ajax/io_student_status_update'), params);
-                this.getInternationListData();
+                this.getAdvanceSearchListData();
                 ref.$store.commit('siteInfo', {
                     key: 'io_status',
                     val: dropdown.code
@@ -1311,7 +1049,7 @@ export default{
             try {
                 const params = Object.assign({list_id: list_id}, { swal_input: swal_input, io_status: dropdown.id, code: dropdown.code})
                 var res = await jq.post(ref.url('api/v1/uclan/ajax/update_selected_student_io_status'), params);
-                this.getInternationListData();
+                this.getAdvanceSearchListData();
                 swal("Status Update", res.msg, "success")
 
             } catch (err) {
@@ -1330,7 +1068,7 @@ export default{
                 }
                 const params = Object.assign({}, ref.editItem, calculated_data )
                 var res = await jq.post(ref.url('api/v1/university/ajax/update_agent_student_info'), params);
-                this.getInternationListData()
+                this.getAdvanceSearchListData()
                 this.toggle_modal_form()
                 // ref.alert(res.msg);
                 Swal.fire({
@@ -1407,6 +1145,40 @@ export default{
                 this.statusGroupList = res.data.status_groups
                 // console.log('this.statusGroupList', this.statusGroupList)
                 // this.ioStatuses = res.data
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getCourseLevelList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_university_course_level_list'));
+                this.courseLevelList = res.data.list.map(item => {
+                    return {
+                        id: item.course_level.id,
+                        label: item.course_level.name
+                    }
+                });
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getIntakeList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_intake_list'));
+                this.intakeList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name
+                    }
+                });
+
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -1515,11 +1287,13 @@ export default{
     created: function(){
         this.setup_urls();
         this.getStatusesByGroup()
+        this.getCourseLevelList()
+        this.getIntakeList()
         // this.gen_download_url();
     },
     mounted: async function() {
         feather.replace();
-        this.getInternationListData()
+        this.getAdvanceSearchListData()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {

@@ -2622,6 +2622,26 @@ class AjaxController extends Controller{
 				'intake_exists'=>$intake_exists
 			]);
 
+		} else if($name=="get_student_activity_log_by_model_id"){
+
+			$activity_log = model('ActivityLog')::with('user')
+												->where([
+													'model' => 'App\Models\AgentStudent',
+													'model_id' => $req->id,
+												])
+												->orderBy('id', 'desc')
+												->get();
+
+			return res_msg('Agent Student List activity log', 200, [
+				'data' => $activity_log
+			]);
+
+		} else if ($name == "get_university_course_level_list") {
+			$list = model('UniCourseLevel')::with('university', 'course_level')->get();
+
+			return res_msg('University course level data list', 200, [
+				'list' => $list
+			]);
 		} else if($name=="get_advance_search_agent_student_list"){
 	
 	        /*Pagination insilization code*/
@@ -2647,8 +2667,8 @@ class AjaxController extends Controller{
 				'payment_remarks',
 				'intake',
 				'list_info',
-				'agent_company',
-				'related_tagged_status',
+				'agent_company.country',
+				'related_agent_tagged_status',
 				'related_student_enrollment_status',
 				'related_io_status',
 				'finance_office_status_data',
@@ -2660,6 +2680,21 @@ class AjaxController extends Controller{
 
 			if ($req->intake_id) {
 				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->agency_name) {
+				$agentCompany = model('AgentCompany')::where('name', 'like', "%$req->agency_name%")
+				->orWhere('agent_code', $req->agency_name)->first();
+				if ($agentCompany) {
+					$qb->where('agent_company_id', $agentCompany->id);
+				}
+			}
+
+			if ($req->list_code) {
+				$agentStudentList = model('AgentStudentList')::where('list_code', $req->list_code)->first();
+				if ($agentStudentList) {
+					$qb->where('list_id', $agentStudentList->id);
+				}
 			}
 
 			if ($req->course_level_id) {
@@ -2699,7 +2734,6 @@ class AjaxController extends Controller{
 				$qb->where('last_name', 'like', "{$req->last_name}%");
 			}
 
-			
 			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
 
@@ -2728,158 +2762,54 @@ class AjaxController extends Controller{
 			}
 
 			if ($req->status == 'student_name') {
-				$qb->orderBy(
-					'first_name', 'ASC'
-				);
+				$qb->orderBy('first_name', 'ASC');
 			}
 
 			if ($req->status == 'course_name') {
-				$qb->orderBy(
-					'subject', 'ASC'
-				);
+				$qb->orderBy('subject', 'ASC');
 			}
 
 			if ($req->status == 'student_name_desc') {
-				$qb->orderBy(
-					'first_name', 'DESC'
-				);
+				$qb->orderBy('first_name', 'DESC');
 			}
 
 			if ($req->status == 'course_name_desc') {
-				$qb->orderBy(
-					'subject', 'DESC'
-				);
+				$qb->orderBy('subject', 'DESC');
 			}
 
-			$qb->orderBy(
-				'id', 'DESC'
-			);
+			$qb->orderBy('id', 'DESC');
 
 	        $total_row=(clone $qb)->count();
-	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
-			// $agent_company = $list_code_info->agent_company;
-			// if ($agent_company) {
-			// 	$recruitment_country_ids = $agent_company->recruitment_markets->pluck('country_id');
-			// } else {
-			// 	$recruitment_country_ids = collect([]);
-			// }
+			$total_row=(clone $qb)->count();
+	        // $invoice_list= $qb->paginate($default_per_page);
+			$result=$qb->skip($skip)->take($per_page)->get();
 
-
-	        $result=[];
-
-			
-	        foreach($qbd as $row){
-
-				// $uclan_comm=\App\Helpers\ProcessUclanCommission::init(
-				// 	$auth_uni, $agent
-				// );
-
-				// $uclan_comm->setAgentStudent($row);
-	
-				// $agent_commissoin = $uclan_comm->getCommission();
-
+	        foreach($result as $row){
 
 				$country_code = NULL;
 				
 				if(cn($row, 'country.iso_3166_2', NULL)){
 					$country_code = $row->country->iso_3166_2;
+					$row->flag_url = flag_url($country_code);
+				} else {
+					$row->flag_url = '';
 				}
 
-				// $universityIntake = model('UniversityIntake')::find($row->intake_id);
-
-				$agent_tagged_status = model('Status')::find($row->agent_tagged_status);
-					$student_enrollment_status = model('Status')::find($row->student_enrollment_status);
-					$io_status = model('Status')::find($row->io_status);
-					$fo_status = model('Status')::find($row->finance_office_status);
-					$payment_status = model('Status')::find($row->payment_status);
-
-					$student=[];
-					$student['id']= $row->id;
-					$student['student_name']= $row->first_name.' '.$row->last_name;
-					$student['first_name']= $row->first_name;
-					$student['last_name']= $row->last_name;
-					$student['student_dob'] = empty($row->dob)?NULL:now()->parse($row->dob)->format('d M Y');
-					$student['dob'] = $row->dob;
-					$student['country_id']=$row->country_id;
-					$student['student_code'] = $row->student_no;
-					$student['student_funding_source']=$row->funding_source;
-					$student['subject']=$row->subject;
-					$student['tuition_fee']=$row->tuition_fee;
-					$student['scholarship']=$row->scholarship;
-					$student['commissionable_tuition_fee']=$row->commissionable_tuition_fee;
-					// $student['commission_percentage']= $row->commission_percentage ? $row->commission_percentage : get_commission($universityIntake, $row->agent_company);
-					$student['commission_percentage']= $row->commission_percentage;
-					$student['commission']=$row->commission;
-					$student['approval_status']=$row->approval_status;
-					$student['course_level']=$row->course_level_data;
-					$student['course_level_id']=$row->course_level_id;
-					$student['agent_company']=$row->agent_company;
-					$student['tuition_fee']=$row->tuition_fee;
-					$student['progression']=$row->progression;
-					$student['commission_type_id']=$row->commission_type_id;
-					$student['submission_status_id']=$row->submission_status_id;
-					$student['uni_approval_status_id']=$row->uni_approval_status_id;
-					$student['agent_tagged_status']=$row->agent_tagged_status;
-					$student['student_enrollment_status']=$row->student_enrollment_status;
-					$student['io_status']=$row->io_status;
-					$student['payment_status']=$row->payment_status;
-					$student['finance_office_status']=$row->finance_office_status;
-					$student['verified_at']=$row->verified_at;
-					$student['student_date']=$row->student_date;
-					$student['student_reason']=$row->student_reason;
-					$student['uni_ref_no']=$row->uni_ref_no;
-					$student['intake_id']=$row->intake_id;
-					$student['list_id']=$row->list_id;
-					$student['country']=$row->country;
-					$student['flag_url'] = flag_url($country_code);
-					$student['agent_tagged_status_code'] = $agent_tagged_status ? $agent_tagged_status->code : '';
-					$student['student_enrollment_status_code'] = $student_enrollment_status ? $student_enrollment_status->code : '';
-					$student['io_status_code'] = $io_status ? $io_status->code : '';
-					$student['fo_status_code'] = $fo_status ? $fo_status->code : '';
-					$student['payment_status_code'] = $payment_status ? $payment_status->code : '';
-					$student['funding_source'] = $row->funding_source;
-					$student['agent_remarks'] = $row->agent_remarks;
-					$student['student_remarks'] = $row->student_remarks;
-					$student['io_status_remarks'] = $row->io_status_remarks;
-					$student['fo_status_remarks'] = $row->fo_status_remarks;
-					$student['finance_office_status_data'] = $row->finance_office_status_data;
-					$student['payment_remarks'] = $row->payment_remarks;
-					$student['duplicate_exists'] = $row->duplicate_exists;
-					$student['dispute_status']=$row->dispute_status;
-					$student['domicile']=$row->domicile;
-					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
-					// $student['uni_comm_percentage'] = $agent_commissoin->percentage;
-					$student['programme_name']= $row->programme ? $row->programme->name : '';
-					$student['programme_id']=$row->programme_id;
-					$student['batch_checked']=$row->batch_checked;
-
-					// if ($agent_company->recruitment_market_type && in_array($agent_company->recruitment_market_type, [1,2]) && !$agent_company->domicile) {
-					// 	if ($recruitment_country_ids->contains($row->country_id)) {
-					// 		$student['recruitment_market_type'] = false;
-					// 	} else {
-					// 		$student['recruitment_market_type'] = true;
-					// 	}
-					// } else if(is_null($agent_company->recruitment_market_type)) {
-					// 	$student['recruitment_market_type'] = true;
-					// } else {
-					// 	$student['recruitment_market_type'] = false;
-					// }
-					
-					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
-
-	            array_push($result, $student);
+				$row->student_name =  $row->first_name.' '.$row->last_name;
 
 	        }
 
-			$list = $qbd->paginate($default_per_page);
-
-	        return laravel_paginate_array(
+			$list = laravel_paginate_array(
 	            $total_row,
 	            $per_page,
 	            $current_page,
 	            $result,
 	        );
+
+			return res_msg('student list', 200, [
+				'list' => $list,
+			]);
 
 		}
 
