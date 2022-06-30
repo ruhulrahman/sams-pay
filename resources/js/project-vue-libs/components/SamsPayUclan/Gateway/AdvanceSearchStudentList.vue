@@ -5,12 +5,14 @@
             <div class="content-header-left col-md-6 col-6 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <!-- <h5 class="content-header-title float-left mb-0">Manage Agent</h5> -->
-                        <h5 class="content-header-title float-left mt-50">Manage Agent</h5>
+                        <!-- <h2 class="content-header-title float-left mb-0">Gateway</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Gateway</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item active">Agent List</li>
+                            <li class="breadcrumb-item">
+                                <router-link to="/">Dashboard</router-link>
+                            </li>
+                            <li class="breadcrumb-item active">Advance Search</li>
                             </ol>
                         </div>
                     </div>
