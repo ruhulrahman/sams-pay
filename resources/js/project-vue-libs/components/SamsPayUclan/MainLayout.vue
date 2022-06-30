@@ -499,9 +499,9 @@ export default{
                                 permission: 'invoices',
                             },
                             {
-                                id:'advance_student_search',
-                                label:'Advance Search',
-                                url:'/gateway/advance-student-search',
+                                id:'advanced_student_search',
+                                label:'Advanced Search',
+                                url:'/gateway/advanced-student-search',
                                 icon:'file-text',
                                 permission: 'advance_student_search',
                             },

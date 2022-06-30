@@ -328,8 +328,8 @@ export default [
     name: 'SchoolAndCourses'
   },
   {
-    path: '/gateway/advance-student-search',
-    component: ()=>import('./Gateway/AdvanceSearchStudentList.vue'),
-    name: 'AdvanceSearchStudentList'
+    path: '/gateway/advanced-student-search',
+    component: ()=>import('./Gateway/AdvancedSearchStudentList.vue'),
+    name: 'AdvancedSearchStudentList'
   },
 ]
