@@ -15,7 +15,7 @@ import InvoiceStatus from './Settings/InvoiceStatus.vue';
 import StudentStatus from './Settings/StudentStatus.vue';
 import AgentStatus from './Settings/AgentStatus.vue';
 import SettingsStatuses from './Settings/Statuses.vue';
-import Commissions from './Settings/Commissions.vue';
+//import Commissions from './Settings/Commissions.vue';
 import EmailSettings from './Settings/EmailSettings.vue';
 import UniversityProfile from './Settings/UniversityProfile.vue';
 import UniversitySignup from './UniversitySignup.vue';
@@ -163,7 +163,7 @@ export default [
     name: 'SettingsStatuses'
   },{
     path: '/settings/commissions',
-    component: Commissions,
+    component: ()=>import('./Settings/Commissions.vue'),
     name: 'Commissions'
   },{
     path: '/settings/email-settings',
