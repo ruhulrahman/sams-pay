@@ -109,6 +109,8 @@ class ProcessUclanCommission{
 
   protected function processCommission($check_io_status = TRUE){
 
+    $tagged_visa_only=get_status('agent_tagged_status_visa_only');
+
     $comm_configs=$this->uni_comm_config->parsed_comm_configs;
     $territory_id=$this->agent->territory_id;
 
@@ -131,7 +133,8 @@ class ProcessUclanCommission{
 
     $submitted_students=DB::table('agent_students')->where([
       'agent_company_id'=>$this->agent->id,
-      'io_status' => empty($io_status) ? NULL : $io_status->id
+      'io_status' => empty($io_status) ? NULL : $io_status->id,
+      ['agent_tagged_status', '!=', $tagged_visa_only->id]
       // 'submission_status_id'=> 15
     ])->whereNotNull('list_id')->whereIn(
       'intake_id', $intake_ids
@@ -151,21 +154,23 @@ class ProcessUclanCommission{
 
               if($submitted_students >= $pd->stu_range_from && $submitted_students <= $pd->stu_range_to){
 
-                $this->setReturnResult((Int) $pd->percentage);
+                $this->setReturnResult(round((Float) $pd->percentage, 2));
                 $this->processIndividualStudentCommission();
 
               }
 
             }elseif($submitted_students >= $pd->stu_range_from){
 
-              $this->setReturnResult((Int) $pd->percentage);
+              $this->setReturnResult(round((Float) $pd->percentage, 2));
               $this->processIndividualStudentCommission();
 
+            }else{
+              $this->processIndividualStudentCommission();
             }
 
           }elseif($submitted_students >= $pd->stu_range_from && $submitted_students <= $pd->stu_range_to){
 
-            $this->setReturnResult((Int) $pd->percentage);
+            $this->setReturnResult(round((Float) $pd->percentage, 2));
             $this->processIndividualStudentCommission();
 
           }
@@ -278,13 +283,13 @@ class ProcessUclanCommission{
 
           if($pd_length==($pd_key+1)){
 
-            if(empty((Int) $pd['stu_range_from']) || empty((Int) $pd['percentage'])){
+            if(empty((Int) $pd['stu_range_from']) || empty((Float) $pd['percentage'])){
               throw new Exception("Please insert all percentage distribution's from student value with percentage number.");
             }
             
           }else{
 
-            if(empty((Int) $pd['stu_range_from']) || empty((Int) $pd['stu_range_to']) || empty((Int) $pd['percentage'])){
+            if(empty((Int) $pd['stu_range_from']) || empty((Int) $pd['stu_range_to']) || empty((Float) $pd['percentage'])){
               throw new Exception("Please insert all percentage distribution's from and to student value with percentage number.");
             }
 
@@ -292,7 +297,7 @@ class ProcessUclanCommission{
 
           $pd['stu_range_from']=(Int) $pd['stu_range_from'];
           $pd['stu_range_to']=empty((Int) $pd['stu_range_to'])?NULL:(Int) $pd['stu_range_to'];
-          $pd['percentage']=(Int) $pd['percentage'];
+          $pd['percentage']=round((Float) $pd['percentage'], 2);
 
           array_push($temp['percentage_distributions'], $pd);
 
