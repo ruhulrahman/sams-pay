@@ -1738,7 +1738,7 @@ class DownloadController extends Controller{
 				'related_student_enrollment_status',
 				'related_io_status',
 				'finance_office_status_data',
-			)->whereNotNull('list_id');
+			)->whereHas('intake')->whereNotNull('list_id');
 
 			$searchingData = new \stdClass;
 			$searchingData->col_number = 14;
