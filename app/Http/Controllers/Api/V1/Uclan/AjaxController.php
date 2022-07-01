@@ -36,7 +36,8 @@ class AjaxController extends Controller{
 			if($user_is_super_or_system_admin){
 
 				$permissions = \DB::table('permits')->where([
-					'active'=>1
+					'active'=>1,
+					['permits.permit_code', '!=', 'only_territory']
 				])->pluck('permit_code');
 
 			}else{
@@ -48,7 +49,6 @@ class AjaxController extends Controller{
 				)->where([
 					'user_roles.id'=>$user->id,
 					'permits.active' => 1,
-					['permits.permit_code', '!=', 'only_territory']
 				])->select('permits.permit_code as permit_code')->pluck('permit_code');
 
 			}
