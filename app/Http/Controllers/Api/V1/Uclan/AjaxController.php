@@ -2689,7 +2689,7 @@ class AjaxController extends Controller{
 				'related_student_enrollment_status',
 				'related_io_status',
 				'finance_office_status_data',
-				)->whereNotNull('list_id');
+				)->whereHas('intake')->whereNotNull('list_id');
 
 			if ($req->country_id) {
 				$qb->where('country_id', $req->country_id);
