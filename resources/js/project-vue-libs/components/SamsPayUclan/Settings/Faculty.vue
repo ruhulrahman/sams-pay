@@ -12,7 +12,7 @@
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
                                 <li class="breadcrumb-item">Settings</li>
-                                <li class="breadcrumb-item active">Faculty</li>
+                                <li class="breadcrumb-item active">School and Courses</li>
                             </ol>
                         </div>
                     </div>
@@ -24,13 +24,13 @@
             <div class="card-header d-block">
                 <div class="row">
                     <div class="col-6 col-md-6">
-                        <h3>Faculty List</h3>
+                        <h3>School and Courses List</h3>
                         <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + getListTotalLength(listData)"></small>
                     </div>
                     <div class="col-6 text-right">
                         <button type="button" class="btn btn-primary waves-effect waves-float waves-light" v-on:click="toggle_right_sidebar_form()">
                             <i data-feather="plus-square"></i>
-                            Add New Faculty
+                            Add New School and Courses
                         </button>
                         <!-- <router-link class="btn btn-primary waves-effect waves-float waves-light" to="/settings/add-user">
                             <i data-feather="plus-square"></i>
@@ -45,7 +45,7 @@
                         <thead>
                             <tr>
                                 <th>SL</th>
-                                <th>Faculty Name</th>
+                                <th>School Name</th>
                                 <th>Active</th>
                                 <th class="text-center" width="205">Action</th>
                             </tr>
@@ -100,12 +100,12 @@
         >
             
             <div class="card-body add-edit-form">
-                <h5 class="card-title text-primary" v-if="!form.faculty.id">Add Faculty</h5>
-                <h5 class="card-title text-primary" v-if="form.faculty.id">Edit Faculty</h5>
+                <h5 class="card-title text-primary" v-if="!form.faculty.id">Add School and Courses</h5>
+                <h5 class="card-title text-primary" v-if="form.faculty.id">Edit School and Courses</h5>
                 <div class="add_user_form">
                     <div class="form-group">
-                        <label for="name"><b>Faculty Name</b> <span class="text-danger">*</span></label>
-                        <input type="text" v-model="form.faculty.name" class="form-control" id="name" placeholder="Enter faculty name">
+                        <label for="name"><b>School Name</b> <span class="text-danger">*</span></label>
+                        <input type="text" v-model="form.faculty.name" class="form-control" id="name" placeholder="Enter school name">
                     </div>
                     <button type="submit" class="btn btn-success pull-right" v-if="!form.faculty.id" @click.prevent="insertFormData()">Save</button>
 

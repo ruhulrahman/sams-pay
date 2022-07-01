@@ -40,7 +40,9 @@ class VerifyUclanBulkStudents implements ShouldQueue{
     $agent_not_matched,
     $student_not_matched,
     $agent_tagged,
-    $enroll_status;
+    $enroll_status,
+    $not_enrolled_status,
+    $io_status_on_hold;
 
     public function __construct(UniversityIntake $intake, User $user){
 
@@ -63,6 +65,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
 
       $this->agent_tagged=get_status('agent_tagged_status_confirmed');
       $this->enroll_status=get_status('student_enroll_status_enrolled');
+      $this->not_enrolled_status=get_status('student_enroll_status_not_enrolled');
+      $this->io_status_on_hold=get_status('student_io_status_on_hold');
 
 
     }
@@ -142,21 +146,31 @@ class VerifyUclanBulkStudents implements ShouldQueue{
                 'student_enrollment_status'=>$this->enroll_status->id
               ]); */
 
-              if($bas->agent_company_id && $as->agent_company_id==$bas->agent_company_id){
+              if(
+                $bas->agent_company_id && $as->agent_company_id==$bas->agent_company_id
+              ){
                 $as->agent_tagged_status=$this->agent_tagged->id;
                 $as->student_enrollment_status=$this->enroll_status->id;
               }else{
                 $as->agent_tagged_status=$as_not_tagged_status->id;
-                $as->student_enrollment_status=$this->enroll_status->id;
+                $as->student_enrollment_status=$this->not_enrolled_status->id;
               }
 
               $as->update();
 
             }else{
 
-              $as->update([
-                'verified_at' => $carbon->now()
-              ]);
+              $as->verified_at=$carbon->now();
+
+              if(!$as->student_enrollment_status){
+                $as->student_enrollment_status=$this->enroll_status->id;
+              }
+
+              if(!$as->io_status){
+                $as->io_status=$this->io_status_on_hold->id;
+              }
+
+              $as->update();
 
             }
 

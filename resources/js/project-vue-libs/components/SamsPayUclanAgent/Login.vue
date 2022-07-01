@@ -148,7 +148,8 @@ export default {
                 });
 
                 if (res.data.agent_company.signup_setup_completed) {
-                    ref.$router.push('/dashboard');
+                    this.$router.replace(sessionStorage.getItem('redirectPath') || '/dashboard');
+                    sessionStorage.removeItem('redirectPath');
                 }else{
                     ref.$router.push('/account-settings');
                 }

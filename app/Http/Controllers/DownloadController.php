@@ -10,6 +10,7 @@ use App\Exports\University\AgencyExport;
 use App\Exports\Agent\AgentStudentExport;
 use App\Exports\Agent\ManageStudentExport;
 use App\Exports\Agent\StudentSubmittedListExport;
+use App\Exports\University\AdvancedStudentExport;
 use App\Exports\University\IntakeWiseAgentExport;
 use App\Exports\University\ConfirmedStudentExport;
 use App\Exports\University\FinanceOfficeStudentExport;
@@ -1717,7 +1718,175 @@ class DownloadController extends Controller{
 
             return Excel::download(new UniversityAgentStudentReport($report_list, $searchingData), "{$searchingData->page_title}-".date("d-m-Y-H:i:s").'.xlsx');
 
-		}
+		} else if($name =="advanced_search_student_list"){
+
+	        $qb=model('AgentStudent')::with(
+				'approval_status', 
+				'course_level_data', 
+				'programme',
+				'country', 
+				'agent_remarks', 
+				'student_remarks',
+				'io_status_remarks',
+				'fo_status_remarks',
+				'finance_office_status_data',
+				'payment_remarks',
+				'intake',
+				'list_info',
+				'agent_company.country',
+				'related_agent_tagged_status',
+				'related_student_enrollment_status',
+				'related_io_status',
+				'finance_office_status_data',
+			)->whereNotNull('list_id');
+
+			$searchingData = new \stdClass;
+			$searchingData->col_number = 14;
+			$searchingData->uni_ref_no = $req->uni_ref_no;
+			$searchingData->first_name = $req->first_name;
+			$searchingData->last_name = $req->last_name;
+			$searchingData->course_level = '';
+			$searchingData->country = '';
+			$searchingData->funding_source = '';
+			$searchingData->tagged = '';
+			$searchingData->verification_status = '';
+			$searchingData->agent_status = '';
+			$searchingData->student_status = '';
+			$searchingData->io_status = '';
+			$searchingData->total_commission = 0;
+			$searchingData->intake_name = '';
+			$searchingData->agent_name = $req->agency_name;
+			$searchingData->agent_code = '';
+			$searchingData->list_code = $req->list_code;
+
+			if ($req->country_id) {
+				$searchingData->country = model('Country')::find($req->country_id)->name;
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$searchingData->intake_name = model('UniversityIntake')::find($req->intake_id)->name;
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->agency_name) {
+				$agentCompany = model('AgentCompany')::where('name', 'like', "%$req->agency_name%")
+				->orWhere('agent_code', $req->agency_name)->first();
+				if ($agentCompany) {
+					$qb->where('agent_company_id', $agentCompany->id);
+				}
+			}
+
+			if ($req->list_code) {
+				$agentStudentList = model('AgentStudentList')::where('list_code', $req->list_code)->first();
+				if ($agentStudentList) {
+					$qb->where('list_id', $agentStudentList->id);
+				}
+			}
+
+			if ($req->course_level_id) {
+				$searchingData->course_level = model('CourseLevel')::find($req->course_level_id)->name;
+
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+				$status = model('Status')::find($req->agent_tagged_status);
+				$searchingData->agent_status = $status ? $status->name : '';
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+				$status = model('Status')::find($req->student_enrollment_status);
+				$searchingData->student_status = $status ? $status->name : '';
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
+				$status = model('Status')::find($req->io_status);
+				$searchingData->io_status = $status ? $status->name : '';
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				if ($req->funding_source == 'Sponsored') {
+					$searchingData->funding_source = 'Sponsored';
+				} else if ($req->funding_source == 'Self Funded') {
+					$searchingData->funding_source = 'Self Funded';
+				}
+
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+				$searchingData->verification_status = 'Verified';
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+				$searchingData->verification_status = 'Unverified';
+			}
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+				$searchingData->tagged = 'Yes';
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+				$searchingData->tagged = 'No';
+			}
+			
+			if ($req->status == 'verified') {
+				$qb->whereNotNull('verified_at');
+				$searchingData->verification_status = 'Verified';
+			}
+
+			if ($req->status == 'unverified') {
+				$qb->whereNull('verified_at');
+				$searchingData->verification_status = 'Unverified';
+			}
+
+			$result = $qb->orderBy('id', 'DESC')->get();
+
+			foreach($result as $row){
+
+				$row->student_name =  $row->first_name.' '.$row->last_name;
+				$row->dob = $row->dob ? dDate($row->dob) : '';
+				$searchingData->total_commission += $row->commission;
+				
+	        }
+
+			$auth_user = model('User')::find($req->auth_id);
+			$searchingData->generated_by = $auth_user->name;
+			$searchingData->generated_at =  date("d M Y H:i:s a");
+
+			$university = model('University')::find($auth_user->institute_id);
+			$searchingData->university = $university->name;
+
+            return Excel::download(new AdvancedStudentExport($result, $searchingData), 'advanced_search_student_list-'.date("d-m-Y-H:i:s").'.xlsx');
+        }
         
     }
 

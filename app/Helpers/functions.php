@@ -918,16 +918,14 @@ else{
 
 		if($permit_disabled) return TRUE;
 
-		$permit_exists=\DB::table('users')->join(
-			'user_roles', 'users.id', '=', 'user_roles.user_id'
-		)->join(
+		$permit_exists=\DB::table('user_roles')->join(
 			'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
 		)->join(
 			'permits', 'role_permits.permit_id', '=', 'permits.id'
 		)->where([
 			'permits.permit_code'=>$permit,
 			'permits.active'=>1,
-			'users.id'=>$user->id
+			'user_roles.user_id'=>$user->id
 		])->exists();
 
 		/* if(empty($permit_exists)){

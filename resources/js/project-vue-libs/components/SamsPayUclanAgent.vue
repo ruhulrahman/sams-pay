@@ -86,8 +86,10 @@ router.beforeEach((to, from, next)=>{
   var api_token=localStorage.getItem('agent_api_token');
 
   if(to.name=='AgentSignup' || to.name=='ForgotPassword' || to.name=='ResetPassword') next();
-  else if(to.name!=='Login' && !api_token) next({ name: 'Login' });
-  else if(to.name=='Login' && api_token) next('/dashboard');
+  else if(to.name!=='Login' && !api_token) {
+    sessionStorage.setItem('redirectPath', to.path)
+     next({ name: 'Login' });
+  } else if(to.name=='Login' && api_token) next('/dashboard');
   else next();
   
 });

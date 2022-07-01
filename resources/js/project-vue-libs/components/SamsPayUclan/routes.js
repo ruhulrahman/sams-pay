@@ -1,7 +1,7 @@
 
 import Login from './Login.vue';
 import NotFound from './NotFound.vue';
-import Dashboard from './Dashboard.vue';
+//import Dashboard from './Dashboard.vue';
 import AgencyList from './AgencyList.vue';
 import AddNewAgent from './AddNewAgent.vue';
 import Intake from './Settings/IntakeList.vue';
@@ -15,13 +15,13 @@ import InvoiceStatus from './Settings/InvoiceStatus.vue';
 import StudentStatus from './Settings/StudentStatus.vue';
 import AgentStatus from './Settings/AgentStatus.vue';
 import SettingsStatuses from './Settings/Statuses.vue';
-import Commissions from './Settings/Commissions.vue';
+//import Commissions from './Settings/Commissions.vue';
 import EmailSettings from './Settings/EmailSettings.vue';
 import UniversityProfile from './Settings/UniversityProfile.vue';
 import UniversitySignup from './UniversitySignup.vue';
 
 //Gateway
-import AllApplication from './Gateway/AllApplication.vue';
+//import AllApplication from './Gateway/AllApplication.vue';
 import IntakeWiseAgentList from './Gateway/IntakeWiseAgentList.vue';
 import AgentWiseStudentList from './Gateway/AgentWiseStudentList.vue';
 
@@ -40,10 +40,10 @@ import ResetPassword from './ResetPassword.vue';
 
 import AgentAccountManagers from './Settings/AgentAccountManagers.vue';
 import PasswordResetAfterLogin from './PasswordResetAfterLogin.vue';
-import Users from './Settings/Users.vue';
+//import Users from './Settings/Users.vue';
 import Permits from './Settings/Permits.vue';
-import AddEditRole from './Settings/AddEditRole.vue';
-import RolePermissions from './Settings/RolePermissions.vue';
+//import AddEditRole from './Settings/AddEditRole.vue';
+//import RolePermissions from './Settings/RolePermissions.vue';
 import MarketingSuiteAddAndUpdate from './Settings/MarketingSuiteAddAndUpdate.vue';
 import MarketingSuiteList from './Settings/MarketingSuiteList.vue';
 import MarketingSuiteEmailSample from './Settings/MarketingSuiteEmailSample.vue';
@@ -55,7 +55,7 @@ import EmailConfiguration from './Settings/EmailConfiguration.vue';
 import Communications from './Gateway/Communications.vue';
 import TaskList from './Gateway/TaskList.vue';
 import AgentProfile from './AgentProfile.vue';
-import Logout from './Logout.vue';
+//import Logout from './Logout.vue';
 import InvoiceIntakeList from './Invoice/InvoiceIntakeList';
 import Invoices from './Invoice/Invoices';
 import InvoiceDetails from './Invoice/InvoiceDetails';
@@ -83,7 +83,7 @@ export default [
   },
   {
     path: '/dashboard',
-    component: Dashboard
+    component: ()=>import('./Dashboard.vue')
   },
   {
     path: '/agency-list',
@@ -131,7 +131,7 @@ export default [
     name: 'AgentStatus'
   },{
     path: '/gateway/all-application',
-    component: AllApplication,
+    component: ()=>import('./Gateway/AllApplication.vue'),
     name: 'AllApplication'
   },{
     path: '/gateway/intake-wise-agent-list/:id',
@@ -163,7 +163,7 @@ export default [
     name: 'SettingsStatuses'
   },{
     path: '/settings/commissions',
-    component: Commissions,
+    component: ()=>import('./Settings/Commissions.vue'),
     name: 'Commissions'
   },{
     path: '/settings/email-settings',
@@ -203,7 +203,7 @@ export default [
     name: 'PasswordResetAfterLogin'
   }, {
     path: '/settings/users',
-    component: Users,
+    component:()=>import('./Settings/Users.vue'),
     name: 'Users'
   }, {
     path: '/settings/permits',
@@ -211,11 +211,11 @@ export default [
     name: 'Permits'
   }, {
     path: '/settings/add-edit-role/:id?',
-    component: AddEditRole,
+    component: ()=>import('./Settings/AddEditRole.vue'),
     name: 'AddEditRole'
   }, {
     path: '/settings/role-permissions',
-    component: RolePermissions,
+    component: ()=>import('./Settings/RolePermissions.vue'),
     name: 'RolePermissions'
   }, {
     path: '/gateway/import-agent-multiple-student/:intake_id',
@@ -274,7 +274,7 @@ export default [
     name: 'EmailConfiguration'
   }, {
     path: '/logout',
-    component: Logout,
+    component: ()=>import('./Logout.vue'),
     name: 'Logout'
   },
   {
@@ -321,5 +321,15 @@ export default [
     path: '/settings/course_tuition_fees_list',
     component: CourseTuitionFees,
     name: 'CourseTuitionFees'
-  }, 
+  },
+  {
+    path: '/settings/school-and-course-list',
+    component: ()=>import('./Settings/SchoolAndCourses.vue'),
+    name: 'SchoolAndCourses'
+  },
+  {
+    path: '/gateway/advanced-student-search',
+    component: ()=>import('./Gateway/AdvancedSearchStudentList.vue'),
+    name: 'AdvancedSearchStudentList'
+  },
 ]

@@ -19,7 +19,48 @@ class AjaxController extends Controller{
 		$carbon = new Carbon;
 		$default_per_page = 50;
 
-		if($name=="get_email_config"){
+		if($name == "auth_user_info"){
+
+			$user = model('User')::with('user_permissions.permission', 'university')->find($auth_user->id);
+
+			/* Code Check User is super admin or system admin  */
+			$user_is_super_or_system_admin=\DB::table('user_roles')->join(
+				'roles', 'user_roles.role_id', '=', 'roles.id'
+			)->where([
+				'user_roles.user_id'=>$user->id
+			])->whereIn(
+				'roles.role_code', ['super_admin', 'system_admin']
+			)->exists();
+			/* End of code to Check User is super admin or system admin  */
+
+			if($user_is_super_or_system_admin){
+
+				$permissions = \DB::table('permits')->where([
+					'active'=>1,
+					['permits.permit_code', '!=', 'only_territory']
+				])->pluck('permit_code');
+
+			}else{
+
+				$permissions = \DB::table('user_roles')->join(
+					'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
+				)->join(
+					'permits', 'role_permits.permit_id', '=', 'permits.id'
+				)->where([
+					'user_roles.id'=>$user->id,
+					'permits.active' => 1,
+				])->select('permits.permit_code as permit_code')->pluck('permit_code');
+
+			}
+
+			return res_msg('Authenticated user information', 200, [
+				'auth_user' => $user,
+				'permission_disable' => config('permission.disable_role_permission'),
+				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get(),
+				'permissions' => $permissions,
+			]);
+
+		}elseif($name=="get_email_config"){
 
 			return res_msg('University email configurations', 200, [
 				'mail_config'=>model('EmailDriverConfig')::where([
@@ -284,7 +325,15 @@ class AjaxController extends Controller{
 
 	    $result=[];
 
-			if(has_permission($auth_user, 'only_territory')){
+		$user_is_super_or_system_admin=\DB::table('user_roles')->join(
+			'roles', 'user_roles.role_id', '=', 'roles.id'
+		)->where([
+			'user_roles.user_id'=>$auth_user->id,
+		])->whereIn(
+			'roles.role_code', ['super_admin', 'system_admin']
+		)->exists();
+
+			if(has_permission($auth_user, 'only_territory') && !$user_is_super_or_system_admin){
 
 				$territory_ids=model('Territory')::where([
 					'territory_manager_id'=>$auth_user->id
@@ -530,7 +579,15 @@ class AjaxController extends Controller{
 				}
 			}
 
-			if(has_permission($auth_user, 'only_territory')){
+			$user_is_super_or_system_admin=\DB::table('user_roles')->join(
+				'roles', 'user_roles.role_id', '=', 'roles.id'
+			)->where([
+				'user_roles.user_id'=>$auth_user->id,
+			])->whereIn(
+				'roles.role_code', ['super_admin', 'system_admin']
+			)->exists();
+	
+			if(has_permission($auth_user, 'only_territory') && !$user_is_super_or_system_admin){
 
 				$territory_ids=model('Territory')::where([
 					'territory_manager_id'=>$auth_user->id
@@ -1224,6 +1281,7 @@ class AjaxController extends Controller{
 				'student_remarks',
 				'dispute_remarks',
 				'programme',
+				'related_io_status',
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])
@@ -1378,6 +1436,7 @@ class AjaxController extends Controller{
 				'student_remarks',
 				'dispute_remarks',
 				'programme',
+				'related_io_status',
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])->whereIn('id', $resolved_as_ids)
@@ -1530,6 +1589,7 @@ class AjaxController extends Controller{
 				'student_remarks',
 				'dispute_remarks',
 				'programme',
+				'related_io_status',
 				)->where([
 					'submission_status_id' => $as_status_submitted->id,
 				])
@@ -1871,10 +1931,20 @@ class AjaxController extends Controller{
 
 		} else if($name=="get_faculty_list"){
 
-			$list=model('UniFaculty')::where([
+			$query=model('UniFaculty')::where([
 				'uni_id'=>$auth_uni->id,
-			])->orderBy('id', 'DESC')
-			->get();
+			]);
+
+			if($req->name) {
+				$query->where('name', 'like', "%$req->name%");
+			}
+
+			if($req->active) {
+				$active = $req->active == 1 ? 1 : 0;
+				$query->where('active', $active);
+			}
+
+			$list = $query->orderBy('id', 'DESC')->get();
 
 			return res_msg('Faculty data list', 200, [
 				'list' => $list
@@ -1992,6 +2062,48 @@ class AjaxController extends Controller{
 			}
 
 			$query->orderBy('uni_faculties.name', 'ASC')->orderBy('uni_courses.name', 'ASC');
+			$total_row_count = (clone $query)->count();
+			$list = $query->paginate($default_per_page);
+
+			return res_msg('Course data list', 200, [
+				'list' => $list,
+				'total_row_count' => $total_row_count,
+			]);
+
+			// return res_msg('Course tuition fees data list', 200, [
+			// 	'list' => $list
+			// ]);
+
+		} else if($name=="get_course_tuition_fees_list_v2"){
+
+			$faculty_ids = model('UniFaculty')::orderBy('name', 'ASC')->pluck('id')->implode(',');
+
+			$query = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')
+			->where('uni_courses.uni_id', $auth_uni->id);
+
+			if($req->faculty_id) {
+				$query->where('faculty_id', $req->faculty_id);
+			}
+
+			if($req->name) {
+				$query->where('name', 'like', "%$req->name%");
+			}
+
+			if($req->short_name) {
+				$query->where('short_name', $req->short_name);
+			}
+
+			if($req->course_type_id) {
+				$query->where('course_type_id', $req->course_type_id);
+			}
+
+			// if($req->tuition_fees) {
+			// 	$query->where('uni_course_tuition_fees.tuition_fees', $req->tuition_fees);
+			// }
+
+			$query->orderByRaw("FIELD(faculty_id, $faculty_ids)");
+			$query->orderBy('name', 'ASC');
+
 			$total_row_count = (clone $query)->count();
 			$list = $query->paginate($default_per_page);
 
@@ -2329,6 +2441,390 @@ class AjaxController extends Controller{
 	            $current_page,
 	            $result,
 	        );
+
+		}elseif($name == "get_uni_user_role_list") {
+
+			$system_admin_role=model('Role')::where([
+				'role_code'=>'system_admin'
+			])->first();
+
+			$user_qb=model('User')::with('user_role.role', 'user_permissions')->where([
+				'user_type' => 'university',
+				'institute_id' => $auth_uni->id,
+			]);
+
+			if($system_admin_role){
+				$user_qb->wherehas(
+					'user_role',
+					function($q)use($system_admin_role)
+				{
+					$q->where('role_id', '!=', $system_admin_role->id);
+				});
+			}
+
+			return res_msg('University users data list', 200, [
+				'list' =>$user_qb->orderBy('name', 'asc')->latest()->get()
+			]);
+
+		}elseif($name=="get_role_permit_list"){
+
+			$roles = model('Role')::with(
+				'permits.permit'
+			)->where([
+				'uni_id'=>$auth_uni->id,
+				'role_type'=>'general'
+			])->latest()->get();
+
+			$global_roles=model('Role')::with(
+				'permits.permit'
+			)->where([
+				'role_type'=>'global'
+			])->latest()->get();
+			
+
+	    return res_msg('Permit list', 200, [
+				'list' => $roles->merge($global_roles)
+			]);
+
+		} elseif($name=="get_university_active_role_list"){
+
+			$role = model('Role')::where([
+				'uni_id' => $auth_uni->id,
+				'active' => 1,
+			])->get();
+
+			$global_roles=model('Role')::where([
+				'role_type' =>'global',
+				'active' => 1,
+			])->get();
+
+	    return res_msg('User role list', 200, [
+				'list' => $role->merge($global_roles)
+			]);
+
+		}elseif($name=="dashboard_init_data"){
+
+			$status_inactive=get_status('uni_agent_status_inactive');
+			$status_suspended =get_status('uni_agent_status_suspended');
+			$status_active=get_status('uni_agent_status_approved');
+			$status_new=get_status('uni_agent_status_pending');
+
+			$total_agents= $auth_uni->agent_companies()->count();
+
+			$total_agent_signed_up=$auth_uni->agent_companies()->where(
+				'uni_status_id', $status_active->id
+			)->count();
+
+			$inactive_agents=$auth_uni->agent_companies()->whereNotNull(
+				'signed_up_at'
+			)->whereIn(
+				'uni_status_id', [$status_inactive->id, $status_suspended->id]
+			)->count();
+
+			$newly_signed_agents=$auth_uni->agent_companies()->where(
+				'uni_status_id', $status_new->id
+			)->count();
+
+			$teminated_agents=$auth_uni->agent_companies()->whereIn(
+				'uni_status_id', [$status_inactive->id]
+			)->count();
+
+			$suspended_agents=$auth_uni->agent_companies()->whereIn(
+				'uni_status_id', [$status_suspended->id]
+			)->count();
+
+			// $intake_ids=model('UniversityIntake')::where([
+			// 	'uni_id'=>$auth_uni->id
+			// ])->pluck('id');
+
+			$asl_qb=model('AgentStudentList')::where(
+				'intake_id', $req->intake_id
+			);
+
+			$as_list_ids=(clone $asl_qb)->pluck('id');
+
+			// $agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
+			$agents_submitted = (clone $asl_qb)->count();
+			// $agent_due_to_submit = (clone $asl_qb)->where('agent_submitted', 0)->count();
+
+			
+
+			$as_submitted_status=get_status('as_submission_submitted');
+			$agents_no_issue = 0;
+
+			foreach($as_list_ids as $list_id) {
+				$agentStudent=model('AgentStudent')::where([
+					'intake_id'=>$req->intake_id,
+					'submission_status_id'=>$as_submitted_status->id,
+					'list_id'=>$list_id,
+				]);
+	
+				$studentCount = (clone $agentStudent)->count();
+				$verifiedStudentCount = (clone $agentStudent)->whereNotNull('verified_at')->count();
+				
+				if($studentCount == $verifiedStudentCount) {
+					$agents_no_issue += 1;;
+				}
+
+			}
+
+			$agentStudentList = new \stdClass;
+			$agentStudentList->total_list_data = (clone $asl_qb)->count();
+	        $agentStudentList->total_io_status = (clone $asl_qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $agentStudentList->total_fo_status = (clone $asl_qb)->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
+	        $agentStudentList->total_cl_status = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->count();
+	        $agentStudentList->total_in_status = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNotNull('cl_status')->count();
+	        $agentStudentList->total_ir_status = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->count();
+	        $agentStudentList->total_ip_status = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->count();
+	        $agentStudentList->total_pd_status = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status')->count();
+
+	        $io_agent_student_list_ids = (clone $asl_qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->pluck('id');
+	        $fo_agent_student_list_ids = (clone $asl_qb)->whereNotNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->pluck('id');
+	        $cl_agent_student_list_ids = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNull('cl_status')->pluck('id');
+	        $in_agent_student_list_ids = (clone $asl_qb)->whereNotNull('io_status')->whereNotNull('fo_status')->whereNotNull('cl_status')->pluck('id');
+	        $ir_agent_student_list_ids = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->pluck('id');
+	        $ip_agent_student_list_ids = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->pluck('id');
+	        $pd_agent_student_list_ids = (clone $asl_qb)->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status')->pluck('id');
+
+			$agentStudentList->total_io_students = model('AgentStudent')::whereIn('list_id', $io_agent_student_list_ids)->count();
+			$agentStudentList->total_fo_students = model('AgentStudent')::whereIn('list_id', $fo_agent_student_list_ids)->where('io_status', get_status('student_io_status_completed')->id)->count();
+			$agentStudentList->total_cl_students = model('AgentStudent')::whereIn('list_id', $cl_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_in_students = model('AgentStudent')::whereIn('list_id', $in_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_ir_students = model('AgentStudent')::whereIn('list_id', $ir_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_ip_students = model('AgentStudent')::whereIn('list_id', $ip_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			$agentStudentList->total_pd_students = model('AgentStudent')::whereIn('list_id', $pd_agent_student_list_ids)->where('finance_office_status', get_status('student_fo_status_completed')->id)->count();
+			
+			$agent_ids = model('UniAgentCompany')::where([
+				'uni_id' => $auth_uni->id
+			])->pluck('agent_company_id');
+
+			$active_status = get_status('uni_agent_status_approved');
+
+			$total_active_agent_companies = model('AgentCompany')::where([
+				'uni_status_id' => $active_status->id
+			])->whereIn('id', $agent_ids)->count();
+
+			$agent_due_to_submit = $total_active_agent_companies - $agents_submitted;
+
+			$status_as_submitted=get_status('as_submission_submitted');
+
+			$students_submitted=model('AgentStudent')::whereIn(
+				'list_id', $as_list_ids
+			)->where([
+				'submission_status_id'=>$status_as_submitted->id
+			])->count();
+
+			$intake_exists=Model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->exists();		
+
+	    	return res_msg('Agency list count', 200, [
+				'total_agents'=>$total_agents,
+				'total_agent_signed_up'=>$total_agent_signed_up,
+				'inactive_agents'=>$inactive_agents,
+				'newly_signed_agents'=>$newly_signed_agents,
+				'agent_statistics_series'=>[
+					$total_agent_signed_up,
+					//$newly_signed_agents,
+					$teminated_agents+$suspended_agents
+				],
+				'submission_statistics'=>[
+					'agents_submitted'=>$agents_submitted,
+					'agents_no_issue'=>$agents_no_issue,
+					'agent_due_to_submit'=>$agent_due_to_submit,
+					'students_submitted'=>$students_submitted,
+					'projected_commission'=>rand(100, 250)
+				],
+				'agentStudentList' => $agentStudentList,
+				'intake_exists'=>$intake_exists
+			]);
+
+		} else if($name=="get_student_activity_log_by_model_id"){
+
+			$activity_log = model('ActivityLog')::with('user')
+												->where([
+													'model' => 'App\Models\AgentStudent',
+													'model_id' => $req->id,
+												])
+												->orderBy('id', 'desc')
+												->get();
+
+			return res_msg('Agent Student List activity log', 200, [
+				'data' => $activity_log
+			]);
+
+		} else if ($name == "get_university_course_level_list") {
+			$list = model('UniCourseLevel')::with('university', 'course_level')->get();
+
+			return res_msg('University course level data list', 200, [
+				'list' => $list
+			]);
+		} else if($name=="get_advance_search_agent_student_list"){
+	
+	        /*Pagination insilization code*/
+	        $per_page=$default_per_page;
+	        $current_page=1;
+
+	        if(request()->query('page')) $current_page=(int) request()->query('page');
+
+	        if($current_page > 1) $skip=$per_page*($current_page-1);
+	        else $skip=0;
+	        /*End of Pagination insilization code*/
+
+	        $qb=model('AgentStudent')::with(
+				'approval_status', 
+				'course_level_data', 
+				'programme',
+				'country', 
+				'agent_remarks', 
+				'student_remarks',
+				'io_status_remarks',
+				'fo_status_remarks',
+				'finance_office_status_data',
+				'payment_remarks',
+				'intake',
+				'list_info',
+				'agent_company.country',
+				'related_agent_tagged_status',
+				'related_student_enrollment_status',
+				'related_io_status',
+				'finance_office_status_data',
+				)->whereNotNull('list_id');
+
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->agency_name) {
+				$agentCompany = model('AgentCompany')::where('name', 'like', "%$req->agency_name%")
+				->orWhere('agent_code', $req->agency_name)->first();
+				if ($agentCompany) {
+					$qb->where('agent_company_id', $agentCompany->id);
+				}
+			}
+
+			if ($req->list_code) {
+				$agentStudentList = model('AgentStudentList')::where('list_code', $req->list_code)->first();
+				if ($agentStudentList) {
+					$qb->where('list_id', $agentStudentList->id);
+				}
+			}
+
+			if ($req->course_level_id) {
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
+			if ($req->status == 'student_name') {
+				$qb->orderBy('first_name', 'ASC');
+			}
+
+			if ($req->status == 'course_name') {
+				$qb->orderBy('subject', 'ASC');
+			}
+
+			if ($req->status == 'student_name_desc') {
+				$qb->orderBy('first_name', 'DESC');
+			}
+
+			if ($req->status == 'course_name_desc') {
+				$qb->orderBy('subject', 'DESC');
+			}
+
+			$qb->orderBy('id', 'DESC');
+
+	        $total_row=(clone $qb)->count();
+
+			$result=$qb->skip($skip)->take($per_page)->get();
+
+	        foreach($result as $row){
+
+				$country_code = NULL;
+				
+				if(cn($row, 'country.iso_3166_2', NULL)){
+					$country_code = $row->country->iso_3166_2;
+					$row->flag_url = flag_url($country_code);
+				} else {
+					$row->flag_url = '';
+				}
+
+				$row->student_name =  $row->first_name.' '.$row->last_name;
+
+	        }
+
+			$list = laravel_paginate_array(
+	            $total_row,
+	            $per_page,
+	            $current_page,
+	            $result,
+	        );
+
+			return res_msg('student list', 200, [
+				'list' => $list,
+			]);
 
 		}
 
@@ -3305,6 +3801,33 @@ class AjaxController extends Controller{
 				$errors = $validator->errors()->all();
 				return response(['msg' => $errors[0]], 422);
 			}
+
+			/* Check single super admin */
+			$is_role_super_admin=model('Role')::where([
+				'role_code'=>'super_admin',
+				'role_type'=>'global',
+				'id'=>$req->role_id
+			])->first();
+
+			if($is_role_super_admin){
+
+				$uni_user_ids=model('User')::where([
+					'user_type'=>'university',
+					'institute_id'=>$auth_uni->id
+				])->pluck('id');
+
+				$super_admin_exists=model('UserRole')::where([
+					'role_id'=>$req->role_id
+				])->whereIn(
+					'user_id', $uni_user_ids
+				)->exists();
+
+				if($super_admin_exists){
+					return res_msg('There can only have one super admin user.', 403);
+				}
+
+			}
+			/* End of code Check single super admin */
 
 			$user = model('User')::create([
 				'name' => $req->name,
@@ -4347,13 +4870,17 @@ class AjaxController extends Controller{
 		} else if ($name == "store_course_data") {
 			
 			$validator = Validator::make($req->all(), [
-					'name' => 'required|unique:uni_courses,name',
-					// 'short_name' => 'required',
-					'faculty_id' => 'required',
-					'course_type_id'=>'required'
-				], [
-					'course_type_id.required'=>'Please select course type.'
-				]);
+				'faculty_id' => 'required',
+				'name' => 'required|unique:uni_courses,name',
+				'short_name' => 'required|unique:uni_courses,short_name',
+				'course_type_id'=>'required'
+			], [
+				'faculty_id.required'=>'Please select school name.',
+				'name.required'=>'Course name cannot be empty.',
+				'short_name.required'=>'Course code cannot be empty.',
+				'short_name.unique'=>'Course code must be unique.',
+				'course_type_id.required'=>'Please select course type.'
+			]);
 
 			if ($validator->fails()) {
 
@@ -4361,7 +4888,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			model('UniCourse')::create([
+			$uniCourse = model('UniCourse')::create([
 				'uni_id' => $auth_uni->id,
 				'course_type_id'=>$req->course_type_id,
 				'faculty_id' => $req->faculty_id,
@@ -4371,18 +4898,26 @@ class AjaxController extends Controller{
 				'created_at' => $carbon->now()
 			]);
 
-			return res_msg('Course created successfully!');
+			$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($uniCourse->id);
+
+			return res_msg('Course created successfully!', 201, [
+				'course' => $course
+			]);
 
 		} else if ($name == "update_course_data") {
 			
-			$validator = Validator::make($req->all(),[
-					'name' => 'required|unique:uni_courses,name,'.$req->id,
-					// 'short_name' => 'required',
-					'faculty_id' => 'required',
-					'course_type_id'=>'required'
-				], [
-					'course_type_id.required'=>'Please select course type.'
-				]);
+			$validator = Validator::make($req->all(), [
+				'faculty_id' => 'required',
+				'name' => 'required|unique:uni_courses,name,'.$req->id,
+				'short_name' => 'required|unique:uni_courses,short_name,'.$req->id,
+				'course_type_id'=>'required'
+			], [
+				'faculty_id.required'=>'Please select school name.',
+				'name.required'=>'Course name cannot be empty.',
+				'short_name.required'=>'Course code cannot be empty.',
+				'short_name.unique'=>'Course code must be unique.',
+				'course_type_id.required'=>'Please select course type.'
+			]);
 
 			if ($validator->fails()) {
 
@@ -4390,7 +4925,7 @@ class AjaxController extends Controller{
 				return response(['msg' => $errors[0]], 422);
 			}
 
-			$course = model('UniCourse')::find($req->id);
+			$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($req->id);
 
 			$course->update([
 				'uni_id'=>$auth_uni->id,
@@ -4402,7 +4937,9 @@ class AjaxController extends Controller{
 				'updated_at' => $carbon->now()
 			]);
 
-			return res_msg('Course updated successfully!');
+			return res_msg('Course updated successfully!', 201, [
+				'course' => $course
+			]);
 
 		} else if ($name == "delete_course_data") {
 
@@ -4438,6 +4975,103 @@ class AjaxController extends Controller{
 
 			return res_msg('Course Tuition Fee created successfully!');
 
+		} else if ($name == "store_course_tuition_fee_data_v2") {
+
+			$validator = Validator::make($req->all(),[
+				'faculty_id' => 'required',
+				'name' => 'required',
+				'short_name' => 'required',
+				'course_type_id' => 'required',
+				'course_tuition_fees' => 'required|array',
+				'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
+				'course_tuition_fees.*.session_start_date' => 'required',
+				'course_tuition_fees.*.session_end_date' => 'required',
+			],
+			[
+				'faculty_id.required' => 'Faculty cannot be empty',
+				'name.required' => 'Course name cannot be empty',
+				'short_name.required' => 'Course code cannot be empty',
+				'course_type_id.required' => 'Course type cannot be empty',
+				'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
+				'course_tuition_fees.*.session_start_date.required' => 'Session start date cannot be empty',
+				'course_tuition_fees.*.session_end_date.required' => 'Session end date cannot be empty',
+				'course_tuition_fees.*.tuition_fees.required' => 'Tuition fees cannot be empty',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			
+
+			$course = model('UniCourse')::create([
+				'uni_id' => $auth_uni->id,
+				'course_type_id'=>$req->course_type_id,
+				'faculty_id' => $req->faculty_id,
+				'name' => $req->name,
+				'short_name' => $req->short_name,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			foreach($req->course_tuition_fees as $item) {
+
+				model('UniCourseTuitionFee')::create([
+					'uni_id' => $auth_uni->id,
+					'course_id' => $course->id,
+					'session_start_date' => new Carbon($item['session_start_date']),
+					'session_end_date' => new Carbon($item['session_end_date']),
+					'tuition_fees' => $item['tuition_fees'],
+					'created_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+			}
+
+			return res_msg('Course Tuition Fee created successfully!');
+
+		} else if ($name == "store_course_tuition_fee_data_v3") {
+
+			$validator = Validator::make($req->all(),[
+				'course_id' => 'required',
+				'tuition_fees' => 'required|numeric|gt:0',
+				'session_start_date' => 'required',
+				'session_end_date' => 'required',
+			],
+			[
+				'course_id.required' => 'Course cannot be empty',
+				'tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'tuition_fees.gt' => 'Tuition fees must be greater than 0',
+				'session_start_date.required' => 'Session start date cannot be empty',
+				'session_end_date.required' => 'Session end date cannot be empty',
+				'tuition_fees.required' => 'Tuition fees cannot be empty',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+
+			model('UniCourseTuitionFee')::create([
+				'uni_id' => $auth_uni->id,
+				'course_id' => $req->course_id,
+				'session_start_date' => new Carbon($req->session_start_date),
+				'session_end_date' => new Carbon($req->session_end_date),
+				'tuition_fees' => $req->tuition_fees,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($req->course_id);
+
+			return res_msg('Course tuition fee created successfully!', 201, [
+				'course' => $course
+			]);
+
 		} else if ($name == "update_course_tuition_fee_data") {
 			
 			$validator = Validator::make($req->all(),[
@@ -4467,14 +5101,138 @@ class AjaxController extends Controller{
 
 			return res_msg('Course Tuition Fee updated successfully!');
 
+		} else if ($name == "update_course_tuition_fee_data_v2") {
+			
+			$validator = Validator::make($req->all(),[
+				'faculty_id' => 'required',
+				'name' => 'required',
+				'short_name' => 'required',
+				'course_type_id' => 'required',
+				'course_tuition_fees' => 'required|array',
+				'course_tuition_fees.*.tuition_fees' => 'required|numeric|gt:0',
+				'course_tuition_fees.*.session_start_date' => 'required',
+				'course_tuition_fees.*.session_end_date' => 'required',
+			],
+			[
+				'faculty_id.required' => 'Faculty cannot be empty',
+				'name.required' => 'Course name cannot be empty',
+				'short_name.required' => 'Course code cannot be empty',
+				'course_type_id.required' => 'Course type cannot be empty',
+				'course_tuition_fees.*.tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'course_tuition_fees.*.tuition_fees.gt' => 'Tuition fees must be greater than 0',
+				'course_tuition_fees.*.session_start_date.required' => 'Session start date cannot be empty',
+				'course_tuition_fees.*.session_end_date.required' => 'Session end date cannot be empty',
+				'course_tuition_fees.*.tuition_fees.required' => 'Tuition fees cannot be empty',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+		
+
+			$course = model('UniCourse')::find($req->id);
+			if ($course) {
+
+				$course->update([
+					'uni_id' => $auth_uni->id,
+					'course_type_id'=>$req->course_type_id,
+					'faculty_id' => $req->faculty_id,
+					'name' => $req->name,
+					'short_name' => $req->short_name,
+					'updated_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+
+				model('UniCourseTuitionFee')::where([
+					'uni_id' => $auth_uni->id,
+					'course_id' => $course->id,
+				])->delete();
+
+				foreach($req->course_tuition_fees as $item) {
+
+					model('UniCourseTuitionFee')::create([
+						'uni_id' => $auth_uni->id,
+						'course_id' => $course->id,
+						'session_start_date' => new Carbon($item['session_start_date']),
+						'session_end_date' => new Carbon($item['session_end_date']),
+						'tuition_fees' => $item['tuition_fees'],
+						'updated_by' => $auth_user->id,
+						'updated_at' => $carbon->now()
+					]);
+				}
+
+				return res_msg('Course Tuition Fee updated successfully!');
+			}
+
+		} else if ($name == "update_course_tuition_fee_data_v3") {
+			
+
+
+			$validator = Validator::make($req->all(),[
+				'course_id' => 'required',
+				'tuition_fees' => 'required|numeric|gt:0',
+				'session_start_date' => 'required',
+				'session_end_date' => 'required',
+			],
+			[
+				'course_id.required' => 'Course cannot be empty',
+				'tuition_fees.numeric' => 'Tuition fees only accept positive number',
+				'tuition_fees.gt' => 'Tuition fees must be greater than 0',
+				'session_start_date.required' => 'Session start date cannot be empty',
+				'session_end_date.required' => 'Session end date cannot be empty',
+				'tuition_fees.required' => 'Tuition fees cannot be empty',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$uniCourseTuitionFee = model('UniCourseTuitionFee')::find($req->id);
+			if ($uniCourseTuitionFee) {
+
+				$uniCourseTuitionFee->update([
+					'session_start_date' => new Carbon($req->session_start_date),
+					'session_end_date' => new Carbon($req->session_end_date),
+					'tuition_fees' => $req->tuition_fees,
+					'updated_by' => $auth_user->id,
+					'updated_at' => $carbon->now()
+				]);
+
+				$course = model('UniCourse')::with('faculty', 'course_type', 'course_tuition_fees')->find($req->course_id);
+
+				return res_msg('Course tuition fee updated successfully!', 201, [
+					'course' => $course
+				]);
+			} else {
+				
+				return res_msg('Course tuition fee not found!');
+			}
+
 		} else if ($name == "delete_course_tuition_fee_data") {
+
+			$uniCourse = model('UniCourse')::find($req->id);
+			$uniCourse->delete();
+
+			model('UniCourseTuitionFee')::where([
+				'uni_id' => $auth_uni->id,
+				'course_id' => $uniCourse->id,
+			])->delete();
+
+			return res_msg('Course Tuition Fee deleted successfully!');
+
+		} else if ($name == "delete_tuition_fee_data") {
 
 			$UniCourseTuitionFee = model('UniCourseTuitionFee')::find($req->id);
 			$UniCourseTuitionFee->delete();
 
-			return res_msg('Course Tuition Fee deleted successfully!');
+			return res_msg('Course tuition fee deleted successfully!');
 
-		}elseif($name=="multiple_uni_agent_student_excel_file_import"){
+		} elseif($name=="multiple_uni_agent_student_excel_file_import"){
 
 			$validator = Validator::make($req->all(), [
 				'file' => 'required|mimes:xlsx'
@@ -5459,6 +6217,250 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('Agent status update Successfully!');
+
+		} else if ($name == "add_role_permit") {
+
+			$validator = Validator::make($req->all(), [
+				// 'permit_id' => 'required',
+				// 'role_id' => 'required',
+				'role_name' => 'required',
+				'role_code' => 'required',
+				'user_type_id' => 'required',
+				'permit_ids' => 'required|array',
+			], [
+				'role_name.required' => 'Please fill the role name field',
+				'role_code.required' => 'Please fill the role code field',
+				'user_type_id.required' => 'Please select user type from user type dropdown',
+				'permit_ids.required' => 'Please select permit from permit dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			DB::beginTransaction();
+
+			$role_code=\Illuminate\Support\Str::snake($req->role_name);
+
+			$role_code_exists=model('Role')::where([
+				'role_type'=>'global',
+				'role_code'=>$role_code
+			])->exists();
+
+			if($role_code_exists){
+				return res_msg('This role already exists', 403);
+			}
+
+			try {
+				$role = model('Role')::create([
+					'user_type_id'=>$req->user_type_id,
+					'role_name'=>$req->role_name,
+					'role_code'=>$role_code,
+					// 'added_by' => $auth_user->id,
+					'created_at' => $carbon->now()
+				]);
+	
+				foreach ($req->permit_ids as $permit_id) {
+					model('RolePermit')::create([
+						'permit_id' => $permit_id,
+						'role_id' => $role->id,
+						// 'added_by' => $auth_user->id,
+						'created_at' => $carbon->now()
+					]);
+				}
+
+				DB::commit();
+
+			} catch (\Throwable $th) {
+				DB::rollback();
+				throw $th;
+			}
+			
+
+			return res_msg('Role permit created successfully!');
+
+		}elseif($name=="add_edit_role"){
+
+			$validator = Validator::make($req->all(), [
+				'role_name' => 'required',
+				'permit_ids' => 'required|array',
+			], [
+				'role_name.required' => 'Please fill the role name field',
+				'permit_ids.required' => 'Please select permit from permit dropdown',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$global_role_exists=model('Role')::where([
+				'role_type'=>'global',
+				'role_name'=>$req->role_name
+			])->exists();
+
+			if($global_role_exists){
+				return res_msg('This role already exists', 403);
+			}
+
+			if($req->id){
+				$role=model('Role')::find($req->id);
+				$role->created_at=$carbon->now();
+				model('RolePermit')::where('role_id', $req->id)->delete();
+				$msg="Access role updated successfully!.";
+			}else{
+
+				$role=new \App\Models\Role;
+				//$role->added_by=$auth_user->id;
+				$role->updated_at=$carbon->now();
+				$msg="Access role created successfully!.";
+
+			}
+			
+			$role->fill($req->only(
+				'role_name'
+			));
+
+			$role->user_type_id = get_status('user_type_university')->id;
+			$role->uni_id = $auth_uni->id;
+			$role->role_code = $req->role_code;
+			$role->save();
+
+			if (empty($req->role_code)) {
+				$role->role_code = 'uni_role_'.$role->id;
+				$role->save();
+			}
+
+			$role_permit_data=[];
+
+			foreach($req->permit_ids as $permit_id){
+
+				array_push($role_permit_data, [
+					'permit_id' => $permit_id,
+					'role_id' => $role->id,
+					'created_at' => $carbon->now()
+				]);
+
+			}
+
+			model('RolePermit')::insert($role_permit_data);
+
+			return res_msg($msg);
+
+		}elseif($name=="clear_all_gateway_data"){
+
+
+			if(!$req->password || !\Hash::check($req->password, $auth_user->password)){
+
+				return res_msg('Invalid password, Please insert correct login password.', 403);
+
+			}
+
+			$is_super_or_system_admin=\DB::table('user_roles')->join(
+				'roles', 'user_roles.role_id', '=', 'roles.id'
+			)->where([
+				'user_roles.user_id'=>$auth_user->id
+			])->whereIn(
+				'roles.role_code', ['super_admin', 'system_admin']
+			)->exists();
+
+			if($is_super_or_system_admin){
+
+				$tables_to_clear=[
+					'activity_logs',
+					'agent_account_managers',
+					'agent_account_manager_countries',
+					'agent_agreement_histories',
+					'agent_banks',
+					'agent_companies',
+					'agent_company_profiles',
+					'agent_invitations',
+					'agent_offices',
+					'agent_remarks',
+					'agent_students',
+					'agent_student_lists',
+					'agent_student_list_visitors',
+					'as_duplicate_entries',
+					'bank_account_informations',
+					'batch_import_logs',
+					'bulk_agent_students',
+					'invoices',
+					'invoice_details',
+					'invoice_statuses',
+					'marketing_suite_email_logs',
+					'marketing_suite_email_receivers',
+					'notifications',
+					'password_resets',
+					'problem_areas',
+					'recruitment_markets',
+					'status_remarks',
+					'student_list_requests',
+					'student_list_request_comments',
+					'student_remarks',
+					'student_requirements',
+					'tasks',
+					'task_remarks',
+					'task_users',
+					'ticketings',
+					'ticketing_tags',
+					't_tags',
+					'uni_agent_company',
+					'uni_dashboard_default_intakes',
+					'uni_intakes'
+				];
+
+				foreach($tables_to_clear as $table){
+					\DB::table($table)->truncate();
+				}
+
+				return res_msg('All existing data has been cleared successfully!');
+
+			}else{
+
+				return res_msg('You are not authorized to perform this action.', 403);
+
+			}
+
+		}elseif($name=="reset_all_gateway_data"){
+
+			if(!$req->password || !\Hash::check($req->password, $auth_user->password)){
+
+				return res_msg('Invalid password, Please insert correct login password.', 403);
+
+			}
+
+			$is_super_or_system_admin=\DB::table('user_roles')->join(
+				'roles', 'user_roles.role_id', '=', 'roles.id'
+			)->where([
+				'user_roles.user_id'=>$auth_user->id
+			])->whereIn(
+				'roles.role_code', ['super_admin', 'system_admin']
+			)->exists();
+
+			if($is_super_or_system_admin){
+
+				$path="private/reset_data_for_company_{$auth_uni->id}.sql";
+
+				$sql_file_exists=\Storage::disk('local')->exists($path);
+
+				if($sql_file_exists){
+
+					$sql=\Storage::disk('local')->get($path);
+					\DB::unprepared($sql);
+					return res_msg('Dummy data has been imported successfully!');
+
+				}else{
+					return res_msg('Found no default data to reset.', 403);
+				}				
+
+			}else{
+
+				return res_msg('You are not authorized to perform this action.', 403);
+
+			}
 
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
