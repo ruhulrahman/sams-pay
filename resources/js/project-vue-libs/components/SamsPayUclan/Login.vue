@@ -98,7 +98,7 @@ export default {
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/university/auth/login');
+            var url=ref.url('api/v1/uclan/auth/login');
             ref.wait_me('.auth-login-form');
 
             var form_data=ref.form.login;
