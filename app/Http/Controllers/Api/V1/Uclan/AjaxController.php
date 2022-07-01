@@ -48,6 +48,7 @@ class AjaxController extends Controller{
 				)->where([
 					'user_roles.id'=>$user->id,
 					'permits.active' => 1,
+					['permits.permit_code', '!=', 'only_territory']
 				])->select('permits.permit_code as permit_code')->pluck('permit_code');
 
 			}
@@ -324,7 +325,15 @@ class AjaxController extends Controller{
 
 	    $result=[];
 
-			if(has_permission($auth_user, 'only_territory')){
+		$user_is_super_or_system_admin=\DB::table('user_roles')->join(
+			'roles', 'user_roles.role_id', '=', 'roles.id'
+		)->where([
+			'user_roles.user_id'=>$auth_user->id,
+		])->whereIn(
+			'roles.role_code', ['super_admin', 'system_admin']
+		)->exists();
+
+			if(has_permission($auth_user, 'only_territory') && !$user_is_super_or_system_admin){
 
 				$territory_ids=model('Territory')::where([
 					'territory_manager_id'=>$auth_user->id
