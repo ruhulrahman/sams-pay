@@ -40,11 +40,42 @@ class AuthController extends Controller{
             //$user->tokens()->delete();
             $sanctum_token=$user->createToken('uni_api_login_token');
 
+            /* Code Check User is super admin or system admin  */
+			$user_is_super_or_system_admin=\DB::table('user_roles')->join(
+				'roles', 'user_roles.role_id', '=', 'roles.id'
+			)->where([
+				'user_roles.user_id'=>$user->id
+			])->whereIn(
+				'roles.role_code', ['super_admin', 'system_admin']
+			)->exists();
+			/* End of code to Check User is super admin or system admin  */
+
+			if($user_is_super_or_system_admin){
+
+				$permissions = \DB::table('permits')->where([
+					'active'=>1,
+					['permits.permit_code', '!=', 'only_territory']
+				])->pluck('permit_code');
+
+			}else{
+
+				$permissions = \DB::table('user_roles')->join(
+					'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
+				)->join(
+					'permits', 'role_permits.permit_id', '=', 'permits.id'
+				)->where([
+					'user_roles.id'=>$user->id,
+					'permits.active' => 1,
+				])->select('permits.permit_code as permit_code')->pluck('permit_code');
+
+			}
+
             return res_msg('User authenticated successfully!.', 200, [
                 'api_token'=>$sanctum_token->plainTextToken,
                 'user'=>$user,
                 'permission_disable' => config('permission.disable_role_permission'),
-                'university'=>$user->university
+                'university'=>$user->university,
+                'permissions'=>$permissions,
             ]);
 
         }else return res_msg($err_txt, 422);
