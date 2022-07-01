@@ -83,11 +83,11 @@ module.exports =
 /******/
 /******/
 /******/ 		// mini-css-extract-plugin CSS loading
-/******/ 		var cssChunks = {"1":1,"2":1};
+/******/ 		var cssChunks = {"1":1,"2":1,"3":1,"4":1};
 /******/ 		if(installedCssChunks[chunkId]) promises.push(installedCssChunks[chunkId]);
 /******/ 		else if(installedCssChunks[chunkId] !== 0 && cssChunks[chunkId]) {
 /******/ 			promises.push(installedCssChunks[chunkId] = new Promise(function(resolve, reject) {
-/******/ 				var href = "css/" + ({}[chunkId]||chunkId) + "." + {"1":"83e46eec","2":"02d00c1b","3":"31d6cfe0","4":"31d6cfe0","5":"31d6cfe0","6":"31d6cfe0","7":"31d6cfe0"}[chunkId] + ".css";
+/******/ 				var href = "css/" + ({}[chunkId]||chunkId) + "." + {"1":"83e46eec","2":"02d00c1b","3":"5584521e","4":"e2807db9","5":"31d6cfe0","6":"31d6cfe0","7":"31d6cfe0","8":"31d6cfe0","9":"31d6cfe0"}[chunkId] + ".css";
 /******/ 				var fullhref = __webpack_require__.p + href;
 /******/ 				var existingLinkTags = document.getElementsByTagName("link");
 /******/ 				for(var i = 0; i < existingLinkTags.length; i++) {
@@ -28579,17 +28579,216 @@ module.exports = isMasked;
 
 /***/ }),
 
-/***/ "17a8":
+/***/ "193d":
 /***/ (function(module, exports, __webpack_require__) {
 
 // extracted by mini-css-extract-plugin
 
 /***/ }),
 
-/***/ "193d":
-/***/ (function(module, exports, __webpack_require__) {
+/***/ "1947":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
 
-// extracted by mini-css-extract-plugin
+"use strict";
+/* unused harmony export props */
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return BButton; });
+/* harmony import */ var _vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("2b0e");
+/* harmony import */ var _vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("b42e");
+/* harmony import */ var _constants_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("c637");
+/* harmony import */ var _constants_key_codes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("9bfa");
+/* harmony import */ var _constants_props__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("a723");
+/* harmony import */ var _utils_array__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("2326");
+/* harmony import */ var _utils_dom__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("906c");
+/* harmony import */ var _utils_events__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("6b77");
+/* harmony import */ var _utils_inspect__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("7b1e");
+/* harmony import */ var _utils_object__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("d82f");
+/* harmony import */ var _utils_props__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("cf75");
+/* harmony import */ var _utils_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("4a38");
+/* harmony import */ var _link_link__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("aa59");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+
+
+
+
+
+
+
+ // --- Props ---
+
+var linkProps = Object(_utils_object__WEBPACK_IMPORTED_MODULE_9__[/* omit */ "i"])(_link_link__WEBPACK_IMPORTED_MODULE_12__[/* props */ "b"], ['event', 'routerTag']);
+delete linkProps.href.default;
+delete linkProps.to.default;
+var props = Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makePropsConfigurable */ "c"])(Object(_utils_object__WEBPACK_IMPORTED_MODULE_9__[/* sortKeys */ "l"])(_objectSpread(_objectSpread({}, linkProps), {}, {
+  block: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_BOOLEAN */ "f"], false),
+  disabled: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_BOOLEAN */ "f"], false),
+  pill: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_BOOLEAN */ "f"], false),
+  // Tri-state: `true`, `false` or `null`
+  // => On, off, not a toggle
+  pressed: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_BOOLEAN */ "f"], null),
+  size: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_STRING */ "n"]),
+  squared: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_BOOLEAN */ "f"], false),
+  tag: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_STRING */ "n"], 'button'),
+  type: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_STRING */ "n"], 'button'),
+  variant: Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_4__[/* PROP_TYPE_STRING */ "n"], 'secondary')
+})), _constants_components__WEBPACK_IMPORTED_MODULE_2__[/* NAME_BUTTON */ "a"]); // --- Helper methods ---
+// Focus handler for toggle buttons
+// Needs class of 'focus' when focused
+
+var handleFocus = function handleFocus(event) {
+  if (event.type === 'focusin') {
+    Object(_utils_dom__WEBPACK_IMPORTED_MODULE_6__[/* addClass */ "b"])(event.target, 'focus');
+  } else if (event.type === 'focusout') {
+    Object(_utils_dom__WEBPACK_IMPORTED_MODULE_6__[/* removeClass */ "t"])(event.target, 'focus');
+  }
+}; // Is the requested button a link?
+// If tag prop is set to `a`, we use a <b-link> to get proper disabled handling
+
+
+var isLink = function isLink(props) {
+  return Object(_utils_router__WEBPACK_IMPORTED_MODULE_11__[/* isLink */ "d"])(props) || Object(_utils_dom__WEBPACK_IMPORTED_MODULE_6__[/* isTag */ "p"])(props.tag, 'a');
+}; // Is the button to be a toggle button?
+
+
+var isToggle = function isToggle(props) {
+  return Object(_utils_inspect__WEBPACK_IMPORTED_MODULE_8__[/* isBoolean */ "b"])(props.pressed);
+}; // Is the button "really" a button?
+
+
+var isButton = function isButton(props) {
+  return !(isLink(props) || props.tag && !Object(_utils_dom__WEBPACK_IMPORTED_MODULE_6__[/* isTag */ "p"])(props.tag, 'button'));
+}; // Is the requested tag not a button or link?
+
+
+var isNonStandardTag = function isNonStandardTag(props) {
+  return !isLink(props) && !isButton(props);
+}; // Compute required classes (non static classes)
+
+
+var computeClass = function computeClass(props) {
+  var _ref;
+
+  return ["btn-".concat(props.variant || 'secondary'), (_ref = {}, _defineProperty(_ref, "btn-".concat(props.size), props.size), _defineProperty(_ref, 'btn-block', props.block), _defineProperty(_ref, 'rounded-pill', props.pill), _defineProperty(_ref, 'rounded-0', props.squared && !props.pill), _defineProperty(_ref, "disabled", props.disabled), _defineProperty(_ref, "active", props.pressed), _ref)];
+}; // Compute the link props to pass to b-link (if required)
+
+
+var computeLinkProps = function computeLinkProps(props) {
+  return isLink(props) ? Object(_utils_props__WEBPACK_IMPORTED_MODULE_10__[/* pluckProps */ "d"])(linkProps, props) : {};
+}; // Compute the attributes for a button
+
+
+var computeAttrs = function computeAttrs(props, data) {
+  var button = isButton(props);
+  var link = isLink(props);
+  var toggle = isToggle(props);
+  var nonStandardTag = isNonStandardTag(props);
+  var hashLink = link && props.href === '#';
+  var role = data.attrs && data.attrs.role ? data.attrs.role : null;
+  var tabindex = data.attrs ? data.attrs.tabindex : null;
+
+  if (nonStandardTag || hashLink) {
+    tabindex = '0';
+  }
+
+  return {
+    // Type only used for "real" buttons
+    type: button && !link ? props.type : null,
+    // Disabled only set on "real" buttons
+    disabled: button ? props.disabled : null,
+    // We add a role of button when the tag is not a link or button for ARIA
+    // Don't bork any role provided in `data.attrs` when `isLink` or `isButton`
+    // Except when link has `href` of `#`
+    role: nonStandardTag || hashLink ? 'button' : role,
+    // We set the `aria-disabled` state for non-standard tags
+    'aria-disabled': nonStandardTag ? String(props.disabled) : null,
+    // For toggles, we need to set the pressed state for ARIA
+    'aria-pressed': toggle ? String(props.pressed) : null,
+    // `autocomplete="off"` is needed in toggle mode to prevent some browsers
+    // from remembering the previous setting when using the back button
+    autocomplete: toggle ? 'off' : null,
+    // `tabindex` is used when the component is not a button
+    // Links are tabbable, but don't allow disabled, while non buttons or links
+    // are not tabbable, so we mimic that functionality by disabling tabbing
+    // when disabled, and adding a `tabindex="0"` to non buttons or non links
+    tabindex: props.disabled && !button ? '-1' : tabindex
+  };
+}; // --- Main component ---
+// @vue/component
+
+
+var BButton = /*#__PURE__*/_vue__WEBPACK_IMPORTED_MODULE_0__["default"].extend({
+  name: _constants_components__WEBPACK_IMPORTED_MODULE_2__[/* NAME_BUTTON */ "a"],
+  functional: true,
+  props: props,
+  render: function render(h, _ref2) {
+    var props = _ref2.props,
+        data = _ref2.data,
+        listeners = _ref2.listeners,
+        children = _ref2.children;
+    var toggle = isToggle(props);
+    var link = isLink(props);
+    var nonStandardTag = isNonStandardTag(props);
+    var hashLink = link && props.href === '#';
+    var on = {
+      keydown: function keydown(event) {
+        // When the link is a `href="#"` or a non-standard tag (has `role="button"`),
+        // we add a keydown handlers for CODE_SPACE/CODE_ENTER
+
+        /* istanbul ignore next */
+        if (props.disabled || !(nonStandardTag || hashLink)) {
+          return;
+        }
+
+        var keyCode = event.keyCode; // Add CODE_SPACE handler for `href="#"` and CODE_ENTER handler for non-standard tags
+
+        if (keyCode === _constants_key_codes__WEBPACK_IMPORTED_MODULE_3__[/* CODE_SPACE */ "h"] || keyCode === _constants_key_codes__WEBPACK_IMPORTED_MODULE_3__[/* CODE_ENTER */ "c"] && nonStandardTag) {
+          var target = event.currentTarget || event.target;
+          Object(_utils_events__WEBPACK_IMPORTED_MODULE_7__[/* stopEvent */ "e"])(event, {
+            propagation: false
+          });
+          target.click();
+        }
+      },
+      click: function click(event) {
+        /* istanbul ignore if: blink/button disabled should handle this */
+        if (props.disabled && Object(_utils_inspect__WEBPACK_IMPORTED_MODULE_8__[/* isEvent */ "d"])(event)) {
+          Object(_utils_events__WEBPACK_IMPORTED_MODULE_7__[/* stopEvent */ "e"])(event);
+        } else if (toggle && listeners && listeners['update:pressed']) {
+          // Send `.sync` updates to any "pressed" prop (if `.sync` listeners)
+          // `concat()` will normalize the value to an array without
+          // double wrapping an array value in an array
+          Object(_utils_array__WEBPACK_IMPORTED_MODULE_5__[/* concat */ "b"])(listeners['update:pressed']).forEach(function (fn) {
+            if (Object(_utils_inspect__WEBPACK_IMPORTED_MODULE_8__[/* isFunction */ "e"])(fn)) {
+              fn(!props.pressed);
+            }
+          });
+        }
+      }
+    };
+
+    if (toggle) {
+      on.focusin = handleFocus;
+      on.focusout = handleFocus;
+    }
+
+    var componentData = {
+      staticClass: 'btn',
+      class: computeClass(props),
+      props: computeLinkProps(props),
+      attrs: computeAttrs(props, data),
+      on: on
+    };
+    return h(link ? _link_link__WEBPACK_IMPORTED_MODULE_12__[/* BLink */ "a"] : props.tag, Object(_vue__WEBPACK_IMPORTED_MODULE_1__[/* mergeData */ "a"])(data, componentData), children);
+  }
+});
 
 /***/ }),
 
@@ -40330,6 +40529,907 @@ module.exports = createAssigner;
 
 /***/ }),
 
+/***/ "2f1f":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=template&id=60339571&
+var render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"courses_and_tuition_fess"},[_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"card bg-light-gray mb-1"},[_c('div',{staticClass:"card-body"},[_vm._m(0),_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.facultyList,"id":"faculty_id","placeholder":"Select faculty","autocomplete":"off"},model:{value:(_vm.search.faculty_id),callback:function ($$v) {_vm.$set(_vm.search, "faculty_id", $$v)},expression:"search.faculty_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.name),expression:"search.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"Course name"},domProps:{"value":(_vm.search.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.short_name),expression:"search.short_name"}],staticClass:"form-control",attrs:{"type":"text","id":"short_name","placeholder":"Course code"},domProps:{"value":(_vm.search.short_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "short_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.list.course_types,"placeholder":"Select course type","id":"course_type_id","autocomplete":"off"},model:{value:(_vm.search.course_type_id),callback:function ($$v) {_vm.$set(_vm.search, "course_type_id", $$v)},expression:"search.course_type_id"}})],1),_c('div',{staticClass:"col text-right mt-1"},[_c('button',{staticClass:"btn btn-primary mr-50",on:{"click":function($event){return _vm.searchData()}}},[_c('i',{attrs:{"data-feather":"search"}}),_vm._v(" Search")]),_c('button',{staticClass:"btn btn-outline-danger",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Course Tuition Fees List")]),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-primary mr-1",domProps:{"innerHTML":_vm._s('Total - ' + _vm.totalRowCount)},on:{"click":function($event){return _vm.getListData()}}})]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New Course Tuition Fees ")]),_c('button',{staticClass:"btn btn-secondary waves-effect waves-float waves-light ml-1",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive user-role-table"},[_c('table',{staticClass:"table table-hover"},[_vm._m(1),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.faculty.name)}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.name)}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.short_name)}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.course_type.name)}})]),_c('td',{staticClass:"text-right"},[(item.course_tuition_fees.length)?_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('£ ' + _vm.getFirstItemTutionFees(item.course_tuition_fees))}}):_vm._e(),(item.course_tuition_fees.length)?_c('div',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.getSessionStartDate(item.course_tuition_fees))}}),_vm._v(" / "),_c('span',{domProps:{"innerHTML":_vm._s(_vm.getSessionEndDate(item.course_tuition_fees))}})]):_vm._e()]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no data. ")])])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_right_sidebar_form,"title":"Add New User Role"},on:{"toggle-sidebar":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('div',{staticClass:"card-body add-edit-form"},[(!_vm.form.course.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add Course Tuition Fees")]):_vm._e(),(_vm.form.course.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit Course Tuition Fees")]):_vm._e(),_c('div',{staticClass:"add_user_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"faculty_id"}},[_c('b',[_vm._v("School Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.facultyList,"placeholder":"Select school name","id":"faculty_id","autocomplete":"off"},model:{value:(_vm.form.course.faculty_id),callback:function ($$v) {_vm.$set(_vm.form.course, "faculty_id", $$v)},expression:"form.course.faculty_id"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"name"}},[_c('b',[_vm._v("Course Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.course.name),expression:"form.course.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"Enter course name"},domProps:{"value":(_vm.form.course.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.course, "name", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"email"}},[_c('b',[_vm._v("Course Code")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.course.short_name),expression:"form.course.short_name"}],staticClass:"form-control",attrs:{"type":"email","id":"email","placeholder":"Enter course code"},domProps:{"value":(_vm.form.course.short_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.course, "short_name", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_type_id"}},[_c('b',[_vm._v("Course Type")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"defaultOptions":_vm.defulatCourseType,"options":_vm.list.course_types,"placeholder":"Select course type","id":"course_type_id","autocomplete":"off"},model:{value:(_vm.form.course.course_type_id),callback:function ($$v) {_vm.$set(_vm.form.course, "course_type_id", $$v)},expression:"form.course.course_type_id"}})],1),_c('div',{staticClass:"form-group"},[(!_vm.form.course.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.course.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e()]),(_vm.form.course.id)?_c('h5',{staticClass:"card-title text-primary mt-5"},[_vm._v("Tuition Fees")]):_vm._e(),(!_vm.flag.show_tuition_fees_form && _vm.form.course.id)?_c('div',[_c('table',{staticClass:"table"},[_c('thead',[_c('tr',[_c('th',{staticClass:"text-center"},[_vm._v("Academic Year")]),_c('th',{staticClass:"text-right"},[_vm._v("Tuition Fees")]),_c('th',{staticClass:"text-center",attrs:{"width":"205"}},[_vm._v("Action")])])]),(_vm.form.course.course_tuition_fees && _vm.form.course.course_tuition_fees.length > 0 && _vm.form.course.id)?_c('tbody',_vm._l((_vm.form.course.course_tuition_fees),function(item,index){return _c('tr',{key:index},[_c('td',{staticClass:"text-center"},[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dYear(item.session_start_date))}}),_vm._v(" / "),_c('span',{domProps:{"innerHTML":_vm._s(_vm.dYear(item.session_end_date))}})]),_c('td',{staticClass:"text-right"},[_c('span',{domProps:{"innerHTML":_vm._s('£ ' + _vm.float2(item.tuition_fees))}})]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editTuitionFee(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteTuitionFeeData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no tuition fees. ")])])])])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-lg-12"},[_c('button',{staticClass:"btn btn-primary btn-sm pull-right mb-1",on:{"click":function($event){return _vm.open_tuition_fees_form()}}},[_c('i',{staticClass:"fa fa-plus-square-o mr-25",attrs:{"aria-hidden":"true"}}),(_vm.form.course.course_tuition_fees.length)?_c('span',[_vm._v("Add More Tuition Fees")]):_c('span',[_vm._v("Add New Tuition Fees")])])])])]):_vm._e(),(_vm.flag.show_tuition_fees_form && _vm.form.course.id)?_c('div',[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-lg-12"},[_c('button',{staticClass:"btn btn-danger btn-sm pull-right mb-1",on:{"click":function($event){return _vm.toggle_tuition_fees_form()}}},[_vm._v(" Cancel ")])])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"tuition_fees"}},[_c('b',[_vm._v("Tution Fees")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('div',{staticClass:"d-flex align-items-center"},[_c('span',{staticClass:"mr-25"},[_vm._v("£")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.course_tuition_fee.tuition_fees),expression:"form.course_tuition_fee.tuition_fees"}],staticClass:"form-control",attrs:{"type":"text","id":"tuition_fees","placeholder":"Enter tuition fees"},domProps:{"value":(_vm.form.course_tuition_fee.tuition_fees)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.course_tuition_fee, "tuition_fees", $event.target.value)}}})])])]),_c('div',{staticClass:"col-md-4 pl-0"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"session_start_date"}},[_c('b',[_vm._v("Session Start Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"session_start_date","config":_vm.configs.flatpickr_start,"placeholder":"Select start date"},model:{value:(_vm.form.course_tuition_fee.session_start_date),callback:function ($$v) {_vm.$set(_vm.form.course_tuition_fee, "session_start_date", $$v)},expression:"form.course_tuition_fee.session_start_date"}})],1)]),_c('div',{staticClass:"col-md-4 pl-0"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"session_end_date"}},[_c('b',[_vm._v("Session End Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"session_end_date","config":_vm.sessionEndDateConfig,"placeholder":"Select end date"},model:{value:(_vm.form.course_tuition_fee.session_end_date),callback:function ($$v) {_vm.$set(_vm.form.course_tuition_fee, "session_end_date", $$v)},expression:"form.course_tuition_fee.session_end_date"}})],1)])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-lg-12"},[(!_vm.form.course_tuition_fee.id)?_c('button',{staticClass:"btn btn-success btn-sm pull-right",on:{"click":function($event){$event.preventDefault();return _vm.insertTuitionFeeData()}}},[_vm._v("Save Tuition Fees")]):_vm._e(),(_vm.form.course_tuition_fee.id)?_c('button',{staticClass:"btn btn-success btn-sm pull-right",on:{"click":function($event){$event.preventDefault();return _vm.updateTuitionFeeData()}}},[_vm._v("Update Tuition Fees")]):_vm._e()])])]):_vm._e()])])])],1)}
+var staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"row"},[_c('div',{staticClass:"col"},[_c('h5',[_vm._v("Search Filter")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('thead',[_c('tr',[_c('th',{attrs:{"width":"2%"}},[_vm._v("SL")]),_c('th',{attrs:{"width":"13%"}},[_vm._v("School")]),_c('th',{attrs:{"width":"30%"}},[_vm._v("Course Name")]),_c('th',{attrs:{"width":"10%"}},[_vm._v("Course Code")]),_c('th',{attrs:{"width":"10%"}},[_vm._v("Course Type")]),_c('th',{staticClass:"text-right",attrs:{"width":"18%"}},[_vm._v("Tuition Fees")]),_c('th',{staticClass:"text-center",attrs:{"width":"15%"}},[_vm._v("Action")])])])}]
+
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=template&id=60339571&
+
+// EXTERNAL MODULE: ./node_modules/feather-icons/dist/feather.js
+var feather = __webpack_require__("77c6");
+var feather_default = /*#__PURE__*/__webpack_require__.n(feather);
+
+// EXTERNAL MODULE: ./node_modules/@riophae/vue-treeselect/dist/vue-treeselect.cjs.js
+var vue_treeselect_cjs = __webpack_require__("ca17");
+var vue_treeselect_cjs_default = /*#__PURE__*/__webpack_require__.n(vue_treeselect_cjs);
+
+// EXTERNAL MODULE: ./components/SidebarForm.vue + 4 modules
+var SidebarForm = __webpack_require__("0c2a");
+
+// EXTERNAL MODULE: ./node_modules/vue-feather-icons/dist/vue-feather-icons.es.js
+var vue_feather_icons_es = __webpack_require__("0a35");
+
+// EXTERNAL MODULE: ./node_modules/moment/moment.js
+var moment = __webpack_require__("c1df");
+var moment_default = /*#__PURE__*/__webpack_require__.n(moment);
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/pagination/pagination.js + 1 modules
+var pagination = __webpack_require__("26d2");
+
+// EXTERNAL MODULE: ./node_modules/sweetalert2/dist/sweetalert2.all.js
+var sweetalert2_all = __webpack_require__("3d20");
+var sweetalert2_all_default = /*#__PURE__*/__webpack_require__.n(sweetalert2_all);
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+
+
+// import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
+
+
+
+
+// import swal from 'bootstrap-sweetalert';
+
+
+/* harmony default export */ var CourseTuitionFeesvue_type_script_lang_js_ = ({
+    name: 'CourseTuitionFees',
+    metaInfo: {
+        titleTemplate: 'UCLan | Courses tuition fees'
+    },
+    components:{
+        Treeselect: vue_treeselect_cjs_default.a,
+        SidebarForm: SidebarForm["a" /* default */],
+        EditIcon: vue_feather_icons_es["e" /* EditIcon */],
+        Trash2Icon: vue_feather_icons_es["h" /* Trash2Icon */],
+        // XIcon,
+        BPagination: pagination["a" /* BPagination */]
+    },
+    data:()=>{
+        return {
+            saveData: true,
+            totalRowCount: 0,
+            flag:{
+                show_right_sidebar_form:false,
+                show_tuition_fees_form:false,
+                show_filter:false
+            },
+            form: {
+                course: {
+                    id: '',
+                    name: '',
+                    short_name: '',
+                    course_type_id: '103',
+                    faculty_id: null,
+                    course_tuition_fees: []
+                },
+                course_tuition_fee: {
+                    id: '',
+                    session_start_date: '',
+                    session_end_date: '',
+                    tuition_fees: '',
+                }
+            },
+            configs: {
+                flatpickr_start: {
+                    dateFormat: 'd M Y',
+                    minDate: 'today'
+                },
+                flatpickr_end: {
+                    dateFormat: 'd M Y',
+                    minDate: ''
+                }
+            },
+            search: {
+                faculty_id: null,
+                course_type_id: null,
+                name: '',
+                short_name: '',
+                tuition_fees: '',
+            },
+            listData: null,
+            facultyList:[],
+            courseAllDataList:[],
+            courseList:[],
+            list:{
+                course_types:[]
+            },
+            tuitionFeesTableShow: true
+        };
+    },
+    computed: {
+        sessionEndDateConfig: function () {
+            if (this.form.course_tuition_fee.session_start_date) {
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: this.form.course_tuition_fee.session_start_date
+                }
+            } else {
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: 'today'
+                }
+            }
+        },
+        defulatCourseType: function () {
+            const defaultCourse = this.list.course_types.find(item => item.label == 'Regular')
+            console.log('defaultCourse', defaultCourse)
+            if (defaultCourse) {
+                return {
+                    id: defaultCourse.id,
+                    label: defaultCourse.label
+                }
+            } else {
+                return []
+            }
+        }
+    },
+    created: async function(){
+        this.setup_urls();
+    },
+    watch: {
+        'form.course_tuition_fees.faculty_id': function(faculty_id) {
+            this.findCourseListByFacultyId(faculty_id)
+        },
+        'search.faculty_id': function(faculty_id) {
+            this.findCourseListByFacultyId(faculty_id)
+        }
+    },
+    methods:{
+        sessionEndDateConfiguration: function (index) {
+            if (this.form.course.course_tuition_fees[index].session_start_date) {
+                const minStartDate = moment_default()(this.form.course.course_tuition_fees[index].session_start_date).add(1, 'days').format("DD MMM YYYY")
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: minStartDate
+                }
+            } else {
+                return {
+                    dateFormat: 'd M Y',
+                    minDate: 'today'
+                }
+            }
+        },
+        getSessionStartDate: function (course_tuition_fees){
+            if (course_tuition_fees.length) {
+                const lastItem = course_tuition_fees[course_tuition_fees.length-1]
+                return this.dYear(lastItem.session_start_date)
+            } else {
+                return ''
+            }
+        },
+        getSessionEndDate: function (course_tuition_fees){
+            if (course_tuition_fees.length) {
+                const lastItem = course_tuition_fees[course_tuition_fees.length-1]
+                return this.dYear(lastItem.session_end_date)
+            } else {
+                return ''
+            }
+        },
+        getFirstItemTutionFees: function (course_tuition_fees){
+            if (course_tuition_fees.length) {
+                const lastItem = course_tuition_fees[0]
+                return this.float2(lastItem.tuition_fees)
+            } else {
+                return ''
+            }
+        },
+        getLastItemTutionFees: function (course_tuition_fees){
+            if (course_tuition_fees.length) {
+                const lastItem = course_tuition_fees[course_tuition_fees.length-1]
+                return this.float2(lastItem.tuition_fees)
+            } else {
+                return ''
+            }
+        },
+        initData: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            var url=ref.url('api/v1/uclan/ajax/uni_courses_init_data');
+
+            try{
+
+                var res = await jq.get(url);
+
+                // this.facultyList = res.data.faculties;
+                this.list.course_types = res.data.course_types;
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        toggle_filter : function(){
+            this.flag.show_filter=!this.flag.show_filter;
+        },
+        searchData: function() {
+            this.getListData()
+        },
+        ClearSearchData () {
+            this.search = {
+                faculty_id: null,
+                course_type_id: null,
+                name: '',
+                short_name: '',
+                tuition_fees: '',
+            }
+            this.getListData()
+        },
+        getListTotalLength: function (listData) {
+            if (listData && listData.length) {
+                return listData.length
+            } else {
+                return '0'
+            }
+        },
+        clearForm: function () {
+            this.form.course = {
+                    id: '',
+                    name: '',
+                    short_name: '',
+                    course_type_id: '103',
+                    faculty_id: null,
+                    course_tuition_fees: []
+                }
+        },
+        clearTuitionFeeForm: function () {
+            this.form.course_tuition_fee = {
+                id: '',
+                session_start_date: '',
+                session_end_date: '',
+                tuition_fees: '',
+            }
+        },
+        toggle_right_sidebar_form: function(){
+            this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
+            this.clearForm()
+            this.flag.show_tuition_fees_form = false
+            this.clearTuitionFeeForm()
+        },
+        open_tuition_fees_form: function(){
+            if (this.form.course.id) {
+                this.flag.show_tuition_fees_form = !this.flag.show_tuition_fees_form;
+            } else {
+                this.alert('Please add course first before adding tuition fees', 'error')
+            }
+        },
+        toggle_tuition_fees_form: function(){
+            this.flag.show_tuition_fees_form = !this.flag.show_tuition_fees_form;
+            this.clearTuitionFeeForm()
+        },
+        update_reset: function () {
+            this.clearForm()
+            this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
+        },
+        formClose: function() {
+            this.toggle_right_sidebar_form()
+        },
+        getListData: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.user-role-table');
+                const params = Object.assign({ page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_course_tuition_fees_list_v2'), params);
+                this.listData = res.data.list.data
+                this.totalRowCount = res.data.total_row_count
+                this.paginationData(res.data.list)
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.user-role-table', 'hide');
+            }
+        },
+        insertFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.add-edit-form');
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v2'), ref.form.course);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_data'), ref.form.course);
+                this.getListData()
+                ref.alert(res.msg);
+                // this.update_reset()
+                this.form.course = res.data.course
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.add-edit-form', 'hide');
+            }
+        },
+        updateFormData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.add-edit-form');
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v2'), ref.form.course);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_data'), ref.form.course);
+                this.getListData()
+                ref.alert(res.msg);
+                // this.update_reset()
+                this.form.course = res.data.course
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.add-edit-form', 'hide');
+            }
+        },
+        insertTuitionFeeData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.add-edit-form');
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v2'), ref.form.course);
+                const params = Object.assign({course_id: ref.form.course.id }, ref.form.course_tuition_fee)
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v3'), params);
+                this.getListData()
+                ref.alert(res.msg);
+                this.toggle_tuition_fees_form()
+                this.form.course = res.data.course
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.add-edit-form', 'hide');
+            }
+        },
+        updateTuitionFeeData: async function () {
+
+            var ref=this;
+            var jq=ref.jq();
+            try{
+                ref.wait_me('.add-edit-form');
+                // var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v2'), ref.form.course);
+                const params = Object.assign({course_id: ref.form.course.id }, ref.form.course_tuition_fee)
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v3'), params);
+                this.getListData()
+                ref.alert(res.msg);
+                this.toggle_tuition_fees_form()
+                this.form.course = res.data.course
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.add-edit-form', 'hide');
+            }
+        },
+        editTuitionFee: function (item) {
+            this.toggle_tuition_fees_form()
+
+            const editItem = {
+                id: item.id,
+                course_id: item.course_id,
+                session_start_date: moment_default()(item.session_start_date).format("DD MMM YYYY"),
+                session_end_date: moment_default()(item.session_end_date).format("DD MMM YYYY"),
+                tuition_fees: item.tuition_fees,
+            }
+
+            this.form.course_tuition_fee = JSON.parse(JSON.stringify(editItem))
+        },
+        editData: function (item) {
+            this.toggle_right_sidebar_form()
+            this.saveData = false
+            
+            const editItem = {
+                id: item.id,
+                name: item.name,
+                short_name: item.short_name,
+                course_type_id: item.course_type_id,
+                faculty_id: item.faculty_id,
+                course_tuition_fees: []
+            }
+
+            if (item.course_tuition_fees.length) {
+                item.course_tuition_fees.forEach(data => {
+
+                   editItem.course_tuition_fees.push({
+                        id: data.id,
+                        session_start_date: moment_default()(data.session_start_date).format("DD MMM YYYY"),
+                        session_end_date: moment_default()(data.session_end_date).format("DD MMM YYYY"),
+                        tuition_fees: data.tuition_fees,
+                    })
+                })
+            }
+            console.log('editItem', editItem)
+
+            this.form.course = JSON.parse(JSON.stringify(editItem))
+        },
+        deleteData: async function (item, index) {
+
+            const swalWithBootstrapButtons = sweetalert2_all_default.a.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Delete!',
+                html: "Are you sure to delete?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteDataConfirm(item, index)
+                }
+            })
+        },
+        deleteDataConfirm: async function(item, index){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            var form_data={
+                id: item.id
+            }
+
+            try{
+
+                var res = await jq.post(
+                    ref.url('api/v1/uclan/ajax/delete_course_tuition_fee_data'), form_data
+                );
+
+                this.listData.splice(index, 1);
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        deleteTuitionFeeData: async function (item, index) {
+
+            const swalWithBootstrapButtons = sweetalert2_all_default.a.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Delete!',
+                html: "Are you sure to delete?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteTuitionFeeDataConfirm(item, index)
+                }
+            })
+        },
+        deleteTuitionFeeDataConfirm: async function(item, index){
+
+            var ref=this;
+            var jq=ref.jq();
+
+            var form_data={
+                id: item.id
+            }
+
+            try{
+
+                var res = await jq.post(
+                    ref.url('api/v1/uclan/ajax/delete_tuition_fee_data'), form_data
+                );
+
+                this.form.course.course_tuition_fees.splice(index, 1);
+                this.getListData()
+                ref.alert(res.msg);
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error');
+            }
+
+        },
+        getCourseList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.user-role-table');
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_dropdown_course_list'));
+                this.courseAllDataList = res.data.list
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.user-role-table', 'hide');
+            }
+        },
+        getFacultyList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_uni_active_faculty_list'));
+                this.facultyList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name,
+                        faculty_id: item.faculty_id,
+                    }
+                });
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        findCourseListByFacultyId: function(facultyId) {
+            const courseObjList = this.courseAllDataList.filter(item => item.faculty_id == facultyId)
+            if (courseObjList) {
+                this.courseList = courseObjList.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.name,
+                    }
+                })
+            }
+        },
+        set_intake_end_date: function (ev) {
+            this.configs.flatpickr_end.minDate = ev
+        },
+        add_new_course_tuition_fees: function () {
+            const course_tuition_fees = {
+                            id: '',
+                            faculty_id: null,
+                            course_id: null,
+                            session_start_date: '',
+                            session_end_date: '',
+                            tuition_fees: '',
+                        }
+            this.form.course.course_tuition_fees.push(course_tuition_fees)
+        },
+        remove_course_tuition_fees: function () {
+            if (this.form.course.course_tuition_fees.length > 1) {
+                this.form.course.course_tuition_fees.splice(-1)
+            }
+        },
+    },
+    mounted: function(){
+        feather_default.a.replace();
+        this.initData();
+        this.getCourseList();
+        this.getFacultyList();
+        this.getListData();
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Settings_CourseTuitionFeesvue_type_script_lang_js_ = (CourseTuitionFeesvue_type_script_lang_js_); 
+// EXTERNAL MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=style&index=0&lang=css&
+var CourseTuitionFeesvue_type_style_index_0_lang_css_ = __webpack_require__("aee7");
+
+// EXTERNAL MODULE: ./node_modules/vue-loader/lib/runtime/componentNormalizer.js
+var componentNormalizer = __webpack_require__("2877");
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(componentNormalizer["a" /* default */])(
+  Settings_CourseTuitionFeesvue_type_script_lang_js_,
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var CourseTuitionFees = __webpack_exports__["a"] = (component.exports);
+
+/***/ }),
+
 /***/ "2f62":
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -49191,17 +50291,6 @@ function trimmedEndIndex(string) {
 }
 
 module.exports = trimmedEndIndex;
-
-
-/***/ }),
-
-/***/ "4ef4":
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SchoolAndCourses_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("17a8");
-/* harmony import */ var _node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SchoolAndCourses_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_node_modules_css_loader_dist_cjs_js_ref_6_oneOf_1_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_2_node_modules_cache_loader_dist_cjs_js_ref_0_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SchoolAndCourses_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* unused harmony reexport * */
 
 
 /***/ }),
@@ -65845,6 +66934,30 @@ module.exports = apply;
 
 /***/ }),
 
+/***/ "8690":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "b", function() { return stripTags; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return htmlOrText; });
+/* harmony import */ var _constants_regex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("992e");
+ // Removes anything that looks like an HTML tag from the supplied string
+
+var stripTags = function stripTags() {
+  var text = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+  return String(text).replace(_constants_regex__WEBPACK_IMPORTED_MODULE_0__[/* RX_HTML_TAGS */ "f"], '');
+}; // Generate a `domProps` object for either `innerHTML`, `textContent` or an empty object
+
+var htmlOrText = function htmlOrText(innerHTML, textContent) {
+  return innerHTML ? {
+    innerHTML: innerHTML
+  } : textContent ? {
+    textContent: textContent
+  } : {};
+};
+
+/***/ }),
+
 /***/ "86af":
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -80926,6 +82039,107 @@ module.exports = Symbol;
 
 /***/ }),
 
+/***/ "9eaa":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* unused harmony export props */
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return BDropdownItem; });
+/* harmony import */ var _vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("2b0e");
+/* harmony import */ var _constants_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("c637");
+/* harmony import */ var _constants_events__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("0056");
+/* harmony import */ var _constants_props__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("a723");
+/* harmony import */ var _utils_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("906c");
+/* harmony import */ var _utils_object__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("d82f");
+/* harmony import */ var _utils_props__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("cf75");
+/* harmony import */ var _mixins_attrs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("493b");
+/* harmony import */ var _mixins_normalize_slot__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("8c18");
+/* harmony import */ var _link_link__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("aa59");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+
+
+
+
+
+ // --- Props ---
+
+var linkProps = Object(_utils_object__WEBPACK_IMPORTED_MODULE_5__[/* omit */ "i"])(_link_link__WEBPACK_IMPORTED_MODULE_9__[/* props */ "b"], ['event', 'routerTag']);
+var props = Object(_utils_props__WEBPACK_IMPORTED_MODULE_6__[/* makePropsConfigurable */ "c"])(Object(_utils_object__WEBPACK_IMPORTED_MODULE_5__[/* sortKeys */ "l"])(_objectSpread(_objectSpread({}, linkProps), {}, {
+  linkClass: Object(_utils_props__WEBPACK_IMPORTED_MODULE_6__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_3__[/* PROP_TYPE_ARRAY_OBJECT_STRING */ "d"]),
+  variant: Object(_utils_props__WEBPACK_IMPORTED_MODULE_6__[/* makeProp */ "b"])(_constants_props__WEBPACK_IMPORTED_MODULE_3__[/* PROP_TYPE_STRING */ "n"])
+})), _constants_components__WEBPACK_IMPORTED_MODULE_1__[/* NAME_DROPDOWN_ITEM */ "e"]); // --- Main component ---
+// @vue/component
+
+var BDropdownItem = /*#__PURE__*/_vue__WEBPACK_IMPORTED_MODULE_0__["default"].extend({
+  name: _constants_components__WEBPACK_IMPORTED_MODULE_1__[/* NAME_DROPDOWN_ITEM */ "e"],
+  mixins: [_mixins_attrs__WEBPACK_IMPORTED_MODULE_7__[/* attrsMixin */ "a"], _mixins_normalize_slot__WEBPACK_IMPORTED_MODULE_8__[/* normalizeSlotMixin */ "a"]],
+  inject: {
+    bvDropdown: {
+      default: null
+    }
+  },
+  inheritAttrs: false,
+  props: props,
+  computed: {
+    computedAttrs: function computedAttrs() {
+      return _objectSpread(_objectSpread({}, this.bvAttrs), {}, {
+        role: 'menuitem'
+      });
+    }
+  },
+  methods: {
+    closeDropdown: function closeDropdown() {
+      var _this = this;
+
+      // Close on next animation frame to allow <b-link> time to process
+      Object(_utils_dom__WEBPACK_IMPORTED_MODULE_4__[/* requestAF */ "v"])(function () {
+        if (_this.bvDropdown) {
+          _this.bvDropdown.hide(true);
+        }
+      });
+    },
+    onClick: function onClick(event) {
+      this.$emit(_constants_events__WEBPACK_IMPORTED_MODULE_2__[/* EVENT_NAME_CLICK */ "e"], event);
+      this.closeDropdown();
+    }
+  },
+  render: function render(h) {
+    var linkClass = this.linkClass,
+        variant = this.variant,
+        active = this.active,
+        disabled = this.disabled,
+        onClick = this.onClick,
+        bvAttrs = this.bvAttrs;
+    return h('li', {
+      class: bvAttrs.class,
+      style: bvAttrs.style,
+      attrs: {
+        role: 'presentation'
+      }
+    }, [h(_link_link__WEBPACK_IMPORTED_MODULE_9__[/* BLink */ "a"], {
+      staticClass: 'dropdown-item',
+      class: [linkClass, _defineProperty({}, "text-".concat(variant), variant && !(active || disabled))],
+      props: Object(_utils_props__WEBPACK_IMPORTED_MODULE_6__[/* pluckProps */ "d"])(linkProps, this.$props),
+      attrs: this.computedAttrs,
+      on: {
+        click: onClick
+      },
+      ref: 'item'
+    }, this.normalizeSlot())]);
+  }
+});
+
+/***/ }),
+
 /***/ "9f26":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -81365,12 +82579,12 @@ module.exports = baseSetToString;
 
 "use strict";
 
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=63ef8ea2&
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=3b22e3be&
 var render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"main-header"},[_c('nav',{staticClass:"header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center",attrs:{"data-nav":"brand-center"}},[_c('div',{staticClass:"navbar-container d-flex content"},[_c('div',{staticClass:"d-flex align-items-center"},[_c('ul',{staticClass:"nav navbar-nav d-xl-none mr-50"},[_c('li',{staticClass:"nav-item"},[_c('i',{staticClass:"fa fa-bars font-size-20 hand text-uclan",on:{"click":function($event){return _vm.toggle_modal_form()}}})])]),_c('ul',{staticClass:"nav navbar-nav mr-auto"},[_c('li',{staticClass:"nav-item"},[_c('a',{staticClass:"navbar-brand",attrs:{"href":"#"}},[_c('img',{attrs:{"src":_vm.cn(_vm.store_uni, 'logo_url', '-'),"height":"50"},on:{"error":_vm.img_on_error}})])])])]),_c('ul',{staticClass:"nav navbar-nav align-items-center ml-auto"},[_c('li',{directives:[{name:"click-outside",rawName:"v-click-outside",value:(_vm.close_bell_notifications),expression:"close_bell_notifications"}],staticClass:"nav-item dropdown dropdown-notification mr-25",class:_vm.flag.show_bell_notifications?'show':''},[_c('a',{staticClass:"nav-link",attrs:{"href":"javascript:void(0);","data-toggle":"dropdown"},on:{"click":function($event){return _vm.toggle_bell_notifications()}}},[_c('i',{staticClass:"ficon",attrs:{"data-feather":"bell"}}),(_vm.list.bell_notifications.length)?_c('span',{staticClass:"badge badge-pill badge-danger badge-up",domProps:{"innerHTML":_vm._s(_vm.list.bell_notifications.length)}}):_vm._e()]),_c('ul',{staticClass:"dropdown-menu dropdown-menu-media dropdown-menu-right bell-n-dropdown-ul",class:_vm.flag.show_bell_notifications?'show':''},[_c('li',{staticClass:"dropdown-menu-header"},[_c('div',{staticClass:"dropdown-header d-flex"},[_c('h4',{staticClass:"notification-title mb-0 mr-auto"},[_vm._v("Notifications")]),(_vm.list.bell_notifications.length)?_c('div',{staticClass:"badge badge-pill badge-light-primary"},[_c('span',{domProps:{"innerHTML":_vm._s(_vm.list.bell_notifications.length)}}),_vm._v(" New ")]):_vm._e()])]),(_vm.list.bell_notifications.length)?_c('li',{staticClass:"scrollable-container media-list"},_vm._l((_vm.list.bell_notifications),function(row,index){return _c('a',{key:index,staticClass:"d-flex"},[_c('div',{staticClass:"media d-flex align-items-start"},[_c('div',{staticClass:"media-left"},[_c('div',{staticClass:"avatar bg-light-primary"},[_c('div',{staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(row.creator))}})])]),_c('div',{staticClass:"media-body"},[_c('p',{staticClass:"media-heading"},[(row.url)?_c('span',{staticClass:"font-weight-bolder text-uclan",domProps:{"innerHTML":_vm._s(row.subject+': ')},on:{"click":function($event){return _vm.goto_url(row)}}}):_c('span',{staticClass:"font-weight-bolder",domProps:{"innerHTML":_vm._s(row.subject+': ')}}),_c('span',{domProps:{"innerHTML":_vm._s(row.msg)}})]),_c('small',{staticClass:"notification-text"},[_c('i',{staticClass:"fa fa-user-o mr-25",attrs:{"aria-hidden":"true"}}),_c('span',{domProps:{"innerHTML":_vm._s(row.creator)}}),_c('i',{staticClass:"fa fa-clock-o mx-25",attrs:{"aria-hidden":"true"}}),_c('span',{domProps:{"innerHTML":_vm._s(_vm.dNow(row.created_at))}})])]),_c('div',{staticClass:"my-auto"},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Close'),expression:"'Close'"}],staticClass:"fa fa-times-circle text-secondary font-size-18",attrs:{"aria-hidden":"true"},on:{"click":function($event){return _vm.bell_notification_mark_as_read(row.id, index)}}})])])])}),0):_vm._e(),_c('li',{directives:[{name:"show",rawName:"v-show",value:(!_vm.list.bell_notifications.length),expression:"!list.bell_notifications.length"}],staticClass:"dropdown-menu-footer text-center"},[_vm._m(0)])])]),_c('li',{staticClass:"nav-item dropdown dropdown-user",class:_vm.flag.acc_dropdown?'show':''},[_c('a',{directives:[{name:"click-outside",rawName:"v-click-outside",value:(_vm.close_acc_dropdown),expression:"close_acc_dropdown"}],staticClass:"nav-link dropdown-toggle dropdown-user-link",attrs:{"id":"dropdown-user","href":"javascript:void(0);","data-toggle":"dropdown","aria-haspopup":"true","aria-expanded":"true"},on:{"click":function($event){return _vm.acc_dropdown()}}},[_c('div',{staticClass:"user-nav d-sm-flex d-none"},[_c('span',{staticClass:"user-name font-weight-bolder",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.store_auth_user, 'name', 'User'))}}),_c('span',{staticClass:"user-status"},[_vm._v("Admin")])]),_c('span',{staticClass:"avatar"},[_c('img',{staticClass:"round",attrs:{"src":_vm.url('static/vuexy/images/no_avatar.png'),"alt":"avatar","height":"40","width":"40"}}),_c('span',{staticClass:"avatar-status-online"})])]),_c('div',{staticClass:"dropdown-menu dropdown-menu-right",class:_vm.flag.acc_dropdown?'show':'',attrs:{"aria-labelledby":"dropdown-user"}},[_c('router-link',{staticClass:"dropdown-item",attrs:{"to":"/user/change-password"}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"key"}}),_vm._v(" Change Password ")]),_c('router-link',{staticClass:"dropdown-item",attrs:{"to":"/logout"}},[_c('i',{staticClass:"mr-50",attrs:{"data-feather":"power"}}),_vm._v(" Logout ")])],1)])])])]),_vm._m(1),_c('div',{staticClass:"horizontal-menu-wrapper"},[_c('div',{staticClass:"header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border",attrs:{"role":"navigation"}},[_vm._m(2),_c('div',{staticClass:"shadow-bottom"}),_c('div',{staticClass:"navbar-container main-menu-content",attrs:{"data-menu":"menu-container"}},[_c('ul',{staticClass:"nav navbar-nav navbar-right",attrs:{"id":"main-menu-navigation","data-menu":"menu-navigation"}},[_vm._l((_vm.list.nav_menu),function(row){return [(_vm.permission_check(row.permission))?_c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),attrs:{"data-menu":"dropdown"},on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"to":row.url}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",class:row.children?'dropdown-toggle':'',attrs:{"href":"javascript:void(0)"}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu",class:row.class ? 'settings-dropdown' : ''},[_vm._l((row.children),function(inner_row){return [( _vm.permission_check(inner_row.permission))?_c('li',{key:inner_row.id},[_c('div',[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[(!inner_row.icon_type)?_c('i',{attrs:{"data-feather":inner_row.icon}}):_vm._e(),(inner_row.icon_type=='fontawesome')?_c('i',{class:inner_row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)]):_vm._e()]})],2):_vm._e()],1):_vm._e()]})],2)])])]),_c('div',{staticClass:"app-content content "},[_c('div',{staticClass:"content-overlay"}),_c('div',{staticClass:"header-navbar-shadow"}),_c('div',{staticClass:"content-wrapper"},[_c('div',{staticClass:"content-body",staticStyle:{"min-height":"70vh"}},[_vm._t("default")],2)])]),_c('div',{staticClass:"sidenav-overlay"}),_c('div',{staticClass:"drag-target"}),_c('footer',{staticClass:"footer footer-static footer-light"},[_c('p',{staticClass:"clearfix mb-0"},[_c('span',{staticClass:"float-md-left d-block d-md-inline-block mt-25"},[_vm._v("COPYRIGHT © University of Central Lancashire "+_vm._s(_vm.dYear(new Date())))])])]),_vm._m(3),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-left',{attrs:{"show_sidebar":_vm.flag.show_modal_form,"title":"Mobile Menu"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('h4',[_c('span',{staticClass:"align-middle"},[_vm._v("Menu")])]),_c('ul',{staticClass:"nav navbar-nav mobile_menu"},[_vm._l((_vm.list.nav_menu),function(row){return [(_vm.permission_check(row.permission))?_c('li',{key:row.id,staticClass:"dropdown nav-item",class:_vm.active_nav(row),on:{"mouseover":function($event){return _vm.open_nav_submenu(row)},"mouseleave":function($event){return _vm.close_nav_submenu(row)}}},[(row.url)?_c('router-link',{staticClass:"nav-link d-flex align-items-center",attrs:{"to":row.url}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]):_c('a',{staticClass:"nav-link d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[(!row.icon_type)?_c('i',{attrs:{"data-feather":row.icon}}):_vm._e(),(row.icon_type=='fontawesome')?_c('i',{class:row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(row.label)}})]),(row.children)?_c('ul',{staticClass:"dropdown-menu"},[_vm._l((row.children),function(inner_row){return [( _vm.permission_check(inner_row.permission))?_c('li',{key:inner_row.id},[_c('div',[(inner_row.url)?_c('router-link',{staticClass:"dropdown-item d-flex align-items-center",class:_vm.active_nav(inner_row),attrs:{"to":inner_row.url}},[(!inner_row.icon_type)?_c('i',{attrs:{"data-feather":inner_row.icon}}):_vm._e(),(inner_row.icon_type=='fontawesome')?_c('i',{class:inner_row.icon}):_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})]):_c('a',{staticClass:"dropdown-item d-flex align-items-center",attrs:{"href":"javascript:void(0)"}},[_c('i',{attrs:{"data-feather":inner_row.icon}}),_c('span',{domProps:{"innerHTML":_vm._s(inner_row.label)}})])],1)]):_vm._e()]})],2):_vm._e()],1):_vm._e()]})],2)])],1)])])}
 var staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('strong',[_c('i',{staticClass:"fa fa-exclamation-triangle text-warning",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no notification. ")])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('ul',{staticClass:"main-search-list-defaultlist-other-list d-none"},[_c('li',{staticClass:"auto-suggestion justify-content-between"},[_c('a',{staticClass:"d-flex align-items-center justify-content-between w-100 py-50"},[_c('div',{staticClass:"d-flex justify-content-start"},[_c('span',{staticClass:"mr-75",attrs:{"data-feather":"alert-circle"}}),_c('span',[_vm._v("No results found.")])])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"navbar-header"},[_c('ul',{staticClass:"nav navbar-nav flex-row"},[_c('li',{staticClass:"nav-item mr-auto"}),_c('li',{staticClass:"nav-item nav-toggle"},[_c('a',{staticClass:"nav-link modern-nav-toggle pr-0",attrs:{"data-toggle":"collapse"}},[_c('i',{staticClass:"d-block d-xl-none text-primary toggle-icon font-medium-4",attrs:{"data-feather":"x"}})])])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('button',{staticClass:"btn btn-primary btn-icon scroll-top",attrs:{"type":"button"}},[_c('i',{attrs:{"data-feather":"arrow-up"}})])}]
 
 
-// CONCATENATED MODULE: ./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=63ef8ea2&
+// CONCATENATED MODULE: ./components/SamsPayUclan/MainLayout.vue?vue&type=template&id=3b22e3be&
 
 // EXTERNAL MODULE: ./node_modules/feather-icons/dist/feather.js
 var feather = __webpack_require__("77c6");
@@ -81951,6 +83165,13 @@ var component = Object(componentNormalizer["a" /* default */])(
                                 icon:'file-text',
                                 permission: 'invoices',
                             },
+                            {
+                                id:'advanced_student_search',
+                                label:'Advanced Search',
+                                url:'/gateway/advanced-student-search',
+                                icon:'file-text',
+                                permission: 'advanced_student_search',
+                            },
                         ]
                     },{
                         id:'invoices',
@@ -82433,6 +83654,141 @@ var MainLayout_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var MainLayout = __webpack_exports__["a"] = (MainLayout_component.exports);
+
+/***/ }),
+
+/***/ "a493":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=template&id=a99b8d22&
+var render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',[_c('sidebar-form',{attrs:{"id":"activity_log","show_sidebar":_vm.flag.activity_log},on:{"toggle-sidebar":function($event){return _vm.show_modal()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Activity Log")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[(_vm.log_data != null)?_c('div',{staticClass:"col-md-12"},[(_vm.log_data.length)?_c('ul',{staticClass:"timeline agent_agreement_history mt-2"},_vm._l((_vm.log_data),function(aslLog,aslLogIndex){return _c('li',{key:aslLogIndex,staticClass:"timeline-item"},[_c('span',{staticClass:"timeline-point timeline-point-indicator"}),_c('div',{staticClass:"timeline-event"},[_c('div',{staticClass:"d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1"},[_c('h6',{domProps:{"innerHTML":_vm._s(aslLog.action)}}),_c('span',{staticClass:"timeline-event-time",domProps:{"innerHTML":_vm._s(_vm.dNow(aslLog.created_at))}})]),_c('p',[_c('span',{domProps:{"innerHTML":_vm._s(aslLog.subject)}}),_vm._v(" by "),(aslLog.user)?_c('b',{domProps:{"innerHTML":_vm._s(aslLog.user.name)}}):_vm._e()])])])}),0):_c('h5',{staticClass:"text-center"},[_vm._v("Loading ....")])]):_c('div',{staticClass:"col-md-12"},[_c('h5',{staticClass:"text-center text-warning"},[_c('i',{staticClass:"fa fa-exclamation-triangle",attrs:{"aria-hidden":"true"}}),_vm._v(" Found No Activity Log")])])])])])],1)}
+var staticRenderFns = []
+
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=template&id=a99b8d22&
+
+// EXTERNAL MODULE: ./node_modules/feather-icons/dist/feather.js
+var feather = __webpack_require__("77c6");
+var feather_default = /*#__PURE__*/__webpack_require__.n(feather);
+
+// EXTERNAL MODULE: ./components/SidebarForm.vue + 4 modules
+var SidebarForm = __webpack_require__("0c2a");
+
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+
+
+
+/* harmony default export */ var ActivityLogvue_type_script_lang_js_ = ({
+    name: 'ActivityLog',
+    props: ['log_data'],
+    components:{
+        SidebarForm: SidebarForm["a" /* default */],
+    },
+    data:()=>{
+        return {
+            flag: {
+                activity_log: false,
+            }
+        };
+    },
+    methods:{
+        show_modal: function(){
+            this.flag.activity_log = !this.flag.activity_log;
+        },
+        // showAgentStudentListActiviyLog: async function () {
+            
+        //     this.toggle_modal_agent_student_list_activity_log()
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     try {
+        //         var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
+        //         this.agentStudentListActivitylog = res.data.data
+
+        //     } catch (err) {
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }
+
+        // },
+    },
+    computed: {
+    },
+    created: function(){
+        this.setup_urls();
+    },
+    mounted: async function(){
+        feather_default.a.replace();
+    }
+});
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=script&lang=js&
+ /* harmony default export */ var Partials_ActivityLogvue_type_script_lang_js_ = (ActivityLogvue_type_script_lang_js_); 
+// EXTERNAL MODULE: ./node_modules/vue-loader/lib/runtime/componentNormalizer.js
+var componentNormalizer = __webpack_require__("2877");
+
+// CONCATENATED MODULE: ./components/SamsPayUclan/Partials/ActivityLog.vue
+
+
+
+
+
+/* normalize component */
+
+var component = Object(componentNormalizer["a" /* default */])(
+  Partials_ActivityLogvue_type_script_lang_js_,
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* harmony default export */ var ActivityLog = __webpack_exports__["a"] = (component.exports);
 
 /***/ }),
 
@@ -99654,6 +101010,854 @@ module.exports = isArrayLikeObject;
 
 /***/ }),
 
+/***/ "dd9a":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, "a", function() { return /* binding */ BDropdown; });
+
+// UNUSED EXPORTS: props
+
+// EXTERNAL MODULE: ./node_modules/vue/dist/vue.runtime.esm.js
+var vue_runtime_esm = __webpack_require__("2b0e");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/components.js
+var components = __webpack_require__("c637");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/props.js
+var props = __webpack_require__("a723");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/slots.js
+var slots = __webpack_require__("9b76");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/array.js
+var array = __webpack_require__("2326");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/html.js
+var html = __webpack_require__("8690");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/props.js
+var utils_props = __webpack_require__("cf75");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/string.js
+var string = __webpack_require__("fa73");
+
+// EXTERNAL MODULE: ./node_modules/popper.js/dist/esm/popper.js
+var popper = __webpack_require__("f0bd");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/events.js
+var events = __webpack_require__("0056");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/key-codes.js
+var key_codes = __webpack_require__("9bfa");
+
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/popper.js
+var PLACEMENT_TOP_START = 'top-start';
+var PLACEMENT_TOP_END = 'top-end';
+var PLACEMENT_BOTTOM_START = 'bottom-start';
+var PLACEMENT_BOTTOM_END = 'bottom-end';
+var PLACEMENT_RIGHT_START = 'right-start';
+var PLACEMENT_RIGHT_END = 'right-end';
+var PLACEMENT_LEFT_START = 'left-start';
+var PLACEMENT_LEFT_END = 'left-end';
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/safe-types.js
+var safe_types = __webpack_require__("ca88");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/bv-event.class.js
+var bv_event_class = __webpack_require__("6d40");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/dom.js
+var dom = __webpack_require__("906c");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/events.js
+var utils_events = __webpack_require__("6b77");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/inspect.js
+var inspect = __webpack_require__("7b1e");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/object.js
+var object = __webpack_require__("d82f");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/warn.js
+var warn = __webpack_require__("686b");
+
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/click-out.js
+
+
+
+ // @vue/component
+
+var clickOutMixin = vue_runtime_esm["default"].extend({
+  data: function data() {
+    return {
+      listenForClickOut: false
+    };
+  },
+  watch: {
+    listenForClickOut: function listenForClickOut(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        Object(utils_events["a" /* eventOff */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+
+        if (newValue) {
+          Object(utils_events["b" /* eventOn */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+        }
+      }
+    }
+  },
+  beforeCreate: function beforeCreate() {
+    // Declare non-reactive properties
+    this.clickOutElement = null;
+    this.clickOutEventName = null;
+  },
+  mounted: function mounted() {
+    if (!this.clickOutElement) {
+      this.clickOutElement = document;
+    }
+
+    if (!this.clickOutEventName) {
+      this.clickOutEventName = 'click';
+    }
+
+    if (this.listenForClickOut) {
+      Object(utils_events["b" /* eventOn */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+    }
+  },
+  beforeDestroy: function beforeDestroy() {
+    Object(utils_events["a" /* eventOff */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+  },
+  methods: {
+    isClickOut: function isClickOut(event) {
+      return !Object(dom["f" /* contains */])(this.$el, event.target);
+    },
+    _clickOutHandler: function _clickOutHandler(event) {
+      if (this.clickOutHandler && this.isClickOut(event)) {
+        this.clickOutHandler(event);
+      }
+    }
+  }
+});
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/focus-in.js
+
+
+ // @vue/component
+
+var focusInMixin = vue_runtime_esm["default"].extend({
+  data: function data() {
+    return {
+      listenForFocusIn: false
+    };
+  },
+  watch: {
+    listenForFocusIn: function listenForFocusIn(newValue, oldValue) {
+      if (newValue !== oldValue) {
+        Object(utils_events["a" /* eventOff */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+
+        if (newValue) {
+          Object(utils_events["b" /* eventOn */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+        }
+      }
+    }
+  },
+  beforeCreate: function beforeCreate() {
+    // Declare non-reactive properties
+    this.focusInElement = null;
+  },
+  mounted: function mounted() {
+    if (!this.focusInElement) {
+      this.focusInElement = document;
+    }
+
+    if (this.listenForFocusIn) {
+      Object(utils_events["b" /* eventOn */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+    }
+  },
+  beforeDestroy: function beforeDestroy() {
+    Object(utils_events["a" /* eventOff */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
+  },
+  methods: {
+    _focusInHandler: function _focusInHandler(event) {
+      if (this.focusInHandler) {
+        this.focusInHandler(event);
+      }
+    }
+  }
+});
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/mixins/id.js
+var id = __webpack_require__("90ef");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/mixins/listen-on-root.js
+var listen_on_root = __webpack_require__("602d");
+
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/dropdown.js
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ // --- Constants ---
+
+var ROOT_EVENT_NAME_SHOWN = Object(utils_events["d" /* getRootEventName */])(components["d" /* NAME_DROPDOWN */], events["q" /* EVENT_NAME_SHOWN */]);
+var ROOT_EVENT_NAME_HIDDEN = Object(utils_events["d" /* getRootEventName */])(components["d" /* NAME_DROPDOWN */], events["h" /* EVENT_NAME_HIDDEN */]); // CSS selectors
+
+var SELECTOR_FORM_CHILD = '.dropdown form';
+var SELECTOR_ITEM = ['.dropdown-item', '.b-dropdown-form'].map(function (selector) {
+  return "".concat(selector, ":not(.disabled):not([disabled])");
+}).join(', '); // --- Helper methods ---
+// Return an array of visible items
+
+var dropdown_filterVisibles = function filterVisibles(els) {
+  return (els || []).filter(dom["q" /* isVisible */]);
+}; // --- Props ---
+
+
+var dropdown_props = Object(utils_props["c" /* makePropsConfigurable */])(Object(object["l" /* sortKeys */])(_objectSpread(_objectSpread({}, id["b" /* props */]), {}, {
+  // String: `scrollParent`, `window` or `viewport`
+  // HTMLElement: HTML Element reference
+  boundary: Object(utils_props["b" /* makeProp */])([safe_types["c" /* HTMLElement */], props["n" /* PROP_TYPE_STRING */]], 'scrollParent'),
+  disabled: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  // Place left if possible
+  dropleft: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  // Place right if possible
+  dropright: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  // Place on top if possible
+  dropup: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  // Disable auto-flipping of menu from bottom <=> top
+  noFlip: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  // Number of pixels or a CSS unit value to offset menu
+  // (i.e. `1px`, `1rem`, etc.)
+  offset: Object(utils_props["b" /* makeProp */])(props["k" /* PROP_TYPE_NUMBER_STRING */], 0),
+  popperOpts: Object(utils_props["b" /* makeProp */])(props["l" /* PROP_TYPE_OBJECT */], {}),
+  // Right align menu (default is left align)
+  right: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false)
+})), components["d" /* NAME_DROPDOWN */]); // --- Mixin ---
+// @vue/component
+
+var dropdownMixin = vue_runtime_esm["default"].extend({
+  mixins: [id["a" /* idMixin */], listen_on_root["a" /* listenOnRootMixin */], clickOutMixin, focusInMixin],
+  provide: function provide() {
+    return {
+      bvDropdown: this
+    };
+  },
+  inject: {
+    bvNavbar: {
+      default: null
+    }
+  },
+  props: dropdown_props,
+  data: function data() {
+    return {
+      visible: false,
+      visibleChangePrevented: false
+    };
+  },
+  computed: {
+    inNavbar: function inNavbar() {
+      return !Object(inspect["f" /* isNull */])(this.bvNavbar);
+    },
+    toggler: function toggler() {
+      var toggle = this.$refs.toggle;
+      return toggle ? toggle.$el || toggle : null;
+    },
+    directionClass: function directionClass() {
+      if (this.dropup) {
+        return 'dropup';
+      } else if (this.dropright) {
+        return 'dropright';
+      } else if (this.dropleft) {
+        return 'dropleft';
+      }
+
+      return '';
+    },
+    boundaryClass: function boundaryClass() {
+      // Position `static` is needed to allow menu to "breakout" of the `scrollParent`
+      // boundaries when boundary is anything other than `scrollParent`
+      // See: https://github.com/twbs/bootstrap/issues/24251#issuecomment-341413786
+      return this.boundary !== 'scrollParent' && !this.inNavbar ? 'position-static' : '';
+    }
+  },
+  watch: {
+    visible: function visible(newValue, oldValue) {
+      if (this.visibleChangePrevented) {
+        this.visibleChangePrevented = false;
+        return;
+      }
+
+      if (newValue !== oldValue) {
+        var eventName = newValue ? events["p" /* EVENT_NAME_SHOW */] : events["i" /* EVENT_NAME_HIDE */];
+        var bvEvent = new bv_event_class["a" /* BvEvent */](eventName, {
+          cancelable: true,
+          vueTarget: this,
+          target: this.$refs.menu,
+          relatedTarget: null,
+          componentId: this.safeId ? this.safeId() : this.id || null
+        });
+        this.emitEvent(bvEvent);
+
+        if (bvEvent.defaultPrevented) {
+          // Reset value and exit if canceled
+          this.visibleChangePrevented = true;
+          this.visible = oldValue; // Just in case a child element triggered `this.hide(true)`
+
+          this.$off(events["h" /* EVENT_NAME_HIDDEN */], this.focusToggler);
+          return;
+        }
+
+        if (newValue) {
+          this.showMenu();
+        } else {
+          this.hideMenu();
+        }
+      }
+    },
+    disabled: function disabled(newValue, oldValue) {
+      if (newValue !== oldValue && newValue && this.visible) {
+        // Hide dropdown if disabled changes to true
+        this.visible = false;
+      }
+    }
+  },
+  created: function created() {
+    // Create private non-reactive props
+    this.$_popper = null;
+    this.$_hideTimeout = null;
+  },
+
+  /* istanbul ignore next */
+  deactivated: function deactivated() {
+    // In case we are inside a `<keep-alive>`
+    this.visible = false;
+    this.whileOpenListen(false);
+    this.destroyPopper();
+  },
+  beforeDestroy: function beforeDestroy() {
+    this.visible = false;
+    this.whileOpenListen(false);
+    this.destroyPopper();
+    this.clearHideTimeout();
+  },
+  methods: {
+    // Event emitter
+    emitEvent: function emitEvent(bvEvent) {
+      var type = bvEvent.type;
+      this.emitOnRoot(Object(utils_events["d" /* getRootEventName */])(components["d" /* NAME_DROPDOWN */], type), bvEvent);
+      this.$emit(type, bvEvent);
+    },
+    showMenu: function showMenu() {
+      var _this = this;
+
+      if (this.disabled) {
+        /* istanbul ignore next */
+        return;
+      } // Only instantiate Popper.js when dropdown is not in `<b-navbar>`
+
+
+      if (!this.inNavbar) {
+        if (typeof popper["a" /* default */] === 'undefined') {
+          /* istanbul ignore next */
+          Object(warn["a" /* warn */])('Popper.js not found. Falling back to CSS positioning', components["d" /* NAME_DROPDOWN */]);
+        } else {
+          // For dropup with alignment we use the parent element as popper container
+          var el = this.dropup && this.right || this.split ? this.$el : this.$refs.toggle; // Make sure we have a reference to an element, not a component!
+
+          el = el.$el || el; // Instantiate Popper.js
+
+          this.createPopper(el);
+        }
+      } // Ensure other menus are closed
+
+
+      this.emitOnRoot(ROOT_EVENT_NAME_SHOWN, this); // Enable listeners
+
+      this.whileOpenListen(true); // Wrap in `$nextTick()` to ensure menu is fully rendered/shown
+
+      this.$nextTick(function () {
+        // Focus on the menu container on show
+        _this.focusMenu(); // Emit the shown event
+
+
+        _this.$emit(events["q" /* EVENT_NAME_SHOWN */]);
+      });
+    },
+    hideMenu: function hideMenu() {
+      this.whileOpenListen(false);
+      this.emitOnRoot(ROOT_EVENT_NAME_HIDDEN, this);
+      this.$emit(events["h" /* EVENT_NAME_HIDDEN */]);
+      this.destroyPopper();
+    },
+    createPopper: function createPopper(element) {
+      this.destroyPopper();
+      this.$_popper = new popper["a" /* default */](element, this.$refs.menu, this.getPopperConfig());
+    },
+    // Ensure popper event listeners are removed cleanly
+    destroyPopper: function destroyPopper() {
+      this.$_popper && this.$_popper.destroy();
+      this.$_popper = null;
+    },
+    // Instructs popper to re-computes the dropdown position
+    // useful if the content changes size
+    updatePopper: function updatePopper() {
+      try {
+        this.$_popper.scheduleUpdate();
+      } catch (_unused) {}
+    },
+    clearHideTimeout: function clearHideTimeout() {
+      clearTimeout(this.$_hideTimeout);
+      this.$_hideTimeout = null;
+    },
+    getPopperConfig: function getPopperConfig() {
+      var placement = PLACEMENT_BOTTOM_START;
+
+      if (this.dropup) {
+        placement = this.right ? PLACEMENT_TOP_END : PLACEMENT_TOP_START;
+      } else if (this.dropright) {
+        placement = PLACEMENT_RIGHT_START;
+      } else if (this.dropleft) {
+        placement = PLACEMENT_LEFT_START;
+      } else if (this.right) {
+        placement = PLACEMENT_BOTTOM_END;
+      }
+
+      var popperConfig = {
+        placement: placement,
+        modifiers: {
+          offset: {
+            offset: this.offset || 0
+          },
+          flip: {
+            enabled: !this.noFlip
+          }
+        }
+      };
+      var boundariesElement = this.boundary;
+
+      if (boundariesElement) {
+        popperConfig.modifiers.preventOverflow = {
+          boundariesElement: boundariesElement
+        };
+      }
+
+      return Object(object["h" /* mergeDeep */])(popperConfig, this.popperOpts || {});
+    },
+    // Turn listeners on/off while open
+    whileOpenListen: function whileOpenListen(isOpen) {
+      // Hide the dropdown when clicked outside
+      this.listenForClickOut = isOpen; // Hide the dropdown when it loses focus
+
+      this.listenForFocusIn = isOpen; // Hide the dropdown when another dropdown is opened
+
+      var method = isOpen ? '$on' : '$off';
+      this.$root[method](ROOT_EVENT_NAME_SHOWN, this.rootCloseListener);
+    },
+    rootCloseListener: function rootCloseListener(vm) {
+      if (vm !== this) {
+        this.visible = false;
+      }
+    },
+    // Public method to show dropdown
+    show: function show() {
+      var _this2 = this;
+
+      if (this.disabled) {
+        return;
+      } // Wrap in a `requestAF()` to allow any previous
+      // click handling to occur first
+
+
+      Object(dom["v" /* requestAF */])(function () {
+        _this2.visible = true;
+      });
+    },
+    // Public method to hide dropdown
+    hide: function hide() {
+      var refocus = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+
+      /* istanbul ignore next */
+      if (this.disabled) {
+        return;
+      }
+
+      this.visible = false;
+
+      if (refocus) {
+        // Child element is closing the dropdown on click
+        this.$once(events["h" /* EVENT_NAME_HIDDEN */], this.focusToggler);
+      }
+    },
+    // Called only by a button that toggles the menu
+    toggle: function toggle(event) {
+      event = event || {}; // Early exit when not a click event or ENTER, SPACE or DOWN were pressed
+
+      var _event = event,
+          type = _event.type,
+          keyCode = _event.keyCode;
+
+      if (type !== 'click' && !(type === 'keydown' && [key_codes["c" /* CODE_ENTER */], key_codes["h" /* CODE_SPACE */], key_codes["a" /* CODE_DOWN */]].indexOf(keyCode) !== -1)) {
+        /* istanbul ignore next */
+        return;
+      }
+      /* istanbul ignore next */
+
+
+      if (this.disabled) {
+        this.visible = false;
+        return;
+      }
+
+      this.$emit(events["r" /* EVENT_NAME_TOGGLE */], event);
+      Object(utils_events["e" /* stopEvent */])(event); // Toggle visibility
+
+      if (this.visible) {
+        this.hide(true);
+      } else {
+        this.show();
+      }
+    },
+    // Mousedown handler for the toggle
+
+    /* istanbul ignore next */
+    onMousedown: function onMousedown(event) {
+      // We prevent the 'mousedown' event for the toggle to stop the
+      // 'focusin' event from being fired
+      // The event would otherwise be picked up by the global 'focusin'
+      // listener and there is no cross-browser solution to detect it
+      // relates to the toggle click
+      // The 'click' event will still be fired and we handle closing
+      // other dropdowns there too
+      // See https://github.com/bootstrap-vue/bootstrap-vue/issues/4328
+      Object(utils_events["e" /* stopEvent */])(event, {
+        propagation: false
+      });
+    },
+    // Called from dropdown menu context
+    onKeydown: function onKeydown(event) {
+      var keyCode = event.keyCode;
+
+      if (keyCode === key_codes["d" /* CODE_ESC */]) {
+        // Close on ESC
+        this.onEsc(event);
+      } else if (keyCode === key_codes["a" /* CODE_DOWN */]) {
+        // Down Arrow
+        this.focusNext(event, false);
+      } else if (keyCode === key_codes["i" /* CODE_UP */]) {
+        // Up Arrow
+        this.focusNext(event, true);
+      }
+    },
+    // If user presses ESC, close the menu
+    onEsc: function onEsc(event) {
+      if (this.visible) {
+        this.visible = false;
+        Object(utils_events["e" /* stopEvent */])(event); // Return focus to original trigger button
+
+        this.$once(events["h" /* EVENT_NAME_HIDDEN */], this.focusToggler);
+      }
+    },
+    // Called only in split button mode, for the split button
+    onSplitClick: function onSplitClick(event) {
+      /* istanbul ignore next */
+      if (this.disabled) {
+        this.visible = false;
+        return;
+      }
+
+      this.$emit(events["e" /* EVENT_NAME_CLICK */], event);
+    },
+    // Shared hide handler between click-out and focus-in events
+    hideHandler: function hideHandler(event) {
+      var _this3 = this;
+
+      var target = event.target;
+
+      if (this.visible && !Object(dom["f" /* contains */])(this.$refs.menu, target) && !Object(dom["f" /* contains */])(this.toggler, target)) {
+        this.clearHideTimeout();
+        this.$_hideTimeout = setTimeout(function () {
+          return _this3.hide();
+        }, this.inNavbar ? 300 : 0);
+      }
+    },
+    // Document click-out listener
+    clickOutHandler: function clickOutHandler(event) {
+      this.hideHandler(event);
+    },
+    // Document focus-in listener
+    focusInHandler: function focusInHandler(event) {
+      this.hideHandler(event);
+    },
+    // Keyboard nav
+    focusNext: function focusNext(event, up) {
+      var _this4 = this;
+
+      // Ignore key up/down on form elements
+      var target = event.target;
+
+      if (!this.visible || event && Object(dom["e" /* closest */])(SELECTOR_FORM_CHILD, target)) {
+        /* istanbul ignore next: should never happen */
+        return;
+      }
+
+      Object(utils_events["e" /* stopEvent */])(event);
+      this.$nextTick(function () {
+        var items = _this4.getItems();
+
+        if (items.length < 1) {
+          /* istanbul ignore next: should never happen */
+          return;
+        }
+
+        var index = items.indexOf(target);
+
+        if (up && index > 0) {
+          index--;
+        } else if (!up && index < items.length - 1) {
+          index++;
+        }
+
+        if (index < 0) {
+          /* istanbul ignore next: should never happen */
+          index = 0;
+        }
+
+        _this4.focusItem(index, items);
+      });
+    },
+    focusItem: function focusItem(index, items) {
+      var el = items.find(function (el, i) {
+        return i === index;
+      });
+      Object(dom["d" /* attemptFocus */])(el);
+    },
+    getItems: function getItems() {
+      // Get all items
+      return dropdown_filterVisibles(Object(dom["x" /* selectAll */])(SELECTOR_ITEM, this.$refs.menu));
+    },
+    focusMenu: function focusMenu() {
+      Object(dom["d" /* attemptFocus */])(this.$refs.menu);
+    },
+    focusToggler: function focusToggler() {
+      var _this5 = this;
+
+      this.$nextTick(function () {
+        Object(dom["d" /* attemptFocus */])(_this5.toggler);
+      });
+    }
+  }
+});
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/mixins/normalize-slot.js
+var normalize_slot = __webpack_require__("8c18");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/button/button.js
+var button_button = __webpack_require__("1947");
+
+// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/dropdown/dropdown.js
+function dropdown_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function dropdown_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { dropdown_ownKeys(Object(source), true).forEach(function (key) { dropdown_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { dropdown_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function dropdown_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+ // --- Props ---
+
+var dropdown_dropdown_props = Object(utils_props["c" /* makePropsConfigurable */])(Object(object["l" /* sortKeys */])(dropdown_objectSpread(dropdown_objectSpread(dropdown_objectSpread({}, id["b" /* props */]), dropdown_props), {}, {
+  block: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  html: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */]),
+  // If `true`, only render menu contents when open
+  lazy: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  menuClass: Object(utils_props["b" /* makeProp */])(props["d" /* PROP_TYPE_ARRAY_OBJECT_STRING */]),
+  noCaret: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  role: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */], 'menu'),
+  size: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */]),
+  split: Object(utils_props["b" /* makeProp */])(props["f" /* PROP_TYPE_BOOLEAN */], false),
+  splitButtonType: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */], 'button', function (value) {
+    return Object(array["a" /* arrayIncludes */])(['button', 'submit', 'reset'], value);
+  }),
+  splitClass: Object(utils_props["b" /* makeProp */])(props["d" /* PROP_TYPE_ARRAY_OBJECT_STRING */]),
+  splitHref: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */]),
+  splitTo: Object(utils_props["b" /* makeProp */])(props["m" /* PROP_TYPE_OBJECT_STRING */]),
+  splitVariant: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */]),
+  text: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */]),
+  toggleClass: Object(utils_props["b" /* makeProp */])(props["d" /* PROP_TYPE_ARRAY_OBJECT_STRING */]),
+  toggleTag: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */], 'button'),
+  // TODO: This really should be `toggleLabel`
+  toggleText: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */], 'Toggle dropdown'),
+  variant: Object(utils_props["b" /* makeProp */])(props["n" /* PROP_TYPE_STRING */], 'secondary')
+})), components["d" /* NAME_DROPDOWN */]); // --- Main component ---
+// @vue/component
+
+var BDropdown = /*#__PURE__*/vue_runtime_esm["default"].extend({
+  name: components["d" /* NAME_DROPDOWN */],
+  mixins: [id["a" /* idMixin */], dropdownMixin, normalize_slot["a" /* normalizeSlotMixin */]],
+  props: dropdown_dropdown_props,
+  computed: {
+    dropdownClasses: function dropdownClasses() {
+      var block = this.block,
+          split = this.split;
+      return [this.directionClass, this.boundaryClass, {
+        show: this.visible,
+        // The 'btn-group' class is required in `split` mode for button alignment
+        // It needs also to be applied when `block` is disabled to allow multiple
+        // dropdowns to be aligned one line
+        'btn-group': split || !block,
+        // When `block` is enabled and we are in `split` mode the 'd-flex' class
+        // needs to be applied to allow the buttons to stretch to full width
+        'd-flex': block && split
+      }];
+    },
+    menuClasses: function menuClasses() {
+      return [this.menuClass, {
+        'dropdown-menu-right': this.right,
+        show: this.visible
+      }];
+    },
+    toggleClasses: function toggleClasses() {
+      var split = this.split;
+      return [this.toggleClass, {
+        'dropdown-toggle-split': split,
+        'dropdown-toggle-no-caret': this.noCaret && !split
+      }];
+    }
+  },
+  render: function render(h) {
+    var visible = this.visible,
+        variant = this.variant,
+        size = this.size,
+        block = this.block,
+        disabled = this.disabled,
+        split = this.split,
+        role = this.role,
+        hide = this.hide,
+        toggle = this.toggle;
+    var commonProps = {
+      variant: variant,
+      size: size,
+      block: block,
+      disabled: disabled
+    };
+    var $buttonChildren = this.normalizeSlot(slots["a" /* SLOT_NAME_BUTTON_CONTENT */]);
+    var buttonContentDomProps = this.hasNormalizedSlot(slots["a" /* SLOT_NAME_BUTTON_CONTENT */]) ? {} : Object(html["a" /* htmlOrText */])(this.html, this.text);
+    var $split = h();
+
+    if (split) {
+      var splitTo = this.splitTo,
+          splitHref = this.splitHref,
+          splitButtonType = this.splitButtonType;
+
+      var btnProps = dropdown_objectSpread(dropdown_objectSpread({}, commonProps), {}, {
+        variant: this.splitVariant || variant
+      }); // We add these as needed due to <router-link> issues with
+      // defined property with `undefined`/`null` values
+
+
+      if (splitTo) {
+        btnProps.to = splitTo;
+      } else if (splitHref) {
+        btnProps.href = splitHref;
+      } else if (splitButtonType) {
+        btnProps.type = splitButtonType;
+      }
+
+      $split = h(button_button["a" /* BButton */], {
+        class: this.splitClass,
+        attrs: {
+          id: this.safeId('_BV_button_')
+        },
+        props: btnProps,
+        domProps: buttonContentDomProps,
+        on: {
+          click: this.onSplitClick
+        },
+        ref: 'button'
+      }, $buttonChildren); // Overwrite button content for the toggle when in `split` mode
+
+      $buttonChildren = [h('span', {
+        class: ['sr-only']
+      }, [this.toggleText])];
+      buttonContentDomProps = {};
+    }
+
+    var $toggle = h(button_button["a" /* BButton */], {
+      staticClass: 'dropdown-toggle',
+      class: this.toggleClasses,
+      attrs: {
+        id: this.safeId('_BV_toggle_'),
+        'aria-haspopup': 'true',
+        'aria-expanded': Object(string["d" /* toString */])(visible)
+      },
+      props: dropdown_objectSpread(dropdown_objectSpread({}, commonProps), {}, {
+        tag: this.toggleTag,
+        block: block && !split
+      }),
+      domProps: buttonContentDomProps,
+      on: {
+        mousedown: this.onMousedown,
+        click: toggle,
+        keydown: toggle // Handle ENTER, SPACE and DOWN
+
+      },
+      ref: 'toggle'
+    }, $buttonChildren);
+    var $menu = h('ul', {
+      staticClass: 'dropdown-menu',
+      class: this.menuClasses,
+      attrs: {
+        role: role,
+        tabindex: '-1',
+        'aria-labelledby': this.safeId(split ? '_BV_button_' : '_BV_toggle_')
+      },
+      on: {
+        keydown: this.onKeydown // Handle UP, DOWN and ESC
+
+      },
+      ref: 'menu'
+    }, [!this.lazy || visible ? this.normalizeSlot(slots["b" /* SLOT_NAME_DEFAULT */], {
+      hide: hide
+    }) : h()]);
+    return h('div', {
+      staticClass: 'dropdown b-dropdown',
+      class: this.dropdownClasses,
+      attrs: {
+        id: this.safeId()
+      }
+    }, [$split, $toggle, $menu]);
+  }
+});
+
+/***/ }),
+
 /***/ "dda8":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -106224,6 +108428,421 @@ module.exports = shortOut;
 
 /***/ }),
 
+/***/ "f629":
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return Hashids; });
+/* unused harmony export keepUnique */
+/* unused harmony export withoutChars */
+/* unused harmony export onlyChars */
+function _createForOfIteratorHelperLoose(o, allowArrayLike) { var it; if (typeof Symbol === "undefined" || o[Symbol.iterator] == null) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; return function () { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } it = o[Symbol.iterator](); return it.next.bind(it); }
+
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+var Hashids = /*#__PURE__*/function () {
+  function Hashids(salt, minLength, alphabet, seps) {
+    if (salt === void 0) {
+      salt = '';
+    }
+
+    if (minLength === void 0) {
+      minLength = 0;
+    }
+
+    if (alphabet === void 0) {
+      alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
+    }
+
+    if (seps === void 0) {
+      seps = 'cfhistuCFHISTU';
+    }
+
+    this.minLength = minLength;
+
+    if (typeof minLength !== 'number') {
+      throw new TypeError("Hashids: Provided 'minLength' has to be a number (is " + typeof minLength + ")");
+    }
+
+    if (typeof salt !== 'string') {
+      throw new TypeError("Hashids: Provided 'salt' has to be a string (is " + typeof salt + ")");
+    }
+
+    if (typeof alphabet !== 'string') {
+      throw new TypeError("Hashids: Provided alphabet has to be a string (is " + typeof alphabet + ")");
+    }
+
+    var saltChars = Array.from(salt);
+    var alphabetChars = Array.from(alphabet);
+    var sepsChars = Array.from(seps);
+    this.salt = saltChars;
+    var uniqueAlphabet = keepUnique(alphabetChars);
+
+    if (uniqueAlphabet.length < minAlphabetLength) {
+      throw new Error("Hashids: alphabet must contain at least " + minAlphabetLength + " unique characters, provided: " + uniqueAlphabet.join(''));
+    }
+    /** `alphabet` should not contains `seps` */
+
+
+    this.alphabet = withoutChars(uniqueAlphabet, sepsChars);
+    /** `seps` should contain only characters present in `alphabet` */
+
+    var filteredSeps = onlyChars(sepsChars, uniqueAlphabet);
+    this.seps = shuffle(filteredSeps, saltChars);
+    var sepsLength;
+    var diff;
+
+    if (this.seps.length === 0 || this.alphabet.length / this.seps.length > sepDiv) {
+      sepsLength = Math.ceil(this.alphabet.length / sepDiv);
+
+      if (sepsLength > this.seps.length) {
+        var _this$seps;
+
+        diff = sepsLength - this.seps.length;
+
+        (_this$seps = this.seps).push.apply(_this$seps, _toConsumableArray(this.alphabet.slice(0, diff)));
+
+        this.alphabet = this.alphabet.slice(diff);
+      }
+    }
+
+    this.alphabet = shuffle(this.alphabet, saltChars);
+    var guardCount = Math.ceil(this.alphabet.length / guardDiv);
+
+    if (this.alphabet.length < 3) {
+      this.guards = this.seps.slice(0, guardCount);
+      this.seps = this.seps.slice(guardCount);
+    } else {
+      this.guards = this.alphabet.slice(0, guardCount);
+      this.alphabet = this.alphabet.slice(guardCount);
+    }
+
+    this.guardsRegExp = makeAnyOfCharsRegExp(this.guards);
+    this.sepsRegExp = makeAnyOfCharsRegExp(this.seps);
+    this.allowedCharsRegExp = makeAtLeastSomeCharRegExp([].concat(_toConsumableArray(this.alphabet), _toConsumableArray(this.guards), _toConsumableArray(this.seps)));
+  }
+
+  var _proto = Hashids.prototype;
+
+  _proto.encode = function encode(first) {
+    for (var _len = arguments.length, numbers = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+      numbers[_key - 1] = arguments[_key];
+    }
+
+    var ret = '';
+
+    if (Array.isArray(first)) {
+      numbers = first;
+    } else {
+      // eslint-disable-next-line eqeqeq
+      numbers = [].concat(_toConsumableArray(first != null ? [first] : []), _toConsumableArray(numbers));
+    }
+
+    if (!numbers.length) {
+      return ret;
+    }
+
+    if (!numbers.every(isIntegerNumber)) {
+      numbers = numbers.map(function (n) {
+        return typeof n === 'bigint' || typeof n === 'number' ? n : safeParseInt10(String(n));
+      });
+    }
+
+    if (!numbers.every(isPositiveAndFinite)) {
+      return ret;
+    }
+
+    return this._encode(numbers).join('');
+  };
+
+  _proto.decode = function decode(id) {
+    if (!id || typeof id !== 'string' || id.length === 0) return [];
+    return this._decode(id);
+  }
+  /**
+   * @description Splits a hex string into groups of 12-digit hexadecimal numbers,
+   * then prefixes each with '1' and encodes the resulting array of numbers
+   *
+   * Encoding '00000000000f00000000000f000f' would be the equivalent of:
+   * Hashids.encode([0x100000000000f, 0x100000000000f, 0x1000f])
+   *
+   * This means that if your environment supports BigInts,
+   * you will get different (shorter) results if you provide
+   * a BigInt representation of your hex and use `encode` directly, e.g.:
+   * Hashids.encode(BigInt(`0x${hex}`))
+   *
+   * To decode such a representation back to a hex string, use the following snippet:
+   * Hashids.decode(id)[0].toString(16)
+   */
+  ;
+
+  _proto.encodeHex = function encodeHex(hex) {
+    switch (typeof hex) {
+      case 'bigint':
+        hex = hex.toString(16);
+        break;
+
+      case 'string':
+        if (!/^[0-9a-fA-F]+$/.test(hex)) return '';
+        break;
+
+      default:
+        throw new Error("Hashids: The provided value is neither a string, nor a BigInt (got: " + typeof hex + ")");
+    }
+
+    var numbers = splitAtIntervalAndMap(hex, 12, function (part) {
+      return parseInt("1" + part, 16);
+    });
+    return this.encode(numbers);
+  };
+
+  _proto.decodeHex = function decodeHex(id) {
+    return this.decode(id).map(function (number) {
+      return number.toString(16).slice(1);
+    }).join('');
+  };
+
+  _proto._encode = function _encode(numbers) {
+    var _this = this;
+
+    var alphabet = this.alphabet;
+    var numbersIdInt = numbers.reduce(function (last, number, i) {
+      return last + (typeof number === 'bigint' ? Number(number % BigInt(i + 100)) : number % (i + 100));
+    }, 0);
+    var ret = [alphabet[numbersIdInt % alphabet.length]];
+    var lottery = ret.slice();
+    var seps = this.seps;
+    var guards = this.guards;
+    numbers.forEach(function (number, i) {
+      var _ret;
+
+      var buffer = lottery.concat(_this.salt, alphabet);
+      alphabet = shuffle(alphabet, buffer);
+      var last = toAlphabet(number, alphabet);
+
+      (_ret = ret).push.apply(_ret, _toConsumableArray(last));
+
+      if (i + 1 < numbers.length) {
+        var charCode = last[0].codePointAt(0) + i;
+        var extraNumber = typeof number === 'bigint' ? Number(number % BigInt(charCode)) : number % charCode;
+        ret.push(seps[extraNumber % seps.length]);
+      }
+    });
+
+    if (ret.length < this.minLength) {
+      var prefixGuardIndex = (numbersIdInt + ret[0].codePointAt(0)) % guards.length;
+      ret.unshift(guards[prefixGuardIndex]);
+
+      if (ret.length < this.minLength) {
+        var suffixGuardIndex = (numbersIdInt + ret[2].codePointAt(0)) % guards.length;
+        ret.push(guards[suffixGuardIndex]);
+      }
+    }
+
+    var halfLength = Math.floor(alphabet.length / 2);
+
+    while (ret.length < this.minLength) {
+      var _ret2, _ret3;
+
+      alphabet = shuffle(alphabet, alphabet);
+
+      (_ret2 = ret).unshift.apply(_ret2, _toConsumableArray(alphabet.slice(halfLength)));
+
+      (_ret3 = ret).push.apply(_ret3, _toConsumableArray(alphabet.slice(0, halfLength)));
+
+      var excess = ret.length - this.minLength;
+
+      if (excess > 0) {
+        var halfOfExcess = excess / 2;
+        ret = ret.slice(halfOfExcess, halfOfExcess + this.minLength);
+      }
+    }
+
+    return ret;
+  };
+
+  _proto.isValidId = function isValidId(id) {
+    return this.allowedCharsRegExp.test(id);
+  };
+
+  _proto._decode = function _decode(id) {
+    if (!this.isValidId(id)) {
+      throw new Error("The provided ID (" + id + ") is invalid, as it contains characters that do not exist in the alphabet (" + this.guards.join('') + this.seps.join('') + this.alphabet.join('') + ")");
+    }
+
+    var idGuardsArray = id.split(this.guardsRegExp);
+    var splitIndex = idGuardsArray.length === 3 || idGuardsArray.length === 2 ? 1 : 0;
+    var idBreakdown = idGuardsArray[splitIndex];
+    if (idBreakdown.length === 0) return [];
+    var lotteryChar = idBreakdown[Symbol.iterator]().next().value;
+    var idArray = idBreakdown.slice(lotteryChar.length).split(this.sepsRegExp);
+    var lastAlphabet = this.alphabet;
+    var result = [];
+
+    for (var _iterator = _createForOfIteratorHelperLoose(idArray), _step; !(_step = _iterator()).done;) {
+      var subId = _step.value;
+      var buffer = [lotteryChar].concat(_toConsumableArray(this.salt), _toConsumableArray(lastAlphabet));
+      var nextAlphabet = shuffle(lastAlphabet, buffer.slice(0, lastAlphabet.length));
+      result.push(fromAlphabet(Array.from(subId), nextAlphabet));
+      lastAlphabet = nextAlphabet;
+    } // if the result is different from what we'd expect, we return an empty result (malformed input):
+
+
+    if (this._encode(result).join('') !== id) return [];
+    return result;
+  };
+
+  return Hashids;
+}();
+
+
+var minAlphabetLength = 16;
+var sepDiv = 3.5;
+var guardDiv = 12;
+var keepUnique = function keepUnique(content) {
+  return Array.from(new Set(content));
+};
+var withoutChars = function withoutChars(chars, _withoutChars) {
+  return chars.filter(function (char) {
+    return !_withoutChars.includes(char);
+  });
+};
+var onlyChars = function onlyChars(chars, keepChars) {
+  return chars.filter(function (char) {
+    return keepChars.includes(char);
+  });
+};
+
+var isIntegerNumber = function isIntegerNumber(n) {
+  return typeof n === 'bigint' || !Number.isNaN(Number(n)) && Math.floor(Number(n)) === n;
+};
+
+var isPositiveAndFinite = function isPositiveAndFinite(n) {
+  return typeof n === 'bigint' || n >= 0 && Number.isSafeInteger(n);
+};
+
+function shuffle(alphabetChars, saltChars) {
+  if (saltChars.length === 0) {
+    return alphabetChars;
+  }
+
+  var integer;
+  var transformed = alphabetChars.slice();
+
+  for (var i = transformed.length - 1, v = 0, p = 0; i > 0; i--, v++) {
+    v %= saltChars.length;
+    p += integer = saltChars[v].codePointAt(0);
+    var j = (integer + v + p) % i; // swap characters at positions i and j
+
+    var a = transformed[i];
+    var b = transformed[j];
+    transformed[j] = a;
+    transformed[i] = b;
+  }
+
+  return transformed;
+}
+
+var toAlphabet = function toAlphabet(input, alphabetChars) {
+  var id = [];
+
+  if (typeof input === 'bigint') {
+    var alphabetLength = BigInt(alphabetChars.length);
+
+    do {
+      id.unshift(alphabetChars[Number(input % alphabetLength)]);
+      input = input / alphabetLength;
+    } while (input > BigInt(0));
+  } else {
+    do {
+      id.unshift(alphabetChars[input % alphabetChars.length]);
+      input = Math.floor(input / alphabetChars.length);
+    } while (input > 0);
+  }
+
+  return id;
+};
+
+var fromAlphabet = function fromAlphabet(inputChars, alphabetChars) {
+  return inputChars.reduce(function (carry, item) {
+    var index = alphabetChars.indexOf(item);
+
+    if (index === -1) {
+      throw new Error("The provided ID (" + inputChars.join('') + ") is invalid, as it contains characters that do not exist in the alphabet (" + alphabetChars.join('') + ")");
+    }
+
+    if (typeof carry === 'bigint') {
+      return carry * BigInt(alphabetChars.length) + BigInt(index);
+    }
+
+    var value = carry * alphabetChars.length + index;
+    var isSafeValue = Number.isSafeInteger(value);
+
+    if (isSafeValue) {
+      return value;
+    } else {
+      if (typeof BigInt === 'function') {
+        return BigInt(carry) * BigInt(alphabetChars.length) + BigInt(index);
+      } else {
+        // we do not have support for BigInt:
+        throw new Error("Unable to decode the provided string, due to lack of support for BigInt numbers in the current environment");
+      }
+    }
+  }, 0);
+};
+
+var safeToParseNumberRegExp = /^\+?[0-9]+$/;
+
+var safeParseInt10 = function safeParseInt10(str) {
+  return safeToParseNumberRegExp.test(str) ? parseInt(str, 10) : NaN;
+};
+
+var splitAtIntervalAndMap = function splitAtIntervalAndMap(str, nth, map) {
+  return Array.from({
+    length: Math.ceil(str.length / nth)
+  }, function (_, index) {
+    return map(str.slice(index * nth, (index + 1) * nth));
+  });
+};
+
+var makeAnyOfCharsRegExp = function makeAnyOfCharsRegExp(chars) {
+  return new RegExp(chars.map(function (char) {
+    return escapeRegExp(char);
+  }) // we need to sort these from longest to shortest,
+  // as they may contain multibyte unicode characters (these should come first)
+  .sort(function (a, b) {
+    return b.length - a.length;
+  }).join('|'));
+};
+
+var makeAtLeastSomeCharRegExp = function makeAtLeastSomeCharRegExp(chars) {
+  return new RegExp("^[" + chars.map(function (char) {
+    return escapeRegExp(char);
+  }) // we need to sort these from longest to shortest,
+  // as they may contain multibyte unicode characters (these should come first)
+  .sort(function (a, b) {
+    return b.length - a.length;
+  }).join('') + "]+$");
+};
+
+var escapeRegExp = function escapeRegExp(text) {
+  return text.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+};
+
+//# sourceMappingURL=index.js.map
+
+/***/ }),
+
 /***/ "f6b4":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -107269,411 +109888,9 @@ b("body.waitMe_body").removeClass("waitMe_body hideMe")},200)})});
 var moment = __webpack_require__("c1df");
 var moment_default = /*#__PURE__*/__webpack_require__.n(moment);
 
-// CONCATENATED MODULE: ./node_modules/hashids/esm/index.js
-function _createForOfIteratorHelperLoose(o, allowArrayLike) { var it; if (typeof Symbol === "undefined" || o[Symbol.iterator] == null) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; return function () { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } it = o[Symbol.iterator](); return it.next.bind(it); }
+// EXTERNAL MODULE: ./node_modules/hashids/esm/index.js
+var esm = __webpack_require__("f629");
 
-function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
-
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-
-function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
-
-function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
-
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
-
-var Hashids = /*#__PURE__*/function () {
-  function Hashids(salt, minLength, alphabet, seps) {
-    if (salt === void 0) {
-      salt = '';
-    }
-
-    if (minLength === void 0) {
-      minLength = 0;
-    }
-
-    if (alphabet === void 0) {
-      alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
-    }
-
-    if (seps === void 0) {
-      seps = 'cfhistuCFHISTU';
-    }
-
-    this.minLength = minLength;
-
-    if (typeof minLength !== 'number') {
-      throw new TypeError("Hashids: Provided 'minLength' has to be a number (is " + typeof minLength + ")");
-    }
-
-    if (typeof salt !== 'string') {
-      throw new TypeError("Hashids: Provided 'salt' has to be a string (is " + typeof salt + ")");
-    }
-
-    if (typeof alphabet !== 'string') {
-      throw new TypeError("Hashids: Provided alphabet has to be a string (is " + typeof alphabet + ")");
-    }
-
-    var saltChars = Array.from(salt);
-    var alphabetChars = Array.from(alphabet);
-    var sepsChars = Array.from(seps);
-    this.salt = saltChars;
-    var uniqueAlphabet = keepUnique(alphabetChars);
-
-    if (uniqueAlphabet.length < minAlphabetLength) {
-      throw new Error("Hashids: alphabet must contain at least " + minAlphabetLength + " unique characters, provided: " + uniqueAlphabet.join(''));
-    }
-    /** `alphabet` should not contains `seps` */
-
-
-    this.alphabet = withoutChars(uniqueAlphabet, sepsChars);
-    /** `seps` should contain only characters present in `alphabet` */
-
-    var filteredSeps = onlyChars(sepsChars, uniqueAlphabet);
-    this.seps = shuffle(filteredSeps, saltChars);
-    var sepsLength;
-    var diff;
-
-    if (this.seps.length === 0 || this.alphabet.length / this.seps.length > sepDiv) {
-      sepsLength = Math.ceil(this.alphabet.length / sepDiv);
-
-      if (sepsLength > this.seps.length) {
-        var _this$seps;
-
-        diff = sepsLength - this.seps.length;
-
-        (_this$seps = this.seps).push.apply(_this$seps, _toConsumableArray(this.alphabet.slice(0, diff)));
-
-        this.alphabet = this.alphabet.slice(diff);
-      }
-    }
-
-    this.alphabet = shuffle(this.alphabet, saltChars);
-    var guardCount = Math.ceil(this.alphabet.length / guardDiv);
-
-    if (this.alphabet.length < 3) {
-      this.guards = this.seps.slice(0, guardCount);
-      this.seps = this.seps.slice(guardCount);
-    } else {
-      this.guards = this.alphabet.slice(0, guardCount);
-      this.alphabet = this.alphabet.slice(guardCount);
-    }
-
-    this.guardsRegExp = makeAnyOfCharsRegExp(this.guards);
-    this.sepsRegExp = makeAnyOfCharsRegExp(this.seps);
-    this.allowedCharsRegExp = makeAtLeastSomeCharRegExp([].concat(_toConsumableArray(this.alphabet), _toConsumableArray(this.guards), _toConsumableArray(this.seps)));
-  }
-
-  var _proto = Hashids.prototype;
-
-  _proto.encode = function encode(first) {
-    for (var _len = arguments.length, numbers = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-      numbers[_key - 1] = arguments[_key];
-    }
-
-    var ret = '';
-
-    if (Array.isArray(first)) {
-      numbers = first;
-    } else {
-      // eslint-disable-next-line eqeqeq
-      numbers = [].concat(_toConsumableArray(first != null ? [first] : []), _toConsumableArray(numbers));
-    }
-
-    if (!numbers.length) {
-      return ret;
-    }
-
-    if (!numbers.every(isIntegerNumber)) {
-      numbers = numbers.map(function (n) {
-        return typeof n === 'bigint' || typeof n === 'number' ? n : safeParseInt10(String(n));
-      });
-    }
-
-    if (!numbers.every(isPositiveAndFinite)) {
-      return ret;
-    }
-
-    return this._encode(numbers).join('');
-  };
-
-  _proto.decode = function decode(id) {
-    if (!id || typeof id !== 'string' || id.length === 0) return [];
-    return this._decode(id);
-  }
-  /**
-   * @description Splits a hex string into groups of 12-digit hexadecimal numbers,
-   * then prefixes each with '1' and encodes the resulting array of numbers
-   *
-   * Encoding '00000000000f00000000000f000f' would be the equivalent of:
-   * Hashids.encode([0x100000000000f, 0x100000000000f, 0x1000f])
-   *
-   * This means that if your environment supports BigInts,
-   * you will get different (shorter) results if you provide
-   * a BigInt representation of your hex and use `encode` directly, e.g.:
-   * Hashids.encode(BigInt(`0x${hex}`))
-   *
-   * To decode such a representation back to a hex string, use the following snippet:
-   * Hashids.decode(id)[0].toString(16)
-   */
-  ;
-
-  _proto.encodeHex = function encodeHex(hex) {
-    switch (typeof hex) {
-      case 'bigint':
-        hex = hex.toString(16);
-        break;
-
-      case 'string':
-        if (!/^[0-9a-fA-F]+$/.test(hex)) return '';
-        break;
-
-      default:
-        throw new Error("Hashids: The provided value is neither a string, nor a BigInt (got: " + typeof hex + ")");
-    }
-
-    var numbers = splitAtIntervalAndMap(hex, 12, function (part) {
-      return parseInt("1" + part, 16);
-    });
-    return this.encode(numbers);
-  };
-
-  _proto.decodeHex = function decodeHex(id) {
-    return this.decode(id).map(function (number) {
-      return number.toString(16).slice(1);
-    }).join('');
-  };
-
-  _proto._encode = function _encode(numbers) {
-    var _this = this;
-
-    var alphabet = this.alphabet;
-    var numbersIdInt = numbers.reduce(function (last, number, i) {
-      return last + (typeof number === 'bigint' ? Number(number % BigInt(i + 100)) : number % (i + 100));
-    }, 0);
-    var ret = [alphabet[numbersIdInt % alphabet.length]];
-    var lottery = ret.slice();
-    var seps = this.seps;
-    var guards = this.guards;
-    numbers.forEach(function (number, i) {
-      var _ret;
-
-      var buffer = lottery.concat(_this.salt, alphabet);
-      alphabet = shuffle(alphabet, buffer);
-      var last = toAlphabet(number, alphabet);
-
-      (_ret = ret).push.apply(_ret, _toConsumableArray(last));
-
-      if (i + 1 < numbers.length) {
-        var charCode = last[0].codePointAt(0) + i;
-        var extraNumber = typeof number === 'bigint' ? Number(number % BigInt(charCode)) : number % charCode;
-        ret.push(seps[extraNumber % seps.length]);
-      }
-    });
-
-    if (ret.length < this.minLength) {
-      var prefixGuardIndex = (numbersIdInt + ret[0].codePointAt(0)) % guards.length;
-      ret.unshift(guards[prefixGuardIndex]);
-
-      if (ret.length < this.minLength) {
-        var suffixGuardIndex = (numbersIdInt + ret[2].codePointAt(0)) % guards.length;
-        ret.push(guards[suffixGuardIndex]);
-      }
-    }
-
-    var halfLength = Math.floor(alphabet.length / 2);
-
-    while (ret.length < this.minLength) {
-      var _ret2, _ret3;
-
-      alphabet = shuffle(alphabet, alphabet);
-
-      (_ret2 = ret).unshift.apply(_ret2, _toConsumableArray(alphabet.slice(halfLength)));
-
-      (_ret3 = ret).push.apply(_ret3, _toConsumableArray(alphabet.slice(0, halfLength)));
-
-      var excess = ret.length - this.minLength;
-
-      if (excess > 0) {
-        var halfOfExcess = excess / 2;
-        ret = ret.slice(halfOfExcess, halfOfExcess + this.minLength);
-      }
-    }
-
-    return ret;
-  };
-
-  _proto.isValidId = function isValidId(id) {
-    return this.allowedCharsRegExp.test(id);
-  };
-
-  _proto._decode = function _decode(id) {
-    if (!this.isValidId(id)) {
-      throw new Error("The provided ID (" + id + ") is invalid, as it contains characters that do not exist in the alphabet (" + this.guards.join('') + this.seps.join('') + this.alphabet.join('') + ")");
-    }
-
-    var idGuardsArray = id.split(this.guardsRegExp);
-    var splitIndex = idGuardsArray.length === 3 || idGuardsArray.length === 2 ? 1 : 0;
-    var idBreakdown = idGuardsArray[splitIndex];
-    if (idBreakdown.length === 0) return [];
-    var lotteryChar = idBreakdown[Symbol.iterator]().next().value;
-    var idArray = idBreakdown.slice(lotteryChar.length).split(this.sepsRegExp);
-    var lastAlphabet = this.alphabet;
-    var result = [];
-
-    for (var _iterator = _createForOfIteratorHelperLoose(idArray), _step; !(_step = _iterator()).done;) {
-      var subId = _step.value;
-      var buffer = [lotteryChar].concat(_toConsumableArray(this.salt), _toConsumableArray(lastAlphabet));
-      var nextAlphabet = shuffle(lastAlphabet, buffer.slice(0, lastAlphabet.length));
-      result.push(fromAlphabet(Array.from(subId), nextAlphabet));
-      lastAlphabet = nextAlphabet;
-    } // if the result is different from what we'd expect, we return an empty result (malformed input):
-
-
-    if (this._encode(result).join('') !== id) return [];
-    return result;
-  };
-
-  return Hashids;
-}();
-
-
-var minAlphabetLength = 16;
-var sepDiv = 3.5;
-var guardDiv = 12;
-var keepUnique = function keepUnique(content) {
-  return Array.from(new Set(content));
-};
-var withoutChars = function withoutChars(chars, _withoutChars) {
-  return chars.filter(function (char) {
-    return !_withoutChars.includes(char);
-  });
-};
-var onlyChars = function onlyChars(chars, keepChars) {
-  return chars.filter(function (char) {
-    return keepChars.includes(char);
-  });
-};
-
-var isIntegerNumber = function isIntegerNumber(n) {
-  return typeof n === 'bigint' || !Number.isNaN(Number(n)) && Math.floor(Number(n)) === n;
-};
-
-var isPositiveAndFinite = function isPositiveAndFinite(n) {
-  return typeof n === 'bigint' || n >= 0 && Number.isSafeInteger(n);
-};
-
-function shuffle(alphabetChars, saltChars) {
-  if (saltChars.length === 0) {
-    return alphabetChars;
-  }
-
-  var integer;
-  var transformed = alphabetChars.slice();
-
-  for (var i = transformed.length - 1, v = 0, p = 0; i > 0; i--, v++) {
-    v %= saltChars.length;
-    p += integer = saltChars[v].codePointAt(0);
-    var j = (integer + v + p) % i; // swap characters at positions i and j
-
-    var a = transformed[i];
-    var b = transformed[j];
-    transformed[j] = a;
-    transformed[i] = b;
-  }
-
-  return transformed;
-}
-
-var toAlphabet = function toAlphabet(input, alphabetChars) {
-  var id = [];
-
-  if (typeof input === 'bigint') {
-    var alphabetLength = BigInt(alphabetChars.length);
-
-    do {
-      id.unshift(alphabetChars[Number(input % alphabetLength)]);
-      input = input / alphabetLength;
-    } while (input > BigInt(0));
-  } else {
-    do {
-      id.unshift(alphabetChars[input % alphabetChars.length]);
-      input = Math.floor(input / alphabetChars.length);
-    } while (input > 0);
-  }
-
-  return id;
-};
-
-var fromAlphabet = function fromAlphabet(inputChars, alphabetChars) {
-  return inputChars.reduce(function (carry, item) {
-    var index = alphabetChars.indexOf(item);
-
-    if (index === -1) {
-      throw new Error("The provided ID (" + inputChars.join('') + ") is invalid, as it contains characters that do not exist in the alphabet (" + alphabetChars.join('') + ")");
-    }
-
-    if (typeof carry === 'bigint') {
-      return carry * BigInt(alphabetChars.length) + BigInt(index);
-    }
-
-    var value = carry * alphabetChars.length + index;
-    var isSafeValue = Number.isSafeInteger(value);
-
-    if (isSafeValue) {
-      return value;
-    } else {
-      if (typeof BigInt === 'function') {
-        return BigInt(carry) * BigInt(alphabetChars.length) + BigInt(index);
-      } else {
-        // we do not have support for BigInt:
-        throw new Error("Unable to decode the provided string, due to lack of support for BigInt numbers in the current environment");
-      }
-    }
-  }, 0);
-};
-
-var safeToParseNumberRegExp = /^\+?[0-9]+$/;
-
-var safeParseInt10 = function safeParseInt10(str) {
-  return safeToParseNumberRegExp.test(str) ? parseInt(str, 10) : NaN;
-};
-
-var splitAtIntervalAndMap = function splitAtIntervalAndMap(str, nth, map) {
-  return Array.from({
-    length: Math.ceil(str.length / nth)
-  }, function (_, index) {
-    return map(str.slice(index * nth, (index + 1) * nth));
-  });
-};
-
-var makeAnyOfCharsRegExp = function makeAnyOfCharsRegExp(chars) {
-  return new RegExp(chars.map(function (char) {
-    return escapeRegExp(char);
-  }) // we need to sort these from longest to shortest,
-  // as they may contain multibyte unicode characters (these should come first)
-  .sort(function (a, b) {
-    return b.length - a.length;
-  }).join('|'));
-};
-
-var makeAtLeastSomeCharRegExp = function makeAtLeastSomeCharRegExp(chars) {
-  return new RegExp("^[" + chars.map(function (char) {
-    return escapeRegExp(char);
-  }) // we need to sort these from longest to shortest,
-  // as they may contain multibyte unicode characters (these should come first)
-  .sort(function (a, b) {
-    return b.length - a.length;
-  }).join('') + "]+$");
-};
-
-var escapeRegExp = function escapeRegExp(text) {
-  return text.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-};
-
-//# sourceMappingURL=index.js.map
 // CONCATENATED MODULE: ./src/helper_mixin.js
 
 
@@ -108014,7 +110231,7 @@ var base_url=process.env.VUE_APP_API_URL;
 			return Number(double).toLocaleString()
 		},
 		hash_id: function (value, encode = true) {
-			var hashids = new Hashids('hashids_for_passing_url_id', 32);
+			var hashids = new esm["a" /* default */]('hashids_for_passing_url_id', 32);
 			if (encode) {
 				return hashids.encode(value);
 			} else {
@@ -111485,24 +113702,9 @@ var dom = __webpack_require__("906c");
 // EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/events.js
 var utils_events = __webpack_require__("6b77");
 
-// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/regex.js
-var regex = __webpack_require__("992e");
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/html.js
+var html = __webpack_require__("8690");
 
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/html.js
- // Removes anything that looks like an HTML tag from the supplied string
-
-var html_stripTags = function stripTags() {
-  var text = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
-  return String(text).replace(regex["f" /* RX_HTML_TAGS */], '');
-}; // Generate a `domProps` object for either `innerHTML`, `textContent` or an empty object
-
-var htmlOrText = function htmlOrText(innerHTML, textContent) {
-  return innerHTML ? {
-    innerHTML: innerHTML
-  } : textContent ? {
-    textContent: textContent
-  } : {};
-};
 // EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/identity.js
 var identity = __webpack_require__("6c06");
 
@@ -111758,200 +113960,12 @@ var scopedStyleMixin = vue_runtime_esm["default"].extend({
     }
   }
 });
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/button/button.js
+var button_button = __webpack_require__("1947");
+
 // EXTERNAL MODULE: ./node_modules/vue-functional-data-merge/dist/lib.esm.js
 var lib_esm = __webpack_require__("b42e");
 
-// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/router.js
-var router = __webpack_require__("4a38");
-
-// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/link/link.js + 1 modules
-var link_link = __webpack_require__("aa59");
-
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/button/button.js
-function button_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function button_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { button_ownKeys(Object(source), true).forEach(function (key) { button_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { button_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function button_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-
-
-
-
-
-
-
-
-
-
-
- // --- Props ---
-
-var linkProps = Object(object["i" /* omit */])(link_link["b" /* props */], ['event', 'routerTag']);
-delete linkProps.href.default;
-delete linkProps.to.default;
-var button_props = Object(utils_props["c" /* makePropsConfigurable */])(Object(object["l" /* sortKeys */])(button_objectSpread(button_objectSpread({}, linkProps), {}, {
-  block: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  disabled: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  pill: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  // Tri-state: `true`, `false` or `null`
-  // => On, off, not a toggle
-  pressed: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], null),
-  size: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */]),
-  squared: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  tag: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'button'),
-  type: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'button'),
-  variant: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'secondary')
-})), components["a" /* NAME_BUTTON */]); // --- Helper methods ---
-// Focus handler for toggle buttons
-// Needs class of 'focus' when focused
-
-var button_handleFocus = function handleFocus(event) {
-  if (event.type === 'focusin') {
-    Object(dom["b" /* addClass */])(event.target, 'focus');
-  } else if (event.type === 'focusout') {
-    Object(dom["t" /* removeClass */])(event.target, 'focus');
-  }
-}; // Is the requested button a link?
-// If tag prop is set to `a`, we use a <b-link> to get proper disabled handling
-
-
-var button_isLink = function isLink(props) {
-  return Object(router["d" /* isLink */])(props) || Object(dom["p" /* isTag */])(props.tag, 'a');
-}; // Is the button to be a toggle button?
-
-
-var button_isToggle = function isToggle(props) {
-  return Object(inspect["b" /* isBoolean */])(props.pressed);
-}; // Is the button "really" a button?
-
-
-var button_isButton = function isButton(props) {
-  return !(button_isLink(props) || props.tag && !Object(dom["p" /* isTag */])(props.tag, 'button'));
-}; // Is the requested tag not a button or link?
-
-
-var isNonStandardTag = function isNonStandardTag(props) {
-  return !button_isLink(props) && !button_isButton(props);
-}; // Compute required classes (non static classes)
-
-
-var computeClass = function computeClass(props) {
-  var _ref;
-
-  return ["btn-".concat(props.variant || 'secondary'), (_ref = {}, button_defineProperty(_ref, "btn-".concat(props.size), props.size), button_defineProperty(_ref, 'btn-block', props.block), button_defineProperty(_ref, 'rounded-pill', props.pill), button_defineProperty(_ref, 'rounded-0', props.squared && !props.pill), button_defineProperty(_ref, "disabled", props.disabled), button_defineProperty(_ref, "active", props.pressed), _ref)];
-}; // Compute the link props to pass to b-link (if required)
-
-
-var button_computeLinkProps = function computeLinkProps(props) {
-  return button_isLink(props) ? Object(utils_props["d" /* pluckProps */])(linkProps, props) : {};
-}; // Compute the attributes for a button
-
-
-var computeAttrs = function computeAttrs(props, data) {
-  var button = button_isButton(props);
-  var link = button_isLink(props);
-  var toggle = button_isToggle(props);
-  var nonStandardTag = isNonStandardTag(props);
-  var hashLink = link && props.href === '#';
-  var role = data.attrs && data.attrs.role ? data.attrs.role : null;
-  var tabindex = data.attrs ? data.attrs.tabindex : null;
-
-  if (nonStandardTag || hashLink) {
-    tabindex = '0';
-  }
-
-  return {
-    // Type only used for "real" buttons
-    type: button && !link ? props.type : null,
-    // Disabled only set on "real" buttons
-    disabled: button ? props.disabled : null,
-    // We add a role of button when the tag is not a link or button for ARIA
-    // Don't bork any role provided in `data.attrs` when `isLink` or `isButton`
-    // Except when link has `href` of `#`
-    role: nonStandardTag || hashLink ? 'button' : role,
-    // We set the `aria-disabled` state for non-standard tags
-    'aria-disabled': nonStandardTag ? String(props.disabled) : null,
-    // For toggles, we need to set the pressed state for ARIA
-    'aria-pressed': toggle ? String(props.pressed) : null,
-    // `autocomplete="off"` is needed in toggle mode to prevent some browsers
-    // from remembering the previous setting when using the back button
-    autocomplete: toggle ? 'off' : null,
-    // `tabindex` is used when the component is not a button
-    // Links are tabbable, but don't allow disabled, while non buttons or links
-    // are not tabbable, so we mimic that functionality by disabling tabbing
-    // when disabled, and adding a `tabindex="0"` to non buttons or non links
-    tabindex: props.disabled && !button ? '-1' : tabindex
-  };
-}; // --- Main component ---
-// @vue/component
-
-
-var BButton = /*#__PURE__*/vue_runtime_esm["default"].extend({
-  name: components["a" /* NAME_BUTTON */],
-  functional: true,
-  props: button_props,
-  render: function render(h, _ref2) {
-    var props = _ref2.props,
-        data = _ref2.data,
-        listeners = _ref2.listeners,
-        children = _ref2.children;
-    var toggle = button_isToggle(props);
-    var link = button_isLink(props);
-    var nonStandardTag = isNonStandardTag(props);
-    var hashLink = link && props.href === '#';
-    var on = {
-      keydown: function keydown(event) {
-        // When the link is a `href="#"` or a non-standard tag (has `role="button"`),
-        // we add a keydown handlers for CODE_SPACE/CODE_ENTER
-
-        /* istanbul ignore next */
-        if (props.disabled || !(nonStandardTag || hashLink)) {
-          return;
-        }
-
-        var keyCode = event.keyCode; // Add CODE_SPACE handler for `href="#"` and CODE_ENTER handler for non-standard tags
-
-        if (keyCode === key_codes["h" /* CODE_SPACE */] || keyCode === key_codes["c" /* CODE_ENTER */] && nonStandardTag) {
-          var target = event.currentTarget || event.target;
-          Object(utils_events["e" /* stopEvent */])(event, {
-            propagation: false
-          });
-          target.click();
-        }
-      },
-      click: function click(event) {
-        /* istanbul ignore if: blink/button disabled should handle this */
-        if (props.disabled && Object(inspect["d" /* isEvent */])(event)) {
-          Object(utils_events["e" /* stopEvent */])(event);
-        } else if (toggle && listeners && listeners['update:pressed']) {
-          // Send `.sync` updates to any "pressed" prop (if `.sync` listeners)
-          // `concat()` will normalize the value to an array without
-          // double wrapping an array value in an array
-          Object(array["b" /* concat */])(listeners['update:pressed']).forEach(function (fn) {
-            if (Object(inspect["e" /* isFunction */])(fn)) {
-              fn(!props.pressed);
-            }
-          });
-        }
-      }
-    };
-
-    if (toggle) {
-      on.focusin = button_handleFocus;
-      on.focusout = button_handleFocus;
-    }
-
-    var componentData = {
-      staticClass: 'btn',
-      class: computeClass(props),
-      props: button_computeLinkProps(props),
-      attrs: computeAttrs(props, data),
-      on: on
-    };
-    return h(link ? link_link["a" /* BLink */] : props.tag, Object(lib_esm["a" /* mergeData */])(data, componentData), children);
-  }
-});
 // EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/normalize-slot.js
 var utils_normalize_slot = __webpack_require__("365c");
 
@@ -113338,7 +115352,7 @@ var BModal = /*#__PURE__*/vue_runtime_esm["default"].extend({
               id: this.modalTitleId
             },
             // TODO: Rename slot to `title` and deprecate `modal-title`
-            domProps: this.hasNormalizedSlot(constants_slots["q" /* SLOT_NAME_MODAL_TITLE */]) ? {} : htmlOrText(this.titleHtml, this.title)
+            domProps: this.hasNormalizedSlot(constants_slots["q" /* SLOT_NAME_MODAL_TITLE */]) ? {} : Object(html["a" /* htmlOrText */])(this.titleHtml, this.title)
           }, // TODO: Rename slot to `title` and deprecate `modal-title`
           this.normalizeSlot(constants_slots["q" /* SLOT_NAME_MODAL_TITLE */], this.slotScope)), $closeButton];
         }
@@ -113373,14 +115387,14 @@ var BModal = /*#__PURE__*/vue_runtime_esm["default"].extend({
           var $cancelButton = h();
 
           if (!this.okOnly) {
-            $cancelButton = h(BButton, {
+            $cancelButton = h(button_button["a" /* BButton */], {
               props: {
                 variant: this.cancelVariant,
                 size: this.buttonSize,
                 disabled: this.cancelDisabled || this.busy || this.isTransitioning
               },
               // TODO: Rename slot to `cancel-button` and deprecate `modal-cancel`
-              domProps: this.hasNormalizedSlot(constants_slots["l" /* SLOT_NAME_MODAL_CANCEL */]) ? {} : htmlOrText(this.cancelTitleHtml, this.cancelTitle),
+              domProps: this.hasNormalizedSlot(constants_slots["l" /* SLOT_NAME_MODAL_CANCEL */]) ? {} : Object(html["a" /* htmlOrText */])(this.cancelTitleHtml, this.cancelTitle),
               on: {
                 click: this.onCancel
               },
@@ -113389,14 +115403,14 @@ var BModal = /*#__PURE__*/vue_runtime_esm["default"].extend({
             this.normalizeSlot(constants_slots["l" /* SLOT_NAME_MODAL_CANCEL */]));
           }
 
-          var $okButton = h(BButton, {
+          var $okButton = h(button_button["a" /* BButton */], {
             props: {
               variant: this.okVariant,
               size: this.buttonSize,
               disabled: this.okDisabled || this.busy || this.isTransitioning
             },
             // TODO: Rename slot to `ok-button` and deprecate `modal-ok`
-            domProps: this.hasNormalizedSlot(constants_slots["p" /* SLOT_NAME_MODAL_OK */]) ? {} : htmlOrText(this.okTitleHtml, this.okTitle),
+            domProps: this.hasNormalizedSlot(constants_slots["p" /* SLOT_NAME_MODAL_OK */]) ? {} : Object(html["a" /* htmlOrText */])(this.okTitleHtml, this.okTitle),
             on: {
               click: this.onOk
             },
@@ -113527,869 +115541,23 @@ var BModal = /*#__PURE__*/vue_runtime_esm["default"].extend({
     }
   }
 });
-// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/string.js
-var string = __webpack_require__("fa73");
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/dropdown/dropdown.js + 4 modules
+var dropdown_dropdown = __webpack_require__("dd9a");
 
-// EXTERNAL MODULE: ./node_modules/popper.js/dist/esm/popper.js
-var popper = __webpack_require__("f0bd");
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/dropdown/dropdown-item.js
+var dropdown_item = __webpack_require__("9eaa");
 
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/constants/popper.js
-var PLACEMENT_TOP_START = 'top-start';
-var PLACEMENT_TOP_END = 'top-end';
-var PLACEMENT_BOTTOM_START = 'bottom-start';
-var PLACEMENT_BOTTOM_END = 'bottom-end';
-var PLACEMENT_RIGHT_START = 'right-start';
-var PLACEMENT_RIGHT_END = 'right-end';
-var PLACEMENT_LEFT_START = 'left-start';
-var PLACEMENT_LEFT_END = 'left-end';
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/click-out.js
-
-
-
- // @vue/component
-
-var clickOutMixin = vue_runtime_esm["default"].extend({
-  data: function data() {
-    return {
-      listenForClickOut: false
-    };
-  },
-  watch: {
-    listenForClickOut: function listenForClickOut(newValue, oldValue) {
-      if (newValue !== oldValue) {
-        Object(utils_events["a" /* eventOff */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-
-        if (newValue) {
-          Object(utils_events["b" /* eventOn */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-        }
-      }
-    }
-  },
-  beforeCreate: function beforeCreate() {
-    // Declare non-reactive properties
-    this.clickOutElement = null;
-    this.clickOutEventName = null;
-  },
-  mounted: function mounted() {
-    if (!this.clickOutElement) {
-      this.clickOutElement = document;
-    }
-
-    if (!this.clickOutEventName) {
-      this.clickOutEventName = 'click';
-    }
-
-    if (this.listenForClickOut) {
-      Object(utils_events["b" /* eventOn */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-    }
-  },
-  beforeDestroy: function beforeDestroy() {
-    Object(utils_events["a" /* eventOff */])(this.clickOutElement, this.clickOutEventName, this._clickOutHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-  },
-  methods: {
-    isClickOut: function isClickOut(event) {
-      return !Object(dom["f" /* contains */])(this.$el, event.target);
-    },
-    _clickOutHandler: function _clickOutHandler(event) {
-      if (this.clickOutHandler && this.isClickOut(event)) {
-        this.clickOutHandler(event);
-      }
-    }
-  }
-});
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/focus-in.js
-
-
- // @vue/component
-
-var focusInMixin = vue_runtime_esm["default"].extend({
-  data: function data() {
-    return {
-      listenForFocusIn: false
-    };
-  },
-  watch: {
-    listenForFocusIn: function listenForFocusIn(newValue, oldValue) {
-      if (newValue !== oldValue) {
-        Object(utils_events["a" /* eventOff */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-
-        if (newValue) {
-          Object(utils_events["b" /* eventOn */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-        }
-      }
-    }
-  },
-  beforeCreate: function beforeCreate() {
-    // Declare non-reactive properties
-    this.focusInElement = null;
-  },
-  mounted: function mounted() {
-    if (!this.focusInElement) {
-      this.focusInElement = document;
-    }
-
-    if (this.listenForFocusIn) {
-      Object(utils_events["b" /* eventOn */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-    }
-  },
-  beforeDestroy: function beforeDestroy() {
-    Object(utils_events["a" /* eventOff */])(this.focusInElement, 'focusin', this._focusInHandler, events["s" /* EVENT_OPTIONS_NO_CAPTURE */]);
-  },
-  methods: {
-    _focusInHandler: function _focusInHandler(event) {
-      if (this.focusInHandler) {
-        this.focusInHandler(event);
-      }
-    }
-  }
-});
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/mixins/dropdown.js
-function dropdown_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function dropdown_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { dropdown_ownKeys(Object(source), true).forEach(function (key) { dropdown_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { dropdown_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function dropdown_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- // --- Constants ---
-
-var ROOT_EVENT_NAME_SHOWN = Object(utils_events["d" /* getRootEventName */])(components["d" /* NAME_DROPDOWN */], events["q" /* EVENT_NAME_SHOWN */]);
-var ROOT_EVENT_NAME_HIDDEN = Object(utils_events["d" /* getRootEventName */])(components["d" /* NAME_DROPDOWN */], events["h" /* EVENT_NAME_HIDDEN */]); // CSS selectors
-
-var SELECTOR_FORM_CHILD = '.dropdown form';
-var SELECTOR_ITEM = ['.dropdown-item', '.b-dropdown-form'].map(function (selector) {
-  return "".concat(selector, ":not(.disabled):not([disabled])");
-}).join(', '); // --- Helper methods ---
-// Return an array of visible items
-
-var dropdown_filterVisibles = function filterVisibles(els) {
-  return (els || []).filter(dom["q" /* isVisible */]);
-}; // --- Props ---
-
-
-var dropdown_props = Object(utils_props["c" /* makePropsConfigurable */])(Object(object["l" /* sortKeys */])(dropdown_objectSpread(dropdown_objectSpread({}, mixins_id["b" /* props */]), {}, {
-  // String: `scrollParent`, `window` or `viewport`
-  // HTMLElement: HTML Element reference
-  boundary: Object(utils_props["b" /* makeProp */])([safe_types["c" /* HTMLElement */], constants_props["n" /* PROP_TYPE_STRING */]], 'scrollParent'),
-  disabled: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  // Place left if possible
-  dropleft: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  // Place right if possible
-  dropright: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  // Place on top if possible
-  dropup: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  // Disable auto-flipping of menu from bottom <=> top
-  noFlip: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  // Number of pixels or a CSS unit value to offset menu
-  // (i.e. `1px`, `1rem`, etc.)
-  offset: Object(utils_props["b" /* makeProp */])(constants_props["k" /* PROP_TYPE_NUMBER_STRING */], 0),
-  popperOpts: Object(utils_props["b" /* makeProp */])(constants_props["l" /* PROP_TYPE_OBJECT */], {}),
-  // Right align menu (default is left align)
-  right: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false)
-})), components["d" /* NAME_DROPDOWN */]); // --- Mixin ---
-// @vue/component
-
-var dropdownMixin = vue_runtime_esm["default"].extend({
-  mixins: [mixins_id["a" /* idMixin */], listen_on_root["a" /* listenOnRootMixin */], clickOutMixin, focusInMixin],
-  provide: function provide() {
-    return {
-      bvDropdown: this
-    };
-  },
-  inject: {
-    bvNavbar: {
-      default: null
-    }
-  },
-  props: dropdown_props,
-  data: function data() {
-    return {
-      visible: false,
-      visibleChangePrevented: false
-    };
-  },
-  computed: {
-    inNavbar: function inNavbar() {
-      return !Object(inspect["f" /* isNull */])(this.bvNavbar);
-    },
-    toggler: function toggler() {
-      var toggle = this.$refs.toggle;
-      return toggle ? toggle.$el || toggle : null;
-    },
-    directionClass: function directionClass() {
-      if (this.dropup) {
-        return 'dropup';
-      } else if (this.dropright) {
-        return 'dropright';
-      } else if (this.dropleft) {
-        return 'dropleft';
-      }
-
-      return '';
-    },
-    boundaryClass: function boundaryClass() {
-      // Position `static` is needed to allow menu to "breakout" of the `scrollParent`
-      // boundaries when boundary is anything other than `scrollParent`
-      // See: https://github.com/twbs/bootstrap/issues/24251#issuecomment-341413786
-      return this.boundary !== 'scrollParent' && !this.inNavbar ? 'position-static' : '';
-    }
-  },
-  watch: {
-    visible: function visible(newValue, oldValue) {
-      if (this.visibleChangePrevented) {
-        this.visibleChangePrevented = false;
-        return;
-      }
-
-      if (newValue !== oldValue) {
-        var eventName = newValue ? events["p" /* EVENT_NAME_SHOW */] : events["i" /* EVENT_NAME_HIDE */];
-        var bvEvent = new bv_event_class["a" /* BvEvent */](eventName, {
-          cancelable: true,
-          vueTarget: this,
-          target: this.$refs.menu,
-          relatedTarget: null,
-          componentId: this.safeId ? this.safeId() : this.id || null
-        });
-        this.emitEvent(bvEvent);
-
-        if (bvEvent.defaultPrevented) {
-          // Reset value and exit if canceled
-          this.visibleChangePrevented = true;
-          this.visible = oldValue; // Just in case a child element triggered `this.hide(true)`
-
-          this.$off(events["h" /* EVENT_NAME_HIDDEN */], this.focusToggler);
-          return;
-        }
-
-        if (newValue) {
-          this.showMenu();
-        } else {
-          this.hideMenu();
-        }
-      }
-    },
-    disabled: function disabled(newValue, oldValue) {
-      if (newValue !== oldValue && newValue && this.visible) {
-        // Hide dropdown if disabled changes to true
-        this.visible = false;
-      }
-    }
-  },
-  created: function created() {
-    // Create private non-reactive props
-    this.$_popper = null;
-    this.$_hideTimeout = null;
-  },
-
-  /* istanbul ignore next */
-  deactivated: function deactivated() {
-    // In case we are inside a `<keep-alive>`
-    this.visible = false;
-    this.whileOpenListen(false);
-    this.destroyPopper();
-  },
-  beforeDestroy: function beforeDestroy() {
-    this.visible = false;
-    this.whileOpenListen(false);
-    this.destroyPopper();
-    this.clearHideTimeout();
-  },
-  methods: {
-    // Event emitter
-    emitEvent: function emitEvent(bvEvent) {
-      var type = bvEvent.type;
-      this.emitOnRoot(Object(utils_events["d" /* getRootEventName */])(components["d" /* NAME_DROPDOWN */], type), bvEvent);
-      this.$emit(type, bvEvent);
-    },
-    showMenu: function showMenu() {
-      var _this = this;
-
-      if (this.disabled) {
-        /* istanbul ignore next */
-        return;
-      } // Only instantiate Popper.js when dropdown is not in `<b-navbar>`
-
-
-      if (!this.inNavbar) {
-        if (typeof popper["a" /* default */] === 'undefined') {
-          /* istanbul ignore next */
-          Object(utils_warn["a" /* warn */])('Popper.js not found. Falling back to CSS positioning', components["d" /* NAME_DROPDOWN */]);
-        } else {
-          // For dropup with alignment we use the parent element as popper container
-          var el = this.dropup && this.right || this.split ? this.$el : this.$refs.toggle; // Make sure we have a reference to an element, not a component!
-
-          el = el.$el || el; // Instantiate Popper.js
-
-          this.createPopper(el);
-        }
-      } // Ensure other menus are closed
-
-
-      this.emitOnRoot(ROOT_EVENT_NAME_SHOWN, this); // Enable listeners
-
-      this.whileOpenListen(true); // Wrap in `$nextTick()` to ensure menu is fully rendered/shown
-
-      this.$nextTick(function () {
-        // Focus on the menu container on show
-        _this.focusMenu(); // Emit the shown event
-
-
-        _this.$emit(events["q" /* EVENT_NAME_SHOWN */]);
-      });
-    },
-    hideMenu: function hideMenu() {
-      this.whileOpenListen(false);
-      this.emitOnRoot(ROOT_EVENT_NAME_HIDDEN, this);
-      this.$emit(events["h" /* EVENT_NAME_HIDDEN */]);
-      this.destroyPopper();
-    },
-    createPopper: function createPopper(element) {
-      this.destroyPopper();
-      this.$_popper = new popper["a" /* default */](element, this.$refs.menu, this.getPopperConfig());
-    },
-    // Ensure popper event listeners are removed cleanly
-    destroyPopper: function destroyPopper() {
-      this.$_popper && this.$_popper.destroy();
-      this.$_popper = null;
-    },
-    // Instructs popper to re-computes the dropdown position
-    // useful if the content changes size
-    updatePopper: function updatePopper() {
-      try {
-        this.$_popper.scheduleUpdate();
-      } catch (_unused) {}
-    },
-    clearHideTimeout: function clearHideTimeout() {
-      clearTimeout(this.$_hideTimeout);
-      this.$_hideTimeout = null;
-    },
-    getPopperConfig: function getPopperConfig() {
-      var placement = PLACEMENT_BOTTOM_START;
-
-      if (this.dropup) {
-        placement = this.right ? PLACEMENT_TOP_END : PLACEMENT_TOP_START;
-      } else if (this.dropright) {
-        placement = PLACEMENT_RIGHT_START;
-      } else if (this.dropleft) {
-        placement = PLACEMENT_LEFT_START;
-      } else if (this.right) {
-        placement = PLACEMENT_BOTTOM_END;
-      }
-
-      var popperConfig = {
-        placement: placement,
-        modifiers: {
-          offset: {
-            offset: this.offset || 0
-          },
-          flip: {
-            enabled: !this.noFlip
-          }
-        }
-      };
-      var boundariesElement = this.boundary;
-
-      if (boundariesElement) {
-        popperConfig.modifiers.preventOverflow = {
-          boundariesElement: boundariesElement
-        };
-      }
-
-      return Object(object["h" /* mergeDeep */])(popperConfig, this.popperOpts || {});
-    },
-    // Turn listeners on/off while open
-    whileOpenListen: function whileOpenListen(isOpen) {
-      // Hide the dropdown when clicked outside
-      this.listenForClickOut = isOpen; // Hide the dropdown when it loses focus
-
-      this.listenForFocusIn = isOpen; // Hide the dropdown when another dropdown is opened
-
-      var method = isOpen ? '$on' : '$off';
-      this.$root[method](ROOT_EVENT_NAME_SHOWN, this.rootCloseListener);
-    },
-    rootCloseListener: function rootCloseListener(vm) {
-      if (vm !== this) {
-        this.visible = false;
-      }
-    },
-    // Public method to show dropdown
-    show: function show() {
-      var _this2 = this;
-
-      if (this.disabled) {
-        return;
-      } // Wrap in a `requestAF()` to allow any previous
-      // click handling to occur first
-
-
-      Object(dom["v" /* requestAF */])(function () {
-        _this2.visible = true;
-      });
-    },
-    // Public method to hide dropdown
-    hide: function hide() {
-      var refocus = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
-
-      /* istanbul ignore next */
-      if (this.disabled) {
-        return;
-      }
-
-      this.visible = false;
-
-      if (refocus) {
-        // Child element is closing the dropdown on click
-        this.$once(events["h" /* EVENT_NAME_HIDDEN */], this.focusToggler);
-      }
-    },
-    // Called only by a button that toggles the menu
-    toggle: function toggle(event) {
-      event = event || {}; // Early exit when not a click event or ENTER, SPACE or DOWN were pressed
-
-      var _event = event,
-          type = _event.type,
-          keyCode = _event.keyCode;
-
-      if (type !== 'click' && !(type === 'keydown' && [key_codes["c" /* CODE_ENTER */], key_codes["h" /* CODE_SPACE */], key_codes["a" /* CODE_DOWN */]].indexOf(keyCode) !== -1)) {
-        /* istanbul ignore next */
-        return;
-      }
-      /* istanbul ignore next */
-
-
-      if (this.disabled) {
-        this.visible = false;
-        return;
-      }
-
-      this.$emit(events["r" /* EVENT_NAME_TOGGLE */], event);
-      Object(utils_events["e" /* stopEvent */])(event); // Toggle visibility
-
-      if (this.visible) {
-        this.hide(true);
-      } else {
-        this.show();
-      }
-    },
-    // Mousedown handler for the toggle
-
-    /* istanbul ignore next */
-    onMousedown: function onMousedown(event) {
-      // We prevent the 'mousedown' event for the toggle to stop the
-      // 'focusin' event from being fired
-      // The event would otherwise be picked up by the global 'focusin'
-      // listener and there is no cross-browser solution to detect it
-      // relates to the toggle click
-      // The 'click' event will still be fired and we handle closing
-      // other dropdowns there too
-      // See https://github.com/bootstrap-vue/bootstrap-vue/issues/4328
-      Object(utils_events["e" /* stopEvent */])(event, {
-        propagation: false
-      });
-    },
-    // Called from dropdown menu context
-    onKeydown: function onKeydown(event) {
-      var keyCode = event.keyCode;
-
-      if (keyCode === key_codes["d" /* CODE_ESC */]) {
-        // Close on ESC
-        this.onEsc(event);
-      } else if (keyCode === key_codes["a" /* CODE_DOWN */]) {
-        // Down Arrow
-        this.focusNext(event, false);
-      } else if (keyCode === key_codes["i" /* CODE_UP */]) {
-        // Up Arrow
-        this.focusNext(event, true);
-      }
-    },
-    // If user presses ESC, close the menu
-    onEsc: function onEsc(event) {
-      if (this.visible) {
-        this.visible = false;
-        Object(utils_events["e" /* stopEvent */])(event); // Return focus to original trigger button
-
-        this.$once(events["h" /* EVENT_NAME_HIDDEN */], this.focusToggler);
-      }
-    },
-    // Called only in split button mode, for the split button
-    onSplitClick: function onSplitClick(event) {
-      /* istanbul ignore next */
-      if (this.disabled) {
-        this.visible = false;
-        return;
-      }
-
-      this.$emit(events["e" /* EVENT_NAME_CLICK */], event);
-    },
-    // Shared hide handler between click-out and focus-in events
-    hideHandler: function hideHandler(event) {
-      var _this3 = this;
-
-      var target = event.target;
-
-      if (this.visible && !Object(dom["f" /* contains */])(this.$refs.menu, target) && !Object(dom["f" /* contains */])(this.toggler, target)) {
-        this.clearHideTimeout();
-        this.$_hideTimeout = setTimeout(function () {
-          return _this3.hide();
-        }, this.inNavbar ? 300 : 0);
-      }
-    },
-    // Document click-out listener
-    clickOutHandler: function clickOutHandler(event) {
-      this.hideHandler(event);
-    },
-    // Document focus-in listener
-    focusInHandler: function focusInHandler(event) {
-      this.hideHandler(event);
-    },
-    // Keyboard nav
-    focusNext: function focusNext(event, up) {
-      var _this4 = this;
-
-      // Ignore key up/down on form elements
-      var target = event.target;
-
-      if (!this.visible || event && Object(dom["e" /* closest */])(SELECTOR_FORM_CHILD, target)) {
-        /* istanbul ignore next: should never happen */
-        return;
-      }
-
-      Object(utils_events["e" /* stopEvent */])(event);
-      this.$nextTick(function () {
-        var items = _this4.getItems();
-
-        if (items.length < 1) {
-          /* istanbul ignore next: should never happen */
-          return;
-        }
-
-        var index = items.indexOf(target);
-
-        if (up && index > 0) {
-          index--;
-        } else if (!up && index < items.length - 1) {
-          index++;
-        }
-
-        if (index < 0) {
-          /* istanbul ignore next: should never happen */
-          index = 0;
-        }
-
-        _this4.focusItem(index, items);
-      });
-    },
-    focusItem: function focusItem(index, items) {
-      var el = items.find(function (el, i) {
-        return i === index;
-      });
-      Object(dom["d" /* attemptFocus */])(el);
-    },
-    getItems: function getItems() {
-      // Get all items
-      return dropdown_filterVisibles(Object(dom["x" /* selectAll */])(SELECTOR_ITEM, this.$refs.menu));
-    },
-    focusMenu: function focusMenu() {
-      Object(dom["d" /* attemptFocus */])(this.$refs.menu);
-    },
-    focusToggler: function focusToggler() {
-      var _this5 = this;
-
-      this.$nextTick(function () {
-        Object(dom["d" /* attemptFocus */])(_this5.toggler);
-      });
-    }
-  }
-});
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/dropdown/dropdown.js
-function dropdown_dropdown_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function dropdown_dropdown_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { dropdown_dropdown_ownKeys(Object(source), true).forEach(function (key) { dropdown_dropdown_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { dropdown_dropdown_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function dropdown_dropdown_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-
-
-
-
-
-
-
-
-
-
-
-
- // --- Props ---
-
-var dropdown_dropdown_props = Object(utils_props["c" /* makePropsConfigurable */])(Object(object["l" /* sortKeys */])(dropdown_dropdown_objectSpread(dropdown_dropdown_objectSpread(dropdown_dropdown_objectSpread({}, mixins_id["b" /* props */]), dropdown_props), {}, {
-  block: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  html: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */]),
-  // If `true`, only render menu contents when open
-  lazy: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  menuClass: Object(utils_props["b" /* makeProp */])(constants_props["d" /* PROP_TYPE_ARRAY_OBJECT_STRING */]),
-  noCaret: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  role: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'menu'),
-  size: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */]),
-  split: Object(utils_props["b" /* makeProp */])(constants_props["f" /* PROP_TYPE_BOOLEAN */], false),
-  splitButtonType: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'button', function (value) {
-    return Object(array["a" /* arrayIncludes */])(['button', 'submit', 'reset'], value);
-  }),
-  splitClass: Object(utils_props["b" /* makeProp */])(constants_props["d" /* PROP_TYPE_ARRAY_OBJECT_STRING */]),
-  splitHref: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */]),
-  splitTo: Object(utils_props["b" /* makeProp */])(constants_props["m" /* PROP_TYPE_OBJECT_STRING */]),
-  splitVariant: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */]),
-  text: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */]),
-  toggleClass: Object(utils_props["b" /* makeProp */])(constants_props["d" /* PROP_TYPE_ARRAY_OBJECT_STRING */]),
-  toggleTag: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'button'),
-  // TODO: This really should be `toggleLabel`
-  toggleText: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'Toggle dropdown'),
-  variant: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */], 'secondary')
-})), components["d" /* NAME_DROPDOWN */]); // --- Main component ---
-// @vue/component
-
-var BDropdown = /*#__PURE__*/vue_runtime_esm["default"].extend({
-  name: components["d" /* NAME_DROPDOWN */],
-  mixins: [mixins_id["a" /* idMixin */], dropdownMixin, normalize_slot["a" /* normalizeSlotMixin */]],
-  props: dropdown_dropdown_props,
-  computed: {
-    dropdownClasses: function dropdownClasses() {
-      var block = this.block,
-          split = this.split;
-      return [this.directionClass, this.boundaryClass, {
-        show: this.visible,
-        // The 'btn-group' class is required in `split` mode for button alignment
-        // It needs also to be applied when `block` is disabled to allow multiple
-        // dropdowns to be aligned one line
-        'btn-group': split || !block,
-        // When `block` is enabled and we are in `split` mode the 'd-flex' class
-        // needs to be applied to allow the buttons to stretch to full width
-        'd-flex': block && split
-      }];
-    },
-    menuClasses: function menuClasses() {
-      return [this.menuClass, {
-        'dropdown-menu-right': this.right,
-        show: this.visible
-      }];
-    },
-    toggleClasses: function toggleClasses() {
-      var split = this.split;
-      return [this.toggleClass, {
-        'dropdown-toggle-split': split,
-        'dropdown-toggle-no-caret': this.noCaret && !split
-      }];
-    }
-  },
-  render: function render(h) {
-    var visible = this.visible,
-        variant = this.variant,
-        size = this.size,
-        block = this.block,
-        disabled = this.disabled,
-        split = this.split,
-        role = this.role,
-        hide = this.hide,
-        toggle = this.toggle;
-    var commonProps = {
-      variant: variant,
-      size: size,
-      block: block,
-      disabled: disabled
-    };
-    var $buttonChildren = this.normalizeSlot(constants_slots["a" /* SLOT_NAME_BUTTON_CONTENT */]);
-    var buttonContentDomProps = this.hasNormalizedSlot(constants_slots["a" /* SLOT_NAME_BUTTON_CONTENT */]) ? {} : htmlOrText(this.html, this.text);
-    var $split = h();
-
-    if (split) {
-      var splitTo = this.splitTo,
-          splitHref = this.splitHref,
-          splitButtonType = this.splitButtonType;
-
-      var btnProps = dropdown_dropdown_objectSpread(dropdown_dropdown_objectSpread({}, commonProps), {}, {
-        variant: this.splitVariant || variant
-      }); // We add these as needed due to <router-link> issues with
-      // defined property with `undefined`/`null` values
-
-
-      if (splitTo) {
-        btnProps.to = splitTo;
-      } else if (splitHref) {
-        btnProps.href = splitHref;
-      } else if (splitButtonType) {
-        btnProps.type = splitButtonType;
-      }
-
-      $split = h(BButton, {
-        class: this.splitClass,
-        attrs: {
-          id: this.safeId('_BV_button_')
-        },
-        props: btnProps,
-        domProps: buttonContentDomProps,
-        on: {
-          click: this.onSplitClick
-        },
-        ref: 'button'
-      }, $buttonChildren); // Overwrite button content for the toggle when in `split` mode
-
-      $buttonChildren = [h('span', {
-        class: ['sr-only']
-      }, [this.toggleText])];
-      buttonContentDomProps = {};
-    }
-
-    var $toggle = h(BButton, {
-      staticClass: 'dropdown-toggle',
-      class: this.toggleClasses,
-      attrs: {
-        id: this.safeId('_BV_toggle_'),
-        'aria-haspopup': 'true',
-        'aria-expanded': Object(string["d" /* toString */])(visible)
-      },
-      props: dropdown_dropdown_objectSpread(dropdown_dropdown_objectSpread({}, commonProps), {}, {
-        tag: this.toggleTag,
-        block: block && !split
-      }),
-      domProps: buttonContentDomProps,
-      on: {
-        mousedown: this.onMousedown,
-        click: toggle,
-        keydown: toggle // Handle ENTER, SPACE and DOWN
-
-      },
-      ref: 'toggle'
-    }, $buttonChildren);
-    var $menu = h('ul', {
-      staticClass: 'dropdown-menu',
-      class: this.menuClasses,
-      attrs: {
-        role: role,
-        tabindex: '-1',
-        'aria-labelledby': this.safeId(split ? '_BV_button_' : '_BV_toggle_')
-      },
-      on: {
-        keydown: this.onKeydown // Handle UP, DOWN and ESC
-
-      },
-      ref: 'menu'
-    }, [!this.lazy || visible ? this.normalizeSlot(constants_slots["b" /* SLOT_NAME_DEFAULT */], {
-      hide: hide
-    }) : h()]);
-    return h('div', {
-      staticClass: 'dropdown b-dropdown',
-      class: this.dropdownClasses,
-      attrs: {
-        id: this.safeId()
-      }
-    }, [$split, $toggle, $menu]);
-  }
-});
-// CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/dropdown/dropdown-item.js
-function dropdown_item_ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function dropdown_item_objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { dropdown_item_ownKeys(Object(source), true).forEach(function (key) { dropdown_item_defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { dropdown_item_ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function dropdown_item_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-
-
-
-
-
-
-
-
-
- // --- Props ---
-
-var dropdown_item_linkProps = Object(object["i" /* omit */])(link_link["b" /* props */], ['event', 'routerTag']);
-var dropdown_item_props = Object(utils_props["c" /* makePropsConfigurable */])(Object(object["l" /* sortKeys */])(dropdown_item_objectSpread(dropdown_item_objectSpread({}, dropdown_item_linkProps), {}, {
-  linkClass: Object(utils_props["b" /* makeProp */])(constants_props["d" /* PROP_TYPE_ARRAY_OBJECT_STRING */]),
-  variant: Object(utils_props["b" /* makeProp */])(constants_props["n" /* PROP_TYPE_STRING */])
-})), components["e" /* NAME_DROPDOWN_ITEM */]); // --- Main component ---
-// @vue/component
-
-var BDropdownItem = /*#__PURE__*/vue_runtime_esm["default"].extend({
-  name: components["e" /* NAME_DROPDOWN_ITEM */],
-  mixins: [mixins_attrs["a" /* attrsMixin */], normalize_slot["a" /* normalizeSlotMixin */]],
-  inject: {
-    bvDropdown: {
-      default: null
-    }
-  },
-  inheritAttrs: false,
-  props: dropdown_item_props,
-  computed: {
-    computedAttrs: function computedAttrs() {
-      return dropdown_item_objectSpread(dropdown_item_objectSpread({}, this.bvAttrs), {}, {
-        role: 'menuitem'
-      });
-    }
-  },
-  methods: {
-    closeDropdown: function closeDropdown() {
-      var _this = this;
-
-      // Close on next animation frame to allow <b-link> time to process
-      Object(dom["v" /* requestAF */])(function () {
-        if (_this.bvDropdown) {
-          _this.bvDropdown.hide(true);
-        }
-      });
-    },
-    onClick: function onClick(event) {
-      this.$emit(events["e" /* EVENT_NAME_CLICK */], event);
-      this.closeDropdown();
-    }
-  },
-  render: function render(h) {
-    var linkClass = this.linkClass,
-        variant = this.variant,
-        active = this.active,
-        disabled = this.disabled,
-        onClick = this.onClick,
-        bvAttrs = this.bvAttrs;
-    return h('li', {
-      class: bvAttrs.class,
-      style: bvAttrs.style,
-      attrs: {
-        role: 'presentation'
-      }
-    }, [h(link_link["a" /* BLink */], {
-      staticClass: 'dropdown-item',
-      class: [linkClass, dropdown_item_defineProperty({}, "text-".concat(variant), variant && !(active || disabled))],
-      props: Object(utils_props["d" /* pluckProps */])(dropdown_item_linkProps, this.$props),
-      attrs: this.computedAttrs,
-      on: {
-        click: onClick
-      },
-      ref: 'item'
-    }, this.normalizeSlot())]);
-  }
-});
 // EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/pagination/pagination.js + 1 modules
 var pagination = __webpack_require__("26d2");
 
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/constants/regex.js
+var regex = __webpack_require__("992e");
+
 // EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/config.js + 1 modules
 var config = __webpack_require__("228e");
+
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/utils/string.js
+var string = __webpack_require__("fa73");
 
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/utils/css-escape.js
 
@@ -115264,7 +116432,7 @@ var formOptionsMixin = vue_runtime_esm["default"].extend({
         var text = get_get(option, this.textField);
         return {
           value: Object(inspect["j" /* isUndefined */])(value) ? key || text : value,
-          text: html_stripTags(String(Object(inspect["j" /* isUndefined */])(text) ? key : text)),
+          text: Object(html["b" /* stripTags */])(String(Object(inspect["j" /* isUndefined */])(text) ? key : text)),
           html: get_get(option, this.htmlField),
           disabled: Boolean(get_get(option, this.disabledField))
         };
@@ -115273,7 +116441,7 @@ var formOptionsMixin = vue_runtime_esm["default"].extend({
 
       return {
         value: key || option,
-        text: html_stripTags(String(option)),
+        text: Object(html["b" /* stripTags */])(String(option)),
         disabled: false
       };
     },
@@ -115417,7 +116585,7 @@ var formRadioCheckGroupMixin = vue_runtime_esm["default"].extend({
         attrs: attrs,
         key: key
       }, [h('span', {
-        domProps: htmlOrText(option.html, option.text)
+        domProps: Object(html["a" /* htmlOrText */])(option.html, option.text)
       })]);
     });
     return h('div', {
@@ -115545,126 +116713,9 @@ var SidebarFormLighterBlue_component = Object(componentNormalizer["a" /* default
 )
 
 /* harmony default export */ var SidebarFormLighterBlue = (SidebarFormLighterBlue_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=template&id=a99b8d22&
-var ActivityLogvue_type_template_id_a99b8d22_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',[_c('sidebar-form',{attrs:{"id":"activity_log","show_sidebar":_vm.flag.activity_log},on:{"toggle-sidebar":function($event){return _vm.show_modal()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Activity Log")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[(_vm.log_data != null)?_c('div',{staticClass:"col-md-12"},[(_vm.log_data.length)?_c('ul',{staticClass:"timeline agent_agreement_history mt-2"},_vm._l((_vm.log_data),function(aslLog,aslLogIndex){return _c('li',{key:aslLogIndex,staticClass:"timeline-item"},[_c('span',{staticClass:"timeline-point timeline-point-indicator"}),_c('div',{staticClass:"timeline-event"},[_c('div',{staticClass:"d-flex justify-content-between flex-sm-row flex-column mb-sm-0 mb-1"},[_c('h6',{domProps:{"innerHTML":_vm._s(aslLog.action)}}),_c('span',{staticClass:"timeline-event-time",domProps:{"innerHTML":_vm._s(_vm.dNow(aslLog.created_at))}})]),_c('p',[_c('span',{domProps:{"innerHTML":_vm._s(aslLog.subject)}}),_vm._v(" by "),(aslLog.user)?_c('b',{domProps:{"innerHTML":_vm._s(aslLog.user.name)}}):_vm._e()])])])}),0):_c('h5',{staticClass:"text-center"},[_vm._v("Loading ....")])]):_c('div',{staticClass:"col-md-12"},[_c('h5',{staticClass:"text-center text-warning"},[_c('i',{staticClass:"fa fa-exclamation-triangle",attrs:{"aria-hidden":"true"}}),_vm._v(" Found No Activity Log")])])])])])],1)}
-var ActivityLogvue_type_template_id_a99b8d22_staticRenderFns = []
+// EXTERNAL MODULE: ./components/SamsPayUclan/Partials/ActivityLog.vue + 4 modules
+var ActivityLog = __webpack_require__("a493");
 
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=template&id=a99b8d22&
-
-// EXTERNAL MODULE: ./components/SidebarForm.vue + 4 modules
-var SidebarForm = __webpack_require__("0c2a");
-
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=script&lang=js&
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-
-
-
-
-/* harmony default export */ var ActivityLogvue_type_script_lang_js_ = ({
-    name: 'ActivityLog',
-    props: ['log_data'],
-    components:{
-        SidebarForm: SidebarForm["a" /* default */],
-    },
-    data:()=>{
-        return {
-            flag: {
-                activity_log: false,
-            }
-        };
-    },
-    methods:{
-        show_modal: function(){
-            this.flag.activity_log = !this.flag.activity_log;
-        },
-        // showAgentStudentListActiviyLog: async function () {
-            
-        //     this.toggle_modal_agent_student_list_activity_log()
-        //     var ref=this;
-        //     var jq=ref.jq();
-        //     try {
-        //         var res = await jq.get(ref.url('api/v1/university/ajax/get_student_list_activity_log'));
-        //         this.agentStudentListActivitylog = res.data.data
-
-        //     } catch (err) {
-        //         ref.alert(ref.err_msg(err), 'error');
-        //     }
-
-        // },
-    },
-    computed: {
-    },
-    created: function(){
-        this.setup_urls();
-    },
-    mounted: async function(){
-        feather_default.a.replace();
-    }
-});
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Partials/ActivityLog.vue?vue&type=script&lang=js&
- /* harmony default export */ var Partials_ActivityLogvue_type_script_lang_js_ = (ActivityLogvue_type_script_lang_js_); 
-// CONCATENATED MODULE: ./components/SamsPayUclan/Partials/ActivityLog.vue
-
-
-
-
-
-/* normalize component */
-
-var ActivityLog_component = Object(componentNormalizer["a" /* default */])(
-  Partials_ActivityLogvue_type_script_lang_js_,
-  ActivityLogvue_type_template_id_a99b8d22_render,
-  ActivityLogvue_type_template_id_a99b8d22_staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* harmony default export */ var ActivityLog = (ActivityLog_component.exports);
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Partials/AgentRemarks.vue?vue&type=template&id=06eab88e&
 var AgentRemarksvue_type_template_id_06eab88e_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',[(_vm.permission_check('agent_remarks_view'))?_c('div',{staticClass:"card wait_agent_remarks"},[_c('div',{staticClass:"card-body"},[_c('div',{staticClass:"row"},[(_vm.permission_check('agent_remarks_add'))?_c('div',{staticClass:"col-sm-12 d-flex"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.agent_remarks.remarks),expression:"agent_remarks.remarks"}],staticClass:"form-control",attrs:{"placeholder":"Enter remarks"},domProps:{"value":(_vm.agent_remarks.remarks)},on:{"keyup":function($event){if(!$event.type.indexOf('key')&&_vm._k($event.keyCode,"enter",13,$event.key,"Enter")){ return null; }return _vm.saveRemarks()},"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.agent_remarks, "remarks", $event.target.value)}}}),_c('div',{staticClass:"ml-1"},[(_vm.editItem.id)?_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light float-right",on:{"click":function($event){return _vm.updateRemarks(_vm.editItem)}}},[_vm._v("Update")]):_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light float-right",on:{"click":function($event){return _vm.saveRemarks()}}},[_vm._v("Save")])])]):_vm._e()]),(_vm.permission_check('agent_remarks_view'))?_c('div',{staticClass:"form-row agent_remarks_list mt-1"},[_c('div',{staticClass:"col-12"},_vm._l((_vm.remarksListData),function(item,index){return _c('div',{key:index,staticClass:"form-row mt-1"},[(item.remarks_by_me)?_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col-sm-7"},[_c('div',{staticClass:"d-flex align-items-center"},[(item.created_by)?_c('div',{staticClass:"avatar bg-light-danger mr-1"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.created_by.name),expression:"item.created_by.name"}],staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(item.created_by.name))}})]):_vm._e(),_c('div',[_c('div',{staticClass:"remarks_text_by_me"},[_c('p',{staticClass:"p-0 m-0 mb-25",domProps:{"innerHTML":_vm._s(item.remarks_by_me)}})]),_c('small',{domProps:{"innerHTML":_vm._s(_vm.dNow(item.created_at, 'MMMM Do YYYY, h:mm:ss a'))}})]),_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit'),expression:"'Edit'"}],staticClass:"fa fa-pencil cursor-pointer ml-1 mr-1",on:{"click":function($event){return _vm.editData(item)}}}),_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete'),expression:"'Delete'"}],staticClass:"fa fa-trash-o cursor-pointer text-danger",on:{"click":function($event){return _vm.deleteData(item)}}})])])])]):_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col-sm-7"},[_c('div',{staticClass:"d-flex align-items-center"},[(item.created_by)?_c('div',{staticClass:"avatar bg-light-danger mr-1"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.created_by.name),expression:"item.created_by.name"}],staticClass:"avatar-content",domProps:{"innerHTML":_vm._s(_vm.avatarText(item.created_by.name))}})]):_vm._e(),_c('div',[_c('div',{staticClass:"remarks_text_other"},[_c('p',{staticClass:"p-0 m-0 mb-25",domProps:{"innerHTML":_vm._s(item.remarks_by_other)}})]),_c('small',{domProps:{"innerHTML":_vm._s(_vm.dNow(item.created_at))}})])])]),_c('div',{staticClass:"col-sm-6"})])])])}),0)]):_vm._e()])]):_vm._e()])}
 var AgentRemarksvue_type_template_id_06eab88e_staticRenderFns = []
@@ -116598,11 +117649,11 @@ var vue_feather_icons_es = __webpack_require__("0a35");
     },
     components:{
         MainLayout: MainLayout["a" /* default */],
-        ActivityLog: ActivityLog,
+        ActivityLog: ActivityLog["a" /* default */],
         AgentRemarks: AgentRemarks,
         BModal: BModal,
-        BDropdown: BDropdown,
-        BDropdownItem: BDropdownItem,
+        BDropdown: dropdown_dropdown["a" /* BDropdown */],
+        BDropdownItem: dropdown_item["a" /* BDropdownItem */],
         BPagination: pagination["a" /* BPagination */],
         BFormGroup: BFormGroup,
         BFormRadioGroup: BFormRadioGroup,
@@ -117362,7 +118413,7 @@ var vue_feather_icons_es = __webpack_require__("0a35");
         gen_download_url: function () {
             var ref=this;
             var jq=this.jq();
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             this.download_url = ref.url('download/agency_list/'+hash_ids.encode(institute_id));
             this.search.auth_id = ref.store_auth_user.id
@@ -117887,6 +118938,9 @@ var IntakeListvue_type_template_id_368f4a0e_staticRenderFns = []
 
 
 // CONCATENATED MODULE: ./components/SamsPayUclan/Settings/IntakeList.vue?vue&type=template&id=368f4a0e&
+
+// EXTERNAL MODULE: ./components/SidebarForm.vue + 4 modules
+var SidebarForm = __webpack_require__("0c2a");
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/IntakeList.vue?vue&type=script&lang=js&
 //
@@ -123462,6 +124516,9 @@ var stableSort = function stableSort(array, compareFn) {
     return e[1];
   });
 };
+// EXTERNAL MODULE: ./node_modules/bootstrap-vue/esm/components/link/link.js + 1 modules
+var link_link = __webpack_require__("aa59");
+
 // CONCATENATED MODULE: ./node_modules/bootstrap-vue/esm/components/nav/nav.js
 function nav_defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
@@ -125205,7 +126262,7 @@ var AssignTask_component = Object(componentNormalizer["a" /* default */])(
     },
     components:{
         MainLayout: MainLayout["a" /* default */],
-        BPagination: pagination["a" /* BPagination */], BModal: BModal, BDropdown: BDropdown, BDropdownItem: BDropdownItem, BFormGroup: BFormGroup, BFormRadioGroup: BFormRadioGroup,
+        BPagination: pagination["a" /* BPagination */], BModal: BModal, BDropdown: dropdown_dropdown["a" /* BDropdown */], BDropdownItem: dropdown_item["a" /* BDropdownItem */], BFormGroup: BFormGroup, BFormRadioGroup: BFormRadioGroup,
         // BPagination, BModal,
         // SidebarForm,
         UserPlusIcon: vue_feather_icons_es["k" /* UserPlusIcon */], 
@@ -125214,7 +126271,7 @@ var AssignTask_component = Object(componentNormalizer["a" /* default */])(
         //BAvatar,
         //MessageSquareIcon, SendIcon, CheckSquareIcon,
         StudentListRequest: StudentListRequest,
-        ActivityLog: ActivityLog,
+        ActivityLog: ActivityLog["a" /* default */],
         AssignTask: AssignTask,
     },
     data:()=>{
@@ -125659,7 +126716,7 @@ var AssignTask_component = Object(componentNormalizer["a" /* default */])(
         gen_download_url: function (status = '') {
             var ref=this;
             var jq=this.jq();
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/intake_wise_agent_list/'+hash_ids.encode(ref.info.intake.id, institute_id));
             this.search.auth_id = ref.store_auth_user.id
@@ -126188,17 +127245,14 @@ var EnrolledUniStudentList_component = Object(componentNormalizer["a" /* default
 )
 
 /* harmony default export */ var EnrolledUniStudentList_ = (EnrolledUniStudentList_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Gateway/InternationalOfficeStudentList .vue?vue&type=template&id=0efb1d97&
-var InternationalOfficeStudentList_vue_type_template_id_0efb1d97_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return (_vm.auth_user)?_c('div',[(_vm.permission_check('international_office'))?_c('div',[_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"card bg-light-gray mb-1"},[_c('div',{staticClass:"card-body"},[_vm._m(0),_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-2"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.uni_ref_no),expression:"search.uni_ref_no"}],staticClass:"form-control",attrs:{"type":"text","id":"uni_ref_no","placeholder":"Student ID"},domProps:{"value":(_vm.search.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "uni_ref_no", $event.target.value)}}})]),_c('div',{staticClass:"col-md-2"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.first_name),expression:"search.first_name"}],staticClass:"form-control",attrs:{"type":"text","id":"first_name","placeholder":"First Name"},domProps:{"value":(_vm.search.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "first_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-2"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.last_name),expression:"search.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"last_name","placeholder":"Last Name"},domProps:{"value":(_vm.search.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "last_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-2"},[_c('treeselect',{attrs:{"options":_vm.courseLevelList,"id":"course_level_id","placeholder":"Select Course Level","autocomplete":"off"},model:{value:(_vm.search.course_level_id),callback:function ($$v) {_vm.$set(_vm.search, "course_level_id", $$v)},expression:"search.course_level_id"}})],1),_c('div',{staticClass:"col-md-2"},[_c('treeselect',{attrs:{"options":_vm.countryList,"id":"country_id","placeholder":"Select Country","autocomplete":"off"},model:{value:(_vm.search.country_id),callback:function ($$v) {_vm.$set(_vm.search, "country_id", $$v)},expression:"search.country_id"}})],1),_c('div',{staticClass:"col-md-2"},[_c('treeselect',{attrs:{"options":_vm.verificationStatusList,"id":"verify","placeholder":"Verification Status","autocomplete":"off"},model:{value:(_vm.search.verification_status),callback:function ($$v) {_vm.$set(_vm.search, "verification_status", $$v)},expression:"search.verification_status"}})],1)]),_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.agent_tagged_statuses_treeselect,"id":"agent_tagged_status","placeholder":"Agent Status","autocomplete":"off"},model:{value:(_vm.search.agent_tagged_status),callback:function ($$v) {_vm.$set(_vm.search, "agent_tagged_status", $$v)},expression:"search.agent_tagged_status"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.student_enrollment_statuses_treeselect,"id":"student_enrollment_status","placeholder":"Student Status","autocomplete":"off"},model:{value:(_vm.search.student_enrollment_status),callback:function ($$v) {_vm.$set(_vm.search, "student_enrollment_status", $$v)},expression:"search.student_enrollment_status"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.io_statuses_treeselect,"id":"io_status","placeholder":"IO Status","autocomplete":"off"},model:{value:(_vm.search.io_status),callback:function ($$v) {_vm.$set(_vm.search, "io_status", $$v)},expression:"search.io_status"}})],1),_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col-md-6"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_vm._v("Search")])]),_c('div',{staticClass:"col-md-6"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_vm._v("Clear")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"col-md-12 d-flex content-header pt-2 pb-1"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-7"},[(_vm.agentListInfo.agent_company)?_c('div',{staticClass:"d-flex p-50 border-radius-10 box-shadow-inset"},[(_vm.agentListInfo.agent_company.country)?_c('div',{staticClass:"avatar-wrapper"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(_vm.agentListInfo.agent_company.country.name),expression:"agentListInfo.agent_company.country.name"}],staticClass:"avatar  mr-1"},[_c('img',{attrs:{"src":_vm.agentListInfo.agent_company.country.flag_url,"alt":"Avatar","height":"32","width":"32"}})])]):_c('router-link',{staticClass:"d-flex",attrs:{"to":"/settings/agent-account-managers"}},[_c('div',{staticClass:"avatar-wrapper align-center"},[_c('div',{staticClass:"avatar bg-light-warning mr-1"},[_c('small',{staticClass:"avatar-content"},[_c('user-plus-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])]),_c('div',[_c('h5',{staticClass:"d-flex",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.agent_company.name)}}),_c('p',[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Banner Code'),expression:"'Banner Code'"}],staticClass:"badge badge-pill badge-light-primary cursor-pointer",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.agent_company.agent_code)},on:{"click":function($event){return _vm.gotoAgentProfilePage(_vm.agentListInfo)}}}),(_vm.agentListInfo.agent_company.territory)?_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Primary Market For Commission'),expression:"'Primary Market For Commission'"}],staticClass:"badge badge-pill badge-light-info ml-50",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.agent_company.territory.name)}}):_vm._e()])])],1):_vm._e()]),_c('div',{staticClass:"col-md-5 p-0"},[_c('div',{staticClass:"p-50 border-radius-10 box-shadow-inset"},[_vm._v(" List Ref: "),_c('span',{staticClass:"text-uclan",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.list_code)}}),_c('br'),_vm._v(" Submitted: "),_c('small',{domProps:{"innerHTML":_vm._s(_vm.dDate(_vm.agentListInfo.submitted_at))}}),_c('br'),(_vm.cn(_vm.agentListInfo, 'agent_company.assigned_account_manager'))?_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Account Manager'),expression:"'Account Manager'"}]},[_vm._v("AM: "),_c('span',{staticClass:"font-weight-bold",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.agentListInfo, 'agent_company.assigned_account_manager.name'))}})]):_vm._e()])])]),_c('div',{staticClass:"col-md-6 text-right"},[(_vm.disabled == true)?_c('span',{staticClass:"badge badge-pill badge-light-success font-size-15 p-75 mr-1"},[_vm._v(" Completed "),_c('i',{staticClass:"fa fa-check ml-1 text-success"})]):_vm._e(),(_vm.completeButtonShow && _vm.disabled != true)?_c('button',{class:_vm.disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1',on:{"click":function($event){return _vm.submit_to_finance_office()}}},[_c('i',{staticClass:"fa fa-paper-plane-o",attrs:{"aria-hidden":"true"}}),_c('span',[_vm._v(" Mark as Complete")])]):_vm._e(),(_vm.info.review_reason)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Review Reason: '+_vm.info.review_reason),expression:"'Review Reason: '+info.review_reason"}],staticClass:"fa fa-info-circle text-warning fa-lg mr-1",attrs:{"aria-hidden":"true"}}):_vm._e(),_c('a',{staticClass:"btn btn-primary waves-effect mr-1",attrs:{"download":"","href":_vm.info.download_url}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-secondary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-6 pl-2"},[_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-primary mr-1",domProps:{"innerHTML":_vm._s('Total - ' + _vm.agentListStudentCount.total_students)},on:{"click":function($event){return _vm.getStatusWiseListData('')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Properly Tagged'),expression:"'Agent Properly Tagged'"}],staticClass:"cursor-pointer badge badge-pill badge-light-success mr-1",domProps:{"innerHTML":_vm._s('Tagged - ' + _vm.agentListStudentCount.total_student_tagged)},on:{"click":function($event){return _vm.getStatusWiseListData('tagged')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Not Tagged'),expression:"'Agent Not Tagged'"}],staticClass:"cursor-pointer badge badge-pill badge-light-danger mr-1",domProps:{"innerHTML":_vm._s('Not Tagged - ' + _vm.agentListStudentCount.total_student_not_tagged)},on:{"click":function($event){return _vm.getStatusWiseListData('not_tagged')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Auto Verified'),expression:"'Auto Verified'"}],staticClass:"cursor-pointer badge badge-pill badge-light-success mr-1",domProps:{"innerHTML":_vm._s('Verified - ' + _vm.agentListStudentCount.total_student_verified)},on:{"click":function($event){return _vm.getStatusWiseListData('verified')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Auto Unverified'),expression:"'Auto Unverified'"}],staticClass:"cursor-pointer badge badge-pill badge-light-danger mr-1",domProps:{"innerHTML":_vm._s('Unverified - ' + _vm.agentListStudentCount.total_student_unverified)},on:{"click":function($event){return _vm.getStatusWiseListData('unverified')}}}),(_vm.agentStudentListData && _vm.agentStudentListData.length && _vm.totalCommissionAmount == 0)?_c('b',{domProps:{"innerHTML":_vm._s('Total Commission: 0')}}):_vm._e(),(_vm.agentStudentListData && _vm.agentStudentListData.length && _vm.totalCommissionAmount > 0)?_c('b',{domProps:{"innerHTML":_vm._s('Total Commission: £ ' + _vm.integer(_vm.totalCommissionAmount))}}):_vm._e()]),_c('div',{staticClass:"col-md-6 text-right"},[(_vm.agentStudentListData && _vm.agentStudentListData.find(function (data) { return data.batch_checked == true; }))?_c('b-dropdown',{staticClass:"mb-1",attrs:{"size":"sm","id":"dropdown_button","variant":"outline-primary"},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"14px","font-weight":"700"},domProps:{"innerHTML":_vm._s('Select IO.STATUS For Selected Students')}})]},proxy:true}],null,false,3980946303)},_vm._l((_vm.studentIoStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.selectedStudentsIoStatusUpdate(dropdown, _vm.agentListInfo.id)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1):_vm._e(),_c('b-dropdown',{staticClass:"text-dark",attrs:{"id":"dropdown-dropleft","dropleft":"","size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-plus-circle font-size-20",attrs:{"aria-hidden":"true"}})])]},proxy:true}],null,false,347650610)},[(_vm.permission_check('communications'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_list_requests(_vm.agentListInfo)}}},[_c('div',{staticClass:"position-relative d-inline-block mr-1"},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Communicate with the agent about the list'),expression:"'Communicate with the agent about the list'"}],staticClass:"fa fa-comment-o"}),_c('span',{staticClass:"badge badge-pill badge-light-success badge-up text-success",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.total_communication_count)}})]),_vm._v(" Communication ")]):_vm._e(),(_vm.permission_check('task_add'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_assign_task_modal(_vm.agentListInfo)}}},[_c('div',{staticClass:"position-relative d-inline-block mr-1"},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Assign a task'),expression:"'Assign a task'"}],staticClass:"fa fa-check-square-o custom-class"}),_c('span',{staticClass:"badge badge-pill badge-light-success badge-up text-success",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.total_task_count)}})]),_vm._v(" Assign a task ")]):_vm._e(),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_agent_student_list_activity_log(_vm.agentListInfo)}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Activity Log for the List'),expression:"'Activity Log for the List'"}],staticClass:"fa fa-clock-o cursor-pointer mr-1"}),_vm._v(" Activity Log ")])],1)],1)]),_c('div',{staticClass:"card-datatable table-responsive p-0"},[_c('table',{staticClass:"table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',{staticClass:"px-1"},[_vm._v("#")]),(_vm.disabled != true)?_c('th',{staticClass:"text-center px-1"},[(_vm.agentStudentListData && _vm.agentStudentListData.length && _vm.agentStudentListData.find(function (item) { return item.agent_tagged_status != null && item.student_enrollment_status != null; }))?_c('b-form-checkbox',{staticClass:"ml-25",attrs:{"id":"io_status_all"},on:{"change":function($event){return _vm.studentItemPushForIOStatusAll()}},model:{value:(_vm.batch_all),callback:function ($$v) {_vm.batch_all=$$v},expression:"batch_all"}},[_vm._v(" All ")]):_vm._e()],1):_vm._e(),_c('th',{staticClass:"px-1",attrs:{"width":"25%"}},[_vm._v(" Student Details "),(_vm.studentNameAsc == 'student_unsort')?_c('i',{staticClass:"fa fa-sort cursor-pointer",on:{"click":function($event){return _vm.getStatusWiseListData('student_unsort')}}}):_vm._e(),(_vm.studentNameAsc == 'student_name')?_c('i',{staticClass:"fa fa-sort-asc cursor-pointer",on:{"click":function($event){return _vm.getStatusWiseListData('student_name')}}}):_vm._e(),(_vm.studentNameAsc == 'student_name_desc')?_c('i',{staticClass:"fa fa-sort-desc cursor-pointer",on:{"click":function($event){return _vm.getStatusWiseListData('student_name_desc')}}}):_vm._e()]),_c('th',{staticClass:"px-1",attrs:{"width":"25%"}},[_vm._v(" COURSE Details ")]),_c('th',{staticClass:"text-right px-1",attrs:{"width":"5%"}},[_vm._v("Fees")]),_c('th',{staticClass:"text-right px-1",attrs:{"width":"5%"}},[_vm._v("Commission")]),_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("Agent")]),_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("Student")]),_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("IO.Status")]),(_vm.checkHaveFinanceOfficeStudent(_vm.agentStudentListData))?_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("FO.Status")]):_vm._e(),_c('th',{staticClass:"px-1 text-right",attrs:{"width":"8%"}},[_vm._v("Actions")])])]),(_vm.agentStudentListData && _vm.agentStudentListData.length > 0)?_c('tbody',[_vm._l((_vm.agentStudentListData),function(item,index){return [_c('tr',{key:index},[_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex align-items-center"},[_c('span',{staticClass:"d-inline",domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),(item.verified_at)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Auto Verified'),expression:"'Auto Verified'"}],staticClass:"fa fa-check text-success ml-25 d-inline"}):_vm._e()])]),(_vm.disabled != true)?_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex align-items-center"},[(item.agent_tagged_status != null && item.student_enrollment_status != null)?_c('b-form-checkbox',{staticClass:"ml-25",attrs:{"id":'io_status'+index},on:{"change":function($event){return _vm.studentItemPushForIOStatus(item)}},model:{value:(item.batch_checked),callback:function ($$v) {_vm.$set(item, "batch_checked", $$v)},expression:"item.batch_checked"}}):_vm._e()],1)]):_vm._e(),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex justify-content-left align-items-center cursor-pointer"},[_c('div',{staticClass:"avatar-wrapper",on:{"click":function($event){return _vm.editData(item)}}},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(_vm.cn(item, 'country.name', '')),expression:"cn(item, 'country.name', '')"}],staticClass:"avatar mr-1 position-relative"},[(item.country)?_c('img',{attrs:{"src":item.flag_url,"height":"32","width":"32"}}):_vm._e()])]),_c('div',{staticClass:"d-flex flex-column"},[_c('div',{staticClass:"text-dark",on:{"click":function($event){return _vm.editData(item)}}},[_c('span',{staticClass:"font-weight-bold",staticStyle:{"font-size":"12px"},domProps:{"innerHTML":_vm._s(item.student_name)}})]),_c('small',{staticClass:"emp_post text-muted",on:{"click":function($event){return _vm.editData(item)}}},[(item.student_dob)?[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.student_dob))}}),_vm._v(" ★ ")]:_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(item.funding_source)}})],2),_c('small',{staticClass:"text-truncate align-middle cursor-pointer"},[_c('span',{staticClass:"badge badge-pill badge-light-primary",staticStyle:{"font-size":"100%"}},[_c('strong',{domProps:{"innerHTML":_vm._s(item.uni_ref_no)}})]),(item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Dispute Case Exists'),expression:"'Dispute Case Exists'"}],staticClass:"fa fa-exclamation-triangle ml-50 text-warning",attrs:{"aria-hidden":"true"},on:{"click":function($event){return _vm.gotoDisputeListPage(item)}}}):_vm._e()])])])]),_c('td',{staticClass:"px-1"},[(item.programme_name)?_c('span',{staticClass:"align-middle cursor-pointer d-block",staticStyle:{"font-size":"13px"}},[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.programme_name),expression:"item.programme_name"}],domProps:{"innerHTML":_vm._s(_vm.limit_str(item.programme_name, 30))}})]):_vm._e(),_c('small',{staticClass:"emp_post text-muted",domProps:{"innerHTML":_vm._s(_vm.cn(item, 'course_level.name', '-'))}},[_vm._v(" ★ "),_c('span',{staticClass:"badge badge-pill badge-light-primary mr-1"},[_vm._v("July 2022")])])]),_c('td',{staticClass:"px-1"},[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + _vm.float2(item.tuition_fee))}}),_c('br')]),_c('td',{staticClass:"px-1"},[_c('div',[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + _vm.getComAmount(item))}}),_c('br'),(item.commission_percentage)?_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s(_vm.float2(item.commission_percentage)+'%')}}):_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s(_vm.float2(item.uni_comm_percentage)+'%')}})])]),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[_c('b-dropdown',{staticStyle:{"min-width":"90px"},attrs:{"size":"sm","variant":'outline-' + _vm.agent_status_color(item),"disabled":_vm.disabled},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"10px","font-weight":"700"},domProps:{"innerHTML":_vm._s(_vm.agent_status_name(item))}})]},proxy:true}],null,true)},_vm._l((_vm.agentTaggedStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.agentStatusUpdate(item, dropdown)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1),(item.agent_remarks)?_c('div',[(item.agent_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.agent_remarks.remarks),expression:"item.agent_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.agent_status_color(item)}):_vm._e(),(item.agent_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.agent_remarks.remarks_date),expression:"item.agent_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.agent_status_color(item)}):_vm._e()]):_vm._e()],1)]),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[_c('b-dropdown',{staticStyle:{"min-width":"90px"},attrs:{"size":"sm","variant":'outline-' + _vm.enroll_status_color(item),"disabled":_vm.disabled},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"10px","font-weight":"700"},domProps:{"innerHTML":_vm._s(_vm.enroll_name(item))}})]},proxy:true}],null,true)},_vm._l((_vm.studentEnrollStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.enrollStatusUpdate(item, dropdown)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1),(item.student_remarks)?_c('div',[(item.student_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.student_remarks.remarks),expression:"item.student_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.enroll_status_color(item)}):_vm._e(),(item.student_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.student_remarks.remarks_date),expression:"item.student_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.enroll_status_color(item)}):_vm._e()]):_vm._e()],1)]),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[_c('b-dropdown',{staticStyle:{"min-width":"90px"},attrs:{"size":"sm","id":"dropdown_button","variant":'outline-' + _vm.io_status_color(item),"disabled":_vm.disabled},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"10px","font-weight":"700"},domProps:{"innerHTML":_vm._s(_vm.io_status_name(item))}})]},proxy:true}],null,true)},_vm._l((_vm.studentIoStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.ioStatusUpdate(item, dropdown)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1),(item.io_status_remarks)?_c('div',[(item.io_status_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.io_status_remarks.remarks),expression:"item.io_status_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e(),(item.io_status_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.io_status_remarks.remarks_date),expression:"item.io_status_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e()]):_vm._e()],1)]),(_vm.checkHaveFinanceOfficeStudent(_vm.agentStudentListData))?_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[(item.finance_office_status_data)?_c('div',[_c('small',{staticClass:"badge badge-pill font-size-11",class:'badge-light-' + item.finance_office_status_data.parsed_data.color,domProps:{"innerHTML":_vm._s(item.finance_office_status_data.name)}})]):_vm._e(),(item.fo_status_remarks)?_c('div',[(item.fo_status_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.fo_status_remarks.remarks),expression:"item.fo_status_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e(),(item.fo_status_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.fo_status_remarks.remarks_date),expression:"item.fo_status_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e()]):_vm._e()])]):_vm._e(),_c('td',{staticClass:"text-right px-1"},[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}],null,true)},[(_vm.permission_check('communications'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_list_req_with_student(item)}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Communicate with the agent about the student'),expression:"'Communicate with the agent about the student'"}],staticClass:"fa fa-comment-o hand mr-50"}),_vm._v(" Communications ")]):_vm._e(),(_vm.permission_check('student_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData(item)}}},[_c('i',{staticClass:"fa fa-pencil hand mr-50"}),_vm._v(" Edit ")]):_vm._e(),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_agent_student_activity_log(item)}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Activity List for the Student'),expression:"'Activity List for the Student'"}],staticClass:"fa fa-clock-o mr-50"}),_vm._v(" Activity Log ")])],1)],1)])]})],2):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[(_vm.agentStudentListData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no agent data. ")])])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)]),(this.editItem)?_c('div',{staticClass:"row student_edit_sidebar_form"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_edit_modal_form,"title":"Edit Student"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Edit Student")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_c('b',[_vm._v("First/Given Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.first_name),expression:"editItem.first_name"}],staticClass:"form-control",attrs:{"disabled":_vm.disabled,"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "first_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_c('b',[_vm._v("Last/Family Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.last_name),expression:"editItem.last_name"}],staticClass:"form-control",attrs:{"disabled":_vm.disabled,"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "last_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_c('b',[_vm._v("Date of Birth")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"disabled":_vm.disabled,"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select end date"},model:{value:(_vm.editItem.dob),callback:function ($$v) {_vm.$set(_vm.editItem, "dob", $$v)},expression:"editItem.dob"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_c('b',[_vm._v("Course Level")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"disabled":_vm.disabled,"options":_vm.courseLevelList,"placeholder":"Select Course level","id":"course_level_id","autocomplete":"off"},model:{value:(_vm.editItem.course_level_id),callback:function ($$v) {_vm.$set(_vm.editItem, "course_level_id", $$v)},expression:"editItem.course_level_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_c('b',[_vm._v("Programme")]),_vm._v(" "),_c('span',{staticClass:"text-danger"})]),_c('treeselect',{attrs:{"disabled":_vm.disabled,"options":_vm.programmeList,"placeholder":"Select programme","id":"programme_id","autocomplete":"off"},model:{value:(_vm.editItem.programme_id),callback:function ($$v) {_vm.$set(_vm.editItem, "programme_id", $$v)},expression:"editItem.programme_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"tuition_fee"}},[_c('b',[_vm._v("Tuition Fee")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.tuition_fee),expression:"editItem.tuition_fee"}],staticClass:"form-control",attrs:{"disabled":_vm.disabled,"type":"text","id":"tuition_fee","placeholder":"Enter tuition fee"},domProps:{"value":(_vm.editItem.tuition_fee)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "tuition_fee", $event.target.value)}}})])]),(_vm.editItem.io_status && _vm.editItem.io_status_code == 'student_io_status_completed')?_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"commission_percentage"}},[_c('b',[_vm._v("Commission Percentage (%)")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.commission_percentage),expression:"editItem.commission_percentage"}],staticClass:"form-control",attrs:{"type":"text","id":"commission_percentage","placeholder":"Enter commission percentage"},domProps:{"value":(_vm.editItem.commission_percentage)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "commission_percentage", $event.target.value)}}})])]):_vm._e(),(_vm.editItem.io_status && _vm.editItem.io_status_code == 'student_io_status_completed')?_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"commission"}},[_c('b',[_vm._v("Commission")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.commission_calculate),expression:"commission_calculate"}],staticClass:"form-control",attrs:{"type":"text","disabled":"","id":"commission","placeholder":"Enter commission"},domProps:{"value":(_vm.commission_calculate)},on:{"input":function($event){if($event.target.composing){ return; }_vm.commission_calculate=$event.target.value}}})])]):_vm._e(),_c('div',{staticClass:"col-12"},[_c('button',{staticClass:"btn btn-success mr-1",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")])])])])])],1)]):_vm._e(),_c('student-list-request',{ref:"student_list_request"}),_c('activity-log',{ref:"agent_student_activity_log_modal",attrs:{"log_data":_vm.agentStudentActivitylog}}),_c('assign-task',{ref:"assign_task_modal"})],1):_c('div',[_vm._m(1)])]):_vm._e()}
-var InternationalOfficeStudentList_vue_type_template_id_0efb1d97_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"row"},[_c('div',{staticClass:"col"},[_c('h5',[_vm._v("Search Filter")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"card"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12 text-center"},[_c('h4',{staticClass:"text-danger p-5"},[_vm._v("You are not authorized on this page")])])])])}]
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Gateway/InternationalOfficeStudentList .vue?vue&type=template&id=8aa9abd4&
+var InternationalOfficeStudentList_vue_type_template_id_8aa9abd4_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return (_vm.auth_user)?_c('div',[(_vm.permission_check('international_office'))?_c('div',[_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"card bg-light-gray mb-1"},[_c('div',{staticClass:"card-body"},[_vm._m(0),_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-2"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.uni_ref_no),expression:"search.uni_ref_no"}],staticClass:"form-control",attrs:{"type":"text","id":"uni_ref_no","placeholder":"Student ID"},domProps:{"value":(_vm.search.uni_ref_no)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "uni_ref_no", $event.target.value)}}})]),_c('div',{staticClass:"col-md-2"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.first_name),expression:"search.first_name"}],staticClass:"form-control",attrs:{"type":"text","id":"first_name","placeholder":"First Name"},domProps:{"value":(_vm.search.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "first_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-2"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.last_name),expression:"search.last_name"}],staticClass:"form-control",attrs:{"type":"text","id":"last_name","placeholder":"Last Name"},domProps:{"value":(_vm.search.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "last_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-2"},[_c('treeselect',{attrs:{"options":_vm.courseLevelList,"id":"course_level_id","placeholder":"Select Course Level","autocomplete":"off"},model:{value:(_vm.search.course_level_id),callback:function ($$v) {_vm.$set(_vm.search, "course_level_id", $$v)},expression:"search.course_level_id"}})],1),_c('div',{staticClass:"col-md-2"},[_c('treeselect',{attrs:{"options":_vm.countryList,"id":"country_id","placeholder":"Select Country","autocomplete":"off"},model:{value:(_vm.search.country_id),callback:function ($$v) {_vm.$set(_vm.search, "country_id", $$v)},expression:"search.country_id"}})],1),_c('div',{staticClass:"col-md-2"},[_c('treeselect',{attrs:{"options":_vm.verificationStatusList,"id":"verify","placeholder":"Verification Status","autocomplete":"off"},model:{value:(_vm.search.verification_status),callback:function ($$v) {_vm.$set(_vm.search, "verification_status", $$v)},expression:"search.verification_status"}})],1)]),_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.agent_tagged_statuses_treeselect,"id":"agent_tagged_status","placeholder":"Agent Status","autocomplete":"off"},model:{value:(_vm.search.agent_tagged_status),callback:function ($$v) {_vm.$set(_vm.search, "agent_tagged_status", $$v)},expression:"search.agent_tagged_status"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.student_enrollment_statuses_treeselect,"id":"student_enrollment_status","placeholder":"Student Status","autocomplete":"off"},model:{value:(_vm.search.student_enrollment_status),callback:function ($$v) {_vm.$set(_vm.search, "student_enrollment_status", $$v)},expression:"search.student_enrollment_status"}})],1),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.io_statuses_treeselect,"id":"io_status","placeholder":"IO Status","autocomplete":"off"},model:{value:(_vm.search.io_status),callback:function ($$v) {_vm.$set(_vm.search, "io_status", $$v)},expression:"search.io_status"}})],1),_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-row"},[_c('div',{staticClass:"col-md-6"},[_c('button',{staticClass:"btn btn-primary btn-block",on:{"click":function($event){return _vm.searchData()}}},[_vm._v("Search")])]),_c('div',{staticClass:"col-md-6"},[_c('button',{staticClass:"btn btn-outline-danger btn-block",on:{"click":function($event){return _vm.ClearSearchData()}}},[_vm._v("Clear")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"col-md-12 d-flex content-header pt-2 pb-1"},[_c('div',{staticClass:"col-md-6 d-flex"},[_c('div',{staticClass:"col-md-7"},[(_vm.agentListInfo.agent_company)?_c('div',{staticClass:"d-flex p-50 border-radius-10 box-shadow-inset"},[(_vm.agentListInfo.agent_company.country)?_c('div',{staticClass:"avatar-wrapper"},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(_vm.agentListInfo.agent_company.country.name),expression:"agentListInfo.agent_company.country.name"}],staticClass:"avatar  mr-1"},[_c('img',{attrs:{"src":_vm.agentListInfo.agent_company.country.flag_url,"alt":"Avatar","height":"32","width":"32"}})])]):_c('router-link',{staticClass:"d-flex",attrs:{"to":"/settings/agent-account-managers"}},[_c('div',{staticClass:"avatar-wrapper align-center"},[_c('div',{staticClass:"avatar bg-light-warning mr-1"},[_c('small',{staticClass:"avatar-content"},[_c('user-plus-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])]),_c('div',[_c('h5',{staticClass:"d-flex",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.agent_company.name)}}),_c('p',[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Banner Code'),expression:"'Banner Code'"}],staticClass:"badge badge-pill badge-light-primary cursor-pointer",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.agent_company.agent_code)},on:{"click":function($event){return _vm.gotoAgentProfilePage(_vm.agentListInfo)}}}),(_vm.agentListInfo.agent_company.territory)?_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Primary Market For Commission'),expression:"'Primary Market For Commission'"}],staticClass:"badge badge-pill badge-light-info ml-50",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.agent_company.territory.name)}}):_vm._e()])])],1):_vm._e()]),_c('div',{staticClass:"col-md-5 p-0"},[_c('div',{staticClass:"p-50 border-radius-10 box-shadow-inset"},[_vm._v(" List Ref: "),_c('span',{staticClass:"text-uclan",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.list_code)}}),_c('br'),_vm._v(" Submitted: "),_c('small',{domProps:{"innerHTML":_vm._s(_vm.dDate(_vm.agentListInfo.submitted_at))}}),_c('br'),(_vm.cn(_vm.agentListInfo, 'agent_company.assigned_account_manager'))?_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Account Manager'),expression:"'Account Manager'"}]},[_vm._v("AM: "),_c('span',{staticClass:"font-weight-bold",domProps:{"innerHTML":_vm._s(_vm.cn(_vm.agentListInfo, 'agent_company.assigned_account_manager.name'))}})]):_vm._e()])])]),_c('div',{staticClass:"col-md-6 text-right"},[(_vm.disabled == true)?_c('span',{staticClass:"badge badge-pill badge-light-success font-size-15 p-75 mr-1"},[_vm._v(" Completed "),_c('i',{staticClass:"fa fa-check ml-1 text-success"})]):_vm._e(),(_vm.completeButtonShow && _vm.disabled != true)?_c('button',{class:_vm.disabled == true ? 'btn btn-success waves-effect waves-light mr-1' : 'btn btn-info waves-effect waves-light mr-1',on:{"click":function($event){return _vm.submit_to_finance_office()}}},[_c('i',{staticClass:"fa fa-paper-plane-o",attrs:{"aria-hidden":"true"}}),_c('span',[_vm._v(" Mark as Complete")])]):_vm._e(),(_vm.info.review_reason)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Review Reason: '+_vm.info.review_reason),expression:"'Review Reason: '+info.review_reason"}],staticClass:"fa fa-info-circle text-warning fa-lg mr-1",attrs:{"aria-hidden":"true"}}):_vm._e(),_c('a',{staticClass:"btn btn-primary waves-effect mr-1",attrs:{"download":"","href":_vm.info.download_url}},[_c('i',{attrs:{"data-feather":"download"}}),_vm._v(" Download")]),_c('button',{staticClass:"btn btn-secondary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-6 pl-2"},[_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-primary mr-1",domProps:{"innerHTML":_vm._s('Total - ' + _vm.agentListStudentCount.total_students)},on:{"click":function($event){return _vm.getStatusWiseListData('')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Properly Tagged'),expression:"'Agent Properly Tagged'"}],staticClass:"cursor-pointer badge badge-pill badge-light-success mr-1",domProps:{"innerHTML":_vm._s('Tagged - ' + _vm.agentListStudentCount.total_student_tagged)},on:{"click":function($event){return _vm.getStatusWiseListData('tagged')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Agent Not Tagged'),expression:"'Agent Not Tagged'"}],staticClass:"cursor-pointer badge badge-pill badge-light-danger mr-1",domProps:{"innerHTML":_vm._s('Not Tagged - ' + _vm.agentListStudentCount.total_student_not_tagged)},on:{"click":function($event){return _vm.getStatusWiseListData('not_tagged')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Auto Verified'),expression:"'Auto Verified'"}],staticClass:"cursor-pointer badge badge-pill badge-light-success mr-1",domProps:{"innerHTML":_vm._s('Verified - ' + _vm.agentListStudentCount.total_student_verified)},on:{"click":function($event){return _vm.getStatusWiseListData('verified')}}}),_c('small',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Auto Unverified'),expression:"'Auto Unverified'"}],staticClass:"cursor-pointer badge badge-pill badge-light-danger mr-1",domProps:{"innerHTML":_vm._s('Unverified - ' + _vm.agentListStudentCount.total_student_unverified)},on:{"click":function($event){return _vm.getStatusWiseListData('unverified')}}}),(_vm.agentStudentListData && _vm.agentStudentListData.length && _vm.totalCommissionAmount == 0)?_c('b',{domProps:{"innerHTML":_vm._s('Total Commission: 0')}}):_vm._e(),(_vm.agentStudentListData && _vm.agentStudentListData.length && _vm.totalCommissionAmount > 0)?_c('b',{domProps:{"innerHTML":_vm._s('Total Commission: £ ' + _vm.integer(_vm.totalCommissionAmount))}}):_vm._e()]),_c('div',{staticClass:"col-md-6 text-right"},[(_vm.agentStudentListData && _vm.agentStudentListData.find(function (data) { return data.batch_checked == true; }))?_c('b-dropdown',{staticClass:"mb-1",attrs:{"size":"sm","id":"dropdown_button","variant":"outline-primary"},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"14px","font-weight":"700"},domProps:{"innerHTML":_vm._s('Select IO.STATUS For Selected Students')}})]},proxy:true}],null,false,3980946303)},_vm._l((_vm.studentIoStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.selectedStudentsIoStatusUpdate(dropdown, _vm.agentListInfo.id)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1):_vm._e(),_c('b-dropdown',{staticClass:"text-dark",attrs:{"id":"dropdown-dropleft","dropleft":"","size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-plus-circle font-size-20",attrs:{"aria-hidden":"true"}})])]},proxy:true}],null,false,347650610)},[(_vm.permission_check('communications'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_list_requests(_vm.agentListInfo)}}},[_c('div',{staticClass:"position-relative d-inline-block mr-1"},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Communicate with the agent about the list'),expression:"'Communicate with the agent about the list'"}],staticClass:"fa fa-comment-o"}),_c('span',{staticClass:"badge badge-pill badge-light-success badge-up text-success",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.total_communication_count)}})]),_vm._v(" Communication ")]):_vm._e(),(_vm.permission_check('task_add'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_assign_task_modal(_vm.agentListInfo)}}},[_c('div',{staticClass:"position-relative d-inline-block mr-1"},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Assign a task'),expression:"'Assign a task'"}],staticClass:"fa fa-check-square-o custom-class"}),_c('span',{staticClass:"badge badge-pill badge-light-success badge-up text-success",domProps:{"innerHTML":_vm._s(_vm.agentListInfo.total_task_count)}})]),_vm._v(" Assign a task ")]):_vm._e(),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_agent_student_list_activity_log(_vm.agentListInfo)}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Activity Log for the List'),expression:"'Activity Log for the List'"}],staticClass:"fa fa-clock-o cursor-pointer mr-1"}),_vm._v(" Activity Log ")])],1)],1)]),_c('div',{staticClass:"card-datatable table-responsive p-0"},[_c('table',{staticClass:"table"},[_c('thead',{staticClass:"thead-light"},[_c('tr',[_c('th',{staticClass:"px-1"},[_vm._v("#")]),(_vm.disabled != true)?_c('th',{staticClass:"text-center px-1"},[(_vm.agentStudentListData && _vm.agentStudentListData.length && _vm.agentStudentListData.find(function (item) { return item.agent_tagged_status != null && item.student_enrollment_status != null; }))?_c('b-form-checkbox',{staticClass:"ml-25",attrs:{"id":"io_status_all"},on:{"change":function($event){return _vm.studentItemPushForIOStatusAll()}},model:{value:(_vm.batch_all),callback:function ($$v) {_vm.batch_all=$$v},expression:"batch_all"}},[_vm._v(" All ")]):_vm._e()],1):_vm._e(),_c('th',{staticClass:"px-1",attrs:{"width":"25%"}},[_vm._v(" Student Details "),(_vm.studentNameAsc == 'student_unsort')?_c('i',{staticClass:"fa fa-sort cursor-pointer",on:{"click":function($event){return _vm.getStatusWiseListData('student_unsort')}}}):_vm._e(),(_vm.studentNameAsc == 'student_name')?_c('i',{staticClass:"fa fa-sort-asc cursor-pointer",on:{"click":function($event){return _vm.getStatusWiseListData('student_name')}}}):_vm._e(),(_vm.studentNameAsc == 'student_name_desc')?_c('i',{staticClass:"fa fa-sort-desc cursor-pointer",on:{"click":function($event){return _vm.getStatusWiseListData('student_name_desc')}}}):_vm._e()]),_c('th',{staticClass:"px-1",attrs:{"width":"25%"}},[_vm._v(" COURSE Details ")]),_c('th',{staticClass:"text-right px-1",attrs:{"width":"5%"}},[_vm._v("Fees")]),_c('th',{staticClass:"text-right px-1",attrs:{"width":"5%"}},[_vm._v("Commission")]),_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("Agent")]),_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("Student")]),_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("IO.Status")]),(_vm.checkHaveFinanceOfficeStudent(_vm.agentStudentListData))?_c('th',{staticClass:"px-1",attrs:{"width":"7%"}},[_vm._v("FO.Status")]):_vm._e(),_c('th',{staticClass:"px-1 text-right",attrs:{"width":"8%"}},[_vm._v("Actions")])])]),(_vm.agentStudentListData && _vm.agentStudentListData.length > 0)?_c('tbody',[_vm._l((_vm.agentStudentListData),function(item,index){return [_c('tr',{key:index},[_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex align-items-center"},[_c('span',{staticClass:"d-inline",domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),(item.verified_at)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Auto Verified'),expression:"'Auto Verified'"}],staticClass:"fa fa-check text-success ml-25 d-inline"}):_vm._e()])]),(_vm.disabled != true)?_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex align-items-center"},[(item.agent_tagged_status != null && item.student_enrollment_status != null)?_c('b-form-checkbox',{staticClass:"ml-25",attrs:{"id":'io_status'+index},on:{"change":function($event){return _vm.studentItemPushForIOStatus(item)}},model:{value:(item.batch_checked),callback:function ($$v) {_vm.$set(item, "batch_checked", $$v)},expression:"item.batch_checked"}}):_vm._e()],1)]):_vm._e(),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex justify-content-left align-items-center cursor-pointer"},[_c('div',{staticClass:"avatar-wrapper",on:{"click":function($event){return _vm.editData(item)}}},[_c('div',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(_vm.cn(item, 'country.name', '')),expression:"cn(item, 'country.name', '')"}],staticClass:"avatar mr-1 position-relative"},[(item.country)?_c('img',{attrs:{"src":item.flag_url,"height":"32","width":"32"}}):_vm._e()])]),_c('div',{staticClass:"d-flex flex-column"},[_c('div',{staticClass:"text-dark",on:{"click":function($event){return _vm.editData(item)}}},[_c('span',{staticClass:"font-weight-bold",staticStyle:{"font-size":"12px"},domProps:{"innerHTML":_vm._s(item.student_name)}})]),_c('small',{staticClass:"emp_post text-muted",on:{"click":function($event){return _vm.editData(item)}}},[(item.student_dob)?[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.student_dob))}}),_vm._v(" ★ ")]:_vm._e(),_c('span',{domProps:{"innerHTML":_vm._s(item.funding_source)}})],2),_c('small',{staticClass:"text-truncate align-middle cursor-pointer"},[_c('span',{staticClass:"badge badge-pill badge-light-primary",staticStyle:{"font-size":"100%"}},[_c('strong',{domProps:{"innerHTML":_vm._s(item.uni_ref_no)}})]),(item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Dispute Case Exists'),expression:"'Dispute Case Exists'"}],staticClass:"fa fa-exclamation-triangle ml-50 text-warning",attrs:{"aria-hidden":"true"},on:{"click":function($event){return _vm.gotoDisputeListPage(item)}}}):_vm._e()])])])]),_c('td',{staticClass:"px-1"},[(item.programme_name)?_c('span',{staticClass:"align-middle cursor-pointer d-block",staticStyle:{"font-size":"13px"}},[_c('span',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.programme_name),expression:"item.programme_name"}],domProps:{"innerHTML":_vm._s(_vm.limit_str(item.programme_name, 30))}})]):_vm._e(),_c('small',{staticClass:"emp_post text-muted",domProps:{"innerHTML":_vm._s(_vm.cn(item, 'course_level.name', '-'))}})]),_c('td',{staticClass:"px-1"},[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + _vm.float2(item.tuition_fee))}}),_c('br')]),_c('td',{staticClass:"px-1"},[_c('div',[_c('small',{staticClass:"text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s('£ ' + _vm.getComAmount(item))}}),_c('br'),(item.commission_percentage)?_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s(_vm.float2(item.commission_percentage)+'%')}}):_c('small',{staticClass:"emp_post text-muted text-truncate align-middle float-right",domProps:{"innerHTML":_vm._s(_vm.float2(item.uni_comm_percentage)+'%')}})])]),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[_c('b-dropdown',{staticStyle:{"min-width":"90px"},attrs:{"size":"sm","variant":'outline-' + _vm.agent_status_color(item),"disabled":_vm.disabled},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"10px","font-weight":"700"},domProps:{"innerHTML":_vm._s(_vm.agent_status_name(item))}})]},proxy:true}],null,true)},_vm._l((_vm.agentTaggedStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.agentStatusUpdate(item, dropdown)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1),(item.agent_remarks)?_c('div',[(item.agent_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.agent_remarks.remarks),expression:"item.agent_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.agent_status_color(item)}):_vm._e(),(item.agent_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.agent_remarks.remarks_date),expression:"item.agent_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.agent_status_color(item)}):_vm._e()]):_vm._e()],1)]),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[_c('b-dropdown',{staticStyle:{"min-width":"90px"},attrs:{"size":"sm","variant":'outline-' + _vm.enroll_status_color(item),"disabled":_vm.disabled},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"10px","font-weight":"700"},domProps:{"innerHTML":_vm._s(_vm.enroll_name(item))}})]},proxy:true}],null,true)},_vm._l((_vm.studentEnrollStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.enrollStatusUpdate(item, dropdown)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1),(item.student_remarks)?_c('div',[(item.student_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.student_remarks.remarks),expression:"item.student_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.enroll_status_color(item)}):_vm._e(),(item.student_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.student_remarks.remarks_date),expression:"item.student_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.enroll_status_color(item)}):_vm._e()]):_vm._e()],1)]),_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[_c('b-dropdown',{staticStyle:{"min-width":"90px"},attrs:{"size":"sm","id":"dropdown_button","variant":'outline-' + _vm.io_status_color(item),"disabled":_vm.disabled},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('small',{staticStyle:{"font-size":"10px","font-weight":"700"},domProps:{"innerHTML":_vm._s(_vm.io_status_name(item))}})]},proxy:true}],null,true)},_vm._l((_vm.studentIoStatuses),function(dropdown){return _c('b-dropdown-item',{key:dropdown.id,attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.ioStatusUpdate(item, dropdown)}}},[_c('small',{class:'text-' + dropdown.color,domProps:{"innerHTML":_vm._s(dropdown.name)}})])}),1),(item.io_status_remarks)?_c('div',[(item.io_status_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.io_status_remarks.remarks),expression:"item.io_status_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e(),(item.io_status_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.io_status_remarks.remarks_date),expression:"item.io_status_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e()]):_vm._e()],1)]),(_vm.checkHaveFinanceOfficeStudent(_vm.agentStudentListData))?_c('td',{staticClass:"px-1"},[_c('div',{staticClass:"d-flex"},[(item.finance_office_status_data)?_c('div',[_c('small',{staticClass:"badge badge-pill font-size-11",class:'badge-light-' + item.finance_office_status_data.parsed_data.color,domProps:{"innerHTML":_vm._s(item.finance_office_status_data.name)}})]):_vm._e(),(item.fo_status_remarks)?_c('div',[(item.fo_status_remarks.remarks)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.fo_status_remarks.remarks),expression:"item.fo_status_remarks.remarks"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e(),(item.fo_status_remarks.remarks_date)?_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:(item.fo_status_remarks.remarks_date),expression:"item.fo_status_remarks.remarks_date"}],class:'fa fa-info-circle ml-50 text-' + _vm.io_status_color(item)}):_vm._e()]):_vm._e()])]):_vm._e(),_c('td',{staticClass:"text-right px-1"},[_c('b-dropdown',{staticClass:"text-dark",attrs:{"size":"sm","variant":"link","toggle-class":"text-decoration-none","no-caret":""},scopedSlots:_vm._u([{key:"button-content",fn:function(){return [_c('span',[_c('i',{staticClass:"fa fa-ellipsis-v text-dark",attrs:{"aria-hidden":"true"}})])]},proxy:true}],null,true)},[(_vm.permission_check('communications'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_list_req_with_student(item)}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Communicate with the agent about the student'),expression:"'Communicate with the agent about the student'"}],staticClass:"fa fa-comment-o hand mr-50"}),_vm._v(" Communications ")]):_vm._e(),(_vm.permission_check('student_edit'))?_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.editData(item)}}},[_c('i',{staticClass:"fa fa-pencil hand mr-50"}),_vm._v(" Edit ")]):_vm._e(),_c('b-dropdown-item',{attrs:{"href":"javascript:void(0)"},on:{"click":function($event){return _vm.open_agent_student_activity_log(item)}}},[_c('i',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Activity List for the Student'),expression:"'Activity List for the Student'"}],staticClass:"fa fa-clock-o mr-50"}),_vm._v(" Activity Log ")])],1)],1)])]})],2):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[(_vm.agentStudentListData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no agent data. ")])])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)]),(this.editItem)?_c('div',{staticClass:"row student_edit_sidebar_form"},[_c('div',{staticClass:"col-md-6"}),_c('div',{staticClass:"col-md-6"},[_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_edit_modal_form,"title":"Edit Student"},on:{"toggle-sidebar":function($event){return _vm.toggle_modal_form()}}},[_c('div',{staticClass:"mb-1"},[_c('h5',{},[_c('span',{staticClass:"align-middle"},[_vm._v("Edit Student")])])]),_c('div',{staticClass:"flex-grow-1 wait_me_edit_form"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_c('b',[_vm._v("First/Given Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.first_name),expression:"editItem.first_name"}],staticClass:"form-control",attrs:{"disabled":_vm.disabled,"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.first_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "first_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_intake_name"}},[_c('b',[_vm._v("Last/Family Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.last_name),expression:"editItem.last_name"}],staticClass:"form-control",attrs:{"disabled":_vm.disabled,"type":"text","id":"edit_intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.editItem.last_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "last_name", $event.target.value)}}})])]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"edit_end_date"}},[_c('b',[_vm._v("Date of Birth")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"disabled":_vm.disabled,"id":"edit_end_date","config":_vm.configs.flatpickr,"placeholder":"Select end date"},model:{value:(_vm.editItem.dob),callback:function ($$v) {_vm.$set(_vm.editItem, "dob", $$v)},expression:"editItem.dob"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_c('b',[_vm._v("Course Level")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"disabled":_vm.disabled,"options":_vm.courseLevelList,"placeholder":"Select Course level","id":"course_level_id","autocomplete":"off"},model:{value:(_vm.editItem.course_level_id),callback:function ($$v) {_vm.$set(_vm.editItem, "course_level_id", $$v)},expression:"editItem.course_level_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_level_id"}},[_c('b',[_vm._v("Programme")]),_vm._v(" "),_c('span',{staticClass:"text-danger"})]),_c('treeselect',{attrs:{"disabled":_vm.disabled,"options":_vm.programmeList,"placeholder":"Select programme","id":"programme_id","autocomplete":"off"},model:{value:(_vm.editItem.programme_id),callback:function ($$v) {_vm.$set(_vm.editItem, "programme_id", $$v)},expression:"editItem.programme_id"}})],1)]),_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"tuition_fee"}},[_c('b',[_vm._v("Tuition Fee")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.tuition_fee),expression:"editItem.tuition_fee"}],staticClass:"form-control",attrs:{"disabled":_vm.disabled,"type":"text","id":"tuition_fee","placeholder":"Enter tuition fee"},domProps:{"value":(_vm.editItem.tuition_fee)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "tuition_fee", $event.target.value)}}})])]),(_vm.editItem.io_status && _vm.editItem.io_status_code == 'student_io_status_completed')?_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"commission_percentage"}},[_c('b',[_vm._v("Commission Percentage (%)")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.editItem.commission_percentage),expression:"editItem.commission_percentage"}],staticClass:"form-control",attrs:{"type":"text","id":"commission_percentage","placeholder":"Enter commission percentage"},domProps:{"value":(_vm.editItem.commission_percentage)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.editItem, "commission_percentage", $event.target.value)}}})])]):_vm._e(),(_vm.editItem.io_status && _vm.editItem.io_status_code == 'student_io_status_completed')?_c('div',{staticClass:"col-12"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"commission"}},[_c('b',[_vm._v("Commission")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.commission_calculate),expression:"commission_calculate"}],staticClass:"form-control",attrs:{"type":"text","disabled":"","id":"commission","placeholder":"Enter commission"},domProps:{"value":(_vm.commission_calculate)},on:{"input":function($event){if($event.target.composing){ return; }_vm.commission_calculate=$event.target.value}}})])]):_vm._e(),_c('div',{staticClass:"col-12"},[_c('button',{staticClass:"btn btn-success mr-1",attrs:{"type":"button"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")])])])])])],1)]):_vm._e(),_c('student-list-request',{ref:"student_list_request"}),_c('activity-log',{ref:"agent_student_activity_log_modal",attrs:{"log_data":_vm.agentStudentActivitylog}}),_c('assign-task',{ref:"assign_task_modal"})],1):_c('div',[_vm._m(1)])]):_vm._e()}
+var InternationalOfficeStudentList_vue_type_template_id_8aa9abd4_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"row"},[_c('div',{staticClass:"col"},[_c('h5',[_vm._v("Search Filter")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"card"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-12 text-center"},[_c('h4',{staticClass:"text-danger p-5"},[_vm._v("You are not authorized on this page")])])])])}]
 
 
-// CONCATENATED MODULE: ./components/SamsPayUclan/Gateway/InternationalOfficeStudentList .vue?vue&type=template&id=0efb1d97&
+// CONCATENATED MODULE: ./components/SamsPayUclan/Gateway/InternationalOfficeStudentList .vue?vue&type=template&id=8aa9abd4&
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Gateway/InternationalOfficeStudentList .vue?vue&type=script&lang=js&
-//
-//
-//
 //
 //
 //
@@ -126855,8 +127909,8 @@ var InternationalOfficeStudentList_vue_type_template_id_0efb1d97_staticRenderFns
     props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList', 'programmeList'],
     components:{
         BPagination: pagination["a" /* BPagination */],
-        BDropdown: BDropdown,
-        BDropdownItem: BDropdownItem,
+        BDropdown: dropdown_dropdown["a" /* BDropdown */],
+        BDropdownItem: dropdown_item["a" /* BDropdownItem */],
         BFormCheckbox: form_checkbox["a" /* BFormCheckbox */],
         SidebarForm: SidebarForm["a" /* default */],
         flatPickr: vue_flatpickr_min_default.a,
@@ -126867,7 +127921,7 @@ var InternationalOfficeStudentList_vue_type_template_id_0efb1d97_staticRenderFns
         // BTabs,
         // BTab,
         // VueEditor,
-        ActivityLog: ActivityLog,
+        ActivityLog: ActivityLog["a" /* default */],
         AssignTask: AssignTask
     },
     data:()=>{
@@ -128074,7 +129128,7 @@ var InternationalOfficeStudentList_vue_type_template_id_0efb1d97_staticRenderFns
         gen_download_url: function () {
             var ref=this;
             var jq=this.jq();
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/international_office_student_list/'+hash_ids.encode(this.list_id, institute_id));
             this.search.auth_id = ref.store_auth_user.id
@@ -128272,8 +129326,8 @@ var InternationalOfficeStudentList_vue_type_style_index_0_lang_css_ = __webpack_
 
 var InternationalOfficeStudentList_component = Object(componentNormalizer["a" /* default */])(
   Gateway_InternationalOfficeStudentList_vue_type_script_lang_js_,
-  InternationalOfficeStudentList_vue_type_template_id_0efb1d97_render,
-  InternationalOfficeStudentList_vue_type_template_id_0efb1d97_staticRenderFns,
+  InternationalOfficeStudentList_vue_type_template_id_8aa9abd4_render,
+  InternationalOfficeStudentList_vue_type_template_id_8aa9abd4_staticRenderFns,
   false,
   null,
   null,
@@ -128894,8 +129948,8 @@ var FinanceOfficeStudentList_vue_type_template_id_38182d34_staticRenderFns = [fu
     props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList', 'programmeList'],
     components:{
         BPagination: pagination["a" /* BPagination */],
-        BDropdown: BDropdown,
-        BDropdownItem: BDropdownItem,
+        BDropdown: dropdown_dropdown["a" /* BDropdown */],
+        BDropdownItem: dropdown_item["a" /* BDropdownItem */],
         BFormCheckbox: form_checkbox["a" /* BFormCheckbox */],
         SidebarForm: SidebarForm["a" /* default */],
         flatPickr: vue_flatpickr_min_default.a,
@@ -128903,7 +129957,7 @@ var FinanceOfficeStudentList_vue_type_template_id_38182d34_staticRenderFns = [fu
         UserPlusIcon: vue_feather_icons_es["k" /* UserPlusIcon */],
         // ListIcon,
         StudentListRequest: StudentListRequest,
-        ActivityLog: ActivityLog,
+        ActivityLog: ActivityLog["a" /* default */],
         AssignTask: AssignTask
     },
     data:()=>{
@@ -130057,7 +131111,7 @@ var FinanceOfficeStudentList_vue_type_template_id_38182d34_staticRenderFns = [fu
         gen_download_url: function () {
             var ref=this;
             var jq=this.jq();
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/finance_office_student_list/'+hash_ids.encode(this.list_id, institute_id));
             this.search.auth_id = ref.store_auth_user.id
@@ -130749,10 +131803,10 @@ var ConfirmedStudentList_vue_type_template_id_2150e7c2_staticRenderFns = [functi
         Treeselect: vue_treeselect_cjs_default.a,
         StudentListRequest: StudentListRequest,
         // ListIcon,
-        ActivityLog: ActivityLog,
+        ActivityLog: ActivityLog["a" /* default */],
         AssignTask: AssignTask,
-        BDropdown: BDropdown,
-        BDropdownItem: BDropdownItem,
+        BDropdown: dropdown_dropdown["a" /* BDropdown */],
+        BDropdownItem: dropdown_item["a" /* BDropdownItem */],
     },
     data:()=>{
         return {
@@ -131415,7 +132469,7 @@ var ConfirmedStudentList_vue_type_template_id_2150e7c2_staticRenderFns = [functi
             // if (this.agentStudentListData && this.agentStudentListData.length) {
                 var ref=this;
                 var jq=this.jq();
-                var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+                var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
                 var institute_id = ref.store_auth_user.institute_id;
                 ref.info.download_url = ref.url('download/confirmed_student_list/'+hash_ids.encode(this.list_id, institute_id));
                 this.search.auth_id = ref.store_auth_user.id
@@ -135114,7 +136168,7 @@ var StudentRequirements_component = Object(componentNormalizer["a" /* default */
         // BDropdown, BDropdownItem,
         Treeselect: vue_treeselect_cjs_default.a,
         BModal: BModal,
-        ActivityLog: ActivityLog
+        ActivityLog: ActivityLog["a" /* default */]
         // flatPickr,
         // MoreVerticalIcon
         // EditIcon,
@@ -135454,7 +136508,7 @@ var StudentRequirements_component = Object(componentNormalizer["a" /* default */
         gen_download_url: function () {
             var ref=this;
             var qstr = new URLSearchParams(this.search).toString()
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
             ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
         },
         toggle_agent_form: function(){
@@ -136199,7 +137253,7 @@ var DisputedStudentResolvedListByIntakevue_type_template_id_bc6f6f8a_staticRende
         // BDropdown, BDropdownItem,
         Treeselect: vue_treeselect_cjs_default.a,
         BModal: BModal,
-        ActivityLog: ActivityLog
+        ActivityLog: ActivityLog["a" /* default */]
         // flatPickr,
         // MoreVerticalIcon
         // EditIcon,
@@ -136539,7 +137593,7 @@ var DisputedStudentResolvedListByIntakevue_type_template_id_bc6f6f8a_staticRende
         gen_download_url: function () {
             var ref=this;
             var qstr = new URLSearchParams(this.search).toString()
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
             ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
         },
         toggle_agent_form: function(){
@@ -137275,7 +138329,7 @@ var DisputedStudentRejectedListByIntakevue_type_template_id_dda2e386_staticRende
         // BDropdown, BDropdownItem,
         Treeselect: vue_treeselect_cjs_default.a,
         BModal: BModal,
-        ActivityLog: ActivityLog
+        ActivityLog: ActivityLog["a" /* default */]
         // flatPickr,
         // MoreVerticalIcon
         // EditIcon,
@@ -137615,7 +138669,7 @@ var DisputedStudentRejectedListByIntakevue_type_template_id_dda2e386_staticRende
         gen_download_url: function () {
             var ref=this;
             var qstr = new URLSearchParams(this.search).toString()
-            var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+            var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
             ref.info.download_url = ref.url('download/agent_students_export_excel/' + hash_ids.encode(ref.store_auth_user.institute_id)+ '?'+ qstr);
         },
         toggle_agent_form: function(){
@@ -142240,7 +143294,7 @@ var EmailTemplateListvue_type_template_id_16e173d4_staticRenderFns = []
     },
     components:{
         MainLayout: MainLayout["a" /* default */],
-        ActivityLog: ActivityLog,
+        ActivityLog: ActivityLog["a" /* default */],
         EditIcon: vue_feather_icons_es["e" /* EditIcon */],
         // MailIcon,
         BPagination: pagination["a" /* BPagination */],
@@ -147473,7 +148527,7 @@ const chartColors = {
     SidebarForm: SidebarFormLighterBlue,
     Treeselect: vue_treeselect_cjs_default.a,
     AgentRemarks: AgentRemarks,
-    ActivityLog: ActivityLog,
+    ActivityLog: ActivityLog["a" /* default */],
     BFormGroup: BFormGroup, BFormRadioGroup: BFormRadioGroup, BFormCheckbox: form_checkbox["a" /* BFormCheckbox */],
     flatPickr: vue_flatpickr_min_default.a,
     BModal: BModal
@@ -148979,7 +150033,7 @@ var Submittedvue_type_template_id_9337fd64_staticRenderFns = [function () {var _
         titleTemplate: "%s | Submitted"
     },
     components: {
-        BDropdown: BDropdown, BDropdownItem: BDropdownItem
+        BDropdown: dropdown_dropdown["a" /* BDropdown */], BDropdownItem: dropdown_item["a" /* BDropdownItem */]
     },
     data: () => {
         return {};
@@ -149328,7 +150382,7 @@ var Confirmedvue_type_template_id_736eb47e_staticRenderFns = [function () {var _
         titleTemplate: "%s | Confirmed"
     },
     components: {
-        BDropdown: BDropdown, BDropdownItem: BDropdownItem
+        BDropdown: dropdown_dropdown["a" /* BDropdown */], BDropdownItem: dropdown_item["a" /* BDropdownItem */]
     },
     data: () => {
         return {};
@@ -149603,7 +150657,7 @@ var Paidvue_type_template_id_d4f4cb62_staticRenderFns = [function () {var _vm=th
         titleTemplate: "%s | Paid"
     },
     components: {
-        BDropdown: BDropdown, BDropdownItem: BDropdownItem
+        BDropdown: dropdown_dropdown["a" /* BDropdown */], BDropdownItem: dropdown_item["a" /* BDropdownItem */]
     },
     data: () => {
         return {};
@@ -151196,7 +152250,7 @@ var AgentWiseReportvue_type_template_id_e0201eda_staticRenderFns = [function () 
     gen_download_url: function () {
         var ref=this;
         var jq=this.jq();
-        var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+        var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
         var institute_id = ref.auth_user.institute_id;
         this.download_url = ref.url('download/download_agent_country_territory_wise_report_list/'+hash_ids.encode(institute_id));
         this.search.auth_id = ref.auth_user.id
@@ -151539,7 +152593,7 @@ var CountryWiseReportvue_type_template_id_109e3d1c_staticRenderFns = [function (
     gen_download_url: function () {
         var ref=this;
         var jq=this.jq();
-        var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+        var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
         var institute_id = ref.auth_user.institute_id;
         this.download_url = ref.url('download/download_agent_country_territory_wise_report_list/'+hash_ids.encode(institute_id));
         this.search.auth_id = ref.auth_user.id
@@ -151889,7 +152943,7 @@ var TerritoryWiseReportvue_type_template_id_5f5be1bd_staticRenderFns = [function
     gen_download_url: function () {
         var ref=this;
         var jq=this.jq();
-        var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
+        var hash_ids  = new esm["a" /* default */]('sams_pay_export_hash_salt', 30);
         var institute_id = ref.auth_user.institute_id;
         this.download_url = ref.url('download/download_agent_country_territory_wise_report_list/'+hash_ids.encode(institute_id));
         this.search.auth_id = ref.auth_user.id
@@ -152864,1399 +153918,9 @@ var Course_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var Course = (Course_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=template&id=60339571&
-var CourseTuitionFeesvue_type_template_id_60339571_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"courses_and_tuition_fess"},[_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"card bg-light-gray mb-1"},[_c('div',{staticClass:"card-body"},[_vm._m(0),_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.facultyList,"id":"faculty_id","placeholder":"Select faculty","autocomplete":"off"},model:{value:(_vm.search.faculty_id),callback:function ($$v) {_vm.$set(_vm.search, "faculty_id", $$v)},expression:"search.faculty_id"}})],1),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.name),expression:"search.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"Course name"},domProps:{"value":(_vm.search.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.short_name),expression:"search.short_name"}],staticClass:"form-control",attrs:{"type":"text","id":"short_name","placeholder":"Course code"},domProps:{"value":(_vm.search.short_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "short_name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.list.course_types,"placeholder":"Select course type","id":"course_type_id","autocomplete":"off"},model:{value:(_vm.search.course_type_id),callback:function ($$v) {_vm.$set(_vm.search, "course_type_id", $$v)},expression:"search.course_type_id"}})],1),_c('div',{staticClass:"col text-right mt-1"},[_c('button',{staticClass:"btn btn-primary mr-50",on:{"click":function($event){return _vm.searchData()}}},[_c('i',{attrs:{"data-feather":"search"}}),_vm._v(" Search")]),_c('button',{staticClass:"btn btn-outline-danger",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Course Tuition Fees List")]),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-primary mr-1",domProps:{"innerHTML":_vm._s('Total - ' + _vm.totalRowCount)},on:{"click":function($event){return _vm.getListData()}}})]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New Course Tuition Fees ")]),_c('button',{staticClass:"btn btn-secondary waves-effect waves-float waves-light ml-1",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive user-role-table"},[_c('table',{staticClass:"table table-hover"},[_vm._m(1),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + _vm.pagination.slOffset)}}),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.faculty.name)}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.name)}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.short_name)}})]),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.course_type.name)}})]),_c('td',{staticClass:"text-right"},[(item.course_tuition_fees.length)?_c('span',{staticClass:"d-block",domProps:{"innerHTML":_vm._s('£ ' + _vm.getFirstItemTutionFees(item.course_tuition_fees))}}):_vm._e(),(item.course_tuition_fees.length)?_c('div',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.getSessionStartDate(item.course_tuition_fees))}}),_vm._v(" / "),_c('span',{domProps:{"innerHTML":_vm._s(_vm.getSessionEndDate(item.course_tuition_fees))}})]):_vm._e()]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no data. ")])])])])]),_c('b-pagination',{staticClass:"mt-1 mr-1",attrs:{"align":"right","pills":"","per-page":_vm.pagination.perPage,"total-rows":_vm.pagination.totalRows},on:{"input":_vm.searchData},model:{value:(_vm.pagination.currentPage),callback:function ($$v) {_vm.$set(_vm.pagination, "currentPage", $$v)},expression:"pagination.currentPage"}})],1)])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_right_sidebar_form,"title":"Add New User Role"},on:{"toggle-sidebar":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('div',{staticClass:"card-body add-edit-form"},[(!_vm.form.course.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add Course Tuition Fees")]):_vm._e(),(_vm.form.course.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit Course Tuition Fees")]):_vm._e(),_c('div',{staticClass:"add_user_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"faculty_id"}},[_c('b',[_vm._v("School Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.facultyList,"placeholder":"Select school name","id":"faculty_id","autocomplete":"off"},model:{value:(_vm.form.course.faculty_id),callback:function ($$v) {_vm.$set(_vm.form.course, "faculty_id", $$v)},expression:"form.course.faculty_id"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"name"}},[_c('b',[_vm._v("Course Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.course.name),expression:"form.course.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"Enter course name"},domProps:{"value":(_vm.form.course.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.course, "name", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"email"}},[_c('b',[_vm._v("Course Code")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.course.short_name),expression:"form.course.short_name"}],staticClass:"form-control",attrs:{"type":"email","id":"email","placeholder":"Enter course code"},domProps:{"value":(_vm.form.course.short_name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.course, "short_name", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"course_type_id"}},[_c('b',[_vm._v("Course Type")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"defaultOptions":_vm.defulatCourseType,"options":_vm.list.course_types,"placeholder":"Select course type","id":"course_type_id","autocomplete":"off"},model:{value:(_vm.form.course.course_type_id),callback:function ($$v) {_vm.$set(_vm.form.course, "course_type_id", $$v)},expression:"form.course.course_type_id"}})],1),_c('div',{staticClass:"form-group"},[(!_vm.form.course.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.course.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e()]),(_vm.form.course.id)?_c('h5',{staticClass:"card-title text-primary mt-5"},[_vm._v("Tuition Fees")]):_vm._e(),(!_vm.flag.show_tuition_fees_form && _vm.form.course.id)?_c('div',[_c('table',{staticClass:"table"},[_c('thead',[_c('tr',[_c('th',{staticClass:"text-center"},[_vm._v("Academic Year")]),_c('th',{staticClass:"text-right"},[_vm._v("Tuition Fees")]),_c('th',{staticClass:"text-center",attrs:{"width":"205"}},[_vm._v("Action")])])]),(_vm.form.course.course_tuition_fees && _vm.form.course.course_tuition_fees.length > 0 && _vm.form.course.id)?_c('tbody',_vm._l((_vm.form.course.course_tuition_fees),function(item,index){return _c('tr',{key:index},[_c('td',{staticClass:"text-center"},[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dYear(item.session_start_date))}}),_vm._v(" / "),_c('span',{domProps:{"innerHTML":_vm._s(_vm.dYear(item.session_end_date))}})]),_c('td',{staticClass:"text-right"},[_c('span',{domProps:{"innerHTML":_vm._s('£ ' + _vm.float2(item.tuition_fees))}})]),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editTuitionFee(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteTuitionFeeData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"7"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no tuition fees. ")])])])])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-lg-12"},[_c('button',{staticClass:"btn btn-primary btn-sm pull-right mb-1",on:{"click":function($event){return _vm.open_tuition_fees_form()}}},[_c('i',{staticClass:"fa fa-plus-square-o mr-25",attrs:{"aria-hidden":"true"}}),(_vm.form.course.course_tuition_fees.length)?_c('span',[_vm._v("Add More Tuition Fees")]):_c('span',[_vm._v("Add New Tuition Fees")])])])])]):_vm._e(),(_vm.flag.show_tuition_fees_form && _vm.form.course.id)?_c('div',[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-lg-12"},[_c('button',{staticClass:"btn btn-danger btn-sm pull-right mb-1",on:{"click":function($event){return _vm.toggle_tuition_fees_form()}}},[_vm._v(" Cancel ")])])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-md-3"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"tuition_fees"}},[_c('b',[_vm._v("Tution Fees")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('div',{staticClass:"d-flex align-items-center"},[_c('span',{staticClass:"mr-25"},[_vm._v("£")]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.course_tuition_fee.tuition_fees),expression:"form.course_tuition_fee.tuition_fees"}],staticClass:"form-control",attrs:{"type":"text","id":"tuition_fees","placeholder":"Enter tuition fees"},domProps:{"value":(_vm.form.course_tuition_fee.tuition_fees)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.course_tuition_fee, "tuition_fees", $event.target.value)}}})])])]),_c('div',{staticClass:"col-md-4 pl-0"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"session_start_date"}},[_c('b',[_vm._v("Session Start Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"session_start_date","config":_vm.configs.flatpickr_start,"placeholder":"Select start date"},model:{value:(_vm.form.course_tuition_fee.session_start_date),callback:function ($$v) {_vm.$set(_vm.form.course_tuition_fee, "session_start_date", $$v)},expression:"form.course_tuition_fee.session_start_date"}})],1)]),_c('div',{staticClass:"col-md-4 pl-0"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"session_end_date"}},[_c('b',[_vm._v("Session End Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"session_end_date","config":_vm.sessionEndDateConfig,"placeholder":"Select end date"},model:{value:(_vm.form.course_tuition_fee.session_end_date),callback:function ($$v) {_vm.$set(_vm.form.course_tuition_fee, "session_end_date", $$v)},expression:"form.course_tuition_fee.session_end_date"}})],1)])]),_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-lg-12"},[(!_vm.form.course_tuition_fee.id)?_c('button',{staticClass:"btn btn-success btn-sm pull-right",on:{"click":function($event){$event.preventDefault();return _vm.insertTuitionFeeData()}}},[_vm._v("Save Tuition Fees")]):_vm._e(),(_vm.form.course_tuition_fee.id)?_c('button',{staticClass:"btn btn-success btn-sm pull-right",on:{"click":function($event){$event.preventDefault();return _vm.updateTuitionFeeData()}}},[_vm._v("Update Tuition Fees")]):_vm._e()])])]):_vm._e()])])])],1)}
-var CourseTuitionFeesvue_type_template_id_60339571_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"row"},[_c('div',{staticClass:"col"},[_c('h5',[_vm._v("Search Filter")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('thead',[_c('tr',[_c('th',{attrs:{"width":"2%"}},[_vm._v("SL")]),_c('th',{attrs:{"width":"13%"}},[_vm._v("School")]),_c('th',{attrs:{"width":"30%"}},[_vm._v("Course Name")]),_c('th',{attrs:{"width":"10%"}},[_vm._v("Course Code")]),_c('th',{attrs:{"width":"10%"}},[_vm._v("Course Type")]),_c('th',{staticClass:"text-right",attrs:{"width":"18%"}},[_vm._v("Tuition Fees")]),_c('th',{staticClass:"text-center",attrs:{"width":"15%"}},[_vm._v("Action")])])])}]
+// EXTERNAL MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue + 4 modules
+var CourseTuitionFees = __webpack_require__("2f1f");
 
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=template&id=60339571&
-
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=script&lang=js&
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-
-
-
-// import { EditIcon, Trash2Icon, XIcon } from 'vue-feather-icons'
-
-
-
-
-// import swal from 'bootstrap-sweetalert';
-
-
-/* harmony default export */ var CourseTuitionFeesvue_type_script_lang_js_ = ({
-    name: 'CourseTuitionFees',
-    metaInfo: {
-        titleTemplate: 'UCLan | Courses tuition fees'
-    },
-    components:{
-        Treeselect: vue_treeselect_cjs_default.a,
-        SidebarForm: SidebarForm["a" /* default */],
-        EditIcon: vue_feather_icons_es["e" /* EditIcon */],
-        Trash2Icon: vue_feather_icons_es["h" /* Trash2Icon */],
-        // XIcon,
-        BPagination: pagination["a" /* BPagination */]
-    },
-    data:()=>{
-        return {
-            saveData: true,
-            totalRowCount: 0,
-            flag:{
-                show_right_sidebar_form:false,
-                show_tuition_fees_form:false,
-                show_filter:false
-            },
-            form: {
-                course: {
-                    id: '',
-                    name: '',
-                    short_name: '',
-                    course_type_id: '103',
-                    faculty_id: null,
-                    course_tuition_fees: []
-                },
-                course_tuition_fee: {
-                    id: '',
-                    session_start_date: '',
-                    session_end_date: '',
-                    tuition_fees: '',
-                }
-            },
-            configs: {
-                flatpickr_start: {
-                    dateFormat: 'd M Y',
-                    minDate: 'today'
-                },
-                flatpickr_end: {
-                    dateFormat: 'd M Y',
-                    minDate: ''
-                }
-            },
-            search: {
-                faculty_id: null,
-                course_type_id: null,
-                name: '',
-                short_name: '',
-                tuition_fees: '',
-            },
-            listData: null,
-            facultyList:[],
-            courseAllDataList:[],
-            courseList:[],
-            list:{
-                course_types:[]
-            },
-            tuitionFeesTableShow: true
-        };
-    },
-    computed: {
-        sessionEndDateConfig: function () {
-            if (this.form.course_tuition_fee.session_start_date) {
-                return {
-                    dateFormat: 'd M Y',
-                    minDate: this.form.course_tuition_fee.session_start_date
-                }
-            } else {
-                return {
-                    dateFormat: 'd M Y',
-                    minDate: 'today'
-                }
-            }
-        },
-        defulatCourseType: function () {
-            const defaultCourse = this.list.course_types.find(item => item.label == 'Regular')
-            console.log('defaultCourse', defaultCourse)
-            if (defaultCourse) {
-                return {
-                    id: defaultCourse.id,
-                    label: defaultCourse.label
-                }
-            } else {
-                return []
-            }
-        }
-    },
-    created: async function(){
-        this.setup_urls();
-    },
-    watch: {
-        'form.course_tuition_fees.faculty_id': function(faculty_id) {
-            this.findCourseListByFacultyId(faculty_id)
-        },
-        'search.faculty_id': function(faculty_id) {
-            this.findCourseListByFacultyId(faculty_id)
-        }
-    },
-    methods:{
-        sessionEndDateConfiguration: function (index) {
-            if (this.form.course.course_tuition_fees[index].session_start_date) {
-                const minStartDate = moment_default()(this.form.course.course_tuition_fees[index].session_start_date).add(1, 'days').format("DD MMM YYYY")
-                return {
-                    dateFormat: 'd M Y',
-                    minDate: minStartDate
-                }
-            } else {
-                return {
-                    dateFormat: 'd M Y',
-                    minDate: 'today'
-                }
-            }
-        },
-        getSessionStartDate: function (course_tuition_fees){
-            if (course_tuition_fees.length) {
-                const lastItem = course_tuition_fees[course_tuition_fees.length-1]
-                return this.dYear(lastItem.session_start_date)
-            } else {
-                return ''
-            }
-        },
-        getSessionEndDate: function (course_tuition_fees){
-            if (course_tuition_fees.length) {
-                const lastItem = course_tuition_fees[course_tuition_fees.length-1]
-                return this.dYear(lastItem.session_end_date)
-            } else {
-                return ''
-            }
-        },
-        getFirstItemTutionFees: function (course_tuition_fees){
-            if (course_tuition_fees.length) {
-                const lastItem = course_tuition_fees[0]
-                return this.float2(lastItem.tuition_fees)
-            } else {
-                return ''
-            }
-        },
-        getLastItemTutionFees: function (course_tuition_fees){
-            if (course_tuition_fees.length) {
-                const lastItem = course_tuition_fees[course_tuition_fees.length-1]
-                return this.float2(lastItem.tuition_fees)
-            } else {
-                return ''
-            }
-        },
-        initData: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            var url=ref.url('api/v1/uclan/ajax/uni_courses_init_data');
-
-            try{
-
-                var res = await jq.get(url);
-
-                // this.facultyList = res.data.faculties;
-                this.list.course_types = res.data.course_types;
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error');
-            }
-
-        },
-        toggle_filter : function(){
-            this.flag.show_filter=!this.flag.show_filter;
-        },
-        searchData: function() {
-            this.getListData()
-        },
-        ClearSearchData () {
-            this.search = {
-                faculty_id: null,
-                course_type_id: null,
-                name: '',
-                short_name: '',
-                tuition_fees: '',
-            }
-            this.getListData()
-        },
-        getListTotalLength: function (listData) {
-            if (listData && listData.length) {
-                return listData.length
-            } else {
-                return '0'
-            }
-        },
-        clearForm: function () {
-            this.form.course = {
-                    id: '',
-                    name: '',
-                    short_name: '',
-                    course_type_id: '103',
-                    faculty_id: null,
-                    course_tuition_fees: []
-                }
-        },
-        clearTuitionFeeForm: function () {
-            this.form.course_tuition_fee = {
-                id: '',
-                session_start_date: '',
-                session_end_date: '',
-                tuition_fees: '',
-            }
-        },
-        toggle_right_sidebar_form: function(){
-            this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
-            this.clearForm()
-            this.flag.show_tuition_fees_form = false
-            this.clearTuitionFeeForm()
-        },
-        open_tuition_fees_form: function(){
-            if (this.form.course.id) {
-                this.flag.show_tuition_fees_form = !this.flag.show_tuition_fees_form;
-            } else {
-                this.alert('Please add course first before adding tuition fees', 'error')
-            }
-        },
-        toggle_tuition_fees_form: function(){
-            this.flag.show_tuition_fees_form = !this.flag.show_tuition_fees_form;
-            this.clearTuitionFeeForm()
-        },
-        update_reset: function () {
-            this.clearForm()
-            this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
-        },
-        formClose: function() {
-            this.toggle_right_sidebar_form()
-        },
-        getListData: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.user-role-table');
-                const params = Object.assign({ page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_course_tuition_fees_list_v2'), params);
-                this.listData = res.data.list.data
-                this.totalRowCount = res.data.total_row_count
-                this.paginationData(res.data.list)
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.user-role-table', 'hide');
-            }
-        },
-        insertFormData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.add-edit-form');
-                // var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v2'), ref.form.course);
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_data'), ref.form.course);
-                this.getListData()
-                ref.alert(res.msg);
-                // this.update_reset()
-                this.form.course = res.data.course
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add-edit-form', 'hide');
-            }
-        },
-        updateFormData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.add-edit-form');
-                // var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v2'), ref.form.course);
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_data'), ref.form.course);
-                this.getListData()
-                ref.alert(res.msg);
-                // this.update_reset()
-                this.form.course = res.data.course
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add-edit-form', 'hide');
-            }
-        },
-        insertTuitionFeeData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.add-edit-form');
-                // var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v2'), ref.form.course);
-                const params = Object.assign({course_id: ref.form.course.id }, ref.form.course_tuition_fee)
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_course_tuition_fee_data_v3'), params);
-                this.getListData()
-                ref.alert(res.msg);
-                this.toggle_tuition_fees_form()
-                this.form.course = res.data.course
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add-edit-form', 'hide');
-            }
-        },
-        updateTuitionFeeData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.add-edit-form');
-                // var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v2'), ref.form.course);
-                const params = Object.assign({course_id: ref.form.course.id }, ref.form.course_tuition_fee)
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_course_tuition_fee_data_v3'), params);
-                this.getListData()
-                ref.alert(res.msg);
-                this.toggle_tuition_fees_form()
-                this.form.course = res.data.course
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add-edit-form', 'hide');
-            }
-        },
-        editTuitionFee: function (item) {
-            this.toggle_tuition_fees_form()
-
-            const editItem = {
-                id: item.id,
-                course_id: item.course_id,
-                session_start_date: moment_default()(item.session_start_date).format("DD MMM YYYY"),
-                session_end_date: moment_default()(item.session_end_date).format("DD MMM YYYY"),
-                tuition_fees: item.tuition_fees,
-            }
-
-            this.form.course_tuition_fee = JSON.parse(JSON.stringify(editItem))
-        },
-        editData: function (item) {
-            this.toggle_right_sidebar_form()
-            this.saveData = false
-            
-            const editItem = {
-                id: item.id,
-                name: item.name,
-                short_name: item.short_name,
-                course_type_id: item.course_type_id,
-                faculty_id: item.faculty_id,
-                course_tuition_fees: []
-            }
-
-            if (item.course_tuition_fees.length) {
-                item.course_tuition_fees.forEach(data => {
-
-                   editItem.course_tuition_fees.push({
-                        id: data.id,
-                        session_start_date: moment_default()(data.session_start_date).format("DD MMM YYYY"),
-                        session_end_date: moment_default()(data.session_end_date).format("DD MMM YYYY"),
-                        tuition_fees: data.tuition_fees,
-                    })
-                })
-            }
-            console.log('editItem', editItem)
-
-            this.form.course = JSON.parse(JSON.stringify(editItem))
-        },
-        deleteData: async function (item, index) {
-
-            const swalWithBootstrapButtons = sweetalert2_all_default.a.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
-                },
-                buttonsStyling: false
-            })
-
-            swalWithBootstrapButtons.fire({
-                title: 'Delete!',
-                html: "Are you sure to delete?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                // reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.deleteDataConfirm(item, index)
-                }
-            })
-        },
-        deleteDataConfirm: async function(item, index){
-
-            var ref=this;
-            var jq=ref.jq();
-
-            var form_data={
-                id: item.id
-            }
-
-            try{
-
-                var res = await jq.post(
-                    ref.url('api/v1/uclan/ajax/delete_course_tuition_fee_data'), form_data
-                );
-
-                this.listData.splice(index, 1);
-                ref.alert(res.msg);
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error');
-            }
-
-        },
-        deleteTuitionFeeData: async function (item, index) {
-
-            const swalWithBootstrapButtons = sweetalert2_all_default.a.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
-                },
-                buttonsStyling: false
-            })
-
-            swalWithBootstrapButtons.fire({
-                title: 'Delete!',
-                html: "Are you sure to delete?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                // reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.deleteTuitionFeeDataConfirm(item, index)
-                }
-            })
-        },
-        deleteTuitionFeeDataConfirm: async function(item, index){
-
-            var ref=this;
-            var jq=ref.jq();
-
-            var form_data={
-                id: item.id
-            }
-
-            try{
-
-                var res = await jq.post(
-                    ref.url('api/v1/uclan/ajax/delete_tuition_fee_data'), form_data
-                );
-
-                this.form.course.course_tuition_fees.splice(index, 1);
-                this.getListData()
-                ref.alert(res.msg);
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error');
-            }
-
-        },
-        getCourseList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_dropdown_course_list'));
-                this.courseAllDataList = res.data.list
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.user-role-table', 'hide');
-            }
-        },
-        getFacultyList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_uni_active_faculty_list'));
-                this.facultyList = res.data.list.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name,
-                        faculty_id: item.faculty_id,
-                    }
-                });
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        findCourseListByFacultyId: function(facultyId) {
-            const courseObjList = this.courseAllDataList.filter(item => item.faculty_id == facultyId)
-            if (courseObjList) {
-                this.courseList = courseObjList.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name,
-                    }
-                })
-            }
-        },
-        set_intake_end_date: function (ev) {
-            this.configs.flatpickr_end.minDate = ev
-        },
-        add_new_course_tuition_fees: function () {
-            const course_tuition_fees = {
-                            id: '',
-                            faculty_id: null,
-                            course_id: null,
-                            session_start_date: '',
-                            session_end_date: '',
-                            tuition_fees: '',
-                        }
-            this.form.course.course_tuition_fees.push(course_tuition_fees)
-        },
-        remove_course_tuition_fees: function () {
-            if (this.form.course.course_tuition_fees.length > 1) {
-                this.form.course.course_tuition_fees.splice(-1)
-            }
-        },
-    },
-    mounted: function(){
-        feather_default.a.replace();
-        this.initData();
-        this.getCourseList();
-        this.getFacultyList();
-        this.getListData();
-    }
-});
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=script&lang=js&
- /* harmony default export */ var Settings_CourseTuitionFeesvue_type_script_lang_js_ = (CourseTuitionFeesvue_type_script_lang_js_); 
-// EXTERNAL MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue?vue&type=style&index=0&lang=css&
-var CourseTuitionFeesvue_type_style_index_0_lang_css_ = __webpack_require__("aee7");
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/CourseTuitionFees.vue
-
-
-
-
-
-
-/* normalize component */
-
-var CourseTuitionFees_component = Object(componentNormalizer["a" /* default */])(
-  Settings_CourseTuitionFeesvue_type_script_lang_js_,
-  CourseTuitionFeesvue_type_template_id_60339571_render,
-  CourseTuitionFeesvue_type_template_id_60339571_staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* harmony default export */ var CourseTuitionFees = (CourseTuitionFees_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/SchoolAndCourses.vue?vue&type=template&id=d887cdce&
-var SchoolAndCoursesvue_type_template_id_d887cdce_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h5',{staticClass:"content-header-title float-left mt-50"},[_vm._v("Settings")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item"},[_vm._v("Settings")]),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("School and Courses")])])])])])])]),_c('div',{staticClass:"content-body"},[_c('section',{staticClass:"app-user-list"},[_c('section',{staticClass:"modern-horizontal-wizard"},[_c('div',{staticClass:"bs-stepper wizard-modern modern-wizard-example"},[_c('div',{staticClass:"bs-stepper-header"},[_c('div',{staticClass:"step ulan_custom_steper",class:[_vm.isActive('one') ? _vm.activeClass : '', _vm.errorClass]},[_c('button',{staticClass:"step-trigger",on:{"click":function($event){return _vm.setActive('one')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("School")])])]),_c('div',{staticClass:"step ulan_custom_steper",class:[_vm.isActive('two') ? _vm.activeClass : '', _vm.errorClass]},[_c('button',{staticClass:"step-trigger",attrs:{"type":"button"},on:{"click":function($event){return _vm.setActive('two')}}},[_c('span',{staticClass:"bs-stepper-box"},[_vm._v("Course Tuition Fees")])])])]),_c('div',{},[_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('one') },attrs:{"id":"school"}},[_c('school',{ref:"school_list"})],1),_c('div',{staticClass:"content wait_me_list_data",class:{ active: _vm.isActive('two') },attrs:{"id":"courses_and_tuition_fees"}},[_c('course-tuition-fees',{ref:"courses_tuition_fees_list"})],1)])])])])])])}
-var SchoolAndCoursesvue_type_template_id_d887cdce_staticRenderFns = []
-
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/SchoolAndCourses.vue?vue&type=template&id=d887cdce&
-
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/School.vue?vue&type=template&id=6dc27f74&
-var Schoolvue_type_template_id_6dc27f74_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"school"},[_c('div',{directives:[{name:"show",rawName:"v-show",value:(_vm.flag.show_filter),expression:"flag.show_filter"}],staticClass:"card bg-light-gray mb-1"},[_c('div',{staticClass:"card-body"},[_vm._m(0),_c('div',{staticClass:"form-row mt-1"},[_c('div',{staticClass:"col-md-6"},[_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.search.name),expression:"search.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"School name"},domProps:{"value":(_vm.search.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.search, "name", $event.target.value)}}})]),_c('div',{staticClass:"col-md-3"},[_c('treeselect',{attrs:{"options":_vm.activeList,"placeholder":"Select status","id":"course_type_id","autocomplete":"off"},model:{value:(_vm.search.active),callback:function ($$v) {_vm.$set(_vm.search, "active", $$v)},expression:"search.active"}})],1),_c('div',{staticClass:"col"},[_c('button',{staticClass:"btn btn-primary mr-50",on:{"click":function($event){return _vm.searchData()}}},[_c('i',{attrs:{"data-feather":"search"}}),_vm._v(" Search")]),_c('button',{staticClass:"btn btn-outline-danger",on:{"click":function($event){return _vm.ClearSearchData()}}},[_c('i',{attrs:{"data-feather":"x"}}),_vm._v(" Clear")])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("School List")]),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-primary mr-1",domProps:{"innerHTML":_vm._s('Total - ' + _vm.getListTotalLength(_vm.listData))},on:{"click":function($event){return _vm.getListData()}}})]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New School ")]),_c('button',{staticClass:"btn btn-secondary waves-effect waves-float waves-light ml-1",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_filter()}}},[_c('i',{attrs:{"data-feather":"filter"}})])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive user-role-table"},[_c('table',{staticClass:"table table-hover"},[_vm._m(1),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',[_c('span',{domProps:{"innerHTML":_vm._s(item.name)}})]),_c('td',[_c('b-form-checkbox',{staticClass:"custom-control-success",attrs:{"id":'active'+item.id,"name":"check-button","switch":""},on:{"change":function($event){return _vm.updateActiveStatus(item)}},model:{value:(item.active),callback:function ($$v) {_vm.$set(item, "active", $$v)},expression:"item.active"}})],1),_c('td',{staticClass:"text-center"},[_c('button',{staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"4"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no data. ")])])])])])])])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_right_sidebar_form,"title":"Add New User Role"},on:{"toggle-sidebar":function($event){return _vm.toggle_right_sidebar_form()}}},[_c('div',{staticClass:"card-body add-edit-form"},[(!_vm.form.faculty.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add School")]):_vm._e(),(_vm.form.faculty.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit School")]):_vm._e(),_c('div',{staticClass:"add_user_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"name"}},[_c('b',[_vm._v("School Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.faculty.name),expression:"form.faculty.name"}],staticClass:"form-control",attrs:{"type":"text","id":"name","placeholder":"Enter school name"},domProps:{"value":(_vm.form.faculty.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.faculty, "name", $event.target.value)}}})]),(_vm.form.faculty.id)?_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"active"}},[_c('b',[_vm._v("Active")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('b-form-checkbox',{staticClass:"custom-control-success",attrs:{"id":'active',"name":"check-button","switch":""},model:{value:(_vm.form.faculty.active),callback:function ($$v) {_vm.$set(_vm.form.faculty, "active", $$v)},expression:"form.faculty.active"}})],1):_vm._e(),(!_vm.form.faculty.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.faculty.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e(),_c('button',{staticClass:"btn btn-outline-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.formClose()}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Close")],1)])])])],1)}
-var Schoolvue_type_template_id_6dc27f74_staticRenderFns = [function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('div',{staticClass:"row"},[_c('div',{staticClass:"col"},[_c('h5',[_vm._v("Search Filter")])])])},function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('thead',[_c('tr',[_c('th',[_vm._v("SL")]),_c('th',[_vm._v("School Name")]),_c('th',[_vm._v("Active")]),_c('th',{staticClass:"text-center",attrs:{"width":"205"}},[_vm._v("Action")])])])}]
-
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/School.vue?vue&type=template&id=6dc27f74&
-
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/School.vue?vue&type=script&lang=js&
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-
-
-
-
-
-// import swal from 'bootstrap-sweetalert';
-
-
-/* harmony default export */ var Schoolvue_type_script_lang_js_ = ({
-    name: 'School',
-    metaInfo: {
-        titleTemplate: 'UCLan | School'
-    },
-    components:{
-        SidebarForm: SidebarForm["a" /* default */],
-        EditIcon: vue_feather_icons_es["e" /* EditIcon */],
-        Trash2Icon: vue_feather_icons_es["h" /* Trash2Icon */],
-        XIcon: vue_feather_icons_es["m" /* XIcon */],
-        BFormCheckbox: form_checkbox["a" /* BFormCheckbox */],
-        Treeselect: vue_treeselect_cjs_default.a
-    },
-    data:()=>{
-        return {
-            saveData: true,
-            flag:{
-                show_right_sidebar_form:false,
-                show_filter:false
-            },
-            form: {
-                faculty: {
-                    id: '',
-                    name: '',
-                    active: '',
-                }
-            },
-            search: {
-                name: '',
-                active: null,
-            },
-            listData: null,
-            activeList: [
-                {
-                    id: 1,
-                    label: 'Active'
-                },
-                {
-                    id: 2,
-                    label: 'Inactive'
-                }
-            ]
-        };
-    },
-    computed: {
-    },
-    created: async function(){
-        this.setup_urls();
-    },
-    methods:{
-        searchData: function() {
-            this.getListData()
-        },
-        ClearSearchData () {
-            this.search = {
-                name: '',
-                active: null,
-            }
-            this.getListData()
-        },
-        toggle_filter : function(){
-            this.flag.show_filter=!this.flag.show_filter;
-        },
-        getListTotalLength: function (listData) {
-            if (listData && listData.length) {
-                return listData.length
-            } else {
-                return '0'
-            }
-        },
-        toggle_right_sidebar_form: function(){
-            this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
-            this.form.faculty = {}
-        },
-        update_reset: function () {
-            this.form.faculty = {};
-            this.flag.show_right_sidebar_form = !this.flag.show_right_sidebar_form;
-        },
-        formClose: function() {
-            this.toggle_right_sidebar_form()
-        },
-        getListData: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.user-role-table');
-                const params = Object.assign({}, this.search)
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_faculty_list'), params);
-                if (res.data.list.length) {
-                    this.listData = res.data.list.map(item => {
-                        const objData = { active : item.active == 1 ? true : false }
-                        return Object.assign({}, item, objData)
-                    })
-                } else {
-                    this.listData = []
-                }
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.user-role-table', 'hide');
-            }
-        },
-        insertFormData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                ref.wait_me('.add-edit-form');
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/store_faculty_data'), ref.form.faculty);
-                this.getListData()
-                ref.alert(res.msg);
-                this.update_reset()
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add-edit-form', 'hide');
-            }
-        },
-        updateActiveStatus: async function (item) {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.wait_me_edit_form');
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_faculty_active_status'), item);
-                ref.alert(res.msg);
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.wait_me_edit_form', 'hide');
-            }
-        },
-        updateFormData: async function () {
-
-            var ref=this;
-            var jq=ref.jq();
-            try{
-                ref.wait_me('.add-edit-form');
-                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_faculty_data'), ref.form.faculty);
-                this.getListData()
-                ref.alert(res.msg);
-                this.update_reset()
-
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-            finally {
-                ref.wait_me('.add-edit-form', 'hide');
-            }
-        },
-        editData: function (item) {
-            this.toggle_right_sidebar_form()
-            this.saveData = false
-
-            this.form.faculty = JSON.parse(JSON.stringify(item))
-        },
-        deleteData: async function (item, index) {
-
-            const swalWithBootstrapButtons = sweetalert2_all_default.a.mixin({
-                customClass: {
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger ml-2'
-                },
-                buttonsStyling: false
-            })
-
-            swalWithBootstrapButtons.fire({
-                title: 'Delete!',
-                html: "Are you sure to delete?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'No',
-                // reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.deleteDataConfirm(item, index)
-                }
-            })
-        },
-        deleteDataConfirm: async function(item, index){
-
-            var ref=this;
-            var jq=ref.jq();
-
-            var form_data={
-                id: item.id
-            }
-
-            try{
-
-                var res = await jq.post(
-                    ref.url('api/v1/uclan/ajax/delete_faculty_data'), form_data
-                );
-
-                this.listData.splice(index, 1);
-                ref.alert(res.msg);
-
-            }catch(err){
-                ref.alert(ref.err_msg(err), 'error');
-            }
-
-        }
-    },
-    mounted: function(){
-        feather_default.a.replace();
-        this.getListData();
-    }
-});
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/School.vue?vue&type=script&lang=js&
- /* harmony default export */ var Settings_Schoolvue_type_script_lang_js_ = (Schoolvue_type_script_lang_js_); 
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/School.vue
-
-
-
-
-
-/* normalize component */
-
-var School_component = Object(componentNormalizer["a" /* default */])(
-  Settings_Schoolvue_type_script_lang_js_,
-  Schoolvue_type_template_id_6dc27f74_render,
-  Schoolvue_type_template_id_6dc27f74_staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* harmony default export */ var School = (School_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/SchoolAndCourses.vue?vue&type=script&lang=js&
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-
-
-
-
-
-/* harmony default export */ var SchoolAndCoursesvue_type_script_lang_js_ = ({
-    name: 'SchoolAndCourses',
-    metaInfo: {
-        titleTemplate: 'UCLan | School And Courses'
-    },
-    components:{
-        MainLayout: MainLayout["a" /* default */],
-        School: School,
-        CourseTuitionFees: CourseTuitionFees
-    },
-    data:()=>{
-        return {
-            activeClass: 'border_bottom_5',
-            errorClass: 'text-danger',
-            activeItem: 'one',
-            intakeItem: {},
-        };
-    },
-    watch: {
-    },
-    methods:{
-        setActive: function (menuItem) {
-            this.activeItem = menuItem // no need for Vue.set()
-            if (menuItem == 'one') {
-                this.$refs.school_list.getListData();
-            } else if (menuItem == 'two') {
-                this.$refs.courses_tuition_fees_list.getListData();
-            }
-        },
-        isActive: function (menuItem) {
-            return this.activeItem === menuItem
-        },
-    },
-    computed: {
-    },
-    created: async function(){
-        this.setup_urls();
-    },
-    mounted: function(){
-        feather_default.a.replace();
-    }
-});
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/SchoolAndCourses.vue?vue&type=script&lang=js&
- /* harmony default export */ var Settings_SchoolAndCoursesvue_type_script_lang_js_ = (SchoolAndCoursesvue_type_script_lang_js_); 
-// EXTERNAL MODULE: ./components/SamsPayUclan/Settings/SchoolAndCourses.vue?vue&type=style&index=0&lang=css&
-var SchoolAndCoursesvue_type_style_index_0_lang_css_ = __webpack_require__("4ef4");
-
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/SchoolAndCourses.vue
-
-
-
-
-
-
-/* normalize component */
-
-var SchoolAndCourses_component = Object(componentNormalizer["a" /* default */])(
-  Settings_SchoolAndCoursesvue_type_script_lang_js_,
-  SchoolAndCoursesvue_type_template_id_d887cdce_render,
-  SchoolAndCoursesvue_type_template_id_d887cdce_staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* harmony default export */ var SchoolAndCourses = (SchoolAndCourses_component.exports);
 // CONCATENATED MODULE: ./components/SamsPayUclan/routes.js
 
 
@@ -154316,7 +153980,6 @@ var SchoolAndCourses_component = Object(componentNormalizer["a" /* default */])(
 
 
 //import Logout from './Logout.vue';
-
 
 
 
@@ -154392,7 +154055,7 @@ var SchoolAndCourses_component = Object(componentNormalizer["a" /* default */])(
     name: 'AgentStatus'
   },{
     path: '/gateway/all-application',
-    component: ()=>__webpack_require__.e(/* import() */ 3).then(__webpack_require__.bind(null, "d23f")),
+    component: ()=>__webpack_require__.e(/* import() */ 5).then(__webpack_require__.bind(null, "d23f")),
     name: 'AllApplication'
   },{
     path: '/gateway/intake-wise-agent-list/:id',
@@ -154464,7 +154127,7 @@ var SchoolAndCourses_component = Object(componentNormalizer["a" /* default */])(
     name: 'PasswordResetAfterLogin'
   }, {
     path: '/settings/users',
-    component:()=>__webpack_require__.e(/* import() */ 7).then(__webpack_require__.bind(null, "9c37")),
+    component:()=>__webpack_require__.e(/* import() */ 9).then(__webpack_require__.bind(null, "9c37")),
     name: 'Users'
   }, {
     path: '/settings/permits',
@@ -154472,11 +154135,11 @@ var SchoolAndCourses_component = Object(componentNormalizer["a" /* default */])(
     name: 'Permits'
   }, {
     path: '/settings/add-edit-role/:id?',
-    component: ()=>__webpack_require__.e(/* import() */ 5).then(__webpack_require__.bind(null, "a0d8")),
+    component: ()=>__webpack_require__.e(/* import() */ 7).then(__webpack_require__.bind(null, "a0d8")),
     name: 'AddEditRole'
   }, {
     path: '/settings/role-permissions',
-    component: ()=>__webpack_require__.e(/* import() */ 6).then(__webpack_require__.bind(null, "4255")),
+    component: ()=>__webpack_require__.e(/* import() */ 8).then(__webpack_require__.bind(null, "4255")),
     name: 'RolePermissions'
   }, {
     path: '/gateway/import-agent-multiple-student/:intake_id',
@@ -154535,7 +154198,7 @@ var SchoolAndCourses_component = Object(componentNormalizer["a" /* default */])(
     name: 'EmailConfiguration'
   }, {
     path: '/logout',
-    component: ()=>__webpack_require__.e(/* import() */ 4).then(__webpack_require__.bind(null, "6500")),
+    component: ()=>__webpack_require__.e(/* import() */ 6).then(__webpack_require__.bind(null, "6500")),
     name: 'Logout'
   },
   {
@@ -154580,14 +154243,19 @@ var SchoolAndCourses_component = Object(componentNormalizer["a" /* default */])(
   }, 
   {
     path: '/settings/course_tuition_fees_list',
-    component: CourseTuitionFees,
+    component: CourseTuitionFees["a" /* default */],
     name: 'CourseTuitionFees'
   },
   {
     path: '/settings/school-and-course-list',
-    component: SchoolAndCourses,
+    component: ()=>__webpack_require__.e(/* import() */ 4).then(__webpack_require__.bind(null, "0a83")),
     name: 'SchoolAndCourses'
-  }, 
+  },
+  {
+    path: '/gateway/advanced-student-search',
+    component: ()=>__webpack_require__.e(/* import() */ 3).then(__webpack_require__.bind(null, "d6ad")),
+    name: 'AdvancedSearchStudentList'
+  },
 ]);
 // EXTERNAL MODULE: ./node_modules/v-click-outside/dist/v-click-outside.umd.js
 var v_click_outside_umd = __webpack_require__("c28b");
@@ -154675,11 +154343,11 @@ const store=new vuex_esm["a" /* default */].Store({
   }
 });
 
-const SamsPayUclanvue_type_script_lang_js_router=new vue_router_esm({
+const router=new vue_router_esm({
   routes: routes,
 });
 
-SamsPayUclanvue_type_script_lang_js_router.beforeEach((to, from, next)=>{
+router.beforeEach((to, from, next)=>{
 
   var api_token=localStorage.getItem('uni_api_token');
 
@@ -154695,7 +154363,7 @@ SamsPayUclanvue_type_script_lang_js_router.beforeEach((to, from, next)=>{
 
 /* harmony default export */ var SamsPayUclanvue_type_script_lang_js_ = ({
   store,
-	router: SamsPayUclanvue_type_script_lang_js_router,
+	router,
 	name: 'SamsPayUniversity',
 	props: ['api_url', 'base_url', 'api_token'/*, 'api_key'*/],
   metaInfo: {
