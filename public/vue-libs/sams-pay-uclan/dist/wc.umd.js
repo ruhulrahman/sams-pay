@@ -118941,17 +118941,30 @@ var AddNewAgent_component = Object(componentNormalizer["a" /* default */])(
 )
 
 /* harmony default export */ var AddNewAgent = (AddNewAgent_component.exports);
-// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/IntakeList.vue?vue&type=template&id=368f4a0e&
-var IntakeListvue_type_template_id_368f4a0e_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"intake-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h5',{staticClass:"content-header-title float-left mt-50"},[_vm._v("Manage Intake")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item"},[_vm._v("Settings")]),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Intake List")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Intake List")]),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-primary mr-1",domProps:{"innerHTML":_vm._s('Total - ' + _vm.filterCountData.total_count)},on:{"click":function($event){return _vm.getIntakeList()}}}),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-success mr-1",domProps:{"innerHTML":_vm._s('Active - ' + _vm.filterCountData.active_count)},on:{"click":function($event){return _vm.getStatusWiseIntakeListData('intake_status_published')}}}),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-warning mr-1",domProps:{"innerHTML":_vm._s('Draft - ' + _vm.filterCountData.draft_count)},on:{"click":function($event){return _vm.getStatusWiseIntakeListData('intake_status_draft')}}}),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-danger mr-1",domProps:{"innerHTML":_vm._s('Closed - ' + _vm.filterCountData.closed_count)},on:{"click":function($event){return _vm.getStatusWiseIntakeListData('intake_status_closed')}}})]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_add_intake_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New Intake ")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive intake-list-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',{staticClass:"px-1",attrs:{"width":"1%"}},[_vm._v("#")]),_c('th',{staticClass:"px-1",attrs:{"width":"8%"}},[_vm._v("Intake")]),_c('th',{staticClass:"px-1",attrs:{"width":"10%"}},[_vm._v("Gateway Open")]),_c('th',{staticClass:"px-1",attrs:{"width":"8%"}},[_vm._v("Deadline")]),_c('th',{staticClass:"px-1 text-center",attrs:{"width":"10%"}},[_vm._v("Total Agents")]),_c('th',{staticClass:"px-1 text-center",attrs:{"width":"10%"}},[_vm._v("Total Students")]),_c('th',{staticClass:"px-1 text-center",attrs:{"width":"5%"}},[_vm._v("Status")]),_c('th',{staticClass:"px-1 text-right",attrs:{"width":"15%"}},[_vm._v("Action")])])]),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{staticClass:"px-1",domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',{staticClass:"px-1"},[_c('span',{staticClass:"badge badge-light-info",domProps:{"innerHTML":_vm._s(item.name)}})]),_c('td',{staticClass:"px-1",domProps:{"innerHTML":_vm._s(_vm.dDate(item.start_date))}}),_c('td',{staticClass:"px-1"},[(_vm.checkCurrentDateLessThenDate(item.end_date))?_c('div',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.end_date))}})]):_c('div',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.end_date))}}),_c('small',{staticClass:"badge badge-light-danger",domProps:{"innerHTML":_vm._s('Expired')}})])]),_c('td',{staticClass:"px-1 total-agents text-center",domProps:{"innerHTML":_vm._s(item.related_agent_list.length)}}),_c('td',{staticClass:"px-1 total-students text-center",domProps:{"innerHTML":_vm._s(item.total_submitted_students)}}),_c('td',{staticClass:"px-1 text-center"},[_c('span',{class:'ml-1 badge badge-pill badge-light-' + item.status_color,domProps:{"innerHTML":_vm._s(item.status_name)}})]),_c('td',{staticClass:"text-right px-1"},[_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Intake'),expression:"'Edit Intake'"}],staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Intake'),expression:"'Delete Intake'"}],staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1),_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Send Intake Invitation Email to Agents'),expression:"'Send Intake Invitation Email to Agents'"}],staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.intake_email(item)}}},[_c('mail-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no intake data. ")])])])])])])])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_add_intake_form,"title":"Add New Intake"},on:{"toggle-sidebar":function($event){return _vm.toggle_add_intake_form()}}},[_c('div',{staticClass:"card-body"},[(!_vm.form.intake.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add Intake")]):_vm._e(),(_vm.form.intake.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit Intake")]):_vm._e(),_c('div',{staticClass:"add_intake_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"intake_name"}},[_c('b',[_vm._v("Intake Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.intake.name),expression:"form.intake.name"}],staticClass:"form-control",attrs:{"type":"text","id":"intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.form.intake.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.intake, "name", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"start_date"}},[_c('b',[_vm._v("Start Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"start_date","config":_vm.configs.flatpickr_start,"placeholder":"Select start date"},on:{"input":_vm.set_intake_end_date},model:{value:(_vm.form.intake.start_date),callback:function ($$v) {_vm.$set(_vm.form.intake, "start_date", $$v)},expression:"form.intake.start_date"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"end_date"}},[_c('b',[_vm._v("End Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"end_date","config":_vm.configs.flatpickr_end,"placeholder":"Select end date"},model:{value:(_vm.form.intake.end_date),callback:function ($$v) {_vm.$set(_vm.form.intake, "end_date", $$v)},expression:"form.intake.end_date"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status"}},[_c('b',[_vm._v("Status")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.statusTreeSlectList,"placeholder":"Select Status","id":"status","autocomplete":"off"},model:{value:(_vm.form.intake.status),callback:function ($$v) {_vm.$set(_vm.form.intake, "status", $$v)},expression:"form.intake.status"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status"}},[_c('b',[_vm._v("Intake Year")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.yearList,"placeholder":"Select Year","id":"status","autocomplete":"off"},model:{value:(_vm.form.intake.year),callback:function ($$v) {_vm.$set(_vm.form.intake, "year", $$v)},expression:"form.intake.year"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status"}},[_c('b',[_vm._v("Intake Month")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.monthList,"placeholder":"Select Month","id":"status","autocomplete":"off"},model:{value:(_vm.form.intake.month),callback:function ($$v) {_vm.$set(_vm.form.intake, "month", $$v)},expression:"form.intake.month"}})],1),(!_vm.form.intake.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.intake.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e(),_c('button',{staticClass:"btn btn-outline-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.formClose()}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Close")],1)])])])],1)],1)}
-var IntakeListvue_type_template_id_368f4a0e_staticRenderFns = []
+// CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js?{"cacheDirectory":"node_modules/.cache/vue-loader","cacheIdentifier":"a437c44c-vue-loader-template"}!./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/IntakeList.vue?vue&type=template&id=0810895c&
+var IntakeListvue_type_template_id_0810895c_render = function () {var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;return _c('section',{staticClass:"intake-list"},[_c('main-layout',[_c('div',{staticClass:"content-header row"},[_c('div',{staticClass:"content-header-left col-md-9 col-12 mb-2"},[_c('div',{staticClass:"row breadcrumbs-top"},[_c('div',{staticClass:"col-12"},[_c('h5',{staticClass:"content-header-title float-left mt-50"},[_vm._v("Manage Intake")]),_c('div',{staticClass:"breadcrumb-wrapper"},[_c('ol',{staticClass:"breadcrumb"},[_c('li',{staticClass:"breadcrumb-item"},[_c('router-link',{attrs:{"to":"/"}},[_vm._v("Dashboard")])],1),_c('li',{staticClass:"breadcrumb-item"},[_vm._v("Settings")]),_c('li',{staticClass:"breadcrumb-item active"},[_vm._v("Intake List")])])])])])])]),_c('div',{staticClass:"card"},[_c('div',{staticClass:"card-header d-block"},[_c('div',{staticClass:"row"},[_c('div',{staticClass:"col-6 col-md-6"},[_c('h3',[_vm._v("Intake List")]),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-primary mr-1",domProps:{"innerHTML":_vm._s('Total - ' + _vm.filterCountData.total_count)},on:{"click":function($event){return _vm.getIntakeList()}}}),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-success mr-1",domProps:{"innerHTML":_vm._s('Active - ' + _vm.filterCountData.active_count)},on:{"click":function($event){return _vm.getStatusWiseIntakeListData('intake_status_published')}}}),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-warning mr-1",domProps:{"innerHTML":_vm._s('Draft - ' + _vm.filterCountData.draft_count)},on:{"click":function($event){return _vm.getStatusWiseIntakeListData('intake_status_draft')}}}),_c('small',{staticClass:"cursor-pointer badge badge-pill badge-light-danger mr-1",domProps:{"innerHTML":_vm._s('Closed - ' + _vm.filterCountData.closed_count)},on:{"click":function($event){return _vm.getStatusWiseIntakeListData('intake_status_closed')}}})]),_c('div',{staticClass:"col-6 text-right"},[_c('button',{staticClass:"btn btn-primary waves-effect waves-float waves-light",attrs:{"type":"button"},on:{"click":function($event){return _vm.toggle_add_intake_form()}}},[_c('i',{attrs:{"data-feather":"plus-square"}}),_vm._v(" Add New Intake ")])])])]),_c('div',{staticClass:"card-body p-0"},[_c('div',{staticClass:"table-responsive intake-list-table"},[_c('table',{staticClass:"table table-hover"},[_c('thead',[_c('tr',[_c('th',{staticClass:"px-1",attrs:{"width":"1%"}},[_vm._v("#")]),_c('th',{staticClass:"px-1",attrs:{"width":"8%"}},[_vm._v("Intake")]),_c('th',{staticClass:"px-1",attrs:{"width":"10%"}},[_vm._v("Gateway Open")]),_c('th',{staticClass:"px-1",attrs:{"width":"8%"}},[_vm._v("Deadline")]),_c('th',{staticClass:"px-1 text-center",attrs:{"width":"10%"}},[_vm._v("Total Agents")]),_c('th',{staticClass:"px-1 text-center",attrs:{"width":"10%"}},[_vm._v("Total Students")]),_c('th',{staticClass:"px-1 text-center",attrs:{"width":"5%"}},[_vm._v("Status")]),_c('th',{staticClass:"px-1 text-right",attrs:{"width":"15%"}},[_vm._v("Action")])])]),(_vm.listData && _vm.listData.length > 0)?_c('tbody',_vm._l((_vm.listData),function(item,index){return _c('tr',{key:index},[_c('td',{staticClass:"px-1",domProps:{"innerHTML":_vm._s(index + 1)}}),_c('td',{staticClass:"px-1"},[_c('span',{staticClass:"badge badge-light-info",domProps:{"innerHTML":_vm._s(item.name)}})]),_c('td',{staticClass:"px-1",domProps:{"innerHTML":_vm._s(_vm.dDate(item.start_date))}}),_c('td',{staticClass:"px-1"},[(_vm.checkCurrentDateLessThenDate(item.end_date))?_c('div',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.end_date))}})]):_c('div',[_c('span',{domProps:{"innerHTML":_vm._s(_vm.dDate(item.end_date))}}),_c('small',{staticClass:"badge badge-light-danger",domProps:{"innerHTML":_vm._s('Expired')}})])]),_c('td',{staticClass:"px-1 total-agents text-center",domProps:{"innerHTML":_vm._s(item.related_agent_list.length)}}),_c('td',{staticClass:"px-1 total-students text-center",domProps:{"innerHTML":_vm._s(item.total_submitted_students)}}),_c('td',{staticClass:"px-1 text-center"},[_c('span',{class:'ml-1 badge badge-pill badge-light-' + item.status_color,domProps:{"innerHTML":_vm._s(item.status_name)}})]),_c('td',{staticClass:"text-right px-1"},[_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Edit Intake'),expression:"'Edit Intake'"}],staticClass:"btn btn-outline-info btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.editData(item)}}},[_c('edit-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1),_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Delete Intake'),expression:"'Delete Intake'"}],staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.deleteData(item, index)}}},[_c('trash-2-icon',{staticClass:"custom-class",staticStyle:{"color":"red"},attrs:{"size":"1.5x"}})],1),_c('button',{directives:[{name:"tooltip",rawName:"v-tooltip",value:('Send Intake Invitation Email to Agents'),expression:"'Send Intake Invitation Email to Agents'"}],staticClass:"btn btn-outline-danger btn-sm",staticStyle:{"margin-right":"5px"},on:{"click":function($event){return _vm.intake_email(item)}}},[_c('mail-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}})],1)])])}),0):_c('tbody',[_c('tr',[_c('th',{staticClass:"text-center",attrs:{"colspan":"9"}},[(_vm.listData === null)?_c('span',[_vm._v("Processing...")]):_c('span',[_c('i',{staticClass:"fa fa-exclamation-triangle text-danger",attrs:{"aria-hidden":"true"}}),_vm._v(" Found no intake data. ")])])])])])])])]),_c('sidebar-form',{attrs:{"show_sidebar":_vm.flag.show_add_intake_form,"title":"Add New Intake"},on:{"toggle-sidebar":function($event){return _vm.toggle_add_intake_form()}}},[_c('div',{staticClass:"card-body"},[(!_vm.form.intake.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Add Intake")]):_vm._e(),(_vm.form.intake.id)?_c('h5',{staticClass:"card-title text-primary"},[_vm._v("Edit Intake")]):_vm._e(),_c('div',{staticClass:"add_intake_form"},[_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"intake_name"}},[_c('b',[_vm._v("Intake Name")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('input',{directives:[{name:"model",rawName:"v-model",value:(_vm.form.intake.name),expression:"form.intake.name"}],staticClass:"form-control",attrs:{"type":"text","id":"intake_name","placeholder":"Enter intake name"},domProps:{"value":(_vm.form.intake.name)},on:{"input":function($event){if($event.target.composing){ return; }_vm.$set(_vm.form.intake, "name", $event.target.value)}}})]),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"start_date"}},[_c('b',[_vm._v("Start Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"start_date","config":_vm.configs.flatpickr_start,"placeholder":"Select start date"},on:{"input":_vm.set_intake_end_date},model:{value:(_vm.form.intake.start_date),callback:function ($$v) {_vm.$set(_vm.form.intake, "start_date", $$v)},expression:"form.intake.start_date"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"end_date"}},[_c('b',[_vm._v("End Date")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('flat-pickr',{staticClass:"form-control",attrs:{"id":"end_date","config":_vm.configs.flatpickr_end,"placeholder":"Select end date"},model:{value:(_vm.form.intake.end_date),callback:function ($$v) {_vm.$set(_vm.form.intake, "end_date", $$v)},expression:"form.intake.end_date"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status"}},[_c('b',[_vm._v("Status")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.statusTreeSlectList,"placeholder":"Select Status","id":"status","autocomplete":"off"},model:{value:(_vm.form.intake.status),callback:function ($$v) {_vm.$set(_vm.form.intake, "status", $$v)},expression:"form.intake.status"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status"}},[_c('b',[_vm._v("Intake Year")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.yearList,"placeholder":"Select Year","id":"status","autocomplete":"off"},model:{value:(_vm.form.intake.year),callback:function ($$v) {_vm.$set(_vm.form.intake, "year", $$v)},expression:"form.intake.year"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status"}},[_c('b',[_vm._v("Intake Month")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.monthList,"placeholder":"Select Month","id":"status","autocomplete":"off"},model:{value:(_vm.form.intake.month),callback:function ($$v) {_vm.$set(_vm.form.intake, "month", $$v)},expression:"form.intake.month"}})],1),_c('div',{staticClass:"form-group"},[_c('label',{attrs:{"for":"status"}},[_c('b',[_vm._v("Academic Year")]),_vm._v(" "),_c('span',{staticClass:"text-danger"},[_vm._v("*")])]),_c('treeselect',{attrs:{"options":_vm.academicYearTreeSlectList,"placeholder":"Select Academic Year","id":"status","autocomplete":"off"},model:{value:(_vm.form.intake.academic_year_id),callback:function ($$v) {_vm.$set(_vm.form.intake, "academic_year_id", $$v)},expression:"form.intake.academic_year_id"}})],1),(!_vm.form.intake.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.insertFormData()}}},[_vm._v("Save")]):_vm._e(),(_vm.form.intake.id)?_c('button',{staticClass:"btn btn-success pull-right",attrs:{"type":"submit"},on:{"click":function($event){$event.preventDefault();return _vm.updateFormData()}}},[_vm._v("Update")]):_vm._e(),_c('button',{staticClass:"btn btn-outline-secondary",attrs:{"type":"button"},on:{"click":function($event){return _vm.formClose()}}},[_c('x-icon',{staticClass:"custom-class",attrs:{"size":"1.5x"}}),_vm._v(" Close")],1)])])])],1)],1)}
+var IntakeListvue_type_template_id_0810895c_staticRenderFns = []
 
 
-// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/IntakeList.vue?vue&type=template&id=368f4a0e&
+// CONCATENATED MODULE: ./components/SamsPayUclan/Settings/IntakeList.vue?vue&type=template&id=0810895c&
 
 // EXTERNAL MODULE: ./components/SidebarForm.vue + 4 modules
 var SidebarForm = __webpack_require__("0c2a");
 
 // CONCATENATED MODULE: ./node_modules/cache-loader/dist/cjs.js??ref--0-0!./node_modules/vue-loader/lib??vue-loader-options!./components/SamsPayUclan/Settings/IntakeList.vue?vue&type=script&lang=js&
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -119189,9 +119202,13 @@ var SidebarForm = __webpack_require__("0c2a");
                     end_date: '',
                     year: null,
                     month: null,
+                    academic_year_id: null,
                 }
             },
             statusTreeSlectList: [],
+            statusList:[],
+            academicYearTreeSlectList: [],
+            academicYearList:[],
             configs: {
                 flatpickr_start: {
                     dateFormat: 'd M Y',
@@ -119203,7 +119220,6 @@ var SidebarForm = __webpack_require__("0c2a");
             },
             intakeCountryList: [],
             listData: null,
-            statusList:[]
         };
     },
     computed: {
@@ -119239,7 +119255,7 @@ var SidebarForm = __webpack_require__("0c2a");
                         label: each.name
                     }
                 });
-        }
+        },
     },
     created: async function(){
         this.setup_urls();
@@ -119248,6 +119264,19 @@ var SidebarForm = __webpack_require__("0c2a");
         toggle_add_intake_form: function(){
             this.flag.show_add_intake_form = !this.flag.show_add_intake_form;
             this.form.intake = {}
+            const currentYear= new Date().getFullYear()
+            const currentMonth= new Date().getMonth()
+            if (currentMonth > 5 ) {
+                const academicYearObj = this.academicYearList.find(item => item.start_year == currentYear && item.end_year == currentYear+1)
+                if (academicYearObj) {
+                    this.form.intake.academic_year_id = academicYearObj.id
+                }
+            } else {
+                const academicYearObj = this.academicYearList.find(item => item.start_year == currentYear-1 && item.end_year == currentYear)
+                if (academicYearObj) {
+                    this.form.intake.academic_year_id = academicYearObj.id
+                }
+            }
         },
         update_reset: function () {
             this.form.intake = {};
@@ -119261,7 +119290,7 @@ var SidebarForm = __webpack_require__("0c2a");
             var jq=ref.jq();
             try {
                 ref.wait_me('.intake-list-table');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_university_intake_list'));
                 this.listData = res.data.list.map(item => {
                     const data = { icon: 'edit' }
                     const statusObj = this.statusList.find(status => status.id == item.status)
@@ -119296,7 +119325,7 @@ var SidebarForm = __webpack_require__("0c2a");
                 })
                 console.log('status', params)
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_university_intake_list'), params);
                 this.listData = res.data.list.map(item => {
                     const data = { icon: 'edit' }
                     const statusObj = this.statusList.find(status => status.id == item.status)
@@ -119323,7 +119352,7 @@ var SidebarForm = __webpack_require__("0c2a");
             var jq=ref.jq();
             try {
                 const params = { group_code: 'uni_intake_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_statuses_by_groups'), params);
                 this.statusTreeSlectList = res.data.statuses.map(item => {
                     return {
                         id: item.id,
@@ -119337,6 +119366,24 @@ var SidebarForm = __webpack_require__("0c2a");
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getAcademicYearList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                // const params = { group_code: 'uni_intake_statuses' }
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_academic_year_list'));
+                this.academicYearTreeSlectList = res.data.list.map(item => {
+                    return {
+                        id: item.id,
+                        label: item.session
+                    }
+                })
+
+                this.academicYearList = res.data.list
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         insertFormData: async function () {
 
             var ref=this;
@@ -119346,7 +119393,7 @@ var SidebarForm = __webpack_require__("0c2a");
                 const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
                 const params = Object.assign({}, ref.form.intake, { year: yearData ? yearData.label : '' })
                 // const params = Object.assign({}, ref.form.intake)
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_university_intake'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/add_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
                 this.update_reset()
@@ -119366,7 +119413,7 @@ var SidebarForm = __webpack_require__("0c2a");
                 ref.wait_me('.wait_me_edit_form');
                 const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
                 const params = Object.assign({}, ref.form.intake, { year: yearData ? yearData.label : '' })
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_university_intake'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
                 this.update_reset()
@@ -119428,7 +119475,7 @@ var SidebarForm = __webpack_require__("0c2a");
             var ref=this;
                 var jq=ref.jq();
                 try {
-                    var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
+                    var res = await jq.post(ref.url('api/v1/uclan/ajax/delete_intake_data'), item);
                     this.listData.splice(index, 1)
                     ref.alert(res.msg)
                 } catch (err) {
@@ -119447,7 +119494,7 @@ var SidebarForm = __webpack_require__("0c2a");
 
             try {
                 const params = Object.assign({}, { intake_id: item.id });
-                var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
+                var response = await jq.post(ref.url('api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify'), params);
                 this.getListData();
                 sweetalert_default()("Bulk Student Verified!", response.msg, "success")
 
@@ -119491,7 +119538,7 @@ var SidebarForm = __webpack_require__("0c2a");
 
             try {
                 const params = Object.assign({}, { intake_id: item.id });
-                var response = await jq.post(ref.url('api/v1/university/ajax/intake_email'), params);
+                var response = await jq.post(ref.url('api/v1/uclan/ajax/intake_email'), params);
                 this.getIntakeList();
                 sweetalert_default()("Intake Email Send!", response.msg, "success")
 
@@ -119510,6 +119557,7 @@ var SidebarForm = __webpack_require__("0c2a");
     mounted: function(){
         feather_default.a.replace();
         this.getStatusList();
+        this.getAcademicYearList();
         this.getIntakeList();
     }
 });
@@ -119526,8 +119574,8 @@ var SidebarForm = __webpack_require__("0c2a");
 
 var IntakeList_component = Object(componentNormalizer["a" /* default */])(
   Settings_IntakeListvue_type_script_lang_js_,
-  IntakeListvue_type_template_id_368f4a0e_render,
-  IntakeListvue_type_template_id_368f4a0e_staticRenderFns,
+  IntakeListvue_type_template_id_0810895c_render,
+  IntakeListvue_type_template_id_0810895c_staticRenderFns,
   false,
   null,
   null,
