@@ -4508,7 +4508,7 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('University intake updated successfully!');
-		}elseif($name=="send_invitation_emails"){
+		} elseif($name=="send_invitation_emails"){
 
 			$validator= Validator::make($req->all(), [
 				'checked_all'=>'required',

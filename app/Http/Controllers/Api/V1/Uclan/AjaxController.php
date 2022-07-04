@@ -2826,6 +2826,77 @@ class AjaxController extends Controller{
 				'list' => $list,
 			]);
 
+		} else if ($name == "get_statuses_by_groups") {
+
+			//use this to fetch all status dropdown list
+
+			if(empty($req->group_code)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			$statuses = model('Status')::with('roles')->whereHas('group', function($q)use($req){
+				$q->where(['active' => 1, 'code' =>$req->group_code]);
+			})->where(['active' => 1])->orderBy('serial')->get();
+
+			if(empty($statuses)){
+				return res_msg('Group code not found.', 403);
+			}
+
+			return res_msg('Statuses by group', 200, [
+				'statuses' => $statuses
+			]);
+
+		} else if ($name == "get_academic_year_list") {
+
+			$list = model('AcademicYear')::get();
+
+			return res_msg('Academic year list', 200, [
+				'list' => $list
+			]);
+
+		} else if($name=="get_university_intake_list"){
+
+			$intake_status_active = get_status('intake_status_published');
+			$intake_status_draft = get_status('intake_status_draft');
+			$intake_status_closed = get_status('intake_status_closed');
+
+			$list = model('UniversityIntake')::where([
+				'uni_id'=>$auth_uni->id
+			])->with([
+				'university', 'related_agent_list', 'verification_status'
+			])->orderBy('intake_month', 'DESC');
+
+			if ($req->status) {
+				$status = get_status($req->status);
+				$list->where('status', $status->id);
+			}
+
+			$intakeListData = $list->get();
+
+			$query = model('UniversityIntake')::where('uni_id', $auth_uni->id);
+
+			$total_count = (clone $query)->count();
+			$active_count = (clone $query)->where('status', $intake_status_active->id)->count();
+			$draft_count = (clone $query)->where('status', $intake_status_draft->id)->count();
+			$closed_count = (clone $query)->where('status', $intake_status_closed->id)->count();
+
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			foreach($intakeListData as $row){
+				$row->verified_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNotNull('verified_at')->count();
+				$row->unverified_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->whereNull('verified_at')->count();
+				$row->total_submitted_students=$row->students()->where('submission_status_id', $as_submitted_status->id)->count();
+				$row->unverified_bulk_students=$row->bulk_agent_student()->whereNull('verified_at')->count();
+			}
+
+			return res_msg('University intake data list', 200, [
+				'list' => $intakeListData,
+				'total_count' => $total_count,
+				'active_count' => $active_count,
+				'draft_count' => $draft_count,
+				'closed_count' => $closed_count,
+			]);
+
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);
@@ -6462,6 +6533,277 @@ class AjaxController extends Controller{
 
 			}
 
+		} else if ($name == "add_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+				'status' => 'required',
+				'year' => 'required',
+				'month' => 'required',
+				'academic_year_id' => 'required',
+			], [
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+				'status.required' => 'Please select status',
+				'year.required' => 'Please select year',
+				'month.required' => 'Please select month',
+				'academic_year_id.required' => 'Please select academic year',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+
+			$bv_status = model('Status')::where(['active' => 1, 'code' => 'upload_bulk_student'])->first();
+
+			$customIntakeMonth = strtotime($req->month.'/20/'.$req->year);
+
+			$university_intake = model('UniversityIntake')::create([
+				'uni_id' => $auth_user->institute_id,
+				'name' => $req->name,
+				'status' => $req->status ? $req->status : 1,
+				'bulk_verification_status_id' => $bv_status->id,
+				'intake_month' => new Carbon($customIntakeMonth),
+				'start_date' => new Carbon($req->start_date),
+				'end_date' => new Carbon($req->end_date),
+				'academic_year_id' => $req->academic_year_id,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$university_intake,
+				'action'=>'Add',
+				'subject'=> "University intake created successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University intake created successfully!');
+		} else if ($name == "update_university_intake") {
+
+			$validator = Validator::make($req->all(), [
+				'name' => 'required',
+				'start_date' => 'required',
+				'end_date' => 'required',
+				'status' => 'required',
+				'year' => 'required',
+				'month' => 'required',
+				'academic_year_id' => 'required',
+			], [
+				'name.required' => 'Please fill the name field.',
+				'start_date.required' => 'Please select end date from date picker',
+				'end_date.required' => 'Please select end date from date picker',
+				'status.required' => 'Please select status',
+				'year.required' => 'Please select year',
+				'month.required' => 'Please select month',
+				'academic_year_id.required' => 'Please select academic year',
+			]);
+
+			if ($validator->fails()) {
+
+				$errors = $validator->errors()->all();
+				return response(['msg' => $errors[0]], 422);
+			}
+			
+			$UniversityIntake = model('UniversityIntake')::find($req->id);
+
+			$customIntakeMonth = strtotime($req->month.'/20/'.$req->year);
+			
+			$UniversityIntake->update([
+				'uni_id' => $auth_user->institute_id,
+				'name' => $req->name,
+				'status' => $req->status,
+				'intake_month' => new Carbon($customIntakeMonth),
+				'start_date' => new Carbon($req->start_date),
+				'end_date' => new Carbon($req->end_date),
+				'academic_year_id' => $req->academic_year_id,
+				'created_by' => $auth_user->id,
+				'created_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'uni_intake',
+				'model'=>$UniversityIntake,
+				'action'=>'Update',
+				'subject'=> "University intake updated successfully",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg('University intake updated successfully!');
+		} else if ($name == "delete_intake_data") {
+			$list = model('UniversityIntake')::find($req->id)->delete();
+
+			return res_msg('University intake data deleted successfully', 200, [
+				'list' => $list
+			]);
+		} else if ($name == "intake_wise_bulk_agent_student_verify") {
+
+			$validator = Validator::make($req->all(), [
+	            'intake_id' => 'required|exists:uni_intakes,id',
+	        ]);
+
+	        if ($validator->fails()) {
+
+	            $errors = $validator->errors()->all();
+	            return response(['msg' => $errors[0]], 422);
+	        }
+			
+			$agent_students = model('AgentStudent')::where([
+				'intake_id' => $req->intake_id,
+			])
+			->select('id', 'uni_ref_no', 'intake_id')
+			->get();
+
+			$bulkAgentStudent = model('BulkAgentStudent')::where([
+				'intake_id' => $req->intake_id,
+				'uni_id' => $auth_user->institute_id,
+			])
+			->whereNull('verified_at')
+			->get();
+
+			foreach($bulkAgentStudent as $bulk_student) {
+				$student_exist = $agent_students->where(
+					'intake_id', $bulk_student->intake_id
+				)->where('uni_ref_no', $bulk_student->uni_ref_no)
+				->first();
+
+				if ($student_exist) {
+					$student_exist->update([
+						'verified_at' => $carbon->now()
+					]);
+
+					\DB::table('bulk_agent_students')->where('id', $bulk_student->id)->update([
+						'duplicate_student_id' => $student_exist->id,
+						'verified_at' => $carbon->now()
+					]);
+				}
+
+			}
+			
+			$universityIntake = model('UniversityIntake')::find($req->intake_id);
+			$status = model('Status')::where(['active' => 1, 'code' => 'bulk_student_verified'])->first();
+
+			$universityIntake->update([
+				// 'bulk_verification_status_id' => $req->status_id,
+				'bulk_verification_status_id' => $status->id,
+				'updated_by' => $auth_user->id,
+				'updated_at' => $carbon->now()
+			]);
+
+			act_log([
+				'code'=>'act_log_bulk_as_verified',
+				'model'=>$universityIntake,
+				'action'=>'Update',
+				'subject'=>"Intake bulk student verified",
+				'user'=>$auth_user
+			]);
+			
+			return res_msg('Bulk agent student verfication done successfully!', 201);
+
+		} elseif($name=="intake_email"){
+
+			$intake_info=model('UniversityIntake')::find($req->intake_id);
+			
+			if(empty($intake_info)){
+				return res_msg('Found no intake info.', 403);
+			}
+			
+
+			$batchmail_api_token=config('postmark.server_api_token', NULL);
+			$message_stream=config('postmark.message_stream', NULL);
+
+			if(empty($message_stream)){
+				return res_msg('Batch email message stream id is missing.', 403);
+			}
+
+			if(empty($batchmail_api_token)){
+			  return res_msg('Batch email api credential is missing.', 403);
+			}else{
+			  $postmark_client=new \App\Helpers\Postmark\PostmarkClient($batchmail_api_token);
+			}
+
+			$uni=$auth_user->university;
+			if(empty($uni)){
+				return response(['msg' => 'Found no associated university.'], 403);
+			}
+			
+			$mail_view=new \App\Mail\University\InkateEmail($uni, $intake_info, $auth_user);
+
+			$mail_from='newsletter@samsglobal.co.uk';
+			$subject= $mail_view->subject;
+			$date_time=now()->toDateTimeString();
+	  
+			$test_email = config('postmark.batch_test_email');
+
+			$agent_active_status = get_status('uni_agent_status_approved');
+			$qb=model('AgentCompany')::where('uni_status_id', $agent_active_status->id);
+			$qb->select('id', 'name', 'email');
+
+			$mail_array=[];
+
+			$marketingSuiteEmail = model('MarketingSuiteEmail')::where([
+				'uni_id' => $auth_uni->id,
+				'email_code' => 'intake_invitation',
+				'type' => 'university',
+				'email_type' => 'template',
+			])->first();
+
+			foreach($qb->cursor() as $key=>$row){
+	  
+				if($test_email===FALSE){
+					$to_name=$row->name;
+				  	$to_email=$row->email;
+				}else{
+				  	if($key > 1) continue;
+				  	$to_name=$test_email;
+				  	$to_email=$test_email;
+	  
+				}
+	  
+				$html_body=$mail_view->with([
+				  'to_email'=>$to_email
+				])->render();
+	  
+				array_push($mail_array, [
+				  'To'=>$to_email,
+				  'Subject'=>$subject,
+				  'HtmlBody'=>$html_body,
+				  'From'=>$mail_from,
+				  'MessageStream'=>$message_stream
+				]);
+				
+			
+				$marketingSuiteEmail->update([
+					'total_mail_sent' => $marketingSuiteEmail->total_mail_sent + 1
+				]);
+	  
+			}
+
+			$marketingSuiteEmail->update([
+				'sent_at' => now()
+			]);
+
+			$collect_mail_array=collect($mail_array);
+
+			foreach($collect_mail_array->chunk(400) as $chunk){
+			  $postmark_client->sendEmailBatch($chunk->toArray());
+			}
+
+			act_log([
+				'code'=>'uni_intake_batch_notification',
+				'model'=>$auth_uni,
+				'action'=>'General',
+				'subject'=> $auth_user->name.' '.count($mail_array)." sent intake emails to agents",
+				'user'=>$auth_user,
+			]);
+
+			return res_msg("Intake invitation sent to " .count($mail_array)." agents.");
 		}
 		// else if ($name == "course_tuition_fee_data_insert_query") {
 

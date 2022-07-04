@@ -114,9 +114,9 @@
                             </th> -->
                             <th class="px-1" width="25%">
                                 Student Details
-                                <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                <!-- <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
                                 <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
-                                <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
+                                <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
                             </th>
                             <th class="px-1" width="25%">
                                 COURSE Details
@@ -585,11 +585,27 @@ export default{
                 })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/get_advance_search_agent_student_list'), params);
-                this.agentStudentListData = res.data.map(item => {
-                    item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
-                    return Object.assign({}, item)
-                });
-                this.paginationData(res);
+                if (res.data.list.data) {
+                    this.agentStudentListData = res.data.list.data.map(item => {
+                        item.domicile = item.domicile == 1 ? true : false
+                        item.batch_checked = item.batch_checked == 1 ? true : false
+                        item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
+                        return Object.assign({}, item)
+                    });
+                    const batch_checked = this.agentStudentListData.find(item => item.batch_checked)
+                    if (batch_checked) {
+                        this.batch_checked = true
+                    } else {
+                        this.batch_checked = false
+                    }
+
+                    if (res.total) {
+                        this.totalAgentStudent = res.total
+                    }
+                }
+
+                this.paginationData(res.data.list);
+                this.gen_download_url()
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
