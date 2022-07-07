@@ -6642,71 +6642,73 @@ class AjaxController extends Controller{
 			return res_msg('University intake data deleted successfully', 200, [
 				'list' => $list
 			]);
-		} else if ($name == "intake_wise_bulk_agent_student_verify") {
+		}
+		//  else if ($name == "intake_wise_bulk_agent_student_verify") {
 
-			$validator = Validator::make($req->all(), [
-	            'intake_id' => 'required|exists:uni_intakes,id',
-	        ]);
+		// 	$validator = Validator::make($req->all(), [
+	    //         'intake_id' => 'required|exists:uni_intakes,id',
+	    //     ]);
 
-	        if ($validator->fails()) {
+	    //     if ($validator->fails()) {
 
-	            $errors = $validator->errors()->all();
-	            return response(['msg' => $errors[0]], 422);
-	        }
+	    //         $errors = $validator->errors()->all();
+	    //         return response(['msg' => $errors[0]], 422);
+	    //     }
 			
-			$agent_students = model('AgentStudent')::where([
-				'intake_id' => $req->intake_id,
-			])
-			->select('id', 'uni_ref_no', 'intake_id')
-			->get();
+		// 	$agent_students = model('AgentStudent')::where([
+		// 		'intake_id' => $req->intake_id,
+		// 	])
+		// 	->select('id', 'uni_ref_no', 'intake_id')
+		// 	->get();
 
-			$bulkAgentStudent = model('BulkAgentStudent')::where([
-				'intake_id' => $req->intake_id,
-				'uni_id' => $auth_user->institute_id,
-			])
-			->whereNull('verified_at')
-			->get();
+		// 	$bulkAgentStudent = model('BulkAgentStudent')::where([
+		// 		'intake_id' => $req->intake_id,
+		// 		'uni_id' => $auth_user->institute_id,
+		// 	])
+		// 	->whereNull('verified_at')
+		// 	->get();
 
-			foreach($bulkAgentStudent as $bulk_student) {
-				$student_exist = $agent_students->where(
-					'intake_id', $bulk_student->intake_id
-				)->where('uni_ref_no', $bulk_student->uni_ref_no)
-				->first();
+		// 	foreach($bulkAgentStudent as $bulk_student) {
+		// 		$student_exist = $agent_students->where(
+		// 			'intake_id', $bulk_student->intake_id
+		// 		)->where('uni_ref_no', $bulk_student->uni_ref_no)
+		// 		->first();
 
-				if ($student_exist) {
-					$student_exist->update([
-						'verified_at' => $carbon->now()
-					]);
+		// 		if ($student_exist) {
+		// 			$student_exist->update([
+		// 				'verified_at' => $carbon->now()
+		// 			]);
 
-					\DB::table('bulk_agent_students')->where('id', $bulk_student->id)->update([
-						'duplicate_student_id' => $student_exist->id,
-						'verified_at' => $carbon->now()
-					]);
-				}
+		// 			\DB::table('bulk_agent_students')->where('id', $bulk_student->id)->update([
+		// 				'duplicate_student_id' => $student_exist->id,
+		// 				'verified_at' => $carbon->now()
+		// 			]);
+		// 		}
 
-			}
+		// 	}
 			
-			$universityIntake = model('UniversityIntake')::find($req->intake_id);
-			$status = model('Status')::where(['active' => 1, 'code' => 'bulk_student_verified'])->first();
+		// 	$universityIntake = model('UniversityIntake')::find($req->intake_id);
+		// 	$status = model('Status')::where(['active' => 1, 'code' => 'bulk_student_verified'])->first();
 
-			$universityIntake->update([
-				// 'bulk_verification_status_id' => $req->status_id,
-				'bulk_verification_status_id' => $status->id,
-				'updated_by' => $auth_user->id,
-				'updated_at' => $carbon->now()
-			]);
+		// 	$universityIntake->update([
+		// 		// 'bulk_verification_status_id' => $req->status_id,
+		// 		'bulk_verification_status_id' => $status->id,
+		// 		'updated_by' => $auth_user->id,
+		// 		'updated_at' => $carbon->now()
+		// 	]);
 
-			act_log([
-				'code'=>'act_log_bulk_as_verified',
-				'model'=>$universityIntake,
-				'action'=>'Update',
-				'subject'=>"Intake bulk student verified",
-				'user'=>$auth_user
-			]);
+		// 	act_log([
+		// 		'code'=>'act_log_bulk_as_verified',
+		// 		'model'=>$universityIntake,
+		// 		'action'=>'Update',
+		// 		'subject'=>"Intake bulk student verified",
+		// 		'user'=>$auth_user
+		// 	]);
 			
-			return res_msg('Bulk agent student verfication done successfully!', 201);
+		// 	return res_msg('Bulk agent student verfication done successfully!', 201);
 
-		} elseif($name=="intake_email"){
+		// }
+		 elseif($name=="intake_email"){
 
 			$intake_info=model('UniversityIntake')::find($req->intake_id);
 			
