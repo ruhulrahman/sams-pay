@@ -119,7 +119,8 @@ WithValidation, SkipsOnFailure{
       'import_log_id'=>$this->args->bi_log->id,
       'course_level_id'=>$course_level_id,
       'programme_short_name'=>empty($row['programme_short_name'])?NULL:$row['programme_short_name'],
-      'subject'=>empty($row['course_name'])?NULL:$row['course_name']
+      'subject'=>empty($row['course_name'])?NULL:$row['course_name'],
+      'is_partner'=> !empty($row['is_partner']) == 'Yes' ? 1: 0,
     ]);
 
   }
