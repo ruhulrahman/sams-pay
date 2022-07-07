@@ -6,12 +6,12 @@
 			<div class="col text-right">
 				<button class="btn btn-outline-danger mr-1" v-if="info.intake_exists" v-on:click="confirm_clear_all_data()">
 					<i class="fa fa-trash" aria-hidden="true"></i>
-					Clear All Data
+					Clear Gateway Data
 				</button>
-				<button v-else class="btn btn-outline-warning" v-on:click="confirm_reset_all_data()">							
+				<!-- <button v-else class="btn btn-outline-warning" v-on:click="confirm_reset_all_data()">							
 					<i class="fa fa-refresh" aria-hidden="true"></i>
 					Restore Dummy Data
-				</button>
+				</button> -->
 			</div>
 		</div>
 
