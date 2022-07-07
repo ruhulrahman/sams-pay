@@ -102,6 +102,12 @@ WithValidation, SkipsOnFailure{
       $row['intake_year'].'-'.$row['intake_month'].'-01'
     )->toDateTimeString(); */
 
+    if(isset($row['is_partner']) && $row['is_partner']){
+      $is_partner= $row['is_partner'] == 'Yes' ? 1 : 0;
+    } else {
+      $is_partner = 0;
+    }
+
     return new BulkAgentStudent([
       'bulk_intake_id'=>cn($this->args, 'intake.id', NULL),
       'agent_ref_no'=>empty($row['banner_code'])?NULL:$row['banner_code'],
@@ -120,7 +126,7 @@ WithValidation, SkipsOnFailure{
       'course_level_id'=>$course_level_id,
       'programme_short_name'=>empty($row['programme_short_name'])?NULL:$row['programme_short_name'],
       'subject'=>empty($row['course_name'])?NULL:$row['course_name'],
-      'is_partner'=> !empty($row['is_partner']) == 'Yes' ? 1: 0,
+      'is_partner'=> $is_partner,
     ]);
 
   }

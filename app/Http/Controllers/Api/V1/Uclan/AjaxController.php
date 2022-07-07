@@ -3685,8 +3685,8 @@ class AjaxController extends Controller{
 		}elseif($name=="intake_wise_bulk_agent_student_verify"){
 
 			$v=Validator::make($req->all(), [
-	      'intake_id'=>'required|exists:uni_intakes,id',
-	    ]);
+			'intake_id'=>'required|exists:uni_intakes,id',
+			]);
 
 			if($v->fails()){
 				$errors=$v->errors()->all();

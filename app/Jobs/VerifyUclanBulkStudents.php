@@ -67,6 +67,7 @@ class VerifyUclanBulkStudents implements ShouldQueue{
       $this->enroll_status=get_status('student_enroll_status_enrolled');
       $this->not_enrolled_status=get_status('student_enroll_status_not_enrolled');
       $this->io_status_on_hold=get_status('student_io_status_on_hold');
+      $this->io_status_no_commission=get_status('student_io_status_no_commission');
 
 
     }
@@ -154,6 +155,12 @@ class VerifyUclanBulkStudents implements ShouldQueue{
               }else{
                 $as->agent_tagged_status=$as_not_tagged_status->id;
                 $as->student_enrollment_status=$this->not_enrolled_status->id;
+              }
+
+              $as->is_partner = $bas->is_partner;
+              
+              if ($as->is_partner == $bas->is_partner) {
+                $as->io_status = $this->io_status_no_commission->id;
               }
 
               $as->update();
