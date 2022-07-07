@@ -2,21 +2,22 @@
 
 namespace App\Imports;
 
+use Carbon\Carbon;
+use Illuminate\Support\Str;
 use App\Models\BulkAgentStudent;
+use App\Models\UniversityIntake;
 use Maatwebsite\Excel\Concerns\ToModel;
-use Maatwebsite\Excel\Concerns\WithChunkReading;
-use Maatwebsite\Excel\Concerns\WithBatchInserts;
-use Maatwebsite\Excel\Concerns\SkipsOnError;
-use Maatwebsite\Excel\Concerns\SkipsErrors;
+use Maatwebsite\Excel\Validators\Failure;
 use Maatwebsite\Excel\Concerns\Importable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Maatwebsite\Excel\Concerns\WithHeadingRow;
-use Maatwebsite\Excel\Concerns\WithValidation;
+use Maatwebsite\Excel\Concerns\SkipsErrors;
+use Maatwebsite\Excel\Concerns\SkipsOnError;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
-use Maatwebsite\Excel\Validators\Failure;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
-use Carbon\Carbon;
-use App\Models\UniversityIntake;
+use Maatwebsite\Excel\Concerns\WithValidation;
+use Maatwebsite\Excel\Concerns\WithBatchInserts;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
 
 class UclanStudentBulkImport
 implements
@@ -103,7 +104,7 @@ WithValidation, SkipsOnFailure{
     )->toDateTimeString(); */
 
     if(isset($row['is_partner']) && $row['is_partner']){
-      $is_partner= $row['is_partner'] == 'Yes' ? 1 : 0;
+      $is_partner= Str::lower($row['is_partner']) == 'yes' ? 1 : 0;
     } else {
       $is_partner = 0;
     }

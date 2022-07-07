@@ -158,8 +158,8 @@ class VerifyUclanBulkStudents implements ShouldQueue{
               }
 
               $as->is_partner = $bas->is_partner;
-              
-              if ($as->is_partner == $bas->is_partner) {
+
+              if ($as->is_partner == 1) {
                 $as->io_status = $this->io_status_no_commission->id;
               }
 
