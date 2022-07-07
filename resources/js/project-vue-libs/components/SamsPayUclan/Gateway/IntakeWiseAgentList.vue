@@ -194,8 +194,8 @@
                                 <th><span v-tooltip="'List Reference ID'">List Ref</span></th>
                                 <th>Business Name &#38; Banner CODE</th>
                                 <!-- <th>Total Students</th> -->
-                                <th class="px-1" v-tooltip="'Submitted Students'">S.Students</th>
-                                <th class="text-center" v-tooltip="'Verified Students'">V.Students</th>
+                                <th class="px-1" v-tooltip="'Submitted Students'">Submitted</th>
+                                <th class="text-center" v-tooltip="'Verified Students'">Verified</th>
                                 <!-- <th>Dispute</th> -->
                                 <th class="text-right"><span v-tooltip="'Projected Commission'">Projected Comm</span></th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->

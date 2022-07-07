@@ -185,6 +185,7 @@
                     </div>
                     <div class="form-group">
                         <label for="status"><b>Academic Year</b> <span class="text-danger">*</span></label>
+                        <!-- <treeselect v-model="form.intake.academic_year_id" :options="treeselect_academic_year_list" placeholder="Select Academic Year" id="status" autocomplete="off"/> -->
                         <treeselect v-model="form.intake.academic_year_id" :options="academicYearTreeSlectList" placeholder="Select Academic Year" id="status" autocomplete="off"/>
                     </div>
                     
@@ -302,6 +303,32 @@ export default{
                     }
                 });
         },
+        treeselect_academic_year_list: function(){
+            const currentYear= new Date().getFullYear()
+            const currentMonth= new Date().getMonth()
+            if (currentMonth > 5 ) {
+                const academicYearObj = this.academicYearList.filter(item => item.start_year <= currentYear && item.end_year <= currentYear+1)
+                console.log('academicYearObj', academicYearObj)
+                if (academicYearObj) {
+                    return {
+                        id: academicYearObj.id,
+                        label: academicYearObj.session,
+                    }
+                } else {
+                    return []
+                }
+            } else {
+                const academicYearObj = this.academicYearList.find(item => item.start_year <= currentYear-1 && item.end_year <= currentYear)
+                if (academicYearObj) {
+                    return {
+                        id: academicYearObj.id,
+                        label: academicYearObj.session,
+                    }
+                } else {
+                    return []
+                }
+            }
+        },
     },
     created: async function(){
         this.setup_urls();
@@ -418,10 +445,25 @@ export default{
             try {
                 // const params = { group_code: 'uni_intake_statuses' }
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/get_academic_year_list'));
-                this.academicYearTreeSlectList = res.data.list.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.session
+                const currentYear= new Date().getFullYear()
+                const currentMonth= new Date().getMonth()
+                res.data.list.map(item => {
+                    if (currentMonth > 5 ) {
+                        if (item.start_year <= currentYear && item.end_year <= currentYear+1) {
+                            const ObjData = {
+                                id: item.id,
+                                label: item.session,
+                            }
+                            this.academicYearTreeSlectList.push(ObjData)
+                        }
+                    } else {
+                        if (item.start_year <= currentYear-1 && item.end_year <= currentYear) {
+                            const ObjData = {
+                                id: item.id,
+                                label: item.session,
+                            }
+                            this.academicYearTreeSlectList.push(ObjData)
+                        }
                     }
                 })
 
