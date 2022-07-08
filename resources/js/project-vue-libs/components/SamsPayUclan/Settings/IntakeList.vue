@@ -350,6 +350,12 @@ export default{
                     this.form.intake.academic_year_id = academicYearObj.id
                 }
             }
+
+            this.statusList.map(item => {
+                if (item.code == 'intake_status_draft') {
+                    this.form.intake.status = item.id
+                }
+            })
         },
         update_reset: function () {
             this.form.intake = {};
@@ -432,6 +438,7 @@ export default{
                         label: item.name
                     }
                 })
+                
                 this.statusList = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
