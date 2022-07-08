@@ -103,7 +103,8 @@
                 <table class="table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th class="px-1">#</th>
+                            <th class="px-50"></th>
+                            <th class="px-50">#</th>
                             <!-- <th class="text-center px-1" v-if="disabled != true">
                                 <b-form-checkbox
                                     v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.agent_tagged_status != null && item.student_enrollment_status != null)"
@@ -115,6 +116,7 @@
                                     All
                                 </b-form-checkbox>
                             </th> -->
+                            <th class="px-1" width="24%">Agent Company</th>
                             <th class="px-1" width="25%">
                                 Student Details
                                 <!-- <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
@@ -128,8 +130,7 @@
                                 <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
                             </th>
                             <!-- <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>   -->
-                            <th width="5%" class="text-right px-1">Fees</th>  
-                            <th class="px-1" width="7%">Agent Company</th>
+                            <th width="5%" class="text-right px-1">Fees</th>
                             <th class="px-1" width="7%">Agent Status</th>
                             <th class="px-1" width="7%">Student Status</th> 
                             <!-- <th>V.Status</th>  -->
@@ -147,10 +148,30 @@
                     </thead>
                     <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
+                            <td class="px-50 text-center">
+                                <i v-if="item.verified_at" class="fa fa-check text-success" v-tooltip="'Auto Verified'"></i>
+                            </td>
+                            <td class="px-50 text-center">
+                                <span  v-html="index + pagination.slOffset"></span>
+                            </td>
                             <td class="px-1">
-                                <div class="d-flex align-items-center">
-                                    <span class="d-inline" v-html="index + pagination.slOffset"></span>
-                                    <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
+                                <div v-if="item.agent_company" class="d-flex justify-content-left align-items-center cursor-pointer">
+                                    <div v-if="item.agent_company.country" class="avatar-wrapper">
+                                        <div class="avatar  mr-1" v-tooltip="item.agent_company.country.name">
+                                            <img :src="item.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <div class="text-dark">
+                                            <span class="font-weight-bold" style="font-size: 12px" v-tooltip="item.agent_company.name" v-html="limit_str(item.agent_company.name, 30)"></span>
+                                        </div>
+                                        <div class="d-flex">
+                                            <small @click="gotoAgentProfilePage(item)" class="text-truncate align-middle cursor-pointer">
+                                                <small class="badge badge-pill badge-light-primary font-size-10" v-html="item.agent_company.agent_code" v-tooltip="'Banner Code'"></small>
+                                            </small>
+                                            <small v-on:click="gotoAgentWiseStudentListPage(item)" v-if="item.list_info" class="badge badge-pill badge-light-success hand ml-25 font-size-10" v-tooltip="'List ID'" v-html="item.list_info.list_code"></small>
+                                        </div>
+                                    </div>
                                 </div>
                             </td>
                             <!-- <td class="px-1" v-if="disabled != true">
@@ -206,26 +227,6 @@
                             </td>
                             <td class="px-1 text-right"> 
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                            </td>
-                            <td class="px-1">
-                                <div v-if="item.agent_company" class="d-flex justify-content-left align-items-center cursor-pointer">
-                                    <div v-if="item.agent_company.country" class="avatar-wrapper">
-                                        <div class="avatar  mr-1" v-tooltip="item.agent_company.country.name">
-                                            <img :src="item.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
-                                        </div>
-                                    </div>
-                                    <div class="d-flex flex-column">
-                                        <div class="text-dark">
-                                            <span class="font-weight-bold" style="font-size: 12px" v-tooltip="item.agent_company.name" v-html="limit_str(item.agent_company.name, 30)"></span>
-                                        </div>
-                                        <div class="d-flex">
-                                            <small @click="gotoAgentProfilePage(item)" class="text-truncate align-middle cursor-pointer">
-                                                <small class="badge badge-pill badge-light-primary font-size-10" v-html="item.agent_company.agent_code" v-tooltip="'Banner Code'"></small>
-                                            </small>
-                                            <small v-on:click="gotoAgentWiseStudentListPage(item)" v-if="item.list_info" class="badge badge-pill badge-light-success hand ml-25 font-size-10" v-tooltip="'List ID'" v-html="item.list_info.list_code"></small>
-                                        </div>
-                                    </div>
-                                </div>
                             </td>
                             <td class="px-1">
                                 <div class="d-flex">
