@@ -365,7 +365,8 @@
                                             <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
                                         </span>
 
-                                        <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"></small>
+                                        <small class="emp_post text-muted d-block" v-html="cn(item, 'course_level.name', '-')"></small>
+                                        <span class="badge badge-pill badge-light-success" v-if="item.is_partner && item.partner_institute" v-html="item.partner_institute.short_name" v-tooltip="item.partner_institute.name"></span>
                                     </td>
                                     <td class="px-1"> 
                                         <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>

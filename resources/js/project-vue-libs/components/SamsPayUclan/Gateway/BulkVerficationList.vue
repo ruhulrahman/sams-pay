@@ -124,7 +124,7 @@
                 <!-- End of Search form -->
 
                 <tr>
-                  <th width="75px">#</th>
+                  <th class="px-1" width="40px">#</th>
                   <th>Banner Code</th>
                   <th>Student ID</th>
                   <th>Student</th>
@@ -134,12 +134,13 @@
                   <th>Added By</th> -->
                   <th>Course Level</th>
                   <th>Course Name</th>
+                  <th>Partner</th>
                   <th>Verification status</th>
                 </tr>
               </thead>
               <tbody v-if="listData && listData.length > 0">
                 <tr v-for="(item, index) in listData" :key="index">
-                  <td v-html="index + pagination.slOffset"></td>
+                  <td class="px-1" v-html="index + pagination.slOffset"></td>
                   <td>
                     <span v-html="item.agent_ref_no"></span>
                     <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
@@ -168,6 +169,10 @@
                     
                   </td>
                   <td class="course_name" v-html="item.subject"></td>
+                  <td class="text-center">
+                    <span class="badge badge-pill badge-light-success" v-if="item.is_partner" v-html="'Yes'"></span>
+                    <span class="badge badge-pill badge-light-danger" v-else v-html="'No'"></span>
+                  </td>
                   <td class="text-center verification-status">
                     <span class="badge badge-pill" :class="sv_class(item)" v-html="cn(item, 'bulk_verification_status.name', 'Unverified')"></span>
 
