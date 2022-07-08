@@ -56,7 +56,7 @@
             <table class="table table-hover">
               <thead>
                 <tr>
-                  <th class="text-center" colspan="7">
+                  <th class="text-center" colspan="8">
                     <h5 v-if="info.bulk_students" class="mb-0 d-inline mr-1">
                       Students Found
                       <span class="badge badge-pill badge-info" v-html="integer(info.bulk_students)"></span>
@@ -88,7 +88,7 @@
 
                 <!-- Search form -->
                 <tr id="filter-form" v-if="flag.show_filter">
-                  <th colspan="8">
+                  <th colspan="9">
                     <div class="form-row">
                         <div class="col-md-2">
                             <input type="text" v-model="search.agent_name_or_code" class="form-control" placeholder="Agent name or code" autocomplete="off">

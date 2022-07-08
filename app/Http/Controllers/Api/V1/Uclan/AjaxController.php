@@ -2666,7 +2666,8 @@ class AjaxController extends Controller{
 		} else if($name=="get_advance_search_agent_student_list"){
 	
 	        /*Pagination insilization code*/
-	        $per_page=$default_per_page;
+	        // $per_page=$default_per_page;
+	        $per_page=100;
 	        $current_page=1;
 
 	        if(request()->query('page')) $current_page=(int) request()->query('page');
@@ -2720,6 +2721,10 @@ class AjaxController extends Controller{
 
 			if ($req->course_level_id) {
 				$qb->where('course_level_id', $req->course_level_id);
+			}
+			
+			if ($req->agent_company_id) {
+				$qb->where('agent_company_id', $req->agent_company_id);
 			}
 
 			if ($req->submission_status_id) {
@@ -2901,6 +2906,12 @@ class AjaxController extends Controller{
 				'closed_count' => $closed_count,
 			]);
 
+		} else if ($name == "get_agents_list_for_dropdown") {
+			$list = model('AgentCompany')::get();
+
+			return res_msg('University agent company list', 200, [
+				'list' => $list
+			]);
 		}
 
 		return response(['msg' => 'Name argument not specified.'], 403);

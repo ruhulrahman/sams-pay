@@ -1755,7 +1755,8 @@ class DownloadController extends Controller{
 			$searchingData->io_status = '';
 			$searchingData->total_commission = 0;
 			$searchingData->intake_name = '';
-			$searchingData->agent_name = $req->agency_name;
+			// $searchingData->agent_name = $req->agency_name;
+			$searchingData->agent_name = '';
 			$searchingData->agent_code = '';
 			$searchingData->list_code = $req->list_code;
 
@@ -1788,6 +1789,12 @@ class DownloadController extends Controller{
 				$searchingData->course_level = model('CourseLevel')::find($req->course_level_id)->name;
 
 				$qb->where('course_level_id', $req->course_level_id);
+			}
+			
+			if ($req->agent_company_id) {
+				$searchingData->agent_name = model('AgentCompany')::find($req->agent_company_id)->name;
+
+				$qb->where('agent_company_id', $req->agent_company_id);
 			}
 
 			if ($req->submission_status_id) {

@@ -19,7 +19,7 @@
                 </div>
             </div>
             <div class="col-md-6 col-6 text-right">
-                <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+                <!-- <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button> -->
             </div>
         </div>
 
@@ -43,19 +43,22 @@
                     <div class="col-md-2">
                         <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
                     </div>
-                    <div class="col-md-2">
+                    <!-- <div class="col-md-2">
                         <input type="text" v-model="search.agency_name" class="form-control" id="agency_name" placeholder="Agency Name or Code">
-                    </div>
+                    </div> -->
                     <div class="col-md-2">
-                        <treeselect v-model="search.intake_id" :options="intakeList" id="course_level_id" placeholder="Select Intake" autocomplete="off"/>
+                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
+                    <div class="col-md-2">
+                        <treeselect v-model="search.agent_company_id" :options="agencyTreeSelectList" id="agent_company_id" placeholder="Select Agent Company" autocomplete="off"/>
+                    </div>
                 </div>
                 <div class="form-row mt-1">
                     <div class="col-md-2">
-                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                        <treeselect v-model="search.intake_id" :options="intakeList" id="course_level_id" placeholder="Select Intake" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.verification_status" :options="verificationStatusList" id="verify" placeholder="Verification Status" autocomplete="off"/>
@@ -83,7 +86,7 @@
             </div>
         </div>
             
-        <div class="card mt-1">
+        <div class="card mt-1" v-if="searchOption">
             <div class="col-md-12 d-flex content-header pt-2 pb-1">
                 <div class="col-md-6 d-flex">
 
@@ -95,7 +98,7 @@
         </div>
 
 
-        <div class="card">
+        <div class="card" v-if="searchOption">
             <div class="card-datatable table-responsive p-0">
                 <table class="table"> 
                     <thead class="thead-light">
@@ -126,8 +129,6 @@
                             </th>
                             <!-- <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>   -->
                             <th width="5%" class="text-right px-1">Fees</th>  
-                            <th width="5%" class="text-center px-1">Intake</th>
-                            <th width="8%" class="text-center px-1">List ID</th>
                             <th class="px-1" width="7%">Agent Company</th>
                             <th class="px-1" width="7%">Agent Status</th>
                             <th class="px-1" width="7%">Student Status</th> 
@@ -166,11 +167,6 @@
                             </td> -->
                             <td class="px-1">
                                 <div class="d-flex justify-content-left align-items-center cursor-pointer">
-                                    <!-- <div class="avatar-wrapper">
-                                        <div class="avatar mr-1">
-                                            <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
-                                        </div>
-                                    </div> -->
                                     <div @click="editData(item)" class="avatar-wrapper">
                                         <div class="avatar mr-1 position-relative" v-tooltip="cn(item, 'country.name', '')">
                                         <!-- <i v-if="item.recruitment_market_type" v-tooltip="'Not in Recruitment Territory'" class="fa fa-exclamation-triangle text-warning position-absolute top-0 start-100 translate-middle domicile_icon"></i> -->
@@ -192,7 +188,7 @@
                                         <span v-html="item.funding_source"></span>
                                         </small>
                                         <small class="text-truncate align-middle cursor-pointer">
-                                            <span v-tooltip="'Student ID'" style="font-size: 100%" class="badge badge-pill badge-light-primary">
+                                            <span v-tooltip="'Student ID'" style="font-size: 100%" class="badge badge-pill badge-light-primary font-size-10">
                                                 <strong v-html="item.uni_ref_no"></strong>
                                             </span>
                                             <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-50 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
@@ -204,18 +200,11 @@
                                 <span v-if="item.programme" class="align-middle cursor-pointer d-block" style="font-size: 13px">
                                     <span v-tooltip="item.programme.name" v-html="limit_str(item.programme.name, 30)"></span>
                                 </span>
-
                                 <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"></small>
+                                <small class="badge badge-pill badge-light-primary hand ml-25 font-size-10" @click="gotoIntakeWiseAgentListPage(item)" v-if="item.intake" v-html="item.intake.name" v-tooltip="'Intake Name'"></small>
                             </td>
-                            <td class="px-1"> 
+                            <td class="px-1 text-right"> 
                                 <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                            </td>
-                            <td class="px-1">
-                                <small class="badge badge-pill badge-light-primary hand" @click="gotoIntakeWiseAgentListPage(item)" v-if="item.intake" v-html="item.intake.name"></small>
-                            </td>
-                            <td class="px-1">
-                                <!-- <small class="text-truncate align-middle float-right" v-if="item.list_info" v-html="item.list_info.list_code"></small> -->
-                                <small v-on:click="gotoAgentWiseStudentListPage(item)" v-if="item.list_info" class="badge badge-pill badge-light-success hand" v-html="item.list_info.list_code"></small>
                             </td>
                             <td class="px-1">
                                 <div v-if="item.agent_company" class="d-flex justify-content-left align-items-center cursor-pointer">
@@ -226,17 +215,20 @@
                                     </div>
                                     <div class="d-flex flex-column">
                                         <div class="text-dark">
-                                        <span class="font-weight-bold" style="font-size: 12px" v-tooltip="item.agent_company.name" v-html="limit_str(item.agent_company.name, 30)"></span>
+                                            <span class="font-weight-bold" style="font-size: 12px" v-tooltip="item.agent_company.name" v-html="limit_str(item.agent_company.name, 30)"></span>
                                         </div>
-                                        <small @click="gotoAgentProfilePage(item)" class="text-truncate align-middle cursor-pointer">
-                                            <small class="badge badge-pill badge-light-primary" v-html="item.agent_company.agent_code"></small>
-                                        </small>
+                                        <div class="d-flex">
+                                            <small @click="gotoAgentProfilePage(item)" class="text-truncate align-middle cursor-pointer">
+                                                <small class="badge badge-pill badge-light-primary font-size-10" v-html="item.agent_company.agent_code" v-tooltip="'Banner Code'"></small>
+                                            </small>
+                                            <small v-on:click="gotoAgentWiseStudentListPage(item)" v-if="item.list_info" class="badge badge-pill badge-light-success hand ml-25 font-size-10" v-tooltip="'List ID'" v-html="item.list_info.list_code"></small>
+                                        </div>
                                     </div>
                                 </div>
                             </td>
                             <td class="px-1">
                                 <div class="d-flex">
-                                    <span v-if="item.related_agent_tagged_status" v-html="item.related_agent_tagged_status.name" :class="'badge badge-light-' + item.related_agent_tagged_status.parsed_data.color"></span>
+                                    <span v-if="item.related_agent_tagged_status" v-html="item.related_agent_tagged_status.name" :class="'font-size-10 badge badge-light-' + item.related_agent_tagged_status.parsed_data.color"></span>
                                     <div v-if="item.agent_remarks">
                                         <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
                                         <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
@@ -245,7 +237,7 @@
                             </td>
                             <td class="px-1">
                                 <div class="d-flex">
-                                    <span v-if="item.related_student_enrollment_status" v-html="item.related_student_enrollment_status.name" :class="'badge badge-light-' + item.related_student_enrollment_status.parsed_data.color"></span>
+                                    <span v-if="item.related_student_enrollment_status" v-html="item.related_student_enrollment_status.name" :class="'font-size-10 badge badge-light-' + item.related_student_enrollment_status.parsed_data.color"></span>
                                     <div v-if="item.student_remarks">
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
@@ -254,7 +246,7 @@
                             </td>
                             <td class="px-1">
                                 <div class="d-flex">
-                                    <span v-if="item.related_io_status" v-html="item.related_io_status.name" :class="'badge badge-light-' + item.related_io_status.parsed_data.color"></span>
+                                    <span v-if="item.related_io_status" v-html="item.related_io_status.name" :class="'font-size-10 badge badge-light-' + item.related_io_status.parsed_data.color"></span>
                                     <div v-if="item.io_status_remarks">
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
@@ -348,6 +340,7 @@ export default{
     },
     data:()=>{
         return {
+            searchOption: false,
             studentNameAsc: 'student_unsort',
             courseNameAsc: 'course_unsort',
             list:{
@@ -373,17 +366,19 @@ export default{
             },
             statusGroupList: [],
             courseLevelList: [],
+            agencyTreeSelectList: [],
             intakeList: [],
             countryList: [],
             flag: {
                 show_edit_modal_form: false,
                 show_modal_agent_student_activity_log: false,
-                show_filter: false,
+                show_filter: true,
             },
             selected: [],
             editItem: {},
             search: {
                 course_level_id: null,
+                agent_company_id: null,
                 country_id: null,
                 uni_ref_no: '',
                 first_name: '',
@@ -457,6 +452,7 @@ export default{
                 list_code: '',
             }
             this.searchData()
+            this.searchOption = false
         },
         checkNotInTerritory: function(item){
             if(item.recruitment_market_type) {
@@ -504,6 +500,7 @@ export default{
         },
         async searchData () {
             this.getListData()
+            this.searchOption = true
         },
         getListData: async function(){
 
@@ -682,6 +679,25 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        getAgencyList: async function(){
+
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agents_list_for_dropdown'));
+                if (res.data.list) {
+                    this.agencyTreeSelectList = res.data.list.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.name
+                        }
+                    });
+                }
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         getIntakeList: async function(){
 
             var ref=this;
@@ -788,11 +804,12 @@ export default{
         this.getStatusesByGroup()
         this.getCourseLevelList()
         this.getIntakeList()
+        this.getAgencyList()
         this.gen_download_url();
     },
     mounted: async function() {
         feather.replace();
-        this.getListData()
+        // this.getListData()
         const countries = await this.countries()
         this.countryList = countries.map(item => {
             return {
