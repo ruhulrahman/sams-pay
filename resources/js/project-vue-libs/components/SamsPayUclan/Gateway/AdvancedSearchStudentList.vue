@@ -181,11 +181,11 @@
                                         </div>
                                         <small @click="editData(item)" class="emp_post text-muted" >
 
-                                        <template v-if="item.dob">
+                                        <!-- <template v-if="item.dob">
                                             <span v-html="dDate(item.dob)"></span> ★
                                         </template>
-                                            
-                                        <span v-html="item.funding_source"></span>
+                                        <span v-html="item.funding_source"></span> -->
+
                                         </small>
                                         <small class="text-truncate align-middle cursor-pointer">
                                             <span v-tooltip="'Student ID'" style="font-size: 100%" class="badge badge-pill badge-light-primary font-size-10">
@@ -200,7 +200,8 @@
                                 <span v-if="item.programme" class="align-middle cursor-pointer d-block" style="font-size: 13px">
                                     <span v-tooltip="item.programme.name" v-html="limit_str(item.programme.name, 30)"></span>
                                 </span>
-                                <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"></small>
+                                <!-- <small class="emp_post text-muted" v-html="cn(item, 'course_level_data.name', '-')"></small> -->
+                                <small class="badge badge-pill badge-light-blue hand font-size-10" v-html="cn(item, 'course_level_data.name', '')" v-tooltip="'Course Level'"></small>
                                 <small class="badge badge-pill badge-light-primary hand ml-25 font-size-10" @click="gotoIntakeWiseAgentListPage(item)" v-if="item.intake" v-html="item.intake.name" v-tooltip="'Intake Name'"></small>
                             </td>
                             <td class="px-1 text-right"> 
