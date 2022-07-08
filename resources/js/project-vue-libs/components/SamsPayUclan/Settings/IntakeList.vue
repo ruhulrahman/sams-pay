@@ -153,7 +153,7 @@
                         <input type="text" v-model="form.intake.name" class="form-control" id="intake_name" placeholder="Enter intake name">
                     </div>
                     <div class="form-group">
-                        <label for="start_date"><b>Start Date</b> <span class="text-danger">*</span></label>
+                        <label for="start_date"><b>Agent Application Submission Start Date</b> <span class="text-danger">*</span></label>
                         <flat-pickr
                             id="start_date"
                             v-model="form.intake.start_date"
@@ -163,7 +163,7 @@
                             placeholder="Select start date"/>
                     </div>
                     <div class="form-group">
-                        <label for="end_date"><b>End Date</b> <span class="text-danger">*</span></label>
+                        <label for="end_date"><b>Agent Application Submission End Date</b> <span class="text-danger">*</span></label>
                         <flat-pickr
                             id="end_date"
                             v-model="form.intake.end_date"
