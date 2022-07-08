@@ -163,11 +163,11 @@
     <tr>
         <th>SL.</th>
         <th>Name</th>
-        <th>DOB</th>
+        {{-- <th>DOB</th>
+        <th>Source of Fund</th> --}}
         <th>Student ID</th>
         <th>Course Name</th>
         <th>Course Level</th>
-        <th>Source of Fund</th>
         <th>Tuition Fees</th>
         {{-- <th>Commission Rate</th>
         <th>Commission Amount</th> --}}
@@ -187,7 +187,8 @@
         <tr>
             <td>{{ $sl += 1 }}</td>
             <td>{{ $row['student_name'] }}</td>
-            <td>{{ $row['dob'] }}</td>
+            {{-- <td>{{ $row['dob'] }}</td>
+            <td>{{ $row['funding_source'] }}</td> --}}
             <td>{{ $row['uni_ref_no'] }}</td>
             {{-- <td>{{ $row['subject'] }}</td> --}}
             <td>
@@ -200,7 +201,6 @@
                     {{ $row['course_level']->name }}
                 @endif
             </td>
-            <td>{{ $row['funding_source'] }}</td>
             <td>{{ $row['tuition_fee'] }}</td>
             {{-- <td>{{ $row['scholarship'] }}</td>
             <td>{{ $row['commissionable_tuition_fee'] }}</td> --}}
