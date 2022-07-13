@@ -92,6 +92,14 @@
 
                 </div>
                 <div class="col-md-6 text-right">
+                    <b-dropdown v-if="agentStudentListData && agentStudentListData.find(data => data.batch_checked == true)" size="sm" id="dropdown_button" variant="outline-primary" class="mb-1">
+                        <template #button-content>
+                            <small style="font-size: 14px; font-weight: 700" v-html="'Select IO.STATUS For Selected Students'"></small>
+                        </template>
+                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentIoStatuses" v-on:click="selectedStudentsIoStatusUpdate(dropdown)" :key="dropdown.id">
+                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                        </b-dropdown-item>
+                    </b-dropdown>
                     <a download :href="download_url" class="btn btn-primary waves-effect mr-1"><i data-feather='download'></i> Download</a>
                 </div>
             </div>
@@ -103,19 +111,18 @@
                 <table class="table"> 
                     <thead class="thead-light">
                         <tr>
-                            <th class="px-50"></th>
+                            <th class="px-1"></th>
                             <th class="px-50">#</th>
-                            <!-- <th class="text-center px-1" v-if="disabled != true">
+                            <th class="text-center px-1" v-if="total_io_submitted != true">
                                 <b-form-checkbox
                                     v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.agent_tagged_status != null && item.student_enrollment_status != null)"
                                     id="io_status_all"
-                                    class="ml-25"
                                     v-model="batch_all"
                                     @change="studentItemPushForIOStatusAll()"
                                     >
                                     All
                                 </b-form-checkbox>
-                            </th> -->
+                            </th>
                             <th class="px-1" width="24%">Agent Company</th>
                             <th class="px-1" width="25%">
                                 Student Details
@@ -148,11 +155,22 @@
                     </thead>
                     <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                         <tr v-for="(item, index) in agentStudentListData" :key="index">
-                            <td class="px-50 text-center">
-                                <i v-if="item.verified_at" class="fa fa-check text-success" v-tooltip="'Auto Verified'"></i>
+                            <td class="px-1 text-center">
+                                <i v-if="item.verified_at" class="fa fa-check-square-o text-success" v-tooltip="'Auto Verified'"></i>
                             </td>
                             <td class="px-50 text-center">
                                 <span  v-html="index + pagination.slOffset"></span>
+                            </td>
+                            <td class="px-1" v-if="!total_io_submitted">
+                                <div class="d-flex align-items-center" v-if="!item.io_submitted">
+                                    <b-form-checkbox
+                                        v-if="item.agent_tagged_status != null && item.student_enrollment_status != null"
+                                        :id="'io_status'+index"
+                                        v-model="item.batch_checked"
+                                        @change="studentItemPushForIOStatus(item)"
+                                        >
+                                    </b-form-checkbox>
+                                </div>
                             </td>
                             <td class="px-1">
                                 <div v-if="item.agent_company" class="d-flex justify-content-left align-items-center cursor-pointer">
@@ -174,18 +192,6 @@
                                     </div>
                                 </div>
                             </td>
-                            <!-- <td class="px-1" v-if="disabled != true">
-                                <div class="d-flex align-items-center">
-                                    <b-form-checkbox
-                                        v-if="item.agent_tagged_status != null && item.student_enrollment_status != null"
-                                        :id="'io_status'+index"
-                                        class="ml-25"
-                                        v-model="item.batch_checked"
-                                        @change="studentItemPushForIOStatus(item)"
-                                        >
-                                    </b-form-checkbox>
-                                </div>
-                            </td> -->
                             <td class="px-1">
                                 <div class="d-flex justify-content-left align-items-center cursor-pointer">
                                     <div @click="editData(item)" class="avatar-wrapper">
@@ -230,7 +236,15 @@
                             </td>
                             <td class="px-1">
                                 <div class="d-flex">
-                                    <span v-if="item.related_agent_tagged_status" v-html="item.related_agent_tagged_status.name" :class="'font-size-10 badge badge-light-' + item.related_agent_tagged_status.parsed_data.color"></span>
+                                    <!-- <span v-if="item.related_agent_tagged_status" v-html="item.related_agent_tagged_status.name" :class="'font-size-10 badge badge-light-' + item.related_agent_tagged_status.parsed_data.color"></span> -->
+                                    <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + agent_status_color(item)" :disabled="item.io_submitted">
+                                        <template #button-content>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="agent_status_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in agentTaggedStatuses" v-on:click="agentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
                                     <div v-if="item.agent_remarks">
                                         <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks" v-tooltip="item.agent_remarks.remarks"></i>
                                         <i :class="'fa fa-info-circle ml-50 text-' + agent_status_color(item)" v-if="item.agent_remarks.remarks_date" v-tooltip="item.agent_remarks.remarks_date"></i>
@@ -239,7 +253,15 @@
                             </td>
                             <td class="px-1">
                                 <div class="d-flex">
-                                    <span v-if="item.related_student_enrollment_status" v-html="item.related_student_enrollment_status.name" :class="'font-size-10 badge badge-light-' + item.related_student_enrollment_status.parsed_data.color"></span>
+                                    <!-- <span v-if="item.related_student_enrollment_status" v-html="item.related_student_enrollment_status.name" :class="'font-size-10 badge badge-light-' + item.related_student_enrollment_status.parsed_data.color"></span> -->
+                                    <b-dropdown size="sm" style="min-width: 90px" :variant="'outline-' + enroll_status_color(item)" :disabled="item.io_submitted">
+                                        <template #button-content>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="enroll_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentEnrollStatuses" v-on:click="enrollStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>
+                                            </b-dropdown-item>
+                                    </b-dropdown>
                                     <div v-if="item.student_remarks">
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks" v-tooltip="item.student_remarks.remarks"></i>
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.student_remarks.remarks_date" v-tooltip="item.student_remarks.remarks_date"></i>
@@ -248,7 +270,15 @@
                             </td>
                             <td class="px-1">
                                 <div class="d-flex">
-                                    <span v-if="item.related_io_status" v-html="item.related_io_status.name" :class="'font-size-10 badge badge-light-' + item.related_io_status.parsed_data.color"></span>
+                                    <!-- <span v-if="item.related_io_status" v-html="item.related_io_status.name" :class="'font-size-10 badge badge-light-' + item.related_io_status.parsed_data.color"></span> -->
+                                    <b-dropdown size="sm" id="dropdown_button" style="min-width: 90px;" :variant="'outline-' + io_status_color(item)" :disabled="item.io_submitted">
+                                        <template #button-content>
+                                            <small style="font-size: 10px; font-weight: 700" v-html="io_status_name(item)"></small>
+                                        </template>
+                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentIoStatuses" v-on:click="ioStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                        </b-dropdown-item>
+                                    </b-dropdown>
                                     <div v-if="item.io_status_remarks">
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.io_status_remarks.remarks" v-tooltip="item.io_status_remarks.remarks"></i>
                                         <i :class="'fa fa-info-circle ml-50 text-' + enroll_status_color(item)" v-if="item.io_status_remarks.remarks_date" v-tooltip="item.io_status_remarks.remarks_date"></i>
@@ -305,11 +335,11 @@
 import MainLayout from "../MainLayout.vue";
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-// import { BPagination, BDropdown, BDropdownItem, BFormCheckbox } from 'bootstrap-vue'
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
-// import swal from 'bootstrap-sweetalert';
+import { BPagination, BDropdown, BDropdownItem, BFormCheckbox } from 'bootstrap-vue'
+// import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import swal from 'bootstrap-sweetalert';
 // import moment from 'moment';
-// import Swal from 'sweetalert2'
+import Swal from 'sweetalert2'
 // import flatPickr from 'vue-flatpickr-component';
 import Treeselect from '@riophae/vue-treeselect';
 // import { UserPlusIcon, ListIcon} from 'vue-feather-icons';
@@ -329,7 +359,7 @@ export default{
         BPagination,
         BDropdown,
         BDropdownItem,
-        // BFormCheckbox,
+        BFormCheckbox,
         // flatPickr,
         Treeselect,
         // UserPlusIcon,
@@ -349,6 +379,7 @@ export default{
                 user_types:[]
             },
             disabled: false,
+            total_io_submitted: false,
             pagination: {
                 currentPage: 1,
                 totalRows: 0,
@@ -404,6 +435,43 @@ export default{
         };
     },
     methods:{
+        studentItemPushForIOStatus: async function (item) {
+            console.log('item', item)
+            var ref=this;
+            var jq=ref.jq();
+            item.batch_checked != item.batch_checked
+            try {
+                const params = { id: item.id }
+                await jq.post(ref.url('api/v1/uclan/ajax/update_student_batch_check_value'), params);
+                // this.getListData()
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        studentItemPushForIOStatusAll: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                this.batch_all != this.batch_all
+                const params = Object.assign({ batch_all: this.batch_all }, this.search)
+                await jq.post(ref.url('api/v1/uclan/ajax/update_advance_search_all_student_batch_check_value'), params);
+                if (this.agentStudentListData && this.agentStudentListData.length) {
+                    if (this.batch_all) {
+                        this.agentStudentListData.map(itemData => {
+                            itemData.batch_checked = true
+                            return Object.assign({}, itemData)
+                        });
+                    } else {
+                        this.agentStudentListData.map(itemData => {
+                            itemData.batch_checked = false
+                            return Object.assign({}, itemData)
+                        });
+                    }
+                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         gotoIntakeWiseAgentListPage: function (item) {
             if (this.permission_check("intake_wise_agents")) {
                 let routeData = this.$router.resolve({ name: 'IntakeWiseAgentList', params: { 
@@ -510,9 +578,12 @@ export default{
             var jq=ref.jq();
 
             try {
-                const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, list_id: this.list_id })
+                const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/get_advance_search_agent_student_list'), params);
+                
+                this.total_io_submitted = res.data.list.total_io_submitted
+
                 if (res.data.list.data) {
                     this.agentStudentListData = res.data.list.data.map(item => {
                         item.domicile = item.domicile == 1 ? true : false
@@ -612,6 +683,23 @@ export default{
                 ref.wait_me('.wait_me_list_data', 'hide');
             }
         },
+        agent_status_name: function(row){
+
+            var ref=this;
+            const status =  ref.agentTaggedStatuses.find(item=>{
+                if (item.id == row.agent_tagged_status) {
+                    return item
+                }
+            });
+            // console.log('row', row)
+
+            if (!status) {
+                return '-'
+            } else {
+                return status.name
+            }
+
+        },
         agent_status_color: function(row){
 
             var ref=this;
@@ -658,7 +746,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_status_groups_with_statuses'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_status_groups_with_statuses'));
                 this.statusGroupList = res.data.status_groups
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -700,6 +788,121 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        selectedStudentsIoStatusUpdate: async function(dropdown){
+            if (dropdown.code == 'student_io_status_completed') {
+                var ref=this;
+                var jq=ref.jq();
+                try {
+                    const params = Object.assign({ code: dropdown.code }, this.search)
+                    const res = await jq.post(ref.url('api/v1/uclan/ajax/advance_search_check_students_agent_tagged_and_enrolled_status_approved'), params);
+                    if (res.data.data) {
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-danger',
+                            },
+                            buttonsStyling: false
+                            })
+
+                            swalWithBootstrapButtons.fire({
+                            title: 'Failed',
+                            text: res.msg,
+                            icon: 'warning',
+                            showCancelButton: false,
+                            confirmButtonText: 'Close',
+                            reverseButtons: true
+                            })
+                        return;
+                    } else {
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-success',
+                                cancelButton: 'btn btn-danger ml-2'
+                            },
+                            buttonsStyling: false
+                        })
+
+                        let level = 'Put Remarks';
+                        let placeholder = 'This is an optional field';
+                        let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+                        swalWithBootstrapButtons.fire({
+                            title: 'IO Status Update!',
+                            html: html_input,
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonText: 'Yes',
+                            cancelButtonText: 'No',
+                            preConfirm: () => {
+                                return [
+                                // document.getElementById('enrollment_date').value,
+                                document.getElementById('swal_input').value
+                                ]
+                            }
+                            // reverseButtons: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                
+                                this.selectedStudentIoStatusUpdateConfirm(dropdown, result.value[0])
+
+                            }
+                        })
+                    }
+                    
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            } else {
+
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger ml-2'
+                    },
+                    buttonsStyling: false
+                })
+
+                let level = 'Put Remarks';
+                let placeholder = 'This is an optional field';
+                let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+                swalWithBootstrapButtons.fire({
+                    title: 'IO Status Update!',
+                    html: html_input,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    preConfirm: () => {
+                        return [
+                        // document.getElementById('enrollment_date').value,
+                        document.getElementById('swal_input').value
+                        ]
+                    }
+                    // reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+        
+                        this.selectedStudentIoStatusUpdateConfirm(dropdown, result.value[0])
+
+                    }
+                })
+
+            }
+        },
+        selectedStudentIoStatusUpdateConfirm: async function(dropdown, swal_input){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({ swal_input: swal_input, io_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_advance_search_selected_student_io_status'), params);
+                this.getListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         getIntakeList: async function(){
 
             var ref=this;
@@ -712,6 +915,294 @@ export default{
                         label: item.name
                     }
                 });
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        enroll_name: function(row){
+
+            var ref=this;
+            const status =  ref.studentEnrollStatuses.find(item=>{
+                if (item.id == row.student_enrollment_status) {
+                    return item
+                }
+            });
+            // console.log('row', row)
+
+            if (!status) {
+                return '-'
+            } else {
+                return status.name
+            }
+
+        },
+        io_status_name: function(row){
+
+            var ref=this;
+            const status =  ref.studentIoStatuses.find(item=>{
+                if (item.id == row.io_status) {
+                    return item
+                }
+            });
+            // console.log('row', row)
+
+            if (!status) {
+                return '-'
+            } else {
+                return status.name
+            }
+
+        },
+        io_status_color: function(row){
+
+            var ref=this;
+            const status =  ref.studentIoStatuses.find(item=>{
+                if (item.id == row.io_status) {
+                    return item
+                }
+            });
+
+            if (!status) {
+                return 'secondary'
+            } else {
+                return status.color
+            }
+
+        },
+        agentStatusUpdate: function(item, dropdown){
+            if(!this.permission_check('io_status_update')) {
+                return;
+            }
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            let level = 'Put Remarks';
+            let placeholder = 'This is an optional field';
+            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+            swalWithBootstrapButtons.fire({
+                title: 'Agent Status Update?',
+                html: html_input,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                preConfirm: () => {
+                    return [
+                        document.getElementById('swal_input').value
+                    ]
+                }
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.agentStatusUpdateConfirm(item, dropdown, result.value[0])
+
+                }
+            })
+        },
+        agentStatusUpdateConfirm: async function(item, dropdown, swal_input){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, item, { swal_input: swal_input, agent_tagged_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/io_student_agent_tagged_status_update'), params);
+                this.getListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        enrollStatusUpdate: function(item, dropdown){
+            if(!this.permission_check('io_status_update')) {
+                return;
+            }
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            var level ='';
+            var placeholder ='';
+            var html_input ='';
+            if(dropdown.code == 'student_enroll_status_enrolled'){
+                level = 'Please specify Enrollment date';
+                placeholder = 'Enter your Enrollment date';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
+            }else if(dropdown.code == 'student_enroll_status_started_online'){
+                level = 'Please specify Started Online date';
+                placeholder = 'Enter your Started Online date';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="date" class="form-control" placeholder="'+placeholder+'"></div>';
+            }else if(dropdown.code == 'student_enroll_status_withdrawn'){
+                level = 'Please specify withdrawal reason';
+                placeholder = 'Enter your withdrawal reason';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+            }else{
+                level = 'Put Remarks';
+                placeholder = 'This is an optional field';
+                html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+            }
+
+            swalWithBootstrapButtons.fire({
+                // title: 'Agent Status Update?',
+                // html: "Are you sure to change status?",
+                title: 'Student Status Update!',
+                html: html_input,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // input: 'text',
+                // inputLabel: level,
+                // inputPlaceholder: placeholder
+                // reverseButtons: true
+                preConfirm: () => {
+                    return [
+                    // document.getElementById('enrollment_date').value,
+                    document.getElementById('swal_input').value
+                    ]
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+ 
+                    this.enrollStatusUpdateConfirm(item, dropdown, result.value[0])
+
+                }
+            })
+        },
+        enrollStatusUpdateConfirm: async function(item, dropdown, swal_input){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                
+                const params = Object.assign({}, item, {student_enrollment_status: dropdown.id, code: dropdown.code, swal_input: swal_input})
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/enroll_student_status_update'), params);
+                this.getListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        ioStatusUpdate: function(item, dropdown){
+            if(!this.permission_check('io_status_update')) {
+                return;
+            }
+
+            if (dropdown.code == 'student_io_status_completed') {
+
+                if (item.agent_tagged_status == null) {
+                    this.alert('IO Status cannot be approved if agent status is empty', 'error')
+                    return;
+                } else if (item.related_agent_tagged_status && item.related_agent_tagged_status.code == 'agent_tagged_status_dispute') {
+                    // this.alert('You can\'t approve this student', 'error')
+                    this.alert('An agent\'s status cannot be approved if there is a dispute case', 'error')
+                    return;
+                } else if (item.related_agent_tagged_status && item.related_agent_tagged_status.code == 'agent_tagged_status_not_tagged') {
+                    this.alert('An agent\'s status cannot be approved if not tagged properly', 'error')
+                    return;
+                }
+
+                if (item.student_enrollment_status == null) {
+                    this.alert('IO Status cannot be approved if student status is empty', 'error')
+                    return;
+                } else if (item.related_student_enrollment_status && item.related_student_enrollment_status.code != 'student_enroll_status_enrolled' && item.related_student_enrollment_status.code != 'student_enroll_status_started_online') {
+                    this.alert('Student status should be enrolled or started online for approved', 'error')
+                    return;
+                }
+            }
+
+            if (dropdown.code == 'student_io_status_tagged_for_future') {
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger ml-2'
+                    },
+                    buttonsStyling: false
+                })
+
+                swalWithBootstrapButtons.fire({
+                    title: 'Tagged For Future!',
+                    html: `Are you sure you want to tagged for future student <b>${item.student_name}</b>?<br/><br/><p>Remeber, If you make io status as tagged for future, this student will be out of this list.</p>`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    // reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+        
+                        this.io_status_call_by_condition(item, dropdown)
+
+                    }
+                })
+            } else {
+                this.io_status_call_by_condition(item, dropdown)
+            }
+
+
+        },
+        io_status_call_by_condition: function(item, dropdown) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            let level = 'Put Remarks';
+            let placeholder = 'This is an optional field';
+            let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+            swalWithBootstrapButtons.fire({
+                title: 'IO Status Update!',
+                html: html_input,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                preConfirm: () => {
+                    return [
+                    // document.getElementById('enrollment_date').value,
+                    document.getElementById('swal_input').value
+                    ]
+                }
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+     
+                    this.ioStatusUpdateConfirm(item, dropdown, result.value[0])
+
+                }
+            })
+        },
+        ioStatusUpdateConfirm: async function(item, dropdown, swal_input){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({}, item, { swal_input: swal_input, io_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/io_student_status_update'), params);
+                this.getListData();
+                ref.$store.commit('siteInfo', {
+                    key: 'io_status',
+                    val: dropdown.code
+                });
+                swal("Status Update", res.msg, "success")
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');

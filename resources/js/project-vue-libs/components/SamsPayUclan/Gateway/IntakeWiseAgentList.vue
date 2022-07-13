@@ -259,7 +259,7 @@
                                         <div class="d-flex flex-column">
                                             <span class="font-weight-bold text-uclan font-size-12 hand" @click="gotoAgentWiseStudentListPage(item)" v-html="item.agent_name"></span>
                                             <small class="text-truncate align-middle cursor-pointer">
-                                                <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary" v-html="item.agent_code"></small>
+                                                <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary font-size-10" v-html="item.agent_code"></small>
                                             </small>
                                         </div>
                                     </div>

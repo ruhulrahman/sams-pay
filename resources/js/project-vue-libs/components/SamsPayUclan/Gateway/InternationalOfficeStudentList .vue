@@ -342,14 +342,14 @@
                                                 </div>
                                                 <small @click="editData(item)" class="emp_post text-muted" >
 
-                                                <template v-if="item.student_dob">
-                                                    <span v-html="dDate(item.student_dob)"></span> ★
-                                                </template>
-                                                    
-                                                <span v-html="item.funding_source"></span>
+                                                    <template v-if="item.student_dob">
+                                                        <span v-html="dDate(item.student_dob)"></span>
+                                                    </template>
+                                                        
+                                                    <!-- <span v-html="item.funding_source"></span> -->
                                                 </small>
                                                 <small class="text-truncate align-middle cursor-pointer">
-                                                    <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
+                                                    <span style="font-size: 100%" class="badge badge-pill badge-light-primary font-size-10" v-tooltip="'Student ID'">
                                                         <strong v-html="item.uni_ref_no"></strong>
                                                     </span>
                                                     <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-50 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
@@ -365,7 +365,8 @@
                                             <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
                                         </span>
 
-                                        <small class="emp_post text-muted d-block" v-html="cn(item, 'course_level.name', '-')"></small>
+                                        <!-- <small class="emp_post text-muted d-block" v-html="cn(item, 'course_level.name', '-')"></small> -->
+                                        <small class="badge badge-pill badge-light-blue hand font-size-10" v-html="cn(item, 'course_level.name', '')" v-tooltip="'Course Level'"></small>
                                         <span class="badge badge-pill badge-light-success" v-if="item.is_partner && item.partner_institute" v-html="item.partner_institute.short_name" v-tooltip="item.partner_institute.name"></span>
                                     </td>
                                     <td class="px-1"> 

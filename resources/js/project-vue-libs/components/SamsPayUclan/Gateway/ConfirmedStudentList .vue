@@ -275,29 +275,16 @@
                                         </div>
                                         <div class="d-flex flex-column">
                                             <div class="text-dark">
-                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                width="14"
-                                                height="14"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="2"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                class="feather feather-check"
-                                            >
-                                                <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name"></span>
                                             </div>
                                             <small class="emp_post text-muted" >
                                                 <template v-if="item.student_dob">
-                                                    <span v-html="dDate(item.student_dob)"></span> ★
+                                                    <span v-html="dDate(item.student_dob)"></span>
                                                 </template>
-                                            <span v-html="item.funding_source"></span>
+                                                <!-- <span v-html="item.funding_source"></span> -->
                                             </small>
                                             <small class="text-truncate align-middle cursor-pointer">
-                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
+                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary font-size-10" v-tooltip="'Student ID'">
                                                     {{ item.uni_ref_no }}
                                                     <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
                                                 </span>                                       
@@ -312,9 +299,7 @@
                                     <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
                                         <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
                                     </span>
-                                    <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
-                                        <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
-                                    </small>
+                                    <small class="badge badge-pill badge-light-blue hand font-size-10" v-html="cn(item, 'course_level.name', '')" v-tooltip="'Course Level'"></small>
                                 </td>
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
