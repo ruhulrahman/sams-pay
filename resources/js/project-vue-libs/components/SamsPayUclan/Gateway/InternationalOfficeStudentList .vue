@@ -255,7 +255,8 @@
                     <table class="table"> 
                         <thead class="thead-light">
                             <tr>
-                                <th class="px-1">#</th>
+                                <th class="px-1"></th>
+                                <th class="px-50 text-center">#</th>
                                 <th class="text-center px-1" v-if="disabled != true">
                                     <b-form-checkbox
                                         v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.agent_tagged_status != null && item.student_enrollment_status != null)"
@@ -273,7 +274,7 @@
                                     <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
                                     <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
                                 </th>
-                                <th class="px-1" width="25%">
+                                <th class="px-1" width="40%">
                                     COURSE Details
                                     <!-- <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
                                     <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
@@ -303,11 +304,11 @@
                                 <!-- <tr :key="index" :class="showDomicile(item) ? 'bg-light-orange' : ''"> -->
                                 <!-- <tr :key="index" :class="checkNotInTerritory(item)"> -->
                                 <tr :key="index">
-                                    <td class="px-1">
-                                        <div class="d-flex align-items-center">
-                                            <span class="d-inline" v-html="index + pagination.slOffset"></span>
-                                            <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
-                                        </div>
+                                    <td class="px-1 text-center">
+                                        <i v-if="item.verified_at" class="fa fa-check-square-o text-success" v-tooltip="'Auto Verified'"></i>
+                                    </td>
+                                    <td class="px-50 text-center">
+                                        <span  v-html="index + pagination.slOffset"></span>
                                     </td>
                                     <td class="px-1" v-if="disabled != true">
                                         <div class="d-flex align-items-center">
@@ -362,7 +363,7 @@
                                             <span v-tooltip="item.subject" v-html="item.subject"></span>
                                         </span> -->
                                         <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
-                                            <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
+                                            <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 55)"></span>
                                         </span>
 
                                         <!-- <small class="emp_post text-muted d-block" v-html="cn(item, 'course_level.name', '-')"></small> -->

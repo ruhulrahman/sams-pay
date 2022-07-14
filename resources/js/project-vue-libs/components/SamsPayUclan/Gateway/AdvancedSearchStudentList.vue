@@ -112,7 +112,7 @@
                     <thead class="thead-light">
                         <tr>
                             <th class="px-1"></th>
-                            <th class="px-50">#</th>
+                            <th class="px-50 text-center">#</th>
                             <th class="text-center px-1" v-if="total_io_submitted != true">
                                 <b-form-checkbox
                                     v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.agent_tagged_status != null && item.student_enrollment_status != null)"

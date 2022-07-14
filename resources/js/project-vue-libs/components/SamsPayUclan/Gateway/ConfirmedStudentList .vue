@@ -228,16 +228,16 @@
                     <table class="user-list-table table"> 
                         <thead class="thead-light">
                             <tr>
-                                <th width="4%" class="px-1">#</th>
-                                
-                                <th class="px-1"  width="30%">
+                                <th class="px-1"></th>
+                                <th class="px-50 text-center">#</th>
+                                <th class="px-1"  width="20%">
                                     Student Details
                                     <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
                                     <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
                                     <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
                                 </th>
                                 
-                                <th class="px-1" width="30%">
+                                <th class="px-1" width="43%">
                                     COURSE Details
                                     <!-- <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
                                     <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
@@ -253,13 +253,11 @@
                         </thead>
                         <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
                             <tr v-for="(item, index) in agentStudentListData" :key="index">
-                                <!-- <td>
-                                    <i v-if="item.verified_at" class="fa fa-check ml-1 text-success" v-tooltip="'Auto Verified'"></i>
-                                </td> -->
-
-                                <td class="px-1">
-                                    <span class="d-inline" v-html="index + pagination.slOffset"></span>
-                                    <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
+                                <td class="px-1 text-center">
+                                    <i v-if="item.verified_at" class="fa fa-check-square-o text-success" v-tooltip="'Auto Verified'"></i>
+                                </td>
+                                <td class="px-50 text-center">
+                                    <span  v-html="index + pagination.slOffset"></span>
                                 </td>
                                 <td class="px-1">
                                     <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
@@ -297,7 +295,7 @@
                                         <span v-tooltip="item.subject" v-html="item.subject"></span>
                                     </span> -->
                                     <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
-                                        <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 30)"></span>
+                                        <span v-tooltip="item.programme_name" v-html="item.programme_name"></span>
                                     </span>
                                     <small class="badge badge-pill badge-light-blue hand font-size-10" v-html="cn(item, 'course_level.name', '')" v-tooltip="'Course Level'"></small>
                                 </td>
