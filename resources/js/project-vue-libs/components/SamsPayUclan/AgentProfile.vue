@@ -62,16 +62,16 @@
                         <!-- <h5 class="mb-1">Company Details <i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5> -->
                         <h5 class="mb-1"><i v-if="permission_check('agent_primary_market_edit')" @click="editData(agentCompany)" class="fa fa-pencil-square-o cursor-pointer pull-right"></i></h5>
                         
-                        <div class="d-flex align-items-center">
-                          <div class="profile-img">
+                        <div class="d-flex align-items-start">
+                          <div class="profile-img" style="width: 80px">
                             <img
                               :src="agentCompany.logo_url"
-                              class="rounded img-fluid"
-                              style="width: 80px; height: auto"
+                              class="rounded"
+                              style="width: 80px;"
                               alt="Agent Profile Image"
                             />
                           </div>
-                          <div class="p-50">
+                          <div class="pl-50">
                             <h4 class="text-dark" v-html="agentCompany.name"></h4>
                             <p class="text-dark mt-1" v-html="'Banner Code: ' + agentCompany.agent_code"></p>
                           </div>
@@ -172,10 +172,16 @@
                   <div class="col-12 order-lg-1">
                     <div class="card">
                       <div class="card-body">
-                        <h5 class="mb-1">Bank Details</h5>
-                        <div v-if="agentCompany.banks">
+                        <div class="d-flex justify-content-between mb-50">
+                            <h5 class="mb-1">Bank Details </h5>
+                            <div>
+                              <!-- <i @click="showBankDetailsListModal()" class="fa fa-th-list mr-50 font-size-11 btn btn-outline-primary btn-sm"></i> -->
+                              <i @click="toggle_agent_bank_modal_form()" class="fa fa-plus-square font-size-11 btn btn-outline-primary btn-sm"></i>
+                            </div>
+                        </div>
+                        <div v-if="bankModalList">
                           <div class="mb-2" :class=" bank.verified_at ? 'bank_block_verified' : 'bank_block'"
-                            v-for="(bank, index) in agentCompany.banks" :key="index">
+                            v-for="(bank, index) in bankModalList" :key="index">
                             <!-- <p class="card-text">Bank Name: {{ bank.bank_name }} <button @click="verify_agent_bank_data(bank, index)" v-if="!bank.verified_at" class="btn btn-success btn-sm">Verify</button><i v-if="bank.verified_at"  class="fa fa-check ml-1 text-success" v-tooltip="'Verified at ' + dDate(bank.verified_at)"></i></p> -->
                             <h6 class="mb-1 text-dark font-weight-bold">
                               <i class="fa fa-university"></i>
@@ -186,40 +192,26 @@
                               <small class="badge badge-light-success pull-right" v-if="bank.is_primary">Primary</small>
                               <small @click="make_agent_bank_primary(bank)" class="badge badge-light-info cursor-pointer pull-right" v-else>Make Primary</small>
                             </h6>
-                            <p
-                              class="card-text"
-                              v-html="'Account Name: ' + bank.beneficiary_name"
-                            ></p>
-                            <p
-                              class="card-text"
-                              v-html="'Account Number: ' + bank.account_number"
-                            ></p>
+                            <p class="card-text" v-html="'Account Name: ' + bank.beneficiary_name"></p>
+                            <p class="card-text" v-html="'Account Number: ' + bank.account_number"></p>
                             <p class="card-text">
-                              {{
-                                "Iban Number/Sort Code/Swift Code: " +
-                                bank.iban_number +
-                                " / " +
-                                bank.sort_code +
-                                " / " +
-                                bank.swift_code
-                              }}
+                              {{ "Iban Number/Sort Code/Swift Code: " + bank.iban_number + " / " + bank.sort_code + " / " + bank.swift_code }}
                             </p>
-                            <p
-                              class="card-text"
-                              v-html="'Address: ' + bank.address"
-                            ></p>
-                            <p
-                              class="card-text"
-                              v-html="'Country: ' + bank.country.name"
-                            ></p>
+                            <p class="card-text" v-html="'Address: ' + bank.address"></p>
+                            <p class="card-text" v-html="'Country: ' + bank.country.name"></p>
+                            <div class="d-flex justify-content-between">
+                              <span v-if="bank.active" class="badge badge-light-success" v-html="'Active'"></span>
+                              <span v-else class="badge badge-light-danger" v-html="'Inactive'"></span>
+                              <div>
+                                <i @click="editAgentBankData(bank)" class="fa fa-pencil-square-o font-size-16  text-info hand mr-1"></i>
+                                <i @click="deleteAgentBankData(bank, index)" class="fa fa-trash font-size-16 text-danger hand"></i>
+                              </div>
+                            </div>
                           </div>
                         </div>
                         <div v-else>
                           <span>
-                            <i
-                              class="fa fa-exclamation-triangle text-danger"
-                              aria-hidden="true"
-                            ></i>
+                            <i class="fa fa-exclamation-triangle text-danger"></i>
                             Bank data not found.
                           </span>
                         </div>
@@ -249,7 +241,7 @@
                           <div class="col-md-6">
                             <div class="m-1">
                               <p class="card-text">
-                                <b>Account Manager: </b>
+                                <b class="badge badge-primary font-size-13 mr-25"><i class="fa fa-user-circle"></i> Account Manager:</b>
                                 <span v-if="agentCompany.assigned_account_manager">
                                   <span v-html="agentCompany.assigned_account_manager.name"></span>
                                   <!-- <i class="fa fa-calendar cursor-pointer ml-2" v-tooltip="'Account Manager History'"></i> -->
@@ -260,7 +252,7 @@
                           <div class="col-md-6">
                             <div class="m-1">
                               <p class="card-text">
-                                <b>Regional Manager: </b>
+                                <b class="badge badge-primary font-size-13 mr-25"><i class="fa fa-user-circle"></i> Regional Manager:</b>
                                 <span v-if="agentCompany.supervisor">
                                   <span v-if="agentCompany.supervisor.user" v-html="agentCompany.supervisor.user.name"></span>
                                 </span>
@@ -281,18 +273,13 @@
                                 <table class="table table-hover">
                                   <thead>
                                     <tr>
-                                      <th>UK Domicile</th>
                                       <th>Territory Type</th>
                                       <th>Countries</th>
+                                      <th>UK Domicile</th>
                                     </tr>
                                   </thead>
                                   <tbody>
-                                    <tr>
-                                      <td>
-                                        <span v-if="agentCompany.domicile == 1" class="badge badge-light-success mt-1" v-html="'Yes'"></span>
-                                        <span v-else-if="agentCompany.domicile == 0" class="badge badge-light-danger mt-1" v-html="'No'"></span>
-                                        <span v-else>-</span>
-                                      </td>
+                                    <tr v-if="agentCompany.recruitment_market_type">
                                       <td>
                                           <span v-if="agentCompany.recruitment_market_type == 1" class="badge badge-light-info mt-1" v-html="'Country'"></span>
                                           <span v-else-if="agentCompany.recruitment_market_type == 2" class="badge badge-light-blue mt-1" v-html="'Region'"></span>
@@ -315,6 +302,25 @@
                                               </div>
                                           </div>
                                       </td>
+                                      <td>
+                                        <span v-if="agentCompany.domicile == 1" class="badge badge-light-success mt-1" v-html="'Yes'"></span>
+                                        <span v-else-if="agentCompany.domicile == 0" class="badge badge-light-danger mt-1" v-html="'No'"></span>
+                                        <span v-else>-</span>
+                                      </td>
+                                    </tr>
+                                    <tr v-else>
+                                      <th colspan="3" class="text-center">
+                                        <span>
+                                          <i
+                                            class="
+                                              fa fa-exclamation-triangle
+                                              text-danger
+                                            "
+                                            aria-hidden="true"
+                                          ></i>
+                                          Found no recruitment territory.
+                                        </span>
+                                      </th>
                                     </tr>
                                   </tbody>
                                 </table>
@@ -351,7 +357,7 @@
                                   <tbody v-if="agentCompany.territory">
                                     <tr>
                                       <td>
-                                        <span class=" badge badge-light-secondary mt-1" v-html="agentCompany.territory.name"></span>
+                                        <span class=" badge badge-light-info mt-1" v-html="agentCompany.territory.name"></span>
                                       </td>
                                       <!-- <td>
                                                                             <span v-for="regions_country in agentCompany.territory.regions_countries" :key="regions_country.id" class="badge badge-light-info mr-1 mt-1" v-html="regions_country.region.title"></span>
@@ -643,7 +649,7 @@
                           </div>
                           <div class="col-12">
                               <div class="form-group">
-                                  <label for="edit_contact_number"><b>Phone</b> <span class="text-danger">*</span></label>
+                                  <label for="edit_contact_number"><b>Phone</b> <span class="text-danger"></span></label>
                                   <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                               </div>
                           </div>
@@ -789,6 +795,173 @@
           </div>
       </div>
 
+      <b-modal ref="bank_details_list_modal" size="xl" class="text-center">
+          <template #modal-title>
+              <span class="text-uclan">Agent Bank List</span>
+          </template>
+          
+          <div class="card-body p-0">
+                <div class="table-responsive user-role-table">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th><span class="ml-1">#</span></th>
+                                <th>bank name</th>
+                                <th width="20%"><span>beneficiary name</span><br/><span>account number</span></th>
+                                <th width="15%">iban number <br/> swift code <br/> sort code</th>
+                                <th>address</th>
+                                <th>Primary</th>
+                                <th>Active</th>
+                                <th class="text-center" width="205">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="bankModalList && bankModalList.length > 0">
+                            <tr v-for="(item, index) in bankModalList" :key="index">
+                                <td><span class="ml-1" v-html="index + 1"></span></td>
+                                <td>
+                                    <span class="text-dark" v-html="item.bank_name"></span>
+                                </td>
+                                <td>
+                                    <span class="font-weight-bold text-dark" v-html="item.beneficiary_name"></span><br/>
+                                    <span class="text-truncate" v-html="item.account_number"></span>
+                                </td>
+                                <td>
+                                    <span v-html="item.iban_number" v-tooltip="'Iban Number'"></span><br/>
+                                    <span v-html="item.swift_code" v-tooltip="'Swift Code'"></span><br/>
+                                    <span v-html="item.sort_code" v-tooltip="'Sort Code'"></span>
+                                </td>
+                                <td>
+                                    <span v-html="item.address"></span><br/>
+                                    <span v-if="item.country" v-html="item.country.name"></span>
+                                </td>
+                                <td>
+                                    <!-- <span v-if="item.active == 1" class="badge badge-pill badge-light-success">Active</span>
+                                    <span v-else class="badge badge-pill badge-light-danger">Deactive</span> -->
+                                    <b-form-checkbox
+                                        v-model="item.is_primary"
+                                        v-on:change="updateAgentBankIsPrimaryStatus(item)"
+                                        :id="'is_primary'+item.id"
+                                        class="custom-control-success"
+                                        name="check-is_primary"
+                                        switch
+                                    />
+                                </td>
+                                <td>
+                                    <b-form-checkbox
+                                        v-model="item.active"
+                                        v-on:change="updateAgentBankActiveStatus(item)"
+                                        :id="'active'+item.id"
+                                        class="custom-control-success"
+                                        name="check-active"
+                                        switch
+                                    />
+                                </td>
+                                <td class="text-center">
+
+                                    <button @click="editAgentBankData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                        <!-- <edit-icon size="1.5x" class="custom-class"></edit-icon> -->
+                                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                    </button>                                                
+
+                                    <button @click="deleteAgentBankData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                        <!-- <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon> -->
+                                        <i class="fa fa-trash" aria-hidden="true"></i>
+                                    </button>
+
+                                    <!-- <i v-tooltip="'Edit'" @click="editData(item)" class="fa fa-pencil"></i>
+                                    <i v-tooltip="'Delete'" @click="deleteAgentBankData(item, index)" class="fa fa-trash-o text-danger ml-1"></i> -->
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="7" class="text-center">
+                                    <span v-if="bankModalList === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no data.
+                                    </span>
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+          <template #modal-footer>
+              <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.bank_details_list_modal.hide()">Close</button>
+          </template>
+      </b-modal>
+
+
+      <!-- Agent Bank Account Info Edit -->
+      <div class="row">
+          <div class="col-md-6"></div>
+          <div class="col-md-6">
+              <sidebar-form 
+                  :show_sidebar="flag.show_agent_bank_modal_form"
+                  v-on:toggle-sidebar="toggle_agent_bank_modal_form()"
+                  title="Edit Student"
+                  >
+                  <div class="mb-1">
+                    <h5 v-if="!form.bankAccountInfo.id">Add Bank Account</h5>
+                    <h5 v-if="form.bankAccountInfo.id">Edit Bank Account</h5>
+                  </div>
+                  <div class="flex-grow-1 wait_me_edit_form">
+                      <div class="row bg-white box-shadow p-1 mb-3">
+                        <div class="col-12 form-group">
+                            <label for="bank_name"><b>Bank Name</b> <span class="text-danger">*</span></label>
+                            <input type="text" v-model="form.bankAccountInfo.bank_name" class="form-control" id="bank_name" placeholder="Enter bank name">
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="beneficiary_name"><b>Beneficiary Name</b> <span class="text-danger">*</span></label>
+                            <input type="text" v-model="form.bankAccountInfo.beneficiary_name" class="form-control" id="beneficiary_name" placeholder="Enter beneficiary name">
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="account_number"><b>Account Number</b> <span class="text-danger">*</span></label>
+                            <input type="text" v-model="form.bankAccountInfo.account_number" class="form-control" id="account_number" placeholder="Enter account number">
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="iban_number"><b>IBAN Number</b> <span class="text-danger">*</span></label>
+                            <input type="text" v-model="form.bankAccountInfo.iban_number" class="form-control" id="iban_number" placeholder="Enter iban number">
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="swift_code"><b>Swift Code</b> <span class="text-danger"></span></label>
+                            <input type="text" v-model="form.bankAccountInfo.swift_code" class="form-control" id="swift_code" placeholder="Enter swift code">
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="sort_code"><b>Sort Code</b> <span class="text-danger"></span></label>
+                            <input type="text" v-model="form.bankAccountInfo.sort_code" class="form-control" id="sort_code" placeholder="Enter sort code">
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="address"><b>Address</b> <span class="text-danger"></span></label>
+                            <input type="text" v-model="form.bankAccountInfo.address" class="form-control" id="address" placeholder="Enter address">
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="country_id"><b>Country</b> <span class="text-danger">*</span></label>
+                            <treeselect v-model="form.bankAccountInfo.country_id" :options="countryList" placeholder="Select country" id="country_id" autocomplete="off"/>
+                        </div>
+                        <div class="col-12 form-group">
+                            <label for="active"><b>Active</b> <span class="text-danger">*</span></label>
+                            <b-form-checkbox
+                                v-model="form.bankAccountInfo.active"
+                                id="active"
+                                class="custom-control-success"
+                                name="check-active"
+                                switch
+                            />
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success pull-right" v-if="!form.bankAccountInfo.id" @click.prevent="insertAgentAccountData()">Save</button>
+                            <button type="submit" class="btn btn-success pull-right" v-if="form.bankAccountInfo.id" @click.prevent="updateAgentAccountData()">Update</button>
+                            <button type="button" @click="formClose()" class="btn btn-outline-secondary"><x-icon size="1.5x" class="custom-class"></x-icon> Close</button>
+                        </div>
+                      </div>
+                  </div>
+              </sidebar-form>
+          </div>
+      </div>
+
       <b-modal ref="primary_market_list_modal" :size="primaryMarketsModalTableSize" class="text-center">
           <template #modal-title>
               <span class="text-uclan">Primary Market Countries</span>
@@ -818,7 +991,7 @@
             </table>
 
           <template #modal-footer>
-              <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.recruitment_territory_list_modal.hide()">Close</button>
+              <button type="button" class="btn btn-danger waves-effect waves-float waves-light" v-on:click="$refs.primary_market_list_modal.hide()">Close</button>
           </template>
       </b-modal>
 
@@ -866,12 +1039,20 @@ import SidebarForm from "../SidebarFormLighterBlue";
 import Treeselect from "@riophae/vue-treeselect";
 import AgentRemarks from "./Partials/AgentRemarks.vue";
 import ActivityLog from './Partials/ActivityLog.vue';
-import { BFormGroup, BFormRadioGroup, BFormCheckbox, BModal} from 'bootstrap-vue';
+import { BFormGroup, BFormRadioGroup, BFormCheckbox, BModal } from 'bootstrap-vue';
 import flatPickr from 'vue-flatpickr-component';
 import moment from 'moment';
 
 export default {
   name: "AgentProfile",
+  // metaInfo: {
+  //   titleTemplate: 'UCLan | Agent Profile'
+  // },
+  metaInfo () {
+    return {
+      titleTemplate: 'UCLan | ' + this.cn(this.agentCompany, 'name', 'Agent Profile')
+    }
+  },
   components: {
     MainLayout,
     VueApexCharts,
@@ -899,12 +1080,28 @@ export default {
         show_modal_form: false,
         show_agreement_modal_form: false,
         show_modal_activity_log: false,
+        show_agent_bank_modal_form: false,
       },
       configs: {
           flatpickr: {
               dateFormat: 'd M Y',
               // maxDate: new Date()
           }        
+      },
+      form: {
+          bankAccountInfo: {
+              id: '',
+              bank_name: null,
+              beneficiary_name: null,
+              account_number: '',
+              iban_number: '',
+              swift_code: '',
+              sort_code: '',
+              country_id: null,
+              address: '',
+              is_primary: '',
+              active: true,
+          }
       },
       editItem: {},
       lineChartSimple: {
@@ -1009,6 +1206,7 @@ export default {
       primaryMarketsModalList: [],
       primaryMarketsModalTableSize: 'md',
       primaryMarketsModalTableThColSpan: '',
+      bankModalList: null,
     };
   },
   methods: {
@@ -1044,8 +1242,15 @@ export default {
         }
         this.$refs.recruitment_territory_list_modal.show()
     },
+    showBankDetailsListModal: function () {      
+      this.$refs.bank_details_list_modal.show()
+    },
     toggle_modal_form: function () {
       this.flag.show_modal_form = !this.flag.show_modal_form;
+    },
+    toggle_agent_bank_modal_form: function () {
+      this.form.bankAccountInfo = {}
+      this.flag.show_agent_bank_modal_form = !this.flag.show_agent_bank_modal_form;
     },
     editData: function (item) {
       this.editItem = JSON.parse(JSON.stringify(item));
@@ -1091,7 +1296,6 @@ export default {
         }
     },
     open_agent_activity_log: async function (item) {
-      console.log('item', item)
         var ref=this;
         var jq=ref.jq();
         this.agentActivitylog = []
@@ -1127,6 +1331,10 @@ export default {
         const params = { id: agent_id };
         var res = await jq.get(ref.url("api/v1/university/ajax/get_agent_company_details_by_id"),params);
         this.agentCompany = res.data.agent_company;
+        this.metaInfo = {
+          title: 'OK',
+          titleTemplate: res.data.agent_company.name
+        }
         this.agentCompany.domicile = this.agentCompany.domicile == 1 ? true : false
         if (this.agentCompany.recruitment_markets.length) {
           this.agentCompany.recruitment_markets.sort(function(a, b) {
@@ -1160,6 +1368,18 @@ export default {
                 return 0;
             });
           }
+        }
+
+        if (this.agentCompany.banks && this.agentCompany.banks.length) {
+          this.bankModalList = this.agentCompany.banks.map(item => {
+              const objData = { 
+                  active : item.active == 1 ? true : false,
+                  is_primary : item.is_primary == 1 ? true : false,
+              }
+              return Object.assign({}, item, objData)
+          })
+        } else {
+          this.bankModalList = []
         }
       } catch (err) {
         ref.alert(ref.err_msg(err), "error");
@@ -1248,7 +1468,7 @@ export default {
           item
         );
         ref.alert(res.msg);
-        console.log("res.data.bank_item_data", res.data.bank_item_data);
+        // console.log("res.data.bank_item_data", res.data.bank_item_data);
         this.getAgentItemDataById(this.agent_id);
         // this.agentCompany.banks.map(bankItem => {
         //     if (bankItem.id == item.id) {
@@ -1348,13 +1568,12 @@ export default {
         agent_id: agent_id,
       };
 
-      console.log();
 
       try {
         var res = await jq.get(url, qstr);
         ref.comm_structure = res.data.comm_structure;
       } catch (err) {
-        console.log(err);
+        // console.log(err);
       }
     },
     getUsersList: async function () {
@@ -1363,7 +1582,186 @@ export default {
         var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_users_list'));
         this.usersList = res.data.usersList
     },
+    
+    insertAgentAccountData: async function () {
 
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            ref.wait_me('.wait_me_insert_form');
+            const params = Object.assign({agent_company_id: this.agent_id }, ref.form.bankAccountInfo)
+            var res = await jq.post(ref.url('api/v1/uclan/ajax/add_agent_bank_account_information'), params);
+            this.getAgentItemDataById(this.agent_id);
+            this.toggle_agent_bank_modal_form()
+            // this.$refs.bank_details_list_modal.show()
+            ref.alert(res.msg);
+            // this.update_reset()
+
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.wait_me_insert_form', 'hide');
+        }
+    },
+    updateAgentAccountData: async function () {
+
+        var ref=this;
+        var jq=ref.jq();
+        try{
+            ref.wait_me('.wait_me_edit_form');
+            var res = await jq.post(ref.url('api/v1/uclan/ajax/update_agent_bank_account_information'), ref.form.bankAccountInfo);
+            this.getAgentItemDataById(this.agent_id);
+            this.toggle_agent_bank_modal_form()
+            // this.$refs.bank_details_list_modal.show()
+            ref.alert(res.msg);
+            // this.update_reset()
+
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.wait_me_edit_form', 'hide');
+        }
+    },
+    updateAgentBankIsPrimaryStatus: async function (item) {
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: 'btn btn-success',
+                cancelButton: 'btn btn-danger ml-2'
+            },
+            buttonsStyling: false
+        })
+
+        swalWithBootstrapButtons.fire({
+            title: 'Make Primary Account',
+            html: "Do you want to make " + item.bank_name + '-' + item.account_number + " this account as your primary bank account for receiving commissions?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No',
+            // reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.updateAgentBankIsPrimaryStatusConfirmed(item)
+            } else {
+                if (item.is_primary) {
+                    item.is_primary = false
+                } else {
+                    item.is_primary = true
+                }
+            }
+        })
+    },
+    updateAgentBankIsPrimaryStatusConfirmed: async function (item) {
+
+        var ref=this;
+        var jq=ref.jq();
+        try{
+            ref.wait_me('.wait_me_edit_form');
+            var res = await jq.post(ref.url('api/v1/uclan/ajax/update_agent_bank_account_information_is_primary'), item);
+            ref.alert(res.msg);
+            this.getAgentItemDataById(this.agent_id);
+
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.wait_me_edit_form', 'hide');
+        }
+    },
+    updateAgentBankActiveStatus: async function (item) {
+        
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: 'btn btn-success',
+                cancelButton: 'btn btn-danger ml-2'
+            },
+            buttonsStyling: false
+        })
+
+        swalWithBootstrapButtons.fire({
+            title: 'Active Status Change',
+            html: "Do you want to change active status of this bank account?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No',
+            // reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.updateAgentBankActiveStatusConfirmed(item)
+            } else {
+                if (item.active) {
+                    item.active = false
+                } else {
+                    item.active = true
+                }
+            }
+        })
+    },
+    updateAgentBankActiveStatusConfirmed: async function (item) {
+        console.log('item', item)
+
+        var ref=this;
+        var jq=ref.jq();
+        try{
+            ref.wait_me('.wait_me_edit_form');
+            var res = await jq.post(ref.url('api/v1/uclan/ajax/agent_bank_account_active_inactive'), item);
+            ref.alert(res.msg);
+            this.getAgentItemDataById(this.agent_id);
+            // this.getListData()
+
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.wait_me_edit_form', 'hide');
+        }
+    },
+    deleteAgentBankData: async function (item, index) {
+
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: 'btn btn-success',
+                cancelButton: 'btn btn-danger ml-2'
+            },
+            buttonsStyling: false
+        })
+
+        swalWithBootstrapButtons.fire({
+            title: 'Delete!',
+            html: "Are you sure to delete?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No',
+            // reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.deleteAgentBankConfirm(item, index)
+            }
+        })
+    },
+    deleteAgentBankConfirm: async function (item) {
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            var res = await jq.post(ref.url('api/v1/uclan/ajax/delete_agent_bank_account_information'), item);
+            ref.alert(res.msg)
+            this.getAgentItemDataById(this.agent_id);
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+    },
+    editAgentBankData: function (item) {
+        // this.toggle_right_sidebar_form()
+        this.$refs.bank_details_list_modal.hide()
+        this.toggle_agent_bank_modal_form()
+        this.saveData = false
+
+        this.form.bankAccountInfo = JSON.parse(JSON.stringify(item))
+    },
   },
   computed: {
     store_auth_user: function () {
@@ -1509,10 +1907,10 @@ export default {
 }
 
 @media (max-width: 575.98px) {
-  #user-profile .profile-header .profile-img-container .profile-img {
+  /* #user-profile .profile-header .profile-img-container .profile-img {
     height: 100px;
     width: 100px;
-  }
+  } */
   #user-profile .profile-header .profile-img-container .profile-title h2 {
     font-size: 1.5rem;
   }
@@ -1536,6 +1934,7 @@ export default {
   border: 2px solid #28c76f;
   padding: 15px;
   border-radius: 10px;
-  background: #f6fff8;
+  /* background: #f6fff8; */
+  background: #fffffa;;
 }
 </style>

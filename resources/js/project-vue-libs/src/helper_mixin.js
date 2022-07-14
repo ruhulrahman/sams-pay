@@ -68,6 +68,15 @@ export default {
 				{ id: 4, label: '2024' },
 				{ id: 5, label: '2025' },
 			],
+			verificationStatusList: [
+				{ id: 'verified', label: 'Verified' },
+				{ id: 'unverified', label: 'Unverified' },
+			],
+			issueStatusList: [
+				{ value: 'all', text: 'All' },
+				{ value: 'with_issue', text: 'With Issue' },
+				{ value: 'no_issue', text: 'No Issue' },
+			],
 			fundingSourceList: [
 				{ id: 'Sponsored', label: 'Sponsored' },
 				{ id: 'Self Funded', label: 'Self Funded' },
@@ -135,7 +144,7 @@ export default {
 				theme:'sunset',
 				text: msg,
 				type: type,
-				timeout:2000,
+				timeout:3000,
 				callbacks:{
 					afterClose: callback
 				}
@@ -297,7 +306,13 @@ export default {
             }
         },
 		dDate: function (value, format='D MMM  YYYY') {
-			return moment.utc(value).format(format)
+			return moment.utc(value).local().format(format)
+		},
+		dDateTime: function (value, format='D MMM  YYYY LT') {
+			return moment.utc(value).local().format(format)
+		},
+		dTime: function (value, format='LT') {
+			return moment.utc(value).local().format(format)
 		},
 		dMonth: function (value, format='MMM  YYYY') {
 			return moment(value).format(format)
@@ -307,7 +322,7 @@ export default {
 		},
 		dNow: function (value) {
 			// return moment(value).fromNow()
-			return moment.utc(value).fromNow()
+			return moment.utc(value).local().fromNow()
 		},
 		integer: function (value = 0) {
 			const integerValue = value | 0
@@ -408,15 +423,9 @@ export default {
 					if (permit_code == 'permitted') {
 						return true
 					} else {
-						const authUser = this.$store.state.site.auth_user;
-						if (authUser.user_permissions.length) {
-							const userPermission = authUser.user_permissions.find(item => {
-								if (item.permission) {
-									return item.permission.permit_code == permit_code
-								} else {
-									return false
-								}
-							})
+						const permissions = this.$store.state.site.permissions
+						if (permissions && permissions.length) {
+							const userPermission = permissions.find(permission => permission == permit_code)
 							return userPermission == undefined ? false : true
 						} else {
 							return false

@@ -2,11 +2,19 @@
 
 namespace App\Models;
 
+use App\models\AsDuplicateEntry;
 use Illuminate\Database\Eloquent\Model;
 
 class AgentStudent extends Model{
 
     protected $guarded=['id'];
+    protected $casts = [
+        'tuition_fee' => 'float',
+        'scholarship' => 'float',
+        'commissionable_tuition_fee' => 'float',
+        'commission' => 'float',
+        'commission_percentage' => 'float',
+    ];
 
     public function country()
     {
@@ -42,10 +50,17 @@ class AgentStudent extends Model{
     {
         return $this->belongsTo(Status::class, 'uni_approval_status_id');
     }
+    
     public function related_tagged_status()
     {
         return $this->belongsTo(Status::class, 'agent_tagged_status');
     }
+
+    public function related_agent_tagged_status()
+    {
+        return $this->belongsTo(Status::class, 'agent_tagged_status');
+    }
+
     public function related_student_enrollment_status()
     {
         return $this->belongsTo(Status::class, 'student_enrollment_status');
@@ -109,6 +124,22 @@ class AgentStudent extends Model{
     public function list_info()
     {
        return $this->hasOne(AgentStudentList::class, 'id', 'list_id');
+    }
+
+    public function requirements(){
+        return $this->hasMany(StudentRequirement::class, 'student_id');
+    }
+
+    public function list_requests(){
+        return $this->hasMany(StudentListRequest::class, 'student_id');
+    }
+
+    public function as_duplicate_entry_resolved(){
+        return $this->hasMany(AsDuplicateEntry::class, 'resolved_as_id');
+    }
+
+    public function programme(){
+        return $this->belongsTo(UniCourse::class, 'programme_id');
     }
     
 }

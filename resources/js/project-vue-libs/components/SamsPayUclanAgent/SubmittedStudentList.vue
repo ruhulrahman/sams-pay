@@ -1,27 +1,14 @@
 <template>
 
     <div>
-
-        <div class="card agency-list-card">
-            <div class="card-body p-0">
-                <div class="row p-2">
-                    <div class="col-md-6">
-                        <h3>Submitted Student List</h3>
-                        <span class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span>
-                    </div>
-                    <div class="col-md-6 text-right">
-
-                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
-                            <b-dropdown-item download :href="info.download_url">
-                                Excel
-                            </b-dropdown-item>
-                        </b-dropdown>
-
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <h5>Search Filter</h5>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
@@ -40,8 +27,7 @@
                         placeholder="Select start date"/>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1">
                     <div class="col-md-3">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
                     </div>
@@ -51,13 +37,48 @@
                     <div class="col-md-3">
                         <div class="form-row">
                             <div class="col">
-                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>                            
                             <div class="col">
                                 <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
-                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card agency-list-card">
+            <div class="card-body p-0">
+                <div class="row p-2">
+                    <div class="col-md-6">
+                        <h3>Submitted Student List</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="p-1 border-radius-10 box-shadow-inset">
+                                    <div class="d-flex">
+                                        <div>
+                                            <span v-tooltip="'Submission List ID'" class="badge badge-pill badge-light-success" v-html="list_info.list_code"></span><br/>
+                                            <span v-tooltip="'Submission Date'" v-html="dDate(list_info.submitted_at)"></span>
+                                        </div>
+                                        <div>
+                                            <span v-tooltip="'PO Number'" class="badge badge-pill badge-light-blue ml-50" v-html="list_info.po_number"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-right">
+
+                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
+                            <b-dropdown-item download :href="info.download_url">
+                                Excel
+                            </b-dropdown-item>
+                        </b-dropdown>
+
+                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
                     </div>
                 </div>
 
@@ -134,13 +155,14 @@
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
-                                <th class="px-1" width="2%">#</th>
-                                <th class="px-1" width="20%">Student Details</th>
-                                <th class="px-1" width="15%">COURSE Details</th>
-                                <th width="10%" class="text-right px-1">Tuition Fees</th>  
-                                <!-- <th width="5%" class="text-right px-1">Commission</th> -->
-                                <th width="10%" class="text-center px-1">Start Date</th>
-                                <th width="10%" class="text-center px-1">Actions</th>
+                                <th class="px-1">#</th>
+                                <th>Student ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th class="text-right">DOB</th>
+                                <th class="text-center">Nationality</th>
+                                <th class="text-center px-1">Start Date</th>
+                                <th class="text-center">Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
@@ -151,44 +173,21 @@
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
                                 </td>
                                 <td class="px-1">
-                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
-                                        <div class="avatar-wrapper">
+                                    <strong v-tooltip="'Student ID'" v-html="item.uni_ref_no"></strong>
+                                </td>
+                                 <td v-html="item.first_name"></td>
+                                <td v-html="item.last_name"></td>
+                                <td class="text-right"><span v-if="item.dob" v-html="dDate(item.dob)"></span></td>
+                                <td class="px-1">
+                                    <div class="d-flex justify-content-center align-items-center cursor-pointer">
+                                        <div v-if="item.country" @click="editData(item)" class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
-                                        <div class="d-flex flex-column">
-                                            <div class="text-dark">
-                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name + ' ' + item.last_name">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="14"
-                                                    height="14"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-check"
-                                                >
-                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                                            </div>
-                                            <small class="emp_post text-muted" >
-                                                <span v-html="dDate(item.dob)"></span> ★
-                                            <span v-html="item.funding_source"></span>
-                                            </small>
-                                            <small class="text-truncate align-middle cursor-pointer">
-                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
-                                                    <strong v-tooltip="'Uni Ref No'" v-html="item.uni_ref_no"></strong>
-                                                    <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11 && ss_counter.cl_status" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
-                                                    <!-- <i v-if="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i> -->
-                                                </span>
-                                            </small>
-                                        </div>
                                     </div>
                                 </td>
-                                <td class="px-1">
+                                <!-- <td class="px-1">
                                     <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                         <span v-tooltip="item.subject" v-html="item.subject"></span>
                                     </span>
@@ -198,19 +197,27 @@
                                 </td>
                                 <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
-                                </td>
+                                </td> -->
                                 <!-- <td class="px-1">
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                                 </td> -->
                                 <td class="text-center px-1">
-                                    <span v-html="dMonth(item.start_date)"></span>
+                                    <span v-html="dMonth(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center py-1">
-                                    <button type="button" class="btn btn-outline-primary btn-sm mr-25"          v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
+                                    <!-- <button type="button" class="btn btn-outline-primary btn-sm mr-25" v-on:click="open_stu_requirements(item)"  v-tooltip="'Requirements'"
                                     >
                                         <i aria-hidden="true" class="fa fa-list-ul"></i>
-                                    </button>
+                                    </button> -->
+                                    <div v-if="item.as_requirements_count" class="position-relative d-inline-block  mr-1">
+                                        <i class="fa fa-list-ul hand" v-tooltip="'Requirements'" aria-hidden="true"  v-on:click="open_stu_requirements(item)"></i>
+                                        <span v-if="item.as_requirements_count" class="badge badge-pill badge-light-warning badge-up text-success" v-html="item.as_requirements_count"></span>
+                                    </div>
+                                    <div @click="open_list_requests(item)" class="position-relative d-inline-block">
+                                        <i class="fa fa-comment-o" v-tooltip="'Communicate with university'"></i>
+                                        <span v-if="item.as_requests_count" class="badge badge-pill badge-light-success badge-up text-success" v-html="item.as_requests_count"></span>
+                                    </div>
                                 </td>
                             </tr>
                             </template>
@@ -244,6 +251,8 @@
 
         <student-requirements ref="stu_reqs"/>
         <student-remarks :list_id="search.list_id"/>
+        <!-- <student-list-request ref="student_list_request"/> -->
+        <only-student-list-request ref="student_list_request"/>
 
     </div>
 </template>
@@ -264,6 +273,8 @@ import moment from 'moment';
 
 import StudentRequirements from './Partials/StudentRequirements.vue';
 import StudentRemarks from './Partials/StudentRemarks.vue';
+// import StudentListRequest from './Partials/StudentListRequest';
+import OnlyStudentListRequest from './Partials/OnlyStudentListRequest';
 
 export default{
     name: 'SubmittedStudentList',
@@ -275,7 +286,9 @@ export default{
         SidebarForm,
         flatPickr,
         StudentRequirements,
-        StudentRemarks
+        StudentRemarks,
+        // StudentListRequest,
+        OnlyStudentListRequest,
         // MoreVerticalIcon
         // EditIcon,
         // MinusSquareIcon
@@ -471,6 +484,7 @@ export default{
             this.search.start_date = ''
             this.search.submission_status_id = null
             this.search.intake_id = null
+            this.searchData()
         },
         check_all_invitaion: function(check_all=false){
 
@@ -803,6 +817,19 @@ export default{
         },
         open_stu_requirements: function(agent_student){
             this.$refs.stu_reqs.open_stu_reqs(agent_student);
+        },
+        open_list_requests: function(agent_student){
+            this.$refs.student_list_request.open_list_req_with_student(agent_student);
+        },
+        processQueryString: function () {
+            const query = this.$route.query
+            if (query && query.action == 'requirement') {
+                this.$refs.stu_reqs.open_stu_reqs(query);
+            }
+            if (query && query.action == 'communication_request') {
+                console.log('query', query)
+                this.$refs.student_list_request.open_list_req_with_student(query);
+            }
         }
     },
     computed: {
@@ -848,6 +875,7 @@ export default{
         this.getCourseLevelList()
         this.getStatusList()
         feather.replace();
+        this.processQueryString()
     }
 }
 </script>

@@ -19,6 +19,7 @@ class SendMailViaDbConfig{
     $uni,
     $email_config,
     $driver_type,
+    $env, $test_email,
     $to, $subject, $body;
 
   public function __construct(University $uni, String $subject){
@@ -32,6 +33,8 @@ class SendMailViaDbConfig{
     }
 
     $this->driver_type=$this->email_config->driver_type;
+    $this->env=empty($this->email_config->env)?'live':$this->email_config->env;
+    $this->test_email=$this->email_config->test_email;
 
     $this->subject=$subject;
 
@@ -86,12 +89,47 @@ class SendMailViaDbConfig{
 
     if($this->driver_type=='postmark'){
 
-      $postmark_client=new PostmarkClient(
-        $this->email_config->api_key
-      );
+      $this->sendPostmarkEmail();
+
+    }elseif($this->driver_type=='mailgun'){
+
+      $this->sendMailgunEmail();
+
+    }else{
+      throw new Exception("Found no email configuration for this university."); 
+    }
+
+  }
+
+  protected function sendPostmarkEmail(){
+
+    $postmark_client=new PostmarkClient(
+      $this->email_config->api_key
+    );
+
+    /* Code to send test email to test email address */
+    if($this->env=='dev' && $this->test_email){
+
+      try{
+    
+        $postmark_client->sendEmail(
+          $this->email_config->mail_from_email, 
+          $this->test_email, 
+          $this->subject,
+          $this->body
+        );
+    
+      }catch(PostmarkException $ex){
+        info($ex->message);
+      }
+
+    }
+    /* End of Code to send test email to test email address */
+
+    if($this->env=='live'){
 
       if(is_string($this->to)){
-      
+    
         try{
       
           $sendResult=$postmark_client->sendEmail(
@@ -112,26 +150,49 @@ class SendMailViaDbConfig{
             'status'=>false, 
             'message'=>$ex->message, 
           ];
+  
         }
-
+  
       }elseif(is_array($this->to)){
-
+  
         $collect_mail_array=collect($this->to);
-
+  
         foreach($collect_mail_array->chunk(500) as $chunk){
           $postmark_client->sendEmailBatch($chunk->toArray());
         }
-
+  
       }else throw new Exception("Invalid recipient value.");
 
-    }elseif($this->driver_type=='mailgun'){
+    }
 
-      $mailgun_client=Mailgun::create(
-        $this->email_config->api_key,
-        'https://api.eu.mailgun.net'
+  }
+
+  protected function sendMailgunEmail(){
+
+    $zone=$this->email_config->mailgun_server_zone;
+    if(empty($zone)) $zone='https://api.eu.mailgun.net';
+
+    $mailgun_client=Mailgun::create($this->email_config->api_key, $zone);
+
+    $mail_from=$this->email_config->mail_from_name.' '.$this->email_config->mail_from_email;
+
+    /* Code to send test email to test email address */
+    if($this->env=='dev' && $this->test_email){
+
+      $mailgun_client->messages()->send(
+        $this->email_config->sender_domain,
+        [
+          'from'=>$mail_from,
+          'to'=>$this->test_email,
+          'subject'=>$this->subject,
+          'html'=>$this->body
+        ]
       );
 
-      $mail_from=$this->email_config->mail_from_name.' '.$this->email_config->mail_from_email;
+    }
+    /* End of Code to send test email to test email address */
+
+    if($this->env=='live'){
 
       if(is_string($this->to)){        
 
@@ -144,17 +205,17 @@ class SendMailViaDbConfig{
             'html'=>$this->body
           ]
         );
-
+  
         return $result;
-
+  
       }elseif(is_array($this->to)){
-
+  
         $collect_mail_array=collect($this->to);
-
+  
         foreach($collect_mail_array->chunk(500) as $chunk){
-
+  
           //$postmark_client->sendEmailBatch($chunk->toArray());
-
+  
           $mailgun_client->messages()->send(
             $this->email_config->sender_domain,
             [
@@ -165,13 +226,11 @@ class SendMailViaDbConfig{
               'recipient-variables'=> $chunk->pluck('recipient_variables')->toJson()
             ]
           );
-
+  
         }
-
+  
       }else throw new Exception("Invalid recipient value.");
 
-    }else{
-      throw new Exception("Found no email configuration for this university."); 
     }
 
   }

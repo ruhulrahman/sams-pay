@@ -77,12 +77,56 @@
                       Students Not Matched
                       <span class="badge badge-pill badge-info" v-html="integer(info.bulk_v_student_not_matched)"></span>
                     </h5>
+
+                  </th>
+                  <th>
+                    <button type="button" @click="toggle_filter()" class="btn btn-secondary btn-sm waves-effect waves-float waves-light btn-block">
+                      <i class="fa fa-filter" aria-hidden="true"></i>
+                    </button>
                   </th>
                 </tr>
+
+                <!-- Search form -->
+                <tr id="filter-form" v-if="flag.show_filter">
+                  <th colspan="9">
+                    <div class="form-row">
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.agent_name_or_code" class="form-control" placeholder="Agent name or code" autocomplete="off">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.uni_ref_no" class="form-control" placeholder="Student ID" autocomplete="off">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.student_name" class="form-control" placeholder="Student name" autocomplete="off">
+                        </div>
+                        <div class="col-md-2">
+                            <treeselect v-model="search.course_level" :options="list.course_levels" placeholder="Select Course Level" autocomplete="off"/>
+                        </div>
+
+                        <div class="col-md-2">
+                            <treeselect v-model="search.verification_status" :options="list.verification_statuses" placeholder="Verification Status" autocomplete="off"/>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="form-row">
+                                <div class="col-md-6">
+                                    <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-outline-danger btn-block" @click="clearSearchData()">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                  </th>
+                </tr>
+                <!-- End of Search form -->
+
                 <tr>
-                  <th width="75px">#</th>
+                  <th class="px-1" width="40px">#</th>
                   <th>Banner Code</th>
-                  <th>Uni Ref.</th>
+                  <th>Student ID</th>
                   <th>Student</th>
                   <th>Intake</th>
                   <!-- <th>University</th> -->
@@ -90,12 +134,13 @@
                   <th>Added By</th> -->
                   <th>Course Level</th>
                   <th>Course Name</th>
+                  <th>Partner</th>
                   <th>Verification status</th>
                 </tr>
               </thead>
               <tbody v-if="listData && listData.length > 0">
                 <tr v-for="(item, index) in listData" :key="index">
-                  <td v-html="index + pagination.slOffset"></td>
+                  <td class="px-1" v-html="index + pagination.slOffset"></td>
                   <td>
                     <span v-html="item.agent_ref_no"></span>
                     <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
@@ -124,6 +169,10 @@
                     
                   </td>
                   <td class="course_name" v-html="item.subject"></td>
+                  <td class="text-center">
+                    <span class="badge badge-pill badge-light-success" v-if="item.is_partner" v-html="'Yes'"></span>
+                    <span class="badge badge-pill badge-light-danger" v-else v-html="'No'"></span>
+                  </td>
                   <td class="text-center verification-status">
                     <span class="badge badge-pill" :class="sv_class(item)" v-html="cn(item, 'bulk_verification_status.name', 'Unverified')"></span>
 
@@ -167,12 +216,17 @@ import MainLayout from "../MainLayout.vue";
 import feather from "feather-icons";
 import { BPagination } from "bootstrap-vue";
 import Swal from 'sweetalert2';
+import Treeselect from '@riophae/vue-treeselect';
 
 export default {
   name: "BulkVerficationList",
+  metaInfo: {
+      titleTemplate: 'UCLan | Bulk Verfication List'
+  },
   components: {
     MainLayout,
-    BPagination
+    BPagination,
+    Treeselect
   },
   data: () => {
     return {
@@ -185,7 +239,9 @@ export default {
       },
       agencyList: [],
       listData: null,
-      flag: {},
+      flag: {
+        show_filter: false
+      },
       form: {
         uni_course_level: {
           checked_all: false,
@@ -197,13 +253,40 @@ export default {
         bulk_v_students:0,
         bulk_v_agent_not_matched:0,
         bulk_v_student_not_matched:0,
-        bulk_v_intake_not_matched:0
+        bulk_v_intake_not_matched:0,
+      },
+      search:{
+        agent_name_or_code: '',
+        student_name: '',
+        uni_ref_no: '',
+        course_level: null,
+        course_name: '',
+        verification_status: null
+      },
+      list:{
+        course_levels:[],
+        verification_statuses:[]
       }
     };
   },
   methods: {
+    toggle_filter : function(){
+        this.flag.show_filter=!this.flag.show_filter;
+    },
+    clearSearchData: function () {
+        this.search = {
+            agent_name_or_code: '',
+            student_name: '',
+            uni_ref_no: '',
+            course_level: null,
+            course_name: '',
+            verification_status: null,
+        }
+        this.getListData()
+    },
     async searchData() {
-      this.getListData();
+      // this.getListData();
+      this.get_intake_info();
     },
     gotoIntakeWiseAgentListPage: function (item) {
       this.$router.push({
@@ -216,7 +299,7 @@ export default {
       var jq = ref.jq();
       try {
         const params = Object.assign(
-          {},
+          this.search,
           {
             page: this.pagination.currentPage,
             per_page: this.pagination.perPage,
@@ -275,18 +358,18 @@ export default {
       var url = ref.url(
         "api/v1/uclan/ajax/bulk_student_upload_intake_info"
       );
-      var qstr = {
-        intake_id: intake_id,
-      };
+
+      const params = Object.assign({}, this.search, { intake_id: intake_id } )
 
       try {
-        var res = await jq.get(url, qstr);
+        var res = await jq.get(url, params);
         ref.intake = res.data.intake;
         ref.info.bulk_students = res.data.bulk_students;
         ref.info.bulk_v_students = res.data.bulk_v_students;
         ref.info.bulk_v_agent_not_matched = res.data.bulk_v_agent_not_matched;
         ref.info.bulk_v_student_not_matched = res.data.bulk_v_student_not_matched;
         ref.info.bulk_v_intake_not_matched = res.data.bulk_v_intake_not_matched;
+        ref.list.course_levels=res.data.course_levels;
 
         await this.getListData();
       } catch (err) {
@@ -405,7 +488,25 @@ export default {
         }
 
       }
-    }
+    },
+    getStatusesByGroup: async function(){
+
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_status_groups_with_statuses'));
+            const bulk_verification_student_statuses = res.data.status_groups.find(item => item.code == 'bulk_verification_student_statuses')
+            console.log('bulk_verification_student_statuses', bulk_verification_student_statuses)
+            this.list.verification_statuses = bulk_verification_student_statuses.statuses.map(item => {
+                        return {
+                          id: item.id,
+                          label: item.name,
+                        }
+            })
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+    },
   },
   computed: {
     store_countries: function () {
@@ -426,6 +527,7 @@ export default {
   mounted: async function () {
     feather.replace();
     await this.get_intake_info();
+    this.getStatusesByGroup()
   },
 };
 </script>

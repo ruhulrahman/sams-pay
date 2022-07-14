@@ -112,6 +112,9 @@ import { BModal } from 'bootstrap-vue';
 
 export default{
     name: 'CourseLevel',
+    metaInfo: {
+        titleTemplate: 'UCLan | Course Level List'
+    },
     components:{
         MainLayout,
         BModal,

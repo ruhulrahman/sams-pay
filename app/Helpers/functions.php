@@ -1,5 +1,7 @@
 <?php
 
+
+
 $helpers=[
 	'dDate',
 	'crud_log',
@@ -52,7 +54,8 @@ $helpers=[
 	'laravel_paginate_array',
 	'phone_with_code',
 	'get_commission',
-	'has_permission'
+	'has_permission',
+	'parse_excel_date'
 ];
 
 $helper_exists=FALSE;
@@ -496,17 +499,17 @@ else{
 		$intake = model('UniversityIntake')::find($intake_id);
 		$intake_year_month = \Carbon\Carbon::parse($intake->month)->format('Ym');
 	
-		return strtolower($intake_year_month.$agent->agent_code);
+		return strtoupper($intake_year_month.$agent->agent_code);
 	}
 	
-	function act_log(Array $args){
+	function act_log(Array $args, Bool $return_data=FALSE){
 	
 		$log_code=\App\Models\Status::where([
 			'active'=>1,
 			'code'=>empty($args['code'])?NULL:$args['code']
 		])->first();
-	
-		return \App\Models\ActivityLog::create([
+
+		$data=[
 			'model'=>empty($args['model'])?NULL:get_class($args['model']),
 			'model_id'=>empty($args['model'])?NULL:$args['model']->id,
 			'log_type_id'=>$log_code?$log_code->id:NULL,
@@ -516,7 +519,13 @@ else{
 			'description'=>empty($args['desc'])?NULL:$args['desc'],
 			'creator_id'=>empty($args['user'])?NULL:$args['user']->id,
 			'value'=>empty($args['value'])?NULL:$args['value']
-		]);
+		];
+
+		if(!$return_data){
+
+			return \App\Models\ActivityLog::create($data);
+
+		}else return $data;
 	
 	}
 	
@@ -909,19 +918,17 @@ else{
 
 		if($permit_disabled) return TRUE;
 
-		$permit_exists=\DB::table('users')->join(
-			'user_roles', 'users.id', '=', 'user_roles.user_id'
-		)->join(
-			'role_permits', 'user_roles.id', '=', 'role_permits.role_id'
+		$permit_exists=\DB::table('user_roles')->join(
+			'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
 		)->join(
 			'permits', 'role_permits.permit_id', '=', 'permits.id'
 		)->where([
 			'permits.permit_code'=>$permit,
 			'permits.active'=>1,
-			'users.id'=>$user->id
+			'user_roles.user_id'=>$user->id
 		])->exists();
 
-		if(empty($permit_exists)){
+		/* if(empty($permit_exists)){
 
 			$permit_exists=\DB::table('users')->join(
 				'user_permissions', 'users.id', '=', 'user_permissions.user_id'
@@ -933,10 +940,42 @@ else{
 				'users.id'=>$user->id
 			])->exists();
 
-		}
+		} */
 
 		return $permit_exists;
 		
+	}
+
+	function hash_ids ($value, $encode = TRUE) {
+		$hash_ids=new Hashids\Hashids('hashids_for_passing_url_id', 32);
+		if ($encode) {
+			return $hash_ids->encode($value);
+		} else {
+			return $hash_ids->decode($value);
+		}
+	}
+
+	function parse_excel_date($dt){
+
+		try{
+
+			if(empty($dt)){
+				return NULL;
+			}elseif(is_string($dt)){
+
+					return \Carbon\Carbon::createFromFormat('d/m/Y', $dt);
+	
+			}elseif(is_int($dt)){
+	
+				$excel_dt=\PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($dt);
+				return \Carbon\Carbon::parse($excel_dt);
+	
+			}else return NULL;
+
+		}catch(\Exception $ex){
+			return NULL;
+		}
+
 	}
 
 }

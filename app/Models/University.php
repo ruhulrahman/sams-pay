@@ -33,7 +33,7 @@ class University extends Model
     public function getLogoUrlAttribute(){
 
       if($this->logo_media_id){
-        return tmp_aws_media($this->logo);
+        return tmp_aws_media($this->logo_media_id);
       }else return no_img();
 
     }
@@ -52,6 +52,18 @@ class University extends Model
 
     public function email_driver_config(){
       return $this->hasOne(EmailDriverConfig::class, 'uni_id');
+    }
+
+    public function commission_configs(){
+      return $this->hasMany(UniCommissionConfig::class, 'uni_id');
+    }
+
+    public function course_levels(){
+
+      return $this->belongsToMany(
+        CourseLevel::class, 'uni_course_levels', 'university_id', 'course_level_id'
+      );
+
     }
 
 }

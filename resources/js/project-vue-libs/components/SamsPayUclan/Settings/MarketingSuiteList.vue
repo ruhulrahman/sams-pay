@@ -231,6 +231,9 @@ import swal from 'bootstrap-sweetalert';
 
 export default{
     name: 'MarketingSuiteList',
+    metaInfo: {
+        titleTemplate: 'UCLan | Email Campaign'
+    },
     components:{
         MainLayout,
         EditIcon,

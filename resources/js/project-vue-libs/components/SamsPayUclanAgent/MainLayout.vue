@@ -2,7 +2,7 @@
 <section class="main-header">
 
     <!-- BEGIN: Header-->
-    <nav class="header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center" data-nav="brand-center">
+    <nav id="header_backgroud" class="header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center" data-nav="brand-center">
         <div class="navbar-header d-xl-block d-none">
             <ul class="nav navbar-nav">
                 <li class="nav-item">
@@ -65,7 +65,7 @@
                             </div>
                         </li>
                         <li class="scrollable-container media-list" v-if="list.bell_notifications.length">
-                            <a class="d-flex" href="javascript:void(0)" v-for="(row, index) in list.bell_notifications" :key="row.id" v-on:click="goto_comms()">
+                            <a class="d-flex" v-for="(row, index) in list.bell_notifications" :key="row.id">
                                 <div class="media d-flex align-items-start">
                                     <div class="media-left">
                                         <div class="avatar bg-light-primary">
@@ -74,20 +74,21 @@
                                     </div>
                                     <div class="media-body">
                                         <p class="media-heading">
-                                            <span class="font-weight-bolder" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder text-uclan" v-if="row.url" v-on:click="goto_url(row)" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder" v-else v-html="row.subject+': '"></span>
                                             <span v-html="row.msg"></span>
                                         </p>
                                         <small class="notification-text">
                                             <i class="fa fa-user-o mr-25" aria-hidden="true"></i>
                                             <span v-html="row.creator"></span>
                                             <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                                            <span v-html="dDate(row.created_at)"></span>
-                                            &bull;
-                                            <span v-html="dDate(row.created_at, 'hh:mm A')"></span>
+                                            <span v-html="dNow(row.created_at)"></span>
+                                            <!-- &bull;
+                                            <span v-html="dDate(row.created_at, 'hh:mm A')"></span> -->
                                         </small>
                                     </div>
                                     <div class="my-auto">                               
-                                        <i class="fa fa-check-square-o" aria-hidden="true" v-tooltip="'Mark as Read'" v-on:click="bell_notification_mark_as_read(row.id, index)"></i>
+                                        <i class="fa fa-times-circle text-secondary font-size-18" aria-hidden="true" v-tooltip="'Close'" v-on:click="bell_notification_mark_as_read(row.id, index)"></i>
                                     </div>
                                 </div>
                             </a>
@@ -215,7 +216,8 @@
 
     <!-- BEGIN: Main Menu-->
     <div class="horizontal-menu-wrapper">
-        <div class="header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl" role="navigation">
+        <!-- <div class="header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl" role="navigation"> -->
+        <div class="header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border" role="navigation">
             <div class="navbar-header">
                 <ul class="nav navbar-nav flex-row">
                     <li class="nav-item mr-auto">
@@ -243,7 +245,7 @@
                             <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
                             <span v-html="row.label"></span>
                         </a>
-                        <ul class="dropdown-menu" v-if="row.children">
+                        <ul class="dropdown-menu" :class="row.class ? 'settings-dropdown' : ''" v-if="row.children">
                             <li v-for="inner_row in row.children" :key="inner_row.id">
                                 <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
                                     <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
@@ -268,7 +270,8 @@
     <div class="app-content content ">
         <div class="content-overlay"></div>
         <div class="header-navbar-shadow"></div>
-        <div class="content-wrapper container-xxl p-0">
+        <!-- <div class="content-wrapper container-xxl p-0"> -->
+        <div class="content-wrapper">
 
             <!-- <div class="content-header row">
                 <div class="col">
@@ -327,6 +330,10 @@ export default{
                         icon:'users',
                         url:'/student-list',
                         expand:false,
+                        active_routes: [
+                            'AddStudent',
+                            'AddNewMultipleStudent'
+                        ],
                         // children:[
                         //     {
                         //         id:'student_list',
@@ -352,7 +359,11 @@ export default{
                         icon:'send',
                         url:'/submit-to-university',
                         expand:false,
-                        children: null
+                        children: null,
+                        active_routes: [
+                            'StudentListByIntake',
+                            'IntakeWiseStudentList'
+                        ],
                     },
                     {
                         id:'future_payment_student_list',
@@ -365,7 +376,7 @@ export default{
                     },
                     {
                         id: 'comm_with_uni',
-                        label: 'Communications',
+                        label: 'Inbox',
                         icon_type: 'fontawesome',
                         icon:'fa fa-comment-o',
                         url:'/communications',
@@ -374,17 +385,20 @@ export default{
                     },
                     {
                         id:'general_information_setting',
-                        label:'Settings',
-                        icon_type: 'fontawesome',
-                        icon:'fa fa-cogs',
+                        label:'',
+                        // icon_type: 'fontawesome',
+                        icon:'settings',
                         url: null,
                         expand:false,
+                        class: 'ml-auto',
                         children: [
                             {
                                 id:'general_account',
-                                label:'General Setting',
+                                label:'Agent Details',
                                 url:'/settings/general-settings',
-                                icon:'settings'
+                                // icon:'settings'
+                                icon_type: 'fontawesome',
+                                icon:'fa fa-id-card-o',
                             },
                             {
                                 id:'bank_account',
@@ -477,18 +491,31 @@ export default{
 
             var ref=this;
             var route_path=ref.$route.path
+            var route_name = ref.$route.name
+            // console.log('route_name', route_name)
             var classes='';
 
+            if (row.class) {
+                classes += row.class;
+            }
+
             if(row.url && route_path==row.url){
-                classes='active';
+                classes += ' active';
             }else if(row.children){
 
                 var children_urls=row.children.map(each=>{
                     return each.url;
                 });
 
-                if(children_urls.includes(route_path)) classes='active';
+                if(children_urls.includes(route_path)) classes +=' active';
 
+            }
+            
+            if (row.active_routes && row.active_routes.length) {
+                var route_matched = row.active_routes.find(item => item == route_name)
+                if (route_matched) {
+                    classes += ' active';
+                }
             }
 
             if(row.expand) classes+=' show';
@@ -533,8 +560,10 @@ export default{
                 await jq.post(url, {
                     notification_id: id
                 });
+                console.log(index)
 
-                ref.remove_row(ref.list.bell_notifications, index);
+                // ref.remove_row(ref.list.bell_notifications, index);
+                this.get_bell_notifications()
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
@@ -543,7 +572,13 @@ export default{
         },
         goto_comms: function(){
             this.$router.push('/communications');
-        }
+        },
+        goto_url: function(row){
+            if (row.url) {
+                // window.location.href = row.url;
+                window.open(row.url, '_blank')
+            }
+        },
     },
     computed:{
         agent_company:function(){
@@ -570,11 +605,11 @@ export default{
 .navbar-nav{
     margin-right: 7px;
 }
-.avatar .avatar-content {
+/* .avatar .avatar-content {
     width: 40px !important;
     height: 40px !important;
     font-size: 1.2rem!important;
-}
+} */
 .text-uclan {
     color: rgb(4, 126, 175) !important;
     font-weight: 500;
@@ -605,5 +640,12 @@ export default{
     overflow: visible !important;
     position: relative !important;
     transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+}
+
+.settings-dropdown {
+    left: -140px !important
+}
+.comment-wrapper {
+  padding-left: 25px;
 }
 </style>

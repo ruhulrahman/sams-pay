@@ -41,6 +41,11 @@ class AgentStudentList extends Model{
       return $this->hasMany(AgentStudent::class, 'list_id');
     }
 
+    public function without_commission_overwrite_students()
+    {
+      return $this->hasMany(AgentStudent::class, 'list_id')->where('commission_overwrite', 0);
+    }
+
     public function tasks()
     {
       return $this->hasMany(Task::class, 'as_list_id', 'id');

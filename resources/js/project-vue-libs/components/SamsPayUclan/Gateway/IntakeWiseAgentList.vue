@@ -20,7 +20,7 @@
                 </div>
             </div>
             <div class="col-md-6 col-6 text-right">
-                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+                <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
                 <button class="btn btn-primary waves-effect waves-float waves-light" v-on:click="gotoImportAgentMultipleStudentPage()">
                     <i data-feather="plus-square"></i>
                     Import Agents' Lists
@@ -51,13 +51,14 @@
                         <input type="text" v-model="search.agent_name" class="form-control" id="agent_name" placeholder="Agency name">
                     </div>
                     <div class="col-md-2">
-                        <treeselect v-model="search.region_id" :options="regionTreeSelectList" placeholder="Select Region" id="region_id" autocomplete="off"/>
+                        <!-- <treeselect v-model="search.region_id" :options="regionTreeSelectList" placeholder="Select Region" id="region_id" autocomplete="off"/> -->
+                        <treeselect v-model="search.territory_id" :options="territoryList" placeholder="Select Territory" id="territory_id" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
                         <treeselect v-model="search.country_id" :options="countryTreeSelectList" placeholder="Select Country" id="country_id" autocomplete="off"/>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="uni ref no">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
                     </div>
                     <div class="col-md-2">
                         <input type="text" v-model="search.list_id" class="form-control" id="list_id" placeholder="list id">
@@ -84,7 +85,7 @@
         </div> -->
 
         <div v-if="!is_intake_before_start_date()" class="card wait_me_list_data">
-            <div class="card-header d-block">
+            <div class="card-header d-block pb-0">
                 <div class="row">
                     <div class="col-md-7">
                         <p>
@@ -96,7 +97,7 @@
 
                             <!-- <span v-if="cn(info, 'total_agents', null)" v-html="info.total_agents" class="badge badge-pill badge-light-primary"></span> -->
                         </p>
-                        <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + info.total_agents"></small>
+                        <small @click="searchData()" v-if="cn(info, 'total_agents', null)" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + total_list_data"></small>
                         <small @click="getStatusWiseListData('io_status')" v-tooltip="'Working on International Office'" class="cursor-pointer badge badge-pill badge-light-dark mr-1" v-html="'IO - ' + total_io_status"></small>
                         <small @click="getStatusWiseListData('fo_status')" v-tooltip="'Working on Finance Office'" class="cursor-pointer badge badge-pill badge-light-warning mr-1" v-html="'FO - ' + total_fo_status"></small>
                         <small @click="getStatusWiseListData('cl_status')" v-tooltip="'Preparing Confirmed List'" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'CL - ' + total_cl_status"></small>
@@ -124,6 +125,18 @@
                             <!-- <button class="btn btn-success waves-effect waves-light ml-1'" v-on:click="submit_confirm_list_to_agents()">
                                 <span v-tooltip="'Send All Confirmed Lists to Agents'"><i data-feather="send"></i></span>
                             </button> -->
+                            <div class="d-block pt-2">
+                                <b-form-group>
+                                    <b-form-radio-group
+                                        id="radio-slots"
+                                        v-model="search.issue_type"
+                                        :options="issueStatusList"
+                                        @change="searchData()"
+                                        name="radio-options-slots"
+                                    >
+                                    </b-form-radio-group>
+                                </b-form-group>
+                            </div>
                     </div>
                 </div>
             </div>
@@ -171,7 +184,7 @@
     
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table table-hover">
+                    <table class="table">
                         <thead>
                             <tr>
                                 <th class="px-1">#</th>
@@ -181,8 +194,8 @@
                                 <th><span v-tooltip="'List Reference ID'">List Ref</span></th>
                                 <th>Business Name &#38; Banner CODE</th>
                                 <!-- <th>Total Students</th> -->
-                                <th class="px-1">Students</th>
-                                <!-- <th class="text-center">Auto Verified</th> -->
+                                <th class="px-1" v-tooltip="'Submitted Students'">Submitted</th>
+                                <th class="text-center" v-tooltip="'Verified Students'">Verified</th>
                                 <!-- <th>Dispute</th> -->
                                 <th class="text-right"><span v-tooltip="'Projected Commission'">Projected Comm</span></th>
                                 <!-- <th>Submission &amp; Accepted Date</th> -->
@@ -225,9 +238,9 @@
                                 </td>
                                 <td class="list-ref">
                                     <div class="d-flex">
-                                        <span class="d-block text-uclan"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
+                                        <span class="d-block text-uclan hand"  v-html="item.list_code" v-on:click="gotoAgentWiseStudentListPage(item)"></span>
                                         <!-- <span class="">12, 8, 1</span> -->
-                                        <i v-if="item.total_dispute" @click="gotoDisputeListPage()" class="fa fa-exclamation-triangle mt-25 ml-50 text-warning" v-tooltip="'Dispute Case Exists'"></i>
+                                        <i v-if="item.total_dispute" @click="gotoDisputeListPage(item)" class="fa fa-exclamation-triangle mt-25 ml-50 text-warning" v-tooltip="'Dispute Case Exists'"></i>
                                     </div>
                                     <small v-tooltip="'Submission Date'"  v-html="dDate(item.list_submitted_at)"></small>
                                 </td>
@@ -244,12 +257,9 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <div class="text-dark">
-                                            <span class="font-weight-bold" style="font-size: 12px" v-html="item.agent_name">
-                                            </span>
-                                            </div>
+                                            <span class="font-weight-bold text-uclan font-size-12 hand" @click="gotoAgentWiseStudentListPage(item)" v-html="item.agent_name"></span>
                                             <small class="text-truncate align-middle cursor-pointer">
-                                                <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary" v-html="item.agent_code"></small>
+                                                <small @click="gotoAgentProfilePage(item)" class="badge badge-pill badge-light-primary font-size-10" v-html="item.agent_code"></small>
                                             </small>
                                         </div>
                                     </div>
@@ -277,9 +287,11 @@
                                     </div> -->
                                 </td>
 
-                                <!-- <td class="text-center auto-verified">
-                                    <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span>
-                                </td> -->
+                                <td class="text-center auto-verified">
+                                    <!-- <span v-html="item.verified_students"></span>/<span v-html="item.unverified_students"></span> -->
+                                    <span v-if="item.intake.bulk_verification_status_id == 10" class="badge badge-light-success" v-tooltip="item.verified_students > 1 ? item.verified_students + ' Students Verified' :  item.verified_students + ' Student Verified'" v-html="item.verified_students"></span>
+                                    <span v-else v-html="'-'"></span>
+                                </td>
 
                                 <!-- <td>
                                     <small class="badge badge-light-secondary" v-html="item.student_total"></small><br>
@@ -295,27 +307,36 @@
                                     <div v-else class="text-right">-</div>
                                 </td>
                                 <td class="text-center">
-                                    <div v-tooltip="'Working on International Office'" v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
+                                    <div v-tooltip="'Working on International Office'" v-on:click="gotoAgentWiseStudentListPageIoTab(item)" class="b-avatar badge badge-light-dark rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status == null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'IO'"></b>
                                     </div>
-                                    <div v-tooltip="'Working on Finance Office'" v-on:click="gotoAgentWiseStudentListPageFoTab(item)" class="b-avatar badge badge-light-warning rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
+                                    <div v-tooltip="'Working on Finance Office'" v-on:click="gotoAgentWiseStudentListPageFoTab(item)" class="b-avatar badge badge-light-warning rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status == null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'FO'"></b>
                                     </div>
-                                    <div v-tooltip="'Preparing Confirmed List'" v-on:click="gotoAgentWiseStudentListPageClTab(item)" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
+                                    <div v-tooltip="'Preparing Confirmed List'" v-on:click="gotoAgentWiseStudentListPageClTab(item)" class="b-avatar badge badge-light-success rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status == null">
                                         <b class="avatar-content" v-html="'CL'"></b>
                                     </div>
-                                    <div v-tooltip="'Waiting for Invoice'" class="b-avatar badge badge-light-success rounded ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
+                                    <div v-tooltip="'Waiting for Invoice'" class="b-avatar badge badge-light-success rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.io_status != null && item.fo_status != null && item.cl_status != null">
                                         <b class="avatar-content" v-html="'WI'"></b>
                                     </div>
-                                    <div v-tooltip="'Waiting for Invoice Received'" class="b-avatar badge badge-light-danger rounded ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null">
+                                    <div v-tooltip="'Waiting for Invoice Received'" class="b-avatar badge badge-light-danger rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null">
                                         <b class="avatar-content" v-html="'IR'"></b>
                                     </div>
-                                    <div v-tooltip="'Invoice Paid'" class="b-avatar badge badge-light-blue rounded ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null && item.ir_status != null">
+                                    <div v-tooltip="'Invoice Paid'" class="b-avatar badge badge-light-blue rounded hand ml-1" style="width: 42px; height: 42px;" v-if="item.fo_status != null && item.cl_status != null && item.in_status != null && item.ir_status != null">
                                         <b class="avatar-content" v-html="'IP'"></b>
                                     </div>
                                 </td>
-                                <td class="text-center">
-                                    
+                                <td class="text-right">
+                                    <div v-if="permission_check('communications') && item.total_communication_count" @click="open_list_request_form(item)" class="position-relative d-inline-block hand mr-1">
+                                        <i class="fa fa-comment-o" v-tooltip="'Communicate with the agent about the list'"></i>
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_communication_count"></span>
+                                    </div>
+
+                                    <div v-if="permission_check('task_add') && item.total_task_count" @click="open_assign_task_modal(item)" class="position-relative d-inline-block hand mr-1">
+                                        <i class="fa fa-check-square-o custom-class" v-tooltip="'Assign a task'"></i>
+                                        <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.total_task_count"></span>
+                                    </div>
+
                                     <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                                         <template #button-content>
                                             <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
@@ -434,7 +455,7 @@
 
 import MainLayout from '../MainLayout.vue';
 import feather from 'feather-icons';
-import { BModal, BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue';
+import { BModal, BPagination, BDropdown, BDropdownItem, BFormGroup, BFormRadioGroup } from 'bootstrap-vue';
 // import { BModal, BPagination } from 'bootstrap-vue';
 import moment from 'moment'
 // import SidebarForm from '../../SidebarForm';     
@@ -450,9 +471,12 @@ import AssignTask from '../Partials/AssignTask.vue';
 
 export default{
     name: 'IntakeWiseAgentList',
+    metaInfo: {
+        titleTemplate: 'UCLan | Agent Lists by Intake'
+    },
     components:{
         MainLayout,
-        BPagination, BModal, BDropdown, BDropdownItem,
+        BPagination, BModal, BDropdown, BDropdownItem, BFormGroup, BFormRadioGroup,
         // BPagination, BModal,
         // SidebarForm,
         UserPlusIcon, 
@@ -474,6 +498,7 @@ export default{
                 slOffset: 1
             },
             loading: true,
+            total_projected_comm: 0,
             total_list_data: 0,
             total_io_status: 0,
             total_fo_status: 0,
@@ -487,10 +512,12 @@ export default{
             counterList: [],
             countryList: [],
             accountManagerList: [],
+            territoryList: [],
             search: {
                 agent_code: '',
                 agent_name: '',
                 region_id: null,
+                territory_id: null,
                 country_id: null,
                 account_manager_id: null,
                 uni_ref_no: '',
@@ -498,6 +525,7 @@ export default{
                 io_status: '',
                 fo_status: '',
                 cl_status: '',
+                issue_type: 'all',
             },
             listData: null,
             flag:{
@@ -537,6 +565,8 @@ export default{
             intake_id: ''
         };
     },
+    watch: {
+    },
     methods:{
         gotoAgentProfilePage: function (item) {
             if (this.permission_check('agent_profile')) {
@@ -545,9 +575,16 @@ export default{
                 window.open(routeData.href, '_blank');
             }
         },
-        gotoDisputeListPage: function () {
+        gotoDisputeListPage: function (item) {
+            console.log('item', item)
             if (this.permission_check('intake_wise_agents')) {
-                this.$router.push('/gateway/dispute-list')
+                let routeData = this.$router.resolve({ name: 'DisputedStudentListByIntake', query: { 
+                    list_id: this.hash_id(item.list_id),
+                    intake_id: this.hash_id(item.intake_id),
+                }})
+
+                window.open(routeData.href, '_blank');
+                // this.$router.push({ name: 'DisputedStudentList', query: { intake_id: this.hash_id(item.intake_id) } })
             }
         },
         filterIoStatus: function () {
@@ -573,6 +610,7 @@ export default{
             this.search.agent_code= '';
             this.search.agent_name= '';
             this.search.region_id= null;
+            this.search.territory_id= null;
             this.search.country_id= null;
             this.search.account_manager_id= null;
             this.search.uni_ref_no= '';
@@ -580,6 +618,7 @@ export default{
             this.search.io_status= '';
             this.search.fo_status= '';
             this.search.cl_status= '';
+            this.search.issue_type = 'all';
             this.getListData();
 
         },
@@ -634,39 +673,75 @@ export default{
         },
         gotoAgentWiseStudentListPage: function (item) {
             if(this.permission_check('agent_wise_students')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    // active_tab: 'one',
-                }})
+                if (item.cl_status) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        active_tab: 'three',
+                    }})
+                } else if (item.fo_status) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        active_tab: 'three',
+                    }})
+                } else if (item.io_status) {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        active_tab: 'two',
+                    }})
+                } else {
+                    this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                        id: this.hash_id(item.list_id),
+                        intake_id: this.$route.params.id ,
+                        // active_tab: 'one',
+                    }})
+                }
             }
         },
         gotoAgentWiseStudentListPageIoTab: function (item) {
-            if(this.permission_check('international_office')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    active_tab: 'one',
-                }})
-            }
+            // if(this.permission_check('international_office')) {
+            //     this.$router.push({ name: 'AgentWiseStudentList', params: { 
+            //         id: this.hash_id(item.list_id),
+            //         intake_id: this.$route.params.id ,
+            //         active_tab: 'one',
+            //     }})
+            // }
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'one',
+            }})
         },
         gotoAgentWiseStudentListPageFoTab: function (item) {
-            if(this.permission_check('finance_office')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    active_tab: 'two',
-                }})
-            }
+            // if(this.permission_check('finance_office')) {
+            //     this.$router.push({ name: 'AgentWiseStudentList', params: { 
+            //         id: this.hash_id(item.list_id),
+            //         intake_id: this.$route.params.id ,
+            //         active_tab: 'two',
+            //     }})
+            // }
+            
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'two',
+            }})
         },
         gotoAgentWiseStudentListPageClTab: function (item) {
-            if(this.permission_check('confirmed_list')) {
-                this.$router.push({ name: 'AgentWiseStudentList', params: { 
-                    id: this.hash_id(item.list_id),
-                    intake_id: this.$route.params.id ,
-                    active_tab: 'three',
-                }})
-            }
+            // if(this.permission_check('confirmed_list')) {
+            //     this.$router.push({ name: 'AgentWiseStudentList', params: { 
+            //         id: this.hash_id(item.list_id),
+            //         intake_id: this.$route.params.id ,
+            //         active_tab: 'three',
+            //     }})
+            // }
+            this.$router.push({ name: 'AgentWiseStudentList', params: { 
+                id: this.hash_id(item.list_id),
+                intake_id: this.$route.params.id ,
+                active_tab: 'three',
+            }})
         },
         gotoImportAgentMultipleStudentPage: function () {
             if(this.permission_check('import_agent_student')) {
@@ -763,16 +838,13 @@ export default{
                         ref.info.intake=server_res.data.intake;
                         ref.info.total_agents=server_res.data.total_agents;
                         ref.info.total_students=server_res.data.total_students;
-                        this.gen_download_url();
                     }catch(err){
                         ref.alert(ref.err_msg(err), 'error');
                     }
 
                     try{
-
-                        var counter_res = await jq.get(ref.url('api/v1/university/ajax/intake_wise_agent_student_list_count'), {
-                            intake_id: intake_id
-                        });
+                        const params = Object.assign(this.search, { intake_id: intake_id })
+                        var counter_res = await jq.get(ref.url('api/v1/university/ajax/intake_wise_agent_student_list_count'), params);
 
                         ref.total_list_data = counter_res.data.total_list_data
                         ref.total_io_status = counter_res.data.total_io_status
@@ -782,7 +854,6 @@ export default{
                         ref.total_ir_status = counter_res.data.total_ir_status
                         ref.total_ip_status = counter_res.data.total_ip_status
 
-                        this.gen_download_url();
                     }catch(err){
                         ref.alert(ref.err_msg(err), 'error');
                     }
@@ -794,8 +865,9 @@ export default{
                 const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, intake_id: intake_id })
                 ref.wait_me('.wait_me_list_data');
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/gateway_intake_wise_agent_list'), params);
-                this.listData = res.data
-                this.paginationData(res)
+                this.listData = res.data.list.data
+                this.total_projected_comm = res.data.total_projected_comm
+                this.paginationData(res.data.list)
                 // console.log('listData', this.listData)
                 this.gen_download_url();
             } catch (err) {
@@ -820,10 +892,10 @@ export default{
                     status: status,
                 })
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/gateway_intake_wise_agent_list'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/gateway_intake_wise_agent_list'), params);
                 this.listData = res.data
                 this.paginationData(res)
-                this.gen_download_url();
+                this.gen_download_url(status);
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -855,13 +927,14 @@ export default{
             }
 
         },
-        gen_download_url: function () {
+        gen_download_url: function (status = '') {
             var ref=this;
             var jq=this.jq();
             var hash_ids  = new Hashids('sams_pay_export_hash_salt', 30);
             var institute_id = ref.store_auth_user.institute_id;
             ref.info.download_url = ref.url('download/intake_wise_agent_list/'+hash_ids.encode(ref.info.intake.id, institute_id));
             this.search.auth_id = ref.store_auth_user.id
+            this.search.status = status
             var search_query = jq.param(this.search)
             ref.info.download_url += '?' + search_query
 
@@ -1057,6 +1130,17 @@ export default{
             }
 
         },
+        getTerritoryList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_active_territory_list_data'));
+            this.territoryList = res.data.list.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
+        },
     },
     computed: {
         countryTreeSelectList: function () {
@@ -1129,19 +1213,6 @@ export default{
                 }
             });
 
-        },
-        total_projected_comm: function(){
-
-            var comm=0;
-
-            if(this.listData && this.listData.length){
-                this.listData.forEach(row=>{
-                    comm+=row.projected_comm;
-                });
-            }
-
-            return comm;
-
         }
     },
     created: async function(){
@@ -1162,6 +1233,7 @@ export default{
         this.getListData();
         this.getRegionList()
         this.getUsersList();
+        this.getTerritoryList();
 
         this.$root.$on('bv::modal::hide', () => {
             this.reset_assign_am_form();

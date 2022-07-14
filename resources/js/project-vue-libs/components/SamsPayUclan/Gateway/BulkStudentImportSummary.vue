@@ -58,7 +58,7 @@
               <div class="col actions-section py-2">
 
                 <div class="form-row">
-                  <div class="col-4" v-if="intake">
+                  <div class="col text-right" v-if="intake">
                     <!-- <router-link
                       :to="'/gateway/bulk-verfication-list/'+hash_id(intake.id)"
                       class="btn btn-primary btn-block"
@@ -66,20 +66,19 @@
                       <i class="fa fa-th-list" aria-hidden="true"></i>
                       Show Data
                     </router-link> -->
-                    <button class="btn btn-primary btn-block" v-on:click="toggle_show_data()">
+                    <!-- <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-50">
+                      <i class="fa fa-filter" aria-hidden="true"></i>
+                    </button> -->
+                    <button class="btn btn-primary mr-50" v-on:click="toggle_show_data()">
                       <i class="fa fa-th-list mr-25" aria-hidden="true"></i>
                       <span v-show="!flag.show_data">Show Data</span>  
                       <span v-show="flag.show_data">Hide Data</span>  
                     </button>
-                  </div>
-                  <div class="col-4">
-                    <button class="btn btn-danger btn-block" v-on:click="remove_imported_data(true)">
+                    <button class="btn btn-danger mr-50" v-on:click="remove_imported_data(true)">
                       <i class="fa fa-trash mr-25" aria-hidden="true"></i>
                       Remove All Data
                     </button>
-                  </div>
-                  <div class="col-4">
-                    <button class="btn btn-success btn-block" v-on:click="verify_bulk_students()">
+                    <button class="btn btn-success" v-on:click="verify_bulk_students()">
                       <i class="fa fa-check-square-o" aria-hidden="true"></i>
                       Verify All Data
                     </button>
@@ -97,9 +96,54 @@
               <table class="table table-hover">
                 <thead>
                   <tr>
-                    <th width="75px">#</th>
+                    <th colspan="8">
+                    </th>
+                    <th>
+                      <button type="button" @click="toggle_filter()" class="btn btn-secondary btn-sm waves-effect waves-float waves-light btn-block">
+                        <i class="fa fa-filter" aria-hidden="true"></i>
+                      </button>
+                    </th>
+                  </tr>
+                  <!-- Search form -->
+                  <tr id="filter-form" v-if="flag.show_filter">
+                    <th colspan="9">
+                      <div class="form-row">
+                          <div class="col-md-2">
+                              <input type="text" v-model="search.agent_name_or_code" class="form-control" placeholder="Agent name or code" autocomplete="off">
+                          </div>
+                          <div class="col-md-2">
+                              <input type="text" v-model="search.uni_ref_no" class="form-control" placeholder="Student ID" autocomplete="off">
+                          </div>
+                          <div class="col-md-2">
+                              <input type="text" v-model="search.student_name" class="form-control" placeholder="Student name" autocomplete="off">
+                          </div>
+                          <div class="col-md-2">
+                              <treeselect v-model="search.course_level" :options="list.course_levels" placeholder="Select Course Level" autocomplete="off"/>
+                          </div>
+
+                          <div class="col-md-2">
+                              <treeselect v-model="search.verification_status" :options="list.verification_statuses" placeholder="Verification Status" autocomplete="off"/>
+                          </div>
+
+                          <div class="col-md-2">
+                              <div class="form-row">
+                                  <div class="col-md-6">
+                                      <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                                  </div>
+                                  <div class="col-md-6">
+                                      <button class="btn btn-outline-danger btn-block" @click="clearSearchData()">Clear</button>
+                                  </div>
+                              </div>
+                          </div>
+
+                      </div>
+                    </th>
+                  </tr>
+                  <!-- End of Search form -->
+                  <tr>
+                    <th class="px-1" width="40px">#</th>
                     <th>Banner Code</th>
-                    <th>Uni Ref.</th>
+                    <th>Student ID</th>
                     <th>Student</th>
                     <th>Intake</th>
                     <!-- <th>University</th> -->
@@ -107,18 +151,29 @@
                     <th>Added By</th> -->
                     <th>Course Level</th>
                     <th>Course Name</th>
+                    <th>Partner</th>
                     <th>Verification status</th>
                   </tr>
                 </thead>
                 <tbody v-if="listData && listData.length > 0">
                   <tr v-for="(item, index) in listData" :key="index">
-                    <td v-html="index + pagination.slOffset"></td>
+                    <td class="px-1" v-html="index + pagination.slOffset"></td>
                     <td>
                       <span v-html="item.agent_ref_no"></span>
                       <i v-if="!item.agent_company_id" class="fa fa-exclamation-triangle text-warning ml-50" v-tooltip="'Invalid Banner Code'"></i>
                     </td>
                     <td v-html="item.uni_ref_no"></td>
-                    <td v-html="item.first_name + ' ' + item.last_name"></td>
+                    <td>
+                      <span v-if="item.first_name && item.last_name">
+                        {{ item.first_name }} {{ item.last_name }}
+                      </span>
+                      <span v-else-if="item.first_name">
+                        {{ item.first_name }}
+                      </span>
+                      <span v-else-if="item.last_name">
+                        {{ item.last_name }}
+                      </span>
+                    </td>
                     <td>
 
                       <span v-if="item.intake" v-html="item.intake.name"></span>
@@ -141,9 +196,12 @@
                       
                     </td>
                     <td class="course_name" v-html="item.subject"></td>
+                    <td class="text-center">
+                      <span class="badge badge-pill badge-light-success" v-if="item.is_partner" v-html="'Yes'"></span>
+                      <span class="badge badge-pill badge-light-danger" v-else v-html="'No'"></span>
+                    </td>
                     <td class="text-center verification-status">
                       <span class="badge badge-pill" :class="sv_class(item)" v-html="cn(item, 'bulk_verification_status.name', 'Unverified')"></span>
-
                     </td>
                   </tr>
                 </tbody>
@@ -190,12 +248,14 @@ import MainLayout from "./../MainLayout.vue";
 import feather from "feather-icons";
 import Swal from 'sweetalert2';
 import { BPagination } from "bootstrap-vue";
+import Treeselect from '@riophae/vue-treeselect';
 
 export default {
   name: "BulkStudentImportSummary",
   components: {
     MainLayout,
-    BPagination
+    BPagination,
+    Treeselect
   },
   data: () => {
     return {
@@ -205,11 +265,42 @@ export default {
       related_agents: 0,
       listData: null,
       flag:{
-        show_data:false
+        show_data:false,
+        show_filter: false
+      },
+      search:{
+        agent_name_or_code: '',
+        student_name: '',
+        uni_ref_no: '',
+        course_level: null,
+        course_name: '',
+        verification_status: null
+      },
+      list:{
+        course_levels:[],
+        verification_statuses:[]
       }
     };
   },
   methods: {
+    toggle_filter : function(){
+        this.flag.show_filter=!this.flag.show_filter;
+    },
+    clearSearchData: function () {
+        this.search = {
+            agent_name_or_code: '',
+            student_name: '',
+            uni_ref_no: '',
+            course_level: null,
+            course_name: '',
+            verification_status: null,
+        }
+        this.getListData()
+    },
+    searchData() {
+      this.getListData();
+      this.init();
+    },
     init: async function(){
 
       var ref=this;
@@ -223,18 +314,16 @@ export default {
         return;
       }
 
-      var qstr={
-        import_log_id: hash_ids[0],
-        intake_id: hash_ids[1]
-      }
+      const params = Object.assign({}, this.search, { import_log_id: hash_ids[0], intake_id: hash_ids[1] } )
 
       try{
 
-        var res=await jq.get(url, qstr);
+        var res=await jq.get(url, params);
         ref.intake=res.data.intake;
         ref.bi_log=res.data.bi_log;
         ref.total_imported=res.data.total_imported;
         ref.related_agents=res.data.related_agents;
+        ref.list.course_levels=res.data.course_levels;
         
       }catch(err){
 
@@ -353,7 +442,7 @@ export default {
       var jq = ref.jq();
       try {
         const params = Object.assign(
-          {},
+          this.search,
           {
             page: this.pagination.currentPage,
             per_page: this.pagination.perPage,
@@ -393,7 +482,7 @@ export default {
     redirect_to_all_lists: function(){
 
       Swal.fire({
-        title: 'Porcessing...',
+        title: 'Processing...',
         text: 'This process will take time. Meanwhile you can leave this page or visit other page.',
         showCancelButton: false,
         confirmButtonText: 'Ok',
@@ -405,7 +494,25 @@ export default {
         this.$router.push('/gateway/all-application');
       });
 
-    }
+    },
+    getStatusesByGroup: async function(){
+
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_status_groups_with_statuses'));
+            const bulk_verification_student_statuses = res.data.status_groups.find(item => item.code == 'bulk_verification_student_statuses')
+            console.log('bulk_verification_student_statuses', bulk_verification_student_statuses)
+            this.list.verification_statuses = bulk_verification_student_statuses.statuses.map(item => {
+                        return {
+                          id: item.id,
+                          label: item.name,
+                        }
+            })
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+    },
   },
   created: function(){
     this.setup_urls();
@@ -413,6 +520,7 @@ export default {
   },
   mounted: function () {
     feather.replace();
+    this.getStatusesByGroup()
   },
 };
 </script>

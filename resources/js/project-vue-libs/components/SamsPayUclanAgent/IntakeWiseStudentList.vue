@@ -6,7 +6,8 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-left mb-0">Submit List</h2>
+                        <!-- <h2 class="content-header-title float-left mb-0">Submit List</h2> -->
+                        <h5 class="content-header-title float-left mt-50">Submit List</h5>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Home</router-link></li>
@@ -77,7 +78,8 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="bs-stepper-content">
+                        <!-- <div class="bs-stepper-content"> -->
+                        <div class="">
                             <div id="submitted" class="content wait_me_list_data" :class="{ active: isActive('zero') }">
                                 <submitted-unsubmitted-student-list ref="submitted_unsubmitted_list" :ss_counter="ss_counter" :list_info="agentStudentListItem"></submitted-unsubmitted-student-list>
                             </div>
@@ -114,6 +116,9 @@ import DisputedStudentList from './DisputedStudentList.vue';
 
 export default{
     name: 'IntakeWiseStudentList',
+    metaInfo: {
+        titleTemplate: 'UCLan | Intake wise students'
+    },
     components:{
         MainLayout,
         SubmittedUnsubmittedStudentList,
@@ -221,6 +226,13 @@ export default{
 
         if (this.$route.params.active_tab) {
             this.activeItem = this.$route.params.active_tab
+        }
+        const query = this.$route.query
+        if (query) {
+            // console.log('this.$route.query', this.$route.query)
+            if (this.$route.query.tab) {
+                this.activeItem = this.$route.query.tab
+            }
         }
     },
     mounted: function(){

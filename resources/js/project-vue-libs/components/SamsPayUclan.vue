@@ -12,6 +12,9 @@ import Routes from './SamsPayUclan/routes.js';
 import $ from 'jquery';
 import vClickOutside from 'v-click-outside';
 
+import VueMeta from 'vue-meta'
+Vue.use(VueMeta)
+
 //import AppJs from '../src/custom/vuexy/app.js';
 //import AppMenuJs from '../src/custom/vuexy/app-menu.js';
 import feather from 'feather-icons';
@@ -44,6 +47,7 @@ const store=new Vuex.Store({
       auth_user:{
         name: 'Unknown',
         user_permissions: [],
+        permissions: [],
       },
       university:{
         logo_url:'#',
@@ -73,7 +77,7 @@ const store=new Vuex.Store({
 });
 
 const router=new VueRouter({
-  routes: Routes
+  routes: Routes,
 });
 
 router.beforeEach((to, from, next)=>{
@@ -82,8 +86,10 @@ router.beforeEach((to, from, next)=>{
 
   if(to.name == 'UniversitySignup' || to.name == 'ForgotPassword' || to.name == 'UserSignUp' || to.name=='') next();
 
-  else if(to.name!=='Login' && !api_token) next({ name: 'Login' });
-  else if(to.name=='Login' && api_token) next('/dashboard');
+  else if(to.name!=='Login' && !api_token) {
+    sessionStorage.setItem('redirectPath', to.path)
+     next({ name: 'Login' });
+  } else if(to.name=='Login' && api_token) next('/dashboard');
   else next();
   
 });
@@ -93,6 +99,17 @@ export default {
 	router,
 	name: 'SamsPayUniversity',
 	props: ['api_url', 'base_url', 'api_token'/*, 'api_key'*/],
+  metaInfo: {
+    title: 'Agent Commission Management | University of Central Lancashire',
+    htmlAttrs: {
+      lang: 'en-US'
+    },
+    meta: [
+      { charset: 'utf-8' },
+      { name: 'description', content: 'Agent Commission Management, University of Central Lancashire' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+    ]
+  },
 	created: async function(){
 
     var ref=this;
@@ -112,7 +129,7 @@ export default {
 
         //ref.check_uni_auth();
 
-        var res=await jq.get(ref.url('api/v1/university/ajax/auth_user_info'));
+        var res=await jq.get(ref.url('api/v1/uclan/ajax/auth_user_info'));
 
         if(res.data.auth_user.user_type!='university'){
           localStorage.removeItem('uni_api_token');
@@ -126,6 +143,11 @@ export default {
         ref.$store.commit('siteInfo', {
           key: 'permission_disable',
           val: res.data.permission_disable
+        });
+
+        ref.$store.commit('siteInfo', {
+          key: 'permissions',
+          val: res.data.permissions
         });
 
         ref.$store.commit('siteInfo', {
@@ -335,6 +357,10 @@ export default {
     color: rgb(4, 126, 175) !important;
     font-weight: 800;
 }
+.text-uclan-b5 {
+    color: rgb(4, 126, 175) !important;
+    font-weight: 500;
+}
 .text-primary{
     color: rgb(4, 126, 175) !important;
 }
@@ -365,12 +391,47 @@ export default {
     background-color: rgba(0, 4, 255, 0.103);
     color: #002fff !important;
 }
+
+.badge-light-blue {
+    background-color: rgba(0, 4, 255, 0.103);
+}
 .badge-purple {
     background-color: #7367F0;
+}
+.bg-purple {
+    background-color: #7367F0;
+}
+.bg-light-purple {
+    background-color: #eceaff;
 }
 .avatar.bg-light-blue {
     background-color: rgba(0, 4, 255, 0.103);
     color: #002fff !important;
+}
+
+.border-radius-5 {
+  border-radius: 5px;
+}
+.border-radius-10 {
+  border-radius: 10px;
+}
+.border-radius-20 {
+  border-radius: 20px;
+}
+.border-radius-50 {
+  border-radius: 50px;
+}
+.border-radius-75 {
+  border-radius: 75px;
+}
+.box-shadow {
+  box-shadow: 0px 1px 5px 0px #6a6a6a9c;
+}
+.box-shadow-inset {
+  box-shadow: inset 0 0 5px #dadada, 0 0 5px white;
+}
+.border-radius-100 {
+  border-radius: 100px;
 }
 .font-size-10{
   font-size: 10px !important;
@@ -380,6 +441,12 @@ export default {
 }
 .font-size-12{
   font-size: 12px !important;
+}
+.font-size-13{
+  font-size: 13px !important;
+}
+.font-size-14{
+  font-size: 14px !important;
 }
 .font-size-15{
   font-size: 15px !important;
@@ -393,9 +460,25 @@ export default {
 .font-size-20{
   font-size: 20px !important;
 }
+.font-size-22{
+  font-size: 22px !important;
+}
+.font-size-24{
+  font-size: 24px !important;
+}
+.font-size-26{
+  font-size: 26px !important;
+}
+.font-size-28{
+  font-size: 28px !important;
+}
+.font-size-30{
+  font-size: 30px !important;
+}
 
 .bg-light-orange {
-    background: rgb(255 253 241) !important;
+    /* background: rgb(255 253 241) !important; */
+    background: rgb(252 234 234) !important;
 }
 
 .bg-light-gray {
@@ -436,5 +519,42 @@ export default {
     border: 2px dashed rgb(4, 126, 175) !important;
     /* width: 100% !important;
     height: 100% !important; */
+}
+
+.text_by_other {
+    background: #e4e6eb;
+    color: #000;
+    margin: 0px;
+    padding: 10px 10px 10px 10px;
+    border-radius: 20px 15px 15px 0px;
+}
+.text_by_me {
+    background: rgb(4, 126, 175);
+    color: #FFF;
+    padding: 10px 10px 10px 10px;
+    border-radius: 15px 20px 0px 15px;
+}
+.text_by_me a{
+    color: rgb(200, 255, 0);
+}
+.text_by_me a:hover{
+    color: rgba(200, 255, 0, 0.651);
+}
+.comment_block_white{
+  padding: 5px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
+}
+.comment_block_gray{
+  padding: 5px;
+  background-color: #e4e6eb;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  margin-top: 8px;
+  border-radius: 25px;
+}
+.border-right-light-gray{
+  border-right: 2px solid #b8b8b8;
 }
 </style>

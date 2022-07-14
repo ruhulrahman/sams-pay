@@ -25,6 +25,10 @@
           <div class="row">
             <div class="col-6 col-md-6">
               <h3>All Lists</h3>
+              <small @click="getListData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + filterCountData.total_count"></small>
+              <small @click="getStatusWiseIntakeListData('intake_status_published')" class="cursor-pointer badge badge-pill badge-light-success mr-1" v-html="'Active - ' + filterCountData.active_count"></small>
+              <small @click="getStatusWiseIntakeListData('intake_status_draft')" class="cursor-pointer badge badge-pill badge-light-warning mr-1" v-html="'Draft - ' + filterCountData.draft_count"></small>
+              <small @click="getStatusWiseIntakeListData('intake_status_closed')" class="cursor-pointer badge badge-pill badge-light-danger mr-1" v-html="'Closed - ' + filterCountData.closed_count"></small>
             </div>
           </div>
         </div>
@@ -36,14 +40,14 @@
                   <th>SL</th>
                   <th>Intake Name</th>
                   <th class="text-center">Agent</th>
-                  <th>Student</th>
+                  <th class="text-center">Student</th>
                   <!-- <th class="text-center">Auto Verified</th> -->
                   <!-- <th>Dispute Req</th> -->
-                  <th>Timeline</th>
+                  <th>Submission Deadline</th>
                   <th>Status</th>
-                  <th>Found</th>
+                  <th class="text-center">Found</th>
                   <!-- <th>Matched</th> -->
-                  <th>Verified</th>
+                  <th class="text-center">Verified</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -115,11 +119,11 @@
                         <span
                           class="d-block"
                           v-html="dDate(item.start)"
-                          v-tooltip="'Intake Start Date'"
+                          v-tooltip="'Submission Start Date'"
                         ></span>
                       </div>
                       <div :class="withinDeadlineCheck(new Date(), new Date(item.start), new Date(item.deadline)) == true ? 'font-weight-bolder text-dark' : ''">
-                        <span class="d-block" v-html="dDate(item.deadline)" v-tooltip="'Intake End Date'"></span>
+                        <span class="d-block" v-html="dDate(item.deadline)" v-tooltip="'Submission End Date'"></span>
                         <!-- <small v-if="checkCurrentDateGreaterThenDate(item.deadline)" class="badge badge-light-danger">Expired</small> -->
                       </div>
                     </div>
@@ -139,7 +143,10 @@
                   </td>
 
                   <td class="found text-center">
-                    <span v-if="item.bulk_students" v-html="item.bulk_students"></span>
+                    <router-link v-if="item.bulk_students" :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
+                        <span v-tooltip="'Open Bulk Verification List'" v-html="item.bulk_students">
+                        </span>
+                    </router-link>
                     <span v-else>-</span>
                   </td>
                   <!-- <td class="matched text-center">
@@ -213,16 +220,23 @@
                     </div>
 
                     <div v-show="row_vstatus_check(item, 'bulk_student_verified')">
+                      <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
                       <span v-if="item.verified_at" class="badge badge-pill badge-light-success" v-tooltip="dDate(item.verified_at.created_at)">
                         <i class="fa fa-check mr-25 text-success"></i>
                         Verified
                       </span>
-                      <router-link v-if="item.bulk_v_students" :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
+                      </router-link>
+                      <!-- <router-link :to="'/gateway/bulk-verfication-list/'+hash_id(item.id)">
                         <span v-if="item.verified_at" class="badge badge-pill badge-light-success ml-50" v-tooltip="'Bulk Verification List'">
                           <i class="fa fa-list text-success"></i>
                         </span>
-                      </router-link>
+                      </router-link> -->
+
+                      <span v-if="item.verified_at" class="badge badge-pill badge-light-warning ml-50" v-tooltip="'Re-Upload'" v-on:click="remove_and_reupload_bulk_v_data(item)">
+                        <i class="fa fa-upload"></i>
+                      </span>
                       <div>
+
                         <small class="d-block" v-if="item.bulk_v_students">Total Verified: {{ item.bulk_v_students }}</small>
                         <small class="d-block" v-if="item.bulk_v_agent_not_matched">Agent Not Matched: {{ item.bulk_v_agent_not_matched }}</small>
                         <small class="d-block" v-if="item.bulk_v_student_not_matched">Student Not Matched: {{ item.bulk_v_student_not_matched }}</small>
@@ -281,6 +295,9 @@ import Swal from 'sweetalert2';
 
 export default {
   name: "AllApplication",
+  metaInfo: {
+      titleTemplate: 'UCLan | All List'
+  },
   components: {
     MainLayout,
     BPagination,
@@ -291,6 +308,7 @@ export default {
   },
   data: () => {
     return {
+      filterCountData: {},
       agencyList: [],
       listData: null,
       bv_status: [],
@@ -395,33 +413,12 @@ export default {
       var ref = this;
       var jq = ref.jq();
       try {
-        const params = Object.assign(
-          {},
-          {
-            page: this.pagination.currentPage,
-            per_page: this.pagination.perPage,
-          }
-        );
+        const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage });
         ref.wait_me(".wait_me_list_data");
-        var res = await jq.get(
-          ref.url("api/v1/uclan/ajax/gateway_all_applications"),
-          params
-        );
+        var res = await jq.get(ref.url("api/v1/uclan/ajax/gateway_all_applications"), params);
         this.listData = res.data.map((item) => {
-          // const instakeStatus = {
-          //     instake_status: item.intake_status,
-          // }
-          const instakeStatus = Object.assign(
-            {},
-            item.intake_status,
-            JSON.parse(item.intake_status.data)
-          );
-          return Object.assign(
-            {},
-            item,
-            JSON.parse(item.bulk_verification_status_data),
-            { intake_status: instakeStatus }
-          );
+          const instakeStatus = Object.assign({}, item.intake_status, JSON.parse(item.intake_status.data));
+          return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus });
         });
         this.paginationData(res);
         // console.log('this.listData', this.listData)
@@ -614,7 +611,7 @@ export default {
     reload_to_all_lists: function(){
 
       Swal.fire({
-        title: 'Porcessing...',
+        title: 'Processing...',
         text: 'This process will take time. Meanwhile you can leave this page or visit other page.',
         showCancelButton: false,
         confirmButtonText: 'Ok',
@@ -626,7 +623,88 @@ export default {
         this.getListData();
       });
 
-    }
+    },
+    getIntakeStatusCount: async function () {
+        var ref=this;
+        var jq=ref.jq();
+        try {
+            ref.wait_me('.intake-list-table');
+            var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
+            this.filterCountData = res.data
+        } catch (err) {
+            ref.alert(ref.err_msg(err), 'error');
+        }
+        finally {
+            ref.wait_me('.intake-list-table', 'hide');
+        }
+    },
+    getStatusWiseIntakeListData: async function(status){
+
+        var ref=this;
+        var jq=ref.jq();
+
+        try {
+          const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage, status: status });
+          ref.wait_me(".wait_me_list_data");
+          var res = await jq.get(ref.url("api/v1/uclan/ajax/gateway_all_applications"), params);
+          this.listData = res.data.map((item) => {
+            const instakeStatus = Object.assign({}, item.intake_status, JSON.parse(item.intake_status.data));
+            return Object.assign({}, item, JSON.parse(item.bulk_verification_status_data), { intake_status: instakeStatus });
+          });
+          this.paginationData(res);
+        } catch (err) {
+          ref.alert(ref.err_msg(err), "error");
+        } finally {
+          ref.wait_me(".wait_me_list_data", "hide");
+        }
+    },
+    remove_and_reupload_bulk_v_data: async function(intake){
+
+      console.log(intake);
+
+			var swal_confirm = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-warning mr-1',
+					cancelButton: 'btn btn-light'
+				},
+				buttonsStyling: false
+			});
+
+			var {isConfirmed} = await swal_confirm.fire({
+				title: 'Confirmation!',
+				html: `All previous auto verified data for the intake <strong>${intake.intake_name}</strong> will be deleted. To confirm re-upload process press <strong>Yes</strong>`,
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes'
+			});
+
+			if(isConfirmed){
+
+				var ref=this;
+				var jq=ref.jq();
+				var url=ref.url('api/v1/uclan/ajax/remove_and_reupload_bulk_v_data');
+
+				var form_data={
+          intake_id: intake.id
+				};
+
+				try{
+
+					ref.wait_me('.uni-comm-configs');
+					var res=await jq.post(url, form_data);
+					ref.alert(res.msg);
+
+          ref.goto_bulk_import(intake);
+
+				}catch(err){
+					ref.alert(ref.err_msg(err), 'error');
+				}finally{
+					ref.wait_me('.uni-comm-configs', 'hide');
+				}
+
+			}
+
+		}
   },
   computed: {
     store_countries: function () {
@@ -648,6 +726,7 @@ export default {
     feather.replace();
     this.getBulkStudentVerificationStatusList();
     this.getListData();
+    this.getIntakeStatusCount()
   },
 };
 </script>

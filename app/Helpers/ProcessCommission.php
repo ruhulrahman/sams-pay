@@ -65,7 +65,7 @@ class ProcessCommission{
         if($sub_comm_type_id==6){ //Region wise
           
           if(empty($ct['region_ids'])){
-            throw new Exception("Plese select at least on region for all region wise commission config type.");
+            throw new Exception("Please select at least on region for all region wise commission config type.");
           }else{
             $ct['region_ids']=collect($ct['region_ids'])->map(function($v){
               return (Int) $v;
@@ -75,7 +75,7 @@ class ProcessCommission{
         }elseif($sub_comm_type_id==7){ //Country wise
 
           if(empty($ct['country_ids'])){
-            throw new Exception("Plese select at least on county for all region wise commission config type.");
+            throw new Exception("Please select at least on county for all region wise commission config type.");
           }else{
             $ct['country_ids']=collect($ct['country_ids'])->map(function($v){
               return (Int) $v;
@@ -85,7 +85,7 @@ class ProcessCommission{
         }elseif($sub_comm_type_id==8){ //Agent wise
 
           if(empty($ct['agent_ids'])){
-            throw new Exception("Plese select at least on agent company for all region wise commission config type.");
+            throw new Exception("Please select at least on agent company for all region wise commission config type.");
           }else{
             $ct['agent_ids']=collect($ct['agent_ids'])->map(function($v){
               return (Int) $v;

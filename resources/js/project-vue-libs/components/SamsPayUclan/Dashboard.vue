@@ -1,6 +1,20 @@
 <template>
 <section class="dashboard">
-    <main-layout>
+  <main-layout class="content-wrapper">
+
+		<div class="row mb-2 clear-or-reset" v-if="permission_check('reset_all_data')">
+			<div class="col text-right">
+				<button class="btn btn-outline-danger mr-1" v-if="info.intake_exists" v-on:click="confirm_clear_all_data()">
+					<i class="fa fa-trash" aria-hidden="true"></i>
+					Clear Gateway Data
+				</button>
+				<!-- <button v-else class="btn btn-outline-warning" v-on:click="confirm_reset_all_data()">							
+					<i class="fa fa-refresh" aria-hidden="true"></i>
+					Restore Dummy Data
+				</button> -->
+			</div>
+		</div>
+
 		<div class="row mb-1">
 			<div class="col-12">
 				<div class="card">
@@ -64,16 +78,16 @@
 
                     <div class="card-header">
 						<h4 class="card-title" v-if="intakeItem" v-html="intakeItem.name"></h4>
-						<div class="d-flex align-items-center">
+						<!-- <div class="d-flex align-items-center">
 								<p class="card-text font-small-2 mr-25 mb-0">
 									Intake Period: {{ intakeItem ? dDate(intakeItem.start_date) : '' }} - {{ intakeItem ? dDate(intakeItem.end_date) : '' }}
 								</p>
-						</div>
+						</div> -->
 						<button type="button" @click="toggle_filter()" v-tooltip="'Set Default Intake'" class="btn btn-primary btn-sm waves-effect waves-float waves-light"><i class="fa fa-cog"></i></button>
                     </div>
                     <div class="card-body statistics-body">
                         <div class="row">
-                            <div class="col-xl-4 col-sm-6 col-12 mb-2 mb-xl-0">
+                            <div class="col-xl-3 col-sm-6 col-12 mb-2 mb-xl-0">
                                 <div class="media">
                                     <div class="avatar bg-light-primary mr-2">
                                         <div class="avatar-content">
@@ -82,7 +96,20 @@
                                     </div>
                                     <div class="media-body my-auto">
                                         <h4 class="font-weight-bolder mb-0" v-html="submission_statistics.agents_submitted"></h4>
-                                        <p class="card-text font-small-3 mb-0">Total Agents Submitted</p>
+                                        <p class="card-text font-small-3 mb-0">Agents Submitted</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-12 mb-2 mb-xl-0">
+                                <div class="media">
+                                    <div class="avatar bg-light-primary mr-2">
+                                        <div class="avatar-content">
+                                            <i data-feather="inbox" class="avatar-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body my-auto">
+                                        <h4 class="font-weight-bolder mb-0" v-html="submission_statistics.agents_no_issue"></h4>
+                                        <p class="card-text font-small-3 mb-0">No Issue Agents</p>
                                     </div>
                                 </div>
                             </div>
@@ -99,7 +126,7 @@
                                     </div>
                                 </div>
                             </div> -->
-                            <div class="col-xl-4 col-sm-6 col-12 mb-2 mb-sm-0">
+                            <div class="col-xl-3 col-sm-6 col-12 mb-2 mb-sm-0">
                                 <div class="media">
                                     <div class="avatar bg-light-danger mr-2">
                                         <div class="avatar-content">
@@ -108,11 +135,11 @@
                                     </div>
                                     <div class="media-body my-auto">
                                         <h4 class="font-weight-bolder mb-0" v-html="submission_statistics.students_submitted"></h4>
-                                        <p class="card-text font-small-3 mb-0">Total Students Submitted</p>
+                                        <p class="card-text font-small-3 mb-0">Students Submitted</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xl-4 col-sm-6 col-12">
+                            <div class="col-xl-3 col-sm-6 col-12">
                                 <div class="media">
                                     <div class="avatar bg-light-success mr-2">
                                         <div class="avatar-content">
@@ -394,9 +421,13 @@ import feather from 'feather-icons';
 import VueApexCharts from 'vue-apexcharts';
 // import { BDropdown, BDropdownItem } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
+import Swal from 'sweetalert2';
 
 export default{
 	name: 'Dashbaord',
+    metaInfo: {
+        titleTemplate: 'UCLan | Dashbaord'
+    },
 	components:{
 		MainLayout,
 		VueApexCharts,
@@ -405,6 +436,7 @@ export default{
 	},
 	data:()=>{
 		return {
+      windowWidth: window.innerHeight,
 			treeselectIntakeList: [],
 			flag: {
 				show_filter: false
@@ -416,6 +448,7 @@ export default{
 			autoVerifyData: {},
 			conversionData: {},
 			info:{
+				intake_exists: true,
 				total_agents:0,
 				newly_signed_agents:0,
 				g_statistics_periods:[
@@ -426,6 +459,7 @@ export default{
 			},
 			submission_statistics:{
 				agents_submitted: 0,
+				agents_no_issue: 0,
 				agent_due_to_submit: 0,
 				students_submitted: 0,
 				projected_commission: 0
@@ -686,7 +720,10 @@ export default{
         },
 		getDataByIntake: async function(intake_id) {
 			// const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
-			const ObjectIntake = this.intakeList.find(item => item.id == intake_id)
+			let ObjectIntake
+			if (this.intakeList && this.intakeList.length) {
+				ObjectIntake = this.intakeList.find(item => item.id == intake_id)
+			}
 			this.intakeItem = ObjectIntake ? ObjectIntake : {}
 			this.dashboard_init_data(intake_id)
 			this.dashboard_gateway_statistics(intake_id)
@@ -696,7 +733,7 @@ export default{
 
 			var ref=this;
 			var jq=ref.jq();
-			var url=ref.url('api/v1/university/ajax/dashboard_init_data');
+			var url=ref.url('api/v1/uclan/ajax/dashboard_init_data');
 
 			try{
 				const params = { intake_id: intake_id}
@@ -706,6 +743,9 @@ export default{
 				ref.agent_statistics.series=res.data.agent_statistics_series;
 				ref.submission_statistics=res.data.submission_statistics;
 				ref.agentStudentList=res.data.agentStudentList;
+
+				ref.info.intake_exists=res.data.intake_exists;
+
 			}catch(error){
 				console.log(error);
 			}
@@ -727,79 +767,241 @@ export default{
 			}
 
 		},
-        getIntakeList: async function(){
+		getIntakeList: async function(){
 
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_list'));
-				if (res.data.list) {
-					this.intakeList = res.data.list
-					this.treeselectIntakeList = res.data.list.map(item => {
-						return {
-							id: item.id,
-							label: item.name
+				var ref=this;
+				var jq=ref.jq();
+				try {
+						var res = await jq.get(ref.url('api/v1/university/ajax/get_intake_list'));
+		if (res.data.list) {
+			this.intakeList = res.data.list
+			this.treeselectIntakeList = res.data.list.map(item => {
+				return {
+					id: item.id,
+					label: item.name
+				}
+			})
+			if (this.treeselectIntakeList && this.treeselectIntakeList.length) {
+				this.search.intake_id = this.treeselectIntakeList[0].id
+			}
+		}
+
+				} catch (err) {
+						ref.alert(ref.err_msg(err), 'error');
+				}
+		},
+		getAutoVerifyStudentData: async function(intake_id){
+
+				var ref=this;
+				var jq=ref.jq();
+				try {
+		ref.wait_me(".wait_me");
+		const params = { intake_id: intake_id}
+						var res = await jq.get(ref.url('api/v1/university/ajax/get_auto_verify_student_data_by_intake'), params);
+		this.autoVerifyData = res.data.auto_verify_data
+		this.auto_verified_statistics.series = [res.data.auto_verify_data.total_verify_percentage]
+		this.conversionData = res.data.conversion_data
+		this.conversion_statistics.series = [res.data.conversion_data.total_approved_percentage]
+		// console.log('Res', res)
+				} catch (err) {
+						ref.alert(ref.err_msg(err), 'error');
+				} finally {
+		ref.wait_me(".wait_me", "hide");
+	}
+		},
+		getDefaultIntake: async function(){
+
+				var ref=this;
+				var jq=ref.jq();
+				try {
+		ref.wait_me(".wait_me");
+						var res = await jq.get(ref.url('api/v1/university/ajax/get_default_intake_by_auth_user'));
+		if (res.data.intake) {
+			this.search.intake_id = res.data.intake.intake_id
+		}
+		this.getDataByIntake(this.search.intake_id)
+				} catch (err) {
+						ref.alert(ref.err_msg(err), 'error');
+				} finally {
+		ref.wait_me(".wait_me", "hide");
+	}
+		},
+		setDefaultUniIntake: async function(){
+
+				var ref=this;
+				var jq=ref.jq();
+				try {
+		ref.wait_me(".wait_me");
+						var res = await jq.post(ref.url('api/v1/university/ajax/set_defualt_uni_intake_for_user'), this.search);
+		this.getDefaultIntake()
+		this.toggle_filter()
+		ref.alert(res.msg)
+				} catch (err) {
+						ref.alert(ref.err_msg(err), 'error');
+				} finally {
+		ref.wait_me(".wait_me", "hide");
+	}
+		},
+		confirm_clear_all_data: function(){
+
+			var ref=this;
+
+			const customSwal = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-outline-danger mr-1',
+					cancelButton: 'btn btn-outline-secondary'
+				},
+				buttonsStyling: false
+			});
+
+			customSwal.fire({
+				title: 'Are you sure?',
+				text: "All data will be removed and this action can't be undo.",
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes, Clear Data',
+				reverseButtons: true
+			}).then((result)=>{
+				if (result.isConfirmed){
+
+					customSwal.fire({
+						title: 'Password',
+						text: 'Insert login password',
+						input: 'password',
+						inputPlaceholder: 'Password',
+						inputAttributes: {
+							autocapitalize: 'off'
+						},
+						showCancelButton: true,
+						confirmButtonText: 'Confirm',
+						reverseButtons: true,
+						showLoaderOnConfirm: true,
+						preConfirm: (password) => {
+
+							if(!password){
+								Swal.showValidationMessage(
+									"Please insert valid password"
+								)
+							}
+
+						},
+						allowOutsideClick: () => !Swal.isLoading()
+					}).then((result)=>{
+						if(result.isConfirmed){
+
+							(async function(){
+
+								let jq=ref.jq();
+								let url=ref.url('api/v1/uclan/ajax/clear_all_gateway_data');
+
+								ref.wait_me('.content-wrapper');
+
+								try{
+
+									var res=await jq.post(url, {
+										password: result.value
+									});
+
+									ref.alert(res.msg);
+
+									await ref.getIntakeList();
+									await ref.getDefaultIntake();
+									
+								}catch(err){
+									ref.alert(ref.err_msg(err), 'error');
+								}finally{
+									ref.wait_me('.content-wrapper', 'hide');
+								}
+
+							})();
+
 						}
-					})
-					this.search.intake_id = this.treeselectIntakeList[0].id
+					});
+
 				}
+			});
+			
+		},
+		confirm_reset_all_data: function(){
 
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
-        getAutoVerifyStudentData: async function(intake_id){
+			var ref=this;
 
-            var ref=this;
-            var jq=ref.jq();
-            try {
-				ref.wait_me(".wait_me");
-				const params = { intake_id: intake_id}
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_auto_verify_student_data_by_intake'), params);
-				this.autoVerifyData = res.data.auto_verify_data
-				this.auto_verified_statistics.series = [res.data.auto_verify_data.total_verify_percentage]
-				this.conversionData = res.data.conversion_data
-				this.conversion_statistics.series = [res.data.conversion_data.total_approved_percentage]
-				console.log('Res', res)
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            } finally {
-				ref.wait_me(".wait_me", "hide");
-			}
-        },
-        getDefaultIntake: async function(){
+			const customSwal = Swal.mixin({
+				customClass: {
+					confirmButton: 'btn btn-outline-danger mr-1',
+					cancelButton: 'btn btn-outline-secondary'
+				},
+				buttonsStyling: false
+			});
 
-            var ref=this;
-            var jq=ref.jq();
-            try {
-				ref.wait_me(".wait_me");
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_default_intake_by_auth_user'));
-				if (res.data.intake) {
-					this.search.intake_id = res.data.intake.intake_id
+			customSwal.fire({
+				title: 'Are you sure?',
+				text: "All data will be reset to default and this action can't be undo.",
+				icon: 'warning',
+				showCancelButton: true,
+				confirmButtonText: 'Yes, Restore Data',
+				reverseButtons: true
+			}).then((result)=>{
+				if (result.isConfirmed){
+
+					customSwal.fire({
+						title: 'Password',
+						text: 'Insert login password',
+						input: 'password',
+						inputPlaceholder: 'Password',
+						inputAttributes: {
+							autocapitalize: 'off'
+						},
+						showCancelButton: true,
+						confirmButtonText: 'Confirm',
+						reverseButtons: true,
+						showLoaderOnConfirm: true,
+						preConfirm: (password) => {
+
+							if(!password){
+								Swal.showValidationMessage(
+									"Please insert valid password"
+								)
+							}
+
+						},
+						allowOutsideClick: () => !Swal.isLoading()
+					}).then((result)=>{
+						if(result.isConfirmed){
+
+							(async function(){
+
+								let jq=ref.jq();
+								let url=ref.url('api/v1/uclan/ajax/reset_all_gateway_data');
+
+								ref.wait_me('.content-wrapper');
+
+								try{
+
+									var res=await jq.post(url, {
+										password: result.value
+									});
+
+									ref.alert(res.msg);
+
+									await ref.getIntakeList();
+									await ref.getDefaultIntake();
+									
+								}catch(err){
+									ref.alert(ref.err_msg(err), 'error');
+								}finally{
+									ref.wait_me('.content-wrapper', 'hide');
+								}
+
+							})();
+
+						}
+					});
+
 				}
-				this.getDataByIntake(this.search.intake_id)
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            } finally {
-				ref.wait_me(".wait_me", "hide");
-			}
-        },
-        setDefaultUniIntake: async function(){
-
-            var ref=this;
-            var jq=ref.jq();
-            try {
-				ref.wait_me(".wait_me");
-                var res = await jq.post(ref.url('api/v1/university/ajax/set_defualt_uni_intake_for_user'), this.search);
-				this.getDefaultIntake()
-				this.toggle_filter()
-				ref.alert(res.msg)
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            } finally {
-				ref.wait_me(".wait_me", "hide");
-			}
-        },
+			});
+			
+		}
 	},
 	created: function(){
 		this.setup_urls();

@@ -1,6 +1,6 @@
 <template>
 <section class="main-header">
-
+    <!-- {{ windowWidth }} -->
     <!-- BEGIN: Header-->
     <nav class="header-navbar navbar-expand-lg navbar navbar-fixed align-items-center navbar-shadow navbar-brand-center" data-nav="brand-center">
         <!-- <div class="navbar-header d-xl-block d-none">
@@ -12,17 +12,35 @@
                 </li>
             </ul>
         </div> -->
+    <!-- <ul class="nav navbar-nav d-xl-none">
+      <li class="nav-item">
+        <b-link
+          class="nav-link"
+          @click="toggleVerticalMenuActive"
+        >
+          <feather-icon
+            icon="MenuIcon"
+            size="21"
+          />
+        </b-link>
+      </li>
+    </ul> -->
         <div class="navbar-container d-flex content">
-            <div class="bookmark-wrapper d-flex align-items-center">
-                <!-- <ul class="nav navbar-nav d-xl-none">
-                    <li class="nav-item"><a class="nav-link menu-toggle" href="javascript:void(0);"><i class="ficon" data-feather="menu"></i></a></li>
+            <div class="d-flex align-items-center">
+                <ul class="nav navbar-nav d-xl-none mr-50">
+                    <li class="nav-item">
+                        <!-- <a class="nav-link menu-toggle" href="javascript:void(0);">
+                            <i class="ficon" data-feather="menu"></i>
+                        </a> -->
+                        <i class="fa fa-bars font-size-20 hand text-uclan" @click="toggle_modal_form()"></i>
+                    </li>
                 </ul>
-                <ul class="nav navbar-nav bookmark-icons">
+                <!-- <ul class="nav navbar-nav bookmark-icons">
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-chat.html" data-toggle="tooltip" data-placement="top" title="Chat"><i class="ficon" data-feather="message-square"></i></a></li>
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-calendar.html" data-toggle="tooltip" data-placement="top" title="Calendar"><i class="ficon" data-feather="calendar"></i></a></li>
                     <li class="nav-item d-none d-lg-block"><a class="nav-link" href="app-todo.html" data-toggle="tooltip" data-placement="top" title="Todo"><i class="ficon" data-feather="check-square"></i></a></li>
                 </ul> -->
-                <ul class="nav navbar-nav">
+                <ul class="nav navbar-nav mr-auto">
                     <!-- <li class="nav-item d-none d-lg-block"><a class="nav-link bookmark-star"><i class="ficon text-warning" data-feather="star"></i></a>
                         <div class="bookmark-input search-input">
                             <div class="bookmark-input-icon"><i data-feather="search"></i></div>
@@ -64,7 +82,7 @@
                         </li>
                         <li class="scrollable-container media-list" v-if="list.bell_notifications.length">
                             <a class="d-flex" v-for="(row, index) in list.bell_notifications" :key="index">
-                                <div v-on:click="goto_url(row)" class="media d-flex align-items-start">
+                                <div class="media d-flex align-items-start">
                                     <div class="media-left">
                                         <div class="avatar bg-light-primary">
                                             <div class="avatar-content" v-html="avatarText(row.creator)"></div>
@@ -72,20 +90,21 @@
                                     </div>
                                     <div class="media-body">
                                         <p class="media-heading">
-                                            <span class="font-weight-bolder" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder text-uclan" v-if="row.url" v-on:click="goto_url(row)" v-html="row.subject+': '"></span>
+                                            <span class="font-weight-bolder" v-else v-html="row.subject+': '"></span>
                                             <span v-html="row.msg"></span>
                                         </p>
                                         <small class="notification-text">
                                             <i class="fa fa-user-o mr-25" aria-hidden="true"></i>
                                             <span v-html="row.creator"></span>
                                             <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                                            <span v-html="dDate(row.created_at)"></span>
-                                            &bull;
-                                            <span v-html="dDate(row.created_at, 'hh:mm A')"></span>
+                                            <span v-html="dNow(row.created_at)"></span>
+                                            <!-- &bull;
+                                            <span v-html="dDate(row.created_at, 'hh:mm A')"></span> -->
                                         </small>
                                     </div>
                                     <div class="my-auto">                               
-                                        <i class="fa fa-check-square-o" aria-hidden="true" v-tooltip="'Mark as Read'" v-on:click="bell_notification_mark_as_read(row.id, index)"></i>
+                                        <i class="fa fa-times-circle text-secondary font-size-18" aria-hidden="true" v-tooltip="'Close'" v-on:click="bell_notification_mark_as_read(row.id, index)"></i>
                                     </div>
                                 </div>
                             </a>
@@ -101,7 +120,7 @@
                 </li>
                 
                 <li class="nav-item dropdown dropdown-user" :class="flag.acc_dropdown?'show':''">
-                    <a class="nav-link dropdown-toggle dropdown-user-link" id="dropdown-user" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" v-on:click="acc_dropdown()">
+                    <a class="nav-link dropdown-toggle dropdown-user-link" id="dropdown-user" href="javascript:void(0);" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" v-on:click="acc_dropdown()"  v-click-outside="close_acc_dropdown">
 
                         <div class="user-nav d-sm-flex d-none">
                             <span class="user-name font-weight-bolder" v-html="cn(store_auth_user, 'name', 'User')"></span>
@@ -116,6 +135,9 @@
                     <div class="dropdown-menu dropdown-menu-right" :class="flag.acc_dropdown?'show':''" aria-labelledby="dropdown-user">
                         <!-- <a class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="user"></i> Profile</a> -->
                         <!-- <a v-on:click="logout()" class="dropdown-item" href="javascript:void(0)"><i class="mr-50" data-feather="power"></i> Logout</a> -->
+                        <router-link to="/user/change-password" class="dropdown-item">
+                            <i class="mr-50" data-feather="key"></i> Change Password
+                        </router-link>
                         <router-link to="/logout" class="dropdown-item">
                             <i class="mr-50" data-feather="power"></i> Logout
                         </router-link>
@@ -197,21 +219,28 @@
             </a></li>
     </ul> -->
     <ul class="main-search-list-defaultlist-other-list d-none">
-        <li class="auto-suggestion justify-content-between"><a class="d-flex align-items-center justify-content-between w-100 py-50">
-                <div class="d-flex justify-content-start"><span class="mr-75" data-feather="alert-circle"></span><span>No results found.</span></div>
-            </a></li>
+        <li class="auto-suggestion justify-content-between">
+            <a class="d-flex align-items-center justify-content-between w-100 py-50">
+                <div class="d-flex justify-content-start">
+                    <span class="mr-75" data-feather="alert-circle"></span>
+                    <span>No results found.</span>
+                </div>
+            </a>
+        </li>
     </ul>
     <!-- END: Header-->
 
     <!-- BEGIN: Main Menu-->
     <div class="horizontal-menu-wrapper">
-        <div class="header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl" role="navigation">
+        <!-- <div class="header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border container-xxl" role="navigation"> -->
+        <div class="header-navbar navbar-expand-sm navbar navbar-horizontal floating-nav navbar-light navbar-shadow menu-border" role="navigation">
             <div class="navbar-header">
                 <ul class="nav navbar-nav flex-row">
                     <li class="nav-item mr-auto">
                         <!-- <a class="navbar-brand" href="#">
                             <img src="images/logo.png" width="70">
                         </a> -->
+                        
                     </li>
                     <li class="nav-item nav-toggle"><a class="nav-link modern-nav-toggle pr-0" data-toggle="collapse"><i class="d-block d-xl-none text-primary toggle-icon font-medium-4" data-feather="x"></i></a></li>
                 </ul>
@@ -220,6 +249,7 @@
             <!-- Horizontal menu content-->
             <div class="navbar-container main-menu-content" data-menu="menu-container">
                 <!-- include includes/mixins-->
+
                 <ul class="nav navbar-nav navbar-right" id="main-menu-navigation" data-menu="menu-navigation">
                     <template v-for="row in list.nav_menu">
                         <li v-if="permission_check(row.permission)" class="dropdown nav-item" data-menu="dropdown" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
@@ -254,7 +284,6 @@
                     </template>
                 </ul>
 
-
                 <!-- <ul class="nav navbar-nav navbar-right" id="main-menu-navigation">
                     <template>
                         <li class="dropdown nav-item">
@@ -275,7 +304,8 @@
     <div class="app-content content ">
         <div class="content-overlay"></div>
         <div class="header-navbar-shadow"></div>
-        <div class="content-wrapper container-xxl p-0">
+        <!-- <div class="content-wrapper container-xxl p-0"> -->
+        <div class="content-wrapper">
 
             <!-- <div class="content-header row">
                 <div class="col">
@@ -301,23 +331,83 @@
 
     <!-- BEGIN: Footer-->
     <footer class="footer footer-static footer-light">
-        <p class="clearfix mb-0"><span class="float-md-left d-block d-md-inline-block mt-25">COPYRIGHT &copy; University of Central Lancashire 2021</span></p>
+        <p class="clearfix mb-0"><span class="float-md-left d-block d-md-inline-block mt-25">COPYRIGHT &copy; University of Central Lancashire {{ dYear(new Date()) }}</span></p>
     </footer>
     <button class="btn btn-primary btn-icon scroll-top" type="button"><i data-feather="arrow-up"></i></button>
     <!-- END: Footer-->
+
+    <div class="row">
+                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <sidebar-left 
+                        :show_sidebar="flag.show_modal_form"
+                        v-on:toggle-sidebar="toggle_modal_form()"
+                        title="Mobile Menu"
+                        >
+                        <h4>
+                            <span class="align-middle">Menu</span>
+                        </h4>
+                        <ul class="nav navbar-nav mobile_menu">
+                            <template v-for="row in list.nav_menu">
+                                <li v-if="permission_check(row.permission)" class="dropdown nav-item" :key="row.id" v-on:mouseover="open_nav_submenu(row)" v-on:mouseleave="close_nav_submenu(row)" :class="active_nav(row)">
+                                        <router-link v-if="row.url" class="nav-link d-flex align-items-center" :to="row.url">
+                                            <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                                            <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
+                                            <span v-html="row.label"></span>
+                                        </router-link>
+                                        <a v-else class="nav-link d-flex align-items-center" href="javascript:void(0)">
+                                            <i v-if="!row.icon_type" :data-feather="row.icon"></i>
+                                            <i v-if="row.icon_type=='fontawesome'" :class="row.icon"></i>
+                                            <span v-html="row.label"></span>
+                                        </a>
+                                    <ul class="dropdown-menu" v-if="row.children">
+                                        <template v-for="inner_row in row.children">
+                                            <li v-if=" permission_check(inner_row.permission)" :key="inner_row.id">
+                                                <div>
+                                                    <router-link v-if="inner_row.url" class="dropdown-item d-flex align-items-center" :to="inner_row.url" :class="active_nav(inner_row)">
+                                                        <i v-if="!inner_row.icon_type" :data-feather="inner_row.icon"></i>
+                                                        <i v-if="inner_row.icon_type=='fontawesome'" :class="inner_row.icon"></i>
+                                                        <span v-html="inner_row.label"></span>
+                                                    </router-link>
+                                                    <a v-else class="dropdown-item d-flex align-items-center" href="javascript:void(0)">
+                                                        <i :data-feather="inner_row.icon"></i>
+                                                        <span v-html="inner_row.label"></span>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </li>
+                            </template>
+                        </ul>
+                    </sidebar-left>
+                </div>
+            </div>
 
 </section>
 </template>
 
 <script>
 import feather from 'feather-icons';
+// import { Slide } from 'vue-burger-menu'
+import SidebarLeft from '../SidebarLeft';
 
 export default{
     name: 'MainLayout',
-    props:[],
-    components:{},
+    // props: {
+    //     toggleVerticalMenuActive: {
+    //         type: Function,
+    //         default: () => {},
+    //     },
+    // },
+    components:{
+        // Slide
+        SidebarLeft
+    },
     data:()=>{
         return {
+            windowWidth: window.innerHeight,
+            success: false,
             list:{
                 nav_menu: [
                     {
@@ -334,6 +424,9 @@ export default{
                         icon:'users',
                         url: '/agency-list',
                         permission: 'agent_management',
+                        active_routes: [
+                            'AddNewAgent', 'AddNewMultipleAgent'
+                        ],
                         // expand:false,
                         // children:[
                         //     {
@@ -360,6 +453,15 @@ export default{
                         url:null,
                         expand:false,
                         permission: 'gateway',
+                        active_routes: [
+                            'AddAgentMultipleStudent',
+                            'DisputedStudentList',
+                            'IntakeWiseAgentList',
+                            'AddAgentMultipleStudent',
+                            'AgentWiseStudentList',
+                            'BulkVerficationUpload',
+                            'DisputedStudentListByIntake',
+                        ],
                         children:[
                             {
                                 id:'all_lists',
@@ -388,6 +490,20 @@ export default{
                                 url:'/gateway/dispute-list',
                                 icon:'file-text',
                                 permission: 'dispute_list',
+                            },
+                            {
+                                id:'invoice_list',
+                                label:'invoices List',
+                                url:'/gateway/invoice-intake-list',
+                                icon:'file-text',
+                                permission: 'invoices',
+                            },
+                            {
+                                id:'advanced_student_search',
+                                label:'Advanced Search',
+                                url:'/gateway/advanced-student-search',
+                                icon:'file-text',
+                                permission: 'advanced_student_search',
                             },
                         ]
                     },{
@@ -422,13 +538,27 @@ export default{
                     },
                     {
                         id:'email_marketing',
-                        label:'Email Marketing',
+                        label:'Email Campaign',
                         icon:'mail',
                         expand:false,
                         children: null,
                         url:'/settings/marketing-suite-list',
-                        permission: 'marketing_suite'
-                    }/* ,{
+                        permission: 'marketing_suite',
+                        active_routes: [
+                            'MarketingSuiteAddAndUpdate',
+                        ],
+                    },
+                    {
+                        id:'report',
+                        label:'Reports',
+                        icon_type: 'fontawesome',
+                        icon:'fa fa-bar-chart',
+                        expand:false,
+                        children: null,
+                        url:'/report-list',
+                        permission: 'report_list',
+                    }
+                    /* ,{
                         id:'communication',
                         label:'Communication',
                         icon:'mail',
@@ -477,6 +607,9 @@ export default{
                         expand:false,
                         permission: 'settings',
                         class: 'ml-auto',
+                        active_routes: [
+                            'EmailTemplateAddAndUpdate',
+                        ],
                         children:[
                             // {
                             //     id:'profile',
@@ -588,7 +721,8 @@ export default{
                                 icon: 'lock',
                                 url:'/settings/role-permissions',
                                 permission: 'role_permissions',
-                            }, {
+                            },
+                            {
                                 id: 'user_role',
                                 label: 'Users',
                                 icon_type: 'fontawesome',
@@ -596,6 +730,38 @@ export default{
                                 url:'/settings/users',
                                 permission: 'user_management',
                             },
+                            // {
+                            //     id: 'faculty_list',
+                            //     label: 'School and Courses',
+                            //     icon_type: 'fontawesome',
+                            //     icon: 'fa fa-bookmark',
+                            //     url:'/settings/school-and-course-list',
+                            //     permission: 'faculty_list',
+                            // },
+                            // {
+                            //     id: 'course_list',
+                            //     label: 'Course',
+                            //     icon_type: 'fontawesome',
+                            //     icon: 'fa fa-book',
+                            //     url:'/settings/course_list',
+                            //     permission: 'course_list',
+                            // },
+                            {
+                                id: 'school_and_courses_list',
+                                label: 'School and Courses',
+                                icon_type: 'fontawesome',
+                                icon: 'fa fa-bookmark',
+                                url:'/settings/school-and-course-list',
+                                permission: 'school_and_courses_list',
+                            },
+                            // {
+                            //     id: 'course_tuition_fees_list',
+                            //     label: 'Course Tuition Fees',
+                            //     icon_type: 'fontawesome',
+                            //     icon: 'fa fa-gbp',
+                            //     url:'/settings/course_tuition_fees_list',
+                            //     permission: 'course_tuition_fees_list',
+                            // },
                             // {
                             //     id: 'role_permit',
                             //     label: 'Role Permit',
@@ -631,11 +797,15 @@ export default{
             },
             flag:{
                 acc_dropdown: false,
-                show_bell_notifications: false
+                show_bell_notifications: false,
+                show_modal_form:false,
             }
         };
     },
     methods:{
+        toggle_modal_form: function(){
+            this.flag.show_modal_form = !this.flag.show_modal_form;
+        },
         acc_dropdown: function(){
             this.flag.acc_dropdown=!this.flag.acc_dropdown;
         },
@@ -669,6 +839,8 @@ export default{
 
             var ref=this;
             var route_path=ref.$route.path
+            var route_name = ref.$route.name
+            // console.log('route_name', route_name)
             var classes='';
 
             if (row.class) {
@@ -676,15 +848,22 @@ export default{
             }
 
             if(row.url && route_path==row.url){
-                classes += 'active';
+                classes += ' active';
             }else if(row.children){
 
                 var children_urls=row.children.map(each=>{
                     return each.url;
                 });
 
-                if(children_urls.includes(route_path)) classes +='active';
+                if(children_urls.includes(route_path)) classes +=' active';
 
+            }
+            
+            if (row.active_routes && row.active_routes.length) {
+                var route_matched = row.active_routes.find(item => item == route_name)
+                if (route_matched) {
+                    classes += ' active';
+                }
             }
 
             if(row.expand) classes+=' show';
@@ -729,8 +908,10 @@ export default{
                 await jq.post(url, {
                     notification_id: id
                 });
+                console.log(index)
 
-                ref.remove_row(ref.list.bell_notifications, index);
+                // ref.remove_row(ref.list.bell_notifications, index);
+                this.get_bell_notifications()
 
             }catch(err){
                 ref.alert(ref.err_msg(err), 'error');
@@ -739,8 +920,12 @@ export default{
         },
         goto_url: function(row){
             if (row.url) {
-                window.location.href = row.url;
+                // window.location.href = row.url;
+                window.open(row.url, '_blank')
             }
+        },
+        close_acc_dropdown: function(){
+            this.flag.acc_dropdown=false;
         }
     },
     computed:{
@@ -760,6 +945,10 @@ export default{
         jq('body').removeClass('blank-page');
         feather.replace();
         // this.list.nav_menu = this.nav_static_menu
+
+        window.onresize = () => {
+            this.windowWidth = window.innerWidth
+        }
         
     },
     created: function(){
@@ -791,4 +980,28 @@ export default{
     left: -140px !important
 }
 
+ul.mobile_menu {
+    /* background: rgb(228, 228, 228); */
+    margin-left: -6px;
+    /* margin-right: -0px; */
+}
+ul.mobile_menu li{
+    padding: 10px 20px;
+}
+ul.mobile_menu li a{
+    color: rgb(58, 58, 58);
+    font-size: 15px;
+    font-weight: 400;
+    transition: 400ms;
+}
+ul.mobile_menu li a:hover{
+    padding-left: 10px;
+}
+
+ul.mobile_menu li a span{
+    padding-left: 10px !important;
+}
+.horizontal-menu .header-navbar.navbar-horizontal ul#main-menu-navigation > li > a {
+    padding: 0.715rem 10px !important;
+}
 </style>

@@ -192,6 +192,9 @@ import Swal from 'sweetalert2'
 
 export default {
     name: 'TerritoryList',
+    metaInfo: {
+        titleTemplate: 'UCLan | Manage Territory'
+    },
     components:{
         MainLayout, SidebarForm,
         Treeselect,

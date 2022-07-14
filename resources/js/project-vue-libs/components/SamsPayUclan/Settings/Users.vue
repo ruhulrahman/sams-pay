@@ -66,6 +66,7 @@
                                 </td>
                                 <td>
                                     <b-form-checkbox
+                                        v-if="!is_super_admin(item)"
                                         v-model="item.active"
                                         v-on:change="updateActiveStatus(item)"
                                         :id="'active'+item.id"
@@ -76,13 +77,18 @@
                                 </td>
                                 <td class="text-center">
 
-                                    <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
-                                        <edit-icon size="1.5x" class="custom-class"></edit-icon>
-                                    </button>                                                
+                                    <div v-if="!is_super_admin(item)">
 
-                                    <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
-                                        <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
-                                    </button>
+                                        <button @click="editData(item)" class="btn btn-outline-info btn-sm"  style="margin-right: 5px;">
+                                            <edit-icon size="1.5x" class="custom-class"></edit-icon>
+                                        </button>                                                
+
+                                        <button @click="deleteData(item, index)" class="btn btn-outline-danger btn-sm"  style="margin-right: 5px;">
+                                            <trash-2-icon size="1.5x" class="custom-class" style="color:red"></trash-2-icon>
+                                        </button>
+
+                                    </div>
+
                                 </td>
                             </tr>
                         </tbody>
@@ -154,6 +160,9 @@ import Swal from 'sweetalert2'
 
 export default{
     name: 'UserRole',
+    metaInfo: {
+        titleTemplate: 'UCLan | Users'
+    },
     components:{
         MainLayout,
         Treeselect,
@@ -212,12 +221,14 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.user-role-table');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_uni_user_role_list'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_uni_user_role_list'));
                 if (res.data.list.length) {
                     this.listData = res.data.list.map(item => {
                         const objData = { active : item.active == 1 ? true : false }
                         return Object.assign({}, item, objData)
                     })
+                } else {
+                    this.listData = []
                 }
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -230,7 +241,7 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_role_list'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_university_active_role_list'));
                 this.roleList = res.data.list.map(item => {
                     return {
                         id: item.id,
@@ -353,6 +364,12 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
 
+        },
+        is_super_admin: function(user){
+            let role_code=this.cn(user, 'user_role.role.role_code', null);
+            if(role_code && role_code=='super_admin'){
+                return true;
+            }else return false;
         }
     },
     mounted: function(){

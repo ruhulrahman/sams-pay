@@ -54,7 +54,7 @@
                             <div v-if="permission_check('enrolled_list_by_uni')" class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div> -->
-                            <div v-if="permission_check('international_office')" class="step" :class="{ active: isActive('one') }">
+                            <div class="step" :class="{ active: isActive('one') }">
                                 <button  @click="setActive('one')" type="button" class="step-trigger" aria-selected="true">
                                     <span class="bs-stepper-box">1</span>
                                     <span class="bs-stepper-label">
@@ -66,10 +66,10 @@
                                     </span>
                                 </button>
                             </div>
-                            <div v-if="permission_check('finance_office')" class="line">
+                            <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div v-if="permission_check('finance_office')" class="step" :class="{ active: isActive('two') }">
+                            <div class="step" :class="{ active: isActive('two') }">
                                 <button  @click="setActive('two')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">2</span>
                                     <span class="bs-stepper-label">
@@ -80,10 +80,10 @@
                                     </span>
                                 </button>
                             </div>
-                            <div v-if="permission_check('confirmed_list')" class="line">
+                            <div class="line">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right font-medium-2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </div>
-                            <div v-if="permission_check('confirmed_list')" class="step" :class="{ active: isActive('three') }">
+                            <div class="step" :class="{ active: isActive('three') }">
                                 <button @click="setActive('three')" type="button" class="step-trigger" aria-selected="false">
                                     <span class="bs-stepper-box">3</span>
                                     <span class="bs-stepper-label">
@@ -106,6 +106,7 @@
                                     :userTreeselect="userTreeselectList"
                                     :statusGroupList="statusGroupList"
                                     :courseLevelList="courseLevelList"
+                                    :programmeList="programmeList"
                                     :list_id="list_id">
                                 </international-office-student-list>
                             </div>
@@ -116,6 +117,7 @@
                                     :userTreeselect="userTreeselectList"
                                     :statusGroupList="statusGroupList"
                                     :courseLevelList="courseLevelList"
+                                    :programmeList="programmeList"
                                     :list_id="list_id"
                                     v-on:s-confirm="getAgentListInfoByListId">
                                 </finance-office-student-list>
@@ -127,6 +129,7 @@
                                     :userTreeselect="userTreeselectList"
                                     :statusGroupList="statusGroupList"
                                     :courseLevelList="courseLevelList"
+                                    :programmeList="programmeList"
                                     :list_id="list_id">
                                 </confirmed-student-list>
                             </div>
@@ -171,6 +174,7 @@ export default{
             activeItem: 'one',
             statusGroupList: [],
             courseLevelList: [],
+            programmeList: [],
             userTreeselectList: [],
             asVisitorListInfo: [],
             agentStudentListItem: {},
@@ -316,7 +320,6 @@ export default{
                         label: item.course_level.name
                     }
                 });
-                console.log('this.courseLevelList', this.courseLevelList)
 
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -333,6 +336,27 @@ export default{
                 // this.ioStatuses = res.data
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getProgrammeList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                ref.wait_me('.user-role-table');
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_dropdown_course_list'));
+                if (res.data.list && res.data.list.length) {
+                    this.programmeList = res.data.list.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.name
+                        }
+                    })
+                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+            finally {
+                ref.wait_me('.user-role-table', 'hide');
             }
         },
     },
@@ -353,6 +377,7 @@ export default{
         this.getUniversityUsers();
         this.getAgentStudentListVisitorList();
         this.getCourseLevelList()
+        this.getProgrammeList()
         // this.getAgentListInfoByListId()
     }
 }

@@ -14,7 +14,7 @@
 
         <div class="tab_section mt-3">
           <b-tabs>
-            <b-tab active>
+            <b-tab>
                 <template #title>
                     <grid-icon size="1.5x" class="custom-class"></grid-icon> New Task
                 </template>
@@ -74,7 +74,7 @@
                     </div>
                 </div>
             </b-tab>
-            <b-tab>
+            <b-tab active>
                 <template #title>
                     <align-justify-icon size="1.5x" class="custom-class"></align-justify-icon> Task Lists
                 </template>

@@ -8,6 +8,8 @@ use App\Models\AgentCompany;
 use App\Models\UniCommissionConfig;
 use App\Models\User;
 use App\Models\AgentStudent;
+use App\Models\UniCourse;
+
 use DB;
 use Carbon\Carbon;
 
@@ -24,6 +26,7 @@ class ProcessUclanCommission{
     $uni_comm_config,
     $agent_stu=NULL,
     $return_result,
+    $uni_course,
     $cfg_map=[
       'title'=>NULL,
       'intake_from'=>NULL,
@@ -87,7 +90,26 @@ class ProcessUclanCommission{
 
   }
 
-  protected function processCommission(){
+  public function getPreIoStatusCommission(){
+
+    $this->resetReturnResult();
+
+    $this->uni_comm_config=UniCommissionConfig::where([
+      'uni_id'=>$this->uni->id,
+      'active'=>1
+    ])->first();
+
+    if(!empty($this->uni_comm_config)){
+      $this->processCommission(FALSE);      
+    }
+
+    return $this->getReturnResult();
+
+  }
+
+  protected function processCommission($check_io_status = TRUE){
+
+    $tagged_visa_only=get_status('agent_tagged_status_visa_only');
 
     $comm_configs=$this->uni_comm_config->parsed_comm_configs;
     $territory_id=$this->agent->territory_id;
@@ -103,11 +125,16 @@ class ProcessUclanCommission{
       Carbon::parse($comm_configs->intake_to)->toDateString()
     ])->pluck('id');
 
-    $io_status = get_status('student_io_status_completed');
+    if ($check_io_status) {
+      $io_status = get_status('student_io_status_completed');
+    } else {
+      $io_status = NULL;
+    }
 
     $submitted_students=DB::table('agent_students')->where([
       'agent_company_id'=>$this->agent->id,
-      'io_status' => $io_status->id
+      'io_status' => empty($io_status) ? NULL : $io_status->id,
+      ['agent_tagged_status', '!=', $tagged_visa_only->id]
       // 'submission_status_id'=> 15
     ])->whereNotNull('list_id')->whereIn(
       'intake_id', $intake_ids
@@ -127,19 +154,24 @@ class ProcessUclanCommission{
 
               if($submitted_students >= $pd->stu_range_from && $submitted_students <= $pd->stu_range_to){
 
-                $this->setReturnResult((Int) $pd->percentage);
+                $this->setReturnResult(round((Float) $pd->percentage, 2));
+                $this->processIndividualStudentCommission();
 
               }
 
             }elseif($submitted_students >= $pd->stu_range_from){
 
-              $this->setReturnResult((Int) $pd->percentage);
+              $this->setReturnResult(round((Float) $pd->percentage, 2));
+              $this->processIndividualStudentCommission();
 
+            }else{
+              $this->processIndividualStudentCommission();
             }
 
           }elseif($submitted_students >= $pd->stu_range_from && $submitted_students <= $pd->stu_range_to){
 
-            $this->setReturnResult((Int) $pd->percentage);
+            $this->setReturnResult(round((Float) $pd->percentage, 2));
+            $this->processIndividualStudentCommission();
 
           }
 
@@ -148,6 +180,9 @@ class ProcessUclanCommission{
       }
 
     }
+
+    //$this->checkUniCourseCommission();
+    
 
   }
 
@@ -174,16 +209,6 @@ class ProcessUclanCommission{
 
   }
 
-  /* public function setAgentStudent(AgentStudent $agent_stu){
-
-    if($agent_stu->intake_id!=$this->intake->id){
-      throw new Exception("Selected student doesn't belongs to this intake.");
-    }elseif($agent_stu->agent_company_id!=$this->agent->id){
-      throw new Exception("Selected student doesn't belongs to this agent.");
-    }else $this->agent_stu=$agent_stu;
-
-  } */
-
   public function setCommConfigs($req){
 
     if(is_string($req->title)){
@@ -194,9 +219,15 @@ class ProcessUclanCommission{
 
     if(empty($req->intake_from) || empty($req->intake_to)){
       throw new Exception("Please insert intake duration from and to date.");
-    }{
+    }else{
+
+      $this->check_intake_duration_overlapping(
+        $req->intake_from, $req->intake_to
+      );
+
       $this->cfg_map['intake_from']=$req->intake_from;
       $this->cfg_map['intake_to']=$req->intake_to;
+
     }
 
     if(empty($req->territories)){
@@ -252,13 +283,13 @@ class ProcessUclanCommission{
 
           if($pd_length==($pd_key+1)){
 
-            if(empty((Int) $pd['stu_range_from']) || empty((Int) $pd['percentage'])){
+            if(empty((Int) $pd['stu_range_from']) || empty((Float) $pd['percentage'])){
               throw new Exception("Please insert all percentage distribution's from student value with percentage number.");
             }
             
           }else{
 
-            if(empty((Int) $pd['stu_range_from']) || empty((Int) $pd['stu_range_to']) || empty((Int) $pd['percentage'])){
+            if(empty((Int) $pd['stu_range_from']) || empty((Int) $pd['stu_range_to']) || empty((Float) $pd['percentage'])){
               throw new Exception("Please insert all percentage distribution's from and to student value with percentage number.");
             }
 
@@ -266,7 +297,7 @@ class ProcessUclanCommission{
 
           $pd['stu_range_from']=(Int) $pd['stu_range_from'];
           $pd['stu_range_to']=empty((Int) $pd['stu_range_to'])?NULL:(Int) $pd['stu_range_to'];
-          $pd['percentage']=(Int) $pd['percentage'];
+          $pd['percentage']=round((Float) $pd['percentage'], 2);
 
           array_push($temp['percentage_distributions'], $pd);
 
@@ -275,6 +306,93 @@ class ProcessUclanCommission{
       }
 
       array_push($this->cfg_map['territories'], $temp);
+
+    }
+
+  }
+
+  protected function check_intake_duration_overlapping($intake_from, $intake_to){
+
+    $prev_comm_configs=$this->uni->commission_configs()->get();
+
+    $intake_from=Carbon::parse($intake_from);
+    $intake_to=Carbon::parse($intake_to);
+
+    foreach($prev_comm_configs as $prev_comm_config){
+
+      $prev_parsed_config=$prev_comm_config->parsed_comm_configs;
+
+      $prev_intake_from=Carbon::parse($prev_parsed_config->intake_from);
+      $prev_intake_to=Carbon::parse($prev_parsed_config->intake_to);
+
+      if($this->id && $this->id==$prev_comm_config->id){
+        continue;
+      }else{
+
+        if($intake_from->gte($prev_intake_from) && $intake_from->lte($prev_intake_to)){
+          throw new Exception("Intake duration overlapping with '{$prev_parsed_config->title}' commission configuration.");
+        }
+
+        if($intake_to->gte($prev_intake_from) && $intake_to->lte($prev_intake_to)){
+          throw new Exception("Intake duration overlapping with '{$prev_parsed_config->title}' commission configuration.");
+        }
+
+        if($intake_from->lte($prev_intake_from) && $intake_to->gte($prev_intake_to)){
+          throw new Exception("Intake duration overlapping with '{$prev_parsed_config->title}' commission configuration.");
+        }
+
+      }
+
+    }
+
+  }
+
+  public function setUniCourse($uni_course){
+
+    if(is_int($uni_course) || is_string($uni_course)){
+      $this->uni_course=UniCourse::find($uni_course);
+    }elseif(is_object($uni_course) && $uni_course instanceof UniCourse){
+      $this->uni_course=$uni_course;
+    }
+
+    if(empty($this->uni_course)){
+      throw new Exception("Given university course is not found.");
+    }
+
+  }
+
+  protected function checkUniCourseCommission(){
+
+    if($this->uni_course){
+
+     /*  $course_type_regular=get_status('uni_course_type_regular');
+      if($this->uni_course->course_type_id != $course_type_regular->id){
+        $this->setReturnResult(0.00);
+      } */
+
+    }
+
+  }
+
+  public function setAgentStudent(AgentStudent $agent_stu){
+
+    /* if($agent_stu->intake_id!=$this->intake->id){
+      throw new Exception("Selected student doesn't belongs to this intake.");
+    }else */if($agent_stu->agent_company_id!=$this->agent->id){
+      throw new Exception("Selected student doesn't belongs to this agent.");
+    }else $this->agent_stu=$agent_stu;
+
+  }
+
+  protected function processIndividualStudentCommission(){
+
+    if($this->agent_stu){
+
+      $tagged_visa_only=get_status('agent_tagged_status_visa_only');
+
+      if($this->agent_stu->agent_tagged_status==$tagged_visa_only->id){
+        $this->setReturnResult(5.00);
+      }
 
     }
 

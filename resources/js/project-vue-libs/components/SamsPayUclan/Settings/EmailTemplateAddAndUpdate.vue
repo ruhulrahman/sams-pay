@@ -100,7 +100,7 @@
                                                                     <vue-editor :editor-toolbar="bodyContentCustomToolbar" v-model="row.body_text" id="body_content" placeholder="Enter email body content"></vue-editor>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-12" v-if="form.suite_email.email_code != 'intake_invitation'">
+                                                            <!-- <div class="col-12" v-if="form.suite_email.email_code != 'intake_invitation'">
                                                                 <div class="form-group">
                                                                     <label for="btn"><b>Button Text</b> <span class="text-danger"></span></label>
                                                                     <input type="text" v-model="row.btn" class="form-control" id="btn" placeholder="Enter button text">
@@ -111,7 +111,7 @@
                                                                     <label for="url"><b>Button Url</b> <span class="text-danger"></span></label>
                                                                     <input type="url" v-model="row.url" class="form-control" id="url" placeholder="Enter button url">
                                                                 </div>
-                                                            </div>
+                                                            </div> -->
                                                             <!-- <div class="col-12">
                                                                 <div class="form-group">
                                                                     <label for="footer_text">Footer Text <span class="text-danger"></span></label>
@@ -423,14 +423,16 @@ export default{
                 this.alert('Please email section', 'error')
                 return;
             }
-            this.form.suite_email_sections.map(item => {
-                if (!item.body_text) {
-                    this.alert('Please fill the email body field', 'error')
-                    return;
-                }
+            if (this.form.suite_email_sections) {
+                this.form.suite_email_sections.map(item => {
+                    if (!item.body_text) {
+                        this.alert('Please fill the email body field', 'error')
+                        return;
+                    }
 
-                this.activeItem = menuItem // no need for Vue.set()
-            })
+                    this.activeItem = menuItem // no need for Vue.set()
+                })
+            }
         },
         isActive: function (menuItem) {
             return this.activeItem === menuItem
@@ -466,9 +468,11 @@ export default{
                         return this.form.suite_email.country_ids.includes(item.country_id)
                     })
                 } else {
-                    this.agentCompanyList.map(item => {
-                        this.form.suite_email.agent_company_ids.push(item.id)
-                    })
+                    if (this.agentCompanyList) {
+                        this.agentCompanyList.map(item => {
+                            this.form.suite_email.agent_company_ids.push(item.id)
+                        })
+                    }
                 }
             } else {
                 this.form.suite_email.agent_company_ids = []
@@ -530,12 +534,14 @@ export default{
             var jq=ref.jq();
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_region_list'));
-                this.regionTreeSelectList = res.data.regionList.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.title,
-                    }
-                })
+                if (res.data.regionList) {
+                    this.regionTreeSelectList = res.data.regionList.map(item => {
+                        return {
+                            id: item.id,
+                            label: item.title,
+                        }
+                    })
+                }
                 this.regionList = res.data.regionList
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
@@ -546,44 +552,48 @@ export default{
             var jq=ref.jq();
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_region_countries_list'));
-                this.countryList = res.data.regionCountryList.map(item => {
-                    return {
-                        id: item.country ? item.country.id : '',
-                        label: item.country ? item.country.name : '',
-                    }
-                })
+                if (res.data.regionCountryList) {
+                    this.countryList = res.data.regionCountryList.map(item => {
+                        return {
+                            id: item.country ? item.country.id : '',
+                            label: item.country ? item.country.name : '',
+                        }
+                    })
+                }
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
-        getCountryList: async function () {
-            var ref=this;
-            var jq=ref.jq();
-            try {
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_country_list'));
-                this.countryList = res.data.country.map(item => {
-                    return {
-                        id: item.id,
-                        label: item.name,
-                    }
-                })
-            } catch (err) {
-                ref.alert(ref.err_msg(err), 'error');
-            }
-        },
+        // getCountryList: async function () {
+        //     var ref=this;
+        //     var jq=ref.jq();
+        //     try {
+        //         var res = await jq.get(ref.url('api/v1/university/ajax/get_country_list'));
+        //         this.countryList = res.data.country.map(item => {
+        //             return {
+        //                 id: item.id,
+        //                 label: item.name,
+        //             }
+        //         })
+        //     } catch (err) {
+        //         ref.alert(ref.err_msg(err), 'error');
+        //     }
+        // },
         getRecipientList: async function () {
             var ref=this;
             var jq=ref.jq();
             try {
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_company_list_by_auth_university'));
-                this.agentCompanyList = res.data.list.map(item => {
-                    return {
-                        id: item.agent_company ? item.agent_company.id : null,
-                        label: item.agent_company ? item.agent_company.name : null,
-                        country_id: item.agent_company ? item.agent_company.country_id : null,
-                        uni_status_id: item.agent_company ? item.agent_company.uni_status_id : null,
-                    }
-                })
+                if (res.data.list) {
+                    this.agentCompanyList = res.data.list.map(item => {
+                        return {
+                            id: item.agent_company ? item.agent_company.id : null,
+                            label: item.agent_company ? item.agent_company.name : null,
+                            country_id: item.agent_company ? item.agent_company.country_id : null,
+                            uni_status_id: item.agent_company ? item.agent_company.uni_status_id : null,
+                        }
+                    })
+                }
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -765,10 +775,18 @@ export default{
             }
         },
     },
-    mounted: function(){
+    mounted: async function(){
         feather.replace();
         this.getRegionList();
-        this.getCountryList();
+        // this.getCountryList();
+        
+        const countries = await this.countries()
+        this.countryList = countries.map(item => {
+            return {
+                id: item.id,
+                label: item.name
+            }
+        });
         this.getRecipientList();
         this.getStatusList();
     }

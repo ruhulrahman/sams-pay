@@ -124,7 +124,12 @@
                                 </td>
                                 <td class="text-center">
                                     
-                                    <i v-show="item.list_req_exists" v-tooltip="'Communicate with university'" class="fa fa-comment-o" aria-hidden="true" v-on:click="open_list_requests(item.as_list)"></i>
+                                    <!-- <i v-show="item.list_req_exists" v-tooltip="'Communicate with university'" class="fa fa-comment-o" aria-hidden="true" v-on:click="open_list_requests(item.as_list)"></i> -->
+                                    <!-- <i v-tooltip="'Communicate with university'" class="fa fa-comment-o" aria-hidden="true" v-on:click="open_list_requests(item.as_list)"></i> -->
+                                    <div v-if="item.as_list_exists" @click="open_list_requests(item.as_list)" class="position-relative d-inline-block">
+                                        <i class="fa fa-comment-o" v-tooltip="'Communicate with university'"></i>
+                                        <span v-if="item.as_list_req_count" class="badge badge-pill badge-light-success badge-up text-success" v-html="item.as_list_req_count"></span>
+                                    </div>
 
                                 </td>
                                 <!-- <td><span class="badge badge-pill badge-light-success" :style="'color: ' + item.status_colour + '!important; background: ' + item.bg_colour_code + '!important;'" v-html="item.status"></span></td> -->
@@ -169,6 +174,9 @@ import StudentListRequest from './Partials/StudentListRequest';
 
 export default {
     name: 'SubmitToUniversity',
+    metaInfo: {
+        titleTemplate: 'UCLan | Intake Lists'
+    },
     components:{
         MainLayout,
         BPagination,

@@ -31,11 +31,25 @@ class AjaxController extends Controller{
 
 		if ($name == "auth_user_info") {
 			$user = model('User')::with('user_permissions.permission', 'university')->find($auth_user->id);
+			$permissions = \DB::table('users')->join(
+				'user_roles', 'users.id', '=', 'user_roles.user_id'
+			)->join(
+				'role_permits', 'user_roles.role_id', '=', 'role_permits.role_id'
+			)->join(
+				'permits', 'role_permits.permit_id', '=', 'permits.id'
+			)->where([
+				'users.id'=>$user->id,
+				'permits.active' => 1,
+			])->select('permits.permit_code as permit_code')->pluck('permit_code');
+
+
 			return res_msg('Authenticated user information', 200, [
 				'auth_user' => $user,
 				'permission_disable' => config('permission.disable_role_permission'),
-				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get()
+				'countries' => model('Country')::select('id', 'name', 'iso_3166_2')->get(),
+				'permissions' => $permissions,
 			]);
+
 		} else if ($name == "get_region_countries_list") {
 
 			return res_msg('Region Country data list', 200, [
@@ -91,6 +105,7 @@ class AjaxController extends Controller{
 
 			return res_msg('University users data list', 200, [
 				'usersList' => model('User')::where([
+					'active'=> 1,
 					'user_type'=>'university',
 					'institute_id'=>$auth_uni->id
 				])->select('id', 'name')->orderBy('name')->get()
@@ -560,6 +575,7 @@ class AjaxController extends Controller{
 				$qb->whereNotNull('fo_status')->whereNotNull('cl_status')->whereNotNull('in_status')->whereNotNull('ir_status')->whereNotNull('pd_status');
 			}
 
+
 	        $total_row=(clone $qb)->count();
 	        $qbd=$qb->skip($skip)->take($per_page)->get();
 
@@ -1008,6 +1024,17 @@ class AjaxController extends Controller{
 				'list' => $role
 			]);
 
+		} elseif($name=="get_university_active_role_list"){
+
+			$role = model('Role')::where([
+				'uni_id' => $auth_uni->id,
+				'active' => 1,
+			])->get();
+
+	        return res_msg('User role list', 200, [
+				'list' => $role
+			]);
+
 		} elseif($name=="delete_user_role"){
 
 			$userRole = model('UserRole')::find($req->id);
@@ -1236,8 +1263,9 @@ class AjaxController extends Controller{
 			$visible_type=get_status($req->visible_type);
 
 			$qb=model('StudentListRequest')::with(
-				'agent_student_list', 'agent_student',
-				'request_type', 'added_by', 'attachments'
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
+				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			)->where([
 				'list_id'=>$req->list_id
 			]);
@@ -1270,7 +1298,7 @@ class AjaxController extends Controller{
 				'added_by', 'attachments'
 			)->where([
 				'list_request_id'=>$req->list_request_id
-			])->oldest()->get()->toArray();
+			])->latest()->get()->toArray();
 
 			foreach($comments as $key=>$row){
 
@@ -1301,6 +1329,16 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
+
+			$agent=model('AgentCompany')::find($list_code_info->agent_company_id);
+			//$stu=model('AgentStudent')::find($req->student_id);
+
+			$uclan_comm=\App\Helpers\ProcessUclanCommission::init(
+				$auth_uni, $agent
+			);
+
+			$agent_commissoin = $uclan_comm->getCommission();
+
 	        /*Pagination insilization code*/
 	        $per_page=$default_per_page;
 	        $current_page=1;
@@ -1314,11 +1352,13 @@ class AjaxController extends Controller{
 	        $qb=model('AgentStudent')::with(
 				'approval_status', 
 				'course_level_data', 
+				'programme',
 				'country', 
 				'agent_remarks', 
 				'student_remarks',
 				'io_status_remarks',
 				'fo_status_remarks',
+				'finance_office_status_data',
 				'payment_remarks',
 				)->where([
 					'agent_company_id' => $list_code_info->agent_company_id,
@@ -1339,6 +1379,18 @@ class AjaxController extends Controller{
 
 			if ($req->submission_status_id) {
 				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
 			}
 
 			if ($req->uni_ref_no) {
@@ -1368,6 +1420,22 @@ class AjaxController extends Controller{
 
 			if ($req->status == 'not_tagged') {
 				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
 			}
 
 			if ($req->status == 'student_name') {
@@ -1432,7 +1500,7 @@ class AjaxController extends Controller{
 					$student['student_name']= $row->first_name.' '.$row->last_name;
 					$student['first_name']= $row->first_name;
 					$student['last_name']= $row->last_name;
-					$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+					$student['student_dob'] = empty($row->dob)?NULL:now()->parse($row->dob)->format('d M Y');
 					$student['dob'] = $row->dob;
 					$student['country_id']=$row->country_id;
 					$student['student_code'] = $row->student_no;
@@ -1476,13 +1544,16 @@ class AjaxController extends Controller{
 					$student['student_remarks'] = $row->student_remarks;
 					$student['io_status_remarks'] = $row->io_status_remarks;
 					$student['fo_status_remarks'] = $row->fo_status_remarks;
+					$student['finance_office_status_data'] = $row->finance_office_status_data;
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status']=$row->dispute_status;
 					$student['domicile']=$row->domicile;
-					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
-
-					info($recruitment_country_ids);
+					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+					$student['uni_comm_percentage'] = $agent_commissoin->percentage;
+					$student['programme_name']= $row->programme ? $row->programme->name : '';
+					$student['programme_id']=$row->programme_id;
+					$student['batch_checked']=$row->batch_checked;
 
 					if ($agent_company->recruitment_market_type && in_array($agent_company->recruitment_market_type, [1,2]) && !$agent_company->domicile) {
 						if ($recruitment_country_ids->contains($row->country_id)) {
@@ -1496,7 +1567,7 @@ class AjaxController extends Controller{
 						$student['recruitment_market_type'] = false;
 					}
 					
-					$student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
+					// $student['uni_comm_percentage']= get_commission($universityIntake, $row->agent_company);
 
 	            array_push($result, $student);
 
@@ -1541,6 +1612,7 @@ class AjaxController extends Controller{
 				$qb=model('AgentStudent')::with(
 					'approval_status', 
 					'course_level_data', 
+					'programme',
 					'country', 
 					'agent_remarks', 
 					'student_remarks',
@@ -1569,12 +1641,28 @@ class AjaxController extends Controller{
 					$qb->where('submission_status_id', $req->submission_status_id);
 				}
 
+				if ($req->payment_status) {
+					$qb->where('payment_status', $req->payment_status);
+				}
+
+				if ($req->finance_office_status) {
+					$qb->where('finance_office_status', $req->finance_office_status);
+				}
+
 				if ($req->uni_ref_no) {
 					$qb->where('uni_ref_no', $req->uni_ref_no);
 				}
 
 				if ($req->funding_source) {
 					$qb->where('funding_source', $req->funding_source);
+				}
+
+				if ($req->verification_status == 'verified') {
+					$qb->whereNotNull('verified_at');
+				}
+
+				if ($req->verification_status == 'unverified') {
+					$qb->whereNull('verified_at');
 				}
 
 				if ($req->first_name) {
@@ -1635,7 +1723,7 @@ class AjaxController extends Controller{
 					$student['student_name']= $row->first_name.' '.$row->last_name;
 					$student['first_name']= $row->first_name;
 					$student['last_name']= $row->last_name;
-					$student['student_dob'] = now()->parse($row->dob)->format('d M Y');
+					$student['student_dob'] = empty($row->dob)?NULL:now()->parse($row->dob)->format('d M Y');
 					$student['dob'] = $row->dob;
 					$student['country_id']=$row->country_id;
 					$student['student_code'] = $row->student_no;
@@ -1681,6 +1769,10 @@ class AjaxController extends Controller{
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status'] = $row->dispute_status;
+					$student['programme_name']= $row->programme ? $row->programme->name : '';
+					$student['programme_id']=$row->programme_id;
+					$student['batch_checked']=$row->batch_checked;
+					
 					array_push($result, $student);
 				}
 
@@ -1705,14 +1797,6 @@ class AjaxController extends Controller{
 
 		} elseif($name=="get_confirmed_student_list"){
 
-			$list_code_info=model('AgentStudentList')::where(
-				'id', $req->list_id
-			)->first();
-
-			if(empty($list_code_info)){
-				return res_msg('Send list id.', 403);
-			}
-
 	        /*Pagination insilization code*/
 	        $per_page=$default_per_page;
 	        $current_page=1;
@@ -1724,7 +1808,13 @@ class AjaxController extends Controller{
 	        /*End of Pagination insilization code*/
 
 			$fo_status_completed = model('Status')::where('code', 'student_fo_status_completed')->first();
-			$agentStudentList = model('AgentStudentList')::where('fo_status', $fo_status_completed->id)->first();
+			$agentStudentList = model('AgentStudentList')::where([
+				'id' => $req->list_id,
+				'fo_status' => $fo_status_completed->id,
+			])->first();
+			// 
+
+			// return $agentStudentList;
 			
 			$qb = [];
 
@@ -1732,6 +1822,7 @@ class AjaxController extends Controller{
 				$qb=model('AgentStudent')::with(
 					'approval_status', 
 					'course_level_data', 
+					'programme',
 					'country', 
 					'agent_remarks', 
 					'student_remarks',
@@ -1739,8 +1830,8 @@ class AjaxController extends Controller{
 					'fo_status_remarks',
 					'payment_remarks',
 					)->where([
-					'agent_company_id' => $list_code_info->agent_company_id,
-					'list_id' => $list_code_info->id,
+					'agent_company_id' => $agentStudentList->agent_company_id,
+					'list_id' => $agentStudentList->id,
 					'finance_office_status' => $fo_status_completed->id
 				]);
 
@@ -1772,6 +1863,15 @@ class AjaxController extends Controller{
 					$qb->where('first_name', 'like', "{$req->first_name}%")
 						->orwhere('last_name', 'like', "{$req->first_name}%");
 				}
+				
+
+				if ($req->verification_status == 'verified') {
+					$qb->whereNotNull('verified_at');
+				}
+
+				if ($req->verification_status == 'unverified') {
+					$qb->whereNull('verified_at');
+				}
 	
 				if ($req->last_name) {
 					$qb->where('last_name', 'like', "{$req->last_name}%");
@@ -1876,6 +1976,8 @@ class AjaxController extends Controller{
 					$student['payment_remarks'] = $row->payment_remarks;
 					$student['duplicate_exists'] = $row->duplicate_exists;
 					$student['dispute_status'] = $row->dispute_status;
+					$student['programme_name']= $row->programme ? $row->programme->name : '';
+					$student['programme_id']=$row->programme_id;
 					array_push($result, $student);
 				}
 	
@@ -1893,13 +1995,14 @@ class AjaxController extends Controller{
 
 	        $agentStudentList = model('AgentStudentList')::with(
 				'agent_company.recruitment_markets.country',
+				'agent_company.territory.countries',
 				// 'agent_company.account_manager',
 				'agent_company.assigned_account_manager',
 				'agent_company.supervisor',
 				'agent_company.country',
 				'io_supervisor',
 				'fo_supervisor',
-				)->where(
+			)->where(
 	            'id', $req->list_id
 	        )->first();
 
@@ -1909,23 +2012,78 @@ class AjaxController extends Controller{
 			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
 			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
 
-	        $total_students = model('AgentStudent')::where([
+	        $agentStudent = model('AgentStudent')::where([
 				'list_id' => $req->list_id,
-			])->count();
+			]);
 
-	        $total_student_tagged = model('AgentStudent')::where([
-				'list_id' => $req->list_id,
+
+			if ($req->country_id) {
+				$agentStudent->where('country_id', $req->country_id);
+			}
+
+			if ($req->intake_id) {
+				$agentStudent->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$agentStudent->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$agentStudent->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$agentStudent->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$agentStudent->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$agentStudent->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$agentStudent->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->verification_status == 'verified') {
+				$agentStudent->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$agentStudent->whereNull('verified_at');
+			}
+
+			if ($req->agent_tagged_status) {
+				$agentStudent->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$agentStudent->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$agentStudent->where('io_status', $req->io_status);
+			}
+
+	        $total_students = (clone $agentStudent)->count();
+
+	        $total_student_tagged = (clone $agentStudent)->where([
 				'agent_tagged_status' => $agent_tagged_status->id,
 			])->count();
 
-	        $total_student_not_tagged = model('AgentStudent')::where([
-				'list_id' => $req->list_id,
+	        $total_student_not_tagged = (clone $agentStudent)->where([
 				'agent_tagged_status' => $agent_not_tagged_status->id,
 			])->count();
 
-	        $total_student_untagged = model('AgentStudent')::where([
-				'list_id' => $req->list_id,
-			])->whereNull('agent_tagged_status')->count();
+	        $total_student_untagged = (clone $agentStudent)->whereNull('agent_tagged_status')->count();			
+
+	        $total_student_verified = (clone $agentStudent)->whereNotNull('verified_at')->count();
+	        $total_student_unverified = (clone $agentStudent)->whereNull('verified_at')->count();
 
 			return res_msg('Student list comments history', 200, [
 				'data' => $agentStudentList,
@@ -1933,6 +2091,8 @@ class AjaxController extends Controller{
 				'total_student_tagged' => $total_student_tagged,
 				'total_student_not_tagged' => $total_student_not_tagged,
 				'total_student_untagged' => $total_student_untagged,
+				'total_student_verified' => $total_student_verified,
+				'total_student_unverified' => $total_student_unverified,
 			]);
 
 		}elseif($name=="get_bell_notifications"){
@@ -2091,7 +2251,8 @@ class AjaxController extends Controller{
 	        $qb=model('StudentListRequest')::where([
 				'uni_id'=>$auth_uni->id
 			])->with([
-				'agent_student_list', 'agent_student',
+				'agent_student_list.agent_company.country',
+				'agent_student.country',
 				'request_type', 'added_by', 'attachments', 'comments.attachments'
 			])->orderBy(
 	            'id', 'DESC'
@@ -2170,7 +2331,8 @@ class AjaxController extends Controller{
 			$io_status_completed_data =model('AgentStudent')::where([
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
-			])->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id, $io_status_tagged_for_future->id])
+			])->whereNotNull('io_status')
+			// ->whereIn('io_status', [$io_status_completed->id, $io_status_declined->id, $io_status_tagged_for_future->id])
 			->count();
 
 			if ($total_io_status == $io_status_completed_data) {
@@ -2206,7 +2368,9 @@ class AjaxController extends Controller{
 				'agent_company_id' => $agentStudentList->agent_company_id,
 				'list_id' => $agentStudentList->id,
 				'io_status' => $io_status_completed->id
-			])->where('finance_office_status', $fo_status_completed->id)
+			])
+			// ->whereNotNull('finance_office_status')
+			->where('finance_office_status', $fo_status_completed->id)
 			->count();
 
 			if ($fo_status > 0 &&  ($fo_status == $fo_status_completed_data)) {
@@ -2280,6 +2444,32 @@ class AjaxController extends Controller{
 				}
 			}
 
+			$as_submitted_status=get_status('as_submission_submitted');
+
+			$list_ids = (clone $qb)->select('id')->get();
+			$issue_related_list_ids = [];
+
+			if ($req->issue_type == 'all') {
+				$issue_related_list_ids = $list_ids->pluck('id');
+			} else {
+				foreach($list_ids as $item_list_id) {
+					$sqb=model('AgentStudent')::where([
+						'intake_id'=>$req->intake_id,
+						'submission_status_id'=>$as_submitted_status->id,
+						'list_id' => $item_list_id->id
+					]);
+					$studentCount = (clone $sqb)->count();
+					$verifiedStudentCount = (clone $sqb)->whereNotNull('verified_at')->count();
+					
+					if($req->issue_type == 'with_issue' && $studentCount != $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+					} else if($req->issue_type == 'no_issue' && $studentCount == $verifiedStudentCount) {
+						array_push($issue_related_list_ids, $item_list_id->id);
+					}
+				}
+			}
+
+			$qb->whereIn('id', $issue_related_list_ids);
 
 	        $total_list_data = (clone $qb)->count();
 	        $total_io_status = (clone $qb)->whereNull('io_status')->whereNull('fo_status')->whereNull('cl_status')->count();
@@ -2474,6 +2664,11 @@ class AjaxController extends Controller{
 						'student_id'=>$student_item->id
 					])->count();
 
+					$student_item['communication_count']=model('StudentListRequest')::where([
+						'student_id'=>$student_item->id,
+						'list_id'=>$student_item->list_id,
+					])->count();
+
 				}
 
 
@@ -2617,8 +2812,30 @@ class AjaxController extends Controller{
 
 			$as_list_ids=(clone $asl_qb)->pluck('id');
 
-			$agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
+			// $agents_submitted = (clone $asl_qb)->where('agent_submitted', 1)->count();
+			$agents_submitted = (clone $asl_qb)->count();
 			// $agent_due_to_submit = (clone $asl_qb)->where('agent_submitted', 0)->count();
+
+			
+
+			$as_submitted_status=get_status('as_submission_submitted');
+			$agents_no_issue = 0;
+
+			foreach($as_list_ids as $list_id) {
+				$agentStudent=model('AgentStudent')::where([
+					'intake_id'=>$req->intake_id,
+					'submission_status_id'=>$as_submitted_status->id,
+					'list_id'=>$list_id,
+				]);
+	
+				$studentCount = (clone $agentStudent)->count();
+				$verifiedStudentCount = (clone $agentStudent)->whereNotNull('verified_at')->count();
+				
+				if($studentCount == $verifiedStudentCount) {
+					$agents_no_issue += 1;;
+				}
+
+			}
 
 			$agentStudentList = new \stdClass;
 			$agentStudentList->total_list_data = (clone $asl_qb)->count();
@@ -2680,6 +2897,7 @@ class AjaxController extends Controller{
 				],
 				'submission_statistics'=>[
 					'agents_submitted'=>$agents_submitted,
+					'agents_no_issue'=>$agents_no_issue,
 					'agent_due_to_submit'=>$agent_due_to_submit,
 					'students_submitted'=>$students_submitted,
 					'projected_commission'=>rand(100, 250)
@@ -2903,7 +3121,7 @@ class AjaxController extends Controller{
 			$marketingSuiteEmail = model('MarketingSuiteEmail')::with('receivers', 'receivers.agent_company', 'email_sections', 'created_by')->where('id', $req->ms_email_id)->first();
 
 			return res_msg('Marketing Suite data by id.', 200, [
-				'msEmail' => $marketingSuiteEmail
+				'msEmail' => $marketingSuiteEmail,
 			]);
 
 		} else if($name=="get_agent_company_list_by_auth_university"){
@@ -2912,8 +3130,15 @@ class AjaxController extends Controller{
 									->where('uni_id', $auth_uni->id)
 									->get();
 
+			$uniUserList = model('User')::where([
+				'active'=>'1',
+				'user_type'=>'university',
+				'institute_id'=>$auth_uni->id
+			])->select('id', 'name')->orderBy('name')->get();
+
 			return res_msg('Agent Student List by intake id.', 200, [
-				'list'=> $agentCompnay
+				'agentCompnayList'=> $agentCompnay,
+				'uniUserList' => $uniUserList
 			]);
 
 		} else if($name=="get_agent_company_details_by_id"){
@@ -2928,6 +3153,7 @@ class AjaxController extends Controller{
 				'contact_person_country',
 				'office',
 				'banks.country',
+				'active_banks.country',
 				'agent_student_list_invoices.intake',
 				'territory.maps.region',
 				'territory.maps.country',
@@ -2970,75 +3196,102 @@ class AjaxController extends Controller{
 				return res_msg('Send list id.', 403);
 			}
 
-			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
-			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+			$io_status_completed = get_status('student_io_status_completed');
+			// $agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
 
 			$total_commission = 0;
 
-			if ($agentStudentList) {
-				$qb =model('AgentStudent')::where([
-					'agent_company_id' => $list_code_info->agent_company_id,
-					'list_id' => $list_code_info->id,
-				]);
+			$qb =model('AgentStudent')::where([
+				'agent_company_id' => $list_code_info->agent_company_id,
+				'list_id' => $list_code_info->id,
+				// 'io_status' => $io_status_completed->id,
+			]);
 
-				if ($req->country_id) {
-					$qb->where('country_id', $req->country_id);
-				}
-	
-				if ($req->intake_id) {
-					$qb->where('intake_id', $req->intake_id);
-				}
-	
-				if ($req->course_level_id) {
-	
-					$qb->where('course_level_id', $req->course_level_id);
-				}
-	
-				if ($req->submission_status_id) {
-					$qb->where('submission_status_id', $req->submission_status_id);
-				}
-	
-				if ($req->uni_ref_no) {
-					$qb->where('uni_ref_no', $req->uni_ref_no);
-				}
-	
-				if ($req->funding_source) {
-					$qb->where('funding_source', $req->funding_source);
-				}
-	
-				if ($req->first_name) {
-					$qb->where('first_name', 'like', "{$req->first_name}%")
-						->orwhere('last_name', 'like', "{$req->first_name}%");
-				}
-	
-				if ($req->last_name) {
-					$qb->where('last_name', 'like', "{$req->last_name}%");
-				}
-	
-				
-				$agent_tagged_status = get_status('agent_tagged_status_confirmed');
-				$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
-				// $agent_not_tagged_status = model('Status')::where('code', 'agent_tagged_status_not_tagged')->first();
-	
-				if ($req->status == 'tagged') {
-					$qb->where('agent_tagged_status', $agent_tagged_status->id);
-				}
-	
-				if ($req->status == 'not_tagged') {
-					$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
-				}
-	
-				$agentStudent = $qb->get();
-
-				foreach($agentStudent as $item){
-					$total_commission += $item->commission;					
-				}
-
-			} else {
-				return res_msg('Data not found', 200, [
-					'total_commission' => $total_commission
-				]);
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
 			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->agent_tagged_status) {
+				$qb->where('agent_tagged_status', $req->agent_tagged_status);
+			}
+
+			if ($req->student_enrollment_status) {
+				$qb->where('student_enrollment_status', $req->student_enrollment_status);
+			}
+
+			if ($req->io_status) {
+				$qb->where('io_status', $req->io_status);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			if ($req->verification_status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->verification_status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+			// $agent_not_tagged_status = model('Status')::where('code', 'agent_tagged_status_not_tagged')->first();
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'verified') {
+				$qb->whereNotNull('verified_at');
+			}
+
+			if ($req->status == 'unverified') {
+				$qb->whereNull('verified_at');
+			}
+
+			$total_student_count_without_io_status = (clone $qb)->count();
+			$total_student_count_io_status_null = (clone $qb)->whereNull('io_status')->count();
+
+			if ($total_student_count_without_io_status == $total_student_count_io_status_null) {
+				$total_commission = (clone $qb)->sum('commission');
+			} else {
+				$total_commission = (clone $qb)->where('io_status', $io_status_completed->id)->sum('commission');
+			}
+
+			// $agentStudent = $qb->get();
+			// $total_commission = (clone $qb)->sum('commission');
 
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
@@ -3055,97 +3308,95 @@ class AjaxController extends Controller{
 			}
 
 			$io_status_completed = model('Status')::where('code', 'student_io_status_completed')->first();
-			$agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
+			// $agentStudentList = model('AgentStudentList')::where('io_status', $io_status_completed->id)->first();
 
 			$total_commission = 0;
 
-			if ($agentStudentList) {
-				$qb =model('AgentStudent')::where([
-					'agent_company_id' => $list_code_info->agent_company_id,
-					'list_id' => $list_code_info->id,
-					'io_status' => $io_status_completed->id
-				]);
+			$qb =model('AgentStudent')::where([
+				'agent_company_id' => $list_code_info->agent_company_id,
+				'list_id' => $list_code_info->id,
+				'io_status' => $io_status_completed->id
+			]);
 
-				if ($req->country_id) {
-					$qb->where('country_id', $req->country_id);
-				}
-	
-				if ($req->intake_id) {
-					$qb->where('intake_id', $req->intake_id);
-				}
-	
-				if ($req->course_level_id) {
-					$qb->where('course_level_id', $req->course_level_id);
-				}
-	
-				if ($req->submission_status_id) {
-					$qb->where('submission_status_id', $req->submission_status_id);
-				}
-	
-				if ($req->uni_ref_no) {
-					$qb->where('uni_ref_no', $req->uni_ref_no);
-				}
-	
-				if ($req->funding_source) {
-					$qb->where('funding_source', $req->funding_source);
-				}
-	
-				if ($req->first_name) {
-					$qb->where('first_name', 'like', "{$req->first_name}%")
-						->orwhere('last_name', 'like', "{$req->first_name}%");
-				}
-	
-				if ($req->last_name) {
-					$qb->where('last_name', 'like', "{$req->last_name}%");
-				}
-	
-				
-				$agent_tagged_status = get_status('agent_tagged_status_confirmed');
-				$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
-	
-				if ($req->status == 'tagged') {
-					$qb->where('agent_tagged_status', $agent_tagged_status->id);
-				}
-	
-				if ($req->status == 'not_tagged') {
-					$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
-				}
-	
-				if ($req->status == 'student_name') {
-					$qb->orderBy(
-						'first_name', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'course_name') {
-					$qb->orderBy(
-						'subject', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'student_name_desc') {
-					$qb->orderBy(
-						'first_name', 'DESC'
-					);
-				}
-	
-				if ($req->status == 'course_name_desc') {
-					$qb->orderBy(
-						'subject', 'DESC'
-					);
-				}
-
-				$agentStudent = $qb->get();
-
-				foreach($agentStudent as $item){
-					$total_commission += $item->commission;					
-				}
-
-			} else {
-				return res_msg('Data not found', 200, [
-					'total_commission' => $total_commission
-				]);
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
 			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->payment_status) {
+				$qb->where('payment_status', $req->payment_status);
+			}
+
+			if ($req->finance_office_status) {
+				$qb->where('finance_office_status', $req->finance_office_status);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'student_name') {
+				$qb->orderBy(
+					'first_name', 'ASC'
+				);
+			}
+
+			if ($req->status == 'course_name') {
+				$qb->orderBy(
+					'subject', 'ASC'
+				);
+			}
+
+			if ($req->status == 'student_name_desc') {
+				$qb->orderBy(
+					'first_name', 'DESC'
+				);
+			}
+
+			if ($req->status == 'course_name_desc') {
+				$qb->orderBy(
+					'subject', 'DESC'
+				);
+			}
+
+			// $agentStudent = $qb->get();
+			$total_commission = (clone $qb)->sum('commission');
 
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
@@ -3162,97 +3413,87 @@ class AjaxController extends Controller{
 			}
 
 			$fo_status_completed = get_status('student_fo_status_completed');
-			$agentStudentList = model('AgentStudentList')::where('fo_status', $fo_status_completed->id)->first();
+			// $agentStudentList = model('AgentStudentList')::where('fo_status', $fo_status_completed->id)->first();
 
 			$total_commission = 0;
 
-			if ($agentStudentList) {
-				$qb =model('AgentStudent')::where([
-					'agent_company_id' => $list_code_info->agent_company_id,
-					'list_id' => $list_code_info->id,
-					'finance_office_status' => $fo_status_completed->id
-				]);
+			$qb =model('AgentStudent')::where([
+				'agent_company_id' => $list_code_info->agent_company_id,
+				'list_id' => $list_code_info->id,
+				'finance_office_status' => $fo_status_completed->id
+			]);
 
-				if ($req->country_id) {
-					$qb->where('country_id', $req->country_id);
-				}
-	
-				if ($req->intake_id) {
-					$qb->where('intake_id', $req->intake_id);
-				}
-	
-				if ($req->course_level_id) {
-					$qb->where('course_level_id', $req->course_level_id);
-				}
-	
-				if ($req->submission_status_id) {
-					$qb->where('submission_status_id', $req->submission_status_id);
-				}
-	
-				if ($req->uni_ref_no) {
-					$qb->where('uni_ref_no', $req->uni_ref_no);
-				}
-	
-				if ($req->funding_source) {
-					$qb->where('funding_source', $req->funding_source);
-				}
-	
-				if ($req->first_name) {
-					$qb->where('first_name', 'like', "{$req->first_name}%")
-						->orwhere('last_name', 'like', "{$req->first_name}%");
-				}
-	
-				if ($req->last_name) {
-					$qb->where('last_name', 'like', "{$req->last_name}%");
-				}
-	
-				
-				$agent_tagged_status = get_status('agent_tagged_status_confirmed');
-				$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
-	
-				if ($req->status == 'tagged') {
-					$qb->where('agent_tagged_status', $agent_tagged_status->id);
-				}
-	
-				if ($req->status == 'not_tagged') {
-					$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
-				}
-	
-				if ($req->status == 'student_name') {
-					$qb->orderBy(
-						'first_name', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'course_name') {
-					$qb->orderBy(
-						'subject', 'ASC'
-					);
-				}
-	
-				if ($req->status == 'student_name_desc') {
-					$qb->orderBy(
-						'first_name', 'DESC'
-					);
-				}
-	
-				if ($req->status == 'course_name_desc') {
-					$qb->orderBy(
-						'subject', 'DESC'
-					);
-				}
-
-				$agentStudent = $qb->get();
-
-				foreach($agentStudent as $item){
-					$total_commission += $item->commission;					
-				}
-
-			} else {
-				return res_msg('Data not found', 200, [
-					'total_commission' => $total_commission
-				]);
+			if ($req->country_id) {
+				$qb->where('country_id', $req->country_id);
 			}
+
+			if ($req->intake_id) {
+				$qb->where('intake_id', $req->intake_id);
+			}
+
+			if ($req->course_level_id) {
+				$qb->where('course_level_id', $req->course_level_id);
+			}
+
+			if ($req->submission_status_id) {
+				$qb->where('submission_status_id', $req->submission_status_id);
+			}
+
+			if ($req->uni_ref_no) {
+				$qb->where('uni_ref_no', $req->uni_ref_no);
+			}
+
+			if ($req->funding_source) {
+				$qb->where('funding_source', $req->funding_source);
+			}
+
+			if ($req->first_name) {
+				$qb->where('first_name', 'like', "{$req->first_name}%")
+					->orwhere('last_name', 'like', "{$req->first_name}%");
+			}
+
+			if ($req->last_name) {
+				$qb->where('last_name', 'like', "{$req->last_name}%");
+			}
+
+			
+			$agent_tagged_status = get_status('agent_tagged_status_confirmed');
+			$agent_not_tagged_status = get_status('agent_tagged_status_not_tagged');
+
+			if ($req->status == 'tagged') {
+				$qb->where('agent_tagged_status', $agent_tagged_status->id);
+			}
+
+			if ($req->status == 'not_tagged') {
+				$qb->where('agent_tagged_status', $agent_not_tagged_status->id);
+			}
+
+			if ($req->status == 'student_name') {
+				$qb->orderBy(
+					'first_name', 'ASC'
+				);
+			}
+
+			if ($req->status == 'course_name') {
+				$qb->orderBy(
+					'subject', 'ASC'
+				);
+			}
+
+			if ($req->status == 'student_name_desc') {
+				$qb->orderBy(
+					'first_name', 'DESC'
+				);
+			}
+
+			if ($req->status == 'course_name_desc') {
+				$qb->orderBy(
+					'subject', 'DESC'
+				);
+			}
+
+			// $agentStudent = $qb->get();
+			$total_commission = (clone $qb)->sum('commission');
 
 			return res_msg('Total Commission', 200, [
 				'total_commission' => $total_commission
@@ -3383,6 +3624,7 @@ class AjaxController extends Controller{
 					'institute_id' => $auth_uni->id,
 				])
 				// ->where('email', '!=', 'dev@gmail.com')
+				->orderBy('name', 'asc')
 				->latest()
 				->get()
 			]);
@@ -3977,17 +4219,14 @@ class AjaxController extends Controller{
 
 			$validator = Validator::make($req->all(), [
 				'agents' => 'required|array',
-				'agents.*.country_id' => 'required',
-				// 'agents.*.territory_id' => 'required',
+				//'agents.*.country_id' => 'required',
 				'agents.*.agent_code' => 'required',
-				'agents.*.name' => 'required',
-				'agents.*.email' => 'required|email|unique:users,email',
-				'agents.*.email' => 'required|email|unique:agent_companies,email',
-				// 'agents.*.email' => 'required|email',
-				//'agents.*.agent_mobile' => 'required|numeric',
-				'agents.*.contact_person' => 'required',
-				'agents.*.contact_number' => 'required|numeric',
-				'agents.*.contact_email' => 'required|email',
+				//'agents.*.name' => 'required',
+				//'agents.*.email' => 'required|email|unique:users,email',
+				//'agents.*.email' => 'required|email|unique:agent_companies,email',
+				//'agents.*.contact_person' => 'required',
+				//'agents.*.contact_number' => 'required|numeric',
+				//'agents.*.contact_email' => 'required|email',
 			], [
 				'agents.*.country_id.required' => 'Please select country from dropdown.',
 				// 'agents.*.territory_id.required' => 'Please select territory from dropdown.',
@@ -4037,29 +4276,35 @@ class AjaxController extends Controller{
 
 					$regionalCountry = model('RegionsCountry')::where('country_id', $agent['country_id'])->first();
 
+					if(empty($agent['agreement_expiry'])){
+						$agreement_expiry=NULL;
+					}else{
+						$agreement_expiry=now()->parse($agent['agreement_expiry'])->toDateString();
+					}
+
 					$agent_company = model('AgentCompany')::create([
 						'country_id' => $agent['country_id'],
 						'territory_id' => $agent['territory_id'],
 						'region_id' => !empty($regionalCountry) ? $regionalCountry->region_id : NULL,
 						'supervisor_id' => $supervisor ? $supervisor->id : NULL,
 						'account_manager_id' => $agentAccountManager ? $agentAccountManager->id : NULL,
-						'name' => $agent['name'],
-						'email' => $agent['email'],
+						'name' => empty($agent['name'])?NULL:$agent['name'],
+						'email' => empty($agent['email'])?NULL:$agent['email'],
 						// 'agent_mobile_country_id' => $country->calling_code,
-						'agreement_expiry'=>now()->parse($agent['agreement_expiry'])->toDateString(),
-						'agent_mobile_country_id' => $agent['country_id'],
+						'agreement_expiry'=>$agreement_expiry,
+						'agent_mobile_country_id'=>empty($agent['country_id'])?NULL:$agent['country_id'],
 						//'agent_mobile' => $agent['agent_mobile'],
-						'contact_person' => $agent['contact_person'],
-						'contact_number_country_id' => $agent['country_id'],
-						'contact_email' => $agent['contact_email'],
-						'contact_number' => $agent['contact_number'],
+						'contact_person' => empty($agent['contact_person'])?NULL:$agent['contact_person'],
+						'contact_number_country_id' =>empty($agent['country_id'])?NULL:$agent['country_id'],
+						'contact_email' => empty($agent['contact_email'])?NULL:$agent['contact_email'],
+						'contact_number' =>empty($agent['contact_number'])?NULL:$agent['contact_number'],
 						'uni_status_id' => $status->id,
 						'created_at' => $carbon->now()
 					]);
 
 					model('AgentOffice')::create([
 						'agent_company_id' => $agent_company->id,
-						'country_id' => $agent['country_id'],
+						'country_id' => empty($agent['country_id'])?NULL:$agent['country_id'],
 						'added_by' => $auth_user->id,
 						'created_at' => $carbon->now()
 					]);
@@ -4263,7 +4508,7 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg('University intake updated successfully!');
-		}elseif($name=="send_invitation_emails"){
+		} elseif($name=="send_invitation_emails"){
 
 			$validator= Validator::make($req->all(), [
 				'checked_all'=>'required',
@@ -5471,7 +5716,7 @@ class AjaxController extends Controller{
 				'contact_person' => 'required',
 				'contact_email' => 'required',
 				// 'region_id' => 'required',
-				'contact_number' => 'required',
+				// 'contact_number' => 'required',
 			]);
 
 			if ($validator->fails()) {
@@ -5783,20 +6028,34 @@ class AjaxController extends Controller{
 			$user->reset_password = 0;
 			$user->update();
 
-			$super_admin_role = model('Role')::where('role_code', 'uni_role_1')->first();
-			$role_permits = model('RolePermit')::where('role_id', $super_admin_role->id)->get();
-			model('UserRole')::create([
-				'user_id' => $user->id,
-				'role_id' => $super_admin_role->id,
+			// Permission Create for Univeristy Super Admin
+			$permits = model('Permit')::where('active', 1)->get();
+			$user_type_university = get_status('user_type_university');
+			$super_admin_role = model('Role')::create([
+				'user_type_id' => $user_type_university->id,
+				'uni_id' => $auth_uni->id,
+				'role_name' => 'Super Admin',
+				'role_code' => 'uni_role_super_admin',
+				'created_at' => now(),
 			]);
 
-			foreach($role_permits as $role_permit) {
+			$userRole = model('UserRole')::create([
+				'user_id' => $user->id,
+				'role_id' => $super_admin_role->id,
+				'created_at' => now(),
+			]);
+
+			foreach($permits as $permit) {
+				model('RolePermit')::create([
+					'role_id' => $super_admin_role->id,
+					'permit_id' => $permit->id,
+				]);
+
 				model('UserPermission')::create([
 					'user_id' => $user->id,
-					'permission_id' => $role_permit->permit_id,
+					'permission_id' => $permit->id,
 				]);
 			}
-			
 			
             $uni=$auth_uni;
             if(empty($uni)){
@@ -5813,7 +6072,13 @@ class AjaxController extends Controller{
 
             postmark_tsn_email($mail_from, $user->email, $subject, $html_body);
 
-			return res_msg('Password has been reset successfully!');
+			$user = model('User')::with('user_permissions.permission', 'university')->find($req->id);
+
+			return res_msg('Password has been reset successfully!', 200, [
+				'user'=>$user,
+                'permission_disable' => config('permission.disable_role_permission'),
+                'university'=>$user->university
+			]);
 
 		} else if ($name == "add_user_with_role") {
 
@@ -6311,27 +6576,27 @@ class AjaxController extends Controller{
 
 			model('RolePermit')::insert($role_permit_data);
 
-			if ($req->id) {
+			// if ($req->id) {
 
-				$userRole = model('UserRole')::where('role_id', $req->id)->first();
-				if ($userRole) {
-					model('UserPermission')::where([
-						'user_id' => $userRole->user_id,
-						'is_default' => 1,
-					])->delete();
+			// 	$userRole = model('UserRole')::where('role_id', $req->id)->first();
+			// 	if ($userRole) {
+			// 		model('UserPermission')::where([
+			// 			'user_id' => $userRole->user_id,
+			// 			'is_default' => 1,
+			// 		])->delete();
 		
-					$permissions = model('RolePermit')::where('role_id', $req->id)->get();
+			// 		$permissions = model('RolePermit')::where('role_id', $req->id)->get();
 					
-					foreach($permissions as $permission) {
+			// 		foreach($permissions as $permission) {
 		
-						model('UserPermission')::create([
-							'user_id' => $userRole->user_id,
-							'permission_id' => $permission->permit_id,
-						]);
+			// 			model('UserPermission')::create([
+			// 				'user_id' => $userRole->user_id,
+			// 				'permission_id' => $permission->permit_id,
+			// 			]);
 		
-					}
-				}
-			}
+			// 		}
+			// 	}
+			// }
 
 
 			return res_msg($msg);
@@ -6418,9 +6683,14 @@ class AjaxController extends Controller{
 				'user_type'=>'agent'
 			])->get();
 
+			// $url = "{$auth_uni->samspay_url_for_agent}/#/communications/";
+			$list_hash_id = hash_ids($as_list->id);
+        	$intake_hash_id = hash_ids($as_list->intake_id);
+			$url="{$auth_uni->samspay_url_for_agent}/#/intake-wise-student-list/{$list_hash_id}/{$intake_hash_id}/one";
+
 			\Notification::send(
 				$agent_users,
-				new \App\Notifications\StudentListRequest($as_list_req)
+				new \App\Notifications\StudentListRequest($as_list_req, $url)
 			);
 
 			/* $agent_users=model('User')::where([
@@ -6432,6 +6702,37 @@ class AjaxController extends Controller{
 				$agent_users,
 				new \App\Notifications\StudentListRequest($comment)
 			); */
+
+			$agentStudent = model('AgentStudent')::find($req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->message' Communication message added",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->message' Communication message added",
+					'user' => $auth_user,
+				]);
+			}
+
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->message' Communication message added",
+				'user' => $auth_user,
+			]);
 
 			return res_msg('Communication message to agent submitted successfully.');
 
@@ -6502,7 +6803,6 @@ class AjaxController extends Controller{
 			$now=$carbon->now()->toDateTimeString();
 
 			$status = model('Status')::where('code', 'as_submission_submitted')->first();
-
 
 			foreach ($req->agent_students as $item) {
 
@@ -6595,6 +6895,7 @@ class AjaxController extends Controller{
 						[
 							'uni_id'=>$auth_uni->id,
 							'agent_company_id'=>$student_info->agent_company_id,
+							'intake_id'=>$student_info->intake_id,
 							'uni_ref_no'=>$student_info->uni_ref_no,
 							'source_as_id'=>$student_info->id,
 							'duplicate_as_id'=>$agent_student->id
@@ -6682,10 +6983,59 @@ class AjaxController extends Controller{
 				'user_type'=>'agent'
 			])->get();
 
+			$query = "";
+			$url = "";
+
+			if ($as_list_req->student_id) {
+				$agent_student = model('AgentStudent')::find($as_list_req->student_id);
+				$query = "uni_ref_no={$agent_student->uni_ref_no}&
+				id={$agent_student->student_id}&
+				list_id={$agent_student->list_id}&
+				list_request_id={$as_list_req->id}&
+				action=communication_request";
+
+				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+			} else {
+				$query = "list_id={$as_list_req->list_id}&list_request_id={$as_list_req->id}&action=communication_request";
+				$url="{$auth_uni->samspay_url_for_agent}/#/communications/query?".$query;
+			}
+
 			\Notification::send(
 				$agent_users,
-				new \App\Notifications\StudentListReqComment($comment)
+				new \App\Notifications\StudentListReqComment($comment, $url)
 			);
+
+			
+			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($as_list_req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->comment' Communication message replied",
+					'user' => $auth_user,
+				]);
+			}
+
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->comment' Communication message replied",
+				'user' => $auth_user,
+			]);
 
 			return res_msg('Communications reply submitted successfully!.');
 
@@ -6944,7 +7294,7 @@ class AjaxController extends Controller{
 				'last_name' => 'required',
 				'dob' => 'required',
 				'course_level_id' => 'required',
-				'subject' => 'required',
+				//'subject' => 'required',
 				'tuition_fee' => 'required',
 				// 'country_id' => 'required',
 
@@ -6957,12 +7307,17 @@ class AjaxController extends Controller{
 			}
 			
 			$AgentStudent = model('AgentStudent')::find($req->id);
+			$commission_overwrite = $AgentStudent->commission_overwrite;
+			$commission_percentage_old = $AgentStudent->commission_percentage;
+			$commission_percentage_new = $req->commission_percentage;
+
 			$AgentStudent->update([
 				// 'uni_id' => $auth_user->institute_id,
 				'first_name' => $req->first_name,
 				'last_name' => $req->last_name,
 				'dob' => new Carbon($req->dob),
 				'course_level_id' => $req->course_level_id,
+				'programme_id' => $req->programme_id,
 				'subject' => $req->subject,
 				// 'country_id' => $req->country_id,
 				'tuition_fee' => $req->tuition_fee,
@@ -6973,6 +7328,12 @@ class AjaxController extends Controller{
 				'domicile' => $req->domicile == 'true' ? 1 : 0,
 				'updated_at' => $carbon->now()
 			]);
+
+			
+			if ($commission_overwrite == 0 && $commission_percentage_old != $commission_percentage_new) {
+				$AgentStudent->commission_overwrite = 1;
+				$AgentStudent->save();
+			}
 
 			return res_msg('Data updated successfully!');
 
@@ -7151,6 +7512,40 @@ class AjaxController extends Controller{
 				new \App\Notifications\StudentListRequest($comment)
 			); */
 
+
+
+			$as_list_req=model('StudentListRequest')::find($req->id);
+			
+			$agentStudent = model('AgentStudent')::find($as_list_req->student_id);
+			if ($agentStudent) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudent,
+					'action' => 'Comment',
+					'subject' => "'$req->status_remarks' Communication message $req->status",
+					'user' => $auth_user,
+				]);
+			}
+
+			$agentStudentList = model('AgentStudentList')::find($as_list_req->list_id);
+			if ($agentStudentList) {
+				act_log([
+					'code' => 'activity_log_communication',
+					'model' => $agentStudentList,
+					'action' => 'Comment',
+					'subject' => "'$req->status_remarks' Communication message $req->status",
+					'user' => $auth_user,
+				]);
+			}
+			
+			act_log([
+				'code' => 'activity_log_communication',
+				'model' => $as_list_req,
+				'action' => 'Comment',
+				'subject' => "'$req->status_remarks' Communication message $req->status",
+				'user' => $auth_user,
+			]);
+
 			return res_msg('Student list request status updated.');
 
 		} else if($name=="review_finance_office_student_list"){
@@ -7162,6 +7557,7 @@ class AjaxController extends Controller{
 
 				$agentStudentList = model('AgentStudentList')::find($item['list_id']);
 				$agentStudentList->io_status = NULL;
+				$agentStudentList->io_review = 1;
 				$agentStudentList->save();
 
 			}
@@ -7220,7 +7616,7 @@ class AjaxController extends Controller{
 			$io_status_declined = get_status('student_io_status_declined');
 
 			foreach($req->group_students as $item) {
-				model('AgentStudent')::where('id', $item['id'])
+				$student_not_tagged = model('AgentStudent')::where('id', $item['id'])
 									->where('id', '!=', $req->id)
 									->update([
 										'agent_tagged_status' => $agent_not_tagged_status->id,
@@ -7235,20 +7631,21 @@ class AjaxController extends Controller{
 					act_log([
 						'code'=>'agent_student_status_update',
 						'model'=>$rejctedAgentStudent,
-						'action'=>'Update',
+						'action'=>'Dispute',
 						'subject'=> $subject,
 						'user'=>$auth_user,
 					]);
 				}
 			}
 
-			$data = model('AgentStudent')::find($req->id);
-			$data->duplicate_exists = 0;
-			$data->agent_tagged_status = $agent_tagged_dr_status->id;
-			$data->update();
+			$agentStudent = model('AgentStudent')::find($req->id);
+			$agentStudent->duplicate_exists = 0;
+			$agentStudent->agent_tagged_status = $agent_tagged_dr_status->id;
+			$agentStudent->update();
 
 			model('AsDuplicateEntry')::where([
-				'uni_ref_no' => $req->uni_ref_no,
+				'uni_ref_no' => $agentStudent->uni_ref_no,
+				'intake_id' => $agentStudent->intake_id,
 				// 'duplicate_as_id' => $req->id,
 			])
 			->update([
@@ -7260,14 +7657,13 @@ class AjaxController extends Controller{
 
 			act_log([
 				'code'=>'agent_student_status_update',
-				'model'=>$data,
-				'action'=>'Update',
+				'model'=>$agentStudent,
+				'action'=>'Dispute',
 				'subject'=> 'Agent student tagged from dispute list',
 				'user'=>$auth_user,
 			]);
 
 			foreach($req->group_students as $item) {
-				info($item['id']);
 				model('StatusRemarks')::updateOrCreate([
 					'agent_student_id' => $item['id'],
 					'remarks_type' => 'agent',
@@ -7280,18 +7676,6 @@ class AjaxController extends Controller{
 					'added_at' => $carbon->now(),
 				]);
 			}
-
-			// model('StatusRemarks')::updateOrCreate([
-			// 	'agent_student_id' => $req->id,
-			// 	'remarks_type' => 'dispute_remarks',
-			// 	'stages' => 'IO',
-			// ],[
-			// 	'agent_student_list_id' => $req->list_id,
-			// 	'status_id' => $agent_tagged_dr_status->id,
-			// 	'remarks' => $req->swal_input,
-			// 	'added_by' => $auth_user->id,
-			// 	'added_at' => $carbon->now(),
-			// ]);
 
 			return res_msg('Student Tagged Successfully!');
 
@@ -7615,7 +7999,6 @@ class AjaxController extends Controller{
 
 		}elseif($name=="save_uni_commission"){
 
-			info($req->all());
 			return res_msg('Working....', 403);
 
 			$comm_configs=[
@@ -7872,11 +8255,12 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				'campaign_name' => 'required',
 				'subject' => 'required',
-				'agent_company_ids' => 'required',
+				'type' => 'required',
+				// 'agent_company_ids' => 'required',
 			], [
 				'campaign_name.required'=>'Please fill the campaign name filed.',
 				'subject.required'=>'Please fill the Subject filed.',
-				'agent_company_ids.required'=>'Please select Recipients.',
+				// 'agent_company_ids.required'=>'Please select Recipients.',
 			]);
 
 			if ($validator->fails()) {
@@ -7892,6 +8276,7 @@ class AjaxController extends Controller{
 				'subject' => $req->subject,
 				'header' => $req->header,
 				'uni_id' => $auth_uni->id,
+				'type' => $req->type,
 				'recipients_status' => $req->recipients_status,
 				// 'email_code' => $uni_agent_status_active->id == $req->recipients_status ? 'agent_invitation' : NULL,
 				// 'deletable' => $uni_agent_status_active->id == $req->recipients_status ? 0 : 1,
@@ -7912,63 +8297,101 @@ class AjaxController extends Controller{
 
 			if ($req->agent_company_select_all == 'true') {
 
-				$agent_ids = model('UniAgentCompany')::where([
-					'uni_id'=>$auth_uni->id
-				])->pluck('agent_company_id');
+				if ($req->type == 'university') {
+
+					$users = model('User')::where([
+						'active'=>'1',
+						'user_type'=>'university',
+						'institute_id'=>$auth_uni->id
+					])->get();
+
+					foreach($users as $key => $user) {
+		
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($user),
+							'model_id' => $user->id,
+							'name' => $user->name,
+							'email' => $user->email,
+							'created_at' => now(),
+						]);
+					}
+
+				} else {
+					$agent_ids = model('UniAgentCompany')::where([
+						'uni_id'=>$auth_uni->id
+					])->pluck('agent_company_id');
+		
+					$agentCompanies = model('AgentCompany')::whereIn(
+						'id', $agent_ids->unique()
+					);
 	
-				$agentCompanies = model('AgentCompany')::whereIn(
-					'id', $agent_ids->unique()
-				);
-
-				$agents = [];
-
-				if ($req->recipients_status) {
-					$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
-						return (int) $v;
-					}));
-				}
-				
-				if ($req->country_ids) {
-					$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
-					$agentCompanies->whereIn('country_id', $country_ids);
-				}
-				
-				if ($req->region_ids) {
-					$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
-						return (int) $v;
-					}));
-				}
-
-				$agents = (clone $agentCompanies) ->get();
-				$msEmail->total_receiver = $agentCompanies->count();
-				$msEmail->save();
-
-				foreach($agents as $agentCompany) {
-
-					model('MarketingSuiteEmailReceiver')::create([
-						'ms_email_id' => $msEmail->id,
-						'model' => get_class($agentCompany),
-						'model_id' => $agentCompany->id,
-						'name' => $agentCompany->name,
-						'email' => $agentCompany->email,
-						'created_at' => now(),
-					]);
+					$agents = [];
+	
+					if ($req->recipients_status) {
+						$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
+							return (int) $v;
+						}));
+					}
+					
+					if ($req->country_ids) {
+						$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
+						$agentCompanies->whereIn('country_id', $country_ids);
+					}
+					
+					if ($req->region_ids) {
+						$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
+							return (int) $v;
+						}));
+					}
+	
+					$agents = (clone $agentCompanies) ->get();
+					$msEmail->total_receiver = $agentCompanies->count();
+					$msEmail->save();
+	
+					foreach($agents as $agentCompany) {
+	
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($agentCompany),
+							'model_id' => $agentCompany->id,
+							'name' => $agentCompany->name,
+							'email' => $agentCompany->email,
+							'created_at' => now(),
+						]);
+					}
 				}
 
 			} else {
 
-				foreach($req->agent_company_ids as $key => $value) {
+				if ($req->type == 'university') {
+					foreach($req->agent_company_ids as $key => $value) {
 
-					$agentCompany = model('AgentCompany')::find($value);
-	
-					model('MarketingSuiteEmailReceiver')::create([
-						'ms_email_id' => $msEmail->id,
-						'model' => get_class($agentCompany),
-						'model_id' => $agentCompany->id,
-						'name' => $agentCompany->name,
-						'email' => $agentCompany->email,
-						'created_at' => now(),
-					]);
+						$user = model('User')::find($value);
+		
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($user),
+							'model_id' => $user->id,
+							'name' => $user->name,
+							'email' => $user->email,
+							'created_at' => now(),
+						]);
+					}
+				} else {
+					foreach($req->agent_company_ids as $key => $value) {
+
+						$agentCompany = model('AgentCompany')::find($value);
+		
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($agentCompany),
+							'model_id' => $agentCompany->id,
+							'name' => $agentCompany->name,
+							'email' => $agentCompany->email,
+							'created_at' => now(),
+						]);
+					}
 				}
 			}
 
@@ -8081,6 +8504,7 @@ class AjaxController extends Controller{
 			$validator = Validator::make($req->all(), [
 				'campaign_name' => 'required',
 				'subject' => 'required',
+				'type' => 'required',
 				// 'agent_company_ids' => 'required',
 			], [
 				'campaign_name.required'=>'Please fill the campaign name filed.',
@@ -8121,63 +8545,104 @@ class AjaxController extends Controller{
 
 			if ($req->agent_company_select_all == 'true') {
 
-				$agent_ids = model('UniAgentCompany')::where([
-					'uni_id'=>$auth_uni->id
-				])->pluck('agent_company_id');
+				if ($req->type == 'university') {
+
+					$users = model('User')::where([
+						'active'=>'1',
+						'user_type'=>'university',
+						'institute_id'=>$auth_uni->id
+					])->get();
+
+					foreach($users as $key => $user) {
+		
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($user),
+							'model_id' => $user->id,
+							'name' => $user->name,
+							'email' => $user->email,
+							'created_at' => now(),
+						]);
+					}
+					
+				} else {
+					$agent_ids = model('UniAgentCompany')::where([
+						'uni_id'=>$auth_uni->id
+					])->pluck('agent_company_id');
+		
+					$agentCompanies = model('AgentCompany')::whereIn(
+						'id', $agent_ids->unique()
+					);
 	
-				$agentCompanies = model('AgentCompany')::whereIn(
-					'id', $agent_ids->unique()
-				);
-
-				$agents = [];
-
-				if ($req->recipients_status) {
-					$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
-						return (int) $v;
-					}));
-				}
-				
-				if ($req->country_ids) {
-					$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
-					$agentCompanies->whereIn('country_id', $country_ids);
-				}
-				
-				if ($req->region_ids) {
-					$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
-						return (int) $v;
-					}));
-				}
-
-				$agents = (clone $agentCompanies) ->get();
-				$msEmail->total_receiver = $agentCompanies->count();
-				$msEmail->save();
-
-				foreach($agents as $agentCompany) {
-
-					model('MarketingSuiteEmailReceiver')::create([
-						'ms_email_id' => $msEmail->id,
-						'model' => get_class($agentCompany),
-						'model_id' => $agentCompany->id,
-						'name' => $agentCompany->name,
-						'email' => $agentCompany->email,
-						'created_at' => now(),
-					]);
+					$agents = [];
+	
+					if ($req->recipients_status) {
+						$agentCompanies->whereIn('uni_status_id', collect($req->recipients_status)->map(function($v) {
+							return (int) $v;
+						}));
+					}
+					
+					if ($req->country_ids) {
+						$country_ids = array_map( function($value) { return (int)$value; }, $req->country_ids);
+						$agentCompanies->whereIn('country_id', $country_ids);
+					}
+					
+					if ($req->region_ids) {
+						$agentCompanies->whereIn('region_id', collect($req->region_ids)->map(function($v) {
+							return (int) $v;
+						}));
+					}
+	
+					$agents = (clone $agentCompanies) ->get();
+					$msEmail->total_receiver = $agentCompanies->count();
+					$msEmail->save();
+	
+					foreach($agents as $agentCompany) {
+	
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($agentCompany),
+							'model_id' => $agentCompany->id,
+							'name' => $agentCompany->name,
+							'email' => $agentCompany->email,
+							'created_at' => now(),
+						]);
+					}
 				}
 
 			} else {
 
-				foreach($req->agent_company_ids as $key => $value) {
+				if ($req->type == 'university') {
 
-					$agentCompany = model('AgentCompany')::find($value);
-	
-					model('MarketingSuiteEmailReceiver')::create([
-						'ms_email_id' => $msEmail->id,
-						'model' => get_class($agentCompany),
-						'model_id' => $agentCompany->id,
-						'name' => $agentCompany->name,
-						'email' => $agentCompany->email,
-						'created_at' => now(),
-					]);
+					foreach($req->agent_company_ids as $key => $value) {
+
+						$user = model('User')::find($value);
+		
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($user),
+							'model_id' => $user->id,
+							'name' => $user->name,
+							'email' => $user->email,
+							'created_at' => now(),
+						]);
+					}
+					
+				} else {
+					
+					foreach($req->agent_company_ids as $key => $value) {
+
+						$agentCompany = model('AgentCompany')::find($value);
+		
+						model('MarketingSuiteEmailReceiver')::create([
+							'ms_email_id' => $msEmail->id,
+							'model' => get_class($agentCompany),
+							'model_id' => $agentCompany->id,
+							'name' => $agentCompany->name,
+							'email' => $agentCompany->email,
+							'created_at' => now(),
+						]);
+					}
 				}
 			}
 
@@ -8633,35 +9098,6 @@ class AjaxController extends Controller{
 			]);
 
 			return res_msg("{$uni_user->name} assigned as account manager on {$agent->name} agent.");
-
-		}elseif($name=="save_uclan_commission"){
-
-			/* info($req->all());
-			return res_msg('Working...', 403); */
-
-			try{
-
-				$process_comm=new \App\Helpers\ProcessUclanCommission($auth_uni);
-
-				if($req->id){
-					$process_comm->setId($req->id);
-					$msg="Selected commission configuration updated successfully.";
-				}else{
-					$msg="New commission configuration added successfully.";
-				}
-
-				$process_comm->setCommConfigs($req);
-
-				if($process_comm->saveUniComm($auth_user)){
-					return res_msg($msg);
-				}else{
-					return res_msg('Request submission failed please try again later.', 403);
-				}
-				
-			}catch(\Exception $ex){
-				info($ex->getLine());
-				return res_msg($ex->getMessage(), 403);
-			}
 
 		} else if ($name == "delete_agent_company") {
 			model('AgentCompany')::find($req->id)->delete();

@@ -10,10 +10,11 @@ use Illuminate\Notifications\Notification;
 class StudentListRequest extends Notification{
 
     use Queueable;
-    protected $list_req;
+    protected $list_req, $url;
 
-    public function __construct($list_req){
+    public function __construct($list_req, $url = NULL){
         $this->list_req=$list_req;
+        $this->url=$url;
     }
 
     public function via($notifiable){
@@ -31,17 +32,21 @@ class StudentListRequest extends Notification{
 
     public function toArray($notifiable){
 
-        $uni_ref_no=cn($this->list_req, 'agent_student.uni_ref_no', NULL);
+        $uni_ref_no = cn($this->list_req, 'agent_student.uni_ref_no', NULL);
 
         if(empty($uni_ref_no)){
-            $uni_ref_no=cn($this->list_req, 'agent_student_list.list_code', 'Communication');
+            $list_ref = cn($this->list_req, 'agent_student_list.list_code', 'Communication');
+
+            $subject = "COMM (List Ref {$list_ref})";
+        } else {
+            $subject = "COMM (Uni Ref {$uni_ref_no})";
         }
 
         return [
-            'subject'=>$uni_ref_no,
+            'subject'=> $subject,
             'model'=>get_class($this->list_req),
             'model_id'=>$this->list_req->id,
-            'url'=>NULL,
+            'url'=> $this->url,
             'msg'=>$this->list_req->message,
             'creator'=>cn($this->list_req, 'added_by.name', 'N/A'),
             'created_at'=>$this->list_req->created_at

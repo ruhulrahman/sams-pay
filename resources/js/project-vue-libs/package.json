@@ -5,10 +5,10 @@
   "author": "Md. Asraful Islam",
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build --target lib --inline-vue --name wc src/main.js",
+    "build": "node init && vue-cli-service build --target lib --inline-vue --name wc src/main.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "watch": "npm-watch",
-    "start": "vue serve src/dev.js"
+    "start": "node init && vue serve src/dev.js"
   },
   "main": "index.js",
   "dependencies": {
@@ -46,6 +46,7 @@
     "vue-echarts": "^6.0.0",
     "vue-feather-icons": "^5.1.0",
     "vue-flatpickr-component": "^8.1.7",
+    "vue-meta": "^2.4.0",
     "vue-router": "^3.5.2",
     "vue-select": "^3.13.0",
     "vue-sweetalert2": "^5.0.2",

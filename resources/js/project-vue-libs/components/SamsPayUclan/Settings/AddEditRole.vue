@@ -11,7 +11,9 @@
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><router-link to="/">Dashboard</router-link></li>
-                                <li class="breadcrumb-item"><router-link to="/settings/access-roles">Access Roles</router-link></li>
+                                <li class="breadcrumb-item">Settings</li>
+                                <li class="breadcrumb-item active"><router-link to="/settings/role-permissions">Role Permissions</router-link></li>
+                                <!-- <li class="breadcrumb-item"><router-link to="/settings/access-roles">Access Roles</router-link></li> -->
                                 <li class="breadcrumb-item active">{{ form.role.id ? 'Edit Role' : 'Add New Role' }}</li>
                             </ol>
                         </div>
@@ -238,7 +240,7 @@ export default{
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/university/ajax/add_edit_role');
+            var url=ref.url('api/v1/uclan/ajax/add_edit_role');
 
             try{
                 ref.wait_me('.form-section');

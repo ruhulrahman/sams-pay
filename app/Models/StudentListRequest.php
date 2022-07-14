@@ -29,7 +29,7 @@ class StudentListRequest extends Model{
 
         return $this->hasMany(
             StudentListRequestComment::class, 'list_request_id'
-        );
+        )->orderBy('id', 'DESC');
         
     }
 

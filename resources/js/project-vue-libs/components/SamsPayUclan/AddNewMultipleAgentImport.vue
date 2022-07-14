@@ -90,7 +90,7 @@
                                                 >
                                                 <div class="dropzone-custom-content">
                                                     <h1 class="dropzone-custom-title text-primary">Click to upload.</h1>
-                                                    <h2 class="dropzone-custom-title text-primary">Maximum 100 rows</h2>
+                                                    <h2 class="dropzone-custom-title text-primary">Maximum 200 rows</h2>
                                                 </div>
                                             </vue-dropzone>
                                         </div>
@@ -226,7 +226,7 @@ export default{
         dropzoneOptions: function () {
             var ref = this;
             ref.dropzone_configs = {
-                url: ref.url('api/v1/university/ajax/mulitiple_agent_file_upload'),
+                url: ref.url('api/v1/uclan/ajax/mulitiple_agent_file_upload'),
                 // url: ref.url('api/v1/university/ajax/agent_file_upload_data'),
                 thumbnailWidth: 200,
                 addRemoveLinks: true,
@@ -304,7 +304,7 @@ export default{
                     agents: data
                 }
                 ref.wait_me('.wait_me_to_process');
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_agency'), formData);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/add_agency'), formData);
                 ref.alert(res.msg);
                 this.$router.push('/agency-list');
                 this.excelFileImported = false

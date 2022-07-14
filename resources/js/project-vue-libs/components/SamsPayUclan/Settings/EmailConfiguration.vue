@@ -98,7 +98,7 @@
                     />
                   </div>
                   <div class="col-6 form-group">
-                    <label for=""><b>API Key</b></label>
+                    <label for=""><b>Private API Key</b></label>
                     <input
                       type="text"
                       class="form-control"
@@ -214,6 +214,9 @@ import Treeselect from "@riophae/vue-treeselect";
 
 export default {
   name: "EmailConfiguration",
+  metaInfo: {
+      titleTemplate: 'UCLan | Email Configuration'
+  },
   components: {
     MainLayout,
     Treeselect,

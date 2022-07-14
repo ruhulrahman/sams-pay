@@ -218,7 +218,7 @@
              style="
                     line-height: 25px;text-align: left;
                     margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse;">Dear {{ $user->name }}</p>
-          <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">You are registered as a login user in <strong>{{ $uni->short_name }}</strong> with <strong>{{ $user->email }}</strong> email as login ID. Please click below link to sign up and activate your account. </p>
+          <p style="line-height: 25px;text-align: left; margin: 10px 0;color:#151e23;font-size: 16px;color: #333e49;font-family: Helvetica,Arial,sans-serif;word-break: break-word;border-collapse: collapse; margin-top: 16px;">You are registered as a valued user in the <strong>{{ $uni->short_name }}</strong> commission management system with <strong>{{ $user->email }}</strong> email address as login ID. Please click the below link to complete sign up and activate your account.</p>
           </div>
     
                 </td>
@@ -277,7 +277,7 @@
             <a
                href="{{ $redirect_url }}" style="display:inline-block;background:#ffffff;color:#047EAF;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:22px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:25px;" target="_blank"
             >
-              Click to Sign Up
+              Activate Your Account
             </a>
           </td>
         </tr>

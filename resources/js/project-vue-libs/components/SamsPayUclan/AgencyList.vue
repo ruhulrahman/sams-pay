@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="col-md-6 col-6 text-right">
-                <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
+                <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light mr-1"><i data-feather='filter'></i></button>
                 <router-link v-if="permission_check('agent_add')" class="btn btn-primary waves-effect waves-float waves-light" to="/add-new-agent">
                     <i data-feather="plus-square"></i>
                     Add New Agent
@@ -97,10 +97,10 @@
                             <i data-feather="send"></i>
                             Send Invitation Email
                         </button> -->
-                        <button v-if="!send_email_action_checkbox" class="btn btn-success waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
+                        <!-- <button v-if="!send_email_action_checkbox" class="btn btn-success waves-effect waves-float waves-light ml-1" v-on:click="invitation_confirmation()">
                             <i data-feather="send"></i>
                             Send Invitation Email
-                        </button>
+                        </button> -->
                         
                         <!-- <b-dropdown class="ml-2" text="Download" variant="outline-primary">
                             <b-dropdown-item  download :href="download_url">
@@ -109,7 +109,7 @@
                         </b-dropdown> -->
                         <a :href="download_url" download v-tooltip="'Download to excel'"><i class="fa fa-cloud-download text-uclan font-size-20" aria-hidden="true"></i></a>
                         <!-- <i class="fa fa-square-o cursor-pointer ml-50" style="font-size: 20px" @click="send_email_action_button_show()" v-if="send_email_action_checkbox && this.permission_check('agent_send_mail')" v-tooltip="'Send Invitation email to all pending agents'"></i> -->
-                        <i class="fa fa-envelope-o custom-class text-uclan cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation()" v-tooltip="'Send Invitation email to all pending agents'"></i>
+                        <i class="fa fa-envelope-o custom-class text-uclan cursor-pointer ml-1 font-size-20" v-if="this.permission_check('agent_send_mail')" v-on:click="invitation_confirmation(true)" v-tooltip="'Send Invitation email to all pending agents'"></i>
                     </div>
                 </div>
             </div>
@@ -184,7 +184,7 @@
                                             </div>
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <small class="user_name text-truncate" data-toggle="modal" data-target="#modals-show-student">
+                                            <small class="">
                                                 <small class="font-weight-bolder" v-html="item.name"></small>
                                                 <i class="fa fa-check ml-1 text-success" v-if="item.signed_up_at != null" v-tooltip="'Signed Up'"></i>
                                                 <!-- <i class="fa fa-circle ml-1 text-success" v-if="item.signed_up_at != null" title="Sined Up"></i>
@@ -211,9 +211,9 @@
                                     <span v-if="item.agent_mobile" class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.agent_mobile"></span>
                                 </td> -->
                                 <td class="px-1">
-                                    <small class="d-block" v-html="item.contact_person"></small>
-                                    <small class="emp_post text-muted" v-html="'+' + item.country.calling_code + item.contact_number"></small><br>
-                                    <small class="emp_post text-muted" v-html="item.contact_email" v-if="item.contact_email"></small>
+                                    <small v-if="item.contact_person" class="d-block" v-html="item.contact_person"></small>
+                                    <small v-if="item.contact_number" class="emp_post text-muted d-block" v-html="'+' + item.country.calling_code + item.contact_number"></small>
+                                    <small v-if="item.contact_email" class="emp_post text-muted" v-html="item.contact_email"></small>
                                 </td>
                                 <td class="px-1">
                                     <!-- <small class="d-block" v-if="item.region" v-html="item.region.title"></small> -->
@@ -271,11 +271,11 @@
                                         </b-dropdown-item>
                                     </b-dropdown>
                                     <!-- <i :class="'fa fa-info-circle ml-25 text-' + status_color(item)" @click="open_agent_remarks_modal(item)" v-tooltip="item.uni_agent_status_reason"></i> -->
-                                    <i :class="'fa fa-comment-o ml-25 text-' + status_color(item)" v-if="item.count_agent_remarks" @click="open_agent_remarks_modal(item)" v-tooltip="'Add Remarks'"></i>
+                                    <i :class="'fa fa-comment-o ml-25 text-' + status_color(item)" v-if="item.count_agent_remarks" @click="open_agent_remarks_modal(item)" v-tooltip="'View Remarks'"></i>
                                     <i :class="'fa fa-plus-circle ml-25 text-' + status_color(item)" v-else @click="open_agent_remarks_modal(item)" v-tooltip="'Add Remarks'"></i>
                                 </td>
                                 <td class="px-1 text-right">
-                                    <div class="position-relative d-inline-block" v-if="item.uni_status.code == 'uni_agent_status_pending' && permission_check('agent_send_mail')">
+                                    <div class="position-relative d-inline-block" v-if="show_invitation_email(item)">
                                         <i class="fa fa-envelope-o custom-class text-secondary" v-on:click="send_single_mail(item)" v-tooltip="'Send Mail'"></i>
                                         <span class="badge badge-pill badge-light-success badge-up text-success" v-html="item.count_invitation"></span>
                                     </div>
@@ -385,7 +385,7 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="form-group">
-                                        <label for="edit_contact_number"><b>Phone</b> <span class="text-danger">*</span></label>
+                                        <label for="edit_contact_number"><b>Phone</b> <span class="text-danger"></span></label>
                                         <input type="text" v-model="editItem.contact_number" class="form-control" id="edit_contact_number" placeholder="Enter Key Contact Email">
                                     </div>
                                 </div>
@@ -662,6 +662,9 @@ import Hashids from 'hashids';
 
 export default{
     name: 'AgencyList',
+    metaInfo: {
+        titleTemplate: 'UCLan | Manage Agent'
+    },
     components:{
         MainLayout,
         ActivityLog,
@@ -915,7 +918,7 @@ export default{
 
         },
         check_all_invitaion: function(check_all=false){
-            console.log('check_all', check_all)
+            // console.log('check_all', check_all)
             var ref=this;
             var invitation_from=ref.form.send_invitation;
 
@@ -947,11 +950,13 @@ export default{
                 uni_status_id: null,
                 signed_up_id: null,
                 status: '',
-            },
+            }
             this.getListData()
+            this.getListCount()
         },
         async searchData () {
             this.getListData()
+            this.getListCount()
         },
         toggle_agent_form: function(){
             this.flag.show_agent_form=!this.flag.show_agent_form;
@@ -962,7 +967,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.agency-list-card');
-                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
+                const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage }, this.search)
                 var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list'), params);
                 //console.log('this.agencyList  ========', res.data)
                 this.agencyList = res.data.map(item => {
@@ -1043,7 +1048,8 @@ export default{
             var ref=this;
             var jq=ref.jq();
             try {
-                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list_count'));
+                const params = Object.assign({}, this.search)
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_agency_list_count'), params);
                 this.agencyListCount = res.data.list_count
                 this.agencySingUpListCount = res.data.signed_up_count
                 this.agencyInactiveListCount = res.data.inactive_count
@@ -1119,7 +1125,7 @@ export default{
             var res = await jq.get(ref.url('api/v1/university/ajax/get_agent_agreement_hisotry_list'), params);
             this.agentAgreementHisotryList = res.data.list
         },
-        invitation_confirmation: function(){
+        invitation_confirmation: function(checked_all){
             if(!this.permission_check('agent_send_mail')) {
                 return;
             }
@@ -1142,12 +1148,12 @@ export default{
                 // reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.send_invitation_email()
+                    this.send_invitation_email(checked_all)
                 }
             })
         },
-        send_invitation_email: async function(){
-
+        send_invitation_email: async function(checked_all = false){
+            
             // this.$refs.invitation_confirmation.hide();
 
             var ref=this;
@@ -1155,11 +1161,9 @@ export default{
             var url=ref.url('api/v1/uclan/ajax/send_invitation_emails');
 
             try{
-
+                ref.form.send_invitation.checked_all=checked_all;
                 ref.wait_me('.agency-list-card');
                 var res=await jq.post(url, ref.form.send_invitation);
-
-                ref.form.send_invitation.checked_all=false;
                 ref.form.send_invitation.agent_ids=[];
                 this.getListData();
                 // ref.alert(res.msg);
@@ -1504,6 +1508,13 @@ export default{
             }finally{
                  ref.wait_me('.assign_account_manager', 'hide');
             }
+        },
+        show_invitation_email: function(row){
+
+            if(row.uni_status.code=='uni_agent_status_pending' && this.permission_check('agent_send_mail') && row.email){
+                return true;
+            }else return false;
+             
         }
     },
     computed: {

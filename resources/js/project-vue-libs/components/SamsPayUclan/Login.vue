@@ -26,7 +26,7 @@
                             <div class="col-12 col-sm-8 col-md-6 col-lg-12 px-xl-2 mx-auto">
                                 <button class="btn btn-outline-primary toast-basic-toggler mt-2" style="display:none">Toast</button>
                                 <h2 class="card-title font-weight-bold mb-1">Welcome !</h2>
-                                <p class="card-text mb-2">Please sign-in to your account.</p>
+                                <p class="card-text mb-2">Please Sign-in to UCLan Commission Management System.</p>
                                 <div class="auth-login-form mt-2">
                                     <div class="form-group">
                                         <label class="form-label">Email</label>
@@ -59,7 +59,7 @@
                                 </div> -->
                             </div>
                                 <p class="text-center copyright">
-                                    <span>copyright &copy; 2021 SAMS Pay. All rights reserved.</span>
+                                    <span>Copyright &copy; {{ dYear(new Date()) }} SAMS Pay. All rights reserved.</span>
                                 </p>
                         </div>
                         <!-- /Login-->
@@ -98,7 +98,7 @@ export default {
 
             var ref=this;
             var jq=ref.jq();
-            var url=ref.url('api/v1/university/auth/login');
+            var url=ref.url('api/v1/uclan/auth/login');
             ref.wait_me('.auth-login-form');
 
             var form_data=ref.form.login;
@@ -123,6 +123,10 @@ export default {
                     key: 'permission_disable',
                     val: res.data.permission_disable
                 });
+                ref.$store.commit('siteInfo', {
+                    key: 'permissions',
+                    val: res.data.permissions
+                });
 
                 ref.$store.commit('siteInfo', {
                     key: 'university',
@@ -132,7 +136,8 @@ export default {
                 if (res.data.user.reset_password == 1) {
                     ref.$router.push('/reset-password');
                 } else {
-                    ref.$router.push('/dashboard');
+                    this.$router.replace(sessionStorage.getItem('redirectPath') || '/dashboard');
+                    sessionStorage.removeItem('redirectPath');
                 }
 
 

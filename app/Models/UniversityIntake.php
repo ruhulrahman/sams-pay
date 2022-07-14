@@ -3,11 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UniversityIntake extends Model
 {
+    use SoftDeletes;
+    
     protected $table = 'uni_intakes';
     protected $guarded = ['id'];
+    protected $with = 'academic_year';
     
     public function university()
     {
@@ -36,6 +40,11 @@ class UniversityIntake extends Model
 
     public function students(){
         return $this->hasMany(AgentStudent::class, 'intake_id');
+    } 
+    
+    public function academic_year()
+    {
+        return $this->belongsTo(AcademicYear::class, 'academic_year_id');
     }
 
 }

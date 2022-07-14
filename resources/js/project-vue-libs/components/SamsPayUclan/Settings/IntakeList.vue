@@ -51,6 +51,7 @@
                                 <th width="8%" class="px-1">Intake</th>
                                 <th width="10%" class="px-1">Gateway Open</th>
                                 <th width="8%" class="px-1">Deadline</th>
+                                <!-- <th width="8%" class="px-1">Academic Year</th> -->
                                 <th width="10%" class="px-1 text-center">Total Agents</th>
                                 <th width="10%" class="px-1 text-center">Total Students</th>
                                 <!-- <th width="10%" class="px-1 text-center">Auto Verified</th> -->
@@ -76,6 +77,14 @@
                                         <small v-html="'Expired'" class="badge badge-light-danger"></small>
                                     </div>
                                 </td>
+                                <!-- <td class="px-1 text-center">
+                                    <div v-if="item.academic_year">
+                                        <span v-html="item.academic_year.session"></span>
+                                    </div>
+                                    <div v-else>
+                                        <span>-</span>
+                                    </div>
+                                </td> -->
                                 <td class="px-1 total-agents text-center" v-html="item.related_agent_list.length"></td>
                                 <td class="px-1 total-students text-center" v-html="item.total_submitted_students"></td>
                                 <!-- <td class="px-1 auto-verified text-center">
@@ -144,7 +153,7 @@
                         <input type="text" v-model="form.intake.name" class="form-control" id="intake_name" placeholder="Enter intake name">
                     </div>
                     <div class="form-group">
-                        <label for="start_date"><b>Start Date</b> <span class="text-danger">*</span></label>
+                        <label for="start_date"><b>Agent Application Submission Start Date</b> <span class="text-danger">*</span></label>
                         <flat-pickr
                             id="start_date"
                             v-model="form.intake.start_date"
@@ -154,7 +163,7 @@
                             placeholder="Select start date"/>
                     </div>
                     <div class="form-group">
-                        <label for="end_date"><b>End Date</b> <span class="text-danger">*</span></label>
+                        <label for="end_date"><b>Agent Application Submission End Date</b> <span class="text-danger">*</span></label>
                         <flat-pickr
                             id="end_date"
                             v-model="form.intake.end_date"
@@ -173,6 +182,11 @@
                     <div class="form-group">
                         <label for="status"><b>Intake Month</b> <span class="text-danger">*</span></label>
                         <treeselect v-model="form.intake.month" :options="monthList" placeholder="Select Month" id="status" autocomplete="off"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="status"><b>Academic Year</b> <span class="text-danger">*</span></label>
+                        <!-- <treeselect v-model="form.intake.academic_year_id" :options="treeselect_academic_year_list" placeholder="Select Academic Year" id="status" autocomplete="off"/> -->
+                        <treeselect v-model="form.intake.academic_year_id" :options="academicYearTreeSlectList" placeholder="Select Academic Year" id="status" autocomplete="off"/>
                     </div>
                     
                     <button type="submit" class="btn btn-success pull-right" v-if="!form.intake.id" @click.prevent="insertFormData()">Save</button>
@@ -203,6 +217,9 @@ import swal from 'bootstrap-sweetalert';
 
 export default{
     name: 'IntakeList',
+    metaInfo: {
+        titleTemplate: 'UCLan | Manage Intake'
+    },
     components:{
         MainLayout,
         Treeselect,
@@ -232,9 +249,13 @@ export default{
                     end_date: '',
                     year: null,
                     month: null,
+                    academic_year_id: null,
                 }
             },
             statusTreeSlectList: [],
+            statusList:[],
+            academicYearTreeSlectList: [],
+            academicYearList:[],
             configs: {
                 flatpickr_start: {
                     dateFormat: 'd M Y',
@@ -246,7 +267,6 @@ export default{
             },
             intakeCountryList: [],
             listData: null,
-            statusList:[]
         };
     },
     computed: {
@@ -282,7 +302,33 @@ export default{
                         label: each.name
                     }
                 });
-        }
+        },
+        treeselect_academic_year_list: function(){
+            const currentYear= new Date().getFullYear()
+            const currentMonth= new Date().getMonth()
+            if (currentMonth > 5 ) {
+                const academicYearObj = this.academicYearList.filter(item => item.start_year <= currentYear && item.end_year <= currentYear+1)
+                console.log('academicYearObj', academicYearObj)
+                if (academicYearObj) {
+                    return {
+                        id: academicYearObj.id,
+                        label: academicYearObj.session,
+                    }
+                } else {
+                    return []
+                }
+            } else {
+                const academicYearObj = this.academicYearList.find(item => item.start_year <= currentYear-1 && item.end_year <= currentYear)
+                if (academicYearObj) {
+                    return {
+                        id: academicYearObj.id,
+                        label: academicYearObj.session,
+                    }
+                } else {
+                    return []
+                }
+            }
+        },
     },
     created: async function(){
         this.setup_urls();
@@ -291,6 +337,25 @@ export default{
         toggle_add_intake_form: function(){
             this.flag.show_add_intake_form = !this.flag.show_add_intake_form;
             this.form.intake = {}
+            const currentYear= new Date().getFullYear()
+            const currentMonth= new Date().getMonth()
+            if (currentMonth > 5 ) {
+                const academicYearObj = this.academicYearList.find(item => item.start_year == currentYear && item.end_year == currentYear+1)
+                if (academicYearObj) {
+                    this.form.intake.academic_year_id = academicYearObj.id
+                }
+            } else {
+                const academicYearObj = this.academicYearList.find(item => item.start_year == currentYear-1 && item.end_year == currentYear)
+                if (academicYearObj) {
+                    this.form.intake.academic_year_id = academicYearObj.id
+                }
+            }
+
+            this.statusList.map(item => {
+                if (item.code == 'intake_status_draft') {
+                    this.form.intake.status = item.id
+                }
+            })
         },
         update_reset: function () {
             this.form.intake = {};
@@ -304,7 +369,7 @@ export default{
             var jq=ref.jq();
             try {
                 ref.wait_me('.intake-list-table');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'));
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_university_intake_list'));
                 this.listData = res.data.list.map(item => {
                     const data = { icon: 'edit' }
                     const statusObj = this.statusList.find(status => status.id == item.status)
@@ -339,7 +404,7 @@ export default{
                 })
                 console.log('status', params)
                 ref.wait_me('.wait_me_list_data');
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_university_intake_list'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_university_intake_list'), params);
                 this.listData = res.data.list.map(item => {
                     const data = { icon: 'edit' }
                     const statusObj = this.statusList.find(status => status.id == item.status)
@@ -366,16 +431,50 @@ export default{
             var jq=ref.jq();
             try {
                 const params = { group_code: 'uni_intake_statuses' }
-                var res = await jq.get(ref.url('api/v1/university/ajax/get_statuses_by_groups'), params);
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_statuses_by_groups'), params);
                 this.statusTreeSlectList = res.data.statuses.map(item => {
                     return {
                         id: item.id,
                         label: item.name
                     }
                 })
+                
                 this.statusList = res.data.statuses.map(item => {
                     return Object.assign({}, item, JSON.parse(item.data))
                 })
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        getAcademicYearList: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                // const params = { group_code: 'uni_intake_statuses' }
+                var res = await jq.get(ref.url('api/v1/uclan/ajax/get_academic_year_list'));
+                const currentYear= new Date().getFullYear()
+                const currentMonth= new Date().getMonth()
+                res.data.list.map(item => {
+                    if (currentMonth > 5 ) {
+                        if (item.start_year <= currentYear && item.end_year <= currentYear+1) {
+                            const ObjData = {
+                                id: item.id,
+                                label: item.session,
+                            }
+                            this.academicYearTreeSlectList.push(ObjData)
+                        }
+                    } else {
+                        if (item.start_year <= currentYear-1 && item.end_year <= currentYear) {
+                            const ObjData = {
+                                id: item.id,
+                                label: item.session,
+                            }
+                            this.academicYearTreeSlectList.push(ObjData)
+                        }
+                    }
+                })
+
+                this.academicYearList = res.data.list
             } catch (err) {
                 ref.alert(ref.err_msg(err), 'error');
             }
@@ -389,7 +488,7 @@ export default{
                 const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
                 const params = Object.assign({}, ref.form.intake, { year: yearData ? yearData.label : '' })
                 // const params = Object.assign({}, ref.form.intake)
-                var res = await jq.post(ref.url('api/v1/university/ajax/add_university_intake'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/add_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
                 this.update_reset()
@@ -409,7 +508,7 @@ export default{
                 ref.wait_me('.wait_me_edit_form');
                 const yearData = this.yearList.find(item => item.id == ref.form.intake.year)
                 const params = Object.assign({}, ref.form.intake, { year: yearData ? yearData.label : '' })
-                var res = await jq.post(ref.url('api/v1/university/ajax/update_university_intake'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_university_intake'), params);
                 this.getIntakeList()
                 ref.alert(res.msg);
                 this.update_reset()
@@ -471,7 +570,7 @@ export default{
             var ref=this;
                 var jq=ref.jq();
                 try {
-                    var res = await jq.get(ref.url('api/v1/university/ajax/delete_intake_data'), item);
+                    var res = await jq.post(ref.url('api/v1/uclan/ajax/delete_intake_data'), item);
                     this.listData.splice(index, 1)
                     ref.alert(res.msg)
                 } catch (err) {
@@ -490,7 +589,7 @@ export default{
 
             try {
                 const params = Object.assign({}, { intake_id: item.id });
-                var response = await jq.post(ref.url('api/v1/university/ajax/intake_wise_bulk_agent_student_verify'), params);
+                var response = await jq.post(ref.url('api/v1/uclan/ajax/intake_wise_bulk_agent_student_verify'), params);
                 this.getListData();
                 swal("Bulk Student Verified!", response.msg, "success")
 
@@ -534,7 +633,7 @@ export default{
 
             try {
                 const params = Object.assign({}, { intake_id: item.id });
-                var response = await jq.post(ref.url('api/v1/university/ajax/intake_email'), params);
+                var response = await jq.post(ref.url('api/v1/uclan/ajax/intake_email'), params);
                 this.getIntakeList();
                 swal("Intake Email Send!", response.msg, "success")
 
@@ -553,6 +652,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.getStatusList();
+        this.getAcademicYearList();
         this.getIntakeList();
     }
 }

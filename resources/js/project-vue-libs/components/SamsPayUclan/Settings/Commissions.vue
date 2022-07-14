@@ -110,6 +110,9 @@ import Swal from 'sweetalert2';
 
 export default{
   name: 'CommissionSetup',
+    metaInfo: {
+        titleTemplate: 'UCLan | Commissions'
+    },
 	components:{
 		MainLayout,
 		AddEditCommission,

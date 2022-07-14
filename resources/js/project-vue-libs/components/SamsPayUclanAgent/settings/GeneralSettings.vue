@@ -11,7 +11,8 @@
                   <li class="breadcrumb-item">
                     <router-link to="/">Home</router-link>
                   </li>
-                  <li class="breadcrumb-item active">General Setting</li>
+                  <!-- <li class="breadcrumb-item active">General Setting</li> -->
+                  <li class="breadcrumb-item active">Agent Details</li>
                 </ol>
               </div>
             </div>
@@ -450,6 +451,9 @@ import feather from "feather-icons";
 
 export default {
   name: "GeneralSettings",
+    metaInfo: {
+        titleTemplate: 'UCLan | General Setting'
+    },
   components: {
     MainLayout,
     VueUploadAvatar,

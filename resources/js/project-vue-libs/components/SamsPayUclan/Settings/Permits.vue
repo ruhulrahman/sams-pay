@@ -188,6 +188,9 @@ import Swal from 'sweetalert2'
 
 export default{
     name: 'Permit',
+    metaInfo: {
+        titleTemplate: 'UCLan | Permission'
+    },
     components:{
         MainLayout,
         Treeselect,

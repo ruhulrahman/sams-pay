@@ -1,170 +1,230 @@
 <template>
-    <div>
+    <div v-if="auth_user">
+        <div v-if="permission_check('finance_office')">
 
-        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col">
-                        <h5>Search Filter</h5>
+            <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col">
+                            <h5>Search Filter</h5>
+                        </div>
                     </div>
-                </div>
-                <div class="form-row mt-1">
-                     <div class="col-md-2">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
+                    <div class="form-row mt-1">
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
+                        </div>
+                        <div class="col-md-2">
+                            <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-2">
+                            <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-2">
+                            <treeselect v-model="search.verification_status" :options="verificationStatusList" id="verify" placeholder="Verification Status" autocomplete="off"/>
+                        </div>
+                        <!-- <div class="col-md-2">
+                            <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
+                        </div> -->
                     </div>
-                    <div class="col-md-2">
-                        <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
-                    </div>
-                    <div class="col-md-2">
-                        <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
-                    </div>
-                    <div class="col-md-2">
-                        <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-2">
-                        <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
-                    </div>
-                    <div class="col-md-2">
-                        <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
-                    </div>
-                </div>
-                <div class="form-row mt-1">
-                    <div class="col-md-3"></div>
-                    <div class="col-md-3"></div>
-                    <div class="col-md-3"></div>
-                    <div class="col-md-3">
-                        <div class="form-row">
-                            <div class="col-md-6">
-                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
-                            </div>
-                            <div class="col-md-6">
-                                <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()">Clear</button>
+                    <div class="form-row mt-1">
+                        <div class="col-md-3">
+                            <treeselect v-model="search.payment_status" :options="paymentStatusesTreeselect" id="payment_status" placeholder="Payment Status" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-3">
+                            <treeselect v-model="search.finance_office_status" :options="foStatusesTreeselect" id="finance_office_status" placeholder="FO Status" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-3"></div>
+                        <div class="col-md-3">
+                            <div class="form-row">
+                                <div class="col-md-6">
+                                    <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()">Clear</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
-                <div class="col-md-6 d-flex">
-                    <div class="col-md-5 border-right">
-                        <div class="d-flex" v-if="agentListInfo.agent_company">
-                            <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
-                                <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
-                                    <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+            <div class="card">
+                <div class="col-md-12 d-flex content-header  pt-2 pb-1">  
+                    <div class="col-md-6 d-flex">
+                        <div class="col-md-7">
+                            <div class="d-flex p-50 border-radius-10 box-shadow-inset" v-if="agentListInfo.agent_company">
+                                <div class="avatar-wrapper" v-if="agentListInfo.agent_company.country">
+                                    <div class="avatar  mr-1" v-tooltip="agentListInfo.agent_company.country.name">
+                                        <img :src="agentListInfo.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+                                    </div>
+                                </div>
+                                <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
+                                    <div class="avatar-wrapper align-center">
+                                        <div class="avatar bg-light-warning mr-1">
+                                            <small class="avatar-content">
+                                                <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </router-link>
+                                <div>
+                                    <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
+                                    <p>
+                                        <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span>
+                                        <span v-tooltip="'Primary Market For Commission'" class="badge badge-pill badge-light-info ml-50" v-if="agentListInfo.agent_company.territory" v-html="agentListInfo.agent_company.territory.name"></span>
+                                    </p>
                                 </div>
                             </div>
-                            <router-link to="/settings/agent-account-managers" class="d-flex" v-else>
-                                <div class="avatar-wrapper align-center">
+                        </div>
+                        <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 25px;"></span>
+                        <div class="col-md-2">
+                            <div class="d-flex">
+                                <div class="avatar-wrapper align-center"  v-if="agentListInfo.io_supervisor">
+                                    <div class="avatar bg-light-primary mr-1">
+                                        <small class="avatar-content" v-html="avatarText(agentListInfo.io_supervisor.name)" v-tooltip="agentListInfo.io_supervisor.name"></small>
+                                    </div>
+                                </div>
+                                <div @click="addIoSupervisor(agentListInfo)" v-if="!agentListInfo.io_supervisor" class="avatar-wrapper align-center">
                                     <div class="avatar bg-light-warning mr-1">
                                         <small class="avatar-content">
                                             <user-plus-icon size="1.5x" class="custom-class"></user-plus-icon>
                                         </small>
                                     </div>
                                 </div>
-                            </router-link>
+                            </div>
+                            
+                        </div> -->
+                        <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
+                        <div class="col-md-5 p-0">
+                            <div class="p-50 border-radius-10 box-shadow-inset">
+                                List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
+                                Submitted: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
+                                <span v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
+                            </div>
+                        </div>
+                        <!-- <span style="border-left: 1px solid rgba(0,0,0,.2); height: 70px;"></span> -->
+                        <!-- <div class="col-md-6" style="margin-top: -24px;">
+                            <span class="ml-1" v-if="agentListInfo.io_supervisor"> 
+                                <treeselect v-model="agentListInfo.io_status" @select="io_status_updated(agentListInfo)" :options="student_io_statuses_treeselect" placeholder="Select Status" id="io_status" autocomplete="off"/>
+                            </span>
+                        </div>   -->
+                        <!-- <div class="col-md-4">
                             <div>
-                                <h5 v-html="agentListInfo.agent_company.name" class="d-flex"></h5>
-                                <p>
-                                    <span @click="gotoAgentProfilePage(agentListInfo)" v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer" v-html="agentListInfo.agent_company.agent_code"></span><br>
-                                </p>
+                                <treeselect v-model="agentListInfo.io_supervisor_id" :options="userTreeselect" placeholder="Select supervisor" id="io_supervisor" autocomplete="off"/>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-5 border-right">
-                        List Ref: <span v-html="agentListInfo.list_code" class="text-uclan"></span><br/>
-                        Submission: <small v-html="dDate(agentListInfo.submitted_at)"></small><br/>
-                        <span v-tooltip="'Account Manager'">AM: <span class="font-weight-bold" v-if="cn(agentListInfo, 'agent_company.assigned_account_manager')" v-html="cn(agentListInfo, 'agent_company.assigned_account_manager.name')"></span></span>
-                    </div>
+                        <div class="col-md-3">
+                            <button @click="addIoSupervisor(agentListInfo)" type="button" class="btn btn-outline-success waves-effect">Assign List</button>
+                        </div> -->
 
-                    <h6 class="ml-1 mt-25">
-                        <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
-                            <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
-                                <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
+                        <!-- <h6 class="ml-1 mt-25">
+                            <div class="d-inline" v-for="(item, index) in asVisitorListInfo" :key="index">
+                                <div class="avatar bg-light-primary mr-25" :class="index > 0 ? 'overlap_avatar' : ''" v-if="item.visitor">
+                                    <small class="avatar-content" v-html="avatarText(item.visitor.name)" v-tooltip="item.visitor.name"></small>
+                                </div>
                             </div>
-                        </div>
-                        <!-- <div class="avatar bg-light-primary mr-25">
-                            <small class="avatar-content" v-html="avatarText('AU')" v-tooltip="'Admin User'"></small>
-                        </div> -->
-                        <!-- <div class="multiple-avatars" v-for="country in row.countries" :key="country.id" v-tooltip="country.name">
-                            <img class="rounded-circle" :src="country.flag_url" height="20"/>
-                        </div> -->
-                    </h6>
+                        </h6> -->
 
-                </div>
-                <div class="col-md-6 text-right">
-                    <!-- <div class="col-md-9"> -->
-                        <span  v-if="disabled == true" class="badge badge-pill badge-light-success mr-50">
-                            Completed
-                            <i class="fa fa-check ml-1 text-success"></i>
-                        </span>
-                        <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light mr-50" v-on:click="reviewFinanceOfficeStudentList()">
-                            <span>Send Back To I.O.</span>
-                        </button>
-                        <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light mr-50'" v-on:click="submit_to_confirm_list()">
-                            <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                            <span v-if="disabled == true"> Completed</span>
-                            <span v-else> Send List to C.L</span>
-                        </button>
-                        <a download :href="info.download_url" class="btn btn-primary waves-effect mr-50"><i data-feather='download'></i> Download</a>
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                        <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
-                        <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
-                    <!-- </div> -->
-                    <!-- <div class="col-md-3">
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                    </div> -->
-                </div> 
-            </div>
-        </div>
-
-        <!-- <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-            <div class="col-md-2">
-                <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
-            </div>
-            <div class="col-md-2">
-                <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
-            </div>
-            <div class="col-md-2">
-                <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
-            </div>
-            <div class="col-md-2">
-                <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
-            </div>
-            <div class="col-md-2">
-                <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
-            </div>
-            <div class="col-md-2">
-                <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
-            </div>
-        </div>
-        <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
-            <div class="col-md-3"></div>
-            <div class="col-md-3"></div>
-            <div class="col-md-3"></div>
-            <div class="col-md-3">
-                <div class="form-row">
-                    <div class="col">
-                        <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
-                    </div>                            
-                    <div class="col">
-                        <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-
-        <div class="card">
-            <div class="card-datatable table-responsive pt-0">
-                <div class="form-row" style="margin-top: 15px;">
-                    <div class="col-md-6 pl-2">
-                        <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small>
-                        <b v-if="agentStudentListData && agentStudentListData.length" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
                     </div>
                     <div class="col-md-6 text-right">
-                        <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
+                        <div class="row">
+                            <div class="col">
+                                
+                        <!-- <div class="col-md-9"> -->
+                            <span  v-if="disabled == true" class="badge badge-pill badge-light-success font-size-15 p-75 mr-50">
+                                Completed
+                                <i class="fa fa-check ml-1 text-success"></i>
+                            </span>
+                            <button v-if="agentListInfo.fo_status == null && agentStudentListData && agentStudentListData.length" class="btn btn-info waves-effect waves-light mr-50" v-on:click="reviewFinanceOfficeStudentList()">
+                                <span>Send Back To I.O.</span>
+                            </button>
+                            <button v-show="completeButtonShow && disabled != true" :class="disabled == true ? 'btn btn-success waves-effect waves-light ml-1' : 'btn btn-info waves-effect waves-light mr-50'" v-on:click="submit_to_confirm_list()">
+                                <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                                <span v-if="disabled == true"> Completed</span>
+                                <!-- <span v-else> Send List to C.L</span> -->
+                                <span v-else> Mark as Complete</span>
+                            </button>
+                            <a download :href="info.download_url" class="btn btn-primary waves-effect mr-50"><i data-feather='download'></i> Download</a>
+                            <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                            <!-- <button @click="fo_status_updated(agentListInfo)" type="button" class="btn btn-outline-success waves-effect"  style="margin-left: 2%;"> Save</button> -->
+                            <!-- <button type="button" class="btn btn-success float-right waves-effect confirm-approved"  style="margin-right: 15px;"> Send list for Review</button> -->
+                        <!-- </div> -->
+                        <!-- <div class="col-md-3">
+                            <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                        </div> -->
+                            </div>
+                        </div>
+                        <div class="row mt-1 justify-content-end" v-if="agentListInfo.fo_status">
+                            <div class="col-md-6 d-flex align-items-center">
+                                <span class="text-nowrap font-size-14 mr-25">PO Number</span>
+                                <input type="text" v-model="agentListInfo.po_number" class="form-control" id="po_number" placeholder="Enter PO number">
+                                <i @click="updateAgentListPONumber()" class="fa fa-check font-size-26 ml-1 text-success hand" v-tooltip="'Click here to save PO number'"></i>
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+
+            <!-- <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="col-md-2">
+                    <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No.">
+                </div>
+                <div class="col-md-2">
+                    <input type="text" v-model="search.first_name" class="form-control" id="first_name" placeholder="First Name">
+                </div>
+                <div class="col-md-2">
+                    <input type="text" v-model="search.last_name" class="form-control" id="last_name" placeholder="Last Name">
+                </div>
+                <div class="col-md-2">
+                    <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
+                </div>
+                <div class="col-md-2">
+                    <treeselect v-model="search.country_id" :options="countryList" id="country_id" placeholder="Select Country" autocomplete="off"/>
+                </div>
+                <div class="col-md-2">
+                    <treeselect v-model="search.funding_source" :options="fundingSourceList" id="funding_source" placeholder="Funding Source" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="col-md-3"></div>
+                <div class="col-md-3"></div>
+                <div class="col-md-3"></div>
+                <div class="col-md-3">
+                    <div class="form-row">
+                        <div class="col">
+                            <button class="btn btn-outline-danger btn-block" @click="ClearSearchData()"><i data-feather='x'></i> Clear</button>
+                        </div>                            
+                        <div class="col">
+                            <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="card">
+                <div class="form-row mt-1">
+                    <div class="col-md-6 pl-2">
+                        <small @click="searchData()" class="cursor-pointer badge badge-pill badge-light-primary mr-1" v-html="'Total - ' + totalAgentStudent"></small>
+                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount == 0" v-html="'Total Commission: 0'"></b>
+                        <b v-if="agentStudentListData && agentStudentListData.length && totalCommissionAmount > 0" v-html="'Total Commission: £ ' + integer(totalCommissionAmount)"></b>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <b-dropdown v-if="agentStudentListData && agentStudentListData.find(data => data.batch_checked == true)" size="sm" id="dropdown_button" variant="outline-primary" class="mb-1">
+                            <template #button-content>
+                                <small style="font-size: 14px; font-weight: 700" v-html="'Select FO.STATUS For Selected Students'"></small>
+                            </template>
+                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentfoStatuses" v-on:click="selectedStudentsFoStatusUpdate(dropdown, agentListInfo.id)" :key="dropdown.id">
+                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                            </b-dropdown-item>
+                        </b-dropdown>
+
+                        <b-dropdown id="dropdown-dropleft" dropleft size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                             <template #button-content>
                                 <!-- <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span> -->
                                 <span><i class="fa fa-plus-circle font-size-20" aria-hidden="true"></i></span>
@@ -187,299 +247,322 @@
                         </b-dropdown>
                     </div>
                 </div>
-            
-                <!-- <table class="finance-ofice-list-table table">
-                    <thead class="thead-light">
-                        <tr>
-                            <th>#</th> 
-                            <th>Student Details</th>
-                            <th>COURSE Details</th>
-                            <th>Fund</th>
-                            <th> Paid/Fees  </th>
-                            <th>Payment</th>  
-                            <th>IO. Status</th>
-                            <th>Actions</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                </table> -->
-                <table class="user-list-table table"> 
-                    <thead class="thead-light">
-                        <tr>
-                            <th class="px-1">#</th>
-                            <th class="px-1"  width="30%">
-                                Student Details
-                                <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
-                                <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
-                                <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
-                            </th>
-                            
-                            <th class="px-1" width="30%">
-                                COURSE Details
-                                <!-- <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
-                                <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
-                                <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
-                            </th>
-                            <th width="5%" class="text-right px-1">Fees/ Commissionable amount</th>  
-                            <th width="5%" class="text-right px-1">Commission</th>
-                            <th class="px-1"  width="7%">Payment</th>  
-                            <th class="px-1"  width="7%">FO. Status</th>
-                            <th class="px-1 text-right"  width="10%">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
-                        <tr v-for="(item, index) in agentStudentListData" :key="index">
-                            <td class="px-1">
-                                <span class="d-inline" v-html="index + pagination.slOffset"></span>
-                                <i v-if="item.verified_at" class="fa fa-check text-success ml-25 d-inline" v-tooltip="'Auto Verified'"></i>
-                            </td>
-                            <td class="px-1">
-                                <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
-                                    <!-- <div class="avatar-wrapper">
-                                        <div class="avatar mr-1">
-                                            <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
-                                        </div>
-                                    </div> -->
-                                    <div class="avatar-wrapper">
-                                        <div class="avatar  mr-1" v-tooltip="item.country.name">
-                                            <img :src="item.flag_url" alt="Avatar" height="32" width="32">
-                                        </div>
-                                    </div>
-                                    <div class="d-flex flex-column">
-                                        <div class="text-dark">
-                                        <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name">
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            width="14"
-                                            height="14"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            class="feather feather-check"
+                <div class="card-datatable table-responsive p-0">
+                    <table class="user-list-table table"> 
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="px-1"></th>
+                                <th class="px-50 text-center">#</th>
+                                <th class="text-center px-1" v-if="disabled != true">
+                                    <b-form-checkbox
+                                        v-if="agentStudentListData && agentStudentListData.length && agentStudentListData.find(item => item.payment_status != null)"
+                                        id="io_status_all"
+                                        class="ml-25"
+                                        v-model="batch_all"
+                                        @change="studentItemPushForFOStatusAll()"
                                         >
-                                            <polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                        All
+                                    </b-form-checkbox>
+                                </th>
+                                <th class="px-1"  width="25%">
+                                    Student Details
+                                    <i v-if="studentNameAsc == 'student_unsort'" @click="getStatusWiseListData('student_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                    <i v-if="studentNameAsc == 'student_name'" @click="getStatusWiseListData('student_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                    <i v-if="studentNameAsc == 'student_name_desc'" @click="getStatusWiseListData('student_name_desc')" class="fa fa-sort-desc cursor-pointer"></i>
+                                </th>
+                                
+                                <th class="px-1" width="40%">
+                                    COURSE Details
+                                    <!-- <i v-if="courseNameAsc == 'course_unsort'" @click="getStatusWiseListData('course_unsort')" class="fa fa-sort cursor-pointer"></i>
+                                    <i v-if="courseNameAsc == 'course_name'" @click="getStatusWiseListData('course_name')" class="fa fa-sort-asc cursor-pointer"></i>
+                                    <i v-if="courseNameAsc == 'course_name_desc'" @click="getStatusWiseListData('course_name_desc')" class="fa fa-sort-desc cursor-pointer"></i> -->
+                                </th>
+                                <!-- <th width="5%" class="text-right px-1" v-tooltip="'Fees/Commissionable Amount'">Fees/Comm AMT</th>   -->
+                                <th width="5%" class="text-right px-1">Fees</th>  
+                                <th width="5%" class="text-right px-1">Commission</th>
+                                <th class="px-1"  width="7%">Payment</th>  
+                                <th class="px-1"  width="7%">FO. Status</th>
+                                <th class="px-1 text-right"  width="10%">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody v-if="agentStudentListData && agentStudentListData.length > 0">
+                            <tr v-for="(item, index) in agentStudentListData" :key="index">
+                                <td class="px-1 text-center">
+                                    <i v-if="item.verified_at" class="fa fa-check-square-o text-success" v-tooltip="'Auto Verified'"></i>
+                                </td>
+                                <td class="px-50 text-center">
+                                    <span  v-html="index + pagination.slOffset"></span>
+                                </td>
+                                <td class="px-1" v-if="disabled != true">
+                                    <div class="d-flex align-items-center">
+                                        <b-form-checkbox
+                                            v-if="item.payment_status != null"
+                                            :id="'io_status'+index"
+                                            class="ml-25"
+                                            v-model="item.batch_checked"
+                                            @change="studentItemPushForFOStatus(item)"
+                                            >
+                                        </b-form-checkbox>
+                                    </div>
+                                </td>
+                                <td class="px-1">
+                                    <div @click="editData(item)" class="d-flex justify-content-left align-items-center cursor-pointer">
+                                        <!-- <div class="avatar-wrapper">
+                                            <div class="avatar mr-1">
+                                                <b-avatar variant="primary" :text="avatarText(item.student_name)"></b-avatar>
+                                            </div>
+                                        </div> -->
+                                        <div v-if="item.country" class="avatar-wrapper">
+                                            <div class="avatar  mr-1" v-tooltip="cn(item, 'country.name')">
+                                                <img :src="item.flag_url" alt="Avatar" height="32" width="32">
+                                            </div>
                                         </div>
-                                        <small class="emp_post text-muted" >
-                                            <span v-html="dDate(item.student_dob)"></span> ★
-                                          <span v-html="item.funding_source"></span>
-                                        </small>
-                                        <small class="text-truncate align-middle cursor-pointer">
-                                            <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
-                                                {{ item.uni_ref_no }}
-                                                <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
-                                            </span>                                       
-                                        </small>
+                                        <div class="d-flex flex-column">
+                                            <div class="text-dark">
+                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.student_name"></span>
+                                            </div>
+                                            <small class="emp_post text-muted" >
+                                                <template v-if="item.student_dob">
+                                                    <span v-html="dDate(item.student_dob)"></span>
+                                                </template>
+                                                <!-- <span v-html="item.funding_source"></span> -->
+                                            </small>
+                                            <small class="text-truncate align-middle cursor-pointer">
+                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary font-size-10" v-tooltip="'Student ID'">
+                                                    {{ item.uni_ref_no }}
+                                                    <i v-show="item.duplicate_exists && item.dispute_status > 0 && item.dispute_status < 11" class="fa fa-exclamation-triangle ml-25 text-warning" aria-hidden="true" v-tooltip="'Dispute Case Exists'"></i>
+                                                </span>                                       
+                                            </small>
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                            <td class="px-1">
-                                <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
-                                    <span v-tooltip="item.subject" v-html="item.subject"></span>
-                                </span>
-                                <br />
-                                <small class="emp_post text-muted" v-if="item.course_level" v-html="item.course_level.name"> ★
-                                    <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
-                                </small>
-                            </td>
-                            <td class="px-1"> 
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small><br>
-                            </td>
-                            <td class="px-1">
-                                <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
-                                <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
-                            </td>
-                            <td class="px-1">
-                                <div class="d-flex">
-                                    <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + payment_status_color(item)" :disabled="disabled">
+                                </td>
+                                <td class="px-1">
+                                    <!-- <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
+                                        <span v-tooltip="item.subject" v-html="item.subject"></span>
+                                    </span> -->
+                                    
+                                    <span v-if="item.programme_name" class="align-middle cursor-pointer d-block" style="font-size: 13px">
+                                        <span v-tooltip="item.programme_name" v-html="limit_str(item.programme_name, 60)"></span>
+                                    </span>
+                                    <small class="badge badge-pill badge-light-blue hand font-size-10" v-html="cn(item, 'course_level.name', '')" v-tooltip="'Course Level'"></small>
+                                </td>
+                                <td class="px-1"> 
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small><br>
+                                    <!-- <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'£ ' + float2(item.scholarship)"></small><br>
+                                    <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commissionable_tuition_fee)"></small> -->
+                                </td>
+                                <td class="px-1">
+                                    <div v-if="item.commission == 0">
+                                        <small class="text-truncate align-middle float-right" v-html="'-'"></small><br>
+                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="'-'"></small>
+                                    </div>
+                                    <div v-else>
+                                        <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
+                                        <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small>
+                                    </div>
+                                </td>
+                                <td class="px-1">
+                                    <div class="d-flex">
+                                        <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + payment_status_color(item)" :disabled="disabled">
+                                            <template #button-content>
+                                                <small style="font-size: 10px; font-weight: 700" v-html="payment_status_name(item)"></small>
+                                            </template>
+                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentPaymentStatuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                            </b-dropdown-item>
+                                        </b-dropdown>
+                                        <div v-if="item.payment_remarks">
+                                            <i :class="'fa fa-info-circle ml-50 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks" v-tooltip="item.payment_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks_date" v-tooltip="item.payment_remarks.remarks_date"></i>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-1">
+                                    <div class="d-flex">
+                                        <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + fo_status_color(item)" :disabled="disabled">
+                                            <template #button-content>
+                                                <small style="font-size: 10px; font-weight: 700" v-html="fo_status_name(item)"></small>
+                                            </template>
+                                            <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentfoStatuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
+                                                <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                            </b-dropdown-item>
+                                        </b-dropdown>
+                                        <div v-if="item.fo_status_remarks">
+                                            <i :class="'fa fa-info-circle ml-50 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks" v-tooltip="item.fo_status_remarks.remarks"></i>
+                                            <i :class="'fa fa-info-circle ml-50 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks_date" v-tooltip="item.fo_status_remarks.remarks_date"></i>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-1 text-right">                                    
+                                    <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
                                         <template #button-content>
-                                            <small style="font-size: 10px; font-weight: 700" v-html="payment_status_name(item)"></small>
+                                            <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
                                         </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentPaymentStatuses" v-on:click="paymentStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" v-on:click="open_list_req_with_student(item)">
+                                            <i class="fa fa-comment-o hand mr-50" v-tooltip="'Communicate with the agent about the student'" ></i> Communications
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-if="permission_check('student_edit')" @click="editData(item)">
+                                            <i class="fa fa-pencil hand mr-50"></i> Edit
+                                        </b-dropdown-item>
+                                        <b-dropdown-item href="javascript:void(0)" v-on:click="open_agent_student_activity_log(item)">
+                                            <i class="fa fa-clock-o mr-50" v-tooltip="'Activity List for the Student'"></i> Activity Log
                                         </b-dropdown-item>
                                     </b-dropdown>
-                                    <div v-if="item.payment_remarks">
-                                        <i :class="'fa fa-info-circle ml-50 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks" v-tooltip="item.payment_remarks.remarks"></i>
-                                        <i :class="'fa fa-info-circle ml-50 text-' + payment_status_color(item)" v-if="item.payment_remarks.remarks_date" v-tooltip="item.payment_remarks.remarks_date"></i>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-1">
-                                <div class="d-flex">
-                                    <b-dropdown size="sm"  style="min-width: 90px" :variant="'outline-' + fo_status_color(item)" :disabled="disabled">
-                                        <template #button-content>
-                                            <small style="font-size: 10px; font-weight: 700" v-html="fo_status_name(item)"></small>
-                                        </template>
-                                        <b-dropdown-item href="javascript:void(0)" v-for="dropdown in studentfoStatuses" v-on:click="foStatusUpdate(item, dropdown)" :key="dropdown.id">
-                                            <small :class="'text-' + dropdown.color" v-html="dropdown.name"></small>                                            
-                                        </b-dropdown-item>
-                                    </b-dropdown>
-                                    <div v-if="item.fo_status_remarks">
-                                        <i :class="'fa fa-info-circle ml-50 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks" v-tooltip="item.fo_status_remarks.remarks"></i>
-                                        <i :class="'fa fa-info-circle ml-50 text-' + fo_status_color(item)" v-if="item.fo_status_remarks.remarks_date" v-tooltip="item.fo_status_remarks.remarks_date"></i>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-1 text-right">
-                                <b-dropdown size="sm" variant="link" class="text-dark" toggle-class="text-decoration-none" no-caret>
-                                    <template #button-content>
-                                        <span><i class="fa fa-ellipsis-v text-dark" aria-hidden="true"></i></span>
-                                    </template>
-                                    <b-dropdown-item href="javascript:void(0)" v-if="permission_check('communications')" v-on:click="open_list_req_with_student(item)">
-                                        <i class="fa fa-comment-o hand mr-50" v-tooltip="'Communicate with the agent about the student'" ></i> Communications
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)" v-if="permission_check('student_edit')" @click="editData(item)">
-                                        <i class="fa fa-pencil hand mr-50"></i> Edit
-                                    </b-dropdown-item>
-                                    <b-dropdown-item href="javascript:void(0)" v-on:click="open_agent_student_activity_log(item)">
-                                        <i class="fa fa-clock-o mr-50" v-tooltip="'Activity List for the Student'"></i> Activity Log
-                                    </b-dropdown-item>
-                                </b-dropdown>
-                            </td>
-                        </tr>
-                    </tbody>
-                    <tbody v-else>
-                        <tr>
-                            <th colspan="9" class="text-center">
-                                <span v-if="agentStudentListData === null" >Processing...</span>
-                                <span v-else >
-                                    <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
-                                    Found no student data.
-                                </span>
-                            </th>
-                        </tr>
-                    </tbody>
-                </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody v-else>
+                            <tr>
+                                <th colspan="9" class="text-center">
+                                    <span v-if="agentStudentListData === null" >Processing...</span>
+                                    <span v-else >
+                                        <i class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+                                        Found no student data.
+                                    </span>
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
 
-                <b-pagination
-                    class="mt-1 mr-1"
-                    align="right"
-                    v-model="pagination.currentPage"
-                    pills
-                    :per-page="pagination.perPage"
-                    :total-rows="pagination.totalRows"
-                    @input="searchData"
-                    >
-                </b-pagination>
-                <!-- <b-pagination
-                    class="mt-1 mr-1"
-                    align="right"
-                    v-model="pagination.currentPage"
-                    pills
-                    :per-page="pagination.perPage"
-                    :total-rows="pagination.totalRows"
-                    @input="searchData"
-                    >
-                </b-pagination> -->
+                    <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination>
+                    <!-- <b-pagination
+                        class="mt-1 mr-1"
+                        align="right"
+                        v-model="pagination.currentPage"
+                        pills
+                        :per-page="pagination.perPage"
+                        :total-rows="pagination.totalRows"
+                        @input="searchData"
+                        >
+                    </b-pagination> -->
+                </div>
             </div>
-        </div>
 
-        
+            
 
-        <div class="row student_edit_sidebar_form" v-if="this.editItem">
-            <div class="col-md-6"></div>
-            <div class="col-md-6">
-                <sidebar-form 
-                    :show_sidebar="flag.show_edit_modal_form"
-                    v-on:toggle-sidebar="toggle_modal_form()"
-                    title="Edit Student"
-                    >
-                    <div class="mb-1">
-                        <h5 class="">
-                            <span class="align-middle">Edit Student</span>
-                        </h5>
-                    </div>
-                    <div class="flex-grow-1 wait_me_edit_form">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="edit_intake_name"><b>First/Given Name</b> <span class="text-danger">*</span></label>
-                                    <input :disabled="disabled" type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+            <div class="row student_edit_sidebar_form" v-if="this.editItem">
+                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <sidebar-form 
+                        :show_sidebar="flag.show_edit_modal_form"
+                        v-on:toggle-sidebar="toggle_modal_form()"
+                        title="Edit Student"
+                        >
+                        <div class="mb-1">
+                            <h5 class="">
+                                <span class="align-middle">Edit Student</span>
+                            </h5>
+                        </div>
+                        <div class="flex-grow-1 wait_me_edit_form">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_intake_name"><b>First/Given Name</b> <span class="text-danger">*</span></label>
+                                        <input :disabled="disabled" type="text" v-model="editItem.first_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="edit_intake_name"><b>Last/Family Name</b> <span class="text-danger">*</span></label>
-                                    <input :disabled="disabled" type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_intake_name"><b>Last/Family Name</b> <span class="text-danger">*</span></label>
+                                        <input :disabled="disabled" type="text" v-model="editItem.last_name" class="form-control" id="edit_intake_name" placeholder="Enter intake name">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="edit_end_date"><b>Date of Birth</b> <span class="text-danger">*</span></label>
-                                        <flat-pickr
-                                            :disabled="disabled"
-                                            id="edit_end_date"
-                                            v-model="editItem.dob"
-                                            :config="configs.flatpickr"
-                                            class="form-control"
-                                            placeholder="Select end date"/>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="edit_end_date"><b>Date of Birth</b> <span class="text-danger">*</span></label>
+                                            <flat-pickr
+                                                :disabled="disabled"
+                                                id="edit_end_date"
+                                                v-model="editItem.dob"
+                                                :config="configs.flatpickr"
+                                                class="form-control"
+                                                placeholder="Select end date"/>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="course_level_id"><b>Course Level</b> <span class="text-danger">*</span></label>
-                                    <treeselect :disabled="disabled" v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="course_level_id"><b>Course Level</b> <span class="text-danger">*</span></label>
+                                        <treeselect :disabled="disabled" v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="subject"><b>Course Title</b> <span class="text-danger">*</span></label>
-                                    <input :disabled="disabled" type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="course_level_id"><b>Programme</b> <span class="text-danger"></span></label>
+                                        <treeselect :disabled="disabled" v-model="editItem.programme_id" :options="programmeList" placeholder="Select programme" id="programme_id" autocomplete="off"/>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="tuition_fee"><b>Tuition Fee</b> <span class="text-danger">*</span></label>
-                                    <input :disabled="disabled" type="text" v-model="editItem.tuition_fee" class="form-control" id="tuition_fee" placeholder="Enter tuition fee">
+                                <!-- <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="subject"><b>Course Title</b> <span class="text-danger">*</span></label>
+                                        <input :disabled="disabled" type="text" v-model="editItem.subject" class="form-control" id="subject" placeholder="Enter course title">
+                                    </div>
+                                </div> -->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="tuition_fee"><b>Tuition Fee</b> <span class="text-danger">*</span></label>
+                                        <input :disabled="disabled" type="text" v-model="editItem.tuition_fee" class="form-control" id="tuition_fee" placeholder="Enter tuition fee">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="scholarship"><b>Scholarship</b> <span class="text-danger">*</span></label>
-                                    <input :disabled="disabled" type="text" v-model="editItem.scholarship" class="form-control" id="scholarship" placeholder="Enter scholarship">
+                                <!-- <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="scholarship"><b>Scholarship</b> <span class="text-danger">*</span></label>
+                                        <input :disabled="disabled" type="text" v-model="editItem.scholarship" class="form-control" id="scholarship" placeholder="Enter scholarship">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label for="commissionable_tuition_fee"><b>Commissionable Tuition Fee</b> <span class="text-danger">*</span></label>
-                                    <!-- <input type="text" v-model="editItem.commissionable_tuition_fee" class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee"> -->
-                                    <input type="text" v-model="commissionable_tuition_fee_calculate" disabled class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee">
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="commissionable_tuition_fee"><b>Commissionable Tuition Fee</b> <span class="text-danger">*</span></label>
+                                        <input type="text" v-model="commissionable_tuition_fee_calculate" disabled class="form-control" id="commissionable_tuition_fee" placeholder="Enter commissionable tuition fee">
+                                    </div>
+                                </div> -->
+                                <div class="col-12" v-if="editItem.io_status && editItem.io_status_code == 'student_io_status_completed'">
+                                    <div class="form-group">
+                                        <label for="commission_percentage"><b>Commission Percentage (%)</b> <span class="text-danger">*</span></label>
+                                        <input type="text" v-model="editItem.commission_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage">
+                                        <!-- <input type="text" v-model="editItem.uni_comm_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage"> -->
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12" v-if="editItem.io_status && editItem.io_status_code == 'student_io_status_completed'">
-                                <div class="form-group">
-                                    <label for="commission_percentage"><b>Commission Percentage (%)</b> <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="editItem.commission_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage">
-                                    <!-- <input type="text" v-model="editItem.uni_comm_percentage" class="form-control" id="commission_percentage" placeholder="Enter commission percentage"> -->
+                                <div class="col-12" v-if="editItem.io_status && editItem.io_status_code == 'student_io_status_completed'">
+                                    <div class="form-group">
+                                        <label for="commission"><b>Commission</b> <span class="text-danger">*</span></label>
+                                        <input type="text" v-model="commission_calculate" disabled class="form-control" id="commission" placeholder="Enter commission">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12" v-if="editItem.io_status && editItem.io_status_code == 'student_io_status_completed'">
-                                <div class="form-group">
-                                    <label for="commission"><b>Commission</b> <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="commission_calculate" disabled class="form-control" id="commission" placeholder="Enter commission">
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                                 </div>
-                            </div>
-                            <div class="col-12">
-                                <button type="button" class="btn btn-success mr-1" @click.prevent="updateFormData()">Update</button>
                             </div>
                         </div>
+                    </sidebar-form>
+                </div>
+            </div>
+
+            <student-list-request ref="student_list_request"/>
+
+            <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
+
+            <assign-task ref="assign_task_modal"/>
+
+        </div>
+        <div v-else>
+            <div class="card">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <h4 class="text-danger p-5">You are not authorized on this page</h4>
                     </div>
-                </sidebar-form>
+                </div>
             </div>
         </div>
-
-        <student-list-request ref="student_list_request"/>
-
-        <activity-log :log_data="agentStudentActivitylog" ref="agent_student_activity_log_modal"></activity-log>
-
-        <assign-task ref="assign_task_modal"/>
-
     </div>
 </template>
 
@@ -487,7 +570,7 @@
 
 import feather from 'feather-icons';
 // import { BPagination, BAvatar, BDropdown, BDropdownItem } from 'bootstrap-vue'
-import { BPagination, BDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BPagination, BDropdown, BDropdownItem, BFormCheckbox } from 'bootstrap-vue'
 import swal from 'bootstrap-sweetalert';
 import SidebarForm from '../../SidebarForm';
 import moment from 'moment';
@@ -502,12 +585,16 @@ import AssignTask from '../Partials/AssignTask.vue';
 import Hashids from 'hashids';
 
 export default{
-    name: 'InternationalOfficeStudentList',
-    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList'],
+    name: 'FinanceOfficeStudentList',
+    metaInfo: {
+        titleTemplate: 'UCLan | Finance Office'
+    },
+    props: ['userTreeselect', 'asVisitorListInfo', 'statusGroupList', 'courseLevelList', 'programmeList'],
     components:{
         BPagination,
         BDropdown,
         BDropdownItem,
+        BFormCheckbox,
         SidebarForm,
         flatPickr,
         Treeselect,
@@ -594,10 +681,53 @@ export default{
                 funding_source: null,
                 intake_id: null,
                 list_id: null,
+                verification_status: null,
+                payment_status: null,
+                finance_office_status: null,
+                po_number: '',
             },
+            batch_checked: false,
+            batch_all: false,
         };
     },
     methods:{
+        studentItemPushForFOStatus: async function (item) {
+            console.log('item', item)
+            var ref=this;
+            var jq=ref.jq();
+            item.batch_checked != item.batch_checked
+            try {
+                const params = { id: item.id }
+                await jq.post(ref.url('api/v1/uclan/ajax/update_student_batch_check_value'), params);
+                // this.getInternationListData()
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
+        studentItemPushForFOStatusAll: async function () {
+            var ref=this;
+            var jq=ref.jq();
+            try {
+                this.batch_all != this.batch_all
+                const params = { list_id: this.agentListInfo.id, batch_all: this.batch_all }
+                await jq.post(ref.url('api/v1/uclan/ajax/update_all_student_batch_check_value_for_finance_office'), params);
+                if (this.agentStudentListData && this.agentStudentListData.length) {
+                    if (this.batch_all) {
+                        this.agentStudentListData.map(itemData => {
+                            itemData.batch_checked = true
+                            return Object.assign({}, itemData)
+                        });
+                    } else {
+                        this.agentStudentListData.map(itemData => {
+                            itemData.batch_checked = false
+                            return Object.assign({}, itemData)
+                        });
+                    }
+                }
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         gotoAgentProfilePage: function (item) {
             if(this.permission_check('agent_profile')) {
                 // this.$router.push({ name: 'AgentProfile', params: { id: this.hash_id(item.agent_company_id) } })
@@ -615,6 +745,9 @@ export default{
             this.search.submission_status_id = null
             this.search.funding_source = null
             this.search.intake_id = null
+            this.search.verification_status = null
+            this.search.payment_status = null
+            this.search.finance_office_status = null
             this.searchData()
         },
         open_assign_task_modal: function(agent_student_list){
@@ -760,7 +893,60 @@ export default{
 
             try{
                 const params = { list_id: this.list_id }
-                var res = await jq.post(ref.url('api/v1/university/ajax/agent_student_submit_to_confirm_list'), params);
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/agent_student_submit_to_confirm_list'), params);
+
+                this.getFinanceOfficeListData();
+                // ref.alert(res.msg);
+                Swal.fire({
+                    position: 'top-center',
+                    icon: 'success',
+                    title: res.msg,
+                    showConfirmButton: false,
+                    timer: 1500
+                })
+
+            }catch(err){
+                ref.alert(ref.err_msg(err), 'error')
+            }finally{
+                ref.wait_me('.agency-list-card', 'hide');
+            }
+
+        },
+        updateAgentListPONumber: function(){
+            if(!this.permission_check('fo_submit_and_back_button')) {
+                return;
+            }
+
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: 'btn btn-success',
+                    cancelButton: 'btn btn-danger ml-2'
+                },
+                buttonsStyling: false
+            })
+
+            swalWithBootstrapButtons.fire({
+                title: 'Save PO Number',
+                html: "Do you want to save PO number?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
+                // reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.updateAgentListPONumber_confirm()
+                }
+            })
+        },
+        updateAgentListPONumber_confirm: async function(){
+
+            var ref=this;
+            var jq=this.jq();
+
+            try{
+                const params = { list_id: this.list_id, po_number: this.agentListInfo.po_number }
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_agent_student_list_po_number'), params);
 
                 this.getFinanceOfficeListData();
                 // ref.alert(res.msg);
@@ -946,6 +1132,7 @@ export default{
                 var res = await jq.get(ref.url('api/v1/university/ajax/get_finance_office_student_list'), params);
                 if (res.data) {
                     this.agentStudentListData = res.data.map(item => {
+                        item.batch_checked = item.batch_checked == 1 ? true : false
                         item.approval_status = item.approval_status ? Object.assign({}, item.approval_status, JSON.parse(item.approval_status.data)) : ''
                         return Object.assign({}, item)
                     });
@@ -1274,6 +1461,121 @@ export default{
                 ref.alert(ref.err_msg(err), 'error');
             }
         },
+        selectedStudentsFoStatusUpdate: async function(dropdown, list_id){
+            if (dropdown.code == 'student_fo_status_completed') {
+                var ref=this;
+                var jq=ref.jq();
+                try {
+                    const params = { list_id: list_id, code: dropdown.code }
+                    const res = await jq.post(ref.url('api/v1/uclan/ajax/check_students_payment_status_approved'), params);
+                    if (res.data.data) {
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-danger',
+                            },
+                            buttonsStyling: false
+                            })
+
+                            swalWithBootstrapButtons.fire({
+                            title: 'Failed',
+                            text: res.msg,
+                            icon: 'warning',
+                            showCancelButton: false,
+                            confirmButtonText: 'Close',
+                            reverseButtons: true
+                            })
+                        return;
+                    } else {
+                        const swalWithBootstrapButtons = Swal.mixin({
+                            customClass: {
+                                confirmButton: 'btn btn-success',
+                                cancelButton: 'btn btn-danger ml-2'
+                            },
+                            buttonsStyling: false
+                        })
+
+                        let level = 'Put Remarks';
+                        let placeholder = 'This is an optional field';
+                        let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+                        swalWithBootstrapButtons.fire({
+                            title: 'IO Status Update!',
+                            html: html_input,
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonText: 'Yes',
+                            cancelButtonText: 'No',
+                            preConfirm: () => {
+                                return [
+                                // document.getElementById('enrollment_date').value,
+                                document.getElementById('swal_input').value
+                                ]
+                            }
+                            // reverseButtons: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                
+                                this.selectedStudentFoStatusUpdateConfirm(list_id, dropdown, result.value[0])
+
+                            }
+                        })
+                    }
+                    
+                } catch (err) {
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            } else {
+
+                const swalWithBootstrapButtons = Swal.mixin({
+                    customClass: {
+                        confirmButton: 'btn btn-success',
+                        cancelButton: 'btn btn-danger ml-2'
+                    },
+                    buttonsStyling: false
+                })
+
+                let level = 'Put Remarks';
+                let placeholder = 'This is an optional field';
+                let html_input = '<div class="form-group"><label for="usr">'+ level +':</label><input id="swal_input" type="text" class="form-control" placeholder="'+placeholder+'"></div>';
+
+                swalWithBootstrapButtons.fire({
+                    title: 'IO Status Update!',
+                    html: html_input,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    preConfirm: () => {
+                        return [
+                        // document.getElementById('enrollment_date').value,
+                        document.getElementById('swal_input').value
+                        ]
+                    }
+                    // reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+        
+                        this.selectedStudentFoStatusUpdateConfirm(list_id, dropdown, result.value[0])
+
+                    }
+                })
+
+            }
+        },
+        selectedStudentFoStatusUpdateConfirm: async function(list_id, dropdown, swal_input){
+            var ref=this;
+            var jq=ref.jq();
+
+            try {
+                const params = Object.assign({list_id: list_id}, { swal_input: swal_input, fo_status: dropdown.id, code: dropdown.code})
+                var res = await jq.post(ref.url('api/v1/uclan/ajax/update_selected_student_fo_status'), params);
+                this.getFinanceOfficeListData();
+                swal("Status Update", res.msg, "success")
+
+            } catch (err) {
+                ref.alert(ref.err_msg(err), 'error');
+            }
+        },
         paymentStatusUpdate: function(item, dropdown){
             if(!this.permission_check('fo_status_update')) {
                 return;
@@ -1483,7 +1785,7 @@ export default{
                 console.log(err);
             }
 
-        }
+        },
     },
     computed: {
         store_auth_user:function(){
@@ -1535,6 +1837,22 @@ export default{
             return statusGroup.statuses.map(item => {
                         return Object.assign({}, item, JSON.parse(item.data))
                     })
+        },
+        paymentStatusesTreeselect: function() {
+            return this.studentPaymentStatuses.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
+        },
+        foStatusesTreeselect: function() {
+            return this.studentfoStatuses.map(item => {
+                return {
+                    id: item.id,
+                    label: item.name
+                }
+            })
         },
     },
     created: function(){

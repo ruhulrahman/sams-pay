@@ -75,10 +75,11 @@
                             <tr>
                                 <th width="2%">#</th>
                                 <th>List Ref</th>
-                                <th class="text-center">Student Ref</th>
+                                <th>Student Details</th>
                                 <th width="40%">Title</th>
-                                <th class="text-center">Type</th>
                                 <th width="20%">Last Reply</th>
+                                <th class="text-center">Type</th>
+                                <th class="text-center">User</th>
                                 <th>Status</th>
                                 <th>View</th>
                             </tr>
@@ -87,11 +88,14 @@
                             <tr v-for="(row, index) in list.as_list_requests.data" :key="index">
                                 <td v-html="index+1"></td>
                                 <td>
-                                    <span v-if="row.agent_student_list" v-html="row.agent_student_list.list_code"></span>
+                                    <span class="badge badge-light-primary hand" @click="gotoAgentWiseStudentListPage(row)" v-if="row.agent_student_list" v-html="row.agent_student_list.list_code"></span>
                                     <span v-else>-</span>
                                 </td>
-                                <td class="text-center">
-                                    <span v-if="row.agent_student" v-html="row.agent_student.uni_ref_no"></span>
+                                <td>
+                                    <div v-if="row.agent_student" >
+                                        <span v-tooltip="'Student Name'" v-html="row.agent_student.first_name  + ' ' + row.agent_student.last_name"></span><br/>
+                                        <span v-tooltip="'Student ID'" v-html="row.agent_student.uni_ref_no"></span>
+                                    </div>
                                     <span v-else>-</span>
                                 </td>
                                 <td>
@@ -117,10 +121,8 @@
                                         </span> 
                                         All
                                     </span>
-                                </td>
-                                <td class="text-center">
                                     <span v-if="row.request_type" v-html="row.request_type.name" class="badge badge-pill" :class="'badge-light-'+row.request_type.parsed_data.color"></span>
-                                    <span v-else>-</span>    
+                                    <span v-else>-</span>
                                 </td>
                                 <td >
                                     <span v-if="row.last_comment" v-html="row.last_comment.comment"></span>
@@ -131,9 +133,26 @@
                                         <small class="text-muted" v-html="row.last_comment_at_diff"></small>
                                     </div>                                    
                                 </td>
+                                <td class="text-center">
+                                    <div v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'">
+                                        <span class="badge badge-light-secondary badge-pill" v-tooltip="'Agent'">A</span>
+                                    </div>
+                                    <div v-else>
+                                        <span class="badge badge-light-primary badge-pill" v-tooltip="'University'">U</span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="avatar-wrapper" v-if="row.added_by">
+                                        <div class="avatar  bg-light-primary">
+                                            <span class="avatar-content" v-html="avatarText(row.added_by.name)" v-tooltip="row.added_by.name"></span>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td>
-                                    <span v-show="row.status=='Open'" class="badge badge-pill badge-light-warning hand" v-on:click="update_list_req_status(row)">Open</span>
-                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(row)">Closed</span>
+                                    <!-- <span v-show="row.status=='Open'" class="badge badge-pill badge-light-warning hand" v-on:click="update_list_req_status(row)">Open</span>
+                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-success hand" v-on:click="update_list_req_status(row)">Closed</span> -->
+                                    <span v-show="row.status=='Open'" class="badge badge-pill badge-light-warning">Open</span>
+                                    <span v-show="row.status=='Closed'" class="badge badge-pill badge-light-success">Closed</span>
                                 </td>
                                 <td class="text-center">
                                     <i class="fa fa-search hand" v-on:click="toggle_list_req_comments(true, row)"></i>
@@ -184,126 +203,127 @@
             </h5>
             </div>
 
-            <div class="card">
+            <div class="card mb-1" v-if="info.active_list_req.agent_student_list">
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="col-lg-12 text-right pb-50" v-if="cn(info.active_list_req, 'request_type', null)">
+                            <span v-html="info.active_list_req.request_type.name" class="badge badge-pill mr-1" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
 
-                <div class="card-header p-50 border-bottom" v-if="cn(info.active_list_req, 'request_type', null)">
-
-                    <span v-html="info.active_list_req.request_type.name" class="badge badge-pill" :class="'badge-light-'+cn(info.active_list_req, 'request_type.parsed_data.color', 'primary')"></span>
-
-                    <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Open</span>
-                    <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Closed</span>
-
-                </div>
-
-                <!-- Change communication status within details  -->
-                <div class="card-body border-bottom p-50" v-if="info.active_list_req.change_status">
-                    <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'open_'+info.active_list_req.id" value="Open" v-model="form.list_req_status.status">
-                        <label class="form-check-label text-warning" :for="'open_'+info.active_list_req.id">
-                            Open
-                        </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'closed_'+info.active_list_req.id" value="Closed" v-model="form.list_req_status.status">
-                        <label class="form-check-label text-success" :for="'closed_'+info.active_list_req.id">
-                            Closed
-                        </label>
+                            <!-- <span v-show="info.active_list_req.status=='Open'" v-tooltip="'Click to update status'" class="badge badge-light-warning badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Open</span>
+                            <span v-show="info.active_list_req.status=='Closed'" v-tooltip="'Click to update status'" class="badge badge-light-success badge-pill hand" v-on:click="toggle_change_list_status(info.active_list_req)">Closed</span> -->
+                            <span v-show="info.active_list_req.status=='Open'" v-tooltip="'Click to update status'" class="badge badge-light-warning badge-pill">Open</span>
+                            <span v-show="info.active_list_req.status=='Closed'" v-tooltip="'Click to update status'" class="badge badge-light-success badge-pill">Closed</span>
                         </div>
                     </div>
-                    <div class="flex-grow-1 mr-1">
-                        <textarea rows="1" type="text" class="form-control form-control-sm" v-model="form.list_req_status.status_remarks" placeholder="Enter status remarks (Optional)"></textarea>
+
+                    <!-- Change communication status within details  -->
+                    <div class="card-body p-0" v-if="info.active_list_req.change_status">
+                        <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'open_'+info.active_list_req.id" value="Open" v-model="form.list_req_status.status">
+                            <label class="form-check-label text-warning" :for="'open_'+info.active_list_req.id">
+                                Open
+                            </label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" :name="'student_list_status_'+info.active_list_req.id" :id="'closed_'+info.active_list_req.id" value="Closed" v-model="form.list_req_status.status">
+                            <label class="form-check-label text-success" :for="'closed_'+info.active_list_req.id">
+                                Closed
+                            </label>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 mr-1">
+                            <textarea rows="1" type="text" class="form-control form-control-sm" v-model="form.list_req_status.status_remarks" placeholder="Enter status remarks (Optional)"></textarea>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_details_status()">
+                            Update
+                        </button>
+                        <i v-on:click="toggle_change_list_status(info.active_list_req)" class="fa fa-times-circle font-size-22 cursor-pointer text-danger ml-1" aria-hidden="true"></i>
+                        </div>
                     </div>
-                    <button class="btn btn-outline-primary btn-sm hand" v-on:click="update_list_req_details_status()">
-                        Update
-                    </button>
+                    <!-- /Change communication status within details -->
+                    <div class="row mb-75">
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-left align-items-center" v-if="info.active_list_req.agent_student_list">
+                                <div class="avatar-wrapper" v-if="info.active_list_req.agent_student_list.agent_company.country">
+                                    <div class="avatar  mr-1" v-tooltip="info.active_list_req.agent_student_list.agent_company.country ? 'Agent Country: ' + info.active_list_req.agent_student_list.agent_company.country.name : ''">
+                                        <img :src="info.active_list_req.agent_student_list.agent_company.country.flag_url" alt="Avatar" height="32" width="32">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column">
+                                    <small v-tooltip="'Agent Company Name'" class="font-weight-bolder font-size-16" v-html="info.active_list_req.agent_student_list.agent_company.name"></small>
+                                    <div>
+                                        <small v-tooltip="'Banner Code'" class="badge badge-pill badge-light-primary cursor-pointer font-size-12" @click="gotoAgentProfilePage(info.active_list_req.agent_student_list.agent_company)" v-html="info.active_list_req.agent_student_list.agent_company.agent_code"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row pt-50 border-top" v-if="info.active_list_req.agent_student">
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-left align-items-center">
+                                <!-- <div class="avatar-wrapper" v-if="info.active_list_req.agent_student.country">
+                                    <div class="avatar  mr-1" v-tooltip="info.active_list_req.agent_student.country ? 'Student Country: ' + info.active_list_req.agent_student.country.name : ''">
+                                        <img :src="info.active_list_req.agent_student.country.flag_url" alt="Avatar" height="32" width="32">
+                                    </div>
+                                </div> -->
+                                <div>
+                                    <small v-tooltip="'Student Name'" class="font-weight-bolder" v-html="info.active_list_req.agent_student.first_name + ' ' + info.active_list_req.agent_student.last_name"></small>
+                                    (<small v-tooltip="'Student ID'" v-html="'Student ID: ' + info.active_list_req.agent_student.uni_ref_no"></small>), 
+                                    <small v-tooltip="'Student Country'" class="font-weight-bolder" v-if="info.active_list_req.agent_student.country" v-html="info.active_list_req.agent_student.country.name"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row pt-50 border-top" v-else>
+                        <div class="col-md-12">
+                            <small><i v-html="'This comment is related to a list.'"></i></small>
+                        </div>
                     </div>
                 </div>
-                <!-- /Change communication status within details -->
+            </div>
 
-                <div class="card-body py-50">
+            <div class="card p-1">
+                <div class="d-flex justify-content-between">
+                    <div v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'">
+                        <span class="badge badge-light-secondary badge-pill"><i class="fa fa-user mx-25"></i> Agent</span>
+                    </div>
+                    <div v-else>
+                        <span class="badge badge-light-primary badge-pill"><i class="fa fa-university mx-25"></i> University</span>
+                    </div>
+                    <span class="badge badge-light-primary badge-pill hand ml-1" v-tooltip="'List Ref'" @click="gotoAgentWiseStudentListPage(info.active_list_req)" v-if="info.active_list_req.agent_student_list" v-html="'List Ref - ' + info.active_list_req.agent_student_list.list_code"></span>
+                </div>
+                <div class="font-size-18 font-weight-bold py-50">
                     <span v-html="info.active_list_req.message"></span>
 
-                    <!-- <div v-if="cn(info.active_list_req, 'attachments.length', 0)">
+                    <div v-if="cn(info.active_list_req, 'attachments.length', 0)">
                         <a class="mr-25" v-for="(attachment, index) in info.active_list_req.attachments" :href="url('tmp_aws_media/'+attachment.file)" :key="index">
-                            <i class="fa fa-paperclip" aria-hidden="true"></i>
+                            <span class="fa-stack font-size-14">
+                                <i class="fa fa-circle fa-stack-2x"></i>
+                                <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                            </span>
                         </a>
-                    </div> -->
+                    </div>
 
                 </div>
-                <div class="card-footer p-50 bg-light-info border-0" style="border-radius: 0px 0px 5px 5px;">
+                <div class="border-0">
                     <!-- <span v-show="info.active_list_req.status=='Open'" class="badge badge-light-warning badge-pill">Open</span>
                     <span v-show="info.active_list_req.status=='Closed'" class="badge badge-light-success badge-pill">Closed</span> -->
 
                     <small>
-                    <i v-if="cn(info.active_list_req, 'added_by.user_type', null) && info.active_list_req.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
-                    <i v-else class="fa fa-university mx-25"></i>
-                    <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span>
-                    <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
-                    <span v-html="info.active_list_req.created_at_diff"></span>
+                        <!-- <span v-html="cn(info.active_list_req, 'added_by.name', 'N/A')"></span> -->
+                        <i class="fa fa-clock-o mx-25" aria-hidden="true"></i>
+                        <!-- <span v-html="info.active_list_req.created_at_diff"></span> -->
+                        <span v-html="dDateTime(info.active_list_req.created_at) + ' (' + dNow(info.active_list_req.created_at) + ')'"></span>
                     </small>
                 </div>
             </div>
 
-            <div class="form-row mt-25" v-if="cn(info.active_list_req, 'attachments.length', null)">
-            <div class="col">
-                <a style="font-size: 13px" v-for="(attachment, index) in info.active_list_req.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-attachment">
-                <span class="fa-stack mr-25">
-                    <i class="fa fa-circle fa-stack-2x"></i>
-                    <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
-                </span>
-                <span v-if="attachment.note" v-html="attachment.note"></span>
-                <span v-else v-html="attachment.original_name"></span>
-                </a>
-            </div>
-            </div>
-
-            <div class="req-comments-section">
-                <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
-                    <div class="comment-block mt-1 mb-25 p-2">
-                        <div class="d-flex justify-content-left align-items-center">
-                        <div class="avatar-wrapper">
-                            <div class="avatar  bg-light-primary  mr-1">
-                            <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
-                            </div>
-                        </div>
-                        <div class="d-flex flex-column">
-                            <small class="font-weight-bold text-justify" v-html="row.comment"></small>
-                            <small class="emp_post text-muted mt-1">
-
-                                <!-- <a v-for="(attachment, index) in row.attachments"  :href="url('tmp_aws_media/'+attachment.file)" :key="index">
-                                    <i class="fa fa-paperclip mr-25" aria-hidden="true"></i>
-                                </a> -->
-
-                                <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
-                                <i v-else class="fa fa-university mx-25"></i>
-                                <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
-
-                                <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
-                                <span v-html="row.created_at_date"></span>
-                                <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
-                                <span v-html="row.created_at"></span>
-                            </small>
-                        </div>
-                        </div>
-                    </div>
-                    <a style="font-size: 13px" v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
-                    <!-- <i class="fa fa-cloud-download mr-25" aria-hidden="true"></i> -->
-                    <span class="fa-stack mr-25">
-                        <i class="fa fa-circle fa-stack-2x"></i>
-                        <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
-                    </span>              
-                    <span v-if="attachment.note" v-html="attachment.note"></span>
-                    <span v-else v-html="attachment.original_name"></span>
-                    </a>
-                </div>
-            </div>
-
             <div class="row" v-show="info.active_list_req.status=='Open'">
-            <div class="col text-right mt-50">
-                <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
-            </div>
+                <div class="col text-right mt-50">
+                    <span class="badge badge-light-secondary hand" v-on:click="toggle_comment_form()">Add a Reply</span>
+                </div>
             </div>
 
             <div class="list-req-comment-form" v-show="form.list_req_comment.show_form">
@@ -319,7 +339,6 @@
                         <i class="fa fa-circle fa-stack-2x text-info"></i>
                         <i class="fa fa-paperclip fa-stack-1x fa-inverse"></i>
                     </span>
-                    <!-- <span v-html="attachment.name"></span> -->
                     </div>
                     <div class="flex-grow-1">
                     <input type="text" class="form-control form-control-sm" :placeholder="attachment.file.name+' (Change file name)'" v-model="attachment.remarks"/>
@@ -355,6 +374,56 @@
                         >
                             Cancel
                         </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="req-comments-section">
+                <div class="comment-wrapper" v-for="row in list.list_req_comments" :key="row.id">
+                    <!-- <div class="comment-block mt-1 mb-25 p-2"> -->
+                    <div class="mt-1 mb-25 p-2" :class="auth_user.id == row.added_by.id ? 'comment_block_white' : 'comment_block_white'">
+                        <div class="d-flex justify-content-left align-items-center">
+                        <div class="avatar-wrapper">
+                            <div class="avatar  bg-light-primary  mr-1">
+                                <span class="avatar-content" v-html="avatarText(row.added_by.name)"></span>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column">
+                            <small class="font-weight-bolder font-size-13 text-justify" v-html="row.comment"></small>
+                            <div v-if="row.attachments">
+                                <a style="font-size: 13px" v-for="(attachment, index) in row.attachments" :key="index" :href="url('tmp_aws_media/'+attachment.file)" target="_blank" class="download-comment-attachment">
+                                    <span class="fa-stack mr-25">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-cloud-download fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                    <span v-if="attachment.note" v-html="attachment.note"></span>
+                                    <span v-else v-html="attachment.original_name"></span>
+                                </a>
+                            </div>
+                            <small class="emp_post text-muted mt-1">
+                                <div v-if="auth_user.id == row.added_by.id" class="text-uclan-b5">
+                                    <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                                    <i v-else class="fa fa-university mx-25"></i>
+                                    <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
+
+                                    <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at_date"></span>
+                                    <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at"></span>
+                                </div>
+                                <div v-else class="font-weight-bold">
+                                    <i v-if="cn(row, 'added_by.user_type', null) && row.added_by.user_type=='agent'" class="fa fa-user mx-25"></i>
+                                    <i v-else class="fa fa-university mx-25"></i>
+                                    <span v-html="cn(row, 'added_by.name', 'N/A')"></span>
+
+                                    <i class="fa fa-calendar-plus-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at_date"></span>
+                                    <i class="fa fa-clock-o ml-75 mr-25" aria-hidden="true"></i>
+                                    <span v-html="row.created_at"></span>
+                                </div>
+                            </small>
+                        </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -443,7 +512,8 @@
 <script>
 
 import MainLayout from './MainLayout.vue';
-import SidebarForm from '../SidebarForm.vue';
+// import SidebarForm from '../SidebarForm.vue';
+import SidebarForm from '../SidebarFormLighterBlue.vue';
 import feather from 'feather-icons';
 import { BPagination } from 'bootstrap-vue';
 import Treeselect from '@riophae/vue-treeselect';
@@ -452,6 +522,9 @@ import Swal from 'sweetalert2';
 
 export default{
     name: 'AsListReq',
+    metaInfo: {
+        titleTemplate: 'UCLan | Communications'
+    },
     components:{
         MainLayout, BPagination, SidebarForm, Treeselect
     },
@@ -970,6 +1043,62 @@ export default{
 
             return attachment_exists;
 
+        },
+        gotoAgentWiseStudentListPage: function (item) {
+            // console.log('request_type', item.request_type)
+            if (item.request_type.code == "as_list_req_dispute") {
+                if (item.agent_student) {
+                    
+                    let routeData = this.$router.resolve({ name: 'IntakeWiseStudentList', params: { 
+                        list_id: this.hash_id(item.agent_student_list.id),
+                        intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        active_tab: 'two',
+                    }, query: {
+                        uni_ref_no: item.agent_student.uni_ref_no,
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                } else {
+                    
+                    let routeData = this.$router.resolve({ name: 'IntakeWiseStudentList', params: { 
+                        list_id: this.hash_id(item.agent_student_list.id),
+                        intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        active_tab: 'two',
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                }
+            } else {
+                if (item.agent_student_list) {
+                    
+                    let routeData = this.$router.resolve({ name: 'IntakeWiseStudentList', params: { 
+                        list_id: this.hash_id(item.agent_student_list.id),
+                        intake_id: this.hash_id(item.agent_student_list.intake_id),
+                        active_tab: 'one',
+                    }})
+
+                    window.open(routeData.href, '_blank');
+                }
+            }
+        },
+        processQueryString: async function () {
+            // console.log('this.listData', this.listData)
+            const query = this.$route.query
+            if (query && query.action == 'communication_request') {
+                // this.$refs.stu_reqs.open_stu_reqs(query);
+                var ref=this;
+                var jq=ref.jq();
+                
+                var qstr=Object.assign({ id: query.list_request_id });
+
+                try{
+                    ref.wait_me('.as-list-req');
+                    var res=await jq.get(ref.url('api/v1/agent/ajax/get_as_list_requests_item_by_id'), qstr);
+                    this.toggle_list_req_comments(true, res.data.studentListRequestItem)
+                }catch(err){
+                    ref.alert(ref.err_msg(err), 'error');
+                }
+            }
         }
     },
     computed: {
@@ -996,6 +1125,7 @@ export default{
     mounted: function(){
         feather.replace();
         this.get_as_list_requests();
+        this.processQueryString()
     }
 }
 </script>

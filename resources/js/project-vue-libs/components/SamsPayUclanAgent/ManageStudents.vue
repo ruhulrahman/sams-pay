@@ -28,42 +28,14 @@
             </div>
         </div>
 
-        <div class="card agency-list-card">
-            <div class="card-body p-0">
-                <div class="row p-2">
-                    <div class="col-md-3">
-                    </div>
-                    <div class="col-md-9 text-right" v-show="inDeadline">
-
-                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
-                            <b-dropdown-item download :href="download_url">
-                                Excel                                            
-                            </b-dropdown-item>
-                        </b-dropdown>                        
-
-                        <button v-if="studentNotAddIntakeCheck(studentList)" @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
-                            Add All Students To Intake
-                        </button>
-
-                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
-                            <i data-feather="plus-square"></i>
-                            Add New
-                        </router-link>
-
-                        <button type="button" @click="toggle_filter()" class="btn btn-primary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
-                    </div>
-                </div>
+        <div class="card bg-light-gray mb-1" v-show="flag.show_filter">
+            <div class="card-body">
                 <div class="row">
-                    <div class="col-md-12">
-                        <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
-                            <div class="alert-body">
-                                <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
-                            </div>
-                        </div>
+                    <div class="col">
+                        <h5>Search Filter</h5>
                     </div>
                 </div>
-
-                <div class="form-row mt-1 mb-2  pl-2 pr-2"  v-show="flag.show_filter">
+                <div class="form-row mt-1">
                     <div class="col-md-2">
                         <treeselect v-model="search.course_level_id" :options="courseLevelList" id="course_level_id" placeholder="Select Course Level" autocomplete="off"/>
                     </div>
@@ -74,7 +46,7 @@
                         <treeselect v-model="search.submission_status_id" :options="statusTreeSlectList" id="submission_status_id" placeholder="Select status" autocomplete="off"/>
                     </div> -->
                     <div class="col-md-2">
-                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Uni Ref No">
+                        <input type="text" v-model="search.uni_ref_no" class="form-control" id="uni_ref_no" placeholder="Student ID">
                     </div>
                     <div class="col-md-1">
                         <input type="text" v-model="search.name" class="form-control" id="name" placeholder="First name">
@@ -88,11 +60,48 @@
                     <div class="col-md-2">
                         <div class="form-row">
                             <div class="col">
-                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
+                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
                             </div>                            
                             <div class="col">
                                 <!-- <button class="btn btn-primary btn-block" @click="searchData()"><i data-feather='search'></i> Search</button> -->
-                                <button class="btn btn-primary btn-block" @click="searchData()">Search</button>
+                                <button class="btn btn-outline-danger" @click="ClearSearchData()"><i data-feather='x'></i>Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card agency-list-card">
+            <div class="card-body p-0">
+                <div class="row p-2">
+                    <div class="col-md-3">
+                    </div>
+                    <div class="col-md-9 text-right" v-show="inDeadline">
+
+                        <b-dropdown class="mr-2" text="Export As" variant="outline-primary">
+                            <b-dropdown-item download :href="download_url">
+                                Excel                                            
+                            </b-dropdown-item>
+                        </b-dropdown>                        
+
+                        <button v-if="studentNotAddIntakeCheck()" @click="addToIntakeAllStudent()" class="btn btn-success waves-effect waves-float waves-light mr-1">
+                            Add All Students To Intake
+                        </button>
+
+                        <router-link class="btn btn-primary waves-effect waves-float waves-light mr-2" to="/add-student">
+                            <i data-feather="plus-square"></i>
+                            Add New
+                        </router-link>
+
+                        <button type="button" @click="toggle_filter()" class="btn btn-secondary waves-effect waves-float waves-light"><i data-feather='filter'></i></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="alert alert-warning mt-1 alert-validation-msg" role="alert" v-show="!inDeadline">
+                            <div class="alert-body">
+                                <p class="text-center">You shall be allowed to submit your list for commission between <strong>{{ dDate(intakeItem.start_date) }}</strong> - <strong>{{ dDate(intakeItem.end_date) }}</strong>.</p>
                             </div>
                         </div>
                     </div>
@@ -148,7 +157,7 @@
                                                     placeholder="Select end date"/>
                                         </div>
                                     </div>
-                                    <div class="col-12">
+                                    <!-- <div class="col-12">
                                         <div class="form-group">
                                             <label for="course_level_id"><b>Course Level</b></label>
                                             <treeselect v-model="editItem.course_level_id" :options="courseLevelList" placeholder="Select Course level" id="course_level_id" autocomplete="off"/>
@@ -159,7 +168,7 @@
                                             <label for="course_title"><b>Course Title</b></label>
                                             <input type="text" v-model="editItem.subject" class="form-control" id="course_title" placeholder="Enter course title">
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label for="country_id"><b>Country</b></label>
@@ -182,14 +191,15 @@
                     <table class="table table-hover" style="width:100%;">
                         <thead>
                             <tr>
-                                <th class="px-1" width="2%">#</th>
-                                <th class="px-1" width="20%">Student Details</th>
-                                <th class="px-1" width="15%">COURSE Details</th>
-                                <th width="10%" class="text-right px-1">Tuition Fees</th>  
-                                <!-- <th width="5%" class="text-right px-1">Commission</th> -->
-                                <th width="10%" class="text-center px-1">Start Date</th>
-                                <th class="text-center"  style="width:7%;">Status</th>
-                                <th style="width:10%;">Actions</th>
+                                <th class="">#</th>
+                                <th>Student ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th class="text-right">DOB</th>
+                                <th class="text-center">Nationality</th>
+                                <th class="text-center px-1">Start Date</th>
+                                <th class="text-center">Status</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody v-if="studentList && studentList.length > 0">
@@ -198,65 +208,43 @@
                                     <span class="d-inline" v-html="index + pagination.slOffset"></span>
                                 </td>
                                 <td class="px-1">
-                                    <div class="d-flex justify-content-left align-items-center cursor-pointer">
-                                        <div @click="editData(item)" class="avatar-wrapper">
+                                    <strong v-tooltip="'Student ID'" v-html="item.uni_ref_no"></strong>
+                                </td>
+                                 <td v-html="item.first_name"></td>
+                                <td v-html="item.last_name"></td>
+                                <td class="text-right"><span v-if="item.dob" v-html="dDate(item.dob)"></span></td>
+                                <td class="px-1">
+                                    <div class="d-flex justify-content-center align-items-center cursor-pointer">
+                                        <div v-if="item.country" @click="editData(item)" class="avatar-wrapper">
                                             <div class="avatar  mr-1" v-tooltip="item.country.name">
                                                 <img :src="item.flag_url" alt="Avatar" height="32" width="32">
                                             </div>
                                         </div>
-                                        <div class="d-flex flex-column">
-                                            <div @click="editData(item)" class="text-dark">
-                                                <span class="font-weight-bold" style="font-size: 12px" v-html="item.first_name + ' ' + item.last_name">
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    width="14"
-                                                    height="14"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    class="feather feather-check"
-                                                >
-                                                    <polyline points="20 6 9 17 4 12"></polyline></svg></span>
-                                            </div>
-                                            <small @click="editData(item)" class="emp_post text-muted" >
-                                                <span v-html="dDate(item.dob)"></span> ★
-                                            <span v-html="item.funding_source"></span>
-                                            </small>
-                                            <small class="text-truncate align-middle cursor-pointer">
-                                                <span style="font-size: 100%" class="badge badge-pill badge-light-primary">
-                                                    <strong v-tooltip="'Uni Ref No'" v-html="item.uni_ref_no"></strong>
-                                                </span>
-                                            </small>
-                                        </div>
                                     </div>
                                 </td>
-                                <td class="px-1">
+                                <!-- <td class="px-1">
                                     <span class="text-truncate align-middle cursor-pointer" style="font-size: 13px">
                                         <span v-tooltip="item.subject" v-html="item.subject"></span>
                                     </span>
                                     <br />
 
-                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')"> ★
-
-                                        <span class="badge badge-pill badge-light-primary mr-1">July 2022</span>
+                                    <small class="emp_post text-muted" v-html="cn(item, 'course_level.name', '-')">
                                     </small>
-                                </td>
-                                <td class="px-1"> 
+                                </td> -->
+                                <!-- <td class="px-1"> 
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.tuition_fee)"></small>
-                                </td>
+                                </td> -->
                                 <!-- <td class="px-1">
                                     <small class="text-truncate align-middle float-right" v-html="'£ ' + float2(item.commission)"></small><br>
                                     <small class="emp_post text-muted text-truncate align-middle float-right" v-html="float2(item.commission_percentage)+'%'"></small><br>
                                 </td> -->
                                 <td class="text-center px-1">
                                     <!-- <span v-html="dMonth(item.start_date)"></span> -->
-                                    <span v-html="dDate(item.start_date)"></span>
+                                    <span v-html="dMonth(item.intake_month)"></span>
                                 </td>
                                 <td class="text-center">
-                                    <small :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
+                                    <small v-if="item.submission_status.name == '-'" v-html="item.submission_status.name"></small>
+                                    <small v-else :class="'badge badge-pill badge-light-' + item.submission_status.color" v-html="item.submission_status.name"></small>
                                     <!-- <small class="d-block text-muted" v-html="dMonth(item.intake_month)"></small> -->
                                     <small v-if="cn(item, 'intake.intake_month', null)" class="d-block text-muted" v-html="dMonth(item.intake.intake_month)"></small>
                                 </td>
@@ -314,6 +302,9 @@ import moment from 'moment';
 
 export default{
     name: 'ManageStudents',
+    metaInfo: {
+        titleTemplate: 'UCLan | Manage Students'
+    },
     components:{
         MainLayout,
         BPagination,
@@ -442,10 +433,9 @@ export default{
         feather.replace();
     },
     methods:{
-        studentNotAddIntakeCheck (studentList) {
-            console.log('studentList', studentList)
-            if (studentList) {
-                const withoutIntakeStudents = studentList.filter(item => item.intake_id == null)
+        studentNotAddIntakeCheck () {
+            if (this.studentList) {
+                const withoutIntakeStudents = this.studentList.filter(item => item.intake_id == null)
                 if (withoutIntakeStudents.length) {
                     return true
                 } else {
@@ -600,7 +590,8 @@ export default{
                 ref.wait_me('.agency-list-card');
                 const params = Object.assign({}, { page: this.pagination.currentPage, per_page: this.pagination.perPage },  this.search)
                 var res = await jq.get(ref.url('api/v1/agent/ajax/get_student_list'), params);
-                if (res.data.studentList.data.length) {
+                if (res.data.studentList.data && res.data.studentList.data.length) {
+                console.log('res.data.studentList.data', res.data.studentList.data)
                     this.studentList = res.data.studentList.data.map(item => {
                         const StatusData = Object.assign({}, item.submission_status, JSON.parse(item.submission_status.data))
                         return Object.assign({}, item, { submission_status: StatusData })

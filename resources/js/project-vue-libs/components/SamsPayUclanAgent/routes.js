@@ -1,5 +1,6 @@
 
 import Login from './Login.vue';
+import NotFound from './NotFound.vue';
 import Dashboard from './Dashboard.vue';
 import AgentSignup from './AgentSignup.vue';
 import AccountSettings from './AccountSettings.vue';
@@ -25,7 +26,12 @@ export default [
       path: '/',
       component: Login,
       name: 'Login'
-    },{
+    },
+    {
+      path: '*',
+      component: NotFound
+    },
+    {
       path: '/dashboard',
       component: Dashboard
     },{

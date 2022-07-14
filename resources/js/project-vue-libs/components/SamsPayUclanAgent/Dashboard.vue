@@ -74,6 +74,9 @@ import { BAlert } from 'bootstrap-vue'
 
 export default{
     name: 'Dashbaord',
+    metaInfo: {
+        titleTemplate: 'UCLan | Dashbaord'
+    },
     components:{
         MainLayout,
         BAlert,
@@ -81,11 +84,11 @@ export default{
     },
     data:()=>{
         return {
-            auth_user: {}
+            // auth_user: {}
         };
     },
     created () {
-        this.auth_user = this.$store.state.site.auth_user
+        // this.auth_user = this.$store.state.site.auth_user
     },
     methods:{},
     computed: {
